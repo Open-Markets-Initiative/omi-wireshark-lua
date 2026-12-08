@@ -199,7 +199,7 @@ end
 -- Finra FinraOrf Tdds Dfi 2.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: used to relate the status of the individual security or marketplace
 
 finra_finraorf_tdds_dfi_v2_0.action = {}
@@ -234,7 +234,7 @@ finra_finraorf_tdds_dfi_v2_0.action.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Type
 
 finra_finraorf_tdds_dfi_v2_0.administrative_message_type = {}
@@ -269,7 +269,7 @@ finra_finraorf_tdds_dfi_v2_0.administrative_message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Indicator: This field will be populated if the transaction being reported is an As/Of
 -- trade, Reversal, Cancel or Correction from a prior business day
 
@@ -308,7 +308,7 @@ finra_finraorf_tdds_dfi_v2_0.as_of_indicator.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Soh: start of messages
 
 finra_finraorf_tdds_dfi_v2_0.block_soh = {}
@@ -340,7 +340,7 @@ finra_finraorf_tdds_dfi_v2_0.block_soh.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: This Closing Price field reflects the final last sale eligible transaction
 -- reported to ORF for the security during the current business day
 
@@ -381,7 +381,7 @@ finra_finraorf_tdds_dfi_v2_0.closing_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Denominator: The Closing Price Denominator field indicates the whole dollar and
 -- decimal digit composition of the Closing Price field
 
@@ -410,7 +410,7 @@ finra_finraorf_tdds_dfi_v2_0.closing_price_denominator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Market Center: This field indicates the market center responsible for the closing
 -- price
 
@@ -449,7 +449,7 @@ finra_finraorf_tdds_dfi_v2_0.closing_price_market_center.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Type
 
 finra_finraorf_tdds_dfi_v2_0.control_message_type = {}
@@ -489,7 +489,7 @@ finra_finraorf_tdds_dfi_v2_0.control_message_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: This field indicates the currency in which the trade transaction was reported
 
 finra_finraorf_tdds_dfi_v2_0.currency = {}
@@ -514,7 +514,7 @@ finra_finraorf_tdds_dfi_v2_0.currency.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily High Price: This Daily High Price field indicates the highest price at which the security
 -- traded during the session
 
@@ -555,7 +555,7 @@ finra_finraorf_tdds_dfi_v2_0.daily_high_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily High Price Denominator: The Closing Price Denominator field indicates the whole dollar and
 -- decimal digit composition of the Closing Price field
 
@@ -584,7 +584,7 @@ finra_finraorf_tdds_dfi_v2_0.daily_high_price_denominator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Low Price: This Daily High Price field indicates the lowest price at which the security
 -- traded during the session
 
@@ -625,7 +625,7 @@ finra_finraorf_tdds_dfi_v2_0.daily_low_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Low Price Denominator: The Closing Price Denominator field indicates the whole dollar and
 -- decimal digit composition of the Closing Price field
 
@@ -654,7 +654,7 @@ finra_finraorf_tdds_dfi_v2_0.daily_low_price_denominator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: The day of the month the transaction occurred
 
 finra_finraorf_tdds_dfi_v2_0.day = {}
@@ -694,7 +694,7 @@ finra_finraorf_tdds_dfi_v2_0.day.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The High Price field indicates the highest price at which the security traded up to
 -- the current point in the trading session
 
@@ -735,7 +735,7 @@ finra_finraorf_tdds_dfi_v2_0.high_price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Denominator: The High Price Denominator indicates the whole dollar and decimal digit
 -- composition of the High Price field
 
@@ -764,7 +764,7 @@ finra_finraorf_tdds_dfi_v2_0.high_price_denominator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hour: The hour of the day the transaction occurred in military time
 
 finra_finraorf_tdds_dfi_v2_0.hour = {}
@@ -804,7 +804,7 @@ finra_finraorf_tdds_dfi_v2_0.hour.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Price: This Last Sale Price field indicates the current last sale price for the given
 -- security
 
@@ -845,7 +845,7 @@ finra_finraorf_tdds_dfi_v2_0.last_sale_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Price Denominator: The Last Sale Price Denominator field indicates the whole dollar and
 -- decimal digit composition of the Last Sale Price field
 
@@ -874,7 +874,7 @@ finra_finraorf_tdds_dfi_v2_0.last_sale_price_denominator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Price Market Center: This field indicates the market center responsible for the closing
 -- price
 
@@ -913,7 +913,7 @@ finra_finraorf_tdds_dfi_v2_0.last_sale_price_market_center.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The Low Price field indicates the lowest price at which the security traded up to the
 -- current point in the trading session
 
@@ -954,7 +954,7 @@ finra_finraorf_tdds_dfi_v2_0.low_price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Denominator: The Low Price Denominator field indicates the whole dollar and decimal
 -- digit composition of the Low Price field
 
@@ -983,7 +983,7 @@ finra_finraorf_tdds_dfi_v2_0.low_price_denominator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Originator Id: This field indicates the market center or system that originated the
 -- message that follows
 
@@ -1016,7 +1016,7 @@ finra_finraorf_tdds_dfi_v2_0.market_center_originator_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Wide Circuit Breaker Reason Code: The Reason Code indicates the reason for the current
 -- trading action status.
 
@@ -1058,7 +1058,7 @@ finra_finraorf_tdds_dfi_v2_0.market_wide_circuit_breaker_reason_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category
 
 finra_finraorf_tdds_dfi_v2_0.message_category = {}
@@ -1092,7 +1092,7 @@ finra_finraorf_tdds_dfi_v2_0.message_category.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Separator
 
 finra_finraorf_tdds_dfi_v2_0.message_separator = {}
@@ -1125,7 +1125,7 @@ finra_finraorf_tdds_dfi_v2_0.message_separator.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: Message Sequence Number, at the beginning of each operational cycle,
 -- this number will be set to 00000000 of each data channel
 
@@ -1166,7 +1166,7 @@ finra_finraorf_tdds_dfi_v2_0.message_sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Millisecond: Participant or Processor that generated the message
 
 finra_finraorf_tdds_dfi_v2_0.millisecond = {}
@@ -1206,7 +1206,7 @@ finra_finraorf_tdds_dfi_v2_0.millisecond.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minute: The minute of the hour the transaction occurred.
 
 finra_finraorf_tdds_dfi_v2_0.minute = {}
@@ -1246,7 +1246,7 @@ finra_finraorf_tdds_dfi_v2_0.minute.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: The month the transaction occurred
 
 finra_finraorf_tdds_dfi_v2_0.month = {}
@@ -1286,7 +1286,7 @@ finra_finraorf_tdds_dfi_v2_0.month.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Amount: The Net Change Amount field reflects the absolute value of the difference
 -- between the current closing price and the adjusted previous day’s closing price
 
@@ -1327,7 +1327,7 @@ finra_finraorf_tdds_dfi_v2_0.net_change_amount.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Denominator: The Net Change Denominator indicates the whole dollar and decimal digit
 -- composition of the Net Change Amount field
 
@@ -1356,7 +1356,7 @@ finra_finraorf_tdds_dfi_v2_0.net_change_denominator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Direction: This field indicates the direction of net change field
 
 finra_finraorf_tdds_dfi_v2_0.net_change_direction = {}
@@ -1394,7 +1394,7 @@ finra_finraorf_tdds_dfi_v2_0.net_change_direction.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Message Sequence Number: The Original Message Sequence Number field indicates the
 -- message sequence number of the original outbound message for the transaction being reversed
 
@@ -1435,7 +1435,7 @@ finra_finraorf_tdds_dfi_v2_0.original_message_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Change Indicator: The Price Change Indicator field indicates if the high, low, and/or last
 -- sale prices were impacted by the current trade transaction.
 
@@ -1475,7 +1475,7 @@ finra_finraorf_tdds_dfi_v2_0.price_change_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Function: This Function field denotes if the original trade report is being cancelled or
 -- was reported in error
 
@@ -1510,7 +1510,7 @@ finra_finraorf_tdds_dfi_v2_0.report_function.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Volume: This field denotes the number of shares reported in the current Trade Report
 
 finra_finraorf_tdds_dfi_v2_0.report_volume = {}
@@ -1550,7 +1550,7 @@ finra_finraorf_tdds_dfi_v2_0.report_volume.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Volume Short: This field denotes the number of shares reported in the current Trade Report
 
 finra_finraorf_tdds_dfi_v2_0.report_volume_short = {}
@@ -1590,7 +1590,7 @@ finra_finraorf_tdds_dfi_v2_0.report_volume_short.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field will be space filled
 
 finra_finraorf_tdds_dfi_v2_0.reserved_1 = {}
@@ -1618,7 +1618,7 @@ finra_finraorf_tdds_dfi_v2_0.reserved_1.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Requester: This field indicates if the message is an original transmission or
 -- retransmission
 
@@ -1644,7 +1644,7 @@ finra_finraorf_tdds_dfi_v2_0.retransmission_requester.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Level 1: This field is used to denote the sale condition associated with a trade
 -- transaction
 
@@ -1680,7 +1680,7 @@ finra_finraorf_tdds_dfi_v2_0.sale_condition_level_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Level 2: This field is reserved and may be used in the future.
 
 finra_finraorf_tdds_dfi_v2_0.sale_condition_level_2 = {}
@@ -1708,7 +1708,7 @@ finra_finraorf_tdds_dfi_v2_0.sale_condition_level_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Level 3: This field is used to denote the sale condition associated with a trade
 -- transaction
 
@@ -1750,7 +1750,7 @@ finra_finraorf_tdds_dfi_v2_0.sale_condition_level_3.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Level 4: This field is used to denote the sale condition associated with a trade
 -- transaction
 
@@ -1792,7 +1792,7 @@ finra_finraorf_tdds_dfi_v2_0.sale_condition_level_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: The second of the minute the transaction occurred
 
 finra_finraorf_tdds_dfi_v2_0.second = {}
@@ -1832,7 +1832,7 @@ finra_finraorf_tdds_dfi_v2_0.second.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: This Security Symbol field indicates the security identifier assigned by FINRA
 -- for a given security
 
@@ -1858,7 +1858,7 @@ finra_finraorf_tdds_dfi_v2_0.security_symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol Short: This Security Symbol field indicates the security identifier assigned by
 -- FINRA for a given security
 
@@ -1884,7 +1884,7 @@ finra_finraorf_tdds_dfi_v2_0.security_symbol_short.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sellers Sale Days: this field will reflect the number of days that may elapse before delivery of
 -- the stock
 
@@ -1925,7 +1925,7 @@ finra_finraorf_tdds_dfi_v2_0.sellers_sale_days.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Identifier: This field indicates the market session of the message
 
 finra_finraorf_tdds_dfi_v2_0.session_identifier = {}
@@ -1958,7 +1958,7 @@ finra_finraorf_tdds_dfi_v2_0.session_identifier.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free-form text is used to notify data feed subscribers of corporate actions or special
 -- trading situations
 
@@ -2001,7 +2001,7 @@ finra_finraorf_tdds_dfi_v2_0.text.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Security Volume: This field reflects the total number of shares traded during the session
 -- for the given security
 
@@ -2042,7 +2042,7 @@ finra_finraorf_tdds_dfi_v2_0.total_security_volume.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Type
 
 finra_finraorf_tdds_dfi_v2_0.trade_message_type = {}
@@ -2077,7 +2077,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: This field indicates the trade price for the current transaction
 
 finra_finraorf_tdds_dfi_v2_0.trade_price = {}
@@ -2102,7 +2102,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Denominator: This field denotes the whole dollar and decimal digit composition for
 -- the Trade Price field
 
@@ -2131,7 +2131,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_price_denominator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Short: This field indicates the trade price for the current transaction.
 
 finra_finraorf_tdds_dfi_v2_0.trade_price_short = {}
@@ -2171,7 +2171,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_price_short.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Reason Code: The Reason Code indicates the reason for the current trading action
 -- status.
 
@@ -2219,7 +2219,7 @@ finra_finraorf_tdds_dfi_v2_0.trading_action_reason_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: The year the transaction occurred
 
 finra_finraorf_tdds_dfi_v2_0.year = {}
@@ -2264,7 +2264,7 @@ end
 -- Dissect Finra FinraOrf Tdds Dfi 2.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime
 
 finra_finraorf_tdds_dfi_v2_0.datetime = {}
@@ -2330,7 +2330,7 @@ finra_finraorf_tdds_dfi_v2_0.datetime.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 finra_finraorf_tdds_dfi_v2_0.message_header = {}
@@ -2388,7 +2388,7 @@ finra_finraorf_tdds_dfi_v2_0.message_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Trade Reporting Message: The End of Trade Reporting Control Message signals that the ORF
 -- system is closed for market participant trade transactions
 
@@ -2431,7 +2431,7 @@ finra_finraorf_tdds_dfi_v2_0.end_of_trade_reporting_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: The Sequence Number Reset Message forces the resetting of the
 -- Sequence Number. The Sequence Number will either be reset to zero or to a number greater than the
 -- last number previously transmitted
@@ -2475,7 +2475,7 @@ finra_finraorf_tdds_dfi_v2_0.sequence_number_reset_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line Integrity Message: The Line Integrity Control Message will be transmitted at approximately
 -- one-minute intervals to verify the operational integrity of the TDDS message transmission, and
 -- will be intermixed with other messages
@@ -2519,7 +2519,7 @@ finra_finraorf_tdds_dfi_v2_0.line_integrity_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmissions Message: The End of Transmissions Message signals that there will be no
 -- further transmissions of data sent through the TDDS line.
 
@@ -2562,7 +2562,7 @@ finra_finraorf_tdds_dfi_v2_0.end_of_transmissions_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Retransmission Requests Message: This message signals that no further retransmission
 -- requests will be honored. The End of Retransmission Requests message will be sent three times, at
 -- one-minute intervals
@@ -2606,7 +2606,7 @@ finra_finraorf_tdds_dfi_v2_0.end_of_retransmission_requests_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Close Message: The Session Close Control Message signals the closing of FINRA’s
 -- market systems for the session indicated in the Message Header
 
@@ -2649,7 +2649,7 @@ finra_finraorf_tdds_dfi_v2_0.market_session_close_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Open Message: The Market Session Open Control Message signifies the opening of
 -- FINRA’s market systems for the session indicated in the Message Header
 
@@ -2692,7 +2692,7 @@ finra_finraorf_tdds_dfi_v2_0.market_session_open_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message: The End of Day control message signals the end of active message
 -- dissemination for the TDDS operational cycle
 
@@ -2735,7 +2735,7 @@ finra_finraorf_tdds_dfi_v2_0.end_of_day_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: The Start of Day control message signifies the beginning of each
 -- operational cycle for TDDS processing
 
@@ -2778,7 +2778,7 @@ finra_finraorf_tdds_dfi_v2_0.start_of_day_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Payload: Branch
 
 finra_finraorf_tdds_dfi_v2_0.control_message_payload = {}
@@ -2806,7 +2806,7 @@ finra_finraorf_tdds_dfi_v2_0.control_message_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: Control Messages Header
 
 finra_finraorf_tdds_dfi_v2_0.control_message = {}
@@ -2861,7 +2861,7 @@ finra_finraorf_tdds_dfi_v2_0.control_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Datetime
 
 finra_finraorf_tdds_dfi_v2_0.action_datetime = {}
@@ -2927,7 +2927,7 @@ finra_finraorf_tdds_dfi_v2_0.action_datetime.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Wide Circuit Breaker Event Message: FINRA will disseminate this message to inform
 -- customers of an extraordinary market event trading action or a market wide circuit breaker event
 -- which will affect all security symbols for either OTCBB, Other OTC or both OTCBB and Other OTC
@@ -2984,7 +2984,7 @@ finra_finraorf_tdds_dfi_v2_0.market_wide_circuit_breaker_event_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: FINRA will disseminate this message to inform customers of trading
 -- actions, such as halts or trading resumptions which affect individual OTCBB or Other OTC
 -- securities
@@ -3044,7 +3044,7 @@ finra_finraorf_tdds_dfi_v2_0.trading_action_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Trade Summary Report Message: The closing trade summary will reflect the daily high, low,
 -- and closing prices as well as the total volume for the security
 
@@ -3147,7 +3147,7 @@ finra_finraorf_tdds_dfi_v2_0.closing_trade_summary_report_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Administrative Message: A variable length, free-form text message format will be used on
 -- an as-needed basis
 
@@ -3200,7 +3200,7 @@ finra_finraorf_tdds_dfi_v2_0.general_administrative_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Payload: Branch
 
 finra_finraorf_tdds_dfi_v2_0.administrative_message_payload = {}
@@ -3223,7 +3223,7 @@ finra_finraorf_tdds_dfi_v2_0.administrative_message_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message: Administrative Messages Header
 
 finra_finraorf_tdds_dfi_v2_0.administrative_message = {}
@@ -3278,7 +3278,7 @@ finra_finraorf_tdds_dfi_v2_0.administrative_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Summary Information
 
 finra_finraorf_tdds_dfi_v2_0.trade_summary_information = {}
@@ -3352,7 +3352,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_summary_information.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Datetime
 
 finra_finraorf_tdds_dfi_v2_0.execution_datetime = {}
@@ -3418,7 +3418,7 @@ finra_finraorf_tdds_dfi_v2_0.execution_datetime.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Information
 
 finra_finraorf_tdds_dfi_v2_0.corrected_trade_information = {}
@@ -3500,7 +3500,7 @@ finra_finraorf_tdds_dfi_v2_0.corrected_trade_information.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Information
 
 finra_finraorf_tdds_dfi_v2_0.original_trade_information = {}
@@ -3582,7 +3582,7 @@ finra_finraorf_tdds_dfi_v2_0.original_trade_information.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Dissemination Date
 
 finra_finraorf_tdds_dfi_v2_0.original_dissemination_date = {}
@@ -3632,7 +3632,7 @@ finra_finraorf_tdds_dfi_v2_0.original_dissemination_date.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: Used to notify TDDS customers if a trade report entered during the
 -- current business day, or up to the past three business days, has been modified
 
@@ -3703,7 +3703,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_correction_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error Message: This message is used to notify TDDS customers if a trade report
 -- entered during the current business day, or up to the past three business days, has been canceled
 
@@ -3770,7 +3770,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_cancel_error_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Information
 
 finra_finraorf_tdds_dfi_v2_0.trade_information = {}
@@ -3856,7 +3856,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_information.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Long Form Message: Complete trade report
 
 finra_finraorf_tdds_dfi_v2_0.trade_report_long_form_message = {}
@@ -3910,7 +3910,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_report_long_form_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Short Form Message: Economized trade report
 
 finra_finraorf_tdds_dfi_v2_0.trade_report_short_form_message = {}
@@ -3976,7 +3976,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_report_short_form_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Payload: Branch
 
 finra_finraorf_tdds_dfi_v2_0.trade_message_payload = {}
@@ -3999,7 +3999,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_message_payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Trade Messages Header
 
 finra_finraorf_tdds_dfi_v2_0.trade_message = {}
@@ -4054,7 +4054,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 finra_finraorf_tdds_dfi_v2_0.payload = {}
@@ -4076,7 +4076,7 @@ finra_finraorf_tdds_dfi_v2_0.payload.dissect = function(buffer, offset, packet, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 finra_finraorf_tdds_dfi_v2_0.message = {}
@@ -4136,7 +4136,7 @@ finra_finraorf_tdds_dfi_v2_0.message.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Dfi Udp Packet
 
 finra_finraorf_tdds_dfi_v2_0.packet = {}

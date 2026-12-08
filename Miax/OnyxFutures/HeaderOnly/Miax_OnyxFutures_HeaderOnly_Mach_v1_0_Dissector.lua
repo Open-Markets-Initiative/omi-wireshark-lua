@@ -99,7 +99,7 @@ end
 -- Miax OnyxFutures HeaderOnly Mach 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Raw message data
 
 miax_onyxfutures_headeronly_mach_v1_0.data = {}
@@ -120,7 +120,7 @@ miax_onyxfutures_headeronly_mach_v1_0.data.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_onyxfutures_headeronly_mach_v1_0.message_type = {}
@@ -148,7 +148,7 @@ miax_onyxfutures_headeronly_mach_v1_0.message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet, including the header and application data
 
 miax_onyxfutures_headeronly_mach_v1_0.packet_length = {}
@@ -176,7 +176,7 @@ miax_onyxfutures_headeronly_mach_v1_0.packet_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Mach protocol packet type
 
 miax_onyxfutures_headeronly_mach_v1_0.packet_type = {}
@@ -211,7 +211,7 @@ miax_onyxfutures_headeronly_mach_v1_0.packet_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this data packet
 
 miax_onyxfutures_headeronly_mach_v1_0.sequence_number = {}
@@ -239,7 +239,7 @@ miax_onyxfutures_headeronly_mach_v1_0.sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_onyxfutures_headeronly_mach_v1_0.session_number = {}
@@ -272,7 +272,7 @@ end
 -- Dissect Miax OnyxFutures HeaderOnly Mach 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session packet, closing the session it names
 
 miax_onyxfutures_headeronly_mach_v1_0.end_of_session = {}
@@ -291,7 +291,7 @@ miax_onyxfutures_headeronly_mach_v1_0.end_of_session.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach start of session packet, opening the session it names
 
 miax_onyxfutures_headeronly_mach_v1_0.start_of_session = {}
@@ -310,7 +310,7 @@ miax_onyxfutures_headeronly_mach_v1_0.start_of_session.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet, sent when no message has been for a second
 
 miax_onyxfutures_headeronly_mach_v1_0.heartbeat = {}
@@ -329,7 +329,7 @@ miax_onyxfutures_headeronly_mach_v1_0.heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_onyxfutures_headeronly_mach_v1_0.application_message = {}
@@ -390,7 +390,7 @@ miax_onyxfutures_headeronly_mach_v1_0.application_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_onyxfutures_headeronly_mach_v1_0.payload = {}
@@ -413,7 +413,7 @@ miax_onyxfutures_headeronly_mach_v1_0.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_onyxfutures_headeronly_mach_v1_0.mach_packet_header = {}
@@ -467,7 +467,7 @@ miax_onyxfutures_headeronly_mach_v1_0.mach_packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_onyxfutures_headeronly_mach_v1_0.mach_message = {}
@@ -527,7 +527,7 @@ miax_onyxfutures_headeronly_mach_v1_0.mach_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet
 
 miax_onyxfutures_headeronly_mach_v1_0.packet = {}

@@ -420,7 +420,7 @@ end
 -- Hkex ChinaConnect OrderEntry CccgBinary 1.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- BCAN: Identifier of the client assigned by CCEP/TTEP for Northbound
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.bcan = {}
@@ -466,7 +466,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.bcan.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker ID: The Broker ID of the User As allocated by HKEX
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.broker_id = {}
@@ -512,7 +512,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.broker_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Location ID: The location ID of the Submitting Broker Limited to maximum 8 digits
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.broker_location_id = {}
@@ -558,7 +558,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.broker_location_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Code: Code specifying the reason for the rejection of the business
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code = {}
@@ -596,7 +596,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reference ID: The value of the business-level “ID” field in the message being
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_reference_id = {}
@@ -642,7 +642,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_reference_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Code: The reject code indicating the reason for the cancel/amend rejects.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code = {}
@@ -678,7 +678,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Checksum: CRC32C based checksum, polynomial 0x1EDC6F41, over the header and the body
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum = {}
@@ -723,7 +723,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order ID: Client specified identifier of the order. Limited to maximum 8 digits
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.client_order_id = {}
@@ -769,7 +769,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.client_order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comp ID: Comp ID assigned to the sender of the message
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.comp_id = {}
@@ -815,7 +815,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.comp_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Broker ID: The Broker ID of the user sitting on the opposite side of the trade
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.counterparty_broker_id = {}
@@ -861,7 +861,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.counterparty_broker_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Quantity: Cumulative execution quantity
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity = {}
@@ -895,7 +895,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosure Instructions: Disclosure Instructions to convey.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions = {}
@@ -924,7 +924,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence: Sequence number of the last message expected to be resent.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence = {}
@@ -952,7 +952,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement ID: Unique identifier for a specific Entitlement Group instance
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_id = {}
@@ -998,7 +998,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement Indicator: Determines if the party is entitled for the specified Entitlement
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator = {}
@@ -1031,7 +1031,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement Report ID: A unique ID assigned to the Party Entitlement Report by the
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_report_id = {}
@@ -1077,7 +1077,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_report_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement Request ID: A unique identifier assigned to the Party Entitlement Request
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_request_id = {}
@@ -1123,7 +1123,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_request_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement Type: Absence of this field indicates the meaning of the entitlement is
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type = {}
@@ -1155,7 +1155,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason: Code to identify the reason for an Execution Report message with
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason = {}
@@ -1192,7 +1192,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Execution Type that indicates the reason for the generation of the
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type = {}
@@ -1230,7 +1230,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution ID: Unique Execution ID assigned by the system for each Execution
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_id = {}
@@ -1276,7 +1276,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price = {}
@@ -1310,7 +1310,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Quantity: Execution Size
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity = {}
@@ -1344,7 +1344,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Fill: Indicates whether the sequence number is to be interpreted in a
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill = {}
@@ -1377,7 +1377,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Fragment: Indicates whether this message is that last in a sequence of
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment = {}
@@ -1410,7 +1410,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Quantity: Open order quantity
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity = {}
@@ -1444,7 +1444,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message including all the fields in the message (i.e.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.length = {}
@@ -1472,7 +1472,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text Data: Textual reason for the logout.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_data = {}
@@ -1493,7 +1493,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_data.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text Length: Length in bytes of Logout Text, the null character included
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length = {}
@@ -1521,7 +1521,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lookup Reject Code: Code to identity the lookup request rejection:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code = {}
@@ -1557,7 +1557,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type: Defines the lot type assigned to the order. The absence of this field
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type = {}
@@ -1589,7 +1589,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment ID: Identifies a market / market segment in the entitlement scope:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_id = {}
@@ -1635,7 +1635,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Type: The point in the matching process at which this trade was
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type = {}
@@ -1667,7 +1667,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price Levels: The maximum number of price levels to trade through
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels = {}
@@ -1695,7 +1695,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Reject Code: Code specifying the reason for the session level rejection:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code = {}
@@ -1736,7 +1736,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Defines the message type:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type = {}
@@ -1784,7 +1784,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password: New password for Comp ID
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_password = {}
@@ -1830,7 +1830,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_password.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Sequence Number: Indicates the sequence number of the next message to be sent by
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number = {}
@@ -1858,7 +1858,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Expected Message Sequence: Indicates the next expected message sequence number by the
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence = {}
@@ -1886,7 +1886,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Entitlements: The number of entitlements attached to a Broker ID specified in
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements = {}
@@ -1914,7 +1914,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Market Segments: Number of market segments in entitlement scope
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments = {}
@@ -1942,7 +1942,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Throttles: The number of Throttles to follow in the User Response message.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles = {}
@@ -1970,7 +1970,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Designates the capacity of the firm placing the order
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity = {}
@@ -2003,7 +2003,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order ID: Order ID of the order
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_id = {}
@@ -2049,7 +2049,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Quantity: Total order quantity of the order Limited to maximum
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity = {}
@@ -2083,7 +2083,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Code: Reject code indicating the reason for the order reject:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code = {}
@@ -2120,7 +2120,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: Order status after applying the transaction that is being
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status = {}
@@ -2158,7 +2158,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order type applicable to the order.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type = {}
@@ -2190,7 +2190,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Client Order ID: Client Order ID of the order being amended or cancelled Limited to
 -- maximum 8 digits
 
@@ -2237,7 +2237,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.original_client_order_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owning Broker ID: Order owner’s Broker ID as defined within the CCCG.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.owning_broker_id = {}
@@ -2283,7 +2283,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.owning_broker_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password assigned to the Comp ID.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.password = {}
@@ -2329,7 +2329,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.password.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Effect: Indicates whether the resulting position after a trade should be an
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect = {}
@@ -2361,7 +2361,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Possdup: Indicates possible retransmission of message with this sequence
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup = {}
@@ -2389,7 +2389,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Possresend: Indicates that message may contain information that has been
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend = {}
@@ -2417,7 +2417,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.price = {}
@@ -2451,7 +2451,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary IP: The IP of the primary service in case of successful lookup, in x.x.x.x
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_ip = {}
@@ -2497,7 +2497,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_ip.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Port: The port of the primary service in case of successful lookup
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port = {}
@@ -2525,7 +2525,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Type: The type of protocol required by the client in order to connect to
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type = {}
@@ -2557,7 +2557,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Data: Textual description of the transaction that is being communicated
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_data = {}
@@ -2578,7 +2578,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_data.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Length: Length in bytes of Reason, the null character included
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length = {}
@@ -2606,7 +2606,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Field Name: Name of the field (as per the data dictionary) which caused the
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_field_name = {}
@@ -2652,7 +2652,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_field_name.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Message Type: Type of message rejected.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type = {}
@@ -2680,7 +2680,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Sequence Number: Sequence number of the message which caused the rejection
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number = {}
@@ -2708,7 +2708,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Test Request ID: Required if the Heat Beat is in response to a Test Request. The
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id = {}
@@ -2736,7 +2736,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Result: Conditionally required if the Party Entitlement Report is in
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result = {}
@@ -2774,7 +2774,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary IP: The IP of the mirror service in case of successful lookup
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_ip = {}
@@ -2820,7 +2820,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_ip.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Port: The port of the mirror service in case of successful lookup
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port = {}
@@ -2848,7 +2848,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: The market which is used to identify the security:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_exchange = {}
@@ -2894,7 +2894,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_exchange.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security ID: Instrument identifier value of security ID source type.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id = {}
@@ -2940,7 +2940,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security ID Source: Identifies the source of the security ID:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source = {}
@@ -2972,7 +2972,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Message sequence number applicable to the message.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number = {}
@@ -3000,7 +3000,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Status: Status of the Binary session. Required if the message is generated
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status = {}
@@ -3042,7 +3042,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.side = {}
@@ -3076,7 +3076,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SPSA Investor ID: Investor ID as assigned by CCASS for a Special Segregated Account Limited to
 -- maximum 6 digits
 
@@ -3123,7 +3123,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.spsa_investor_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Indicates the starting point of a message.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message = {}
@@ -3151,7 +3151,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence: Sequence number of the first message expected to be resent
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence = {}
@@ -3179,7 +3179,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Indicates whether the Lookup Request was accepted or rejected
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.status = {}
@@ -3212,7 +3212,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Submitting Broker ID: The Broker ID of the user that is submitting the new order
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.submitting_broker_id = {}
@@ -3258,7 +3258,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.submitting_broker_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Message Indicator: The Test Message Indicator field will be used to indicate whether
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator = {}
@@ -3291,7 +3291,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request ID: A unique ID applicable to the Test Request.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id = {}
@@ -3319,7 +3319,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Data: Free Text
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_data = {}
@@ -3340,7 +3340,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_data.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Length: Length in bytes of Text, the null character included
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length = {}
@@ -3368,7 +3368,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Action: Indicates the action to be taken should the throttle limit be
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action = {}
@@ -3400,7 +3400,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle No Messages: The maximum number of messages allowed by the throttle
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages = {}
@@ -3428,7 +3428,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Time Interval: Indicates the interval of time in which the Throttle No Messages
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval = {}
@@ -3456,7 +3456,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Time Unit: Indicates the unit in which Throttle Time Interval is expressed:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit = {}
@@ -3488,7 +3488,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Type: The type of throttle:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type = {}
@@ -3520,7 +3520,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TIF: Time qualifier of the order. Absence of this field is interpreted as
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif = {}
@@ -3552,7 +3552,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force TIF: Time qualifier of the order. Absence of this field is interpreted as
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif = {}
@@ -3584,7 +3584,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total No Party List: The total number of Broker IDs to be returned across all fragments
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list = {}
@@ -3612,7 +3612,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Indicates the date of trading day (Format: YYYYMMDD)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date = {}
@@ -3643,7 +3643,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Match ID: Identifier assigned to a trade by a matching system
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_match_id = {}
@@ -3689,7 +3689,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_match_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time at which the particular message was generated
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.transaction_time = {}
@@ -3732,7 +3732,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.transaction_time.dissect = function
   return offset + length, text
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Service: The type of service required by the client:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service = {}
@@ -3764,7 +3764,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unassigned Presence Bits: Bytes of the Body Fields Presence Map past the last position any
 -- message assigns
 
@@ -3793,7 +3793,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Name: Any free format text for user identification
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_name = {}
@@ -3839,7 +3839,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_name.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Request ID: Unique identifier assigned for the User Request message
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_id = {}
@@ -3885,7 +3885,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Request Type: Indicates the action required:
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type = {}
@@ -3922,7 +3922,7 @@ end
 -- Dissect Hkex ChinaConnect OrderEntry CccgBinary 1.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Presence Byte 1: Byte 1 of the No Throttles Body Fields Presence Map, its most
 -- significant bit first
 
@@ -4017,7 +4017,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Presence Byte 0: Byte 0 of the No Throttles Body Fields Presence Map, its most
 -- significant bit first
 
@@ -4112,7 +4112,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Throttles Body Fields Presence Map: Bitmap of the fields and nested repeating blocks present
 -- in this entry
 
@@ -4159,7 +4159,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_body_fields_presence_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttles Group: One entry of the No Throttles repeating block
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttles_group = {}
@@ -4312,7 +4312,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttles_group.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Throttles Block: No Throttles and its entries: the count leads, so the entries can read it at
 -- a fixed distance
 
@@ -4370,7 +4370,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles_block.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Entitlement Response Message: Throttle Entitlement Response (26)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_response_message = {}
@@ -4472,7 +4472,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_response_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Entitlement Request Message: Throttle Entitlement Request (25)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_request_message = {}
@@ -4574,7 +4574,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_entitlement_request_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Presence Byte 1: Byte 1 of the No Market Segment Scope Group Presence Map, its
 -- most significant bit first
 
@@ -4669,7 +4669,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.diss
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Presence Byte 0: Byte 0 of the No Market Segment Scope Group Presence Map, its
 -- most significant bit first
 
@@ -4764,7 +4764,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.diss
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Market Segment Scope Group Presence Map: Bitmap of the fields and nested repeating blocks
 -- present in this entry
 
@@ -4811,7 +4811,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segment_scope_group_prese
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segments Group: One entry of the No Market Segments repeating block
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segments_group = {}
@@ -4884,7 +4884,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segments_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Market Segments Block: No Market Segments and its entries: the count leads, so the entries can
 -- read it at a fixed distance
 
@@ -4942,7 +4942,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments_block.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement Presence Byte 1: Byte 1 of the No Entitlements Body Fields Presence Map, its most
 -- significant bit first
 
@@ -5037,7 +5037,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement Presence Byte 0: Byte 0 of the No Entitlements Body Fields Presence Map, its most
 -- significant bit first
 
@@ -5132,7 +5132,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Entitlements Body Fields Presence Map: Bitmap of the fields and nested repeating blocks
 -- present in this entry
 
@@ -5179,7 +5179,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_body_fields_presenc
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlements Group: One entry of the No Entitlements repeating block
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlements_group = {}
@@ -5312,7 +5312,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlements_group.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Entitlements Block: No Entitlements and its entries: the count leads, so the entries can read
 -- it at a fixed distance
 
@@ -5370,7 +5370,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements_block.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Entitlement Report Message: Party Entitlement Report (28)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_report_message = {}
@@ -5552,7 +5552,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_report_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Entitlement Request Message: Party Entitlement Request (27)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_request_message = {}
@@ -5614,7 +5614,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.party_entitlement_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Textual description of the transaction that is being communicated
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason = {}
@@ -5667,7 +5667,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Message Reject Message: Business Message Reject (9)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_message_reject_message = {}
@@ -5829,7 +5829,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_message_reject_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free Text
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text = {}
@@ -5882,7 +5882,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.text.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message: Execution Report (10)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_report_message = {}
@@ -6644,7 +6644,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_report_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: Cancel Order (13)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_order_message = {}
@@ -6906,7 +6906,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Message: New Order - Single (11)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_order_single_message = {}
@@ -7328,7 +7328,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_order_single_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sequence Reset (4)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_reset_message = {}
@@ -7410,7 +7410,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_reset_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Reject (3)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reject_message = {}
@@ -7572,7 +7572,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reject_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Request Message: Resend Request (2)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.resend_request_message = {}
@@ -7654,7 +7654,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.resend_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Message: Test Request (1)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_message = {}
@@ -7716,7 +7716,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Heartbeat (0)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.heartbeat_message = {}
@@ -7778,7 +7778,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.heartbeat_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Textual reason for the logout.
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text = {}
@@ -7831,7 +7831,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Logout (6)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_message = {}
@@ -7913,7 +7913,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Logon (5)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logon_message = {}
@@ -8075,7 +8075,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logon_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lookup Response Message: Lookup Response (8)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_response_message = {}
@@ -8257,7 +8257,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_response_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lookup Request Message: Lookup Request (7)
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_request_message = {}
@@ -8339,7 +8339,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Body of the message, the one the Message Type names
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.payload = {}
@@ -8375,7 +8375,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 5: Byte 5 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -8470,7 +8470,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 4: Byte 4 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -8565,7 +8565,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 3: Byte 3 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -8660,7 +8660,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 2: Byte 2 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -8755,7 +8755,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 1: Byte 1 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -8850,7 +8850,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 0: Byte 0 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -8945,7 +8945,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Fields Presence Map: Bitmap of the fields and repeating blocks present in the body of the
 -- message
 
@@ -9012,7 +9012,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_fields_presence_map.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Header of every message, all of whose fields are mandatory
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_header = {}
@@ -9082,7 +9082,7 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: One binary message: header, body and trailer
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message = {}
@@ -9166,7 +9166,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: HKEX CCCG Binary Trading Protocol messages carried by a Tcp segment
 
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.packet = {}

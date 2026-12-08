@@ -219,7 +219,7 @@ end
 -- Lseg TradeEcho Level2Incremental Gtp 26.1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Daily Turnover Adt: Average Daily Turnover as reported by the Source Venue.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.average_daily_turnover_adt = {}
@@ -250,7 +250,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.average_daily_turnover_adt.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency Code as per ISO 4217. For additional currencies supported refer to the
 -- Additional Field Values section of this document.
 
@@ -286,7 +286,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.currency.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.dynamic_circuit_breaker_tolerances = {}
@@ -317,7 +317,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.dynamic_circuit_breaker_tolerances.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Session transition event.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.event_code = {}
@@ -373,7 +373,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.event_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.instrument = {}
@@ -401,7 +401,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.instrument.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Internal Id: Internal ID for system use. This field should be ignored by consumers.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.internal_id = {}
@@ -429,7 +429,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.internal_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of an instrument.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.isin = {}
@@ -464,7 +464,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.isin.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.length = {}
@@ -492,7 +492,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.market_data_group = {}
@@ -520,7 +520,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.market_data_group.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.message_count = {}
@@ -548,7 +548,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.message_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.message_length = {}
@@ -576,7 +576,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.message_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.message_type = {}
@@ -623,7 +623,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.new_end_time = {}
@@ -662,7 +662,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.new_end_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book type the status applies to.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.order_book_type = {}
@@ -694,7 +694,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.order_book_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.order_id = {}
@@ -722,7 +722,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of the order.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.order_type = {}
@@ -754,7 +754,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.order_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Identity of trading participant that submitted the order.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.participant = {}
@@ -789,7 +789,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.participant.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Price: Price of the order that was deleted from the book.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.previous_price = {}
@@ -820,7 +820,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.previous_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Quantity: Quantity of the order that was deleted from the book.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.previous_quantity = {}
@@ -854,7 +854,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.previous_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order. Implied price if instrument trades in yield.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.price = {}
@@ -885,7 +885,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Band Tolerances: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.price_band_tolerances = {}
@@ -916,7 +916,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.price_band_tolerances.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_1 = {}
@@ -944,7 +944,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved field.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_10 = {}
@@ -972,7 +972,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_10.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_12 = {}
@@ -1000,7 +1000,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_12.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_4 = {}
@@ -1028,7 +1028,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_4.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_8 = {}
@@ -1056,7 +1056,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.reserved_8.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.second_reserved_1 = {}
@@ -1084,7 +1084,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.second_reserved_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.second_reserved_8 = {}
@@ -1112,7 +1112,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.second_reserved_8.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.security_exchange = {}
@@ -1147,7 +1147,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.security_exchange.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to. UVIN for the Non-XLON Instrument Universe,
 -- otherwise the XLON Instrument Universe segment code.
 
@@ -1183,7 +1183,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.segment.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.sequence_number = {}
@@ -1211,7 +1211,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason for the session change.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.session_change_reason = {}
@@ -1243,7 +1243,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.session_change_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order that was deleted.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.side = {}
@@ -1293,7 +1293,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Displayed Size of the order.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.size = {}
@@ -1327,7 +1327,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Venue from which market data is received for the instrument.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.source_venue = {}
@@ -1359,7 +1359,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.source_venue.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.static_circuit_breaker_tolerances = {}
@@ -1390,7 +1390,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.static_circuit_breaker_tolerances.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.third_reserved_8 = {}
@@ -1418,7 +1418,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.third_reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.tick_id = {}
@@ -1453,7 +1453,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.tick_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.timestamp = {}
@@ -1481,7 +1481,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current trading status of the instrument.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.trading_status = {}
@@ -1537,7 +1537,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.trading_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.venue_instrument_id = {}
@@ -1572,7 +1572,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.venue_instrument_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Publication: Identification of the regulatory regime under which the transaction was
 -- published. The value sent by the source venue is passed on.
 
@@ -1613,7 +1613,7 @@ end
 -- Dissect Lseg TradeEcho Level2Incremental Gtp 26.1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Si Quote Message: Publishing Systematic Internaliser (SI) Quotes
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.si_quote_message = {}
@@ -1711,7 +1711,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.si_quote_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct recipients to remove all quotes from the book for the
 -- specified instrument
 
@@ -1766,7 +1766,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.order_book_clear_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: Sent to instruct recipients to delete a quote
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.delete_order_message = {}
@@ -1840,7 +1840,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.delete_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate status of an instrument. Instrument status
 -- messages are disseminated prior to system event start of day message
 
@@ -1907,7 +1907,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.instrument_status_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order-book types that are allowed for the instrument
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.allowed_book_types = {}
@@ -1958,7 +1958,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.allowed_book_types.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Used to disseminate a limited set of data for all configured
 -- instrument types on the real-time channels
 
@@ -2109,7 +2109,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.instrument_directory_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Broadcast at the start and end of day on TRADEcho. Customers should
 -- consider the SI Quote book to be empty following receipt of this message; no explicit Order Book
 -- Clear or delete order messages will be sent
@@ -2161,7 +2161,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.system_event_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.payload = {}
@@ -2196,7 +2196,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Udp Message Header
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.message_header = {}
@@ -2242,7 +2242,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.message = {}
@@ -2314,7 +2314,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.unit_header = {}
@@ -2371,7 +2371,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.unit_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Udp Packet
 
 lseg_tradeecho_level2incremental_gtp_v26_1_2.packet = {}

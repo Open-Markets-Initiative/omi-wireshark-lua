@@ -382,7 +382,7 @@ end
 -- Qse QseCash MarketData Xdp 2.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Affecting State: Code indicating the event that caused a change in the instrument state
 
 qse_qsecash_marketdata_xdp_v2_6.action_affecting_state = {}
@@ -421,7 +421,7 @@ qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Type: This field identifies why the volume (size) at the (current order) price was
 -- modified
 
@@ -458,7 +458,7 @@ qse_qsecash_marketdata_xdp_v2_6.action_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Address Type: Indicates the users to whom the message is addressed
 
 qse_qsecash_marketdata_xdp_v2_6.address_type = {}
@@ -499,7 +499,7 @@ qse_qsecash_marketdata_xdp_v2_6.address_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price: Adjusted VWAP/Closing Price (To be calculated with the PriceScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price = {}
@@ -527,7 +527,7 @@ qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregated Volume: Total quantity at the price of the current order
 
 qse_qsecash_marketdata_xdp_v2_6.aggregated_volume = {}
@@ -555,7 +555,7 @@ qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo: Qatar Exchange only: Indicates which trading algorithm is used
 
 qse_qsecash_marketdata_xdp_v2_6.algo = {}
@@ -588,7 +588,7 @@ qse_qsecash_marketdata_xdp_v2_6.algo.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amount Traded: Total cumulated amount traded on the market since the beginning of the Trading day
 -- (To be calculated with the PriceScaleCode)
 
@@ -617,7 +617,7 @@ qse_qsecash_marketdata_xdp_v2_6.amount_traded.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Ask Price for Quote (To be calculated with the ScaleCode) Specific values: FF FF FF
 -- FE: Market Order or Market To Limit Order FF FF FF FD At Opening Order (NSC only)
 
@@ -646,7 +646,7 @@ qse_qsecash_marketdata_xdp_v2_6.ask_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Total number of shares requested in sell orders at the ask price
 
 qse_qsecash_marketdata_xdp_v2_6.ask_size = {}
@@ -674,7 +674,7 @@ qse_qsecash_marketdata_xdp_v2_6.ask_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auth Shares: Not used OfficialQuotationList 416 Gives the section, heading and sub-headings in
 -- which the security is in HeadingNumber 2 Binary Int
 
@@ -703,7 +703,7 @@ qse_qsecash_marketdata_xdp_v2_6.auth_shares.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bic Depositary: Identifies the depository organization for the shares of an instrument, or when
 -- the same organization manages several systems, this item identifies the relevant settlement
 -- system for settling trades on a given listed security
@@ -746,7 +746,7 @@ qse_qsecash_marketdata_xdp_v2_6.bic_depositary.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid Price for Quote (To be calculated with the ScaleCode) Specific values: FF FF FF
 -- FE: Market Order or Market To Limit Order FF FF FF FD At Opening Order (NSC only)
 
@@ -775,7 +775,7 @@ qse_qsecash_marketdata_xdp_v2_6.bid_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Total number of shares requested in buy orders at the bid price
 
 qse_qsecash_marketdata_xdp_v2_6.bid_size = {}
@@ -803,7 +803,7 @@ qse_qsecash_marketdata_xdp_v2_6.bid_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi: Classification code of a financial instrument defined by the ISO-10962 standard
 
 qse_qsecash_marketdata_xdp_v2_6.cfi = {}
@@ -844,7 +844,7 @@ qse_qsecash_marketdata_xdp_v2_6.cfi.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class State: For UTP traded instruments only
 
 qse_qsecash_marketdata_xdp_v2_6.class_state = {}
@@ -892,7 +892,7 @@ qse_qsecash_marketdata_xdp_v2_6.class_state.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Level: Reference daily settlement index level (To be calculated with the LevelScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.clearing_level = {}
@@ -920,7 +920,7 @@ qse_qsecash_marketdata_xdp_v2_6.clearing_level.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Time: Time of provisional daily settlement index level
 
 qse_qsecash_marketdata_xdp_v2_6.clearing_time = {}
@@ -972,7 +972,7 @@ qse_qsecash_marketdata_xdp_v2_6.clearing_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Current VWAP/Closing Price (To be calculated with the PriceScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.closing_price = {}
@@ -1000,7 +1000,7 @@ qse_qsecash_marketdata_xdp_v2_6.closing_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Rule: Indicate the Closing Price calculation rule, that can be: 1 - LTP (Last
 -- Traded Price) 2 - VWAP (Volume Weighted Average Price)
 
@@ -1029,7 +1029,7 @@ qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Reference Level: Reference closing index level (To be calculated with the LevelScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_level = {}
@@ -1057,7 +1057,7 @@ qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Reference Time: Time of provisional closing reference index level
 
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_time = {}
@@ -1109,7 +1109,7 @@ qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Type: Defines the type of collars: D Dynamic collars S Static thresholds
 
 qse_qsecash_marketdata_xdp_v2_6.collar_type = {}
@@ -1142,7 +1142,7 @@ qse_qsecash_marketdata_xdp_v2_6.collar_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Quantity: Cumulative number of shares traded on UTP/NSC since the start of the current
 -- trading session
 
@@ -1171,7 +1171,7 @@ qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Coef: Change ratio coefficient of currency applied to instrument: Used in conjunction
 -- with one of the change rate indicators in order to apply this coefficient to a currency among two
 -- available currencies defined for the instrument: - Trading currency - Currency code of strike
@@ -1204,7 +1204,7 @@ qse_qsecash_marketdata_xdp_v2_6.currency_coef.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Coef Scale Code: To be combined with CurrencyCoef
 
 qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code = {}
@@ -1232,7 +1232,7 @@ qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Of Last Trade: Date of the last trading day during which a trade was executed for the
 -- instrument
 
@@ -1273,7 +1273,7 @@ qse_qsecash_marketdata_xdp_v2_6.date_of_last_trade.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: Indicates delivery method, and a client uses it to determine whether a packet is
 -- ZliB compressed
 
@@ -1308,7 +1308,7 @@ qse_qsecash_marketdata_xdp_v2_6.delivery_flag.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depositary List: Identifies the possible main depository organizations (max 5) for the shares or
 -- bonds for an instrument
 
@@ -1364,7 +1364,7 @@ qse_qsecash_marketdata_xdp_v2_6.depositary_list.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- E Mail Msg Number: Helps in rebuilding a mail message that was sent in several messages
 
 qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number = {}
@@ -1392,7 +1392,7 @@ qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eod Time: Time of End of day inquiry / Late Monitoring
 
 qse_qsecash_marketdata_xdp_v2_6.eod_time = {}
@@ -1433,7 +1433,7 @@ qse_qsecash_marketdata_xdp_v2_6.eod_time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Date: Date of the last modification of the characteristics of the instrument except the
 -- following ones (which are modified every day): - Previous day’s adjusted closing price
 -- (LastAdjPrice) - Previous day capital traded (PrevDayCapitalTraded) - Number of shares for this
@@ -1478,7 +1478,7 @@ qse_qsecash_marketdata_xdp_v2_6.event_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Ascii Str 1: For future use
 
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1 = {}
@@ -1506,7 +1506,7 @@ qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Ascii Str 2: For future use
 
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2 = {}
@@ -1534,7 +1534,7 @@ qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Ascii Str 3: For future use
 
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3 = {}
@@ -1562,7 +1562,7 @@ qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Binary Int 1: For future use
 
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1 = {}
@@ -1590,7 +1590,7 @@ qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Binary Int 12: For future use
 
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12 = {}
@@ -1618,7 +1618,7 @@ qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Binary Int 2: For future use
 
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2 = {}
@@ -1646,7 +1646,7 @@ qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Market Code: Refer to appendix B
 
 qse_qsecash_marketdata_xdp_v2_6.financial_market_code = {}
@@ -1687,7 +1687,7 @@ qse_qsecash_marketdata_xdp_v2_6.financial_market_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Level: First index level broadcast (To be calculated with the LevelScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.first_level = {}
@@ -1715,7 +1715,7 @@ qse_qsecash_marketdata_xdp_v2_6.first_level.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Price: First traded price for the current trading day (To be calculated with the
 -- PriceScaleCode)
 
@@ -1744,7 +1744,7 @@ qse_qsecash_marketdata_xdp_v2_6.first_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Settlement Date: Represents the first possible settlement date for a given instrument with
 -- the instrument's depository
 
@@ -1795,7 +1795,7 @@ qse_qsecash_marketdata_xdp_v2_6.first_settlement_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Time: Time of provisional first index level
 
 qse_qsecash_marketdata_xdp_v2_6.first_time = {}
@@ -1847,7 +1847,7 @@ qse_qsecash_marketdata_xdp_v2_6.first_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fix Price Tick: Indicates the amount of the fixed tick size, if it has been defined at the
 -- instrument level
 
@@ -1876,7 +1876,7 @@ qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fix Price Tick Scale Code: To be combined with FixPriceTick
 
 qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code = {}
@@ -1904,7 +1904,7 @@ qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Forerunner Level: The percentage of variation of the last Forerunner level for the index that is
 -- the subject of this message, if any (To be calculated with the LevelScaleCode)
 
@@ -1933,7 +1933,7 @@ qse_qsecash_marketdata_xdp_v2_6.forerunner_level.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason: Indicates the origin of halting for an instrument
 
 qse_qsecash_marketdata_xdp_v2_6.halt_reason = {}
@@ -1968,7 +1968,7 @@ qse_qsecash_marketdata_xdp_v2_6.halt_reason.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heading Number: Gives the heading in which the security is in the Bulletin de la Cote Officielle.
 -- Used in Euronext only
 
@@ -1997,7 +1997,7 @@ qse_qsecash_marketdata_xdp_v2_6.heading_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Collar: Higher bound of the collar price range (To be calculated with the HighScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.high_collar = {}
@@ -2025,7 +2025,7 @@ qse_qsecash_marketdata_xdp_v2_6.high_collar.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Level: Highest index level (To be calculated with the LevelScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.high_level = {}
@@ -2053,7 +2053,7 @@ qse_qsecash_marketdata_xdp_v2_6.high_level.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Scale Code: To be combined with HighCollar
 
 qse_qsecash_marketdata_xdp_v2_6.high_scale_code = {}
@@ -2081,7 +2081,7 @@ qse_qsecash_marketdata_xdp_v2_6.high_scale_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Time: Time of provisional highest index level
 
 qse_qsecash_marketdata_xdp_v2_6.high_time = {}
@@ -2133,7 +2133,7 @@ qse_qsecash_marketdata_xdp_v2_6.high_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Price: Highest Price traded during the day(To be calculated with the PriceScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.highest_price = {}
@@ -2161,7 +2161,7 @@ qse_qsecash_marketdata_xdp_v2_6.highest_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Icb: Identifies for a listed instrument, the economic subsector of the issuing company in the ICB
 -- (Industry Classification Benchmark) classification
 
@@ -2203,7 +2203,7 @@ qse_qsecash_marketdata_xdp_v2_6.icb.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Im Price: Indicative Matching Price: Price at which transaction on a security would occur if
 -- Opening occurred at this moment (To be calculated with the PriceScaleCode)
 
@@ -2232,7 +2232,7 @@ qse_qsecash_marketdata_xdp_v2_6.im_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Im Volume: Indicative Matching Volume: Volume that would be exchanged if Auction occurred at this
 -- moment
 
@@ -2261,7 +2261,7 @@ qse_qsecash_marketdata_xdp_v2_6.im_volume.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Frequency: Frequency of index calculation: ‘C’ - Continuous calculation ‘D’ - Discontinuous
 -- calculation
 
@@ -2290,7 +2290,7 @@ qse_qsecash_marketdata_xdp_v2_6.index_frequency.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Level: The value of the last level for the index that is the subject of this message To be
 -- calculated with the LevelScaleCode)
 
@@ -2319,7 +2319,7 @@ qse_qsecash_marketdata_xdp_v2_6.index_level.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Level Code
 
 qse_qsecash_marketdata_xdp_v2_6.index_level_code = {}
@@ -2347,7 +2347,7 @@ qse_qsecash_marketdata_xdp_v2_6.index_level_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Set Of Var Price Tick: When the instrument's tick is defined via a Variable Tick Table: The
 -- key for the variable price tick table consists of two data items [the index for a set of variable
 -- price ticks, the lowest value in a range of prices]
@@ -2390,7 +2390,7 @@ qse_qsecash_marketdata_xdp_v2_6.index_set_of_var_price_tick.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicator: This field indicates the start of the Instrument characteristic flow
 
 qse_qsecash_marketdata_xdp_v2_6.indicator = {}
@@ -2418,7 +2418,7 @@ qse_qsecash_marketdata_xdp_v2_6.indicator.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Code: Not used
 
 qse_qsecash_marketdata_xdp_v2_6.industry_code = {}
@@ -2459,7 +2459,7 @@ qse_qsecash_marketdata_xdp_v2_6.industry_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Text: Not used
 
 qse_qsecash_marketdata_xdp_v2_6.industry_text = {}
@@ -2500,7 +2500,7 @@ qse_qsecash_marketdata_xdp_v2_6.industry_text.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instance Id: Indicates the number of instances for a given trading engine rebroadcasting
 -- orderbooks
 
@@ -2529,7 +2529,7 @@ qse_qsecash_marketdata_xdp_v2_6.instance_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Category: Indicates to which category, the security belongs
 
 qse_qsecash_marketdata_xdp_v2_6.instrument_category = {}
@@ -2565,7 +2565,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_category.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Code: Isin Code, International Securities Identification Number, according to the
 -- ISO-6166
 
@@ -2607,7 +2607,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Factor: Capitalization adjustment coefficient of an instrument in the index (To be
 -- calculated with the PriceScaleCode)
 
@@ -2636,7 +2636,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_factor.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Group Code: Instrument Group / Class Identification
 
 qse_qsecash_marketdata_xdp_v2_6.instrument_group_code = {}
@@ -2677,7 +2677,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_group_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Group State: For NSC traded instrument-groups only
 
 qse_qsecash_marketdata_xdp_v2_6.instrument_group_state = {}
@@ -2717,7 +2717,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id Of Component: Trading code (if any, else ISIN code) ID of index component
 
 qse_qsecash_marketdata_xdp_v2_6.instrument_id_of_component = {}
@@ -2758,7 +2758,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_id_of_component.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name
 
 qse_qsecash_marketdata_xdp_v2_6.instrument_name = {}
@@ -2799,7 +2799,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_name.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State: Indicates the state of the instrument
 
 qse_qsecash_marketdata_xdp_v2_6.instrument_state = {}
@@ -2834,7 +2834,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State Tcs: Indicates if trade declaration/reporting is authorized in TCS
 
 qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs = {}
@@ -2878,7 +2878,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Status: Indicates whether trading on an instrument is suspended, halted or
 -- resumed:
 
@@ -2921,7 +2921,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Valuation Price: Indicates whether the data item “last price” is a valuation price
 
 qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price = {}
@@ -2954,7 +2954,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Weight: Instrument's weight (in %) in previous day's reference capitalization of the
 -- index (To be calculated with the PriceScaleCode)
 
@@ -2983,7 +2983,7 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_weight.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuing Country Code: Country code of location for the corporate headquarters of the company that
 -- issued the instrument
 
@@ -3025,7 +3025,7 @@ qse_qsecash_marketdata_xdp_v2_6.issuing_country_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Adj Price: Last traded price of the previous trading day after application of the adjustment
 -- coefficient (To be calculated with the LastAdjPriceScaleCode)
 
@@ -3054,7 +3054,7 @@ qse_qsecash_marketdata_xdp_v2_6.last_adj_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Adj Price Scale Code: To be combined with LastAdjPrice
 
 qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code = {}
@@ -3082,7 +3082,7 @@ qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Most recent traded price for the current trading day (To be calculated with the
 -- PriceScaleCode)
 
@@ -3111,7 +3111,7 @@ qse_qsecash_marketdata_xdp_v2_6.last_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Contains the last cached PacketSeqNum that the Refresh is valid to
 
 qse_qsecash_marketdata_xdp_v2_6.last_seq_num = {}
@@ -3139,7 +3139,7 @@ qse_qsecash_marketdata_xdp_v2_6.last_seq_num.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Scale Code: To be combined with IndexLevel, ForerunnerLevel, SessionHigh, SessionLow
 
 qse_qsecash_marketdata_xdp_v2_6.level_scale_code = {}
@@ -3167,7 +3167,7 @@ qse_qsecash_marketdata_xdp_v2_6.level_scale_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Id: The LinkID identifies a unique transaction in the matching and allows you to correlate
 -- execution reports and quotes to the last sale
 
@@ -3196,7 +3196,7 @@ qse_qsecash_marketdata_xdp_v2_6.link_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidation Level: Reference at-expiration settlement index level (To be calculated with the
 -- LevelScaleCode)
 
@@ -3225,7 +3225,7 @@ qse_qsecash_marketdata_xdp_v2_6.liquidation_level.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidation Time: Time of provisional expiation settlement index level
 
 qse_qsecash_marketdata_xdp_v2_6.liquidation_time = {}
@@ -3277,7 +3277,7 @@ qse_qsecash_marketdata_xdp_v2_6.liquidation_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Local Name: Qatar Exchange only: Instrument name in local language (Arabic character set
 -- ISO-8859-6 for QE)
 
@@ -3319,7 +3319,7 @@ qse_qsecash_marketdata_xdp_v2_6.local_name.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Expressed in number of shares or in an amount or a volume of the capital, of the lot
 -- size
 
@@ -3348,7 +3348,7 @@ qse_qsecash_marketdata_xdp_v2_6.lot_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Scale Code: To be combined with LotSize
 
 qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code = {}
@@ -3376,7 +3376,7 @@ qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Collar: Lower bound of the collar price range (To be calculated with the LowScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.low_collar = {}
@@ -3404,7 +3404,7 @@ qse_qsecash_marketdata_xdp_v2_6.low_collar.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Level: Lowest index level (To be calculated with the LevelScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.low_level = {}
@@ -3432,7 +3432,7 @@ qse_qsecash_marketdata_xdp_v2_6.low_level.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Scale Code: To be combined with LowCollar
 
 qse_qsecash_marketdata_xdp_v2_6.low_scale_code = {}
@@ -3460,7 +3460,7 @@ qse_qsecash_marketdata_xdp_v2_6.low_scale_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Time: Time of provisional lowest index level
 
 qse_qsecash_marketdata_xdp_v2_6.low_time = {}
@@ -3512,7 +3512,7 @@ qse_qsecash_marketdata_xdp_v2_6.low_time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lowest Price: Lowest Price traded during the day(To be calculated with the PriceScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.lowest_price = {}
@@ -3540,7 +3540,7 @@ qse_qsecash_marketdata_xdp_v2_6.lowest_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Main Depositary: Identifies the default (or main) depository organisation of the instrument (for
 -- Euronext, between the possible 5 depositaries registered for Euronext markets) used by priority
 -- for the settlement (e.g.: multi-listed instruments which have several depositories)
@@ -3583,7 +3583,7 @@ qse_qsecash_marketdata_xdp_v2_6.main_depositary.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Feed Code: "Market data flow" to which the instrument belongs
 
 qse_qsecash_marketdata_xdp_v2_6.market_feed_code = {}
@@ -3624,7 +3624,7 @@ qse_qsecash_marketdata_xdp_v2_6.market_feed_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Indicator: Indicates the market regulations governing the market on which the security is
 -- traded
 
@@ -3659,7 +3659,7 @@ qse_qsecash_marketdata_xdp_v2_6.market_indicator.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment: Qatar Exchange only: Market segment
 
 qse_qsecash_marketdata_xdp_v2_6.market_segment = {}
@@ -3700,7 +3700,7 @@ qse_qsecash_marketdata_xdp_v2_6.market_segment.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Length of the message body, excluding the 2 byte MsgSize field
 
 qse_qsecash_marketdata_xdp_v2_6.message_size = {}
@@ -3728,7 +3728,7 @@ qse_qsecash_marketdata_xdp_v2_6.message_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 qse_qsecash_marketdata_xdp_v2_6.message_type = {}
@@ -3783,7 +3783,7 @@ qse_qsecash_marketdata_xdp_v2_6.message_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: Identifies the market to which an instrument y belongs by its MIC (Market Identification
 -- code), according to ISO 10383
 
@@ -3825,7 +3825,7 @@ qse_qsecash_marketdata_xdp_v2_6.mic.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic List: Identifies the markets on which a security is listed by its MIC (Market Identification
 -- Code)
 
@@ -3867,7 +3867,7 @@ qse_qsecash_marketdata_xdp_v2_6.mic_list.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mnemo: Mnemonic code of the instrument
 
 qse_qsecash_marketdata_xdp_v2_6.mnemo = {}
@@ -3908,7 +3908,7 @@ qse_qsecash_marketdata_xdp_v2_6.mnemo.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nb Trades: Number of Trades executed on the market since the beginning of the Trading Day
 
 qse_qsecash_marketdata_xdp_v2_6.nb_trades = {}
@@ -3936,7 +3936,7 @@ qse_qsecash_marketdata_xdp_v2_6.nb_trades.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nom Mkdt Price Scale Code: To be combined with NomMkdtPrice
 
 qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code = {}
@@ -3964,7 +3964,7 @@ qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nom Mkt Price: Amount of the nominal value of the security (To be calculated with the
 -- NomMktPriceScaleCode)
 
@@ -3993,7 +3993,7 @@ qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Securities Quoted: Number of instruments in the index that have actually traded (active
 -- instruments)
 
@@ -4022,7 +4022,7 @@ qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Ask Orders: Number of sell orders at the ask price
 
 qse_qsecash_marketdata_xdp_v2_6.number_ask_orders = {}
@@ -4050,7 +4050,7 @@ qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Bid Orders: Number of buy orders at the bid price
 
 qse_qsecash_marketdata_xdp_v2_6.number_bid_orders = {}
@@ -4078,7 +4078,7 @@ qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Instrument Circ: Number of shares issued/bonds outstanding after payments
 
 qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ = {}
@@ -4106,7 +4106,7 @@ qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msg Entries: The number of messages that are contained within the packet
 
 qse_qsecash_marketdata_xdp_v2_6.number_msg_entries = {}
@@ -4134,7 +4134,7 @@ qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Conponents: Total number of instruments in the index
 
 qse_qsecash_marketdata_xdp_v2_6.number_of_conponents = {}
@@ -4162,7 +4162,7 @@ qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Message: Helps in rebuilding a mail message that was sent in several transmission
 -- (between 1 to 20)
 
@@ -4191,7 +4191,7 @@ qse_qsecash_marketdata_xdp_v2_6.number_of_message.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Orders: Number of orders in the Book at the price of the current order
 
 qse_qsecash_marketdata_xdp_v2_6.number_orders = {}
@@ -4219,7 +4219,7 @@ qse_qsecash_marketdata_xdp_v2_6.number_orders.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Reference Level: Reference opening index level (To be calculated with the LevelScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_level = {}
@@ -4247,7 +4247,7 @@ qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Reference Time: Time of provisional opening reference index level
 
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_time = {}
@@ -4299,7 +4299,7 @@ qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Trade Indicator: If the trade took place during the opening auction or during the core
 -- session
 
@@ -4333,7 +4333,7 @@ qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Date: Date of order (YYYYMMDD)
 
 qse_qsecash_marketdata_xdp_v2_6.order_date = {}
@@ -4364,7 +4364,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Rejection: Indicates whether order entry is allowed or forbidden
 
 qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection = {}
@@ -4408,7 +4408,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Identifies the uniqueness of the order, when combined with OrderDate
 
 qse_qsecash_marketdata_xdp_v2_6.order_id = {}
@@ -4436,7 +4436,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Origin: QATAR EXCHANGE ONLY: Order Origin (so that the FIFO-Origin priority can be
 -- determined)
 
@@ -4465,7 +4465,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_origin.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Date: Date giving the priority of the order (YYYYMMDD)
 
 qse_qsecash_marketdata_xdp_v2_6.order_priority_date = {}
@@ -4493,7 +4493,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Micro Secs: Number of micro seconds in the current millisecond
 
 qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs = {}
@@ -4521,7 +4521,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Time: Time giving the priority of the order (HHMMSSsss)
 
 qse_qsecash_marketdata_xdp_v2_6.order_priority_time = {}
@@ -4554,7 +4554,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of Order
 
 qse_qsecash_marketdata_xdp_v2_6.order_type = {}
@@ -4589,7 +4589,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Id Number: This field refers to the initial TradeIDNumber of the trade concerned
 -- (as reported in a 220/240 message) in this cancellation message
 
@@ -4618,7 +4618,7 @@ qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet in bytes, including the 16 byte packet header
 
 qse_qsecash_marketdata_xdp_v2_6.packet_length = {}
@@ -4646,7 +4646,7 @@ qse_qsecash_marketdata_xdp_v2_6.packet_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
 -- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
 -- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
@@ -4677,7 +4677,7 @@ qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Identifier for the type of data contained in the packet. If all messages within a
 -- packet are of the same message type the packet type equals that message type, and if not it is
 -- set to the generic packet type of the feed
@@ -4716,7 +4716,7 @@ qse_qsecash_marketdata_xdp_v2_6.packet_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percent Variation Prev Clos: Percentage of variation for last index level vs. previous day's
 -- closing (To be calculated with the VariationScaleCode).
 
@@ -4745,7 +4745,7 @@ qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage Of Capitalization: Percentage of capitalization for the active instruments in the
 -- index (To be calculated with the PercentageScaleCode)
 
@@ -4774,7 +4774,7 @@ qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage Scale Code: To be combined with PercentageOfCapitalization
 
 qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code = {}
@@ -4802,7 +4802,7 @@ qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Period Indicator: Indicates for which day the characteristics of the instrument will be effective
 
 qse_qsecash_marketdata_xdp_v2_6.period_indicator = {}
@@ -4835,7 +4835,7 @@ qse_qsecash_marketdata_xdp_v2_6.period_indicator.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Period Side: This indicator indicates the side phase for an instrument being in a Bid only
 -- situation or Offer only situation
 
@@ -4880,7 +4880,7 @@ qse_qsecash_marketdata_xdp_v2_6.period_side.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Preliminary Opening Level: Preliminary Opening index level(To be calculated with the
 -- LevelScaleCode)
 
@@ -4909,7 +4909,7 @@ qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Preliminary Opening Time: Time of provisional opening index level
 
 qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time = {}
@@ -4961,7 +4961,7 @@ qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Day Capital Traded: Cumulative capital traded for all previous day trades on a security (To
 -- be calculated with the PrevDayCapitalTradedScaleCode)
 
@@ -4990,7 +4990,7 @@ qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Day Capital Traded Scale Code: To be combined with PrevDayCapitalTraded
 
 qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code = {}
@@ -5018,7 +5018,7 @@ qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Volume Traded: Number of shares traded on this security during trading day identified by
 -- 'DateOfLastTrade'
 
@@ -5047,7 +5047,7 @@ qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Close: Previous day's reference closing level for the index (To be calculated with the
 -- LevelScaleCode)
 
@@ -5076,7 +5076,7 @@ qse_qsecash_marketdata_xdp_v2_6.previous_close.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the trade (To be calculated with the PriceScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.price = {}
@@ -5104,7 +5104,7 @@ qse_qsecash_marketdata_xdp_v2_6.price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: To be combined with IMPrice
 
 qse_qsecash_marketdata_xdp_v2_6.price_scale_code = {}
@@ -5132,7 +5132,7 @@ qse_qsecash_marketdata_xdp_v2_6.price_scale_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Indicator: Urgency of the mail, valid values: ‘O’ - Urgent message
 
 qse_qsecash_marketdata_xdp_v2_6.priority_indicator = {}
@@ -5165,7 +5165,7 @@ qse_qsecash_marketdata_xdp_v2_6.priority_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prog Opening Time: Instrument opening time that has been programmed by the Cash Market Operations
 
 qse_qsecash_marketdata_xdp_v2_6.prog_opening_time = {}
@@ -5197,7 +5197,7 @@ qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qty Shares: Cumulated Quantity traded (number of shares) on the market since the beginning of the
 -- Trading Day
 
@@ -5226,7 +5226,7 @@ qse_qsecash_marketdata_xdp_v2_6.qty_shares.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Notation: Specifies the nature of the amount expression used for negotiating the
 -- instrument on the market
 
@@ -5268,7 +5268,7 @@ qse_qsecash_marketdata_xdp_v2_6.quantity_notation.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Liquidity provider presence indicator:
 
 qse_qsecash_marketdata_xdp_v2_6.quote_condition = {}
@@ -5313,7 +5313,7 @@ qse_qsecash_marketdata_xdp_v2_6.quote_condition.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Link Id: Identifies a unique quote that the Trade executed against
 
 qse_qsecash_marketdata_xdp_v2_6.quote_link_id = {}
@@ -5341,7 +5341,7 @@ qse_qsecash_marketdata_xdp_v2_6.quote_link_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Number: Indicates the level in the order book for the given aggregate quote, derived from
 -- it’s price value
 
@@ -5370,7 +5370,7 @@ qse_qsecash_marketdata_xdp_v2_6.quote_number.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rebroadcast Indicator: On occasion the 542 message carrying the closing level of the previous day
 -- is rebroadcast at the beginning of the trading day
 
@@ -5404,7 +5404,7 @@ qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Expiry Date: Represents the inclusive date until which a lending/borrowing contract can be
 -- traded
 
@@ -5446,7 +5446,7 @@ qse_qsecash_marketdata_xdp_v2_6.repo_expiry_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Indicator: Indicates whether the security listed underlies any loan contracts, meaning it
 -- has been admitted to the Deferred Settlement system and/or to the lending market
 
@@ -5483,7 +5483,7 @@ qse_qsecash_marketdata_xdp_v2_6.repo_indicator.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Indicator: Indicates the status of the retransmission for the instance of the
 -- trading engine: 'B' Beginning of the retransmission 'E' End of the retransmission
 
@@ -5512,7 +5512,7 @@ qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Section Number: Gives the section in which the security is in the Bulletin de la Cote Officielle.
 -- Used in Euronext only
 
@@ -5541,7 +5541,7 @@ qse_qsecash_marketdata_xdp_v2_6.section_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Timestamp in milliseconds indicating the packet broadcast time. The number represents
 -- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
 -- trait represents, so the field carries no epoch and a reader resolves the absolute time against
@@ -5572,7 +5572,7 @@ qse_qsecash_marketdata_xdp_v2_6.send_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Indicator: Indicate the "sending mode" that can be: 1 - Real Time 2 - Batch mode
 
 qse_qsecash_marketdata_xdp_v2_6.sending_indicator = {}
@@ -5600,7 +5600,7 @@ qse_qsecash_marketdata_xdp_v2_6.sending_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Current sequence number message
 
 qse_qsecash_marketdata_xdp_v2_6.sequence_number = {}
@@ -5628,7 +5628,7 @@ qse_qsecash_marketdata_xdp_v2_6.sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Id: Numeric value identifying the broadcast stream. Qatar Exchange production streams are
 -- 201 Equities All Data, 202 Equities Trades and Quotes, 204 Equities Orders, 207 Indices
 -- Composition and Values, 208 Off Exchange Trade Reporting Referential Data and 209 Off Exchange
@@ -5659,7 +5659,7 @@ qse_qsecash_marketdata_xdp_v2_6.service_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session High: Highest level of the day (To be calculated with the LevelScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.session_high = {}
@@ -5687,7 +5687,7 @@ qse_qsecash_marketdata_xdp_v2_6.session_high.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Low: Lowest level of the day (To be calculated with the LevelScaleCode)
 
 qse_qsecash_marketdata_xdp_v2_6.session_low = {}
@@ -5715,7 +5715,7 @@ qse_qsecash_marketdata_xdp_v2_6.session_low.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Type: Market Session
 
 qse_qsecash_marketdata_xdp_v2_6.session_type = {}
@@ -5749,7 +5749,7 @@ qse_qsecash_marketdata_xdp_v2_6.session_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Out: Not used
 
 qse_qsecash_marketdata_xdp_v2_6.shares_out = {}
@@ -5777,7 +5777,7 @@ qse_qsecash_marketdata_xdp_v2_6.shares_out.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the order
 
 qse_qsecash_marketdata_xdp_v2_6.side = {}
@@ -5820,7 +5820,7 @@ qse_qsecash_marketdata_xdp_v2_6.side.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Small Trade: Qatar Exchange only: Instrument trade amount under which a trade is considered as
 -- small
 
@@ -5849,7 +5849,7 @@ qse_qsecash_marketdata_xdp_v2_6.small_trade.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Small Trade Indicator: QATAR EXCHANGE ONLY: This field indicates if the trade is a small trade or
 -- not
 
@@ -5893,7 +5893,7 @@ qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Seq Num: This field specifies the sequence number assigned by the source system to this
 -- message
 
@@ -5922,7 +5922,7 @@ qse_qsecash_marketdata_xdp_v2_6.source_seq_num.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: This field specifies the message generation time
 
 qse_qsecash_marketdata_xdp_v2_6.source_time = {}
@@ -5974,7 +5974,7 @@ qse_qsecash_marketdata_xdp_v2_6.source_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Micro Secs: Number of micro seconds to be combined with SourceTime
 
 qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs = {}
@@ -6002,7 +6002,7 @@ qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date Halting: Date when suspension of trading started for an instrument
 
 qse_qsecash_marketdata_xdp_v2_6.start_date_halting = {}
@@ -6042,7 +6042,7 @@ qse_qsecash_marketdata_xdp_v2_6.start_date_halting.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time Halting: Time when suspension of trading started for an instrument
 
 qse_qsecash_marketdata_xdp_v2_6.start_time_halting = {}
@@ -6074,7 +6074,7 @@ qse_qsecash_marketdata_xdp_v2_6.start_time_halting.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Exchange Code: Indicates the Market Place
 
 qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code = {}
@@ -6102,7 +6102,7 @@ qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Currency: Code for the currency of the strike price applied for an instrument whose
 -- maturity is reached (ISO 4217-3A)
 
@@ -6144,7 +6144,7 @@ qse_qsecash_marketdata_xdp_v2_6.strike_currency.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Currency Indicator: Change rate indicator for currency of the strike price Indicates if
 -- the change rate will be applied to the currency defined for strike prices of the instrument
 
@@ -6173,7 +6173,7 @@ qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: The specified price of an option contract at which the contract may be exercised,
 -- whereby a call option buyer can buy the underlying or a put option buyer can sell the underlying
 
@@ -6202,7 +6202,7 @@ qse_qsecash_marketdata_xdp_v2_6.strike_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Scale Code: To be combined with StrikePrice
 
 qse_qsecash_marketdata_xdp_v2_6.strike_scale_code = {}
@@ -6230,7 +6230,7 @@ qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: UTP-MD proprietary identification of the instrument
 
 qse_qsecash_marketdata_xdp_v2_6.symbol_index = {}
@@ -6258,7 +6258,7 @@ qse_qsecash_marketdata_xdp_v2_6.symbol_index.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: The ID of the originating Exchange/System of the message
 
 qse_qsecash_marketdata_xdp_v2_6.system_id = {}
@@ -6286,7 +6286,7 @@ qse_qsecash_marketdata_xdp_v2_6.system_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tax Code: Tax deduction code to which the security belongs
 
 qse_qsecash_marketdata_xdp_v2_6.tax_code = {}
@@ -6320,7 +6320,7 @@ qse_qsecash_marketdata_xdp_v2_6.tax_code.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Text, line break (@), page break (#)
 
 qse_qsecash_marketdata_xdp_v2_6.text = {}
@@ -6361,7 +6361,7 @@ qse_qsecash_marketdata_xdp_v2_6.text.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Direction: Symbol of the variation of the price versus the previous (traded or reference)
 -- price, valid values: ‘+’ - positive ‘-‘ - negative ‘0’ - no variation or data field not
 -- significant Null - not significant
@@ -6407,7 +6407,7 @@ qse_qsecash_marketdata_xdp_v2_6.tick_direction.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Closing 1: Indicates the closing time of the Class / Instrument Group for the session nd
 
 qse_qsecash_marketdata_xdp_v2_6.time_closing_1 = {}
@@ -6448,7 +6448,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_closing_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Closing 2: Indicates, if applicable, the closing time of 2 auction rd
 
 qse_qsecash_marketdata_xdp_v2_6.time_closing_2 = {}
@@ -6489,7 +6489,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_closing_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Closing 3: Indicates, if applicable, the closing time of 3 auction
 
 qse_qsecash_marketdata_xdp_v2_6.time_closing_3 = {}
@@ -6530,7 +6530,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_closing_3.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Lag Euronext Utc: Used for Euronext/MiFID: Effective difference time between CET (Euronext
 -- time) and UTC
 
@@ -6572,7 +6572,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_lag_euronext_utc.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Lag Mi Fid Reg Utc: Used for Euronext/MiFID: Effective time difference between MiFID
 -- regulators and UTC
 
@@ -6614,7 +6614,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_lag_mi_fid_reg_utc.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Opening 1: Indicates the opening time of the Class / Instrument Group for the session
 
 qse_qsecash_marketdata_xdp_v2_6.time_opening_1 = {}
@@ -6655,7 +6655,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_opening_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Opening 2: Indicates, if applicable, the opening time of 2 auction nd
 
 qse_qsecash_marketdata_xdp_v2_6.time_opening_2 = {}
@@ -6696,7 +6696,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_opening_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Opening 3: Indicates, if applicable, the opening time of 3 auction rd
 
 qse_qsecash_marketdata_xdp_v2_6.time_opening_3 = {}
@@ -6737,7 +6737,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_opening_3.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Pre Opening 1: Indicates the pre-opening time of the Class / Instrument Group for the
 -- session
 
@@ -6779,7 +6779,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Pre Opening 2: Indicates, if applicable, the pre-opening time of 2 auction nd
 
 qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_2 = {}
@@ -6820,7 +6820,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Pre Opening 3: Indicates, if applicable, the pre-opening time of 3 auction rd
 
 qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_3 = {}
@@ -6861,7 +6861,7 @@ qse_qsecash_marketdata_xdp_v2_6.time_pre_opening_3.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Title: Title of the mail
 
 qse_qsecash_marketdata_xdp_v2_6.title = {}
@@ -6902,7 +6902,7 @@ qse_qsecash_marketdata_xdp_v2_6.title.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Cond 2: Sequencing related conditions, Last of a series of trades at the same price
 
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_2 = {}
@@ -6935,7 +6935,7 @@ qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Cond 3: Trade related conditions, Cross trade indicator
 
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_3 = {}
@@ -6969,7 +6969,7 @@ qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id Number: Unique numeric and increasing Identifier of the trade, set by the trading engine
 
 qse_qsecash_marketdata_xdp_v2_6.trade_id_number = {}
@@ -6997,7 +6997,7 @@ qse_qsecash_marketdata_xdp_v2_6.trade_id_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Origin: QATAR EXCHANGE ONLY: This field indicates the origin of the trade
 
 qse_qsecash_marketdata_xdp_v2_6.trade_origin = {}
@@ -7030,7 +7030,7 @@ qse_qsecash_marketdata_xdp_v2_6.trade_origin.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Code: Trading code of the instrument
 
 qse_qsecash_marketdata_xdp_v2_6.trading_code = {}
@@ -7071,7 +7071,7 @@ qse_qsecash_marketdata_xdp_v2_6.trading_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency: Code of the currency in which the instrument is traded
 
 qse_qsecash_marketdata_xdp_v2_6.trading_currency = {}
@@ -7112,7 +7112,7 @@ qse_qsecash_marketdata_xdp_v2_6.trading_currency.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency Indicator: Change rate indicator for currency of Instrument Traded Price:
 -- Indicates if the change rate will be applied to the currency defined for traded prices of the
 -- instrument
@@ -7142,7 +7142,7 @@ qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Engine Id: Code identifying the trading engine
 
 qse_qsecash_marketdata_xdp_v2_6.trading_engine_id = {}
@@ -7183,7 +7183,7 @@ qse_qsecash_marketdata_xdp_v2_6.trading_engine_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Ask Price
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price = {}
@@ -7217,7 +7217,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Bid Price
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price = {}
@@ -7251,7 +7251,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Corporate Event: Indicates the last type of corporate event that has occurred on an
 -- instrument, such as detachment of rights, or of coupons
 
@@ -7308,7 +7308,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_corporate_event.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Derivatives: Type of derivative instrument associated to the security
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives = {}
@@ -7343,7 +7343,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Instrument
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_instrument = {}
@@ -7371,7 +7371,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Last Price: Indicates the message trade type
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_last_price = {}
@@ -7404,7 +7404,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Level: ‘1’ - Price level ‘2’ - Gross profitability level ‘3’ - Net profitability level
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_level = {}
@@ -7432,7 +7432,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_level.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Market Admission: Indicates the type of market to which a security has been listed
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission = {}
@@ -7460,7 +7460,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Message: General contents of the message
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_message = {}
@@ -7494,7 +7494,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_message.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Price: Market- Code identifying the type of price that is updated
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_price = {}
@@ -7539,7 +7539,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Unit Exp: Unit in which the security is quoted
 
 qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp = {}
@@ -7575,7 +7575,7 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Repo Isin Code: Underlying security (security used in the loan quotation system) for
 -- loan contracts at given value on centralized lending market
 
@@ -7617,7 +7617,7 @@ qse_qsecash_marketdata_xdp_v2_6.underlying_repo_isin_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Wisin Code: Gives the trading code of the underlying listed security of a warrant
 
 qse_qsecash_marketdata_xdp_v2_6.underlying_wisin_code = {}
@@ -7658,7 +7658,7 @@ qse_qsecash_marketdata_xdp_v2_6.underlying_wisin_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Us Indicators: Not used
 
 qse_qsecash_marketdata_xdp_v2_6.us_indicators = {}
@@ -7699,7 +7699,7 @@ qse_qsecash_marketdata_xdp_v2_6.us_indicators.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation: Percentage variation of the last IMP against the previous day’s reference price for
 -- the stock concerned, ie the last known price can be the last adjusted closing price or the last
 -- price indication (if an indication was entered after the last traded price).(To be calculated
@@ -7730,7 +7730,7 @@ qse_qsecash_marketdata_xdp_v2_6.variation.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation From Previous Days Price: Percentage of variation for day's index / Previous day's
 -- reference (To be calculated with the VariationScaleCode)
 
@@ -7759,7 +7759,7 @@ qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation Last Price: Percentage variation of today’s price/last reference price(To be calculated
 -- with the VariationScaleCode)
 
@@ -7788,7 +7788,7 @@ qse_qsecash_marketdata_xdp_v2_6.variation_last_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation Scale Code: To be combined with Variation
 
 qse_qsecash_marketdata_xdp_v2_6.variation_scale_code = {}
@@ -7816,7 +7816,7 @@ qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Number of shares transacted in this trade
 
 qse_qsecash_marketdata_xdp_v2_6.volume = {}
@@ -7849,7 +7849,7 @@ end
 -- Dissect Qse QseCash MarketData Xdp 2.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Refresh Message: A refresh cycle ends with an End Refresh message on the multicast channels.
 
 qse_qsecash_marketdata_xdp_v2_6.end_refresh_message = {}
@@ -7891,7 +7891,7 @@ qse_qsecash_marketdata_xdp_v2_6.end_refresh_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Refresh Message: A refresh cycle begins with a Start Refresh message on the multicast
 -- channels.
 
@@ -7934,7 +7934,7 @@ qse_qsecash_marketdata_xdp_v2_6.start_refresh_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Composition Message: An Index Composition message transmits one instrument making up an
 -- index, its weight and its adjustment coefficient.
 
@@ -8025,7 +8025,7 @@ qse_qsecash_marketdata_xdp_v2_6.index_composition_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Summary Message: An Index Summary message gives the summary of an index for the trading
 -- day.
 
@@ -8168,7 +8168,7 @@ qse_qsecash_marketdata_xdp_v2_6.index_summary_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Real Time Index Message: A Real Time Index message carries the current level of an index.
 
 qse_qsecash_marketdata_xdp_v2_6.real_time_index_message = {}
@@ -8282,7 +8282,7 @@ qse_qsecash_marketdata_xdp_v2_6.real_time_index_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Retransmission Delimiter Message: An Orderbook Retransmission Delimiter message
 -- delimits the retransmission of a market sheet, so that the order book is cleaned before the
 -- orders that follow are applied.
@@ -8342,7 +8342,7 @@ qse_qsecash_marketdata_xdp_v2_6.orderbook_retransmission_delimiter_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Update Market Sheet Message: An Order Update message carries a single order of the market
 -- sheet, so that the order book of an instrument may be rebuilt and maintained.
 
@@ -8469,7 +8469,7 @@ qse_qsecash_marketdata_xdp_v2_6.order_update_market_sheet_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotes Message: A Quotes message carries the best limits of the order book for an instrument.
 
 qse_qsecash_marketdata_xdp_v2_6.quotes_message = {}
@@ -8583,7 +8583,7 @@ qse_qsecash_marketdata_xdp_v2_6.quotes_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap Closing Price Message: A VWAP - Closing Price message contains the real time Volume-Weighted
 -- Average Price for an instrument together with the current closing price. This message is used
 -- exclusively at Qatar Exchange.
@@ -8679,7 +8679,7 @@ qse_qsecash_marketdata_xdp_v2_6.vwap_closing_price_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: An Auction Summary message summarises the trades resulting from an
 -- auction.
 
@@ -8782,7 +8782,7 @@ qse_qsecash_marketdata_xdp_v2_6.auction_summary_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Update Message: A Price Update message updates the statistics of an instrument without
 -- carrying a new trade.
 
@@ -8877,7 +8877,7 @@ qse_qsecash_marketdata_xdp_v2_6.price_update_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Full Information Message: A Trade Full Information message carries a trade along with the
 -- cumulated statistics of the instrument for the trading day.
 
@@ -9008,7 +9008,7 @@ qse_qsecash_marketdata_xdp_v2_6.trade_full_information_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancellation Message: A Trade Cancellation message announces the cancellation of a trade
 -- previously published.
 
@@ -9079,7 +9079,7 @@ qse_qsecash_marketdata_xdp_v2_6.trade_cancellation_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Creation Message: A Trade Creation message announces a trade that has just been created in
 -- the trading engine.
 
@@ -9178,7 +9178,7 @@ qse_qsecash_marketdata_xdp_v2_6.trade_creation_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Referential Message: A Referential message carries the characteristics of an instrument,
 -- including its standard identifiers, trading parameters and reference prices.
 
@@ -9529,7 +9529,7 @@ qse_qsecash_marketdata_xdp_v2_6.referential_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Referential Message: An End Referential message marks the end of the broadcast of the
 -- reference data.
 
@@ -9580,7 +9580,7 @@ qse_qsecash_marketdata_xdp_v2_6.end_referential_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Referential Message: A Start Referential message marks the beginning of the broadcast of
 -- the reference data.
 
@@ -9631,7 +9631,7 @@ qse_qsecash_marketdata_xdp_v2_6.start_referential_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Market Activity Summary Message: A Global Market Activity Summary message provides an
 -- overall summary of the global market activity. This message is used only at Qatar Exchange.
 
@@ -9710,7 +9710,7 @@ qse_qsecash_marketdata_xdp_v2_6.global_market_activity_summary_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Timetable Message: A Session Timetable message gives the timetable of the trading session
 -- for a group of instruments.
 
@@ -9821,7 +9821,7 @@ qse_qsecash_marketdata_xdp_v2_6.session_timetable_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collars Message: A Collars message gives the upper and lower price thresholds beyond which an
 -- instrument is reserved.
 
@@ -9908,7 +9908,7 @@ qse_qsecash_marketdata_xdp_v2_6.collars_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Matching Price Message: An Indicative Matching Price message gives the price at which
 -- the instrument would open, were the opening to occur at this moment.
 
@@ -9987,7 +9987,7 @@ qse_qsecash_marketdata_xdp_v2_6.indicative_matching_price_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mail Message: A Mail message carries a free text notice broadcast to market participants.
 
 qse_qsecash_marketdata_xdp_v2_6.mail_message = {}
@@ -10093,7 +10093,7 @@ qse_qsecash_marketdata_xdp_v2_6.mail_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class State Change Message: A Class State Change message announces a change in the trading market
 -- phase of a class or instrument group, which instruments belonging to it inherit.
 
@@ -10172,7 +10172,7 @@ qse_qsecash_marketdata_xdp_v2_6.class_state_change_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock State Change Message: A Stock State Change message is generated by the trading engines to
 -- announce a change in the state of an instrument.
 
@@ -10287,7 +10287,7 @@ qse_qsecash_marketdata_xdp_v2_6.stock_state_change_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 qse_qsecash_marketdata_xdp_v2_6.payload = {}
@@ -10330,7 +10330,7 @@ qse_qsecash_marketdata_xdp_v2_6.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 qse_qsecash_marketdata_xdp_v2_6.message_header = {}
@@ -10376,7 +10376,7 @@ qse_qsecash_marketdata_xdp_v2_6.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 qse_qsecash_marketdata_xdp_v2_6.message = {}
@@ -10442,7 +10442,7 @@ qse_qsecash_marketdata_xdp_v2_6.message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
 
 qse_qsecash_marketdata_xdp_v2_6.message_buffer = {}
@@ -10523,7 +10523,7 @@ qse_qsecash_marketdata_xdp_v2_6.message_buffer.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: All messages contain a common packet header, so that a client implements line
 -- level protocol processing once and then develops parsing algorithms only for its choice of
 -- message
@@ -10591,7 +10591,7 @@ qse_qsecash_marketdata_xdp_v2_6.packet_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Qse Xdp Udp Packet
 
 qse_qsecash_marketdata_xdp_v2_6.packet = {}

@@ -538,7 +538,7 @@ end
 -- Cme Globex Mdp3 Sbe 1.11 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Access Key Id: Contains the AccessKeyID assigned to this session on this port
 
 cme_globex_mdp3_sbe_v1_11.access_key_id = {}
@@ -579,7 +579,7 @@ cme_globex_mdp3_sbe_v1_11.access_key_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Indicator: Aggressor Indicator 1=Aggressor Order 0=Passive Order
 
 cme_globex_mdp3_sbe_v1_11.aggressor_indicator = {}
@@ -617,7 +617,7 @@ cme_globex_mdp3_sbe_v1_11.aggressor_indicator.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side: Indicates which side is the aggressor or if there is no aggressor
 
 cme_globex_mdp3_sbe_v1_11.aggressor_side = {}
@@ -658,7 +658,7 @@ cme_globex_mdp3_sbe_v1_11.aggressor_side.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Id: The channel ID as defined in the XML Configuration file
 
 cme_globex_mdp3_sbe_v1_11.appl_id = {}
@@ -686,7 +686,7 @@ cme_globex_mdp3_sbe_v1_11.appl_id.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset: Product Code within Security Group specified
 
 cme_globex_mdp3_sbe_v1_11.asset = {}
@@ -727,7 +727,7 @@ cme_globex_mdp3_sbe_v1_11.asset.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 cme_globex_mdp3_sbe_v1_11.block_length = {}
@@ -755,7 +755,7 @@ cme_globex_mdp3_sbe_v1_11.block_length.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code: ISO standard instrument categorization code
 
 cme_globex_mdp3_sbe_v1_11.cfi_code = {}
@@ -796,7 +796,7 @@ cme_globex_mdp3_sbe_v1_11.cfi_code.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cleared Volume: The total cleared volume of instrument traded during the prior trading session.
 
 cme_globex_mdp3_sbe_v1_11.cleared_volume = {}
@@ -829,7 +829,7 @@ cme_globex_mdp3_sbe_v1_11.cleared_volume.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collateral Market Price: Market price of the collateral, either from external market sources or a
 -- result of trading activity on the platform. Clean price
 
@@ -864,7 +864,7 @@ cme_globex_mdp3_sbe_v1_11.collateral_market_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: Number of deliverable units per instrument, e.g., peak days in maturity
 -- month or number of calendar days in maturity month
 
@@ -898,7 +898,7 @@ cme_globex_mdp3_sbe_v1_11.contract_multiplier.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier Unit: Indicates the type of multiplier being applied to the product.
 -- Optionally used in combination with tag 231-ContractMultiplier
 
@@ -932,7 +932,7 @@ cme_globex_mdp3_sbe_v1_11.contract_multiplier_unit.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Of Issue: Country of Origin, ISO alpha-2 country code
 
 cme_globex_mdp3_sbe_v1_11.country_of_issue = {}
@@ -973,7 +973,7 @@ cme_globex_mdp3_sbe_v1_11.country_of_issue.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Day Count: The day count convention used in interest calculations for a bond or an
 -- interest bearing security
 
@@ -1015,7 +1015,7 @@ cme_globex_mdp3_sbe_v1_11.coupon_day_count.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Frequency Period: Time unit multiplier for the frequency of the bond's coupon payment
 
 cme_globex_mdp3_sbe_v1_11.coupon_frequency_period = {}
@@ -1048,7 +1048,7 @@ cme_globex_mdp3_sbe_v1_11.coupon_frequency_period.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Frequency Unit: Time unit associated with the frequency of the bond's coupon payment
 
 cme_globex_mdp3_sbe_v1_11.coupon_frequency_unit = {}
@@ -1089,7 +1089,7 @@ cme_globex_mdp3_sbe_v1_11.coupon_frequency_unit.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: The rate of interest that, when multiplied by the principal, par value, or face
 -- value of a bond, provides the currency amount of the periodic interest payment
 
@@ -1134,7 +1134,7 @@ cme_globex_mdp3_sbe_v1_11.coupon_rate.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Identifies currency used for price
 
 cme_globex_mdp3_sbe_v1_11.currency = {}
@@ -1175,7 +1175,7 @@ cme_globex_mdp3_sbe_v1_11.currency.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Chunk: Chunk sequence
 
 cme_globex_mdp3_sbe_v1_11.current_chunk = {}
@@ -1203,7 +1203,7 @@ cme_globex_mdp3_sbe_v1_11.current_chunk.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dated Date
 
 cme_globex_mdp3_sbe_v1_11.dated_date = {}
@@ -1236,7 +1236,7 @@ cme_globex_mdp3_sbe_v1_11.dated_date.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: DD
 
 cme_globex_mdp3_sbe_v1_11.day = {}
@@ -1269,7 +1269,7 @@ cme_globex_mdp3_sbe_v1_11.day.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decay Quantity: Indicates the quantity that a contract will decay daily by once the decay start
 -- date is reached
 
@@ -1303,7 +1303,7 @@ cme_globex_mdp3_sbe_v1_11.decay_quantity.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decay Start Date: Indicates the date at which a decaying contract will begin to decay
 
 cme_globex_mdp3_sbe_v1_11.decay_start_date = {}
@@ -1336,7 +1336,7 @@ cme_globex_mdp3_sbe_v1_11.decay_start_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dirty Price
 
 cme_globex_mdp3_sbe_v1_11.dirty_price = {}
@@ -1370,7 +1370,7 @@ cme_globex_mdp3_sbe_v1_11.dirty_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Factor: Contains the multiplier to convert the CME Globex display price to the
 -- conventional price
 
@@ -1405,7 +1405,7 @@ cme_globex_mdp3_sbe_v1_11.display_factor.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type
 
 cme_globex_mdp3_sbe_v1_11.encoding_type = {}
@@ -1437,7 +1437,7 @@ cme_globex_mdp3_sbe_v1_11.encoding_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Date: End date of a financing deal, i.e. the date the seller reimburses the buyer and takes
 -- back control of the collateral
 
@@ -1471,7 +1471,7 @@ cme_globex_mdp3_sbe_v1_11.end_date.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Codes: Error code for reject reason
 
 cme_globex_mdp3_sbe_v1_11.error_codes = {}
@@ -1506,7 +1506,7 @@ cme_globex_mdp3_sbe_v1_11.error_codes.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time: Date and Time of instument Activation or Expiration event sent as number of
 -- nanoseconds since Unix epoch
 
@@ -1535,7 +1535,7 @@ cme_globex_mdp3_sbe_v1_11.event_time.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type: Code to represent the type of event
 
 cme_globex_mdp3_sbe_v1_11.event_type = {}
@@ -1568,7 +1568,7 @@ cme_globex_mdp3_sbe_v1_11.event_type.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Instrument Full Name: Long name of the instrument
 
 cme_globex_mdp3_sbe_v1_11.financial_instrument_full_name = {}
@@ -1609,7 +1609,7 @@ cme_globex_mdp3_sbe_v1_11.financial_instrument_full_name.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: Firm ID
 
 cme_globex_mdp3_sbe_v1_11.firm = {}
@@ -1650,7 +1650,7 @@ cme_globex_mdp3_sbe_v1_11.firm.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flow Schedule Type: The schedule according to which the electricity is delivered in a physical
 -- contract, or priced in a financial contract. Specifies whether the contract is defined according
 -- to the Easter Peak, Eastern Off-Peak, Western Peak or Western Off-Peak.
@@ -1685,7 +1685,7 @@ cme_globex_mdp3_sbe_v1_11.flow_schedule_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason: Identifies the reason for the status change
 
 cme_globex_mdp3_sbe_v1_11.halt_reason = {}
@@ -1723,7 +1723,7 @@ cme_globex_mdp3_sbe_v1_11.halt_reason.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int: Heartbeat interval (seconds)
 
 cme_globex_mdp3_sbe_v1_11.heart_bt_int = {}
@@ -1751,7 +1751,7 @@ cme_globex_mdp3_sbe_v1_11.heart_bt_int.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Price: Upper price threshold for the instrument
 
 cme_globex_mdp3_sbe_v1_11.high_limit_price = {}
@@ -1795,7 +1795,7 @@ cme_globex_mdp3_sbe_v1_11.high_limit_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hmac Signature: Contains the HMAC signature
 
 cme_globex_mdp3_sbe_v1_11.hmac_signature = {}
@@ -1836,7 +1836,7 @@ cme_globex_mdp3_sbe_v1_11.hmac_signature.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Guid: External unique instrument ID
 
 cme_globex_mdp3_sbe_v1_11.instrument_guid = {}
@@ -1869,7 +1869,7 @@ cme_globex_mdp3_sbe_v1_11.instrument_guid.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date
 
 cme_globex_mdp3_sbe_v1_11.issue_date = {}
@@ -1902,7 +1902,7 @@ cme_globex_mdp3_sbe_v1_11.issue_date.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer: Name of security issuer or the Legal Entity Identifier (LEI - the International ISO
 -- standard 17442)
 
@@ -1944,7 +1944,7 @@ cme_globex_mdp3_sbe_v1_11.issuer.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Processed: Sequence number of the last Incremental feed packet processed. This
 -- value is used to synchronize the snapshot loop with the real-time feed
 
@@ -1973,7 +1973,7 @@ cme_globex_mdp3_sbe_v1_11.last_msg_seq_num_processed.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Quantity bought or sold on this last fill
 
 cme_globex_mdp3_sbe_v1_11.last_qty = {}
@@ -2001,7 +2001,7 @@ cme_globex_mdp3_sbe_v1_11.last_qty.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Time: UTC Date and time of last Security Definition add, update or delete on a given
 -- Market Data channel
 
@@ -2030,7 +2030,7 @@ cme_globex_mdp3_sbe_v1_11.last_update_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Option Delta: Delta used to calculate the quantity of futures used to cover the option or
 -- option strategy
 
@@ -2075,7 +2075,7 @@ cme_globex_mdp3_sbe_v1_11.leg_option_delta.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price: Price for the future leg of a UDS Covered instrument
 
 cme_globex_mdp3_sbe_v1_11.leg_price = {}
@@ -2119,7 +2119,7 @@ cme_globex_mdp3_sbe_v1_11.leg_price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: Leg ratio of quantity for this individual leg relative to the entire multi-leg
 -- instrument
 
@@ -2148,7 +2148,7 @@ cme_globex_mdp3_sbe_v1_11.leg_ratio_qty.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id
 
 cme_globex_mdp3_sbe_v1_11.leg_security_id = {}
@@ -2176,7 +2176,7 @@ cme_globex_mdp3_sbe_v1_11.leg_security_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 cme_globex_mdp3_sbe_v1_11.leg_side = {}
@@ -2209,7 +2209,7 @@ cme_globex_mdp3_sbe_v1_11.leg_side.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free format text string. May include logout confirmation or reason for logout
 
 cme_globex_mdp3_sbe_v1_11.logout_text = {}
@@ -2250,7 +2250,7 @@ cme_globex_mdp3_sbe_v1_11.logout_text.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type: This tag is required to interpret the value in tag 1231-MinLotSize
 
 cme_globex_mdp3_sbe_v1_11.lot_type = {}
@@ -2278,7 +2278,7 @@ cme_globex_mdp3_sbe_v1_11.lot_type.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Price: Lower price threshold for the instrument
 
 cme_globex_mdp3_sbe_v1_11.low_limit_price = {}
@@ -2322,7 +2322,7 @@ cme_globex_mdp3_sbe_v1_11.low_limit_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Main Fraction: Price Denominator of Main Fraction
 
 cme_globex_mdp3_sbe_v1_11.main_fraction = {}
@@ -2355,7 +2355,7 @@ cme_globex_mdp3_sbe_v1_11.main_fraction.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Depth: Book depth
 
 cme_globex_mdp3_sbe_v1_11.market_depth = {}
@@ -2383,7 +2383,7 @@ cme_globex_mdp3_sbe_v1_11.market_depth.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Identifies the market segment, populated for all CME Globex instruments
 
 cme_globex_mdp3_sbe_v1_11.market_segment_id = {}
@@ -2411,7 +2411,7 @@ cme_globex_mdp3_sbe_v1_11.market_segment_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Set: Market Set defines the bilateral relationship and Self Match Prevention configuration
 -- for eligible markets
 
@@ -2453,7 +2453,7 @@ cme_globex_mdp3_sbe_v1_11.market_set.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Algorithm: Matching algorithm
 
 cme_globex_mdp3_sbe_v1_11.match_algorithm = {}
@@ -2491,7 +2491,7 @@ cme_globex_mdp3_sbe_v1_11.match_algorithm.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 cme_globex_mdp3_sbe_v1_11.maturity_date = {}
@@ -2524,7 +2524,7 @@ cme_globex_mdp3_sbe_v1_11.maturity_date.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max No Of Substitutions: Max number of substitutions allowed. The value of 0 indicates that
 -- substitutions are not allowed
 
@@ -2553,7 +2553,7 @@ cme_globex_mdp3_sbe_v1_11.max_no_of_substitutions.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price Variation: Differential value for price banding
 
 cme_globex_mdp3_sbe_v1_11.max_price_variation = {}
@@ -2597,7 +2597,7 @@ cme_globex_mdp3_sbe_v1_11.max_price_variation.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Trade Vol: The maximum trading volume for a security
 
 cme_globex_mdp3_sbe_v1_11.max_trade_vol = {}
@@ -2625,7 +2625,7 @@ cme_globex_mdp3_sbe_v1_11.max_trade_vol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Display Qty: Visible order qty
 
 cme_globex_mdp3_sbe_v1_11.md_display_qty = {}
@@ -2653,7 +2653,7 @@ cme_globex_mdp3_sbe_v1_11.md_display_qty.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Display Qty Optional: Visible qty of order
 
 cme_globex_mdp3_sbe_v1_11.md_display_qty_optional = {}
@@ -2686,7 +2686,7 @@ cme_globex_mdp3_sbe_v1_11.md_display_qty_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Ex: Trade price
 
 cme_globex_mdp3_sbe_v1_11.md_entry_px_ex = {}
@@ -2720,7 +2720,7 @@ cme_globex_mdp3_sbe_v1_11.md_entry_px_ex.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Optional Ex: Workup price
 
 cme_globex_mdp3_sbe_v1_11.md_entry_px_optional_ex = {}
@@ -2764,7 +2764,7 @@ cme_globex_mdp3_sbe_v1_11.md_entry_px_optional_ex.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size Short: Cumulative traded volume
 
 cme_globex_mdp3_sbe_v1_11.md_entry_size_short = {}
@@ -2792,7 +2792,7 @@ cme_globex_mdp3_sbe_v1_11.md_entry_size_short.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size Short Optional: Market Data entry size
 
 cme_globex_mdp3_sbe_v1_11.md_entry_size_short_optional = {}
@@ -2825,7 +2825,7 @@ cme_globex_mdp3_sbe_v1_11.md_entry_size_short_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Market Data entry type
 
 cme_globex_mdp3_sbe_v1_11.md_entry_type = {}
@@ -2918,7 +2918,7 @@ cme_globex_mdp3_sbe_v1_11.md_entry_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type Book: Market Data entry type
 
 cme_globex_mdp3_sbe_v1_11.md_entry_type_book = {}
@@ -2972,7 +2972,7 @@ cme_globex_mdp3_sbe_v1_11.md_entry_type_book.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type Daily Statistics: Market Data entry type
 
 cme_globex_mdp3_sbe_v1_11.md_entry_type_daily_statistics = {}
@@ -3023,7 +3023,7 @@ cme_globex_mdp3_sbe_v1_11.md_entry_type_daily_statistics.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type Statistics: Market Data entry type
 
 cme_globex_mdp3_sbe_v1_11.md_entry_type_statistics = {}
@@ -3080,7 +3080,7 @@ cme_globex_mdp3_sbe_v1_11.md_entry_type_statistics.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Feed Type: Describes a class of service for a given data feed. GBX- Real Book, GBI-Implied
 -- Book
 
@@ -3122,7 +3122,7 @@ cme_globex_mdp3_sbe_v1_11.md_feed_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Order Priority: Order priority for execution on the order book
 
 cme_globex_mdp3_sbe_v1_11.md_order_priority = {}
@@ -3150,7 +3150,7 @@ cme_globex_mdp3_sbe_v1_11.md_order_priority.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Order Priority Optional: Order priority for execution on the order book
 
 cme_globex_mdp3_sbe_v1_11.md_order_priority_optional = {}
@@ -3183,7 +3183,7 @@ cme_globex_mdp3_sbe_v1_11.md_order_priority_optional.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Price Level: Aggregate book level
 
 cme_globex_mdp3_sbe_v1_11.md_price_level = {}
@@ -3211,7 +3211,7 @@ cme_globex_mdp3_sbe_v1_11.md_price_level.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Price Level Optional: Aggregate book position
 
 cme_globex_mdp3_sbe_v1_11.md_price_level_optional = {}
@@ -3244,7 +3244,7 @@ cme_globex_mdp3_sbe_v1_11.md_price_level_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Id: Unique identifier for Market Data Request. Must be unique per session so it can be
 -- referenced in Request Ack or Request Reject responses from the exchange
 
@@ -3273,7 +3273,7 @@ cme_globex_mdp3_sbe_v1_11.md_req_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Id Optional: Unique identifier for Market Data Request
 
 cme_globex_mdp3_sbe_v1_11.md_req_id_optional = {}
@@ -3306,7 +3306,7 @@ cme_globex_mdp3_sbe_v1_11.md_req_id_optional.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Id Status: Status of the request acknowledgement
 
 cme_globex_mdp3_sbe_v1_11.md_req_id_status = {}
@@ -3339,7 +3339,7 @@ cme_globex_mdp3_sbe_v1_11.md_req_id_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Rej Reason: Market Data Request Reject reason code
 
 cme_globex_mdp3_sbe_v1_11.md_req_rej_reason = {}
@@ -3374,7 +3374,7 @@ cme_globex_mdp3_sbe_v1_11.md_req_rej_reason.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Security Trading Status: Identifies the current trading state of the instrument
 
 cme_globex_mdp3_sbe_v1_11.md_security_trading_status = {}
@@ -3445,7 +3445,7 @@ cme_globex_mdp3_sbe_v1_11.md_security_trading_status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Stream Id: Source of the Clean Price
 
 cme_globex_mdp3_sbe_v1_11.md_stream_id = {}
@@ -3489,7 +3489,7 @@ cme_globex_mdp3_sbe_v1_11.md_stream_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Trade Entry Id: Market Data Trade entry ID
 
 cme_globex_mdp3_sbe_v1_11.md_trade_entry_id = {}
@@ -3522,7 +3522,7 @@ cme_globex_mdp3_sbe_v1_11.md_trade_entry_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action: Market Data update action
 
 cme_globex_mdp3_sbe_v1_11.md_update_action = {}
@@ -3559,7 +3559,7 @@ cme_globex_mdp3_sbe_v1_11.md_update_action.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: Packet Sequence Number
 
 cme_globex_mdp3_sbe_v1_11.message_sequence_number = {}
@@ -3587,7 +3587,7 @@ cme_globex_mdp3_sbe_v1_11.message_sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size
 
 cme_globex_mdp3_sbe_v1_11.message_size = {}
@@ -3615,7 +3615,7 @@ cme_globex_mdp3_sbe_v1_11.message_size.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Cab Price: Defines cabinet price for outright options products
 
 cme_globex_mdp3_sbe_v1_11.min_cab_price = {}
@@ -3659,7 +3659,7 @@ cme_globex_mdp3_sbe_v1_11.min_cab_price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Lot Size: Minimum quantity accepted for order entry. If tag 1093-LotType=4, this value is the
 -- minimum quantity for order entry expressed in the applicable units, specified in tag
 -- 996-UnitOfMeasure, e.g. megawatts
@@ -3705,7 +3705,7 @@ cme_globex_mdp3_sbe_v1_11.min_lot_size.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Amount: Monetary value equivalent to the minimum price fluctuation
 
 cme_globex_mdp3_sbe_v1_11.min_price_increment_amount = {}
@@ -3749,7 +3749,7 @@ cme_globex_mdp3_sbe_v1_11.min_price_increment_amount.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Ex: Minimum constant tick for the instrument, sent only if instrument is
 -- non-VTT (Variable Tick table) eligible
 
@@ -3784,7 +3784,7 @@ cme_globex_mdp3_sbe_v1_11.min_price_increment_ex.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Optional Ex: Minimum constant tick for the instrument
 
 cme_globex_mdp3_sbe_v1_11.min_price_increment_optional_ex = {}
@@ -3828,7 +3828,7 @@ cme_globex_mdp3_sbe_v1_11.min_price_increment_optional_ex.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Trade Vol: The minimum trading volume for a security
 
 cme_globex_mdp3_sbe_v1_11.min_trade_vol = {}
@@ -3856,7 +3856,7 @@ cme_globex_mdp3_sbe_v1_11.min_trade_vol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Money Or Par: Money or Par indicates if the GC is filled by par amount or by money amount
 
 cme_globex_mdp3_sbe_v1_11.money_or_par = {}
@@ -3894,7 +3894,7 @@ cme_globex_mdp3_sbe_v1_11.money_or_par.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: MM
 
 cme_globex_mdp3_sbe_v1_11.month = {}
@@ -3927,7 +3927,7 @@ cme_globex_mdp3_sbe_v1_11.month.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Chunks: Total number of packets that constitutes a single instrument order book
 
 cme_globex_mdp3_sbe_v1_11.no_chunks = {}
@@ -3955,7 +3955,7 @@ cme_globex_mdp3_sbe_v1_11.no_chunks.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 cme_globex_mdp3_sbe_v1_11.num_in_group = {}
@@ -3983,7 +3983,7 @@ cme_globex_mdp3_sbe_v1_11.num_in_group.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: The total number of real orders per instrument that participated in a match
 -- step within a match event
 
@@ -4012,7 +4012,7 @@ cme_globex_mdp3_sbe_v1_11.number_of_orders.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders Optional: In Book entry - aggregate number of orders at given price level
 
 cme_globex_mdp3_sbe_v1_11.number_of_orders_optional = {}
@@ -4045,7 +4045,7 @@ cme_globex_mdp3_sbe_v1_11.number_of_orders_optional.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Settl Flag: Flag describing IOP and Open Price entries
 
 cme_globex_mdp3_sbe_v1_11.open_close_settl_flag = {}
@@ -4095,7 +4095,7 @@ cme_globex_mdp3_sbe_v1_11.open_close_settl_flag.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Qty: The total open interest for the market at the close of the prior trading
 -- session.
 
@@ -4129,7 +4129,7 @@ cme_globex_mdp3_sbe_v1_11.open_interest_qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique Order ID
 
 cme_globex_mdp3_sbe_v1_11.order_id = {}
@@ -4157,7 +4157,7 @@ cme_globex_mdp3_sbe_v1_11.order_id.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Optional: Order ID
 
 cme_globex_mdp3_sbe_v1_11.order_id_optional = {}
@@ -4190,7 +4190,7 @@ cme_globex_mdp3_sbe_v1_11.order_id_optional.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Quantity requested
 
 cme_globex_mdp3_sbe_v1_11.order_qty = {}
@@ -4223,7 +4223,7 @@ cme_globex_mdp3_sbe_v1_11.order_qty.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Update Action: Order book update action to be applied to the order referenced by OrderID
 
 cme_globex_mdp3_sbe_v1_11.order_update_action = {}
@@ -4257,7 +4257,7 @@ cme_globex_mdp3_sbe_v1_11.order_update_action.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Contract Size: Fixed contract value assigned to each product
 
 cme_globex_mdp3_sbe_v1_11.original_contract_size = {}
@@ -4290,7 +4290,7 @@ cme_globex_mdp3_sbe_v1_11.original_contract_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number
 
 cme_globex_mdp3_sbe_v1_11.packet_sequence_number = {}
@@ -4318,7 +4318,7 @@ cme_globex_mdp3_sbe_v1_11.packet_sequence_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 1: 1 bytes padding
 
 cme_globex_mdp3_sbe_v1_11.padding_1 = {}
@@ -4346,7 +4346,7 @@ cme_globex_mdp3_sbe_v1_11.padding_1.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 2: 2 bytes padding
 
 cme_globex_mdp3_sbe_v1_11.padding_2 = {}
@@ -4374,7 +4374,7 @@ cme_globex_mdp3_sbe_v1_11.padding_2.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 3: 3 bytes padding
 
 cme_globex_mdp3_sbe_v1_11.padding_3 = {}
@@ -4402,7 +4402,7 @@ cme_globex_mdp3_sbe_v1_11.padding_3.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 4: 4 bytes padding
 
 cme_globex_mdp3_sbe_v1_11.padding_4 = {}
@@ -4430,7 +4430,7 @@ cme_globex_mdp3_sbe_v1_11.padding_4.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 5: 5 bytes padding
 
 cme_globex_mdp3_sbe_v1_11.padding_5 = {}
@@ -4458,7 +4458,7 @@ cme_globex_mdp3_sbe_v1_11.padding_5.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 6: 6 bytes padding
 
 cme_globex_mdp3_sbe_v1_11.padding_6 = {}
@@ -4486,7 +4486,7 @@ cme_globex_mdp3_sbe_v1_11.padding_6.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 7: 7 bytes padding
 
 cme_globex_mdp3_sbe_v1_11.padding_7 = {}
@@ -4514,7 +4514,7 @@ cme_globex_mdp3_sbe_v1_11.padding_7.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Par Value
 
 cme_globex_mdp3_sbe_v1_11.par_value = {}
@@ -4558,7 +4558,7 @@ cme_globex_mdp3_sbe_v1_11.par_value.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role Clearing Org: Clearing organization
 
 cme_globex_mdp3_sbe_v1_11.party_role_clearing_org = {}
@@ -4599,7 +4599,7 @@ cme_globex_mdp3_sbe_v1_11.party_role_clearing_org.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Display Format: Number of decimals in fractional display price
 
 cme_globex_mdp3_sbe_v1_11.price_display_format = {}
@@ -4632,7 +4632,7 @@ cme_globex_mdp3_sbe_v1_11.price_display_format.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Quote Method: Price quotation method
 
 cme_globex_mdp3_sbe_v1_11.price_quote_method = {}
@@ -4673,7 +4673,7 @@ cme_globex_mdp3_sbe_v1_11.price_quote_method.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Ratio: Used for price calculation in spread and leg pricing
 
 cme_globex_mdp3_sbe_v1_11.price_ratio = {}
@@ -4717,7 +4717,7 @@ cme_globex_mdp3_sbe_v1_11.price_ratio.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Indicates whether an option instrument is a put or call
 
 cme_globex_mdp3_sbe_v1_11.put_or_call = {}
@@ -4750,7 +4750,7 @@ cme_globex_mdp3_sbe_v1_11.put_or_call.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id: Quote Request ID defined by the exchange
 
 cme_globex_mdp3_sbe_v1_11.quote_req_id = {}
@@ -4791,7 +4791,7 @@ cme_globex_mdp3_sbe_v1_11.quote_req_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Type: Type of quote requested
 
 cme_globex_mdp3_sbe_v1_11.quote_type = {}
@@ -4819,7 +4819,7 @@ cme_globex_mdp3_sbe_v1_11.quote_type.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reject reason details
 
 cme_globex_mdp3_sbe_v1_11.reason = {}
@@ -4860,7 +4860,7 @@ cme_globex_mdp3_sbe_v1_11.reason.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Id: Reference to corresponding Price and Security ID, sequence of MD entry in the
 -- message
 
@@ -4894,7 +4894,7 @@ cme_globex_mdp3_sbe_v1_11.reference_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Instrument Guid
 
 cme_globex_mdp3_sbe_v1_11.related_instrument_guid = {}
@@ -4927,7 +4927,7 @@ cme_globex_mdp3_sbe_v1_11.related_instrument_guid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Security Id
 
 cme_globex_mdp3_sbe_v1_11.related_security_id = {}
@@ -4955,7 +4955,7 @@ cme_globex_mdp3_sbe_v1_11.related_security_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Symbol: Related instrument Symbol
 
 cme_globex_mdp3_sbe_v1_11.related_symbol = {}
@@ -4996,7 +4996,7 @@ cme_globex_mdp3_sbe_v1_11.related_symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Sub Type: Repo Sub Security Type
 
 cme_globex_mdp3_sbe_v1_11.repo_sub_type = {}
@@ -5030,7 +5030,7 @@ cme_globex_mdp3_sbe_v1_11.repo_sub_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Timestamp: Time of request, recommended to use timestamp as number of nanoseconds since
 -- Unix epoch
 
@@ -5059,7 +5059,7 @@ cme_globex_mdp3_sbe_v1_11.request_timestamp.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Set: Risk Set identifies the list of instruments sharing credit limits set up
 
 cme_globex_mdp3_sbe_v1_11.risk_set = {}
@@ -5100,7 +5100,7 @@ cme_globex_mdp3_sbe_v1_11.risk_set.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Seq: Sequence number of the last Market Data entry processed for the instrument
 
 cme_globex_mdp3_sbe_v1_11.rpt_seq = {}
@@ -5128,7 +5128,7 @@ cme_globex_mdp3_sbe_v1_11.rpt_seq.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id
 
 cme_globex_mdp3_sbe_v1_11.schema_id = {}
@@ -5161,7 +5161,7 @@ cme_globex_mdp3_sbe_v1_11.schema_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secret Key Secure Id Expiration: This indicates in how many days the HMAC secret key will expire
 
 cme_globex_mdp3_sbe_v1_11.secret_key_secure_id_expiration = {}
@@ -5194,7 +5194,7 @@ cme_globex_mdp3_sbe_v1_11.secret_key_secure_id_expiration.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id: Expanded instrument description. Will contain either ISIN or CUSIP
 
 cme_globex_mdp3_sbe_v1_11.security_alt_id = {}
@@ -5235,7 +5235,7 @@ cme_globex_mdp3_sbe_v1_11.security_alt_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id Source: Identifies class or source of the SecurityAltID (455) value
 
 cme_globex_mdp3_sbe_v1_11.security_alt_id_source = {}
@@ -5273,7 +5273,7 @@ cme_globex_mdp3_sbe_v1_11.security_alt_id_source.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Exchange used to identify a security
 
 cme_globex_mdp3_sbe_v1_11.security_exchange = {}
@@ -5314,7 +5314,7 @@ cme_globex_mdp3_sbe_v1_11.security_exchange.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group
 
 cme_globex_mdp3_sbe_v1_11.security_group = {}
@@ -5355,7 +5355,7 @@ cme_globex_mdp3_sbe_v1_11.security_group.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 cme_globex_mdp3_sbe_v1_11.security_id = {}
@@ -5383,7 +5383,7 @@ cme_globex_mdp3_sbe_v1_11.security_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Optional: If this tag is present, 35=f message is sent for the instrument
 
 cme_globex_mdp3_sbe_v1_11.security_id_optional = {}
@@ -5416,7 +5416,7 @@ cme_globex_mdp3_sbe_v1_11.security_id_optional.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type: Strategy type
 
 cme_globex_mdp3_sbe_v1_11.security_sub_type = {}
@@ -5457,7 +5457,7 @@ cme_globex_mdp3_sbe_v1_11.security_sub_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Event: Identifies an additional event or a rule related to the status
 
 cme_globex_mdp3_sbe_v1_11.security_trading_event = {}
@@ -5494,7 +5494,7 @@ cme_globex_mdp3_sbe_v1_11.security_trading_event.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status: Identifies the trading status applicable to the instrument or Security
 -- Group
 
@@ -5566,7 +5566,7 @@ cme_globex_mdp3_sbe_v1_11.security_trading_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 cme_globex_mdp3_sbe_v1_11.security_type = {}
@@ -5607,7 +5607,7 @@ cme_globex_mdp3_sbe_v1_11.security_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Update Action: Last Security update action on Incremental feed, 'D' or 'M' is used when
 -- a mid-week deletion or modification (i.e. extension) occurs
 
@@ -5656,7 +5656,7 @@ cme_globex_mdp3_sbe_v1_11.security_update_action.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Packet Sending Time
 
 cme_globex_mdp3_sbe_v1_11.sending_time = {}
@@ -5684,7 +5684,7 @@ cme_globex_mdp3_sbe_v1_11.sending_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Session ID
 
 cme_globex_mdp3_sbe_v1_11.session = {}
@@ -5725,7 +5725,7 @@ cme_globex_mdp3_sbe_v1_11.session.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Text: Reject reason details
 
 cme_globex_mdp3_sbe_v1_11.session_text = {}
@@ -5766,7 +5766,7 @@ cme_globex_mdp3_sbe_v1_11.session_text.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Currency: Identifies currency used for settlement, if different from trading currency
 
 cme_globex_mdp3_sbe_v1_11.settl_currency = {}
@@ -5807,7 +5807,7 @@ cme_globex_mdp3_sbe_v1_11.settl_currency.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of order
 
 cme_globex_mdp3_sbe_v1_11.side = {}
@@ -5840,7 +5840,7 @@ cme_globex_mdp3_sbe_v1_11.side.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: Side requested
 
 cme_globex_mdp3_sbe_v1_11.side_optional = {}
@@ -5873,7 +5873,7 @@ cme_globex_mdp3_sbe_v1_11.side_optional.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date: Start date of a financing deal, i.e. the date the buyer pays the seller cash and
 -- takes control of the collateral
 
@@ -5907,7 +5907,7 @@ cme_globex_mdp3_sbe_v1_11.start_date.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Currency: Currency in which the StrikePrice is denominated
 
 cme_globex_mdp3_sbe_v1_11.strike_currency = {}
@@ -5948,7 +5948,7 @@ cme_globex_mdp3_sbe_v1_11.strike_currency.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price for an option instrument
 
 cme_globex_mdp3_sbe_v1_11.strike_price = {}
@@ -5992,7 +5992,7 @@ cme_globex_mdp3_sbe_v1_11.strike_price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Fraction: Price Denominator of Sub Fraction
 
 cme_globex_mdp3_sbe_v1_11.sub_fraction = {}
@@ -6025,7 +6025,7 @@ cme_globex_mdp3_sbe_v1_11.sub_fraction.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Req Type: Subscription Request Type indicates to the type of response expected
 
 cme_globex_mdp3_sbe_v1_11.subscription_req_type = {}
@@ -6059,7 +6059,7 @@ cme_globex_mdp3_sbe_v1_11.subscription_req_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument Name or Symbol
 
 cme_globex_mdp3_sbe_v1_11.symbol = {}
@@ -6100,7 +6100,7 @@ cme_globex_mdp3_sbe_v1_11.symbol.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Sending Time: Packet Sending Time, nanoseconds since the Unix epoch
 
 cme_globex_mdp3_sbe_v1_11.tcp_sending_time = {}
@@ -6128,7 +6128,7 @@ cme_globex_mdp3_sbe_v1_11.tcp_sending_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 cme_globex_mdp3_sbe_v1_11.template_id = {}
@@ -6193,7 +6193,7 @@ cme_globex_mdp3_sbe_v1_11.template_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Term Code: Full Repo Term Code
 
 cme_globex_mdp3_sbe_v1_11.term_code = {}
@@ -6234,7 +6234,7 @@ cme_globex_mdp3_sbe_v1_11.term_code.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Termination Type: For Repos the timing or method for terminating the agreement. Term code
 
 cme_globex_mdp3_sbe_v1_11.termination_type = {}
@@ -6275,7 +6275,7 @@ cme_globex_mdp3_sbe_v1_11.termination_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Rule: VTT code referencing variable tick table
 
 cme_globex_mdp3_sbe_v1_11.tick_rule = {}
@@ -6308,7 +6308,7 @@ cme_globex_mdp3_sbe_v1_11.tick_rule.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Reports: Total number of messages replayed in the loop
 
 cme_globex_mdp3_sbe_v1_11.tot_num_reports = {}
@@ -6336,7 +6336,7 @@ cme_globex_mdp3_sbe_v1_11.tot_num_reports.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Reports Optional: Total number of instruments in the Replay loop. Used on Replay Feed
 -- only
 
@@ -6370,7 +6370,7 @@ cme_globex_mdp3_sbe_v1_11.tot_num_reports_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Trade Session Date
 
 cme_globex_mdp3_sbe_v1_11.trade_date = {}
@@ -6403,7 +6403,7 @@ cme_globex_mdp3_sbe_v1_11.trade_date.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Link Id: Contains the workup ID; unique per instrument per day
 
 cme_globex_mdp3_sbe_v1_11.trade_link_id = {}
@@ -6431,7 +6431,7 @@ cme_globex_mdp3_sbe_v1_11.trade_link_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradeable Size: Tradeable qty
 
 cme_globex_mdp3_sbe_v1_11.tradeable_size = {}
@@ -6464,7 +6464,7 @@ cme_globex_mdp3_sbe_v1_11.tradeable_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Reference Date: Indicates session date corresponding to the settlement price in tag
 -- 1150-TradingReferencePrice
 
@@ -6498,7 +6498,7 @@ cme_globex_mdp3_sbe_v1_11.trading_reference_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Reference Price: Reference price for prelisted instruments or the last calculated
 -- Settlement whether it be Theoretical, Preliminary or a Final Settle of the session.
 
@@ -6543,7 +6543,7 @@ cme_globex_mdp3_sbe_v1_11.trading_reference_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Start of event processing time in number of nanoseconds since Unix epoch
 
 cme_globex_mdp3_sbe_v1_11.transact_time = {}
@@ -6571,7 +6571,7 @@ cme_globex_mdp3_sbe_v1_11.transact_time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Country Of Issue: Underlying Security's CountryOfIssue. See CountryOfIssue (470) field
 -- for description
 
@@ -6613,7 +6613,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_country_of_issue.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Financial Instrument Full Name: Long Name of the Underlying Instrument. For the
 -- instruments listed on Globex this value will be the same as of that contained in Security
 -- Definition Tag 2714-FinancialInstrumentFullName
@@ -6656,7 +6656,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_financial_instrument_full_name.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Instrument Guid: Underlying Instrument GUID. Collateral security identifier in REF
 -- Data API services
 
@@ -6685,7 +6685,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_instrument_guid.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Instrument Guid Optional: Underlying GUID. For Repo specials populated with individual
 -- instrument GUID of the underlying security
 
@@ -6719,7 +6719,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_instrument_guid_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Issuer: Underlying Security's Issuer. See Tag 106-Issuer field for description
 
 cme_globex_mdp3_sbe_v1_11.underlying_issuer = {}
@@ -6760,7 +6760,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_issuer.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Maturity Date: Underlying Security's Maturity Date. Will be populated with Maturity
 -- Date of the underlying security instrument for Repo Specials only
 
@@ -6794,7 +6794,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_maturity_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Max Life Time: Max life time of the underlying instruments qualifying for the GC
 -- basket in number of year. Will contain null value for Repo specials
 
@@ -6828,7 +6828,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_max_life_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Min Days To Maturity: Minimum days to maturity remaining of the underlying instruments
 -- to qualify for GC basket. Will contain null value for Repo specials
 
@@ -6862,7 +6862,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_min_days_to_maturity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Product: Product complex
 
 cme_globex_mdp3_sbe_v1_11.underlying_product = {}
@@ -6890,7 +6890,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_product.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Product Optional: Product complex
 
 cme_globex_mdp3_sbe_v1_11.underlying_product_optional = {}
@@ -6923,7 +6923,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_product_optional.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Alt Id: Underlying Alternate Security identifier value as qualified by Tag
 -- 305-UnderlyingSecuityAltIDSource (e.g. CUSIP, ISIN, etc). For Repo special will contain
 -- underlying CUSIP or ISIN. For GC Repo may contain a synthetic CUSIP or ISIN representing a basket
@@ -6966,7 +6966,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_security_alt_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Alt Id Source: Identifies class or source of the UnderlyingSecurityAltID
 -- (458) value
 
@@ -7005,7 +7005,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_security_alt_id_source.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Id: Unique Instrument ID as qualified by the exchange per tag
 -- 305-UnderlyingSecurityIDSource
 
@@ -7034,7 +7034,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_security_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Id Optional: Underlying Security ID as qualified by tag
 -- 305-UnderlyingSecurityIDSource. Provided only if the underlying is a Globex listed instrument,
 -- this value will be the same as that contained in Security Definition Tag 48-SecurityID.
@@ -7069,7 +7069,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_security_id_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Type
 
 cme_globex_mdp3_sbe_v1_11.underlying_security_type = {}
@@ -7110,7 +7110,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_security_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Instrument Symbol (Contract Name)
 
 cme_globex_mdp3_sbe_v1_11.underlying_symbol = {}
@@ -7151,7 +7151,7 @@ cme_globex_mdp3_sbe_v1_11.underlying_symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure: Unit of measure for the products' original contract size. This will be populated
 -- for all products listed on CME Globex
 
@@ -7193,7 +7193,7 @@ cme_globex_mdp3_sbe_v1_11.unit_of_measure.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Qty: This field contains the contract size for each instrument. Used in
 -- combination with tag 996-UnitofMeasure
 
@@ -7238,7 +7238,7 @@ cme_globex_mdp3_sbe_v1_11.unit_of_measure_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Defined Instrument: User-defined instruments flag
 
 cme_globex_mdp3_sbe_v1_11.user_defined_instrument = {}
@@ -7276,7 +7276,7 @@ cme_globex_mdp3_sbe_v1_11.user_defined_instrument.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uuid: Session Identifier defined as type long uInt64, recommended to use timestamp as number of
 -- microseconds since Unix epoch
 
@@ -7305,7 +7305,7 @@ cme_globex_mdp3_sbe_v1_11.uuid.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version
 
 cme_globex_mdp3_sbe_v1_11.version = {}
@@ -7340,7 +7340,7 @@ cme_globex_mdp3_sbe_v1_11.version.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Week: WW
 
 cme_globex_mdp3_sbe_v1_11.week = {}
@@ -7373,7 +7373,7 @@ cme_globex_mdp3_sbe_v1_11.week.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Workup Trading Status: Identifies the trading status applicable to the instrument
 
 cme_globex_mdp3_sbe_v1_11.workup_trading_status = {}
@@ -7408,7 +7408,7 @@ cme_globex_mdp3_sbe_v1_11.workup_trading_status.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: YYYY
 
 cme_globex_mdp3_sbe_v1_11.year = {}
@@ -7446,7 +7446,7 @@ end
 -- Dissect Cme Globex Mdp3 Sbe 1.11
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Reject
 
 cme_globex_mdp3_sbe_v1_11.request_reject = {}
@@ -7496,7 +7496,7 @@ cme_globex_mdp3_sbe_v1_11.request_reject.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack Related Symbol Group: Number of securities acknowledged
 
 cme_globex_mdp3_sbe_v1_11.request_ack_related_symbol_group = {}
@@ -7544,7 +7544,7 @@ cme_globex_mdp3_sbe_v1_11.request_ack_related_symbol_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size: Repeating group dimensions
 
 cme_globex_mdp3_sbe_v1_11.group_size = {}
@@ -7590,7 +7590,7 @@ cme_globex_mdp3_sbe_v1_11.group_size.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack Related Symbol Groups: NoRelatedSym Block
 
 cme_globex_mdp3_sbe_v1_11.request_ack_related_symbol_groups = {}
@@ -7649,7 +7649,7 @@ cme_globex_mdp3_sbe_v1_11.request_ack_related_symbol_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack Security Group: Number of SecurityGroups acknowledged
 
 cme_globex_mdp3_sbe_v1_11.request_ack_security_group = {}
@@ -7697,7 +7697,7 @@ cme_globex_mdp3_sbe_v1_11.request_ack_security_group.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack Security Groups: NoSecurityGroups Block
 
 cme_globex_mdp3_sbe_v1_11.request_ack_security_groups = {}
@@ -7756,7 +7756,7 @@ cme_globex_mdp3_sbe_v1_11.request_ack_security_groups.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack
 
 cme_globex_mdp3_sbe_v1_11.request_ack = {}
@@ -7823,7 +7823,7 @@ cme_globex_mdp3_sbe_v1_11.request_ack.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Terminate
 
 cme_globex_mdp3_sbe_v1_11.terminate = {}
@@ -7885,7 +7885,7 @@ cme_globex_mdp3_sbe_v1_11.terminate.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Response
 
 cme_globex_mdp3_sbe_v1_11.negotiation_response = {}
@@ -7943,7 +7943,7 @@ cme_globex_mdp3_sbe_v1_11.negotiation_response.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Reject
 
 cme_globex_mdp3_sbe_v1_11.negotiation_reject = {}
@@ -8005,7 +8005,7 @@ cme_globex_mdp3_sbe_v1_11.negotiation_reject.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collateral Market Value Group: Number of data blocks listed in the Incremental message
 
 cme_globex_mdp3_sbe_v1_11.collateral_market_value_group = {}
@@ -8081,7 +8081,7 @@ cme_globex_mdp3_sbe_v1_11.collateral_market_value_group.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collateral Market Value Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.collateral_market_value_groups = {}
@@ -8140,7 +8140,7 @@ cme_globex_mdp3_sbe_v1_11.collateral_market_value_groups.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Event Indicator: MatchEventIndicator bit set
 
 cme_globex_mdp3_sbe_v1_11.match_event_indicator = {}
@@ -8230,7 +8230,7 @@ cme_globex_mdp3_sbe_v1_11.match_event_indicator.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collateral Market Value
 
 cme_globex_mdp3_sbe_v1_11.collateral_market_value = {}
@@ -8296,7 +8296,7 @@ cme_globex_mdp3_sbe_v1_11.collateral_market_value.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Price Type: SettlPriceType bit set
 
 cme_globex_mdp3_sbe_v1_11.settl_price_type = {}
@@ -8372,7 +8372,7 @@ cme_globex_mdp3_sbe_v1_11.settl_price_type.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Tcp Group: Number of data blocks listed in the Incremental message
 
 cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_tcp_group = {}
@@ -8452,7 +8452,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_tcp_group.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Tcp Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_tcp_groups = {}
@@ -8511,7 +8511,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_tcp_groups.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Tcp
 
 cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_tcp = {}
@@ -8588,7 +8588,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_tcp.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Workup Group: Number of OrderID entries
 
 cme_globex_mdp3_sbe_v1_11.security_status_workup_group = {}
@@ -8644,7 +8644,7 @@ cme_globex_mdp3_sbe_v1_11.security_status_workup_group.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Workup Groups: NoOrderIDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.security_status_workup_groups = {}
@@ -8703,7 +8703,7 @@ cme_globex_mdp3_sbe_v1_11.security_status_workup_groups.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Workup
 
 cme_globex_mdp3_sbe_v1_11.security_status_workup = {}
@@ -8795,7 +8795,7 @@ cme_globex_mdp3_sbe_v1_11.security_status_workup.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Refresh Top Orders Group: Number of data blocks following
 
 cme_globex_mdp3_sbe_v1_11.snapshot_refresh_top_orders_group = {}
@@ -8859,7 +8859,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_refresh_top_orders_group.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Refresh Top Orders Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.snapshot_refresh_top_orders_groups = {}
@@ -8918,7 +8918,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_refresh_top_orders_groups.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Refresh Top Orders
 
 cme_globex_mdp3_sbe_v1_11.snapshot_refresh_top_orders = {}
@@ -8980,7 +8980,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_refresh_top_orders.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Related Instruments Group: Number of related instruments group
 
 cme_globex_mdp3_sbe_v1_11.repo_related_instruments_group = {}
@@ -9036,7 +9036,7 @@ cme_globex_mdp3_sbe_v1_11.repo_related_instruments_group.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Related Instruments Groups: NoRelatedInstruments Block
 
 cme_globex_mdp3_sbe_v1_11.repo_related_instruments_groups = {}
@@ -9095,7 +9095,7 @@ cme_globex_mdp3_sbe_v1_11.repo_related_instruments_groups.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Underlyings Group: Number of underlying entries
 
 cme_globex_mdp3_sbe_v1_11.repo_underlyings_group = {}
@@ -9187,7 +9187,7 @@ cme_globex_mdp3_sbe_v1_11.repo_underlyings_group.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Underlyings Groups: NoUnderlyings Block
 
 cme_globex_mdp3_sbe_v1_11.repo_underlyings_groups = {}
@@ -9246,7 +9246,7 @@ cme_globex_mdp3_sbe_v1_11.repo_underlyings_groups.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type Rules Group: Number of entries
 
 cme_globex_mdp3_sbe_v1_11.lot_type_rules_group = {}
@@ -9298,7 +9298,7 @@ cme_globex_mdp3_sbe_v1_11.lot_type_rules_group.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type Rules Groups: NoLotTypeRules Block
 
 cme_globex_mdp3_sbe_v1_11.lot_type_rules_groups = {}
@@ -9357,7 +9357,7 @@ cme_globex_mdp3_sbe_v1_11.lot_type_rules_groups.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Attrib Value: InstAttribValue bit set
 
 cme_globex_mdp3_sbe_v1_11.inst_attrib_value = {}
@@ -9566,7 +9566,7 @@ cme_globex_mdp3_sbe_v1_11.inst_attrib_value.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Attrib Group: Number of repeating InstrAttribType entries
 
 cme_globex_mdp3_sbe_v1_11.inst_attrib_group = {}
@@ -9614,7 +9614,7 @@ cme_globex_mdp3_sbe_v1_11.inst_attrib_group.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Attrib Groups: NoInstAttrib Block
 
 cme_globex_mdp3_sbe_v1_11.inst_attrib_groups = {}
@@ -9673,7 +9673,7 @@ cme_globex_mdp3_sbe_v1_11.inst_attrib_groups.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Types Group: Number of repeating FeedType entries
 
 cme_globex_mdp3_sbe_v1_11.feed_types_group = {}
@@ -9725,7 +9725,7 @@ cme_globex_mdp3_sbe_v1_11.feed_types_group.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Types Groups: NoMDFeedTypes Block
 
 cme_globex_mdp3_sbe_v1_11.feed_types_groups = {}
@@ -9784,7 +9784,7 @@ cme_globex_mdp3_sbe_v1_11.feed_types_groups.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Events Group: Number of repeating EventType entries
 
 cme_globex_mdp3_sbe_v1_11.events_group = {}
@@ -9836,7 +9836,7 @@ cme_globex_mdp3_sbe_v1_11.events_group.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Events Groups: NoEvents Block
 
 cme_globex_mdp3_sbe_v1_11.events_groups = {}
@@ -9895,7 +9895,7 @@ cme_globex_mdp3_sbe_v1_11.events_groups.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Definition Repo
 
 cme_globex_mdp3_sbe_v1_11.md_instrument_definition_repo = {}
@@ -10182,7 +10182,7 @@ cme_globex_mdp3_sbe_v1_11.md_instrument_definition_repo.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Definition Fixed Income
 
 cme_globex_mdp3_sbe_v1_11.md_instrument_definition_fixed_income = {}
@@ -10504,7 +10504,7 @@ cme_globex_mdp3_sbe_v1_11.md_instrument_definition_fixed_income.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs Group: Number of Leg entries
 
 cme_globex_mdp3_sbe_v1_11.legs_group = {}
@@ -10568,7 +10568,7 @@ cme_globex_mdp3_sbe_v1_11.legs_group.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs Groups: NoLegs Block
 
 cme_globex_mdp3_sbe_v1_11.legs_groups = {}
@@ -10627,7 +10627,7 @@ cme_globex_mdp3_sbe_v1_11.legs_groups.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year: MDInstrumentDefinitionFuture
 
 cme_globex_mdp3_sbe_v1_11.maturity_month_year = {}
@@ -10690,7 +10690,7 @@ cme_globex_mdp3_sbe_v1_11.maturity_month_year.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Definition Spread
 
 cme_globex_mdp3_sbe_v1_11.md_instrument_definition_spread = {}
@@ -10972,7 +10972,7 @@ cme_globex_mdp3_sbe_v1_11.md_instrument_definition_spread.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Related Instruments Group: Number of related instruments group
 
 cme_globex_mdp3_sbe_v1_11.option_related_instruments_group = {}
@@ -11024,7 +11024,7 @@ cme_globex_mdp3_sbe_v1_11.option_related_instruments_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Related Instruments Groups: NoRelatedInstruments Block
 
 cme_globex_mdp3_sbe_v1_11.option_related_instruments_groups = {}
@@ -11083,7 +11083,7 @@ cme_globex_mdp3_sbe_v1_11.option_related_instruments_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Underlyings Group: Number of underlying instruments
 
 cme_globex_mdp3_sbe_v1_11.option_underlyings_group = {}
@@ -11135,7 +11135,7 @@ cme_globex_mdp3_sbe_v1_11.option_underlyings_group.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Underlyings Groups: NoUnderlyings Block
 
 cme_globex_mdp3_sbe_v1_11.option_underlyings_groups = {}
@@ -11194,7 +11194,7 @@ cme_globex_mdp3_sbe_v1_11.option_underlyings_groups.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Definition Option
 
 cme_globex_mdp3_sbe_v1_11.md_instrument_definition_option = {}
@@ -11481,7 +11481,7 @@ cme_globex_mdp3_sbe_v1_11.md_instrument_definition_option.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Definition Future
 
 cme_globex_mdp3_sbe_v1_11.md_instrument_definition_future = {}
@@ -11768,7 +11768,7 @@ cme_globex_mdp3_sbe_v1_11.md_instrument_definition_future.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Order Book Group: Number of entries in Market Data message
 
 cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_order_book_group = {}
@@ -11832,7 +11832,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_order_book_group.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Order Book Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_order_book_groups = {}
@@ -11891,7 +11891,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_order_book_groups.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Order Book
 
 cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_order_book = {}
@@ -11968,7 +11968,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_order_book.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Group: Number of entries in Market Data message
 
 cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_group = {}
@@ -12044,7 +12044,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_groups = {}
@@ -12103,7 +12103,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh
 
 cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh = {}
@@ -12205,7 +12205,7 @@ cme_globex_mdp3_sbe_v1_11.snapshot_full_refresh.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Session Statistics Group: Number of entries in Market Data message
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_session_statistics_group = {}
@@ -12285,7 +12285,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_session_statistics_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Session Statistics Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_session_statistics_groups = {}
@@ -12344,7 +12344,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_session_statistics_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Session Statistics
 
 cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_session_statistics = {}
@@ -12410,7 +12410,7 @@ cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_session_statistics.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Limits Banding Group: Number of entries in Market Data message
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_limits_banding_group = {}
@@ -12474,7 +12474,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_limits_banding_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Limits Banding Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_limits_banding_groups = {}
@@ -12533,7 +12533,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_limits_banding_groups.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Limits Banding
 
 cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_limits_banding = {}
@@ -12599,7 +12599,7 @@ cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_limits_banding.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Daily Statistics Group: Number of entries in Market Data message
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_daily_statistics_group = {}
@@ -12683,7 +12683,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_daily_statistics_group.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Daily Statistics Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_daily_statistics_groups = {}
@@ -12742,7 +12742,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_daily_statistics_groups.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Daily Statistics
 
 cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_daily_statistics = {}
@@ -12808,7 +12808,7 @@ cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_daily_statistics.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Trade Summary Order Id Group: Number of OrderID entries
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_trade_summary_order_id_group = {}
@@ -12868,7 +12868,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_trade_summary_order_id_group.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size 8 Byte: 8 Byte aligned repeating group dimensions
 
 cme_globex_mdp3_sbe_v1_11.group_size_8_byte = {}
@@ -12922,7 +12922,7 @@ cme_globex_mdp3_sbe_v1_11.group_size_8_byte.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Trade Summary Order Id Groups: NoOrderIDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_trade_summary_order_id_groups = {}
@@ -12981,7 +12981,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_trade_summary_order_id_groups.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Trade Summary Group: Number of Trade Summary entries
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_trade_summary_group = {}
@@ -13065,7 +13065,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_trade_summary_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Trade Summary Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_trade_summary_groups = {}
@@ -13124,7 +13124,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_trade_summary_groups.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Trade Summary
 
 cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_trade_summary = {}
@@ -13195,7 +13195,7 @@ cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_trade_summary.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Order Book Group: Number of entries in Market Data message
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_order_book_group = {}
@@ -13275,7 +13275,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_order_book_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Order Book Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_order_book_groups = {}
@@ -13334,7 +13334,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_order_book_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Order Book
 
 cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_order_book = {}
@@ -13400,7 +13400,7 @@ cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_order_book.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Book Order Id Group: Number of OrderID entries
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_book_order_id_group = {}
@@ -13472,7 +13472,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_book_order_id_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Book Order Id Groups: NoOrderIDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_book_order_id_groups = {}
@@ -13531,7 +13531,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_book_order_id_groups.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Book Group: Number of entries in Market Data message
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_book_group = {}
@@ -13619,7 +13619,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_book_group.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Book Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_book_groups = {}
@@ -13678,7 +13678,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_book_groups.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Book
 
 cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_book = {}
@@ -13749,7 +13749,7 @@ cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_book.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Sym Group: Indicates the number of repeating symbols specified
 
 cme_globex_mdp3_sbe_v1_11.related_sym_group = {}
@@ -13821,7 +13821,7 @@ cme_globex_mdp3_sbe_v1_11.related_sym_group.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Sym Groups: NoRelatedSym Block
 
 cme_globex_mdp3_sbe_v1_11.related_sym_groups = {}
@@ -13880,7 +13880,7 @@ cme_globex_mdp3_sbe_v1_11.related_sym_groups.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request
 
 cme_globex_mdp3_sbe_v1_11.quote_request = {}
@@ -13951,7 +13951,7 @@ cme_globex_mdp3_sbe_v1_11.quote_request.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Volume Group: Number of entries in Market Data message
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_volume_group = {}
@@ -14019,7 +14019,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_volume_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Volume Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.incremental_refresh_volume_groups = {}
@@ -14078,7 +14078,7 @@ cme_globex_mdp3_sbe_v1_11.incremental_refresh_volume_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Volume
 
 cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_volume = {}
@@ -14144,7 +14144,7 @@ cme_globex_mdp3_sbe_v1_11.md_incremental_refresh_volume.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status
 
 cme_globex_mdp3_sbe_v1_11.security_status = {}
@@ -14218,7 +14218,7 @@ cme_globex_mdp3_sbe_v1_11.security_status.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Logout
 
 cme_globex_mdp3_sbe_v1_11.admin_logout = {}
@@ -14260,7 +14260,7 @@ cme_globex_mdp3_sbe_v1_11.admin_logout.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Login
 
 cme_globex_mdp3_sbe_v1_11.admin_login = {}
@@ -14302,7 +14302,7 @@ cme_globex_mdp3_sbe_v1_11.admin_login.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Heartbeat
 
 cme_globex_mdp3_sbe_v1_11.admin_heartbeat = {}
@@ -14321,7 +14321,7 @@ cme_globex_mdp3_sbe_v1_11.admin_heartbeat.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Reset Group: Number of entries in Market Data message
 
 cme_globex_mdp3_sbe_v1_11.channel_reset_group = {}
@@ -14369,7 +14369,7 @@ cme_globex_mdp3_sbe_v1_11.channel_reset_group.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Reset Groups: NoMDEntries Block
 
 cme_globex_mdp3_sbe_v1_11.channel_reset_groups = {}
@@ -14428,7 +14428,7 @@ cme_globex_mdp3_sbe_v1_11.channel_reset_groups.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Reset
 
 cme_globex_mdp3_sbe_v1_11.channel_reset = {}
@@ -14485,7 +14485,7 @@ cme_globex_mdp3_sbe_v1_11.channel_reset.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Cme message body sent by Cme to the firm
 
 cme_globex_mdp3_sbe_v1_11.server_payload = {}
@@ -14533,7 +14533,7 @@ cme_globex_mdp3_sbe_v1_11.server_payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Binary Header: Template ID and length of message root
 
 cme_globex_mdp3_sbe_v1_11.simple_binary_header = {}
@@ -14587,7 +14587,7 @@ cme_globex_mdp3_sbe_v1_11.simple_binary_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message Size followed by the Simple Binary Header
 
 cme_globex_mdp3_sbe_v1_11.message_header = {}
@@ -14633,7 +14633,7 @@ cme_globex_mdp3_sbe_v1_11.message_header.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Tcp Message: Cme Tcp Message sent by Cme to the firm
 
 cme_globex_mdp3_sbe_v1_11.server_tcp_message = {}
@@ -14691,7 +14691,7 @@ cme_globex_mdp3_sbe_v1_11.server_tcp_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Technical Header: Cme Technical Header sent by Cme to the firm
 
 cme_globex_mdp3_sbe_v1_11.server_technical_header = {}
@@ -14741,7 +14741,7 @@ cme_globex_mdp3_sbe_v1_11.server_technical_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Tcp Frame: One technical header and the message it carries: the unit the wire repeats
 
 cme_globex_mdp3_sbe_v1_11.server_tcp_frame = {}
@@ -14819,7 +14819,7 @@ local server_tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Tcp Packet: Cme Sbe Tcp Packet sent by Cme to the firm
 
 cme_globex_mdp3_sbe_v1_11.server_tcp_packet = {}
@@ -14865,7 +14865,7 @@ cme_globex_mdp3_sbe_v1_11.server_tcp_packet.dissect = function(buffer, packet, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscriber Heartbeat
 
 cme_globex_mdp3_sbe_v1_11.subscriber_heartbeat = {}
@@ -14884,7 +14884,7 @@ cme_globex_mdp3_sbe_v1_11.subscriber_heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request Related Symbol Group: Number of instruments requested. When
 -- NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
 
@@ -14933,7 +14933,7 @@ cme_globex_mdp3_sbe_v1_11.security_status_request_related_symbol_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request Related Symbol Groups: NoRelatedSym Block
 
 cme_globex_mdp3_sbe_v1_11.security_status_request_related_symbol_groups = {}
@@ -14992,7 +14992,7 @@ cme_globex_mdp3_sbe_v1_11.security_status_request_related_symbol_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request Security Group: Number of SecurityGroups specified in subscription
 -- request. Should be equal 0, when subscription is requested for all groups on the segment or
 -- individual Security IDs are listed in the criteria for subscription
@@ -15042,7 +15042,7 @@ cme_globex_mdp3_sbe_v1_11.security_status_request_security_group.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request Security Groups: NoSecurityGroups Block
 
 cme_globex_mdp3_sbe_v1_11.security_status_request_security_groups = {}
@@ -15101,7 +15101,7 @@ cme_globex_mdp3_sbe_v1_11.security_status_request_security_groups.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request
 
 cme_globex_mdp3_sbe_v1_11.security_status_request = {}
@@ -15163,7 +15163,7 @@ cme_globex_mdp3_sbe_v1_11.security_status_request.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request Related Symbol Group: Number of instruments requested. When
 -- NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
 
@@ -15212,7 +15212,7 @@ cme_globex_mdp3_sbe_v1_11.security_list_request_related_symbol_group.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request Related Symbol Groups: NoRelatedSym Block
 
 cme_globex_mdp3_sbe_v1_11.security_list_request_related_symbol_groups = {}
@@ -15271,7 +15271,7 @@ cme_globex_mdp3_sbe_v1_11.security_list_request_related_symbol_groups.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request Security Group: Number of SecurityGroups specified in subscription request.
 -- Should be equal 0, when subscription is requested for all groups on the segment or individual
 -- Security IDs are listed in the criteria for subscription
@@ -15321,7 +15321,7 @@ cme_globex_mdp3_sbe_v1_11.security_list_request_security_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request Security Groups: NoSecurityGroups Block
 
 cme_globex_mdp3_sbe_v1_11.security_list_request_security_groups = {}
@@ -15380,7 +15380,7 @@ cme_globex_mdp3_sbe_v1_11.security_list_request_security_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request
 
 cme_globex_mdp3_sbe_v1_11.security_list_request = {}
@@ -15442,7 +15442,7 @@ cme_globex_mdp3_sbe_v1_11.security_list_request.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups
 -- > 0 specified in the request, the NoRelatedSym should be equal 0
 
@@ -15491,7 +15491,7 @@ cme_globex_mdp3_sbe_v1_11.market_data_request_related_symbol_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Related Symbol Groups: NoRelatedSym Block
 
 cme_globex_mdp3_sbe_v1_11.market_data_request_related_symbol_groups = {}
@@ -15550,7 +15550,7 @@ cme_globex_mdp3_sbe_v1_11.market_data_request_related_symbol_groups.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Security Group: Number of SecurityGroups specified in subscription request.
 -- Should be equal 0, when subscription is requested for all groups on the segment or individual
 -- Security IDs are listed in the criteria for subscription
@@ -15600,7 +15600,7 @@ cme_globex_mdp3_sbe_v1_11.market_data_request_security_group.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Security Groups: NoSecurityGroups Block
 
 cme_globex_mdp3_sbe_v1_11.market_data_request_security_groups = {}
@@ -15659,7 +15659,7 @@ cme_globex_mdp3_sbe_v1_11.market_data_request_security_groups.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request
 
 cme_globex_mdp3_sbe_v1_11.market_data_request = {}
@@ -15721,7 +15721,7 @@ cme_globex_mdp3_sbe_v1_11.market_data_request.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiate
 
 cme_globex_mdp3_sbe_v1_11.negotiate = {}
@@ -15783,7 +15783,7 @@ cme_globex_mdp3_sbe_v1_11.negotiate.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Cme message body sent by the firm to Cme
 
 cme_globex_mdp3_sbe_v1_11.client_payload = {}
@@ -15808,7 +15808,7 @@ cme_globex_mdp3_sbe_v1_11.client_payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Tcp Message: Cme Tcp Message sent by the firm to Cme
 
 cme_globex_mdp3_sbe_v1_11.client_tcp_message = {}
@@ -15866,7 +15866,7 @@ cme_globex_mdp3_sbe_v1_11.client_tcp_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Technical Header: Cme Technical Header sent by the firm to Cme
 
 cme_globex_mdp3_sbe_v1_11.client_technical_header = {}
@@ -15916,7 +15916,7 @@ cme_globex_mdp3_sbe_v1_11.client_technical_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Tcp Frame: One technical header and the message it carries: the unit the wire repeats
 
 cme_globex_mdp3_sbe_v1_11.client_tcp_frame = {}
@@ -15994,7 +15994,7 @@ local client_tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Tcp Packet: Cme Sbe Tcp Packet sent by the firm to Cme
 
 cme_globex_mdp3_sbe_v1_11.client_tcp_packet = {}
@@ -16040,7 +16040,7 @@ cme_globex_mdp3_sbe_v1_11.client_tcp_packet.dissect = function(buffer, packet, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mdpsessionmgmt Payload: Branch
 
 cme_globex_mdp3_sbe_v1_11.mdpsessionmgmt_payload = {}
@@ -16069,7 +16069,7 @@ cme_globex_mdp3_sbe_v1_11.mdpsessionmgmt_payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mdpsessionmgmt Message: Message of sbe schema mdpsessionmgmt (schema id 2)
 
 cme_globex_mdp3_sbe_v1_11.mdpsessionmgmt_message = {}
@@ -16125,7 +16125,7 @@ cme_globex_mdp3_sbe_v1_11.mdpsessionmgmt_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mktdata Payload: Branch
 
 cme_globex_mdp3_sbe_v1_11.mktdata_payload = {}
@@ -16168,7 +16168,7 @@ cme_globex_mdp3_sbe_v1_11.mktdata_payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mktdata Message: Message of sbe schema mktdata (schema id 1)
 
 cme_globex_mdp3_sbe_v1_11.mktdata_message = {}
@@ -16224,7 +16224,7 @@ cme_globex_mdp3_sbe_v1_11.mktdata_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cme_globex_mdp3_sbe_v1_11.payload = {}
@@ -16245,7 +16245,7 @@ cme_globex_mdp3_sbe_v1_11.payload.dissect = function(buffer, offset, packet, par
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mdp3 Message: Cme Market Data Message
 
 cme_globex_mdp3_sbe_v1_11.mdp3_message = {}
@@ -16305,7 +16305,7 @@ cme_globex_mdp3_sbe_v1_11.mdp3_message.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Packet Header: Cme Mdp Packet Header
 
 cme_globex_mdp3_sbe_v1_11.binary_packet_header = {}
@@ -16351,7 +16351,7 @@ cme_globex_mdp3_sbe_v1_11.binary_packet_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Cme Mdp Packet
 
 cme_globex_mdp3_sbe_v1_11.udp_packet = {}

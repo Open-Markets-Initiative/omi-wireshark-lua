@@ -284,7 +284,7 @@ end
 -- Nyse AmexEquities IntegratedFeedRetransmission Pillar 2.5.h Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price: The price at which auction only interest would trade.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_interest_clearing_price = {}
@@ -312,7 +312,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_interest_cl
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Indicates whether the auction will run.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_status = {}
@@ -347,7 +347,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_status.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Time: Projected Auction Time (hhmm)
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_time = {}
@@ -378,7 +378,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_time.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type indicator.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_type = {}
@@ -435,7 +435,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_type.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the unavailable range of messages.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.begin_seq_num = {}
@@ -463,7 +463,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.begin_seq_num.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.channel_id = {}
@@ -491,7 +491,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.channel_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price: The price closest to the reference price where the imbalance is
 -- 0.
 
@@ -520,7 +520,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.continuous_book_cle
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Unique identifier for this Cross Trade.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.cross_id = {}
@@ -548,7 +548,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.cross_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Reason for the crossing auction.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.cross_type = {}
@@ -599,7 +599,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.cross_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -642,7 +642,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.delivery_flag.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The ending sequence number of the unavailable range of messages.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.end_seq_num = {}
@@ -670,7 +670,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.end_seq_num.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eth Eligible: The Outright series for the underlying symbol is eligible for Extended Trading
 -- Sessions.
 
@@ -704,7 +704,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.eth_eligible.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.exchange_code = {}
@@ -770,7 +770,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.exchange_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: The market participant's firm ID.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.firm_id = {}
@@ -805,7 +805,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.firm_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze Status: Indicates an Imbalance Freeze for the auction.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.freeze_status = {}
@@ -838,7 +838,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.freeze_status.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: The halt or other condition associated with the security status change.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.halt_condition = {}
@@ -928,7 +928,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.halt_condition.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.id = {}
@@ -956,7 +956,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: The side of the TotalImbalanceQty
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.imbalance_side = {}
@@ -1004,7 +1004,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.imbalance_side.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price: The best price at which the maximum volume of shares is executable in the
 -- applicable auction, subject to Auction Collars.
 
@@ -1033,7 +1033,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.indicative_match_pr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Late Close Eligible: The Outright series for the underlying symbol is eligible for a later Core
 -- session close.
 
@@ -1067,7 +1067,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.late_close_eligible
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.lot_size = {}
@@ -1095,7 +1095,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.lot_size.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar: Lower boundary for the Indicative Match Price.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.lower_collar = {}
@@ -1123,7 +1123,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.lower_collar.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.market_id = {}
@@ -1159,7 +1159,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.market_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: The total market order imbalance quantity at the Reference Price.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.market_imbalance_qty = {}
@@ -1187,7 +1187,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.market_imbalance_qt
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -1245,7 +1245,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.market_state.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.message_size = {}
@@ -1273,7 +1273,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.message_size.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.message_type = {}
@@ -1322,7 +1322,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.message_type.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
 -- for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -1351,7 +1351,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.mpv.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.nanoseconds = {}
@@ -1379,7 +1379,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.nanoseconds.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Id: The new Order ID of the replacement order
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.new_order_id = {}
@@ -1407,7 +1407,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.new_order_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.next_source_seq_num = {}
@@ -1435,7 +1435,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.next_source_seq_num
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Extensions: The number of times a halt period has been extended
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.num_extensions = {}
@@ -1463,7 +1463,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.num_extensions.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.number_msgs = {}
@@ -1491,7 +1491,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.number_msgs.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The unique ID assigned by the matching engine to this order.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.order_id = {}
@@ -1519,7 +1519,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.order_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: Number of shares paired at the Reference Price.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.paired_qty = {}
@@ -1547,7 +1547,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.paired_qty.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.pkt_size = {}
@@ -1575,7 +1575,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.pkt_size.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Change: Currently defaulted to 0.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.position_change = {}
@@ -1603,7 +1603,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.position_change.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day's closing price for this security.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.prev_close_price = {}
@@ -1631,7 +1631,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.prev_close_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day's closing volume for the security.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.prev_close_volume = {}
@@ -1659,7 +1659,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.prev_close_volume.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The order price. Use with the Price Scale from the symbol-mapping index.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price = {}
@@ -1687,7 +1687,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
 -- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
 -- the Indication Low Price.
@@ -1717,7 +1717,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price_1.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
 -- Price.
 
@@ -1746,7 +1746,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price_2.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price_resolution = {}
@@ -1780,7 +1780,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price_resolution.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price_scale_code = {}
@@ -1814,7 +1814,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price_scale_code.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable Flag: 0 = Not Printed to the SIP. 1 = Printed to the SIP.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.printable_flag = {}
@@ -1847,7 +1847,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.printable_flag.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.product_id = {}
@@ -1875,7 +1875,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.product_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The price at which imbalances are calculated.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.reference_price = {}
@@ -1903,7 +1903,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.reference_price.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Defaulted to 0. Future use only.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.reserved_1 = {}
@@ -1931,7 +1931,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.reserved_1.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.reserved_4 = {}
@@ -1959,7 +1959,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.reserved_4.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted: Y - Yes, N - No.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.round_lot = {}
@@ -2004,7 +2004,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.round_lot.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpi Indicator: The side(s) where Retail Price Improvement orders (RPI orders) exist.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.rpi_indicator = {}
@@ -2055,7 +2055,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.rpi_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.seconds = {}
@@ -2083,7 +2083,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.seconds.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.security_status = {}
@@ -2167,7 +2167,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.security_status.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Pillar-powered markets.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.security_type = {}
@@ -2254,7 +2254,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.security_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.seq_num = {}
@@ -2282,7 +2282,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.seq_num.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.session_state = {}
@@ -2325,7 +2325,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.session_state.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side of the order (Buy/Sell).
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.side = {}
@@ -2370,7 +2370,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.side.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in secs since 1/1/1970
 -- 00:00:00 UTC
 
@@ -2411,7 +2411,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.source_time.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the Time Reference second.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.source_time_ns = {}
@@ -2439,7 +2439,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.source_time_ns.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Filing Price: For NYSE non-Significant imbalances, if a Sell Short Restriction is in effect,
 -- the price at which Sell Short interest will be filed.
 
@@ -2468,7 +2468,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.ssr_filing_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code.
 
@@ -2514,7 +2514,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.ssr_state.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2623,7 +2623,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.ssr_triggering_exch
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
 -- and this security is listed on this exchange.
 
@@ -2652,7 +2652,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.ssr_triggering_volu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.symbol = {}
@@ -2693,7 +2693,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.symbol.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID of the symbol in the Symbol Index msg
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.symbol_index = {}
@@ -2765,7 +2765,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.symbol_index.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: The sequence number of this message in the set of all messages for this symbol
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.symbol_seq_num = {}
@@ -2793,7 +2793,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.symbol_seq_num.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.system_id = {}
@@ -2821,7 +2821,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.system_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
 -- security is listed on this exchange, then this field is the SSR Trigger Time.
 
@@ -2860,7 +2860,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: The total imbalance quantity at the Reference Price.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.total_imbalance_qty = {}
@@ -2888,7 +2888,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.total_imbalance_qty
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 1: Settlement related conditions.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_cond_1 = {}
@@ -2933,7 +2933,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_cond_1.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 2: The reason for Trade Through Exemptions.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_cond_2 = {}
@@ -2990,7 +2990,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_cond_2.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 3: Extended hours/sequencing related conditions.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_cond_3 = {}
@@ -3041,7 +3041,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_cond_3.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 4: SRO Required Detail.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_cond_4 = {}
@@ -3089,7 +3089,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_cond_4.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique ID assigned by the matching engine to this execution.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_id = {}
@@ -3117,7 +3117,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100.
 
@@ -3146,7 +3146,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.unit_of_trade.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Qty: The number of unpaired shares priced at or better than the Reference Price.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.unpaired_qty = {}
@@ -3174,7 +3174,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.unpaired_qty.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Side: The side of the Unpaired Qty
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.unpaired_side = {}
@@ -3222,7 +3222,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.unpaired_side.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar: Upper boundary for the Indicative Match Price.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.upper_collar = {}
@@ -3250,7 +3250,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.upper_collar.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The order quantity in shares
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.volume = {}
@@ -3278,7 +3278,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price Calculate
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_interest_clearing_price_calculate = {}
@@ -3318,7 +3318,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_interest_cl
   return nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.auction_interest_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price Calculate
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.continuous_book_clearing_price_calculate = {}
@@ -3358,7 +3358,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.continuous_book_cle
   return nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.continuous_book_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price Calculate
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.indicative_match_price_calculate = {}
@@ -3398,7 +3398,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.indicative_match_pr
   return nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.indicative_match_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar Calculate
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.lower_collar_calculate = {}
@@ -3438,7 +3438,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.lower_collar_calcul
   return nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.lower_collar.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Calculate
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price_calculate = {}
@@ -3478,7 +3478,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price_calculate.dis
   return nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Calculate
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.reference_price_calculate = {}
@@ -3518,7 +3518,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.reference_price_cal
   return nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.reference_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.timestamp = {}
@@ -3568,7 +3568,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.timestamp.dissect =
   return nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.source_time_ns.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SSR Filing Price Calculate
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.ssr_filing_price_calculate = {}
@@ -3608,7 +3608,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.ssr_filing_price_ca
   return nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.ssr_filing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar Calculate
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.upper_collar_calculate = {}
@@ -3653,7 +3653,7 @@ end
 -- Dissect Nyse AmexEquities IntegratedFeedRetransmission Pillar 2.5.h
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement Message: Published when RPI interest is added or removed between the
 -- best bid and best offer price.
 
@@ -3708,7 +3708,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.retail_price_improv
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Correction Message: In the event that an earlier Cross Trade has been reported in error, a
 -- Cross Correction message is sent.
 
@@ -3767,7 +3767,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.cross_correction_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: In the event that an earlier trade has been reported in error, a Trade
 -- Cancel message is sent.
 
@@ -3822,7 +3822,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.trade_cancel_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Trade Message: A Cross Trade message is published on completion of a crossing auction.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.cross_trade_message = {}
@@ -3888,7 +3888,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.cross_trade_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Displayed Trade Message: A Non Displayed Trade message is sent as a result of a match between
 -- two non-displayed orders.
 
@@ -3971,7 +3971,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.non_displayed_trade
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Refresh Message: The Add Order Refresh message can be sent in either of two contexts:
 -- refresh response or symbol refresh.
 
@@ -4061,7 +4061,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.add_order_refresh_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: Imbalance messages are published once a second during auctions to update price
 -- and volume information.
 
@@ -4203,7 +4203,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.imbalance_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: A Replace Order message is published when a cancel/replace order is
 -- received and executed.
 
@@ -4282,7 +4282,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.replace_order_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message: An Order Execution message is sent when an order is partially or fully
 -- executed.
 
@@ -4377,7 +4377,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.order_execution_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: A Delete Order message is published when an order is taken off of the book.
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.delete_order_message = {}
@@ -4439,7 +4439,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.delete_order_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: A Modify Order message is sent when the price or volume of an order is
 -- changed.
 
@@ -4518,7 +4518,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.modify_order_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An Add Order message is published when a new visible order has been received
 -- and added to the book.
 
@@ -4597,7 +4597,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.add_order_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
 -- to inform clients of unavailability of a range of messages (or part of a range) for which they
 -- may have requested a retransmission.
@@ -4653,7 +4653,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.message_unavailable
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -4763,7 +4763,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.security_status_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an Pillar
 -- Publisher, the publisher may send a full state refresh for every symbol affected. This
 -- unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of
@@ -4828,7 +4828,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.symbol_clear_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
 -- Publisher failover. It provides referential data for a single specified symbol.
@@ -4951,7 +4951,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.symbol_index_mappin
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: For high-volume feeds, this message is sent at the start of every
 -- second during periods of active data publication. The client can concatenate the SourceTime field
 -- with the SourceTimeNS field in subsequent market data messages to get full 8-byte Matching Engine
@@ -5011,7 +5011,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.source_time_referen
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -5073,7 +5073,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.sequence_number_res
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.payload = {}
@@ -5110,7 +5110,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.payload.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.message_header = {}
@@ -5156,7 +5156,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.message_header.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.message = {}
@@ -5226,7 +5226,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.heartbeat = {}
@@ -5245,7 +5245,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.heartbeat.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.messages = {}
@@ -5273,7 +5273,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.messages.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.send_time = {}
@@ -5336,7 +5336,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.send_time.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.packet_header = {}
@@ -5397,7 +5397,7 @@ nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.packet_header.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_amexequities_integratedfeedretransmission_pillar_v2_5_h.packet = {}

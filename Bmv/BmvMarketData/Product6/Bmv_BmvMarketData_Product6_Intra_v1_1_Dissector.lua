@@ -198,7 +198,7 @@ end
 -- Bmv BmvMarketData Product6 Intra 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amount
 
 bmv_bmvmarketdata_product6_intra_v1_1.amount = {}
@@ -232,7 +232,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.amount.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Indicator: "P" – Opening Auction "S" – Other Auctions " " – Continuous Market "N" – Not
 -- Applicable
 
@@ -274,7 +274,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.auction_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Time Of Auction: Time at which auction begins
 
 bmv_bmvmarketdata_product6_intra_v1_1.beginning_time_of_auction = {}
@@ -302,7 +302,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.beginning_time_of_auction.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy: Buyers’ brokerage house short key
 
 bmv_bmvmarketdata_product6_intra_v1_1.buy = {}
@@ -327,7 +327,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.buy.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Concertation Type: See the table of Concertation Type Catalog on the Connections and Appendix
 -- document
 
@@ -417,7 +417,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.concertation_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime: Date and time the packet is created
 
 bmv_bmvmarketdata_product6_intra_v1_1.datetime = {}
@@ -445,7 +445,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.datetime.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Auction Time: Time at which auction ends
 
 bmv_bmvmarketdata_product6_intra_v1_1.end_auction_time = {}
@@ -473,7 +473,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.end_auction_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ending Time: Recess official ending time. Only used when an official recess or automatic recess
 -- occurred.
 
@@ -502,7 +502,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.ending_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See the table of System Event Codes Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product6_intra_v1_1.event_code = {}
@@ -554,7 +554,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.event_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Postures: For value equal to "1", True (there are postures), otherwise False (there are
 -- no postures).
 
@@ -583,7 +583,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.existing_postures.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: Managing Brokerage Firm
 
 bmv_bmvmarketdata_product6_intra_v1_1.firm = {}
@@ -608,7 +608,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.firm.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Income: V-Variable income F-Fixed Income W-Warrants
 
 bmv_bmvmarketdata_product6_intra_v1_1.income = {}
@@ -642,7 +642,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.income.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Number: Always zero
 
 bmv_bmvmarketdata_product6_intra_v1_1.instrument_number = {}
@@ -670,7 +670,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.instrument_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status: See the table of Instrument Status Catalog on the Connections and Appendix
 -- document
 
@@ -721,7 +721,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.instrument_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer: Issuers code
 
 bmv_bmvmarketdata_product6_intra_v1_1.issuer = {}
@@ -746,7 +746,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.issuer.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Packet length, including header and all attached messages
 
 bmv_bmvmarketdata_product6_intra_v1_1.length = {}
@@ -774,7 +774,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: See the table of Markets Catalog (only used when there is an official recess) on the
 -- Connections and Appendix document
 
@@ -846,7 +846,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.market.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: See Market Data Groups Catalog
 
 bmv_bmvmarketdata_product6_intra_v1_1.market_data_group = {}
@@ -913,7 +913,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.market_data_group.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Volume
 
 bmv_bmvmarketdata_product6_intra_v1_1.maximum_volume = {}
@@ -941,7 +941,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.maximum_volume.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Indicates message length contained in this message block
 
 bmv_bmvmarketdata_product6_intra_v1_1.message_length = {}
@@ -969,7 +969,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.message_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the message
 
 bmv_bmvmarketdata_product6_intra_v1_1.message_type = {}
@@ -1028,7 +1028,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Movement: A-Registry operation U-Operation authorization C-Placement operation B-Delete operation
 
 bmv_bmvmarketdata_product6_intra_v1_1.movement = {}
@@ -1063,7 +1063,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.movement.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Direction: C-Buy V-Sell
 
 bmv_bmvmarketdata_product6_intra_v1_1.offer_direction = {}
@@ -1096,7 +1096,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.offer_direction.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Type: See the Public Offerings Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product6_intra_v1_1.offer_type = {}
@@ -1132,7 +1132,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.offer_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operation Type: See the table of Type of Operation Catalog on the Connections and Appendix
 -- document
 
@@ -1176,7 +1176,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.operation_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Operation price
 
 bmv_bmvmarketdata_product6_intra_v1_1.price = {}
@@ -1210,7 +1210,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Rate: Operation registry price
 
 bmv_bmvmarketdata_product6_intra_v1_1.price_rate = {}
@@ -1244,7 +1244,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.price_rate.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Setter: For value equal to 1, be taken as true; otherwise, false.
 
 bmv_bmvmarketdata_product6_intra_v1_1.price_setter = {}
@@ -1272,7 +1272,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.price_setter.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Probable Allocation Price
 
 bmv_bmvmarketdata_product6_intra_v1_1.probable_allocation_price = {}
@@ -1306,7 +1306,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.probable_allocation_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registered Volume
 
 bmv_bmvmarketdata_product6_intra_v1_1.registered_volume = {}
@@ -1334,7 +1334,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.registered_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell: Seller’s brokerage house short key
 
 bmv_bmvmarketdata_product6_intra_v1_1.sell = {}
@@ -1359,7 +1359,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.sell.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Recess’s official sending time. Only used when official recess has occurred.
 
 bmv_bmvmarketdata_product6_intra_v1_1.sending_time = {}
@@ -1387,7 +1387,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.sending_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message attached to header
 
 bmv_bmvmarketdata_product6_intra_v1_1.sequence_number = {}
@@ -1415,7 +1415,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series: Series code
 
 bmv_bmvmarketdata_product6_intra_v1_1.series = {}
@@ -1440,7 +1440,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.series.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Current session identifier
 
 bmv_bmvmarketdata_product6_intra_v1_1.session = {}
@@ -1468,7 +1468,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.session.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement: See the table of Settlement Type Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product6_intra_v1_1.settlement = {}
@@ -1505,7 +1505,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.settlement.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date
 
 bmv_bmvmarketdata_product6_intra_v1_1.settlement_date = {}
@@ -1533,7 +1533,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.settlement_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Messages: Number of messages after the header
 
 bmv_bmvmarketdata_product6_intra_v1_1.total_messages = {}
@@ -1561,7 +1561,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.total_messages.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Stamp number by instrument
 
 bmv_bmvmarketdata_product6_intra_v1_1.trade_number = {}
@@ -1589,7 +1589,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.trade_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Time the operation was carried out
 
 bmv_bmvmarketdata_product6_intra_v1_1.trade_time = {}
@@ -1617,7 +1617,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.trade_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Type
 
 bmv_bmvmarketdata_product6_intra_v1_1.value_type = {}
@@ -1642,7 +1642,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.value_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Volatility instrument.
 
 bmv_bmvmarketdata_product6_intra_v1_1.volatility = {}
@@ -1676,7 +1676,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.volatility.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Traded stocks
 
 bmv_bmvmarketdata_product6_intra_v1_1.volume = {}
@@ -1704,7 +1704,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Average Price: Average price instrument.
 
 bmv_bmvmarketdata_product6_intra_v1_1.weighted_average_price = {}
@@ -1743,7 +1743,7 @@ end
 -- Dissect Bmv BmvMarketData Product6 Intra 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Message: Message sent by instrument when best offer changes in the electronic book.
 
 bmv_bmvmarketdata_product6_intra_v1_1.best_offer_message = {}
@@ -1801,7 +1801,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.best_offer_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registry Operations Message: Sent whenever there is a debt or capital instrument placement.
 
 bmv_bmvmarketdata_product6_intra_v1_1.registry_operations_message = {}
@@ -1887,7 +1887,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.registry_operations_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Middle Price Existing Quotes Message: Generated when an instrument enters a posture in the hidden
 -- electronic Middle Price book.
 
@@ -1934,7 +1934,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.middle_price_existing_quotes_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Auctions Beginning Message: Sent at the moment one of the Continuous, Volatility or
 -- SIC auctions is generated.
 
@@ -1985,7 +1985,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.continuous_auctions_beginning_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Probable Allocation Price Message: Sent during any auction type (Opening, Continuous, Volatility
 -- and Intraday) and only on instruments where there is already a virtual match or pre-allocation.
 
@@ -2036,7 +2036,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.probable_allocation_price_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capital Trades Message: Contains information on any BMV accepted transaction.
 
 bmv_bmvmarketdata_product6_intra_v1_1.capital_trades_message = {}
@@ -2126,7 +2126,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.capital_trades_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Average Price Settlement Prices Message: For equities market, this message will be sent
 -- for each operation containing weighted average price per instrument generated within WAP
 -- calculation period (last 20 minutes of trading).
@@ -2178,7 +2178,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.weighted_average_price_settlement_prices_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Changes Message: All instruments are in a certain status before and during trading
 -- session.
 
@@ -2225,7 +2225,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.status_changes_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancellation Message: This message is sent when a transaction is cancelled from the BMV
 -- system.
 
@@ -2272,7 +2272,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.trade_cancellation_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Events System Message: The system of events message is used to inform that an event has occurred,
 -- which needs to be of public domain.
 
@@ -2331,7 +2331,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.events_system_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bmv_bmvmarketdata_product6_intra_v1_1.payload = {}
@@ -2382,7 +2382,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message length and message type
 
 bmv_bmvmarketdata_product6_intra_v1_1.message_header = {}
@@ -2428,7 +2428,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.message_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: BMV INTRA Multicast message block
 
 bmv_bmvmarketdata_product6_intra_v1_1.message_block = {}
@@ -2494,7 +2494,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.message_block.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- INTRA Multicast Header: BMV INTRA Multicast Header
 
 bmv_bmvmarketdata_product6_intra_v1_1.intra_multicast_header = {}
@@ -2556,7 +2556,7 @@ bmv_bmvmarketdata_product6_intra_v1_1.intra_multicast_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bmv INTRA Multicast Udp Packet
 
 bmv_bmvmarketdata_product6_intra_v1_1.packet = {}

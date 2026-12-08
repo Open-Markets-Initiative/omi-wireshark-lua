@@ -247,7 +247,7 @@ end
 -- Lseg Lse24 Level2Mbp Gtp 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Info: Populated if the Statistic Type is 1.
 
 lseg_lse24_level2mbp_gtp_v1_0.auction_info = {}
@@ -306,7 +306,7 @@ lseg_lse24_level2mbp_gtp_v1_0.auction_info.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: The value in this field is only relevant when Trade Type is 1.
 
 lseg_lse24_level2mbp_gtp_v1_0.auction_type = {}
@@ -368,7 +368,7 @@ lseg_lse24_level2mbp_gtp_v1_0.auction_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Daily Turnover Adt: Not Applicable to LSE.
 
 lseg_lse24_level2mbp_gtp_v1_0.average_daily_turnover_adt = {}
@@ -399,7 +399,7 @@ lseg_lse24_level2mbp_gtp_v1_0.average_daily_turnover_adt.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency Code as per ISO 4217.
 
 lseg_lse24_level2mbp_gtp_v1_0.currency = {}
@@ -434,7 +434,7 @@ lseg_lse24_level2mbp_gtp_v1_0.currency.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth: Total number of orders disseminated including this one, on this side of the book as
 -- indicated by Side field.
 
@@ -463,7 +463,7 @@ lseg_lse24_level2mbp_gtp_v1_0.depth.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse24_level2mbp_gtp_v1_0.dynamic_circuit_breaker_tolerances = {}
@@ -494,7 +494,7 @@ lseg_lse24_level2mbp_gtp_v1_0.dynamic_circuit_breaker_tolerances.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Start or end of day event code.
 
 lseg_lse24_level2mbp_gtp_v1_0.event_code = {}
@@ -544,7 +544,7 @@ lseg_lse24_level2mbp_gtp_v1_0.event_code.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Size: Total executed quantity.
 
 lseg_lse24_level2mbp_gtp_v1_0.executed_size = {}
@@ -578,7 +578,7 @@ lseg_lse24_level2mbp_gtp_v1_0.executed_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for future use.
 
 lseg_lse24_level2mbp_gtp_v1_0.fourth_reserved_8 = {}
@@ -606,7 +606,7 @@ lseg_lse24_level2mbp_gtp_v1_0.fourth_reserved_8.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hidden Execution Indicator: For London Stock Exchange, during continuous trading and CPX session,
 -- 1[2] will be sent for execution of visible[hidden] quantities. For London Stock Exchange Auction
 -- Trades, 0 will be sent indicating 'Not Applicable' (N/A).
@@ -642,7 +642,7 @@ lseg_lse24_level2mbp_gtp_v1_0.hidden_execution_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Quantity: Quantity that is eligible to be matched at the indicative price but will not
 -- be matched.
 
@@ -677,7 +677,7 @@ lseg_lse24_level2mbp_gtp_v1_0.imbalance_quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier.
 
 lseg_lse24_level2mbp_gtp_v1_0.instrument = {}
@@ -705,7 +705,7 @@ lseg_lse24_level2mbp_gtp_v1_0.instrument.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of an instrument.
 
 lseg_lse24_level2mbp_gtp_v1_0.isin = {}
@@ -740,7 +740,7 @@ lseg_lse24_level2mbp_gtp_v1_0.isin.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_lse24_level2mbp_gtp_v1_0.length = {}
@@ -768,7 +768,7 @@ lseg_lse24_level2mbp_gtp_v1_0.length.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_lse24_level2mbp_gtp_v1_0.market_data_group = {}
@@ -796,7 +796,7 @@ lseg_lse24_level2mbp_gtp_v1_0.market_data_group.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_lse24_level2mbp_gtp_v1_0.message_count = {}
@@ -824,7 +824,7 @@ lseg_lse24_level2mbp_gtp_v1_0.message_count.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_lse24_level2mbp_gtp_v1_0.message_length = {}
@@ -852,7 +852,7 @@ lseg_lse24_level2mbp_gtp_v1_0.message_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_lse24_level2mbp_gtp_v1_0.message_type = {}
@@ -908,7 +908,7 @@ lseg_lse24_level2mbp_gtp_v1_0.message_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. The field will contain only spaces if Session Change
 -- Reason is '0' or the Session Change Reason is not present. New End Time will be in terms of the
 -- local time on the server (i.e., not UTC).
@@ -949,7 +949,7 @@ lseg_lse24_level2mbp_gtp_v1_0.new_end_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Count of all trades for the day.
 
 lseg_lse24_level2mbp_gtp_v1_0.number_of_trades = {}
@@ -977,7 +977,7 @@ lseg_lse24_level2mbp_gtp_v1_0.number_of_trades.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
 
 lseg_lse24_level2mbp_gtp_v1_0.number_of_trades_on_book_only = {}
@@ -1005,7 +1005,7 @@ lseg_lse24_level2mbp_gtp_v1_0.number_of_trades_on_book_only.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Closing Price Indicator: Populated if the Statistic Type is 2 or 3.
 
 lseg_lse24_level2mbp_gtp_v1_0.opening_closing_price_indicator = {}
@@ -1070,7 +1070,7 @@ lseg_lse24_level2mbp_gtp_v1_0.opening_closing_price_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book the status applies to.
 
 lseg_lse24_level2mbp_gtp_v1_0.order_book_type = {}
@@ -1105,7 +1105,7 @@ lseg_lse24_level2mbp_gtp_v1_0.order_book_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Trading System's partition in which the instrument is traded.
 
 lseg_lse24_level2mbp_gtp_v1_0.partition_id = {}
@@ -1148,7 +1148,7 @@ lseg_lse24_level2mbp_gtp_v1_0.partition_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order.
 
 lseg_lse24_level2mbp_gtp_v1_0.price = {}
@@ -1179,7 +1179,7 @@ lseg_lse24_level2mbp_gtp_v1_0.price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_lse24_level2mbp_gtp_v1_0.reserved_1 = {}
@@ -1207,7 +1207,7 @@ lseg_lse24_level2mbp_gtp_v1_0.reserved_1.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_lse24_level2mbp_gtp_v1_0.reserved_12 = {}
@@ -1235,7 +1235,7 @@ lseg_lse24_level2mbp_gtp_v1_0.reserved_12.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_lse24_level2mbp_gtp_v1_0.reserved_4 = {}
@@ -1263,7 +1263,7 @@ lseg_lse24_level2mbp_gtp_v1_0.reserved_4.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7: Reserved for future use
 
 lseg_lse24_level2mbp_gtp_v1_0.reserved_7 = {}
@@ -1291,7 +1291,7 @@ lseg_lse24_level2mbp_gtp_v1_0.reserved_7.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_lse24_level2mbp_gtp_v1_0.reserved_8 = {}
@@ -1319,7 +1319,7 @@ lseg_lse24_level2mbp_gtp_v1_0.reserved_8.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_lse24_level2mbp_gtp_v1_0.second_reserved_8 = {}
@@ -1347,7 +1347,7 @@ lseg_lse24_level2mbp_gtp_v1_0.second_reserved_8.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Not Applicable to LSE
 
 lseg_lse24_level2mbp_gtp_v1_0.security_exchange = {}
@@ -1382,7 +1382,7 @@ lseg_lse24_level2mbp_gtp_v1_0.security_exchange.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_lse24_level2mbp_gtp_v1_0.segment = {}
@@ -1417,7 +1417,7 @@ lseg_lse24_level2mbp_gtp_v1_0.segment.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_lse24_level2mbp_gtp_v1_0.sequence_number = {}
@@ -1445,7 +1445,7 @@ lseg_lse24_level2mbp_gtp_v1_0.sequence_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason the trading session changed.
 
 lseg_lse24_level2mbp_gtp_v1_0.session_change_reason = {}
@@ -1483,7 +1483,7 @@ lseg_lse24_level2mbp_gtp_v1_0.session_change_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the price point.
 
 lseg_lse24_level2mbp_gtp_v1_0.side = {}
@@ -1533,7 +1533,7 @@ lseg_lse24_level2mbp_gtp_v1_0.side.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Displayed size of the order.
 
 lseg_lse24_level2mbp_gtp_v1_0.size = {}
@@ -1567,7 +1567,7 @@ lseg_lse24_level2mbp_gtp_v1_0.size.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Venue from which market data is received for the instrument.
 
 lseg_lse24_level2mbp_gtp_v1_0.source_venue = {}
@@ -1600,7 +1600,7 @@ lseg_lse24_level2mbp_gtp_v1_0.source_venue.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Splits: Number of orders at this price point.
 
 lseg_lse24_level2mbp_gtp_v1_0.splits = {}
@@ -1628,7 +1628,7 @@ lseg_lse24_level2mbp_gtp_v1_0.splits.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse24_level2mbp_gtp_v1_0.static_circuit_breaker_tolerances = {}
@@ -1659,7 +1659,7 @@ lseg_lse24_level2mbp_gtp_v1_0.static_circuit_breaker_tolerances.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Price: The value of price type statistics. If the Opening or Closing Price is cleared
 -- manually by the venue, '-1' will be stamped.
 
@@ -1691,7 +1691,7 @@ lseg_lse24_level2mbp_gtp_v1_0.statistic_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Size: The value of size type statistics.
 
 lseg_lse24_level2mbp_gtp_v1_0.statistic_size = {}
@@ -1725,7 +1725,7 @@ lseg_lse24_level2mbp_gtp_v1_0.statistic_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Type: The statistic that is disseminated with this message instance.
 
 lseg_lse24_level2mbp_gtp_v1_0.statistic_type = {}
@@ -1769,7 +1769,7 @@ lseg_lse24_level2mbp_gtp_v1_0.statistic_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_lse24_level2mbp_gtp_v1_0.third_reserved_8 = {}
@@ -1797,7 +1797,7 @@ lseg_lse24_level2mbp_gtp_v1_0.third_reserved_8.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: The tick structure applicable for the instrument.
 
 lseg_lse24_level2mbp_gtp_v1_0.tick_id = {}
@@ -1832,7 +1832,7 @@ lseg_lse24_level2mbp_gtp_v1_0.tick_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_lse24_level2mbp_gtp_v1_0.timestamp = {}
@@ -1860,7 +1860,7 @@ lseg_lse24_level2mbp_gtp_v1_0.timestamp.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier of the trade.
 
 lseg_lse24_level2mbp_gtp_v1_0.trade_id = {}
@@ -1888,7 +1888,7 @@ lseg_lse24_level2mbp_gtp_v1_0.trade_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: Qualifier of the trade.
 
 lseg_lse24_level2mbp_gtp_v1_0.trade_qualifier = {}
@@ -1941,7 +1941,7 @@ lseg_lse24_level2mbp_gtp_v1_0.trade_qualifier.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Type of the trade.
 
 lseg_lse24_level2mbp_gtp_v1_0.trade_type = {}
@@ -1980,7 +1980,7 @@ lseg_lse24_level2mbp_gtp_v1_0.trade_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current trading status of the instrument.
 
 lseg_lse24_level2mbp_gtp_v1_0.trading_status = {}
@@ -2090,7 +2090,7 @@ lseg_lse24_level2mbp_gtp_v1_0.trading_status.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: Execution timestamp as reported by the supported market. If a trade is
 -- cancelled or amended, this field will contain the transaction time of the original trade.
 
@@ -2119,7 +2119,7 @@ lseg_lse24_level2mbp_gtp_v1_0.transaction_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Turnover of all trades for the day.
 
 lseg_lse24_level2mbp_gtp_v1_0.turnover = {}
@@ -2150,7 +2150,7 @@ lseg_lse24_level2mbp_gtp_v1_0.turnover.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover On Book Only: Turnover for the day excluding off-book trades.
 
 lseg_lse24_level2mbp_gtp_v1_0.turnover_on_book_only = {}
@@ -2181,7 +2181,7 @@ lseg_lse24_level2mbp_gtp_v1_0.turnover_on_book_only.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_lse24_level2mbp_gtp_v1_0.venue_instrument_id = {}
@@ -2216,7 +2216,7 @@ lseg_lse24_level2mbp_gtp_v1_0.venue_instrument_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution: Market Identification Code (MIC) of the venue where the transaction was
 -- executed
 
@@ -2254,7 +2254,7 @@ lseg_lse24_level2mbp_gtp_v1_0.venue_of_execution.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Cumulative volume of all trades for the trading day.
 
 lseg_lse24_level2mbp_gtp_v1_0.volume = {}
@@ -2288,7 +2288,7 @@ lseg_lse24_level2mbp_gtp_v1_0.volume.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
 
 lseg_lse24_level2mbp_gtp_v1_0.volume_on_book_only = {}
@@ -2322,7 +2322,7 @@ lseg_lse24_level2mbp_gtp_v1_0.volume_on_book_only.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume weighted average price for the day for all trades.
 
 lseg_lse24_level2mbp_gtp_v1_0.vwap = {}
@@ -2353,7 +2353,7 @@ lseg_lse24_level2mbp_gtp_v1_0.vwap.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
 
 lseg_lse24_level2mbp_gtp_v1_0.vwap_on_book_only = {}
@@ -2389,7 +2389,7 @@ end
 -- Dissect Lseg Lse24 Level2Mbp Gtp 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Update Message: Contains a set of statistics that are not updated frequently.
 
 lseg_lse24_level2mbp_gtp_v1_0.statistics_update_message = {}
@@ -2467,7 +2467,7 @@ lseg_lse24_level2mbp_gtp_v1_0.statistics_update_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: Contains a set of statistics that are updated frequently, usually as a result
 -- of executions.
 
@@ -2550,7 +2550,7 @@ lseg_lse24_level2mbp_gtp_v1_0.statistics_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags
 
 lseg_lse24_level2mbp_gtp_v1_0.trade_flags = {}
@@ -2605,7 +2605,7 @@ lseg_lse24_level2mbp_gtp_v1_0.trade_flags.dissect = function(buffer, offset, pac
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent to indicate trades executed on supported markets.
 
 lseg_lse24_level2mbp_gtp_v1_0.trade_message = {}
@@ -2703,7 +2703,7 @@ lseg_lse24_level2mbp_gtp_v1_0.trade_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
 -- for the specified instrument.
 
@@ -2758,7 +2758,7 @@ lseg_lse24_level2mbp_gtp_v1_0.order_book_clear_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Mbp Message: Used to indicate individual price points of an MBP snapshot.
 
 lseg_lse24_level2mbp_gtp_v1_0.add_order_short_mbp_message = {}
@@ -2816,7 +2816,7 @@ lseg_lse24_level2mbp_gtp_v1_0.add_order_short_mbp_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Mbp Message: Indicates the first price point of a given side of an MBP snapshot.
 
 lseg_lse24_level2mbp_gtp_v1_0.add_order_mbp_message = {}
@@ -2898,7 +2898,7 @@ lseg_lse24_level2mbp_gtp_v1_0.add_order_mbp_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate scheduled and unscheduled session changes. When
 -- sent in the recovery channel, used to indicate the current trading status of an instrument.
 
@@ -2965,7 +2965,7 @@ lseg_lse24_level2mbp_gtp_v1_0.instrument_status_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order-book types that are allowed for the instrument
 
 lseg_lse24_level2mbp_gtp_v1_0.allowed_book_types = {}
@@ -3037,7 +3037,7 @@ lseg_lse24_level2mbp_gtp_v1_0.allowed_book_types.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Used to disseminate a common and limited set of data for all
 -- configured instrument types, except strategy instruments, on the real-time channels.
 
@@ -3188,7 +3188,7 @@ lseg_lse24_level2mbp_gtp_v1_0.instrument_directory_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_lse24_level2mbp_gtp_v1_0.system_event_message = {}
@@ -3238,7 +3238,7 @@ lseg_lse24_level2mbp_gtp_v1_0.system_event_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_lse24_level2mbp_gtp_v1_0.payload = {}
@@ -3285,7 +3285,7 @@ lseg_lse24_level2mbp_gtp_v1_0.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Udp Message Header
 
 lseg_lse24_level2mbp_gtp_v1_0.message_header = {}
@@ -3331,7 +3331,7 @@ lseg_lse24_level2mbp_gtp_v1_0.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 lseg_lse24_level2mbp_gtp_v1_0.message = {}
@@ -3403,7 +3403,7 @@ lseg_lse24_level2mbp_gtp_v1_0.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header
 
 lseg_lse24_level2mbp_gtp_v1_0.unit_header = {}
@@ -3460,7 +3460,7 @@ lseg_lse24_level2mbp_gtp_v1_0.unit_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Udp Packet
 
 lseg_lse24_level2mbp_gtp_v1_0.packet = {}

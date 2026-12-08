@@ -164,7 +164,7 @@ local tree = {
 -- Nse NseCm Snapshot Tbt 7.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Type: cMsgType. Code identifying message type [1, Char]
 
 nse_nsecm_snapshot_tbt_v7_0.client_message_type = {}
@@ -196,7 +196,7 @@ nse_nsecm_snapshot_tbt_v7_0.client_message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: The value of this field should be zero
 
 nse_nsecm_snapshot_tbt_v7_0.end_sequence_number = {}
@@ -224,7 +224,7 @@ nse_nsecm_snapshot_tbt_v7_0.end_sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sequence Number: Last sequence number of tick received on Mtbt till which this snapshot is
 -- published. For Equity Derivative (FO) segment, this field is unsigned int [4, Uint]
 
@@ -253,7 +253,7 @@ nse_nsecm_snapshot_tbt_v7_0.last_sequence_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total size of the packet including Stream Header and Stream Data [2, Short]
 
 nse_nsecm_snapshot_tbt_v7_0.message_length = {}
@@ -281,7 +281,7 @@ nse_nsecm_snapshot_tbt_v7_0.message_length.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying message type [1, Char]
 
 nse_nsecm_snapshot_tbt_v7_0.message_type = {}
@@ -314,7 +314,7 @@ nse_nsecm_snapshot_tbt_v7_0.message_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Records: Number of orders in the current message [4, Int]
 
 nse_nsecm_snapshot_tbt_v7_0.number_of_records = {}
@@ -342,7 +342,7 @@ nse_nsecm_snapshot_tbt_v7_0.number_of_records.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day Unique Order Reference Number
 
 nse_nsecm_snapshot_tbt_v7_0.order_id = {}
@@ -370,7 +370,7 @@ nse_nsecm_snapshot_tbt_v7_0.order_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order Type Values
 
 nse_nsecm_snapshot_tbt_v7_0.order_type = {}
@@ -403,7 +403,7 @@ nse_nsecm_snapshot_tbt_v7_0.order_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order (In Paise)
 
 nse_nsecm_snapshot_tbt_v7_0.price = {}
@@ -437,7 +437,7 @@ nse_nsecm_snapshot_tbt_v7_0.price.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quantity of the order
 
 nse_nsecm_snapshot_tbt_v7_0.quantity = {}
@@ -465,7 +465,7 @@ nse_nsecm_snapshot_tbt_v7_0.quantity.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Status
 
 nse_nsecm_snapshot_tbt_v7_0.request_status = {}
@@ -498,7 +498,7 @@ nse_nsecm_snapshot_tbt_v7_0.request_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Message Type: cMsgType. Code identifying message type [1, Char]
 
 nse_nsecm_snapshot_tbt_v7_0.response_message_type = {}
@@ -530,7 +530,7 @@ nse_nsecm_snapshot_tbt_v7_0.response_message_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the packet for this Stream Id, zero on a snapshot recovery
 -- response [4, Uint]
 
@@ -559,7 +559,7 @@ nse_nsecm_snapshot_tbt_v7_0.sequence_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Total size of the message, including snapshot header [4, Int]
 
 nse_nsecm_snapshot_tbt_v7_0.size = {}
@@ -587,7 +587,7 @@ nse_nsecm_snapshot_tbt_v7_0.size.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: The value of this field should be zero
 
 nse_nsecm_snapshot_tbt_v7_0.start_sequence_number = {}
@@ -615,7 +615,7 @@ nse_nsecm_snapshot_tbt_v7_0.start_sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Unique Stream Reference
 
 nse_nsecm_snapshot_tbt_v7_0.stream_id = {}
@@ -643,7 +643,7 @@ nse_nsecm_snapshot_tbt_v7_0.stream_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time in nanoseconds from 01-Jan-1980 00:00:00
 
 nse_nsecm_snapshot_tbt_v7_0.timestamp = {}
@@ -681,7 +681,7 @@ nse_nsecm_snapshot_tbt_v7_0.timestamp.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Unique Contract Identifier
 
 nse_nsecm_snapshot_tbt_v7_0.token = {}
@@ -709,7 +709,7 @@ nse_nsecm_snapshot_tbt_v7_0.token.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trans Code: Transcode of the message [2, Short]
 
 nse_nsecm_snapshot_tbt_v7_0.trans_code = {}
@@ -746,7 +746,7 @@ end
 -- Dissect Nse NseCm Snapshot Tbt 7.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Snapshot Recovery Response Message: Sent by the Orderbook Snapshot Recovery Server to
 -- indicate whether the request was processed successfully.
 
@@ -789,7 +789,7 @@ nse_nsecm_snapshot_tbt_v7_0.order_book_snapshot_recovery_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Payload: Branch
 
 nse_nsecm_snapshot_tbt_v7_0.response_payload = {}
@@ -809,7 +809,7 @@ nse_nsecm_snapshot_tbt_v7_0.response_payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Message: STREAM_DATA. First field is always Message Type and must be read/interpreted
 -- first.
 
@@ -874,7 +874,7 @@ nse_nsecm_snapshot_tbt_v7_0.response_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Header: STREAM_HEADER. For this message the sequence number will have the value 0.
 
 nse_nsecm_snapshot_tbt_v7_0.stream_header = {}
@@ -924,7 +924,7 @@ nse_nsecm_snapshot_tbt_v7_0.stream_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Packet: Snapshot recovery status answered before the snapshot buffer, behind the Stream
 -- Header of the multicast feed.
 
@@ -948,7 +948,7 @@ nse_nsecm_snapshot_tbt_v7_0.response_packet.dissect = function(buffer, packet, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Snapshot Recovery Request Message: Sent to the Orderbook Snapshot Recovery Server to
 -- request the order book snapshot.
 
@@ -999,7 +999,7 @@ nse_nsecm_snapshot_tbt_v7_0.order_book_snapshot_recovery_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nse_nsecm_snapshot_tbt_v7_0.client_payload = {}
@@ -1019,7 +1019,7 @@ nse_nsecm_snapshot_tbt_v7_0.client_payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Client request. First field is always Message Type and must be read/interpreted
 -- first.
 
@@ -1084,7 +1084,7 @@ nse_nsecm_snapshot_tbt_v7_0.client_message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Snapshot recovery request sent by the client. Carries no header.
 
 nse_nsecm_snapshot_tbt_v7_0.client_packet = {}
@@ -1104,7 +1104,7 @@ nse_nsecm_snapshot_tbt_v7_0.client_packet.dissect = function(buffer, packet, par
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Spread Order Message: Outstanding spread order in the order book at the last snapshot
 -- refresh.
 
@@ -1167,7 +1167,7 @@ nse_nsecm_snapshot_tbt_v7_0.new_spread_order_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: Outstanding normal order in the order book at the last snapshot refresh.
 
 nse_nsecm_snapshot_tbt_v7_0.new_order_message = {}
@@ -1229,7 +1229,7 @@ nse_nsecm_snapshot_tbt_v7_0.new_order_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nse_nsecm_snapshot_tbt_v7_0.payload = {}
@@ -1250,7 +1250,7 @@ nse_nsecm_snapshot_tbt_v7_0.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Order Book message. First field is always Message Type and must be read/interpreted
 -- first.
 
@@ -1312,7 +1312,7 @@ nse_nsecm_snapshot_tbt_v7_0.message.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Header: Snapshot header has a size of 16 bytes
 
 nse_nsecm_snapshot_tbt_v7_0.snapshot_header = {}
@@ -1370,7 +1370,7 @@ nse_nsecm_snapshot_tbt_v7_0.snapshot_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Single buffer containing the Snapshot Header followed by all Order Book messages.
 
 nse_nsecm_snapshot_tbt_v7_0.packet = {}

@@ -269,7 +269,7 @@ end
 -- Nasdaq NasdaqCanada Chixmmd Glimpse 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -310,7 +310,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.accepted_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.accepted_session = {}
@@ -335,7 +335,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.accepted_session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Size: Board Lot Size in Shares
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.board_lot_size = {}
@@ -375,7 +375,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.board_lot_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker: The three digit numeric TSX Broker Number or 001 for anonymous.
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.broker = {}
@@ -415,7 +415,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.broker.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: B = Buy Order; S = Sell Order
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.buy_sell_indicator = {}
@@ -448,7 +448,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.buy_sell_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_packet_type = {}
@@ -484,7 +484,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_packet_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: CAD = Canadian Dollars, USD = US Dollars
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.currency = {}
@@ -514,7 +514,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.currency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System event code, see Event Code values
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.event_code = {}
@@ -553,7 +553,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.event_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gef Eligible: Y = GEF Eligible, N = Not GEF Eligible
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.gef_eligible = {}
@@ -586,7 +586,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.gef_eligible.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: T = TSX, V = Venture, C = CSE, N = Neo
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.listing_market = {}
@@ -621,7 +621,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.listing_market.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Price: The display price of the order. Long form price: 12 whole number places followed by 7
 -- implied decimal digits.
 
@@ -669,7 +669,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.long_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Shares: Total number of shares being added to the book (may be less than the number of
 -- shares entered because part of the order may trade before being posted to the book).
 
@@ -710,7 +710,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.long_shares.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.message_type = {}
@@ -745,7 +745,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference: Day unique order reference number
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.order_reference = {}
@@ -785,7 +785,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.order_reference.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.password = {}
@@ -810,7 +810,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.password.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the order.
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.price = {}
@@ -857,7 +857,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.reject_reason_code = {}
@@ -885,7 +885,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.reject_reason_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -926,7 +926,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.requested_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -952,7 +952,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.requested_session.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.reserved_1 = {}
@@ -980,7 +980,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_packet_type = {}
@@ -1016,7 +1016,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_packet_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Total number of shares being added to the book (may be less than the number of shares
 -- entered because part of the order may trade before being posted to the book).
 
@@ -1057,7 +1057,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.shares.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soup Lf: Terminating line feed character
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.soup_lf = {}
@@ -1089,7 +1089,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.soup_lf.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Stock symbol
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.stock = {}
@@ -1114,7 +1114,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.stock.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free form human readable text
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.text = {}
@@ -1135,7 +1135,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.text.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight Eastern the message was generated
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.timestamp = {}
@@ -1213,7 +1213,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.timestamp.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: H = Halted, T = Trading
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.trading_state = {}
@@ -1246,7 +1246,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.trading_state.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Raw unsequenced message bytes
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.unsequenced_message = {}
@@ -1267,7 +1267,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.unsequenced_message.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.username = {}
@@ -1297,7 +1297,7 @@ end
 -- Dissect Nasdaq NasdaqCanada Chixmmd Glimpse 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Add Order Message: An Add Order Message indicates that CXC or CX2 has accepted a
 -- visible order into the book. It includes a day-unique Order Reference key assigned to the order.
 -- The issuing of an Add Order Message is not necessarily always for a new order (see Modification
@@ -1363,7 +1363,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.long_form_add_order_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An Add Order Message indicates that CXC or CX2 has accepted a visible order
 -- into the book. It includes a day-unique Order Reference key assigned to the order. The issuing of
 -- an Add Order Message is not necessarily always for a new order (see Modification of Existing
@@ -1428,7 +1428,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.add_order_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Status Message: At the start of each Canada GLIMPSE transmission, Nasdaq will disseminate
 -- stock status messages for all symbols in Nasdaq execution system for the current trading day. The
 -- Symbol Status spin may include halted issues.
@@ -1496,7 +1496,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.stock_status_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -1539,7 +1539,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.system_event_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.sequenced_message = {}
@@ -1562,7 +1562,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.sequenced_message.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Header: Time and type carried ahead of every sequenced Itch message
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.sequenced_message_header = {}
@@ -1608,7 +1608,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.sequenced_message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol.
@@ -1668,7 +1668,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.sequenced_data_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupTcp server sends this packet in response to an invalid Login
 -- Request Packet from the client.
 
@@ -1711,7 +1711,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.login_rejected_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupTcp server sends a Login Accepted Packet in response to receiving
 -- a valid Login Request from the client.
 
@@ -1758,7 +1758,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.login_accepted_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems.
 
@@ -1810,7 +1810,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.debug_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_payload = {}
@@ -1833,7 +1833,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: SoupTcp Packet Header sent by the server
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_packet_header = {}
@@ -1875,7 +1875,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Frame: One SoupTcp packet sent by the server, closed by a line feed
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_frame = {}
@@ -1961,7 +1961,7 @@ local server_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupTcp Packet
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_packet = {}
@@ -2001,7 +2001,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_packet.dissect = function(buffer
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server. These messages are not sequenced and
 -- may be lost in the event of a socket failure.
@@ -2054,7 +2054,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.unsequenced_data_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupTcp client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server.
 
@@ -2109,7 +2109,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.login_request_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_payload = {}
@@ -2131,7 +2131,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: SoupTcp Packet Header sent by the client
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_packet_header = {}
@@ -2173,7 +2173,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Frame: One SoupTcp packet sent by the client, closed by a line feed
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_frame = {}
@@ -2259,7 +2259,7 @@ local client_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupTcp Packet
 
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_packet = {}

@@ -2191,7 +2191,7 @@ local tree = {
 -- Cboe CfeFutures BinaryOrderEntry Boe 1.3.12 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.account = {}
@@ -2237,7 +2237,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.account.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Avg Px
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.avg_px = {}
@@ -2271,7 +2271,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.avg_px.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Liquidity Indicator
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.base_liquidity_indicator = {}
@@ -2324,7 +2324,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.base_liquidity_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orig On Reject
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_orig_on_reject = {}
@@ -2374,7 +2374,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_orig_on_reject.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Reason for the order cancellation. See ‘Section 8 – Reason Codes’ for a list of
 -- possible reasons.
 
@@ -2494,7 +2494,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Reason: See ‘Section 8 – Reason Codes’ for a list of possible reasons.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_reject_reason = {}
@@ -2613,7 +2613,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_reject_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Order Count: Number of orders cancelled. This field corresponds to CancelledOrderCount
 -- (7696) in CFE FIX.
 
@@ -2642,7 +2642,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancelled_order_count.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.capacity = {}
@@ -2692,7 +2692,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.capacity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: Corresponds to ClOrdID (11) in CFE FIX. Unique ID chosen by the client. Characters in
 -- the ASCII range 33-126 are allowed, except for comma, semicolon, and pipe. A leading tilde (~)
 -- cannot be sent on any ClOrdId and will result in a reject. These are reserved for internal use by
@@ -2745,7 +2745,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cl_ord_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_account = {}
@@ -2791,7 +2791,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_account.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_firm = {}
@@ -2837,7 +2837,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_firm.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Price
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_price = {}
@@ -2871,7 +2871,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Size
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_size = {}
@@ -2899,7 +2899,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Symbol
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_symbol = {}
@@ -2945,7 +2945,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.clearing_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta Number
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cmta_number = {}
@@ -2973,7 +2973,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cmta_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: Corresponds to ContraBroker (375) in CFE FIX. Value always set to “CFE”
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.contra_broker = {}
@@ -3019,7 +3019,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.contra_broker.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Price: For trade corrections, this is the new trade price. For trade breaks, this is
 -- set to 0.
 
@@ -3054,7 +3054,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.corrected_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Size
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.corrected_size = {}
@@ -3082,7 +3082,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.corrected_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cti Code
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cti_code = {}
@@ -3138,7 +3138,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cti_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cum_qty = {}
@@ -3166,7 +3166,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cum_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Handling Inst
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cust_order_handling_inst = {}
@@ -3228,7 +3228,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cust_order_handling_inst.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Group Id
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id = {}
@@ -3256,7 +3256,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Group Id Cnt: Number of repeating CustomGroupID included in this message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_cnt = {}
@@ -3284,7 +3284,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_cnt.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Group Id One: First CustomGroupID. Only present if CustomGroupIDCnt is non-zero.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one = {}
@@ -3312,7 +3312,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_id_one.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Group Idn: Last CustomGroupID.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn = {}
@@ -3340,7 +3340,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.custom_group_idn.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Avg Px
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.day_avg_px = {}
@@ -3374,7 +3374,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.day_avg_px.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Cum Qty
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.day_cum_qty = {}
@@ -3402,7 +3402,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.day_cum_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Order Qty
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.day_order_qty = {}
@@ -3430,7 +3430,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.day_order_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Corresponds to ExecID (17) in CFE FIX. Sent to the OCC in the Trade ID field. Execution
 -- ID. Unique across all matching units on a given day. Note: ExecIDs will be represented on ODROP
 -- and FIXDROP ports as base 36 ASCII. Example conversion: Decimal Base 36 28294005440239 A1234B567
@@ -3461,7 +3461,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.exec_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id: Corresponds to ExecRefID (19) in CFE FIX. Refers to the ExecID of the fill being
 -- cancelled or corrected.
 
@@ -3490,7 +3490,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.exec_ref_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.expire_time = {}
@@ -3518,7 +3518,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.expire_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fee Code
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.fee_code = {}
@@ -3564,7 +3564,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.fee_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frequent Trader Id
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.frequent_trader_id = {}
@@ -3610,7 +3610,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.frequent_trader_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.last_px = {}
@@ -3644,7 +3644,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.last_px.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Received Sequence Number: Last inbound (TPH to CFE) message sequence number processed by
 -- CFE.
 
@@ -3673,7 +3673,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.last_received_sequence_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.last_shares = {}
@@ -3701,7 +3701,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.last_shares.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.leaves_qty = {}
@@ -3729,7 +3729,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.leaves_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted, or the reason for the rejection. A = Login Accepted N = Not
 -- authorized (invalid username/pwd) D = Session is disabled B = Session in use S = Invalid session
 -- Q = Sequence ahead in Login message I = Invalid unit given in Login message F = Invalid return
@@ -3803,7 +3803,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.login_response_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Text: Human-readable text with additional information about the reason for
 -- rejection. ASCII NUL (0x00) filled on the right, if necessary.
 
@@ -3850,7 +3850,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.login_response_text.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: The reason why the Logout message was sent. U = User Requested E = End of Day A =
 -- Administrative ! = Protocol Violation
 
@@ -3907,7 +3907,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.logout_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason Text: Human-readable text with additional information about the reason for logout.
 -- Particularly useful if LogoutReason = ! (Protocol Violation).
 
@@ -3954,7 +3954,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.logout_reason_text.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Order Indicator
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.manual_order_indicator = {}
@@ -3997,7 +3997,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.manual_order_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Id
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.mass_cancel_id = {}
@@ -4043,7 +4043,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.mass_cancel_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Inst
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.mass_cancel_inst = {}
@@ -4089,7 +4089,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.mass_cancel_inst.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Unit: The matching unit which created this message. Only populated on sequenced,
 -- non-session level messages sent from Cboe to the Member; 0 for inbound and all session level
 -- messages.
@@ -4119,7 +4119,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.matching_unit.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.maturity_date = {}
@@ -4150,7 +4150,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.maturity_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes for the message, including this field but not including the two
 -- bytes of the StartOfMessage field.
 
@@ -4179,7 +4179,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.message_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Return message type for which the bitfields are being specified (e.g., 0x25 for an
 -- Order Acknowledgment message).
 
@@ -4308,7 +4308,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.min_qty = {}
@@ -4336,7 +4336,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.min_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Reject Reason: Reason for a modify rejection. See ‘Section 8 – Reason Codes’ for a list of
 -- possible reasons.
 
@@ -4456,7 +4456,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.modify_reject_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multileg Reporting Type
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.multileg_reporting_type = {}
@@ -4509,7 +4509,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.multileg_reporting_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Unspecified Unit Replay: Echoed back from the original Login Request message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.no_unspecified_unit_replay = {}
@@ -4537,7 +4537,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.no_unspecified_unit_replay.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Cancel Order Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -4566,7 +4566,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_cancel_order_bitfields.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Modify Order Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -4595,7 +4595,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_modify_order_bitfields.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of New Order Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -4624,7 +4624,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_new_order_bitfields.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Param Groups: A number, n (possibly 0), of parameter groups to follow.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_param_groups = {}
@@ -4652,7 +4652,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_param_groups.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Purge Orders Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -4681,7 +4681,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_purge_orders_bitfields.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Return Bitfields: Number of bitfields that follow; the fields they gate are appended.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_return_bitfields = {}
@@ -4709,7 +4709,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_return_bitfields.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Tas Restatement Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -4738,7 +4738,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_tas_restatement_bitfields
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Units: A number, n, of unit/sequence pairs to follow, one per unit. A pair for every
 -- unit will be sent, even if no messages have been sent to this port today. For unsuccessful
 -- logins, this will be 0.
@@ -4768,7 +4768,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_units.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Variance Restatement Bitfields: Number of bitfields that follow; the fields they gate
 -- are appended.
 
@@ -4797,7 +4797,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.number_of_variance_restatement_bitf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oeoid
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.oeoid = {}
@@ -4843,7 +4843,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.oeoid.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.open_close = {}
@@ -4896,7 +4896,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.open_close.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.ord_type = {}
@@ -4949,7 +4949,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.ord_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Corresponds to OrderID (37) in CFE FIX. Order identifier supplied by CFE. This
 -- identifier corresponds to the identifiers used in CFE market data products. Sent to the OCC in
 -- the Exchange Data field.
@@ -4979,7 +4979,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Corresponds to OrderQty (38) in CFE FIX. Order quantity. System limit is 999,999
 -- contracts.
 
@@ -5008,7 +5008,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: Reason for an order rejection. See ‘Section 8 – Reason Codes’ for a list of
 -- possible reasons.
 
@@ -5128,7 +5128,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_reject_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: Corresponds to OrigClOrdID (41) in CFE FIX. ClOrdID of the order to cancel. For
 -- mass cancel requests, must be empty (all zeroes).
 
@@ -5175,7 +5175,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.orig_cl_ord_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time: Corresponds to OrigTime (42). The date and time of the original trade, in GMT.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.orig_time = {}
@@ -5203,7 +5203,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.orig_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Param Group Length: Number of bytes for the parameter group, including this field.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.param_group_length = {}
@@ -5231,7 +5231,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.param_group_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Param Group Type: 0x80 = Unit Sequences, 0x81 = Return Bitfields
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.param_group_type = {}
@@ -5259,7 +5259,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.param_group_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by CFE.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.password = {}
@@ -5305,7 +5305,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.password.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Status
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.pending_status = {}
@@ -5355,7 +5355,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.pending_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevent Match
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.prevent_match = {}
@@ -5401,7 +5401,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.prevent_match.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevent Participant Match
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.prevent_participant_match = {}
@@ -5447,7 +5447,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.prevent_participant_match.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.price = {}
@@ -5481,7 +5481,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Name
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.product_name = {}
@@ -5527,7 +5527,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.product_name.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Reject Reason: Reason for a purge rejection. See ‘Section 8 – Reason Codes’ for a list of
 -- possible reasons.
 
@@ -5647,7 +5647,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_reject_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cnt: Number of repeating groups included in this quote update. Allowed values are 1-20.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_cnt = {}
@@ -5675,7 +5675,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_cnt.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject Reason: Reason for rejection of an entire Quote Update message by the matching
 -- engine. If an error is indicated, then no quotes were entered or updated. QuoteCnt will be 0.
 -- <space> = Success See Quote Reason Codes for a list of possible quote reject codes. Additional
@@ -5803,7 +5803,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_reject_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Result: Result of the quote request. Acceptance: A = New Quote L = Modified; loss of
 -- priority R = Modified; retains priority (size reduction) N = No change, matches existing quote D
 -- = New Quote, but may remove liquidity d = Modified, but may remove liquidity Cancellation: U =
@@ -5899,7 +5899,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_result.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Id: ID chosen by the client. Characters in the ASCII range 33-126 are allowed,
 -- except for comma, semicolon, and pipe. All quote response messages will include this identifier.
 -- Note: CFE only enforces uniqueness of QuoteUpdateID values among those not yet acknowledged by
@@ -5949,7 +5949,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_update_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for CFE Internal use
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_1 = {}
@@ -5977,7 +5977,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future expansion. To maintain forward compatibility, fill with 0.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_12 = {}
@@ -6005,7 +6005,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_12.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future expansion. To maintain forward compatibility, fill with 0.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_16 = {}
@@ -6033,7 +6033,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_16.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 17: Reserved for future expansion. Filled with 0.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_17 = {}
@@ -6061,7 +6061,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_17.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future expansion. To maintain forward compatibility, fill with 0.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_4 = {}
@@ -6089,7 +6089,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_4.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: Reserved for future expansion. To maintain forward compatibility, fill with 0.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_6 = {}
@@ -6117,7 +6117,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.reserved_6.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restatement Reason: The reason for this Quote Restated message. Q = Liquidity W = Wash CFE
 -- reserves the right to add new values as necessary without prior notice.
 
@@ -6168,7 +6168,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.restatement_reason.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Bitfield: Bitfield identifying fields to return.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.return_bitfield = {}
@@ -6196,7 +6196,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.return_bitfield.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Reset
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.risk_reset = {}
@@ -6242,7 +6242,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.risk_reset.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Reset Result: <space> = Ignored; exceeds 1 reset per second Y = Success F = Rejected;
 -- exceeds firm reset limit C = Rejected; exceeds Custom Group ID limit E = Rejected; empty
 -- ResetRisk field I = Rejected; Incorrect data center S = Rejected; exceeds product level reset
@@ -6319,7 +6319,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.risk_reset_result.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Status Id: Unique identifier for this Reset Risk request. Response message will have this
 -- corresponding identifier. Note: CFE only enforces uniqueness of RiskStatusID values among
 -- currently unacknowledged requests. However, we strongly recommend that you keep your RiskStatusID
@@ -6368,7 +6368,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.risk_status_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Exec Id
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.secondary_exec_id = {}
@@ -6396,7 +6396,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.secondary_exec_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.secondary_order_id = {}
@@ -6424,7 +6424,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.secondary_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence number for this message. Cboe-to-Member messages sequenced
 -- distinctly per matching unit; Member-to-Cboe sequenced across all matching units with a single
 -- stream.
@@ -6454,7 +6454,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: Session Sub ID supplied by CFE.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.session_sub_id = {}
@@ -6500,7 +6500,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.session_sub_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Corresponds to Side (54) in CFE FIX. 1 = Buy 2 = Sell
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.side = {}
@@ -6550,7 +6550,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Modifier: Controls the behavior of the OrderQty field. Using “R” allows for a TPH to ensure
 -- that in-flight fills or cancels do not result in unwanted additional size exposure. NULL (0x00) =
 -- New quote size will be set to value of OrderQty. R = Reduce outstanding size of quote by the
@@ -6598,7 +6598,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.size_modifier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: BA BA (47802). Two initial bytes present to aid in message reassembly for
 -- network capture purposes.
 
@@ -6627,7 +6627,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.start_of_message.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.stop_px = {}
@@ -6661,7 +6661,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.stop_px.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Liquidity Indicator
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.sub_liquidity_indicator = {}
@@ -6714,7 +6714,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.sub_liquidity_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.symbol_long = {}
@@ -6760,7 +6760,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.symbol_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: CFE native identifier
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.symbol_short = {}
@@ -6806,7 +6806,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.symbol_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Human readable text with more information about the reject reason.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.text = {}
@@ -6852,7 +6852,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.text.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.time_in_force = {}
@@ -6911,7 +6911,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.time_in_force.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_date = {}
@@ -6942,7 +6942,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time the event occurred in the CFE Matching Engine (not the time the
 -- message was sent).
 
@@ -6971,7 +6971,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.transaction_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Number: A unit number.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.unit_number = {}
@@ -6999,7 +6999,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.unit_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Sequence: Highest available CFE to TPH sequence number for the unit.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.unit_sequence = {}
@@ -7027,7 +7027,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.unit_sequence.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by CFE.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.username = {}
@@ -7073,7 +7073,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.username.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price: New working price
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.working_price = {}
@@ -7106,7 +7106,7 @@ end
 -- Dissect Cboe CfeFutures BinaryOrderEntry Boe 1.3.12
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Quote Restatement Message: Variance Quote Restatement Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_quote_restatement_message = {}
@@ -7183,7 +7183,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_quote_restatement_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Quote Restatement Message: TAS Quote Restatement Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_quote_restatement_message = {}
@@ -7257,7 +7257,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_quote_restatement_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 18: BitSet VarianceRestatement byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_18 = {}
@@ -7351,7 +7351,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_18.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 17: BitSet VarianceRestatement byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_17 = {}
@@ -7445,7 +7445,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_17.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 16: BitSet VarianceRestatement byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_16 = {}
@@ -7539,7 +7539,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_16.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 15: BitSet VarianceRestatement byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_15 = {}
@@ -7633,7 +7633,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_15.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 14: BitSet VarianceRestatement byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_14 = {}
@@ -7727,7 +7727,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_14.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 13: BitSet VarianceRestatement byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_13 = {}
@@ -7821,7 +7821,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_13.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 12: BitSet VarianceRestatement byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_12 = {}
@@ -7915,7 +7915,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_12.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 11: BitSet VarianceRestatement byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_11 = {}
@@ -8009,7 +8009,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_11.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 10: BitSet VarianceRestatement byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_10 = {}
@@ -8103,7 +8103,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_10.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 9: BitSet VarianceRestatement byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_9 = {}
@@ -8197,7 +8197,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_9.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 8: BitSet VarianceRestatement byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_8 = {}
@@ -8291,7 +8291,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_8.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 7: BitSet VarianceRestatement byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_7 = {}
@@ -8385,7 +8385,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_7.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 6: BitSet VarianceRestatement byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_6 = {}
@@ -8479,7 +8479,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_6.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 5: BitSet VarianceRestatement byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_5 = {}
@@ -8573,7 +8573,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_5.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 4: BitSet VarianceRestatement byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_4 = {}
@@ -8667,7 +8667,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_4.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 3: BitSet VarianceRestatement byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_3 = {}
@@ -8761,7 +8761,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_3.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 2: BitSet VarianceRestatement byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_2 = {}
@@ -8855,7 +8855,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_2.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement Bitfield 1: BitSet VarianceRestatement byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_1 = {}
@@ -8949,7 +8949,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_bitfield_1.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variance Restatement New Order Message Message: Variance Restatement (New Order Message) Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_new_order_message_message = {}
@@ -9485,7 +9485,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.variance_restatement_new_order_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 18: BitSet TASRestatement byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_18 = {}
@@ -9579,7 +9579,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_18.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 17: BitSet TASRestatement byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_17 = {}
@@ -9673,7 +9673,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_17.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 16: BitSet TASRestatement byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_16 = {}
@@ -9767,7 +9767,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_16.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 15: BitSet TASRestatement byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_15 = {}
@@ -9861,7 +9861,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_15.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 14: BitSet TASRestatement byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_14 = {}
@@ -9955,7 +9955,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_14.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 13: BitSet TASRestatement byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_13 = {}
@@ -10049,7 +10049,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_13.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 12: BitSet TASRestatement byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_12 = {}
@@ -10143,7 +10143,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_12.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 11: BitSet TASRestatement byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_11 = {}
@@ -10237,7 +10237,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_11.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 10: BitSet TASRestatement byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_10 = {}
@@ -10331,7 +10331,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_10.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 9: BitSet TASRestatement byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_9 = {}
@@ -10425,7 +10425,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_9.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 8: BitSet TASRestatement byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_8 = {}
@@ -10519,7 +10519,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_8.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 7: BitSet TASRestatement byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_7 = {}
@@ -10613,7 +10613,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_7.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 6: BitSet TASRestatement byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_6 = {}
@@ -10707,7 +10707,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_6.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 5: BitSet TASRestatement byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_5 = {}
@@ -10801,7 +10801,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_5.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 4: BitSet TASRestatement byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_4 = {}
@@ -10895,7 +10895,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_4.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 3: BitSet TASRestatement byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_3 = {}
@@ -10989,7 +10989,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_3.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 2: BitSet TASRestatement byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_2 = {}
@@ -11083,7 +11083,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_2.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement Bitfield 1: BitSet TASRestatement byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_1 = {}
@@ -11177,7 +11177,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_bitfield_1.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tas Restatement New Order Message Message: TAS Restatement (New Order Message) Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_new_order_message_message = {}
@@ -11704,7 +11704,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.tas_restatement_new_order_message_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Acknowledgment Message: Mass Cancel Acknowledgment Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.mass_cancel_acknowledgment_message = {}
@@ -11769,7 +11769,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.mass_cancel_acknowledgment_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset Risk Acknowledgment Message: Reset Risk Acknowledgment Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.reset_risk_acknowledgment_message = {}
@@ -11824,7 +11824,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.reset_risk_acknowledgment_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 18: BitSet PurgeRejected byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_18 = {}
@@ -11918,7 +11918,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_18.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 17: BitSet PurgeRejected byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_17 = {}
@@ -12012,7 +12012,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_17.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 16: BitSet PurgeRejected byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_16 = {}
@@ -12106,7 +12106,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_16.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 15: BitSet PurgeRejected byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_15 = {}
@@ -12200,7 +12200,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_15.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 14: BitSet PurgeRejected byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_14 = {}
@@ -12294,7 +12294,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_14.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 13: BitSet PurgeRejected byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_13 = {}
@@ -12388,7 +12388,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_13.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 12: BitSet PurgeRejected byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_12 = {}
@@ -12482,7 +12482,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_12.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 11: BitSet PurgeRejected byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_11 = {}
@@ -12576,7 +12576,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_11.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 10: BitSet PurgeRejected byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_10 = {}
@@ -12670,7 +12670,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_10.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 9: BitSet PurgeRejected byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_9 = {}
@@ -12764,7 +12764,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_9.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 8: BitSet PurgeRejected byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_8 = {}
@@ -12858,7 +12858,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_8.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 7: BitSet PurgeRejected byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_7 = {}
@@ -12952,7 +12952,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_7.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 6: BitSet PurgeRejected byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_6 = {}
@@ -13046,7 +13046,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_6.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 5: BitSet PurgeRejected byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_5 = {}
@@ -13140,7 +13140,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_5.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 4: BitSet PurgeRejected byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_4 = {}
@@ -13234,7 +13234,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_4.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 3: BitSet PurgeRejected byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_3 = {}
@@ -13328,7 +13328,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_3.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 2: BitSet PurgeRejected byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_2 = {}
@@ -13422,7 +13422,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_2.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Return Bitfield 1: BitSet PurgeRejected byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_1 = {}
@@ -13516,7 +13516,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_return_bitfield_1.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Message: Purge Rejected Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_message = {}
@@ -13791,7 +13791,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_rejected_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 18: BitSet TradeCancelorCorrect byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_18 = {}
@@ -13885,7 +13885,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 17: BitSet TradeCancelorCorrect byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_17 = {}
@@ -13979,7 +13979,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 16: BitSet TradeCancelorCorrect byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_16 = {}
@@ -14073,7 +14073,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 15: BitSet TradeCancelorCorrect byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_15 = {}
@@ -14167,7 +14167,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 14: BitSet TradeCancelorCorrect byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_14 = {}
@@ -14261,7 +14261,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 13: BitSet TradeCancelorCorrect byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_13 = {}
@@ -14355,7 +14355,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 12: BitSet TradeCancelorCorrect byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_12 = {}
@@ -14449,7 +14449,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 11: BitSet TradeCancelorCorrect byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_11 = {}
@@ -14543,7 +14543,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 10: BitSet TradeCancelorCorrect byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_10 = {}
@@ -14637,7 +14637,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 9: BitSet TradeCancelorCorrect byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_9 = {}
@@ -14731,7 +14731,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 8: BitSet TradeCancelorCorrect byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_8 = {}
@@ -14825,7 +14825,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 7: BitSet TradeCancelorCorrect byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_7 = {}
@@ -14919,7 +14919,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 6: BitSet TradeCancelorCorrect byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_6 = {}
@@ -15013,7 +15013,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 5: BitSet TradeCancelorCorrect byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_5 = {}
@@ -15107,7 +15107,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 4: BitSet TradeCancelorCorrect byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_4 = {}
@@ -15201,7 +15201,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 3: BitSet TradeCancelorCorrect byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_3 = {}
@@ -15295,7 +15295,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 2: BitSet TradeCancelorCorrect byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_2 = {}
@@ -15389,7 +15389,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct Return Bitfield 1: BitSet TradeCancelorCorrect byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfield_1 = {}
@@ -15483,7 +15483,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancelor_correct_return_bitfi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Or Correct Message: Trade Cancel or Correct Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancel_or_correct_message = {}
@@ -15830,7 +15830,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.trade_cancel_or_correct_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Execution Message: Quote Execution Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_execution_message = {}
@@ -15918,7 +15918,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_execution_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 18: BitSet OrderExecution byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_18 = {}
@@ -16012,7 +16012,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_18.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 17: BitSet OrderExecution byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_17 = {}
@@ -16106,7 +16106,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_17.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 16: BitSet OrderExecution byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_16 = {}
@@ -16200,7 +16200,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_16.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 15: BitSet OrderExecution byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_15 = {}
@@ -16294,7 +16294,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_15.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 14: BitSet OrderExecution byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_14 = {}
@@ -16388,7 +16388,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_14.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 13: BitSet OrderExecution byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_13 = {}
@@ -16482,7 +16482,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_13.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 12: BitSet OrderExecution byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_12 = {}
@@ -16576,7 +16576,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_12.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 11: BitSet OrderExecution byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_11 = {}
@@ -16670,7 +16670,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_11.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 10: BitSet OrderExecution byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_10 = {}
@@ -16764,7 +16764,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_10.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 9: BitSet OrderExecution byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_9 = {}
@@ -16858,7 +16858,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_9.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 8: BitSet OrderExecution byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_8 = {}
@@ -16952,7 +16952,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_8.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 7: BitSet OrderExecution byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_7 = {}
@@ -17046,7 +17046,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_7.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 6: BitSet OrderExecution byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_6 = {}
@@ -17140,7 +17140,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_6.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 5: BitSet OrderExecution byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_5 = {}
@@ -17234,7 +17234,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_5.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 4: BitSet OrderExecution byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_4 = {}
@@ -17328,7 +17328,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_4.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 3: BitSet OrderExecution byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_3 = {}
@@ -17422,7 +17422,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_3.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 2: BitSet OrderExecution byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_2 = {}
@@ -17516,7 +17516,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_2.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Return Bitfield 1: BitSet OrderExecution byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_1 = {}
@@ -17610,7 +17610,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_return_bitfield_1.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message: Order Execution Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_message = {}
@@ -18191,7 +18191,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_execution_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 18: BitSet CancelRejected byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_18 = {}
@@ -18285,7 +18285,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_18.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 17: BitSet CancelRejected byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_17 = {}
@@ -18379,7 +18379,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_17.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 16: BitSet CancelRejected byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_16 = {}
@@ -18473,7 +18473,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_16.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 15: BitSet CancelRejected byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_15 = {}
@@ -18567,7 +18567,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_15.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 14: BitSet CancelRejected byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_14 = {}
@@ -18661,7 +18661,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_14.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 13: BitSet CancelRejected byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_13 = {}
@@ -18755,7 +18755,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_13.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 12: BitSet CancelRejected byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_12 = {}
@@ -18849,7 +18849,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_12.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 11: BitSet CancelRejected byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_11 = {}
@@ -18943,7 +18943,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_11.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 10: BitSet CancelRejected byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_10 = {}
@@ -19037,7 +19037,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_10.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 9: BitSet CancelRejected byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_9 = {}
@@ -19131,7 +19131,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_9.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 8: BitSet CancelRejected byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_8 = {}
@@ -19225,7 +19225,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_8.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 7: BitSet CancelRejected byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_7 = {}
@@ -19319,7 +19319,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_7.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 6: BitSet CancelRejected byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_6 = {}
@@ -19413,7 +19413,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_6.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 5: BitSet CancelRejected byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_5 = {}
@@ -19507,7 +19507,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_5.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 4: BitSet CancelRejected byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_4 = {}
@@ -19601,7 +19601,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_4.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 3: BitSet CancelRejected byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_3 = {}
@@ -19695,7 +19695,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_3.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 2: BitSet CancelRejected byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_2 = {}
@@ -19789,7 +19789,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_2.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Return Bitfield 1: BitSet CancelRejected byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_1 = {}
@@ -19883,7 +19883,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_return_bitfield_1.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Message: Cancel Rejected Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_message = {}
@@ -20296,7 +20296,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_rejected_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancelled Message: Quote Cancelled Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_cancelled_message = {}
@@ -20363,7 +20363,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_cancelled_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 18: BitSet OrderCancelled byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_18 = {}
@@ -20457,7 +20457,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_18.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 17: BitSet OrderCancelled byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_17 = {}
@@ -20551,7 +20551,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_17.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 16: BitSet OrderCancelled byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_16 = {}
@@ -20645,7 +20645,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_16.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 15: BitSet OrderCancelled byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_15 = {}
@@ -20739,7 +20739,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_15.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 14: BitSet OrderCancelled byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_14 = {}
@@ -20833,7 +20833,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_14.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 13: BitSet OrderCancelled byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_13 = {}
@@ -20927,7 +20927,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_13.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 12: BitSet OrderCancelled byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_12 = {}
@@ -21021,7 +21021,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_12.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 11: BitSet OrderCancelled byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_11 = {}
@@ -21115,7 +21115,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_11.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 10: BitSet OrderCancelled byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_10 = {}
@@ -21209,7 +21209,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_10.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 9: BitSet OrderCancelled byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_9 = {}
@@ -21303,7 +21303,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_9.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 8: BitSet OrderCancelled byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_8 = {}
@@ -21397,7 +21397,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_8.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 7: BitSet OrderCancelled byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_7 = {}
@@ -21491,7 +21491,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_7.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 6: BitSet OrderCancelled byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_6 = {}
@@ -21585,7 +21585,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_6.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 5: BitSet OrderCancelled byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_5 = {}
@@ -21679,7 +21679,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_5.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 4: BitSet OrderCancelled byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_4 = {}
@@ -21773,7 +21773,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_4.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 3: BitSet OrderCancelled byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_3 = {}
@@ -21867,7 +21867,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_3.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 2: BitSet OrderCancelled byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_2 = {}
@@ -21961,7 +21961,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_2.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Return Bitfield 1: BitSet OrderCancelled byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_1 = {}
@@ -22055,7 +22055,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_return_bitfield_1.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Message: Order Cancelled Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_message = {}
@@ -22564,7 +22564,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_cancelled_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 18: BitSet UserModifyRejected byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_18 = {}
@@ -22658,7 +22658,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 17: BitSet UserModifyRejected byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_17 = {}
@@ -22752,7 +22752,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 16: BitSet UserModifyRejected byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_16 = {}
@@ -22846,7 +22846,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 15: BitSet UserModifyRejected byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_15 = {}
@@ -22940,7 +22940,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 14: BitSet UserModifyRejected byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_14 = {}
@@ -23034,7 +23034,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 13: BitSet UserModifyRejected byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_13 = {}
@@ -23128,7 +23128,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 12: BitSet UserModifyRejected byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_12 = {}
@@ -23222,7 +23222,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 11: BitSet UserModifyRejected byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_11 = {}
@@ -23316,7 +23316,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 10: BitSet UserModifyRejected byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_10 = {}
@@ -23410,7 +23410,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 9: BitSet UserModifyRejected byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_9 = {}
@@ -23504,7 +23504,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 8: BitSet UserModifyRejected byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_8 = {}
@@ -23598,7 +23598,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 7: BitSet UserModifyRejected byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_7 = {}
@@ -23692,7 +23692,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 6: BitSet UserModifyRejected byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_6 = {}
@@ -23786,7 +23786,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 5: BitSet UserModifyRejected byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_5 = {}
@@ -23880,7 +23880,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 4: BitSet UserModifyRejected byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_4 = {}
@@ -23974,7 +23974,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 3: BitSet UserModifyRejected byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_3 = {}
@@ -24068,7 +24068,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 2: BitSet UserModifyRejected byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_2 = {}
@@ -24162,7 +24162,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Return Bitfield 1: BitSet UserModifyRejected byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfield_1 = {}
@@ -24256,7 +24256,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected Message: User Modify Rejected Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_message = {}
@@ -24525,7 +24525,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.user_modify_rejected_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Restated Message: Quote Restated Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_restated_message = {}
@@ -24598,7 +24598,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_restated_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 18: BitSet OrderModified byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_18 = {}
@@ -24692,7 +24692,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_18.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 17: BitSet OrderModified byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_17 = {}
@@ -24786,7 +24786,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_17.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 16: BitSet OrderModified byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_16 = {}
@@ -24880,7 +24880,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_16.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 15: BitSet OrderModified byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_15 = {}
@@ -24974,7 +24974,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_15.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 14: BitSet OrderModified byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_14 = {}
@@ -25068,7 +25068,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_14.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 13: BitSet OrderModified byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_13 = {}
@@ -25162,7 +25162,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_13.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 12: BitSet OrderModified byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_12 = {}
@@ -25256,7 +25256,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_12.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 11: BitSet OrderModified byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_11 = {}
@@ -25350,7 +25350,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_11.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 10: BitSet OrderModified byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_10 = {}
@@ -25444,7 +25444,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_10.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 9: BitSet OrderModified byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_9 = {}
@@ -25538,7 +25538,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_9.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 8: BitSet OrderModified byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_8 = {}
@@ -25632,7 +25632,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_8.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 7: BitSet OrderModified byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_7 = {}
@@ -25726,7 +25726,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_7.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 6: BitSet OrderModified byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_6 = {}
@@ -25820,7 +25820,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_6.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 5: BitSet OrderModified byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_5 = {}
@@ -25914,7 +25914,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_5.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 4: BitSet OrderModified byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_4 = {}
@@ -26008,7 +26008,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_4.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 3: BitSet OrderModified byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_3 = {}
@@ -26102,7 +26102,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_3.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 2: BitSet OrderModified byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_2 = {}
@@ -26196,7 +26196,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_2.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Return Bitfield 1: BitSet OrderModified byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_1 = {}
@@ -26290,7 +26290,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_return_bitfield_1.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Message: Order Modified Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_message = {}
@@ -26781,7 +26781,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_modified_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Rejected Message: Quote Update Rejected Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_update_rejected_message = {}
@@ -26846,7 +26846,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_update_rejected_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 18: BitSet OrderRejected byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_18 = {}
@@ -26940,7 +26940,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_18.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 17: BitSet OrderRejected byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_17 = {}
@@ -27034,7 +27034,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_17.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 16: BitSet OrderRejected byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_16 = {}
@@ -27128,7 +27128,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_16.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 15: BitSet OrderRejected byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_15 = {}
@@ -27222,7 +27222,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_15.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 14: BitSet OrderRejected byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_14 = {}
@@ -27316,7 +27316,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_14.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 13: BitSet OrderRejected byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_13 = {}
@@ -27410,7 +27410,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_13.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 12: BitSet OrderRejected byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_12 = {}
@@ -27504,7 +27504,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_12.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 11: BitSet OrderRejected byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_11 = {}
@@ -27598,7 +27598,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_11.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 10: BitSet OrderRejected byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_10 = {}
@@ -27692,7 +27692,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_10.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 9: BitSet OrderRejected byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_9 = {}
@@ -27786,7 +27786,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_9.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 8: BitSet OrderRejected byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_8 = {}
@@ -27880,7 +27880,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_8.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 7: BitSet OrderRejected byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_7 = {}
@@ -27974,7 +27974,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_7.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 6: BitSet OrderRejected byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_6 = {}
@@ -28068,7 +28068,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_6.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 5: BitSet OrderRejected byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_5 = {}
@@ -28162,7 +28162,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_5.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 4: BitSet OrderRejected byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_4 = {}
@@ -28256,7 +28256,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_4.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 3: BitSet OrderRejected byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_3 = {}
@@ -28350,7 +28350,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_3.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 2: BitSet OrderRejected byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_2 = {}
@@ -28444,7 +28444,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_2.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Return Bitfield 1: BitSet OrderRejected byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_1 = {}
@@ -28538,7 +28538,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_return_bitfield_1.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Message: Order Rejected Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_message = {}
@@ -28996,7 +28996,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_rejected_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Acknowledgment Quote: Repeating group stated QuoteCnt times.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_update_acknowledgment_quote = {}
@@ -29060,7 +29060,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_update_acknowledgment_quote.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Acknowledgment Message: Quote Update Acknowledgment Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_update_acknowledgment_message = {}
@@ -29133,7 +29133,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_update_acknowledgment_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 18: BitSet OrderAcknowledgment byte 18.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_18 = {}
@@ -29227,7 +29227,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 17: BitSet OrderAcknowledgment byte 17.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_17 = {}
@@ -29321,7 +29321,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 16: BitSet OrderAcknowledgment byte 16.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_16 = {}
@@ -29415,7 +29415,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 15: BitSet OrderAcknowledgment byte 15.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_15 = {}
@@ -29509,7 +29509,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 14: BitSet OrderAcknowledgment byte 14.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_14 = {}
@@ -29603,7 +29603,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 13: BitSet OrderAcknowledgment byte 13.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_13 = {}
@@ -29697,7 +29697,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 12: BitSet OrderAcknowledgment byte 12.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_12 = {}
@@ -29791,7 +29791,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 11: BitSet OrderAcknowledgment byte 11.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_11 = {}
@@ -29885,7 +29885,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 10: BitSet OrderAcknowledgment byte 10.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_10 = {}
@@ -29979,7 +29979,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 9: BitSet OrderAcknowledgment byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_9 = {}
@@ -30073,7 +30073,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 8: BitSet OrderAcknowledgment byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_8 = {}
@@ -30167,7 +30167,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 7: BitSet OrderAcknowledgment byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_7 = {}
@@ -30261,7 +30261,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 6: BitSet OrderAcknowledgment byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_6 = {}
@@ -30355,7 +30355,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 5: BitSet OrderAcknowledgment byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_5 = {}
@@ -30449,7 +30449,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 4: BitSet OrderAcknowledgment byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_4 = {}
@@ -30543,7 +30543,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 3: BitSet OrderAcknowledgment byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_3 = {}
@@ -30637,7 +30637,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 2: BitSet OrderAcknowledgment byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_2 = {}
@@ -30731,7 +30731,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Return Bitfield 1: BitSet OrderAcknowledgment byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfield_1 = {}
@@ -30825,7 +30825,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment Message: Order Acknowledgment Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_message = {}
@@ -31361,7 +31361,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.order_acknowledgment_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset Risk Message: Reset Risk Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.reset_risk_message = {}
@@ -31432,7 +31432,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.reset_risk_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Orders Bitfield 2: BitSet PurgeOrders byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_orders_bitfield_2 = {}
@@ -31526,7 +31526,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_orders_bitfield_2.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Orders Bitfield 1: BitSet PurgeOrders byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_orders_bitfield_1 = {}
@@ -31620,7 +31620,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_orders_bitfield_1.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Orders Message: Purge Orders Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_orders_message = {}
@@ -31764,7 +31764,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.purge_orders_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote: Repeating group stated QuoteCnt times.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote = {}
@@ -31836,7 +31836,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Message: Quote Update Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_update_message = {}
@@ -31933,7 +31933,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.quote_update_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Bitfield 2: BitSet ModifyOrder byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.modify_order_bitfield_2 = {}
@@ -32027,7 +32027,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.modify_order_bitfield_2.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Bitfield 1: BitSet ModifyOrder byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.modify_order_bitfield_1 = {}
@@ -32121,7 +32121,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.modify_order_bitfield_1.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: Modify Order Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.modify_order_message = {}
@@ -32291,7 +32291,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.modify_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Bitfield 2: BitSet CancelOrder byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_order_bitfield_2 = {}
@@ -32385,7 +32385,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_order_bitfield_2.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Bitfield 1: BitSet CancelOrder byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_order_bitfield_1 = {}
@@ -32479,7 +32479,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_order_bitfield_1.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: Cancel Order Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_order_message = {}
@@ -32610,7 +32610,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.cancel_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Bitfield 9: BitSet NewOrder byte 9.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_9 = {}
@@ -32704,7 +32704,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_9.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Bitfield 8: BitSet NewOrder byte 8.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_8 = {}
@@ -32798,7 +32798,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_8.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Bitfield 7: BitSet NewOrder byte 7.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_7 = {}
@@ -32892,7 +32892,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_7.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Bitfield 6: BitSet NewOrder byte 6.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_6 = {}
@@ -32986,7 +32986,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_6.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Bitfield 5: BitSet NewOrder byte 5.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_5 = {}
@@ -33080,7 +33080,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_5.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Bitfield 4: BitSet NewOrder byte 4.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_4 = {}
@@ -33174,7 +33174,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_4.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Bitfield 3: BitSet NewOrder byte 3.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_3 = {}
@@ -33268,7 +33268,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_3.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Bitfield 2: BitSet NewOrder byte 2.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_2 = {}
@@ -33362,7 +33362,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_2.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Bitfield 1: BitSet NewOrder byte 1.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_1 = {}
@@ -33456,7 +33456,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_bitfield_1.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: New Order Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_message = {}
@@ -33814,7 +33814,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.new_order_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: Replay Complete Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.replay_complete_message = {}
@@ -33833,7 +33833,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.replay_complete_message.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Message: Server Heartbeat Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.server_heartbeat_message = {}
@@ -33852,7 +33852,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.server_heartbeat_message.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Units: Repeating group stated NumberOfUnits times.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.units = {}
@@ -33904,7 +33904,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.units.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Logout Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.logout_message = {}
@@ -33970,7 +33970,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.logout_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Bitfields: Repeating group stated NumberOfReturnBitfields times.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.return_bitfields = {}
@@ -34018,7 +34018,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.return_bitfields.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Bitfields Param Group
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.return_bitfields_param_group = {}
@@ -34079,7 +34079,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.return_bitfields_param_group.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Sequences Param Group
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.unit_sequences_param_group = {}
@@ -34140,7 +34140,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.unit_sequences_param_group.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ParamGroupPayload: Raw parameter group bytes, read as the group its ParamGroupType names
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.paramgrouppayload = {}
@@ -34159,7 +34159,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.paramgrouppayload.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Param Group: Repeating group stated NumberOfParamGroups times.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.param_group = {}
@@ -34225,7 +34225,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.param_group.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Login Response Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.login_response_message = {}
@@ -34302,7 +34302,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.login_response_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Message: Client Heartbeat Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.client_heartbeat_message = {}
@@ -34321,7 +34321,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.client_heartbeat_message.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message: Logout Request Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.logout_request_message = {}
@@ -34340,7 +34340,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.logout_request_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Login Request Message.
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.login_request_message = {}
@@ -34406,7 +34406,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.login_request_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Branch
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.message = {}
@@ -34549,7 +34549,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.message.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: 10-byte BOE v2 message header. Every message starts with StartOfMessage = 0xBA
 -- 0xBA.
 
@@ -34608,7 +34608,7 @@ cboe_cfefutures_binaryorderentry_boe_v1_3_12.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Binary Order Entry Tcp Packet
 
 cboe_cfefutures_binaryorderentry_boe_v1_3_12.packet = {}

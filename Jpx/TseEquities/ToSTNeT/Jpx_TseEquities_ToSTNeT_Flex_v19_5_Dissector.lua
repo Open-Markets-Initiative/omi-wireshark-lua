@@ -213,7 +213,7 @@ end
 -- Jpx TseEquities ToSTNeT Flex 19.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blank Issue Code: Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7)
 -- sets to spaces. The twelve bytes are on the wire either way, so they are read rather than
 -- skipped.
@@ -240,7 +240,7 @@ jpx_tseequities_tostnet_flex_v19_5.blank_issue_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Proper Name Code: Proper Name Code.
 
 jpx_tseequities_tostnet_flex_v19_5.cb_proper_name_code = {}
@@ -265,7 +265,7 @@ jpx_tseequities_tostnet_flex_v19_5.cb_proper_name_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Reserved Code: Reserved Code.
 
 jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code = {}
@@ -306,7 +306,7 @@ jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Space: Space.
 
 jpx_tseequities_tostnet_flex_v19_5.cb_space = {}
@@ -331,7 +331,7 @@ jpx_tseequities_tostnet_flex_v19_5.cb_space.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Medium Classification: Medium Classification of a Control Message. Indicates details and
 -- other information.
 
@@ -369,7 +369,7 @@ jpx_tseequities_tostnet_flex_v19_5.control_medium_classification.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: Exchange the information belongs to. This section is a space in Control Message.
 
 jpx_tseequities_tostnet_flex_v19_5.exchange_code = {}
@@ -416,7 +416,7 @@ jpx_tseequities_tostnet_flex_v19_5.exchange_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Medium Classification: Medium Classification of a Index Message. Indicates details and
 -- other information.
 
@@ -446,7 +446,7 @@ jpx_tseequities_tostnet_flex_v19_5.index_medium_classification.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Basic Medium Classification: Medium Classification of a Issue Basic Message. Indicates
 -- details and other information.
 
@@ -477,7 +477,7 @@ jpx_tseequities_tostnet_flex_v19_5.issue_basic_medium_classification.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification Large Classification: Large Classification of the Issue Classification Code.
 
 jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification = {}
@@ -519,7 +519,7 @@ jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification Medium Classification: Medium Classification of the Issue Classification
 -- Code. Its meaning depends on the Large Classification: under 01 Stock-Related, 11 Prime Market
 -- (Domestic Stock) through 23 TOKYO PRO Market (Foreign Stock); under 02 CB-Related, 11 CB / 13 SW
@@ -557,7 +557,7 @@ jpx_tseequities_tostnet_flex_v19_5.issue_classification_medium_classification.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Realtime Medium Classification: Medium Classification of a Issue Realtime Message.
 -- Indicates details and other information.
 
@@ -589,7 +589,7 @@ jpx_tseequities_tostnet_flex_v19_5.issue_realtime_medium_classification.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Unit Flag: Indicates that this is the lot size unit flag.
 
 jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag = {}
@@ -636,7 +636,7 @@ jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Identification Flag: Indicates the flag for identifying ToSTNeT market.
 
 jpx_tseequities_tostnet_flex_v19_5.market_identification_flag = {}
@@ -670,7 +670,7 @@ jpx_tseequities_tostnet_flex_v19_5.market_identification_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State Flag: Indicates the state of trading halt for the issue on the ToSTNeT.
 
 jpx_tseequities_tostnet_flex_v19_5.market_state_flag = {}
@@ -700,7 +700,7 @@ jpx_tseequities_tostnet_flex_v19_5.market_state_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total Length: Control Code (DC1 and DC2) + Service Header Section + User Data
 -- Section (including DC3). Right-align the data, suppress space in the leading space.
 
@@ -741,7 +741,7 @@ jpx_tseequities_tostnet_flex_v19_5.message_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type Large Classification: Large Classification indicates Message Type.
 
 jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification = {}
@@ -777,7 +777,7 @@ jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multicast Group Number: Multicast group number, set in the first to third byte of the Message
 -- Serial No.
 
@@ -818,7 +818,7 @@ jpx_tseequities_tostnet_flex_v19_5.multicast_group_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Medium Classification: Medium Classification of a Message Type whose Large Classification
 -- 5.3.3 (3) does not list. The two bytes are on the wire either way, so they are read rather than
 -- skipped.
@@ -845,7 +845,7 @@ jpx_tseequities_tostnet_flex_v19_5.other_medium_classification.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Precise Time: Indicates the time at which the trade was established.
 
 jpx_tseequities_tostnet_flex_v19_5.precise_time = {}
@@ -879,7 +879,7 @@ jpx_tseequities_tostnet_flex_v19_5.precise_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Code: Indicates the price code for the transaction.
 
 jpx_tseequities_tostnet_flex_v19_5.price_code = {}
@@ -929,7 +929,7 @@ jpx_tseequities_tostnet_flex_v19_5.price_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Value: Indicates that this is the trade price.
 
 jpx_tseequities_tostnet_flex_v19_5.price_value = {}
@@ -976,7 +976,7 @@ jpx_tseequities_tostnet_flex_v19_5.price_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: This item is reserved.
 
 jpx_tseequities_tostnet_flex_v19_5.reserved_2 = {}
@@ -1001,7 +1001,7 @@ jpx_tseequities_tostnet_flex_v19_5.reserved_2.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Separation Between Service Header And Data Section: Control Code DC2 (0x12), Separation between
 -- Service Header and Data Section
 
@@ -1030,7 +1030,7 @@ jpx_tseequities_tostnet_flex_v19_5.separation_between_service_header_and_data_se
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Separation Of Tag: Control Code DC3 (0x13) between tags, or DC1 (0x11) on the tag that ends the
 -- message
 
@@ -1064,7 +1064,7 @@ jpx_tseequities_tostnet_flex_v19_5.separation_of_tag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Numbered in sequence, beginning with 00000001. Space is set in the case of
 -- Backup Information, All-Day Information or Issue Basic Information, and the requested serial
 -- number which was used for the UDP message is set in Retransmission.
@@ -1106,7 +1106,7 @@ jpx_tseequities_tostnet_flex_v19_5.sequence_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Distinction: Indicates the session in which the new information is generated. Set in
 -- Issue Real-time Message (FLEX Standard, ToSTNeT) and Index Message; for Issue Basic Message,
 -- Statistics Message and Control Message, spaces is set.
@@ -1146,7 +1146,7 @@ jpx_tseequities_tostnet_flex_v19_5.session_distinction.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign: Indicates Sign of Price.
 
 jpx_tseequities_tostnet_flex_v19_5.sign = {}
@@ -1181,7 +1181,7 @@ jpx_tseequities_tostnet_flex_v19_5.sign.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start End Flag: Indicates the flag for identifying the distinction between start and end.
 
 jpx_tseequities_tostnet_flex_v19_5.start_end_flag = {}
@@ -1219,7 +1219,7 @@ jpx_tseequities_tostnet_flex_v19_5.start_end_flag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Control Code DC1 (0x11), Start of a message
 
 jpx_tseequities_tostnet_flex_v19_5.start_of_message = {}
@@ -1247,7 +1247,7 @@ jpx_tseequities_tostnet_flex_v19_5.start_of_message.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Flag: Indicates the state of trading halt for the issue on the ToSTNeT.
 
 jpx_tseequities_tostnet_flex_v19_5.state_flag = {}
@@ -1282,7 +1282,7 @@ jpx_tseequities_tostnet_flex_v19_5.state_flag.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Medium Classification: Medium Classification of a Statistics Message. Indicates
 -- details and other information.
 
@@ -1312,7 +1312,7 @@ jpx_tseequities_tostnet_flex_v19_5.statistics_medium_classification.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Proper Name Code: Proper Name Code.
 
 jpx_tseequities_tostnet_flex_v19_5.stock_proper_name_code = {}
@@ -1337,7 +1337,7 @@ jpx_tseequities_tostnet_flex_v19_5.stock_proper_name_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Reserved Code: Reserved Code. Space is set on the reserved code of a Mother Stock.
 
 jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code = {}
@@ -1365,7 +1365,7 @@ jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Space: Space.
 
 jpx_tseequities_tostnet_flex_v19_5.stock_space = {}
@@ -1390,7 +1390,7 @@ jpx_tseequities_tostnet_flex_v19_5.stock_space.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tag ID: Tag ID is numbered using 1 to 9 and A to Z. Different tags are used for different
 -- information classifications.
 
@@ -1422,7 +1422,7 @@ jpx_tseequities_tostnet_flex_v19_5.tag_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Mode Flag: Indicates the flag for identifying the distinction between real and test
 -- operation.
 
@@ -1456,7 +1456,7 @@ jpx_tseequities_tostnet_flex_v19_5.test_mode_flag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Indicates time.
 
 jpx_tseequities_tostnet_flex_v19_5.time = {}
@@ -1497,7 +1497,7 @@ jpx_tseequities_tostnet_flex_v19_5.time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Symbol: Time Symbol.
 
 jpx_tseequities_tostnet_flex_v19_5.time_symbol = {}
@@ -1522,7 +1522,7 @@ jpx_tseequities_tostnet_flex_v19_5.time_symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume Turnover Unit Flag: Indicates the trading volume/turnover unit flag.
 
 jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag = {}
@@ -1584,7 +1584,7 @@ jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume Value: Indicatds the trading volume.
 
 jpx_tseequities_tostnet_flex_v19_5.trading_volume_value = {}
@@ -1609,7 +1609,7 @@ jpx_tseequities_tostnet_flex_v19_5.trading_volume_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Identification Flag: Indicates the identification of the transaction.
 
 jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag = {}
@@ -1698,7 +1698,7 @@ jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover Value: Indiactes the turnover.
 
 jpx_tseequities_tostnet_flex_v19_5.turnover_value = {}
@@ -1728,7 +1728,7 @@ end
 -- Dissect Jpx TseEquities ToSTNeT Flex 19.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: In this tag, the test mode flag and the start/end flag that are used in a
 -- control message will be set. This tag will be edited into a control message (communication
 -- control and health check control) for output.
@@ -1784,7 +1784,7 @@ jpx_tseequities_tostnet_flex_v19_5.control_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State
 
 jpx_tseequities_tostnet_flex_v19_5.state = {}
@@ -1830,7 +1830,7 @@ jpx_tseequities_tostnet_flex_v19_5.state.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ToSTNeT Market Information Message: In this tag, state information on the ToSTNeT will be set.
 -- This data appears as part of realtime data.
 
@@ -1881,7 +1881,7 @@ jpx_tseequities_tostnet_flex_v19_5.tostnet_market_information_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover
 
 jpx_tseequities_tostnet_flex_v19_5.turnover = {}
@@ -1927,7 +1927,7 @@ jpx_tseequities_tostnet_flex_v19_5.turnover.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume
 
 jpx_tseequities_tostnet_flex_v19_5.trading_volume = {}
@@ -1973,7 +1973,7 @@ jpx_tseequities_tostnet_flex_v19_5.trading_volume.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 jpx_tseequities_tostnet_flex_v19_5.price = {}
@@ -2031,7 +2031,7 @@ jpx_tseequities_tostnet_flex_v19_5.price.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt
 
 jpx_tseequities_tostnet_flex_v19_5.trading_halt = {}
@@ -2077,7 +2077,7 @@ jpx_tseequities_tostnet_flex_v19_5.trading_halt.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ToSTNeT By-Issue Information Message: In this tag, information concerning trade and trading halt
 -- for an issue (single-issue transaction, basket transaction, or closing price transaction) on the
 -- ToSTNeT is set. This data appears as part of realtime data.
@@ -2145,7 +2145,7 @@ jpx_tseequities_tostnet_flex_v19_5.tostnet_byissue_information_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 jpx_tseequities_tostnet_flex_v19_5.payload = {}
@@ -2167,7 +2167,7 @@ jpx_tseequities_tostnet_flex_v19_5.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tag Information: One tag: its two character Tag ID, its data, and the control code that closes it
 -- (DC3 between tags, DC1 at the end of the message)
 
@@ -2228,7 +2228,7 @@ jpx_tseequities_tostnet_flex_v19_5.tag_information.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Issue Code: Issue Code layout used when Issue Classification Large Classification is 02
 -- CB-Related. The figure carries no label of its own in 5.3.3 (7). FLEX Issue Code is set with
 -- right-align.
@@ -2284,7 +2284,7 @@ jpx_tseequities_tostnet_flex_v19_5.cb_issue_code.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Issue Code: Issue Code layout a. Stocks, used when Issue Classification Large
 -- Classification is 01 Stock-Related. FLEX Issue Code is set with right-align.
 
@@ -2335,7 +2335,7 @@ jpx_tseequities_tostnet_flex_v19_5.stock_issue_code.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Code: Branch
 
 jpx_tseequities_tostnet_flex_v19_5.issue_code = {}
@@ -2360,7 +2360,7 @@ jpx_tseequities_tostnet_flex_v19_5.issue_code.dissect = function(buffer, offset,
   return jpx_tseequities_tostnet_flex_v19_5.blank_issue_code.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Set in issue realtime message and issue basic message. In the case of
 -- Control, Index and Statistics Message, space is set.
 
@@ -2407,7 +2407,7 @@ jpx_tseequities_tostnet_flex_v19_5.issue_classification.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type Medium Classification: Branch
 
 jpx_tseequities_tostnet_flex_v19_5.message_type_medium_classification = {}
@@ -2435,7 +2435,7 @@ jpx_tseequities_tostnet_flex_v19_5.message_type_medium_classification.dissect = 
   return jpx_tseequities_tostnet_flex_v19_5.other_medium_classification.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Large Classification indicates Message Type, and Medium Classification indicates
 -- details and other information
 
@@ -2482,7 +2482,7 @@ jpx_tseequities_tostnet_flex_v19_5.message_type.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Serial No: Numbered from 1 on each Multicast Group, with the multicast group number in
 -- the first to third byte
 
@@ -2529,7 +2529,7 @@ jpx_tseequities_tostnet_flex_v19_5.message_serial_no.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Header: Jpx Flex 39 byte service header, common to all message types
 
 jpx_tseequities_tostnet_flex_v19_5.service_header = {}
@@ -2598,7 +2598,7 @@ jpx_tseequities_tostnet_flex_v19_5.service_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: One Flex user message per datagram: DC1, Service Header, DC2, then the tags
 
 jpx_tseequities_tostnet_flex_v19_5.udp_packet = {}

@@ -322,7 +322,7 @@ end
 -- Nasdaq NordicEquities TotalView Glimpse 3.00.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -363,7 +363,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.accepted_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.accepted_session = {}
@@ -388,7 +388,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.accepted_session.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aod Mic: Venue Mic if an auction on demand order book applies
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.aod_mic = {}
@@ -413,7 +413,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.aod_mic.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Market participant identifier of the order
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.attribution = {}
@@ -438,7 +438,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.attribution.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of order being added
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.buy_sell_indicator = {}
@@ -471,7 +471,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.buy_sell_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.client_packet_type = {}
@@ -507,7 +507,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.client_packet_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency of the notional amount
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.currency = {}
@@ -532,7 +532,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.currency.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.debug_text = {}
@@ -553,7 +553,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.debug_text.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System event code
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.event_code = {}
@@ -586,7 +586,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.event_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extension: Whether the cross has been extended
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.extension = {}
@@ -618,7 +618,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.extension.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Type of financial product
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.financial_product = {}
@@ -658,7 +658,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.financial_product.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: Isin code identifying security
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.isin = {}
@@ -683,7 +683,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.isin.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Market segment this order book belongs to
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.market_segment_id = {}
@@ -711,7 +711,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.market_segment_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: Market identifier code
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.mic = {}
@@ -736,7 +736,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.mic.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier For Calculating Quantity In Measurement Unit: Multiplier to calculate quantity in
 -- measurement units
 
@@ -771,7 +771,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.multiplier_for_calculating_quant
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nordic Mid Mic: Venue Mic if a Nordic At Mid order book applies
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.nordic_mid_mic = {}
@@ -796,7 +796,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.nordic_mid_mic.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notation Of Qty: Measurement units the quantity is expressed in
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.notation_of_qty = {}
@@ -821,7 +821,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.notation_of_qty.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Notional amount if specified
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.notional_amount = {}
@@ -855,7 +855,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.notional_amount.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book: Order book id
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.order_book = {}
@@ -883,7 +883,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.order_book.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: Unique reference number assigned to the new order
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.order_reference_number = {}
@@ -911,7 +911,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.order_reference_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.packet_length = {}
@@ -939,7 +939,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.packet_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.password = {}
@@ -964,7 +964,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.password.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Display price of the new order
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.price = {}
@@ -998,7 +998,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation: Populated with M if price is monetary value
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.price_notation = {}
@@ -1030,7 +1030,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.price_notation.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total number of shares in the order
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.quantity = {}
@@ -1058,7 +1058,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Halt reason code
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.reason = {}
@@ -1120,7 +1120,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.reject_reason_code = {}
@@ -1153,7 +1153,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.reject_reason_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1194,7 +1194,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.requested_sequence_number.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1220,7 +1220,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.requested_session.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares representing a round lot
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.round_lot_size = {}
@@ -1248,7 +1248,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.round_lot_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: TotalView Itch sequence number when the snapshot was taken
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.sequence_number = {}
@@ -1288,7 +1288,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.sequenced_message_type = {}
@@ -1325,7 +1325,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.sequenced_message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_packet_type = {}
@@ -1362,7 +1362,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_packet_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Human readable name of the security
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.symbol = {}
@@ -1387,7 +1387,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol State: Trading state of the order book
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.symbol_state = {}
@@ -1428,7 +1428,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.symbol_state.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.timestamp = {}
@@ -1480,7 +1480,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.timestamp.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq Nordic internal tracking number
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.tracking_number = {}
@@ -1508,7 +1508,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.tracking_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.trading_currency = {}
@@ -1533,7 +1533,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.trading_currency.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1555,7 +1555,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.unsequenced_message.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.unsequenced_message_type = {}
@@ -1583,7 +1583,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.unsequenced_message_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.username = {}
@@ -1613,7 +1613,7 @@ end
 -- Dissect Nasdaq NordicEquities TotalView Glimpse 3.00.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1633,7 +1633,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.end_of_session.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1653,7 +1653,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_heartbeat.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: Denotes the TotalView Itch sequence number to begin real time processing
 -- from
 
@@ -1696,7 +1696,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.end_of_snapshot_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Mpid Attribution Message: An order added to the book with Mpid attribution
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.add_order_mpid_attribution_message = {}
@@ -1766,7 +1766,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.add_order_mpid_attribution_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An order added to the book without Mpid attribution
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.add_order_message = {}
@@ -1832,7 +1832,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.add_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 8: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_8 = {}
@@ -1873,7 +1873,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_8.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 7: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_7 = {}
@@ -1914,7 +1914,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_7.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 6: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_6 = {}
@@ -1955,7 +1955,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_6.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 5: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_5 = {}
@@ -2024,7 +2024,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_5.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 4: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_4 = {}
@@ -2103,7 +2103,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_4.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 3: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_3 = {}
@@ -2197,7 +2197,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_3.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 2: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_2 = {}
@@ -2291,7 +2291,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_2.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 1: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_1 = {}
@@ -2385,7 +2385,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.note_codes_bit_field_1.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory Message: Disseminated for all active order books at the start of each
 -- trading day
 
@@ -2524,7 +2524,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.order_book_directory_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Trading Action Message: Indicates the current trading status of a security
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.order_book_trading_action_message = {}
@@ -2586,7 +2586,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.order_book_trading_action_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signals a market or data feed handler event
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.system_event_message = {}
@@ -2636,7 +2636,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.system_event_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2662,7 +2662,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.sequenced_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2756,7 +2756,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.sequenced_data_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2799,7 +2799,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.login_rejected_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2853,7 +2853,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.login_accepted_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2909,7 +2909,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.debug_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_payload = {}
@@ -2934,7 +2934,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_payload.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_packet_header = {}
@@ -2980,7 +2980,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_packet_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_soup_bin_tcp_packet = {}
@@ -3061,7 +3061,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_packet = {}
@@ -3115,7 +3115,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.server_packet.dissect = function
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3135,7 +3135,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.logout_request.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3155,7 +3155,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.client_heartbeat.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3217,7 +3217,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.unsequenced_data_packet.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3272,7 +3272,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.login_request_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.client_payload = {}
@@ -3296,7 +3296,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.client_payload.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.client_packet_header = {}
@@ -3342,7 +3342,7 @@ nasdaq_nordicequities_totalview_glimpse_v3_00_1.client_packet_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.client_soup_bin_tcp_packet = {}
@@ -3423,7 +3423,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nordicequities_totalview_glimpse_v3_00_1.client_packet = {}

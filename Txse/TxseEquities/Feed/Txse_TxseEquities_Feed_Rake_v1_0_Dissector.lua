@@ -203,7 +203,7 @@ end
 -- Txse TxseEquities Feed Rake 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Price: Auction clearing price.
 
 txse_txseequities_feed_rake_v1_0.auction_price = {}
@@ -237,7 +237,7 @@ txse_txseequities_feed_rake_v1_0.auction_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Start: Scheduled cross time for this auction, expressed as nanoseconds since the Unix
 -- epoch (UTC). For Opening and Closing auctions, reflects the Exchange's published session
 -- schedule. For Halt and IPO auctions, reflects the cross time announced for this specific event.
@@ -267,7 +267,7 @@ txse_txseequities_feed_rake_v1_0.auction_start.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Enum AuctionType. Type of auction event.
 
 txse_txseequities_feed_rake_v1_0.auction_type = {}
@@ -302,7 +302,7 @@ txse_txseequities_feed_rake_v1_0.auction_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Shares At Lower: Total shares of Auction-Only buy interest eligible to execute if the auction
 -- cleared at the lower Participation Band boundary.
 
@@ -331,7 +331,7 @@ txse_txseequities_feed_rake_v1_0.buy_shares_at_lower.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Shares At Upper: Total shares of Auction-Only buy interest eligible to execute if the auction
 -- cleared at the upper Participation Band boundary.
 
@@ -360,7 +360,7 @@ txse_txseequities_feed_rake_v1_0.buy_shares_at_upper.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Excess Auction Side: Enum ExcessAuctionSide. Side with surplus Auction-Only volume.
 
 txse_txseequities_feed_rake_v1_0.excess_auction_side = {}
@@ -394,7 +394,7 @@ txse_txseequities_feed_rake_v1_0.excess_auction_side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Execution identifier
 
 txse_txseequities_feed_rake_v1_0.exec_id = {}
@@ -422,7 +422,7 @@ txse_txseequities_feed_rake_v1_0.exec_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Price: Execution price
 
 txse_txseequities_feed_rake_v1_0.exec_price = {}
@@ -456,7 +456,7 @@ txse_txseequities_feed_rake_v1_0.exec_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extension Cycle Count: Extension cycle number. 0 on the first Band Window cycle. Incremented by 1
 -- on each extension triggered by a projected clearing price outside the Participation Band. Always
 -- 0 for OPENING and CLOSING auctions, which do not support Band Window extensions.
@@ -486,7 +486,7 @@ txse_txseequities_feed_rake_v1_0.extension_cycle_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: Market participant identifier of the listing exchange. Set to TXSE when TXSE is
 -- the listing market for this symbol; NOT_AVAILABLE (0x00) otherwise.
 
@@ -515,7 +515,7 @@ txse_txseequities_feed_rake_v1_0.listing_market.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: The number of shares constituting one round lot.
 
 txse_txseequities_feed_rake_v1_0.lot_size = {}
@@ -543,7 +543,7 @@ txse_txseequities_feed_rake_v1_0.lot_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Participation Band: Price of the lower boundary of the Participation Band. Auction-Only
 -- sell orders entered during the Band Window and priced below this value have their price adjusted
 -- to this price.
@@ -579,7 +579,7 @@ txse_txseequities_feed_rake_v1_0.lower_participation_band.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Hours State: Enum MarketHoursState. Current phase of the market trading day.
 
 txse_txseequities_feed_rake_v1_0.market_hours_state = {}
@@ -615,7 +615,7 @@ txse_txseequities_feed_rake_v1_0.market_hours_state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matched Shares: Projected matched volume among Auction-Only orders.
 
 txse_txseequities_feed_rake_v1_0.matched_shares = {}
@@ -643,7 +643,7 @@ txse_txseequities_feed_rake_v1_0.matched_shares.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Id: The matching engine to which this symbol is assigned for the trading session.
 
 txse_txseequities_feed_rake_v1_0.matching_engine_id = {}
@@ -671,7 +671,7 @@ txse_txseequities_feed_rake_v1_0.matching_engine_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in the payload.
 
 txse_txseequities_feed_rake_v1_0.message_count = {}
@@ -699,7 +699,7 @@ txse_txseequities_feed_rake_v1_0.message_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message, exclusive of the length field itself. Note: inclusive of
 -- the streamId byte.
 
@@ -728,7 +728,7 @@ txse_txseequities_feed_rake_v1_0.message_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Higher-level protocol message type code identifying the payload that follows.
 -- Interpretation is protocol-specific.
 
@@ -774,7 +774,7 @@ txse_txseequities_feed_rake_v1_0.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Id: New order identifier by which activity for this order will be tracked.
 
 txse_txseequities_feed_rake_v1_0.new_order_id = {}
@@ -802,7 +802,7 @@ txse_txseequities_feed_rake_v1_0.new_order_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Order Id: Old order identifier which will no longer be used for this trading day.
 
 txse_txseequities_feed_rake_v1_0.old_order_id = {}
@@ -830,7 +830,7 @@ txse_txseequities_feed_rake_v1_0.old_order_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Order identifier
 
 txse_txseequities_feed_rake_v1_0.order_id = {}
@@ -858,7 +858,7 @@ txse_txseequities_feed_rake_v1_0.order_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Enum RakeUdpPacketType. Identifies the Rake Udp packet variant. Informational only.
 
 txse_txseequities_feed_rake_v1_0.packet_type = {}
@@ -895,7 +895,7 @@ txse_txseequities_feed_rake_v1_0.packet_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 txse_txseequities_feed_rake_v1_0.price = {}
@@ -929,7 +929,7 @@ txse_txseequities_feed_rake_v1_0.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qty: Quantity
 
 txse_txseequities_feed_rake_v1_0.qty = {}
@@ -957,7 +957,7 @@ txse_txseequities_feed_rake_v1_0.qty.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use. Set to 0 by the Exchange; receivers must ignore.
 
 txse_txseequities_feed_rake_v1_0.reserved_8 = {}
@@ -985,7 +985,7 @@ txse_txseequities_feed_rake_v1_0.reserved_8.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Shares At Lower: Total shares of Auction-Only sell interest eligible to execute if the
 -- auction cleared at the lower Participation Band boundary.
 
@@ -1014,7 +1014,7 @@ txse_txseequities_feed_rake_v1_0.sell_shares_at_lower.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Shares At Upper: Total shares of Auction-Only sell interest eligible to execute if the
 -- auction cleared at the upper Participation Band boundary.
 
@@ -1043,7 +1043,7 @@ txse_txseequities_feed_rake_v1_0.sell_shares_at_upper.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: The message sequence number of the first message in the payload. Members should
 -- increment their message sequence based on the number of messages in the payload.
 
@@ -1072,7 +1072,7 @@ txse_txseequities_feed_rake_v1_0.sequence.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: The currently active trading session. Changes daily and matches the trading session
 -- fields on other protocols.
 
@@ -1101,7 +1101,7 @@ txse_txseequities_feed_rake_v1_0.session.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Trading State: Enum SessionTradingState. Market-wide trading state indicating the default
 -- state for all symbols (individual symbols may have additional restrictions).
 
@@ -1136,7 +1136,7 @@ txse_txseequities_feed_rake_v1_0.session_trading_state.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction State: Enum ShortSaleRestrictionState. Short sale restriction state under
 -- SEC Rule 201.
 
@@ -1173,7 +1173,7 @@ txse_txseequities_feed_rake_v1_0.short_sale_restriction_state.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: The internal Exchange StreamID that created this message.
 
 txse_txseequities_feed_rake_v1_0.stream_id = {}
@@ -1201,7 +1201,7 @@ txse_txseequities_feed_rake_v1_0.stream_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suffix: Security identifier suffix represented in CMS format.
 
 txse_txseequities_feed_rake_v1_0.suffix = {}
@@ -1226,7 +1226,7 @@ txse_txseequities_feed_rake_v1_0.suffix.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security identifier root represented in CMS format.
 
 txse_txseequities_feed_rake_v1_0.symbol = {}
@@ -1251,7 +1251,7 @@ txse_txseequities_feed_rake_v1_0.symbol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol identifier
 
 txse_txseequities_feed_rake_v1_0.symbol_id = {}
@@ -1279,7 +1279,7 @@ txse_txseequities_feed_rake_v1_0.symbol_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Operational Halt Reason: Enum SymbolStatusOperationalHaltReason. Operational and
 -- technical reasons for trading halts initiated by the Exchange.
 
@@ -1312,7 +1312,7 @@ txse_txseequities_feed_rake_v1_0.symbol_status_operational_halt_reason.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Regulatory Halt Reason: Enum SymbolStatusRegulatoryHaltReason. Regulatory reasons
 -- for trading halts and pauses.
 
@@ -1383,7 +1383,7 @@ txse_txseequities_feed_rake_v1_0.symbol_status_regulatory_halt_reason.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Trading State: Enum SymbolTradingState. Symbol-specific trading state indicating current
 -- availability.
 
@@ -1418,7 +1418,7 @@ txse_txseequities_feed_rake_v1_0.symbol_trading_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Operational Halt Reason: Enum TradingSessionStatusOperationalHaltReason.
 -- Operational and technical reasons for trading halts initiated by the Exchange.
 
@@ -1451,7 +1451,7 @@ txse_txseequities_feed_rake_v1_0.trading_session_status_operational_halt_reason.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Regulatory Halt Reason: Enum TradingSessionStatusRegulatoryHaltReason.
 -- Regulatory reasons for trading halts and pauses.
 
@@ -1522,7 +1522,7 @@ txse_txseequities_feed_rake_v1_0.trading_session_status_regulatory_halt_reason.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Transaction time
 
 txse_txseequities_feed_rake_v1_0.transact_time = {}
@@ -1550,7 +1550,7 @@ txse_txseequities_feed_rake_v1_0.transact_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Participation Band: Price of the upper boundary of the Participation Band. Auction-Only buy
 -- orders entered during the Band Window and priced above this value have their price adjusted to
 -- this price.
@@ -1591,7 +1591,7 @@ end
 -- Dissect Txse TxseEquities Feed Rake 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Print Message: Summary of an auction cross. Emitted before any per-order auction
 -- execution messages for the same cross. Universal lifecycle terminator — emitted for every
 -- auction. Encoding: (a) matchedShares > 0 with a valid auctionPrice indicates a normal cross; (b)
@@ -1659,7 +1659,7 @@ txse_txseequities_feed_rake_v1_0.auction_print_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Band Window Message: Published every 5 seconds during the Band Window to report
 -- Auction-Only volume positioned at each Participation Band boundary. The Participation Band is a
 -- volatility-based price range; its derivation methodology is described in the Participation Bands
@@ -1752,7 +1752,7 @@ txse_txseequities_feed_rake_v1_0.auction_band_window_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Preamble Message: Published every 5 seconds during the Accumulation Period to indicate
 -- projected auction size. Reports the matched volume and excess side that would result if the
 -- auction crossed at that moment, considering only Auction-Only orders; the Continuous Book is
@@ -1822,7 +1822,7 @@ txse_txseequities_feed_rake_v1_0.auction_preamble_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Break Trade Message: Break a previous trade or execution by execution identifier.
 
 txse_txseequities_feed_rake_v1_0.break_trade_message = {}
@@ -1872,7 +1872,7 @@ txse_txseequities_feed_rake_v1_0.break_trade_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Execution of non-displayed liquidity.
 
 txse_txseequities_feed_rake_v1_0.trade_message = {}
@@ -1930,7 +1930,7 @@ txse_txseequities_feed_rake_v1_0.trade_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: Replace an order, possibly changing price level and size (which can
 -- increase), losing priority on the TXSE book.
 
@@ -1993,7 +1993,7 @@ txse_txseequities_feed_rake_v1_0.replace_order_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Size Down Message: Modify an order by reducing its size without losing priority on the
 -- TXSE book.
 
@@ -2048,7 +2048,7 @@ txse_txseequities_feed_rake_v1_0.modify_size_down_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Bit Fields: Bitfield used in messages that reference executionBitFields.
 
 txse_txseequities_feed_rake_v1_0.execution_bit_fields = {}
@@ -2096,7 +2096,7 @@ txse_txseequities_feed_rake_v1_0.execution_bit_fields.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execute Order With Price Message: Indicates that an order displayed on the TXSE book has executed
 -- in part or in full at this specified price.
 
@@ -2163,7 +2163,7 @@ txse_txseequities_feed_rake_v1_0.execute_order_with_price_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execute Order Message: Indicates that an order displayed on the TXSE book has executed in part or
 -- in full at its previously displayed price.
 
@@ -2222,7 +2222,7 @@ txse_txseequities_feed_rake_v1_0.execute_order_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: Details for an order deleted in its entirety from the TXSE book.
 
 txse_txseequities_feed_rake_v1_0.delete_order_message = {}
@@ -2272,7 +2272,7 @@ txse_txseequities_feed_rake_v1_0.delete_order_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Bit Fields: Bitfield used in messages that reference orderBitFields.
 
 txse_txseequities_feed_rake_v1_0.order_bit_fields = {}
@@ -2320,7 +2320,7 @@ txse_txseequities_feed_rake_v1_0.order_bit_fields.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Details for a newly added order for display to the TXSE book.
 
 txse_txseequities_feed_rake_v1_0.add_order_message = {}
@@ -2382,7 +2382,7 @@ txse_txseequities_feed_rake_v1_0.add_order_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_feed_rake_v1_0.symbol_status_presence_bits = {}
@@ -2437,7 +2437,7 @@ txse_txseequities_feed_rake_v1_0.symbol_status_presence_bits.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Message: Symbol-specific trading status representing the current state and
 -- restrictions for an individual security. A SymbolStatus is sent for every symbol, including those
 -- that open in the TRADING state. Clients must treat a symbol as operationally HALTED while
@@ -2540,7 +2540,7 @@ txse_txseequities_feed_rake_v1_0.symbol_status_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Define Symbol Bit Fields: Bitfield used in messages that reference defineSymbolBitFields.
 
 txse_txseequities_feed_rake_v1_0.define_symbol_bit_fields = {}
@@ -2588,7 +2588,7 @@ txse_txseequities_feed_rake_v1_0.define_symbol_bit_fields.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Define Symbol Message: Symbol definition containing instrument details and trading parameters for
 -- a security. A DefineSymbol will be followed by a SymbolStatus message establishing the initial
 -- trading state for the symbol. Clients must treat a symbol as operationally HALTED while awaiting
@@ -2661,7 +2661,7 @@ txse_txseequities_feed_rake_v1_0.define_symbol_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Presence Bits: Presence bit flags for optional fields in the enclosing
 -- message.
 
@@ -2717,7 +2717,7 @@ txse_txseequities_feed_rake_v1_0.trading_session_status_presence_bits.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message: Market-wide status representing the overall state of the trading
 -- session.
 
@@ -2812,7 +2812,7 @@ txse_txseequities_feed_rake_v1_0.trading_session_status_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 txse_txseequities_feed_rake_v1_0.payload = {}
@@ -2845,7 +2845,7 @@ txse_txseequities_feed_rake_v1_0.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Sequenced Message: Each individual message has a length, a stream id, a message type, and an
 -- application payload.
 
@@ -2915,7 +2915,7 @@ txse_txseequities_feed_rake_v1_0.udp_sequenced_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Header: Rake Udp packet header
 
 txse_txseequities_feed_rake_v1_0.udp_header = {}
@@ -2969,7 +2969,7 @@ txse_txseequities_feed_rake_v1_0.udp_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Rake Udp Packet: UdpHeader followed by MessageCount UdpSequencedMessage(s)
 
 txse_txseequities_feed_rake_v1_0.packet = {}

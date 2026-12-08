@@ -231,7 +231,7 @@ end
 -- Bse BseIndia Eobi Fbe 1.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side: Side of the incoming order.
 
 bse_bseindia_eobi_fbe_v1_4.aggressor_side = {}
@@ -264,7 +264,7 @@ bse_bseindia_eobi_fbe_v1_4.aggressor_side.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Timestamp: Always identical to the matching engine in timestamp.
 
 bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp = {}
@@ -299,7 +299,7 @@ bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Num: Packet sequence number, contiguous and incremented per multicast address and port
 
 bse_bseindia_eobi_fbe_v1_4.appl_seq_num = {}
@@ -327,7 +327,7 @@ bse_bseindia_eobi_fbe_v1_4.appl_seq_num.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Reset Indicator: Set in the first packet header after a market data fail over or
 -- restart, 0 No Reset and 1 Reset
 
@@ -356,7 +356,7 @@ bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px: Bid price/rate.
 
 bse_bseindia_eobi_fbe_v1_4.bid_px = {}
@@ -400,7 +400,7 @@ bse_bseindia_eobi_fbe_v1_4.bid_px.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Len: Number of bytes for the message, including this field
 
 bse_bseindia_eobi_fbe_v1_4.body_len = {}
@@ -428,7 +428,7 @@ bse_bseindia_eobi_fbe_v1_4.body_len.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Price
 
 bse_bseindia_eobi_fbe_v1_4.close_price = {}
@@ -472,7 +472,7 @@ bse_bseindia_eobi_fbe_v1_4.close_price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Completion Indicator: Indicates whether a unit of work fits into a single datagram, 0 Incomplete
 -- and 1 Complete
 
@@ -501,7 +501,7 @@ bse_bseindia_eobi_fbe_v1_4.completion_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Quantity.
 
 bse_bseindia_eobi_fbe_v1_4.display_qty = {}
@@ -529,7 +529,7 @@ bse_bseindia_eobi_fbe_v1_4.display_qty.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Matching timestamp.
 
 bse_bseindia_eobi_fbe_v1_4.exec_id = {}
@@ -557,7 +557,7 @@ bse_bseindia_eobi_fbe_v1_4.exec_id.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fast Market Indicator: Indicates if product is in the state Fast Market.
 
 bse_bseindia_eobi_fbe_v1_4.fast_market_indicator = {}
@@ -590,7 +590,7 @@ bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Market Indicator: Indicates that an implied market to be created for either the legs of a
 -- multi-leg instrument or for the multi-leg instrument based on the existence of the legs.
 
@@ -624,7 +624,7 @@ bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Processed: Last Message Sequence number that was processed.
 
 bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed = {}
@@ -652,7 +652,7 @@ bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Indicating the potential Auction price for a crossed order book.
 
 bse_bseindia_eobi_fbe_v1_4.last_px = {}
@@ -686,7 +686,7 @@ bse_bseindia_eobi_fbe_v1_4.last_px.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: The potential matchable quantity for the auction.
 
 bse_bseindia_eobi_fbe_v1_4.last_qty = {}
@@ -714,7 +714,7 @@ bse_bseindia_eobi_fbe_v1_4.last_qty.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Time: Last update time of the corresponding order book.
 
 bse_bseindia_eobi_fbe_v1_4.last_update_time = {}
@@ -742,7 +742,7 @@ bse_bseindia_eobi_fbe_v1_4.last_update_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of quantity for this individual leg relative to the entire multi-leg
 -- security.
 
@@ -776,7 +776,7 @@ bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id: Instrument identifier of the leg security.
 
 bse_bseindia_eobi_fbe_v1_4.leg_security_id = {}
@@ -804,7 +804,7 @@ bse_bseindia_eobi_fbe_v1_4.leg_security_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of the individual leg of a strategy as defined in signature.
 
 bse_bseindia_eobi_fbe_v1_4.leg_side = {}
@@ -837,7 +837,7 @@ bse_bseindia_eobi_fbe_v1_4.leg_side.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Ckt Limit: Lower Circuit Limit Price
 
 bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit = {}
@@ -881,7 +881,7 @@ bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Exec Limit: Lower Limit Execution Price
 
 bse_bseindia_eobi_fbe_v1_4.lower_exec_limit = {}
@@ -915,7 +915,7 @@ bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Product identifier
 
 bse_bseindia_eobi_fbe_v1_4.market_segment_id = {}
@@ -943,7 +943,7 @@ bse_bseindia_eobi_fbe_v1_4.market_segment_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px: Price.
 
 bse_bseindia_eobi_fbe_v1_4.md_entry_px = {}
@@ -987,7 +987,7 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_px.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size: Quantity.
 
 bse_bseindia_eobi_fbe_v1_4.md_entry_size = {}
@@ -1020,7 +1020,7 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Type of market data entry.
 
 bse_bseindia_eobi_fbe_v1_4.md_entry_type = {}
@@ -1066,7 +1066,7 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num: Message sequence number, incremented per product across all message types
 
 bse_bseindia_eobi_fbe_v1_4.msg_seq_num = {}
@@ -1094,7 +1094,7 @@ bse_bseindia_eobi_fbe_v1_4.msg_seq_num.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Legs: Number of Legs repeating group instances.
 
 bse_bseindia_eobi_fbe_v1_4.no_legs = {}
@@ -1122,7 +1122,7 @@ bse_bseindia_eobi_fbe_v1_4.no_legs.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Entries: Number of entries in Market Data message for MDEntryGrp.
 
 bse_bseindia_eobi_fbe_v1_4.no_md_entries = {}
@@ -1150,7 +1150,7 @@ bse_bseindia_eobi_fbe_v1_4.no_md_entries.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Trades: Total number of trades.
 
 bse_bseindia_eobi_fbe_v1_4.no_of_trades = {}
@@ -1178,7 +1178,7 @@ bse_bseindia_eobi_fbe_v1_4.no_of_trades.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px: Offer price/rate.
 
 bse_bseindia_eobi_fbe_v1_4.offer_px = {}
@@ -1222,7 +1222,7 @@ bse_bseindia_eobi_fbe_v1_4.offer_px.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad 1: not used
 
 bse_bseindia_eobi_fbe_v1_4.pad_1 = {}
@@ -1250,7 +1250,7 @@ bse_bseindia_eobi_fbe_v1_4.pad_1.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad 3: not used
 
 bse_bseindia_eobi_fbe_v1_4.pad_3 = {}
@@ -1278,7 +1278,7 @@ bse_bseindia_eobi_fbe_v1_4.pad_3.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad 4: not used
 
 bse_bseindia_eobi_fbe_v1_4.pad_4 = {}
@@ -1306,7 +1306,7 @@ bse_bseindia_eobi_fbe_v1_4.pad_4.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad 5: not used
 
 bse_bseindia_eobi_fbe_v1_4.pad_5 = {}
@@ -1334,7 +1334,7 @@ bse_bseindia_eobi_fbe_v1_4.pad_5.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad 6: not used
 
 bse_bseindia_eobi_fbe_v1_4.pad_6 = {}
@@ -1362,7 +1362,7 @@ bse_bseindia_eobi_fbe_v1_4.pad_6.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad 7: not used
 
 bse_bseindia_eobi_fbe_v1_4.pad_7 = {}
@@ -1390,7 +1390,7 @@ bse_bseindia_eobi_fbe_v1_4.pad_7.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Grouping of Bse products
 
 bse_bseindia_eobi_fbe_v1_4.partition_id = {}
@@ -1418,7 +1418,7 @@ bse_bseindia_eobi_fbe_v1_4.partition_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: Previous Close Price
 
 bse_bseindia_eobi_fbe_v1_4.prev_close_price = {}
@@ -1462,7 +1462,7 @@ bse_bseindia_eobi_fbe_v1_4.prev_close_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Display Qty: Previous display quantity
 
 bse_bseindia_eobi_fbe_v1_4.prev_display_qty = {}
@@ -1490,7 +1490,7 @@ bse_bseindia_eobi_fbe_v1_4.prev_display_qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Price: Previous order price.
 
 bse_bseindia_eobi_fbe_v1_4.prev_price = {}
@@ -1524,7 +1524,7 @@ bse_bseindia_eobi_fbe_v1_4.prev_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Reserved for future use.
 
 bse_bseindia_eobi_fbe_v1_4.price = {}
@@ -1558,7 +1558,7 @@ bse_bseindia_eobi_fbe_v1_4.price.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Complex: This field qualifies an instrument type on BSE.
 
 bse_bseindia_eobi_fbe_v1_4.product_complex = {}
@@ -1590,7 +1590,7 @@ bse_bseindia_eobi_fbe_v1_4.product_complex.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resting Hidden Qty: Quantity of matched passive orders that is not displayed to the market.
 
 bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty = {}
@@ -1623,7 +1623,7 @@ bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Unique instrument identifier.
 
 bse_bseindia_eobi_fbe_v1_4.security_id = {}
@@ -1651,7 +1651,7 @@ bse_bseindia_eobi_fbe_v1_4.security_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: Instrument status.
 
 bse_bseindia_eobi_fbe_v1_4.security_status = {}
@@ -1686,7 +1686,7 @@ bse_bseindia_eobi_fbe_v1_4.security_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type: Strategy Type.
 
 bse_bseindia_eobi_fbe_v1_4.security_sub_type = {}
@@ -1719,7 +1719,7 @@ bse_bseindia_eobi_fbe_v1_4.security_sub_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status: Instrument state status.
 
 bse_bseindia_eobi_fbe_v1_4.security_trading_status = {}
@@ -1762,7 +1762,7 @@ bse_bseindia_eobi_fbe_v1_4.security_trading_status.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 bse_bseindia_eobi_fbe_v1_4.side = {}
@@ -1795,7 +1795,7 @@ bse_bseindia_eobi_fbe_v1_4.side.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Unique identifier for a Bse Eobi message layout
 
 bse_bseindia_eobi_fbe_v1_4.template_id = {}
@@ -1848,7 +1848,7 @@ bse_bseindia_eobi_fbe_v1_4.template_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot No Orders: Corresponding number of orders for this instrument.
 
 bse_bseindia_eobi_fbe_v1_4.tot_no_orders = {}
@@ -1876,7 +1876,7 @@ bse_bseindia_eobi_fbe_v1_4.tot_no_orders.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status: Miscellaneous state information.
 
 bse_bseindia_eobi_fbe_v1_4.trad_ses_status = {}
@@ -1910,7 +1910,7 @@ bse_bseindia_eobi_fbe_v1_4.trad_ses_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Indicates whether a synthetic match is occured.
 
 bse_bseindia_eobi_fbe_v1_4.trade_condition = {}
@@ -1945,7 +1945,7 @@ bse_bseindia_eobi_fbe_v1_4.trade_condition.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume: Cumulative volume of units traded in the day.
 
 bse_bseindia_eobi_fbe_v1_4.trade_volume = {}
@@ -1973,7 +1973,7 @@ bse_bseindia_eobi_fbe_v1_4.trade_volume.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: Miscellaneous state information.
 
 bse_bseindia_eobi_fbe_v1_4.trading_session_id = {}
@@ -2008,7 +2008,7 @@ bse_bseindia_eobi_fbe_v1_4.trading_session_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id: Product state information.
 
 bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id = {}
@@ -2045,7 +2045,7 @@ bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Transaction timestamp.
 
 bse_bseindia_eobi_fbe_v1_4.transact_time = {}
@@ -2073,7 +2073,7 @@ bse_bseindia_eobi_fbe_v1_4.transact_time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id: Unique identifier for each price level of a match event.
 
 bse_bseindia_eobi_fbe_v1_4.trd_match_id = {}
@@ -2101,7 +2101,7 @@ bse_bseindia_eobi_fbe_v1_4.trd_match_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Execution Time: Last matching execution timestamp.
 
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time = {}
@@ -2136,7 +2136,7 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Prev Time Priority: Previous order priority timestamp.
 
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority = {}
@@ -2164,7 +2164,7 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Time In: Matching engine In timestamp.
 
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in = {}
@@ -2199,7 +2199,7 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Time Priority: Priority timestamp.
 
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority = {}
@@ -2227,7 +2227,7 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Ckt Limit: Upper Circuit Limit Price
 
 bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit = {}
@@ -2271,7 +2271,7 @@ bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Exec Limit: Upper Limit Execution Price
 
 bse_bseindia_eobi_fbe_v1_4.upper_exec_limit = {}
@@ -2310,7 +2310,7 @@ end
 -- Dissect Bse BseIndia Eobi Fbe 1.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrmt Leg Grp: Leg definitions repeated NoLegs times in the Add Complex Instrument Message.
 
 bse_bseindia_eobi_fbe_v1_4.instrmt_leg_grp = {}
@@ -2380,7 +2380,7 @@ bse_bseindia_eobi_fbe_v1_4.instrmt_leg_grp.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Complex Instrument Message: Published whenever a new complex instrument is created intraday
 -- or an existing complex instrument is modified.
 
@@ -2457,7 +2457,7 @@ bse_bseindia_eobi_fbe_v1_4.add_complex_instrument_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State Change Message: Provides state information for a single instrument.
 
 bse_bseindia_eobi_fbe_v1_4.instrument_state_change_message = {}
@@ -2523,7 +2523,7 @@ bse_bseindia_eobi_fbe_v1_4.instrument_state_change_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product State Change Message: Provides updates on the trading state for all instruments in a
 -- particular product.
 
@@ -2590,7 +2590,7 @@ bse_bseindia_eobi_fbe_v1_4.product_state_change_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lpp Range Message: Published whenever there is a change in the limit price protection range of
 -- the instrument.
 
@@ -2641,7 +2641,7 @@ bse_bseindia_eobi_fbe_v1_4.lpp_range_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info Message: Published whenever there is a change in the daily price range of the
 -- instrument.
 
@@ -2700,7 +2700,7 @@ bse_bseindia_eobi_fbe_v1_4.instrument_info_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Summary Message: Published whenever an incoming order is executed, carrying information
 -- on the execution of that incoming order.
 
@@ -2779,7 +2779,7 @@ bse_bseindia_eobi_fbe_v1_4.execution_summary_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Trade Entry Grp: Trade statistics repeated NoMDEntries times in the Trade Reversal Message.
 
 bse_bseindia_eobi_fbe_v1_4.md_trade_entry_grp = {}
@@ -2849,7 +2849,7 @@ bse_bseindia_eobi_fbe_v1_4.md_trade_entry_grp.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Reversal Message: Published when a trade is reversed.
 
 bse_bseindia_eobi_fbe_v1_4.trade_reversal_message = {}
@@ -2937,7 +2937,7 @@ bse_bseindia_eobi_fbe_v1_4.trade_reversal_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Order Execution Message: Published whenever a visible order is fully executed at its
 -- displayed price.
 
@@ -3020,7 +3020,7 @@ bse_bseindia_eobi_fbe_v1_4.full_order_execution_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Order Execution Message: Published whenever a visible order is partially executed at its
 -- displayed price.
 
@@ -3103,7 +3103,7 @@ bse_bseindia_eobi_fbe_v1_4.partial_order_execution_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Delete Message: Published when the order book is expected to be emptied.
 
 bse_bseindia_eobi_fbe_v1_4.order_mass_delete_message = {}
@@ -3149,7 +3149,7 @@ bse_bseindia_eobi_fbe_v1_4.order_mass_delete_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Details
 
 bse_bseindia_eobi_fbe_v1_4.order_details = {}
@@ -3211,7 +3211,7 @@ bse_bseindia_eobi_fbe_v1_4.order_details.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Published whenever an existing order is deleted from the order book.
 
 bse_bseindia_eobi_fbe_v1_4.order_delete_message = {}
@@ -3265,7 +3265,7 @@ bse_bseindia_eobi_fbe_v1_4.order_delete_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Same Priority Message: Published if the time priority of an existing order is not
 -- changed.
 
@@ -3324,7 +3324,7 @@ bse_bseindia_eobi_fbe_v1_4.order_modify_same_priority_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Message: Published if an existing order in the book is modified, whereby the new
 -- parameters might cause a change in time priority.
 
@@ -3387,7 +3387,7 @@ bse_bseindia_eobi_fbe_v1_4.order_modify_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: Published for each new order that was entered in the order book.
 
 bse_bseindia_eobi_fbe_v1_4.order_add_message = {}
@@ -3437,7 +3437,7 @@ bse_bseindia_eobi_fbe_v1_4.order_add_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Message: Carries the best bid and offer of an order book outside continuous trading.
 
 bse_bseindia_eobi_fbe_v1_4.top_of_book_message = {}
@@ -3491,7 +3491,7 @@ bse_bseindia_eobi_fbe_v1_4.top_of_book_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Clearing Price Message: Published for a crossed order book in an auction, indicating the
 -- potential auction price.
 
@@ -3546,7 +3546,7 @@ bse_bseindia_eobi_fbe_v1_4.auction_clearing_price_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Best Bid Offer Message: Carries the best bid and offer of a non crossed order book during
 -- an auction call phase.
 
@@ -3601,7 +3601,7 @@ bse_bseindia_eobi_fbe_v1_4.auction_best_bid_offer_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Entry Grp: Instrument trade statistics repeated NoMDEntries times in the Instrument
 -- Summary Message. The group is not cut off by design.
 
@@ -3672,7 +3672,7 @@ bse_bseindia_eobi_fbe_v1_4.md_instrument_entry_grp.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Summary Message: Published for each instrument in one snapshot cycle, carrying
 -- instrument state information and trade statistics.
 
@@ -3765,7 +3765,7 @@ bse_bseindia_eobi_fbe_v1_4.instrument_summary_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Order Message: Represents each individual order or quote in a snapshot cycle on the
 -- snapshot channel.
 
@@ -3808,7 +3808,7 @@ bse_bseindia_eobi_fbe_v1_4.snapshot_order_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Summary Message: Published once each snapshot cycle, carrying attributes that are equal
 -- for all instruments in the product.
 
@@ -3867,7 +3867,7 @@ bse_bseindia_eobi_fbe_v1_4.product_summary_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Published regularly when there is no activity on the snapshot or the
 -- incremental channel.
 
@@ -3918,7 +3918,7 @@ bse_bseindia_eobi_fbe_v1_4.heartbeat_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bse_bseindia_eobi_fbe_v1_4.payload = {}
@@ -3958,7 +3958,7 @@ bse_bseindia_eobi_fbe_v1_4.payload.dissect = function(buffer, offset, packet, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Body Len, Template Id, and Msg Seq Num opening every message behind the Packet
 -- Header
 
@@ -4009,7 +4009,7 @@ bse_bseindia_eobi_fbe_v1_4.message_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Bse Eobi Message
 
 bse_bseindia_eobi_fbe_v1_4.message = {}
@@ -4069,7 +4069,7 @@ bse_bseindia_eobi_fbe_v1_4.message.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eobi Header: Body Len, Template Id, and Msg Seq Num opening the Packet Header
 
 bse_bseindia_eobi_fbe_v1_4.eobi_header = {}
@@ -4119,7 +4119,7 @@ bse_bseindia_eobi_fbe_v1_4.eobi_header.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Technical header delivered in every Udp datagram, identifying the product, the
 -- partition, and the send time
 
@@ -4194,7 +4194,7 @@ bse_bseindia_eobi_fbe_v1_4.packet_header.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bse Eobi Packet
 
 bse_bseindia_eobi_fbe_v1_4.packet = {}

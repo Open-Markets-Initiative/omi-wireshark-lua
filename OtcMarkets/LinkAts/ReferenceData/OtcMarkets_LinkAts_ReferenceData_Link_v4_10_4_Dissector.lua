@@ -183,7 +183,7 @@ local tree = {
 -- OtcMarkets LinkAts ReferenceData Link 4.10.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adr Level: ADR level. Equity ADR/GDR only.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.adr_level = {}
@@ -211,7 +211,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.adr_level.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adr Ratio: ADR ratio with 6 decimal places assumed. Equity ADR/GDR only.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.adr_ratio = {}
@@ -245,7 +245,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.adr_ratio.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Class: Asset class of the security.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.asset_class = {}
@@ -278,7 +278,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.asset_class.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Callable Date Milli: Callable date in milliseconds since UTC epoch. Fixed income only.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.callable_date_milli = {}
@@ -306,7 +306,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.callable_date_milli.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Seq Num: Monotonically increasing message sequence number at the channel level.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.channel_seq_num = {}
@@ -334,7 +334,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.channel_seq_num.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon: Coupon rate with 6 decimal places assumed. Fixed income only.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.coupon = {}
@@ -368,7 +368,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.coupon.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cusip: CUSIP identifier.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.cusip = {}
@@ -396,7 +396,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.cusip.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosure Status: Current disclosure status of the issuer.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.disclosure_status = {}
@@ -431,7 +431,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.disclosure_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer Name
 
 otcmarkets_linkats_referencedata_link_v4_10_4.issuer_name = {}
@@ -452,7 +452,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.issuer_name.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer Size: Size of the IssuerName field. If zero, IssuerName is not present.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.issuer_size = {}
@@ -480,7 +480,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.issuer_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.last_update_milli = {}
@@ -508,7 +508,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.last_update_milli.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close: Anticipated market close time in milliseconds since UTC epoch.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.market_close = {}
@@ -536,7 +536,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.market_close.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close Time Milli: Market close time in milliseconds since UTC epoch midnight.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.market_close_time_milli = {}
@@ -564,7 +564,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.market_close_time_milli.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Msg Ct: Total day message count.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.market_msg_ct = {}
@@ -592,7 +592,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.market_msg_ct.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Open: Market open time in milliseconds since UTC epoch.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.market_open = {}
@@ -620,7 +620,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.market_open.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date Milli: Maturity date in milliseconds since UTC epoch. Fixed income only.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.maturity_date_milli = {}
@@ -648,7 +648,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.maturity_date_milli.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in packet
 
 otcmarkets_linkats_referencedata_link_v4_10_4.message_count = {}
@@ -676,7 +676,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.message_count.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Size of message in bytes
 
 otcmarkets_linkats_referencedata_link_v4_10_4.message_size = {}
@@ -704,7 +704,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.message_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 otcmarkets_linkats_referencedata_link_v4_10_4.message_type = {}
@@ -740,7 +740,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Issuer Id: Unique OTC issuer identifier.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.otc_issuer_id = {}
@@ -768,7 +768,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.otc_issuer_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Milli: Milliseconds since local time midnight (EST/EDT)
 
 otcmarkets_linkats_referencedata_link_v4_10_4.packet_milli = {}
@@ -827,7 +827,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.packet_milli.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: Size of packet in bytes
 
 otcmarkets_linkats_referencedata_link_v4_10_4.packet_size = {}
@@ -855,7 +855,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.packet_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Par Value: Par value with 6 decimal places assumed. Zero indicates not available.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.par_value = {}
@@ -889,7 +889,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.par_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Market: Primary market or exchange where the security trades.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.primary_market = {}
@@ -917,7 +917,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.primary_market.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reporting Status: Reporting status of the issuer.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.reporting_status = {}
@@ -959,7 +959,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.reporting_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Action: Security action indicator.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.security_action = {}
@@ -994,7 +994,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.security_action.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc: Security description.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.security_desc = {}
@@ -1022,7 +1022,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.security_desc.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Detail Name
 
 otcmarkets_linkats_referencedata_link_v4_10_4.security_detail_name = {}
@@ -1043,7 +1043,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.security_detail_name.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Detail Size: Size of the SecurityDetail field. If zero, SecurityDetail is not present.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.security_detail_size = {}
@@ -1071,7 +1071,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.security_detail_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Unique security ID issued by OTC Markets.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.security_id = {}
@@ -1099,7 +1099,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.security_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: Current security status.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.security_status = {}
@@ -1137,7 +1137,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.security_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Indicates the type of security.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.security_type = {}
@@ -1184,7 +1184,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.security_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Channel specific Sequence number of packet
 
 otcmarkets_linkats_referencedata_link_v4_10_4.seq_num = {}
@@ -1212,7 +1212,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Name: Short name of the security.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.short_name = {}
@@ -1240,7 +1240,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.short_name.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin End Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.spin_end_time_milli = {}
@@ -1268,7 +1268,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.spin_end_time_milli.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Last Seq Num: Last sequence number applied to this spin.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.spin_last_seq_num = {}
@@ -1296,7 +1296,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.spin_last_seq_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Msg Ct: Total number of messages in the spin.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.spin_msg_ct = {}
@@ -1324,7 +1324,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.spin_msg_ct.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Start Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.spin_start_time_milli = {}
@@ -1352,7 +1352,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.spin_start_time_milli.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Type
 
 otcmarkets_linkats_referencedata_link_v4_10_4.spin_type = {}
@@ -1386,7 +1386,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.spin_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Ticker symbol.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.symbol = {}
@@ -1414,7 +1414,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tier: Market tier assigned by OTC Markets Group.
 
 otcmarkets_linkats_referencedata_link_v4_10_4.tier = {}
@@ -1463,7 +1463,7 @@ end
 -- Dissect OtcMarkets LinkAts ReferenceData Link 4.10.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer
 
 otcmarkets_linkats_referencedata_link_v4_10_4.issuer = {}
@@ -1529,7 +1529,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.issuer.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Detail
 
 otcmarkets_linkats_referencedata_link_v4_10_4.security_detail = {}
@@ -1595,7 +1595,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.security_detail.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Security Flags: notes security level attributes
 
 otcmarkets_linkats_referencedata_link_v4_10_4.extended_security_flags = {}
@@ -1713,7 +1713,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.extended_security_flags.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Security Message: Extended security attribute information for OTC Markets securities.
 -- Sent on the Reference Data channel with CUSIP.
 
@@ -1881,7 +1881,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.extended_security_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close Message: This message is sent out at 5 PM on all channels. The message can also be
 -- sent mid-day if a technical outage causes a temporary closure of the market.
 
@@ -1932,7 +1932,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.market_close_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Open Message: This message is sent out at 6 AM on all channels. The message can also be
 -- sent mid-day if a technical outage caused a temporary closure of the market.
 
@@ -1983,7 +1983,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.market_open_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Spin Message: This message appears on all channels and indicates the end of a spin message
 -- cycle.
 
@@ -2042,7 +2042,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.end_of_spin_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Spin Message: This message appears on all channels and indicates the beginning of a spin
 -- message cycle.
 
@@ -2097,7 +2097,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.start_of_spin_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 otcmarkets_linkats_referencedata_link_v4_10_4.payload = {}
@@ -2121,7 +2121,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Otc Udp Message Header
 
 otcmarkets_linkats_referencedata_link_v4_10_4.message_header = {}
@@ -2167,7 +2167,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.message_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 otcmarkets_linkats_referencedata_link_v4_10_4.message = {}
@@ -2237,7 +2237,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Packet: Otc Markets heartbeat, a packet header with no messages behind it
 
 otcmarkets_linkats_referencedata_link_v4_10_4.heartbeat_packet = {}
@@ -2256,7 +2256,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.heartbeat_packet.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: Branch
 
 otcmarkets_linkats_referencedata_link_v4_10_4.message_block = {}
@@ -2284,7 +2284,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.message_block.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flag: Packet Flags
 
 otcmarkets_linkats_referencedata_link_v4_10_4.packet_flag = {}
@@ -2353,7 +2353,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.packet_flag.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 otcmarkets_linkats_referencedata_link_v4_10_4.packet_header = {}
@@ -2414,7 +2414,7 @@ otcmarkets_linkats_referencedata_link_v4_10_4.packet_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Otc Udp Packet
 
 otcmarkets_linkats_referencedata_link_v4_10_4.packet = {}

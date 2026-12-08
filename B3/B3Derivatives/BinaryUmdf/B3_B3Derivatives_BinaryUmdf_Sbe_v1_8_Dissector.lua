@@ -387,7 +387,7 @@ end
 -- B3 B3Derivatives BinaryUmdf Sbe 1.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.aggressor_side = {}
@@ -421,7 +421,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.aggressor_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Time
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.aggressor_time = {}
@@ -456,7 +456,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.aggressor_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.asset = {}
@@ -497,7 +497,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.asset.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Avg Daily Traded Qty
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.avg_daily_traded_qty = {}
@@ -530,7 +530,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.avg_daily_traded_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.block_length = {}
@@ -558,7 +558,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.block_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.cfi_code = {}
@@ -599,7 +599,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.cfi_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: B3 Channel Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.channel_id = {}
@@ -627,7 +627,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.channel_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing House Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.clearing_house_id = {}
@@ -660,7 +660,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.clearing_house_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.contract_multiplier = {}
@@ -704,7 +704,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.contract_multiplier.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Action Event Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.corporate_action_event_id = {}
@@ -737,7 +737,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.corporate_action_event_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Of Issue
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.country_of_issue = {}
@@ -783,7 +783,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.country_of_issue.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.currency = {}
@@ -824,7 +824,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.currency.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Qty
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.cxl_qty = {}
@@ -857,7 +857,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.cxl_qty.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dated Date
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.dated_date = {}
@@ -894,7 +894,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.dated_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.day = {}
@@ -927,7 +927,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.day.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type: Identifier of the encoding used in the message payload
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.encoding_type = {}
@@ -959,7 +959,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.encoding_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Date
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.end_date = {}
@@ -996,7 +996,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.end_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entering Firm
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.entering_firm = {}
@@ -1029,7 +1029,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.entering_firm.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.exercise_style = {}
@@ -1067,7 +1067,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.exercise_style.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Qty
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.fill_qty = {}
@@ -1095,7 +1095,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.fill_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Governance Indicator
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.governance_indicator = {}
@@ -1148,7 +1148,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.governance_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline Data: Bytes of the string, encoded in UTF-8.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.headline_data = {}
@@ -1169,7 +1169,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.headline_data.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline Length: Length of a string, in bytes. For instance, the string 'Ação', converted to
 -- UTF-8, has 6 bytes, so length = 6.
 
@@ -1198,7 +1198,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.headline_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Price
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.high_limit_price = {}
@@ -1242,7 +1242,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.high_limit_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Pct: Required if this is an equity index instrument. Indicates the percentage that this
 -- underlying composes the index.
 
@@ -1287,7 +1287,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.index_pct.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Theoretical Qty: The theoretical quantity of this underlying composing the index. This tag
 -- is only used for index instruments.
 
@@ -1332,7 +1332,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.index_theoretical_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instr Attrib Type: Code to represent the type of instrument attributes.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.instr_attrib_type = {}
@@ -1365,7 +1365,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.instr_attrib_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instr Attrib Value: Attribute value appropriate to the InstrAttribType (871) field.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.instr_attrib_value = {}
@@ -1401,7 +1401,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.instr_attrib_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Number
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.isin_number = {}
@@ -1447,7 +1447,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.isin_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.issue_date = {}
@@ -1479,7 +1479,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.issue_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Language Code
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.language_code = {}
@@ -1525,7 +1525,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.language_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Fragment
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.last_fragment = {}
@@ -1563,7 +1563,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.last_fragment.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Processed
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.last_msg_seq_num_processed = {}
@@ -1591,7 +1591,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.last_msg_seq_num_processed.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.last_px = {}
@@ -1625,7 +1625,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.last_px.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Rpt Seq
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.last_rpt_seq = {}
@@ -1658,7 +1658,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.last_rpt_seq.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Date
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.last_trade_date = {}
@@ -1691,7 +1691,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.last_trade_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: Ratio of quantity for this leg relative to the entire security.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.leg_ratio_qty = {}
@@ -1735,7 +1735,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.leg_ratio_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id: Leg's security ID.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.leg_security_id = {}
@@ -1763,7 +1763,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.leg_security_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type: Leg's security type.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.leg_security_type = {}
@@ -1811,7 +1811,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.leg_security_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Side of this leg.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.leg_side = {}
@@ -1844,7 +1844,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.leg_side.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Leg symbol.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.leg_symbol = {}
@@ -1885,7 +1885,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.leg_symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.lot_type = {}
@@ -1926,7 +1926,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.lot_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Price
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.low_limit_price = {}
@@ -1970,7 +1970,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.low_limit_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.market_segment_id = {}
@@ -2003,7 +2003,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.market_segment_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.maturity_date = {}
@@ -2040,7 +2040,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.maturity_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Order Qty
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.max_order_qty = {}
@@ -2073,7 +2073,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.max_order_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Trade Vol
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.max_trade_vol = {}
@@ -2106,7 +2106,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.max_trade_vol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Corporate Offset Price Optional: mDEntryPx
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_corporate_offset_price_optional = {}
@@ -2150,7 +2150,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_corporate_offset_price_optional.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Corporate Price: mDEntryPx
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_corporate_price = {}
@@ -2184,7 +2184,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_corporate_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Buyer
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_buyer = {}
@@ -2217,7 +2217,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_buyer.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Interest Rate
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_interest_rate = {}
@@ -2261,7 +2261,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_interest_rate.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Position No
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_position_no = {}
@@ -2289,7 +2289,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_position_no.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Seller
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_seller = {}
@@ -2322,7 +2322,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_seller.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_size = {}
@@ -2350,7 +2350,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size Optional: mDEntrySize
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_size_optional = {}
@@ -2383,7 +2383,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_size_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Timestamp
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_timestamp = {}
@@ -2418,7 +2418,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_timestamp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_type = {}
@@ -2520,7 +2520,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_entry_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Future Price: mDEntryPx
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_future_price = {}
@@ -2554,7 +2554,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_future_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Insert Timestamp
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_insert_timestamp = {}
@@ -2589,7 +2589,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_insert_timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.md_update_action = {}
@@ -2626,7 +2626,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.md_update_action.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Overall message length including framing and SBE headers
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.message_length = {}
@@ -2654,7 +2654,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.message_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Cross Qty
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.min_cross_qty = {}
@@ -2687,7 +2687,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.min_cross_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Lot Size
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.min_lot_size = {}
@@ -2720,7 +2720,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.min_lot_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Order Qty
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.min_order_qty = {}
@@ -2753,7 +2753,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.min_order_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Legacy: minPriceIncrement
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.min_price_increment_legacy = {}
@@ -2797,7 +2797,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.min_price_increment_legacy.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Optional: minPriceIncrement
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.min_price_increment_optional = {}
@@ -2841,7 +2841,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.min_price_increment_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Trade Vol
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.min_trade_vol = {}
@@ -2874,7 +2874,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.min_trade_vol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.month = {}
@@ -2907,7 +2907,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.month.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Model
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.multi_leg_model = {}
@@ -2945,7 +2945,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.multi_leg_model.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Price Method
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.multi_leg_price_method = {}
@@ -2995,7 +2995,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.multi_leg_price_method.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Chg Prev Day
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.net_chg_prev_day = {}
@@ -3039,7 +3039,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.net_chg_prev_day.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.news_id = {}
@@ -3072,7 +3072,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.news_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Source
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.news_source = {}
@@ -3118,7 +3118,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.news_source.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq No
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.next_seq_no = {}
@@ -3146,7 +3146,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.next_seq_no.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Shares Issued
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.no_shares_issued = {}
@@ -3179,7 +3179,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.no_shares_issued.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.num_in_group = {}
@@ -3207,7 +3207,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.num_in_group.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.number_of_trades = {}
@@ -3235,7 +3235,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.number_of_trades.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 1 Padding 3: 3 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_1_padding_3 = {}
@@ -3263,7 +3263,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_1_padding_3.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 10 Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_10_padding_2 = {}
@@ -3291,7 +3291,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_10_padding_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 11 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_11_padding_1 = {}
@@ -3319,7 +3319,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_11_padding_1.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 14 Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_14_padding_2 = {}
@@ -3347,7 +3347,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_14_padding_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 26 Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_26_padding_2 = {}
@@ -3375,7 +3375,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_26_padding_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 3 Padding 5: 5 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_3_padding_5 = {}
@@ -3403,7 +3403,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_3_padding_5.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 34 Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_34_padding_2 = {}
@@ -3431,7 +3431,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_34_padding_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 43 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_43_padding_1 = {}
@@ -3459,7 +3459,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_43_padding_1.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 8 Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_8_padding_2 = {}
@@ -3487,7 +3487,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_8_padding_2.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 9 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_9_padding_1 = {}
@@ -3515,7 +3515,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_9_padding_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 9 Padding 3: 3 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.offset_9_padding_3 = {}
@@ -3543,7 +3543,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.offset_9_padding_3.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Settl Flag
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.open_close_settl_flag = {}
@@ -3579,7 +3579,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.open_close_settl_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.orig_time = {}
@@ -3614,7 +3614,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.orig_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Reserved: Reserved byte, carrying no meaning, between the channel id and the sequence
 -- version
 
@@ -3643,7 +3643,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.packet_reserved.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.padding_1 = {}
@@ -3671,7 +3671,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.padding_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.padding_2 = {}
@@ -3699,7 +3699,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.padding_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 3: 3 bytes padding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.padding_3 = {}
@@ -3727,7 +3727,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.padding_3.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Part Count
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.part_count = {}
@@ -3755,7 +3755,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.part_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Part Number
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.part_number = {}
@@ -3783,7 +3783,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.part_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Band Midpoint Price Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.price_band_midpoint_price_type = {}
@@ -3824,7 +3824,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.price_band_midpoint_price_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Band Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.price_band_type = {}
@@ -3868,7 +3868,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.price_band_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Divisor
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.price_divisor = {}
@@ -3912,7 +3912,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.price_divisor.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limit Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.price_limit_type = {}
@@ -3953,7 +3953,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.price_limit_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.price_type = {}
@@ -3987,7 +3987,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.price_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type Optional: priceType
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.price_type_optional = {}
@@ -4028,7 +4028,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.price_type_optional.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.product = {}
@@ -4067,7 +4067,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.product.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.put_or_call = {}
@@ -4105,7 +4105,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.put_or_call.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Seq
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.rpt_seq = {}
@@ -4138,7 +4138,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.rpt_seq.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.schema_id = {}
@@ -4170,7 +4170,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.schema_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.secondary_order_id = {}
@@ -4198,7 +4198,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.secondary_order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc Data: textual description for the financial instrument
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_desc_data = {}
@@ -4219,7 +4219,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_desc_data.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc Length: Length in bytes of the security description text
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_desc_length = {}
@@ -4247,7 +4247,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_desc_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_exchange = {}
@@ -4288,7 +4288,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_exchange.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_group = {}
@@ -4329,7 +4329,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_group.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_id = {}
@@ -4357,7 +4357,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Optional: Security Id as defined by B3. For the Security Id list, see the Security
 -- Definition message in the market data feed
 
@@ -4391,7 +4391,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_id_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Source
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_id_source = {}
@@ -4436,7 +4436,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_id_source.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Match Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_match_type = {}
@@ -4471,7 +4471,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_match_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Strategy Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_strategy_type = {}
@@ -4517,7 +4517,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_strategy_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_sub_type = {}
@@ -4545,7 +4545,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_sub_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Event
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_trading_event = {}
@@ -4586,7 +4586,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_trading_event.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_trading_status = {}
@@ -4624,7 +4624,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_trading_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_type = {}
@@ -4672,7 +4672,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Update Action
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_update_action = {}
@@ -4720,7 +4720,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_update_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Validity Timestamp
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_validity_timestamp = {}
@@ -4759,7 +4759,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_validity_timestamp.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seller Days
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.seller_days = {}
@@ -4792,7 +4792,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.seller_days.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Packet Sending Time
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.sending_time = {}
@@ -4820,7 +4820,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.sending_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Packet Sequence Number
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.sequence_number = {}
@@ -4848,7 +4848,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Version: Packet Sequence Version
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.sequence_version = {}
@@ -4876,7 +4876,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.sequence_version.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Currency
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.settl_currency = {}
@@ -4922,7 +4922,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.settl_currency.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Date
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.settl_date = {}
@@ -4959,7 +4959,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.settl_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Price Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.settl_price_type = {}
@@ -4993,7 +4993,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.settl_price_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.settl_type = {}
@@ -5026,7 +5026,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.settl_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.start_date = {}
@@ -5063,7 +5063,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.start_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Currency
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.strike_currency = {}
@@ -5109,7 +5109,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.strike_currency.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.strike_price = {}
@@ -5153,7 +5153,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.strike_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.symbol = {}
@@ -5194,7 +5194,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.template_id = {}
@@ -5256,7 +5256,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.template_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Data: Bytes of the string, encoded in UTF-8.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.text_data = {}
@@ -5277,7 +5277,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.text_data.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Length: Length of a string, in bytes. For instance, the string 'Ação', converted to UTF-8,
 -- has 6 bytes, so length = 6.
 
@@ -5306,7 +5306,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.text_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Denominator
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.tick_size_denominator = {}
@@ -5339,7 +5339,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.tick_size_denominator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot No Related Sym
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.tot_no_related_sym = {}
@@ -5367,7 +5367,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.tot_no_related_sym.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Bids
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.tot_num_bids = {}
@@ -5395,7 +5395,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.tot_num_bids.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Offers
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.tot_num_offers = {}
@@ -5423,7 +5423,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.tot_num_offers.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Reports
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.tot_num_reports = {}
@@ -5451,7 +5451,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.tot_num_reports.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Stats
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.tot_num_stats = {}
@@ -5479,7 +5479,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.tot_num_stats.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Text Length
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.total_text_length = {}
@@ -5507,7 +5507,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.total_text_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Open Time
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trad_ses_open_time = {}
@@ -5542,7 +5542,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trad_ses_open_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trade_date = {}
@@ -5570,7 +5570,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trade_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trade_id = {}
@@ -5598,7 +5598,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trade_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trade_volume = {}
@@ -5626,7 +5626,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trade_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Hidden Qty
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.traded_hidden_qty = {}
@@ -5659,7 +5659,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.traded_hidden_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Reference Price Legacy: tradingReferencePrice
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trading_reference_price_legacy = {}
@@ -5703,7 +5703,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trading_reference_price_legacy.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Reference Price Optional: tradingReferencePrice
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trading_reference_price_optional = {}
@@ -5747,7 +5747,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trading_reference_price_optional.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trading_session_id = {}
@@ -5780,7 +5780,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trading_session_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trading_session_sub_id = {}
@@ -5818,7 +5818,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trading_session_sub_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.transact_time = {}
@@ -5853,7 +5853,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.transact_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Sub Type
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trd_sub_type = {}
@@ -5912,7 +5912,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trd_sub_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Id: Underlying instrument's security ID.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.underlying_security_id = {}
@@ -5940,7 +5940,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.underlying_security_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying instrument's ticker symbol.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.underlying_symbol = {}
@@ -5981,7 +5981,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.underlying_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Url Link Data: Bytes of the string, encoded in UTF-8.
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.url_link_data = {}
@@ -6002,7 +6002,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.url_link_data.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Url Link Length: Length of a string, in bytes. For instance, the string 'Ação', converted to
 -- UTF-8, has 6 bytes, so length = 6.
 
@@ -6031,7 +6031,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.url_link_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.version = {}
@@ -6063,7 +6063,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.version.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap Px
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.vwap_px = {}
@@ -6107,7 +6107,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.vwap_px.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Week
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.week = {}
@@ -6140,7 +6140,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.week.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.year = {}
@@ -6178,7 +6178,7 @@ end
 -- Dissect B3 B3Derivatives BinaryUmdf Sbe 1.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Group: noMDEntries
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group = {}
@@ -6250,7 +6250,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.snapshot_full_refresh_orders_mb_o_71_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.group_size_encoding = {}
@@ -6296,7 +6296,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.group_size_encoding.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Groups: noMDEntries Block
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_groups = {}
@@ -6355,7 +6355,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.snapshot_full_refresh_orders_mb_o_71_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Orders Mb O 71 Message: SnapshotFullRefresh_Orders_MBO_71Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.snapshot_full_refresh_orders_mb_o_71_message = {}
@@ -6407,7 +6407,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.snapshot_full_refresh_orders_mb_o_71_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Event Indicator: MatchEventIndicator bit set
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.match_event_indicator = {}
@@ -6497,7 +6497,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.match_event_indicator.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust 57 Message: TradeBust_57Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trade_bust_57_message = {}
@@ -6587,7 +6587,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trade_bust_57_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Statistics 56 Message: ExecutionStatistics_56Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.execution_statistics_56_message = {}
@@ -6665,7 +6665,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.execution_statistics_56_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Summary 55 Message: ExecutionSummary_55Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.execution_summary_55_message = {}
@@ -6755,7 +6755,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.execution_summary_55_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: TradeCondition bit set
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trade_condition = {}
@@ -6851,7 +6851,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trade_condition.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Forward Trade 54 Message: ForwardTrade_54Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.forward_trade_54_message = {}
@@ -6957,7 +6957,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.forward_trade_54_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade 53 Message: Trade_53Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.trade_53_message = {}
@@ -7055,7 +7055,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.trade_53_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Delete Orders Mb O 52 Message: MassDeleteOrders_MBO_52Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.mass_delete_orders_mb_o_52_message = {}
@@ -7129,7 +7129,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.mass_delete_orders_mb_o_52_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Mb O 51 Message: DeleteOrder_MBO_51Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.delete_order_mb_o_51_message = {}
@@ -7215,7 +7215,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.delete_order_mb_o_51_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mb O 50 Message: Order_MBO_50Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.order_mb_o_50_message = {}
@@ -7309,7 +7309,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.order_mb_o_50_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Header 30 Message: SnapshotFullRefresh_Header_30Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.snapshot_full_refresh_header_30_message = {}
@@ -7383,7 +7383,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.snapshot_full_refresh_header_30_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest 29 Message: OpenInterest_29Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.open_interest_29_message = {}
@@ -7453,7 +7453,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.open_interest_29_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price 28 Message: SettlementPrice_28Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.settlement_price_28_message = {}
@@ -7543,7 +7543,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.settlement_price_28_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price 27 Message: LastTradePrice_27Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.last_trade_price_27_message = {}
@@ -7649,7 +7649,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.last_trade_price_27_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price 25 Message: LowPrice_25Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.low_price_25_message = {}
@@ -7715,7 +7715,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.low_price_25_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price 24 Message: HighPrice_24Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.high_price_24_message = {}
@@ -7781,7 +7781,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.high_price_24_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Band 22 Message: PriceBand_22Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.price_band_22_message = {}
@@ -7859,7 +7859,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.price_band_22_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Band 21 Message: QuantityBand_21Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.quantity_band_21_message = {}
@@ -7929,7 +7929,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.quantity_band_21_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Band 20 Message: PriceBand_20Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.price_band_20_message = {}
@@ -8007,7 +8007,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.price_band_20_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Condition: ImbalanceCondition bit set
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.imbalance_condition = {}
@@ -8065,7 +8065,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.imbalance_condition.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Imbalance 19 Message: AuctionImbalance_19Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.auction_imbalance_19_message = {}
@@ -8131,7 +8131,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.auction_imbalance_19_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price 17 Message: ClosingPrice_17Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.closing_price_17_message = {}
@@ -8209,7 +8209,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.closing_price_17_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Price 16 Message: TheoreticalOpeningPrice_16Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.theoretical_opening_price_16_message = {}
@@ -8279,7 +8279,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.theoretical_opening_price_16_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price 15 Message: OpeningPrice_15Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.opening_price_15_message = {}
@@ -8369,7 +8369,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.opening_price_15_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Url Link: uRLLink data struct
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.url_link = {}
@@ -8442,7 +8442,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.url_link.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: text data struct
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.text = {}
@@ -8515,7 +8515,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.text.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: headline data struct
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.headline = {}
@@ -8588,7 +8588,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.headline.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News 5 Message: News_5Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.news_5_message = {}
@@ -8690,7 +8690,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.news_5_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc: securityDesc data struct
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_desc = {}
@@ -8763,7 +8763,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_desc.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instr Attribs Group: noInstrAttribs
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.instr_attribs_group = {}
@@ -8815,7 +8815,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.instr_attribs_group.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instr Attribs Groups: noInstrAttribs Block
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.instr_attribs_groups = {}
@@ -8874,7 +8874,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.instr_attribs_groups.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs Group: noLegs
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.legs_group = {}
@@ -8938,7 +8938,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.legs_group.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs Groups: noLegs Block
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.legs_groups = {}
@@ -8997,7 +8997,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.legs_groups.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlyings Group: noUnderlyings
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.underlyings_group = {}
@@ -9049,7 +9049,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.underlyings_group.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlyings Groups: noUnderlyings Block
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.underlyings_groups = {}
@@ -9108,7 +9108,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.underlyings_groups.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Settl Month: SecurityDefinition_4Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.contract_settl_month = {}
@@ -9171,7 +9171,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.contract_settl_month.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year: SecurityDefinition_4Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.maturity_month_year = {}
@@ -9234,7 +9234,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.maturity_month_year.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message: SecurityDefinition_12Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_definition_message = {}
@@ -9551,7 +9551,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_definition_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated Instr Attribs Group: noInstrAttribs
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_instr_attribs_group = {}
@@ -9603,7 +9603,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_instr_attribs_group.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated Instr Attribs Groups: noInstrAttribs Block
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_instr_attribs_groups = {}
@@ -9662,7 +9662,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_instr_attribs_groups.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated Legs Group: noLegs
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_legs_group = {}
@@ -9726,7 +9726,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_legs_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated Legs Groups: noLegs Block
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_legs_groups = {}
@@ -9785,7 +9785,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_legs_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated Underlyings Group: noUnderlyings
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_underlyings_group = {}
@@ -9845,7 +9845,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_underlyings_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated Underlyings Groups: noUnderlyings Block
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_underlyings_groups = {}
@@ -9904,7 +9904,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_underlyings_groups.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated Security Definition Message: SecurityDefinition_4Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_security_definition_message = {}
@@ -10221,7 +10221,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.deprecated_security_definition_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group Phase 10 Message: SecurityGroupPhase_10Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_group_phase_10_message = {}
@@ -10307,7 +10307,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_group_phase_10_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status 3 Message: SecurityStatus_3Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_status_3_message = {}
@@ -10389,7 +10389,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.security_status_3_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Reset 11 Message: ChannelReset_11Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.channel_reset_11_message = {}
@@ -10443,7 +10443,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.channel_reset_11_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Empty Book Message: EmptyBook_9Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.empty_book_message = {}
@@ -10501,7 +10501,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.empty_book_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Message: Sequence_2Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.sequence_message = {}
@@ -10543,7 +10543,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.sequence_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: SequenceReset_1Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.sequence_reset_message = {}
@@ -10562,7 +10562,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.sequence_reset_message.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.payload = {}
@@ -10612,7 +10612,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: B3 Sbe message header — message identifiers and length of message root
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.message_header = {}
@@ -10666,7 +10666,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.message_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Framing Header: B3 Sbe framing header
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.framing_header = {}
@@ -10712,7 +10712,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.framing_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: B3 Market Data Message
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.message = {}
@@ -10775,7 +10775,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: B3 Mdp Packet Header
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.packet_header = {}
@@ -10837,7 +10837,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_8.packet_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: B3 Binary Umdf Packet
 
 b3_b3derivatives_binaryumdf_sbe_v1_8.packet = {}

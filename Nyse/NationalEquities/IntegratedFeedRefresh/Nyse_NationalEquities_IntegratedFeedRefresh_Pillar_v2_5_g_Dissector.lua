@@ -263,7 +263,7 @@ end
 -- Nyse NationalEquities IntegratedFeedRefresh Pillar 2.5.g Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price: The price at which auction only interest would trade.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_interest_clearing_price = {}
@@ -291,7 +291,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_interest_clear
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Indicates whether the auction will run.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_status = {}
@@ -326,7 +326,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_status.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Time: Projected Auction Time (hhmm)
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_time = {}
@@ -357,7 +357,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_time.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type indicator.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_type = {}
@@ -414,7 +414,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.channel_id = {}
@@ -442,7 +442,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.channel_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price: The price closest to the reference price where the imbalance is
 -- 0.
 
@@ -471,7 +471,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.continuous_book_cleari
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.current_refresh_pkt = {}
@@ -499,7 +499,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.current_refresh_pkt.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -542,7 +542,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.delivery_flag.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.exchange_code = {}
@@ -605,7 +605,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.exchange_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: The participant's firm ID, or blanks if firm ID was not specified OR if the order is not
 -- marked as attributed.
 
@@ -641,7 +641,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.firm_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze Status: Indicates an Imbalance Freeze for the auction.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.freeze_status = {}
@@ -674,7 +674,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.freeze_status.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: The halt or other condition associated with the security status change.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.halt_condition = {}
@@ -764,7 +764,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.halt_condition.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.id = {}
@@ -792,7 +792,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: The side of the TotalImbalanceQty
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.imbalance_side = {}
@@ -840,7 +840,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.imbalance_side.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price: The best price at which the maximum volume of shares is executable in the
 -- applicable auction, subject to Auction Collars.
 
@@ -869,7 +869,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.indicative_match_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -898,7 +898,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.last_seq_num.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state of this symbol as of this symbol sequence number.
 
@@ -927,7 +927,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.last_symbol_seq_num.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.lot_size = {}
@@ -955,7 +955,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.lot_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar: Lower boundary for the Indicative Match Price.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.lower_collar = {}
@@ -983,7 +983,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.lower_collar.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.market_id = {}
@@ -1022,7 +1022,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.market_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: The total market order imbalance quantity at the Reference Price.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.market_imbalance_qty = {}
@@ -1050,7 +1050,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.market_imbalance_qty.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -1105,7 +1105,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.market_state.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.message_size = {}
@@ -1133,7 +1133,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.message_size.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.message_type = {}
@@ -1171,7 +1171,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
 -- for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -1200,7 +1200,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.mpv.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.nanoseconds = {}
@@ -1228,7 +1228,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.nanoseconds.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Extensions: The number of times a halt period has been extended
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.num_extensions = {}
@@ -1256,7 +1256,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.num_extensions.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.number_msgs = {}
@@ -1284,7 +1284,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.number_msgs.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The unique ID assigned by the matching engine to this order
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.order_id = {}
@@ -1312,7 +1312,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.order_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: Number of shares paired at the Reference Price.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.paired_qty = {}
@@ -1340,7 +1340,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.paired_qty.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.pkt_size = {}
@@ -1368,7 +1368,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.pkt_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day's closing price for this security.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.prev_close_price = {}
@@ -1396,7 +1396,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.prev_close_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day's closing volume for the security.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.prev_close_volume = {}
@@ -1424,7 +1424,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.prev_close_volume.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The order price. Use the Price scale from the symbol-mapping index.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price = {}
@@ -1452,7 +1452,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
 -- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
 -- the Indication Low Price.
@@ -1482,7 +1482,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price_1.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
 -- Price.
 
@@ -1511,7 +1511,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price_2.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price_resolution = {}
@@ -1545,7 +1545,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price_resolution.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price_scale_code = {}
@@ -1573,7 +1573,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price_scale_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.product_id = {}
@@ -1601,7 +1601,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.product_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The price at which imbalances are calculated.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reference_price = {}
@@ -1629,7 +1629,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reference_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reserved_1 = {}
@@ -1657,7 +1657,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reserved_1.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use. Disregard any content.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reserved_2 = {}
@@ -1685,7 +1685,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reserved_2.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reserved_4 = {}
@@ -1713,7 +1713,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reserved_4.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted: Y - Yes, N - No.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.round_lot = {}
@@ -1758,7 +1758,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.round_lot.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.seconds = {}
@@ -1786,7 +1786,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.seconds.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.security_status = {}
@@ -1867,7 +1867,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.security_status.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Pillar-powered markets.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.security_type = {}
@@ -1954,7 +1954,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.security_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.seq_num = {}
@@ -1982,7 +1982,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.seq_num.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.session_state = {}
@@ -2025,7 +2025,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.session_state.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side of the order (Buy/sell).
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.side = {}
@@ -2070,7 +2070,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.side.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in secs since 1/1/1970
 -- 00:00:00 UTC
 
@@ -2111,7 +2111,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.source_time.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the Source Time
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.source_time_ns = {}
@@ -2139,7 +2139,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.source_time_ns.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Filing Price: For NYSE non-Significant imbalances, if a Sell Short Restriction is in effect,
 -- the price at which Sell Short interest will be filed.
 
@@ -2168,7 +2168,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.ssr_filing_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code.
 
@@ -2214,7 +2214,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.ssr_state.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2320,7 +2320,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.ssr_triggering_exchang
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
 -- and this security is listed on this exchange.
 
@@ -2349,7 +2349,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.ssr_triggering_volume.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.symbol = {}
@@ -2390,7 +2390,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID of the symbol in the Symbol Index msg
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.symbol_index = {}
@@ -2462,7 +2462,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.symbol_index.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: The sequence number of this message in the set of all messages for this symbol
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.symbol_seq_num = {}
@@ -2490,7 +2490,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.symbol_seq_num.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.system_id = {}
@@ -2518,7 +2518,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.system_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
 -- security is listed on this exchange, then this field is the SSR Trigger Time.
 
@@ -2557,7 +2557,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: The total imbalance quantity at the Reference Price.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.total_imbalance_qty = {}
@@ -2585,7 +2585,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.total_imbalance_qty.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.total_refresh_pkts = {}
@@ -2613,7 +2613,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.total_refresh_pkts.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100.
 
@@ -2642,7 +2642,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.unit_of_trade.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Qty: The number of unpaired shares priced at or better than the Reference Price.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.unpaired_qty = {}
@@ -2670,7 +2670,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.unpaired_qty.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Side: The side of the Unpaired Qty
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.unpaired_side = {}
@@ -2718,7 +2718,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.unpaired_side.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar: Upper boundary for the Indicative Match Price.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.upper_collar = {}
@@ -2746,7 +2746,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.upper_collar.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The order quantity in shares.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.volume = {}
@@ -2774,7 +2774,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price Calculate
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_interest_clearing_price_calculate = {}
@@ -2814,7 +2814,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_interest_clear
   return nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.auction_interest_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price Calculate
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.continuous_book_clearing_price_calculate = {}
@@ -2854,7 +2854,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.continuous_book_cleari
   return nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.continuous_book_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price Calculate
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.indicative_match_price_calculate = {}
@@ -2894,7 +2894,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.indicative_match_price
   return nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.indicative_match_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar Calculate
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.lower_collar_calculate = {}
@@ -2934,7 +2934,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.lower_collar_calculate
   return nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.lower_collar.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Calculate
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price_calculate = {}
@@ -2974,7 +2974,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price_calculate.dissec
   return nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Calculate
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reference_price_calculate = {}
@@ -3014,7 +3014,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reference_price_calcul
   return nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.reference_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.timestamp = {}
@@ -3064,7 +3064,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.timestamp.dissect = fu
   return nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.source_time_ns.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SSR Filing Price Calculate
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.ssr_filing_price_calculate = {}
@@ -3104,7 +3104,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.ssr_filing_price_calcu
   return nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.ssr_filing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar Calculate
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.upper_collar_calculate = {}
@@ -3149,7 +3149,7 @@ end
 -- Dissect Nyse NationalEquities IntegratedFeedRefresh Pillar 2.5.g
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Refresh Message: The Add Order Refresh message can be sent in either of two contexts:
 -- refresh response or symbol refresh.
 
@@ -3239,7 +3239,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.add_order_refresh_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: Imbalance messages are published once a second during auctions to update price
 -- and volume information.
 
@@ -3381,7 +3381,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.imbalance_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.full_refresh_header = {}
@@ -3427,7 +3427,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.full_refresh_header.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels is of this type.
 
@@ -3496,7 +3496,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.refresh_header_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -3606,7 +3606,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.security_status_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
 -- Publisher failover. It provides referential data for a single specified symbol.
@@ -3729,7 +3729,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.symbol_index_mapping_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: For high-volume feeds, this message is sent at the start of every
 -- second during periods of active data publication. The client can concatenate the SourceTime field
 -- with the SourceTimeNS field in subsequent market data messages to get full 8-byte Matching Engine
@@ -3789,7 +3789,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.source_time_reference_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -3851,7 +3851,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.sequence_number_reset_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.payload = {}
@@ -3877,7 +3877,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.payload.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.message_header = {}
@@ -3923,7 +3923,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.message_header.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.message = {}
@@ -3993,7 +3993,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.heartbeat = {}
@@ -4012,7 +4012,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.heartbeat.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.messages = {}
@@ -4040,7 +4040,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.messages.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.send_time = {}
@@ -4103,7 +4103,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.send_time.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.packet_header = {}
@@ -4164,7 +4164,7 @@ nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.packet_header.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_nationalequities_integratedfeedrefresh_pillar_v2_5_g.packet = {}

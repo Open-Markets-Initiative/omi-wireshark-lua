@@ -323,7 +323,7 @@ end
 -- Miax EmeraldOptions ExpressInterface Mei 2.1.b Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.action = {}
@@ -356,7 +356,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.action.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active On Emerald: Indicates if this symbol is tradable on Emerald in the current session
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.active_on_emerald = {}
@@ -389,7 +389,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.active_on_emerald.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowable Engagement Percentage: Percentage of quote size at which the Market Maker wants Emerald
 -- to trigger ARM protection for this underlying. Please refer to the rules for details of ARM.
 -- Maximum value is 65,535 (65,535%). See note below on minimum value.
@@ -419,7 +419,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.allowable_engagement_percentage.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.application_protocol = {}
@@ -444,7 +444,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.application_protocol.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Counting Period: Counting Period in milliseconds in which the number of unique ARM triggers
 -- cannot exceed the configured ARM Threshold Count specified for ARM2 protection.
 
@@ -473,7 +473,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.arm_2_counting_period.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Settings Update Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.arm_settings_update_status = {}
@@ -532,7 +532,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.arm_settings_update_status.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Threshold Count: Number of unique ARM triggers for the Counting Period that will trigger ARM2
 -- Firm Level protection.
 
@@ -561,7 +561,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.arm_threshold_count.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Index: Simple Bulk Quote Index assigned by Emerald to each simple quote in bulk quote
 -- (quote position in the simple bulk quote); 0 if status is not for a bulk quote
 
@@ -590,7 +590,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.bulk_quote_index.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.bulk_quote_status = {}
@@ -628,7 +628,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.bulk_quote_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.call_or_put = {}
@@ -661,7 +661,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.call_or_put.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.cancel_reason = {}
@@ -704,7 +704,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.cancel_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Id: Unique message ID assigned by the firm
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.client_message_id = {}
@@ -732,7 +732,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.client_message_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Send Time: Firm’s send time for the Quotes. Nanoseconds since Epoch.
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.client_send_time = {}
@@ -760,7 +760,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.client_send_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time = {}
@@ -785,7 +785,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.closing_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Event Id: When complex eQuote Type = “A”: For Auction events, Event ID must match the
 -- Event ID of the event in progress (Emerald Event ID that was published in the Complex Liquidity
 -- seeking event notification) When complex eQuote Type is other than “A”: Emerald will ignore Event
@@ -816,7 +816,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_event_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Liquidity Protection Reset Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_liquidity_protection_reset_status = {}
@@ -890,7 +890,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_liquidity_protection_res
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Liquidity Reset: Request to reset complex liquidities
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_liquidity_reset = {}
@@ -923,7 +923,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_liquidity_reset.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Mass Cancel: Request to mass cancel all complex liquidities.
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_mass_cancel = {}
@@ -956,7 +956,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_mass_cancel.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Mass Liquidity Cancel Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_mass_liquidity_cancel_status = {}
@@ -1024,7 +1024,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_mass_liquidity_cancel_st
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: ID issued by MIAX during initial setup
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.computer_id = {}
@@ -1049,7 +1049,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.computer_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counting Period: Duration (in number of milliseconds) in which Engagement percentage is
 -- calculated in order to determine if the MPID should be put on ARM protection for this underlying.
 -- Allowable Range: 100 to 15,000 milliseconds Must be a multiple of 100 milliseconds.
@@ -1079,7 +1079,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.counting_period.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- E Quote Action
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.e_quote_action = {}
@@ -1113,7 +1113,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.e_quote_action.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- E Quote Id: Emerald assigned ID for eQuote if accepted; Zero if eQuote was rejected. Replaced
 -- eQuote will have the same eQuote ID as original.
 
@@ -1142,7 +1142,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.e_quote_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- E Quote Request Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.e_quote_request_status = {}
@@ -1249,7 +1249,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.e_quote_request_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- E Quote Type: Type of eQuote
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.e_quote_type = {}
@@ -1286,7 +1286,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.e_quote_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emerald Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by Emerald
 
@@ -1321,7 +1321,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.emerald_bbo_posting_increment_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.end_sequence_number = {}
@@ -1349,7 +1349,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.end_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Engine Sequence Number: Emerald Engine sequence number of this cancel
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.engine_sequence_number = {}
@@ -1377,7 +1377,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.engine_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id: When eQuote Type = “O” or “P”: - Event ID must be zero. Otherwise, eQuote will be
 -- rejected. When eQuote Type = “A”: - For Opening event, Event ID must be zero. Otherwise, eQuote
 -- will be rejected. - For other Auction/Timer events, Event ID must match the Event ID of the event
@@ -1410,7 +1410,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.event_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.event_reason = {}
@@ -1443,7 +1443,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.event_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Emerald execution ID
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.execution_id = {}
@@ -1471,7 +1471,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.execution_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time: Expected time of start of the event as specified below: When trading status
 -- =”C”, this will be the time at which Closing rotation will start for this Product When trading
 -- status = “R”, this will be the time at which the reopening process will start for this Product
@@ -1532,7 +1532,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.expected_event_time.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.expiration_date = {}
@@ -1561,7 +1561,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.expiration_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Reason: Reason
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.goodbye_reason = {}
@@ -1595,7 +1595,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.goodbye_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.highest_sequence_number = {}
@@ -1623,7 +1623,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.highest_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Invalid Quote Count: Number of quotes that were rejected (quotes with a status other than “ “)
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.invalid_quote_count = {}
@@ -1651,7 +1651,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.invalid_quote_count.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Price of this execution
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.last_price = {}
@@ -1685,7 +1685,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.last_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Size: Number of contracts executed (not cumulative)
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.last_size = {}
@@ -1713,7 +1713,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.last_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of this individual leg. Number of option contracts or Number of stock
 -- shares for this leg is: LegRatioQty * OrderQty
 
@@ -1742,7 +1742,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.leg_ratio_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of this individual leg
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.leg_side = {}
@@ -1775,7 +1775,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.leg_side.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Type
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.liquidity_type = {}
@@ -1810,7 +1810,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.liquidity_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.login_status = {}
@@ -1860,7 +1860,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.login_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Reason
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.logout_reason = {}
@@ -1901,7 +1901,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.logout_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
 -- above
 
@@ -1923,7 +1923,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.logout_text.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.long_term_option = {}
@@ -1956,7 +1956,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.long_term_option.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option Multiplier: Multiplier of the maximum quote width (specified in the previous
 -- field) for this range applicable for Long Term Options.
 
@@ -1991,7 +1991,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.long_term_option_multiplier.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low End Of Applicable Range: Low end of the price range for which this valid width is applicable.
 -- The high end of the price range is up to, but not including the low end of next row or infinity
 -- for last row.
@@ -2027,7 +2027,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.low_end_of_applicable_range.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Quote Width: Quote width applicable for this range for Options that are not Long Term
 -- Options.
 
@@ -2062,7 +2062,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.maximum_quote_width.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mei Version: Eg: MEIX.X (where is ‘X’ is MEI version i.e.1.1 or 1.6)
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.mei_version = {}
@@ -2087,7 +2087,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.mei_version.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Emerald assigned ID of the Market Maker
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.mpid = {}
@@ -2112,7 +2112,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.mpid.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Class: This valid width record is applicable for Options in this MPV class
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.mpv_class = {}
@@ -2146,7 +2146,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.mpv_class.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Price: The net limit price for the strategy If Side is “B”: • Positive number represents net
 -- debit • Negative number represents net credit If Side is “A”: • Positive number represents net
 -- credit • Negative number represents a net debit Price of zero is net neutral transaction for
@@ -2183,7 +2183,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.net_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Time: Time at which this was generated by Emerald system.
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.notification_time = {}
@@ -2242,7 +2242,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.notification_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Type
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.notification_type = {}
@@ -2276,7 +2276,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.notification_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of Legs. Variable from 2 to 8
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.number_of_legs = {}
@@ -2304,7 +2304,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.number_of_legs.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time = {}
@@ -2329,7 +2329,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
 -- quote/trade from this Underlying market
 
@@ -2382,7 +2382,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.opening_underlying_market_code.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price up to which the Market Maker is willing to match. Max Price: Defined in Technical
 -- Circular This can be changed in a replacement eQuote. This is ignored for eQuote cancels.
 
@@ -2417,7 +2417,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Quote Width: Maximum allowable width for a quote for this Option during regular trading
 -- in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.
 
@@ -2452,7 +2452,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.priority_quote_width.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Add Update Time: Time at which this product is added/updated on Emerald system today.
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.product_add_update_time = {}
@@ -2511,7 +2511,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.product_add_update_time.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Emerald Product ID mapped to a given option. It is assigned per trading session and
 -- is valid for that session.
 
@@ -2540,7 +2540,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.product_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id Or Strategy Id: Emerald Product ID for Liquidity Types “Q” and “E”, and Emerald
 -- Strategy ID for Liquidity Type “C” and “X”.
 
@@ -2569,7 +2569,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.product_id_or_strategy_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Acceptance Increment Indicator: This is the Minimum Price Variation for Quote acceptance as
 -- per Emerald rules
 
@@ -2604,7 +2604,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_acceptance_increment_indic
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Time: Time at which Emerald engine generated this response.
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_ack_time = {}
@@ -2663,7 +2663,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_ack_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Count: Number of quotes in this bulk quote message.
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_count = {}
@@ -2691,7 +2691,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_count.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Parameters: Bits 0-1: Quote Handling Instruction 00 - Regular 01 - Post Only 10 - Reserved
 -- for future use 11 - Reserved for future use This cannot be changed in a replacement Quote. Bits
 -- 2-7: Reserved for future use NOTE: Bit 0 is LSB (Least Significant Bit).
@@ -2721,7 +2721,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_parameters.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Protection Reset Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_protection_reset_status = {}
@@ -2786,7 +2786,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_protection_reset_status.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_status = {}
@@ -2863,7 +2863,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotee Quote Side: This is the side of the liquidity that is being canceled
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.quotee_quote_side = {}
@@ -2896,7 +2896,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.quotee_quote_side.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Relief Multiplier: Relief is the multiplier times the regular acceptable quote width. Eg: For a
 -- series with quote width of $0.25, a relief multiplier of 2 implies that the acceptable quote
 -- width is $0.50.
@@ -2932,7 +2932,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.relief_multiplier.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
 -- client wants to receive upon connection, or 0 to start receiving only new messages without any
 -- replay of old messages
@@ -2962,7 +2962,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.requested_sequence_number.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or zero to log into
 -- the currently active session
 
@@ -2991,7 +2991,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.requested_session.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: ** Reserved for future use **
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_1 = {}
@@ -3019,7 +3019,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: ** Reserved for future use **
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_10 = {}
@@ -3047,7 +3047,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_10.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 15: Reserved
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_15 = {}
@@ -3075,7 +3075,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_15.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_16 = {}
@@ -3103,7 +3103,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_16.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: * Reserved for future use. *
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_2 = {}
@@ -3131,7 +3131,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 32: * Reserved for future use. *
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_32 = {}
@@ -3159,7 +3159,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_32.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: * Reserved for future use. *
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_4 = {}
@@ -3187,7 +3187,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: ** Reserved for future use **
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_8 = {}
@@ -3215,7 +3215,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.reserved_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restricted Option
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.restricted_option = {}
@@ -3248,7 +3248,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.restricted_option.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Option Product ID if Security ID Scope = “P” Complex Strategy ID if Security ID
 -- Scope = “S” If set to zero, will apply reset for both sides of every option or every strategy for
 -- the MPID
@@ -3278,7 +3278,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.security_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Scope: Defines type of security specified in “Security ID” field.
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.security_id_scope = {}
@@ -3311,7 +3311,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.security_id_scope.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.security_symbol = {}
@@ -3336,7 +3336,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.security_symbol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this sequenced data packet
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.sequence_number = {}
@@ -3364,7 +3364,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.sequenced_message_type = {}
@@ -3412,7 +3412,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.sequenced_message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_packet_length = {}
@@ -3440,7 +3440,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_packet_length.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_packet_type = {}
@@ -3483,7 +3483,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: 1.1 (right padded with spaces)
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_version = {}
@@ -3508,7 +3508,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_version.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Emerald assigned ID for the current trading session
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.session_id = {}
@@ -3536,7 +3536,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.session_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of this eQuote
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.side = {}
@@ -3571,7 +3571,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Liquidity Protection Reset Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_liquidity_protection_reset_status = {}
@@ -3645,7 +3645,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_liquidity_protection_rese
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Liquidity Reset: Request to reset simple liquidities protection
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_liquidity_reset = {}
@@ -3678,7 +3678,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_liquidity_reset.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Mass Cancel: Request to Mass Cancel all Simple liquidities.
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_mass_cancel = {}
@@ -3712,7 +3712,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_mass_cancel.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Mass Liquidity Cancel Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_mass_liquidity_cancel_status = {}
@@ -3780,7 +3780,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_mass_liquidity_cancel_sta
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Mass Quote Cancel Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_mass_quote_cancel_status = {}
@@ -3836,7 +3836,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_mass_quote_cancel_status.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of contracts. Max Size: 999,999 This can be changed in a replacement eQuote. Not
 -- applicable for eQuote cancel because eQuote cancel request will result in entire remaining size
 -- to be canceled.
@@ -3866,7 +3866,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.source = {}
@@ -3899,7 +3899,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.source.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.start_sequence_number = {}
@@ -3927,7 +3927,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.start_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.status = {}
@@ -3980,7 +3980,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Sell Short Indicator: Sell Short indicator if this complex eQuote sells the stock leg of
 -- the strategy
 
@@ -4022,7 +4022,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.stock_sell_short_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Emerald Strategy ID is assigned per trading day and is valid only for that day. ID
 -- is not unique between Series Product ID.
 
@@ -4051,7 +4051,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.strategy_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.strike_price = {}
@@ -4085,7 +4085,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.strike_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.system_status = {}
@@ -4123,7 +4123,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.system_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Message Id: Zero if this is a new request. Otherwise, Client Message ID of the pending
 -- eQuote that is being replaced.
 
@@ -4152,7 +4152,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.target_message_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.test_text = {}
@@ -4173,7 +4173,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.test_text.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Emerald Trade ID
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.trade_id = {}
@@ -4201,7 +4201,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.trade_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.trade_status = {}
@@ -4233,7 +4233,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.trade_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.trading_status = {}
@@ -4268,7 +4268,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.trading_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Reason
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.trigger_reason = {}
@@ -4307,7 +4307,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.trigger_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Triggering Bulk Quote Index: Simple Bulk Quote Index assigned by Emerald to each quote in bulk
 -- quote when triggering liquidity is a Standard Quote
 
@@ -4336,7 +4336,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.triggering_bulk_quote_index.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Triggering Client Message Id: Client Message ID supplied by the firm for the liquidity that
 -- triggered Single Side Liquidity Protection
 
@@ -4365,7 +4365,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.triggering_client_message_id.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option.
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.underlying_symbol = {}
@@ -4390,7 +4390,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.underlying_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Message type of the application message the unsequenced data packet
 -- carries
 
@@ -4443,7 +4443,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.unsequenced_message_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Reason
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.update_reason = {}
@@ -4477,7 +4477,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.update_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username issued by MIAX during initial setup
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.username = {}
@@ -4507,7 +4507,7 @@ end
 -- Dissect Miax EmeraldOptions ExpressInterface Mei 2.1.b
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
 -- packets are intended to provide human readable text that may aid in debugging problems
 
@@ -4563,7 +4563,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.test_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -4583,7 +4583,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.client_heartbeat.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -4603,7 +4603,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.server_heartbeat.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The server will send an End of Session packet to denote that the current session
 -- is finished
 
@@ -4623,7 +4623,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.end_of_session.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -4684,7 +4684,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.goodbye_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -4745,7 +4745,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.logout_request.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
 -- range of packets
 
@@ -4792,7 +4792,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.retransmission_request.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The server sends a Synchronization complete packet when it is done
 -- replaying all the old packets and is ready to start sending new packets
 
@@ -4812,7 +4812,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.synchronization_complete.dissect
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response to a Login request
 -- packet from the client
 
@@ -4863,7 +4863,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.login_response.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client uses this packet to allow the server to authenticate the client
 -- and to convey to the server the last sequenced packet that the client received
 
@@ -4926,7 +4926,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.login_request.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Notification: This is the message format that will be used to notify firms about system
 -- generated or firm requested simple quote and simple or complex eQuote cancels.
 
@@ -5005,7 +5005,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.cancel_notification.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Liquidity Protection Trigger Notification: This message format will be used to notify
 -- firms when an MPID is placed under complex liquidity protection. Complex Liquidity protection can
 -- be triggered due to any one of the reasons listed in the message below.
@@ -5061,7 +5061,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_liquidity_protection_tri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quote Protection Trigger Notification: This message format will be used to notify firms
 -- when an MPID is placed under simple quote protection. Simple Quote protection can be triggered
 -- due to any one of the reasons listed in the message below.
@@ -5117,7 +5117,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_quote_protection_trigger_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Liquidity Protection Reset Response: Response to Single Side Liquidity Protection
 -- Reset Request
 
@@ -5176,7 +5176,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.single_side_liquidity_protection
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Liquidity Protection Reset Request: Request to reset Single Side Liquidity Protection
 -- for the specific Option or Complex Strategy.
 
@@ -5243,7 +5243,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.single_side_liquidity_protection
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Protection Reset Response: Response to the Liquidity Protection Reset Request
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.liquidity_protection_reset_response = {}
@@ -5297,7 +5297,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.liquidity_protection_reset_respo
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Protection Reset Request: Following a quote protection being engaged for a given MPID
 -- and underlying, firms must use this message format to reset their Complex Liquidity Protection
 -- and/or Simple Liquidity Protection in order to start submitting new simple or complex liquidities
@@ -5366,7 +5366,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.liquidity_protection_reset_reque
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quote Protection Reset Response: This message format is used to inform the firms of the
 -- status of their Simple Quote Protection Reset Request.
 
@@ -5417,7 +5417,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_quote_protection_reset_re
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quote Protection Reset Request: Following a quote protection being engaged for a given
 -- MPID and underlying, firms must use this message format to reset their Quote Protection in order
 -- to start quoting for any option of the specified underlying.
@@ -5469,7 +5469,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_quote_protection_reset_re
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Liquidity Cancel Response: This message format will be used to inform the firm about the
 -- status of their previous Mass Liquidity Cancel Request.
 
@@ -5524,7 +5524,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.mass_liquidity_cancel_response.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Liquidity Cancel Request Simple And Complex: Firms can use this message format to request
 -- the cancellation of all simple quotes and simple/complex eQuotes for an MPID, or all simple
 -- quotes and simple/complex eQuotes for an MPID for all series and/or strategies for an underlying
@@ -5596,7 +5596,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.mass_liquidity_cancel_request_si
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Mass Quote Cancel Response: This message format will be used to inform the firm about the
 -- status of their previous simple mass quote cancel request.
 
@@ -5647,7 +5647,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_mass_quote_cancel_respons
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Mass Quote Cancel Request: Firms can use this message format to request the cancelation of
 -- all simple quotes and eQuotes for an MPID, or all simple quotes and eQuotes for an MPID for all
 -- series for an underlying
@@ -5711,7 +5711,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_mass_quote_cancel_request
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Enhanced Quote E Quote Message: This is the format for a Complex eQuote message that can
 -- be sent either to match with complex book or when responding to a complex auction liquidity
 -- seeking event.
@@ -5807,7 +5807,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_enhanced_quote_e_quote_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Enhanced Quote E Quote Message: This is the format for an eQuote message that can be sent
 -- either to match with orders and quotes on the Emerald book or when responding to a liquidity
 -- seeking event.
@@ -5899,7 +5899,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_enhanced_quote_e_quote_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Quote Response: 1 to 50 single-side quote responses
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.single_side_quote_response = {}
@@ -5951,7 +5951,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.single_side_quote_response.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Bulk Quote Response: This message format will be used to inform the firm of the status of
 -- quotes sent in the bulk quote request.
 
@@ -6033,7 +6033,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_bulk_quote_response.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Quote: 1 to 50 single-side quotes
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.single_side_quote = {}
@@ -6105,7 +6105,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.single_side_quote.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Bulk Quote Message: Firms can use this message format to send up to 50 single-sided
 -- quotes. Single sided quotes enables the firms to prioritize the update of more important quotes
 -- and sides ahead of other quotes.
@@ -6187,7 +6187,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_bulk_quote_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Settings Update Response: Emerald uses this format to respond
 -- to the firm with a status of their ARM2 Underlying level protection Settings Update Request.
 
@@ -6242,7 +6242,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.arm_2_underlying_level_protectio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Settings Update Request: Firms can use this message format to
 -- set up their ARM2 Underlying Level protection settings for each session. Changes to these
 -- settings can be made throughout the day.
@@ -6306,7 +6306,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.arm_2_underlying_level_protectio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Arm Settings Update Response: MIAX uses this format to respond to the firm with a status
 -- of their ARM protection settings request.
 
@@ -6361,7 +6361,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_arm_settings_update_respo
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Arm Settings Update Request: Firms can use this message format to set up their ARM
 -- protection settings for each session. Changes to these settings can be made throughout the day.
 
@@ -6424,7 +6424,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_arm_settings_update_reque
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.unsequenced_message = {}
@@ -6464,7 +6464,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.unsequenced_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-level protocol
 
@@ -6520,7 +6520,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.unsequenced_data_packet.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Leg Execution Notification: This message format will be used to notify the firm of a stock
 -- leg execution from a stock-tied complex eQuote.
 
@@ -6619,7 +6619,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.stock_leg_execution_notification
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Execution Notification: This message format will be used to notify the firms of executions
 -- of their simple quotes and simple or complex eQuotes.
 
@@ -6718,7 +6718,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.option_execution_notification.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg: 2 to 8 legs
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.leg = {}
@@ -6782,7 +6782,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.leg.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Definition Notification: This is the message format that will be used to
 -- disseminate stock option strategies traded on Emerald for the current session. The Strategy ID
 -- sent in this message is utilized by the Administrative Information Subscriber (AIS) Feed for
@@ -6886,7 +6886,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_strategy_definition_noti
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Firm Level Protection Notification: This message format will be used to notify firms about
 -- ARM2 Firm Level protection events.
 
@@ -6949,7 +6949,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.arm_2_firm_level_protection_noti
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Notification: This message format will be used to notify firms
 -- about ARM2 Underlying Level protection events.
 
@@ -7020,7 +7020,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.arm_2_underlying_level_protectio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Liquidity Protection Trigger Notification: This message format will be used to notify
 -- firms when a Single Side Liquidity Protection is triggered for a Emerald Option or Complex
 -- Strategy.
@@ -7096,7 +7096,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.single_side_liquidity_protection
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Settings Notification: This message format will be used to
 -- notify firms of their ARM2 Underlying Level protection settings.
 
@@ -7167,7 +7167,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.arm_2_underlying_level_protectio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Arm Protection Settings Notification: This message format will be used to notify firms of
 -- their ARM settings. All the ARM settings will be published upon system initialization and each
 -- subsequent change will also be published.
@@ -7235,7 +7235,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_arm_protection_settings_n
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Width Relief Notification: This message format will be used to notify the firms if and when
 -- Emerald grants relief to the valid quote width parameters for Opening as specified in the rules
 -- and regulatory circulars of MIAX Options market.
@@ -7287,7 +7287,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.quote_width_relief_notification.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Trading Status Notification: This message format will be used to notify the firms of
 -- changes to the trading status of all the options of an underlying.
 
@@ -7346,7 +7346,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.underlying_trading_status_notifi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Trading Status Notification: This message format will be used to notify the firms of
 -- changes to the trading status of an option.
 
@@ -7401,7 +7401,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.product_trading_status_notificat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Notification: This message format is used to notify the firms of the state changes
 -- of the system. This is an exchange-wide notification and not a symbol or member based
 -- notification.
@@ -7457,7 +7457,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.system_state_notification.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Enhanced Quote E Quote Response: This message indicates if the complex eQuote was
 -- accepted or rejected. Note that this message does not report executions. For executions, please
 -- refer to the Execution notification. For the handling of any unexecuted portion that was
@@ -7514,7 +7514,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.complex_enhanced_quote_e_quote_r
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Enhanced Quote E Quote Response: This message indicates if the eQuote was accepted or
 -- rejected. Note that this message does not report executions. For executions, please refer to the
 -- Execution notification. For the unexecuted part that gets canceled, please refer to the Cancel
@@ -7571,7 +7571,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_enhanced_quote_e_quote_re
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valid Quote Width For Opening: This message format will be used to convey to the firms the Valid
 -- Quote Width settings applicable to the Opening process of Emerald Options market. Each message
 -- describes a row of the Valid Quote Width table with a low end of the applicable price range and
@@ -7635,7 +7635,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.valid_quote_width_for_opening.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Series Update: This is the message format that will be used to disseminate all Option
 -- series traded on MIAX for the current session on the cloud associated for this connection.
 
@@ -7746,7 +7746,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.simple_series_update.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.sequenced_message = {}
@@ -7782,7 +7782,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.sequenced_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
 -- all messages that must be recoverable by the client in case of a connection loss
 
@@ -7841,7 +7841,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.sequenced_data_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_payload = {}
@@ -7872,7 +7872,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_packet_header = {}
@@ -7918,7 +7918,7 @@ miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.sesm_tcp_packet = {}
@@ -7999,7 +7999,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: SesM Packet
 
 miax_emeraldoptions_expressinterface_mei_v2_1_b.packet = {}

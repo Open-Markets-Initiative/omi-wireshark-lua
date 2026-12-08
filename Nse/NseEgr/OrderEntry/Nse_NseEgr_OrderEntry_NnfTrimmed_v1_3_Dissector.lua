@@ -224,7 +224,7 @@ end
 -- Nse NseEgr OrderEntry NnfTrimmed 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Num: Trader account number for an order on behalf of a trader, or the broker code for a
 -- broker's own order
 
@@ -250,7 +250,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.account_num.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Number: Trader account number for an order on behalf of a trader, or the broker code for
 -- a broker's own order
 
@@ -276,7 +276,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.account_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Time: Time of the activity, seconds from midnight January 1 1980
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.activity_time = {}
@@ -313,7 +313,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.activity_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Type: Type of the activity
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.activity_type = {}
@@ -338,7 +338,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.activity_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo Id: Algo Id the exchange issued for an algorithmic order, zero for any other
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.algo_id = {}
@@ -366,7 +366,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.algo_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type: Type of order. BOARD_LOT_IN_TR (20000) must have BookType 1 or 11 or 12
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.book_type = {}
@@ -394,7 +394,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.book_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Id: Branch Id of the trading member
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.branch_id = {}
@@ -422,7 +422,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.branch_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Id: Trading member Id
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.broker_id = {}
@@ -447,7 +447,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.broker_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell: Whether the order is a buy or a sell
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.buy_sell = {}
@@ -475,7 +475,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.buy_sell.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol: Quantity to be disclosed to the market
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.disclosed_vol = {}
@@ -503,7 +503,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.disclosed_vol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol Remaining: Disclosed volume remaining from the original disclosed volume after
 -- trades, zero when sent to the host
 
@@ -532,7 +532,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.disclosed_vol_remaining.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Date Time: Time the order entered the system, seconds from midnight January 1 1980; zero in
 -- an order entry request
 
@@ -570,7 +570,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.entry_date_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Type of error, zero while sending to the host
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.error_code = {}
@@ -598,7 +598,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.error_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Number: Number of the fill
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.fill_number = {}
@@ -626,7 +626,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.fill_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Price: Price of the fill, in paise
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.fill_price = {}
@@ -660,7 +660,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.fill_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Qty: Quantity of the fill
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.fill_qty = {}
@@ -688,7 +688,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.fill_qty.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Good Till Date: Number of days for a GTD order, or an absolute date in seconds from midnight
 -- January 1 1980. Non-zero only when the GTC flag is off
 
@@ -717,7 +717,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.good_till_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Activity Reference: In a modification or cancellation request, the LastActivityReference
 -- received in the response to the last activity on the order (an entry, modification or trade
 -- confirmation); currently in nanoseconds
@@ -747,7 +747,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.last_activity_reference.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Modified: Time the order was last modified, seconds from midnight January 1 1980; zero in an
 -- order entry request
 
@@ -785,7 +785,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.last_modified.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Log Time: Time the message was logged, seconds from midnight January 1 1980
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.log_time = {}
@@ -822,7 +822,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.log_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modified Cancelled By: Who modified or cancelled the order: 'T' Trader, 'B' Branch Manager, 'M'
 -- Corporate Manager or 'C' Exchange
 
@@ -851,7 +851,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.modified_cancelled_by.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nnf Field: Fifteen digit unique identifier for the products deployed, as Exchange circular 16519
 -- of December 14, 2010 prescribes
 
@@ -880,7 +880,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.nnf_field.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Order number the trading system assigned
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.order_number = {}
@@ -908,7 +908,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.order_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Vol: Quantity of the order when it was entered
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.original_vol = {}
@@ -936,7 +936,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.original_vol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pan: Permanent Account Number or PAN_EXEMPT, mandatory for every order
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.pan = {}
@@ -961,7 +961,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.pan.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order, in paise
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.price = {}
@@ -995,7 +995,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Client: Whether the order is a client's (1), the broker's own (2) or a warehousing order (4)
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.pro_client = {}
@@ -1023,7 +1023,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.pro_client.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Reason an order request was rejected or an order frozen, zero when sent to the host
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.reason_code = {}
@@ -1051,7 +1051,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.reason_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Vol: Quantity remaining
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.remaining_vol = {}
@@ -1079,7 +1079,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.remaining_vol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use, zero when sent to the exchange
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.reserved_2 = {}
@@ -1107,7 +1107,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.reserved_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 24: Reserved
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.reserved_24 = {}
@@ -1135,7 +1135,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.reserved_24.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 32: Reserved
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.reserved_32 = {}
@@ -1163,7 +1163,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.reserved_32.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 52: Reserved
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.reserved_52 = {}
@@ -1191,7 +1191,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.reserved_52.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Order Number: Order number the trading system assigned
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.response_order_number = {}
@@ -1219,7 +1219,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.response_order_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second User Id: Id of the user. Accepts only numbers; zero for a close out order
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.second_user_id = {}
@@ -1247,7 +1247,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.second_user_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series: Series of the security
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.series = {}
@@ -1272,7 +1272,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.series.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement type: '0' T+0 or '1' T+1. Zero when sent to the host
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.settlement_type = {}
@@ -1300,7 +1300,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.settlement_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlor: Id of the participant responsible for settling the trades through the custodians;
 -- defaults to the broker code
 
@@ -1326,7 +1326,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.settlor.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspended: Whether the security is suspended; blank in an order entry request
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.suspended = {}
@@ -1354,7 +1354,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.suspended.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol of the security
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.symbol = {}
@@ -1379,7 +1379,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp 1: Time the message arrives at the trading system host
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.time_stamp_1 = {}
@@ -1407,7 +1407,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.time_stamp_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp 1 Char: Time the message arrives at the trading system host
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.time_stamp_1_char = {}
@@ -1432,7 +1432,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.time_stamp_1_char.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp 2: Number of the machine the packet is coming from
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.time_stamp_2 = {}
@@ -1460,7 +1460,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.time_stamp_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time stamped at the matching engine in the trading system, in nanoseconds from
 -- 01-Jan-1980 00:00:00
 
@@ -1499,7 +1499,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.timestamp.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Vol Remaining: Quantity remaining from the original quantity after trades
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.total_vol_remaining = {}
@@ -1527,7 +1527,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.total_vol_remaining.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: User ID of the user entering the order
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.trader_id = {}
@@ -1555,7 +1555,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.trader_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Num: Id of the trader
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.trader_num = {}
@@ -1583,7 +1583,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.trader_num.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Code: The transaction code is ORDER_MOD_IN_TR (20040) or ORDER_CANCEL_IN_TR (20070)
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.transaction_code = {}
@@ -1625,7 +1625,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.transaction_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Id: Transaction Id of the order
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.transaction_id = {}
@@ -1653,7 +1653,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.transaction_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transcode: The transaction code is BOARD_LOT_IN_TR (20000)
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.transcode = {}
@@ -1681,7 +1681,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.transcode.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: Id of the user. Accepts only numbers; zero for a close out order
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.user_id = {}
@@ -1709,7 +1709,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.user_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vol Filled Today: Quantity filled today
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.vol_filled_today = {}
@@ -1737,7 +1737,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.vol_filled_today.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Quantity of the order
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.volume = {}
@@ -1765,7 +1765,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Filled Today: Quantity filled today
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.volume_filled_today = {}
@@ -1798,7 +1798,7 @@ end
 -- Dissect Nse NseEgr OrderEntry NnfTrimmed 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Info: SEC_INFO
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.sec_info = {}
@@ -1844,7 +1844,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.sec_info.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Order Flags: Attributes of the order
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.st_order_flags = {}
@@ -1970,7 +1970,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.st_order_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Confirmation Trimmed Message: Trimmed trade confirmation, sent when an order of a trimmed
 -- book type trades
 
@@ -2141,7 +2141,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.trade_confirmation_trimmed_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Cancel Response Trimmed Message: Trimmed response to an order entry, modification or
 -- cancellation: a confirmation, a rejection, a price confirmation or an order error
 
@@ -2336,7 +2336,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.order_modify_cancel_response_trimmed_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Cancel Request Trimmed Message: Trimmed order modification and cancellation request.
 -- The body text names it MS_OM_REQUEST_TR where the appendix table names it ORDER_OM_REQUEST_TR
 
@@ -2527,7 +2527,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.order_modify_cancel_request_trimmed_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Order Flags Tr: Attributes of the trimmed order entry request
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.st_order_flags_tr = {}
@@ -2669,7 +2669,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.st_order_flags_tr.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Request Trimmed Message: Trimmed order entry request. Chapter 4 directs a Regular Lot
 -- order (book type 1) to this structure rather than to the interactive MS_OE_REQUEST, under
 -- transaction code 20000. Also the format for close out order entry
@@ -2809,7 +2809,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.order_entry_request_trimmed_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Payload: Branch
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.message_payload = {}
@@ -2839,7 +2839,7 @@ nse_nseegr_orderentry_nnftrimmed_v1_3.message_payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Nnf trimmed message
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.message = {}
@@ -2923,7 +2923,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: NnfTrimmed Tcp block of one or more messages
 
 nse_nseegr_orderentry_nnftrimmed_v1_3.packet = {}

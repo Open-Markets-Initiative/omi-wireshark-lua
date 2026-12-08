@@ -541,7 +541,7 @@ end
 -- Ice IceFutures Bgw Sbe 7.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Handl Inst
 
 ice_icefutures_bgw_sbe_v7_0.alloc_handl_inst = {}
@@ -594,7 +594,7 @@ ice_icefutures_bgw_sbe_v7_0.alloc_handl_inst.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Account
 
 ice_icefutures_bgw_sbe_v7_0.allocation_account = {}
@@ -640,7 +640,7 @@ ice_icefutures_bgw_sbe_v7_0.allocation_account.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aon Allowed
 
 ice_icefutures_bgw_sbe_v7_0.aon_allowed = {}
@@ -678,7 +678,7 @@ ice_icefutures_bgw_sbe_v7_0.aon_allowed.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Name
 
 ice_icefutures_bgw_sbe_v7_0.application_name = {}
@@ -719,7 +719,7 @@ ice_icefutures_bgw_sbe_v7_0.application_name.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Vendor
 
 ice_icefutures_bgw_sbe_v7_0.application_vendor = {}
@@ -760,7 +760,7 @@ ice_icefutures_bgw_sbe_v7_0.application_vendor.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Version
 
 ice_icefutures_bgw_sbe_v7_0.application_version = {}
@@ -801,7 +801,7 @@ ice_icefutures_bgw_sbe_v7_0.application_version.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Num Lots
 
 ice_icefutures_bgw_sbe_v7_0.base_num_lots = {}
@@ -834,7 +834,7 @@ ice_icefutures_bgw_sbe_v7_0.base_num_lots.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq No
 
 ice_icefutures_bgw_sbe_v7_0.begin_seq_no = {}
@@ -862,7 +862,7 @@ ice_icefutures_bgw_sbe_v7_0.begin_seq_no.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bench Mark Price Type
 
 ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type = {}
@@ -897,7 +897,7 @@ ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Price
 
 ice_icefutures_bgw_sbe_v7_0.benchmark_price = {}
@@ -941,7 +941,7 @@ ice_icefutures_bgw_sbe_v7_0.benchmark_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px
 
 ice_icefutures_bgw_sbe_v7_0.bid_px = {}
@@ -975,7 +975,7 @@ ice_icefutures_bgw_sbe_v7_0.bid_px.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Sz
 
 ice_icefutures_bgw_sbe_v7_0.bid_sz = {}
@@ -1009,7 +1009,7 @@ ice_icefutures_bgw_sbe_v7_0.bid_sz.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Details Block Type
 
 ice_icefutures_bgw_sbe_v7_0.block_details_block_type = {}
@@ -1044,7 +1044,7 @@ ice_icefutures_bgw_sbe_v7_0.block_details_block_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Details Min Qty
 
 ice_icefutures_bgw_sbe_v7_0.block_details_min_qty = {}
@@ -1078,7 +1078,7 @@ ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Details Trade Type
 
 ice_icefutures_bgw_sbe_v7_0.block_details_trade_type = {}
@@ -1124,7 +1124,7 @@ ice_icefutures_bgw_sbe_v7_0.block_details_trade_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 ice_icefutures_bgw_sbe_v7_0.block_length = {}
@@ -1152,7 +1152,7 @@ ice_icefutures_bgw_sbe_v7_0.block_length.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Only
 
 ice_icefutures_bgw_sbe_v7_0.block_only = {}
@@ -1190,7 +1190,7 @@ ice_icefutures_bgw_sbe_v7_0.block_only.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Tick Value
 
 ice_icefutures_bgw_sbe_v7_0.block_tick_value = {}
@@ -1224,7 +1224,7 @@ ice_icefutures_bgw_sbe_v7_0.block_tick_value.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bypass Mqr
 
 ice_icefutures_bgw_sbe_v7_0.bypass_mqr = {}
@@ -1262,7 +1262,7 @@ ice_icefutures_bgw_sbe_v7_0.bypass_mqr.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason
 
 ice_icefutures_bgw_sbe_v7_0.cancel_reason = {}
@@ -1318,7 +1318,7 @@ ice_icefutures_bgw_sbe_v7_0.cancel_reason.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code
 
 ice_icefutures_bgw_sbe_v7_0.cfi_code = {}
@@ -1359,7 +1359,7 @@ ice_icefutures_bgw_sbe_v7_0.cfi_code.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id
 
 ice_icefutures_bgw_sbe_v7_0.cl_ord_id = {}
@@ -1387,7 +1387,7 @@ ice_icefutures_bgw_sbe_v7_0.cl_ord_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearable
 
 ice_icefutures_bgw_sbe_v7_0.clearable = {}
@@ -1420,7 +1420,7 @@ ice_icefutures_bgw_sbe_v7_0.clearable.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cleared Alias Data
 
 ice_icefutures_bgw_sbe_v7_0.cleared_alias_data = {}
@@ -1441,7 +1441,7 @@ ice_icefutures_bgw_sbe_v7_0.cleared_alias_data.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cleared Alias Length
 
 ice_icefutures_bgw_sbe_v7_0.cleared_alias_length = {}
@@ -1469,7 +1469,7 @@ ice_icefutures_bgw_sbe_v7_0.cleared_alias_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account
 
 ice_icefutures_bgw_sbe_v7_0.clearing_account = {}
@@ -1510,7 +1510,7 @@ ice_icefutures_bgw_sbe_v7_0.clearing_account.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account Optional: clearingAccount
 
 ice_icefutures_bgw_sbe_v7_0.clearing_account_optional = {}
@@ -1556,7 +1556,7 @@ ice_icefutures_bgw_sbe_v7_0.clearing_account_optional.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm
 
 ice_icefutures_bgw_sbe_v7_0.clearing_firm = {}
@@ -1584,7 +1584,7 @@ ice_icefutures_bgw_sbe_v7_0.clearing_firm.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm Optional: clearingFirm
 
 ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional = {}
@@ -1617,7 +1617,7 @@ ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id
 
 ice_icefutures_bgw_sbe_v7_0.client_id = {}
@@ -1645,7 +1645,7 @@ ice_icefutures_bgw_sbe_v7_0.client_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id Code
 
 ice_icefutures_bgw_sbe_v7_0.client_id_code = {}
@@ -1678,7 +1678,7 @@ ice_icefutures_bgw_sbe_v7_0.client_id_code.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Deriv Indicator
 
 ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator = {}
@@ -1716,7 +1716,7 @@ ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier
 
 ice_icefutures_bgw_sbe_v7_0.contract_multiplier = {}
@@ -1744,7 +1744,7 @@ ice_icefutures_bgw_sbe_v7_0.contract_multiplier.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size
 
 ice_icefutures_bgw_sbe_v7_0.contract_size = {}
@@ -1772,7 +1772,7 @@ ice_icefutures_bgw_sbe_v7_0.contract_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross I D Optional: crossID
 
 ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional = {}
@@ -1805,7 +1805,7 @@ ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id
 
 ice_icefutures_bgw_sbe_v7_0.cross_id = {}
@@ -1833,7 +1833,7 @@ ice_icefutures_bgw_sbe_v7_0.cross_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type
 
 ice_icefutures_bgw_sbe_v7_0.cross_type = {}
@@ -1878,7 +1878,7 @@ ice_icefutures_bgw_sbe_v7_0.cross_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type Optional: crossType
 
 ice_icefutures_bgw_sbe_v7_0.cross_type_optional = {}
@@ -1931,7 +1931,7 @@ ice_icefutures_bgw_sbe_v7_0.cross_type_optional.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crossing Order Futures Allowed
 
 ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed = {}
@@ -1969,7 +1969,7 @@ ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crossing Order Options Allowed
 
 ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed = {}
@@ -2007,7 +2007,7 @@ ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty
 
 ice_icefutures_bgw_sbe_v7_0.cum_qty = {}
@@ -2041,7 +2041,7 @@ ice_icefutures_bgw_sbe_v7_0.cum_qty.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency
 
 ice_icefutures_bgw_sbe_v7_0.currency = {}
@@ -2087,7 +2087,7 @@ ice_icefutures_bgw_sbe_v7_0.currency.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Handling Inst
 
 ice_icefutures_bgw_sbe_v7_0.cust_order_handling_inst = {}
@@ -2152,7 +2152,7 @@ ice_icefutures_bgw_sbe_v7_0.cust_order_handling_inst.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Account Ref Id
 
 ice_icefutures_bgw_sbe_v7_0.customer_account_ref_id = {}
@@ -2198,7 +2198,7 @@ ice_icefutures_bgw_sbe_v7_0.customer_account_ref_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery End Date
 
 ice_icefutures_bgw_sbe_v7_0.delivery_end_date = {}
@@ -2233,7 +2233,7 @@ ice_icefutures_bgw_sbe_v7_0.delivery_end_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Start Date
 
 ice_icefutures_bgw_sbe_v7_0.delivery_start_date = {}
@@ -2268,7 +2268,7 @@ ice_icefutures_bgw_sbe_v7_0.delivery_start_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Denominator
 
 ice_icefutures_bgw_sbe_v7_0.denominator = {}
@@ -2296,7 +2296,7 @@ ice_icefutures_bgw_sbe_v7_0.denominator.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direct Electronic Access
 
 ice_icefutures_bgw_sbe_v7_0.direct_electronic_access = {}
@@ -2334,7 +2334,7 @@ ice_icefutures_bgw_sbe_v7_0.direct_electronic_access.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type
 
 ice_icefutures_bgw_sbe_v7_0.encoding_type = {}
@@ -2362,7 +2362,7 @@ ice_icefutures_bgw_sbe_v7_0.encoding_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Date
 
 ice_icefutures_bgw_sbe_v7_0.end_date = {}
@@ -2395,7 +2395,7 @@ ice_icefutures_bgw_sbe_v7_0.end_date.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq No
 
 ice_icefutures_bgw_sbe_v7_0.end_seq_no = {}
@@ -2423,7 +2423,7 @@ ice_icefutures_bgw_sbe_v7_0.end_seq_no.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code
 
 ice_icefutures_bgw_sbe_v7_0.exchange_code = {}
@@ -2456,7 +2456,7 @@ ice_icefutures_bgw_sbe_v7_0.exchange_code.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Silo
 
 ice_icefutures_bgw_sbe_v7_0.exchange_silo = {}
@@ -2490,7 +2490,7 @@ ice_icefutures_bgw_sbe_v7_0.exchange_silo.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec I D int 64: execID
 
 ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64 = {}
@@ -2518,7 +2518,7 @@ ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst
 
 ice_icefutures_bgw_sbe_v7_0.exec_inst = {}
@@ -2574,7 +2574,7 @@ ice_icefutures_bgw_sbe_v7_0.exec_inst.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id
 
 ice_icefutures_bgw_sbe_v7_0.exec_ref_id = {}
@@ -2607,7 +2607,7 @@ ice_icefutures_bgw_sbe_v7_0.exec_ref_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason
 
 ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason = {}
@@ -2645,7 +2645,7 @@ ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type
 
 ice_icefutures_bgw_sbe_v7_0.exec_type = {}
@@ -2711,7 +2711,7 @@ ice_icefutures_bgw_sbe_v7_0.exec_type.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Decision
 
 ice_icefutures_bgw_sbe_v7_0.execution_decision = {}
@@ -2744,7 +2744,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_decision.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Date
 
 ice_icefutures_bgw_sbe_v7_0.expire_date = {}
@@ -2777,7 +2777,7 @@ ice_icefutures_bgw_sbe_v7_0.expire_date.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Allowed
 
 ice_icefutures_bgw_sbe_v7_0.flex_allowed = {}
@@ -2815,7 +2815,7 @@ ice_icefutures_bgw_sbe_v7_0.flex_allowed.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Strike Allowed
 
 ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed = {}
@@ -2853,7 +2853,7 @@ ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Fill Flag
 
 ice_icefutures_bgw_sbe_v7_0.gap_fill_flag = {}
@@ -2891,7 +2891,7 @@ ice_icefutures_bgw_sbe_v7_0.gap_fill_flag.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up Clearing Firm
 
 ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm = {}
@@ -2924,7 +2924,7 @@ ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Granularity
 
 ice_icefutures_bgw_sbe_v7_0.granularity = {}
@@ -2965,7 +2965,7 @@ ice_icefutures_bgw_sbe_v7_0.granularity.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gt Allowed
 
 ice_icefutures_bgw_sbe_v7_0.gt_allowed = {}
@@ -3003,7 +3003,7 @@ ice_icefutures_bgw_sbe_v7_0.gt_allowed.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Beat Interval
 
 ice_icefutures_bgw_sbe_v7_0.heart_beat_interval = {}
@@ -3036,7 +3036,7 @@ ice_icefutures_bgw_sbe_v7_0.heart_beat_interval.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Market Id
 
 ice_icefutures_bgw_sbe_v7_0.hedge_market_id = {}
@@ -3069,7 +3069,7 @@ ice_icefutures_bgw_sbe_v7_0.hedge_market_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Only
 
 ice_icefutures_bgw_sbe_v7_0.hedge_only = {}
@@ -3107,7 +3107,7 @@ ice_icefutures_bgw_sbe_v7_0.hedge_only.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Product Id
 
 ice_icefutures_bgw_sbe_v7_0.hedge_product_id = {}
@@ -3140,7 +3140,7 @@ ice_icefutures_bgw_sbe_v7_0.hedge_product_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Home Exchange Data
 
 ice_icefutures_bgw_sbe_v7_0.home_exchange_data = {}
@@ -3161,7 +3161,7 @@ ice_icefutures_bgw_sbe_v7_0.home_exchange_data.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Home Exchange Length
 
 ice_icefutures_bgw_sbe_v7_0.home_exchange_length = {}
@@ -3189,7 +3189,7 @@ ice_icefutures_bgw_sbe_v7_0.home_exchange_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hub Alias Data
 
 ice_icefutures_bgw_sbe_v7_0.hub_alias_data = {}
@@ -3210,7 +3210,7 @@ ice_icefutures_bgw_sbe_v7_0.hub_alias_data.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hub Alias Length
 
 ice_icefutures_bgw_sbe_v7_0.hub_alias_length = {}
@@ -3238,7 +3238,7 @@ ice_icefutures_bgw_sbe_v7_0.hub_alias_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hub Id
 
 ice_icefutures_bgw_sbe_v7_0.hub_id = {}
@@ -3266,7 +3266,7 @@ ice_icefutures_bgw_sbe_v7_0.hub_id.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hub Name Data
 
 ice_icefutures_bgw_sbe_v7_0.hub_name_data = {}
@@ -3287,7 +3287,7 @@ ice_icefutures_bgw_sbe_v7_0.hub_name_data.dissect = function(buffer, offset, pac
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hub Name Length
 
 ice_icefutures_bgw_sbe_v7_0.hub_name_length = {}
@@ -3315,7 +3315,7 @@ ice_icefutures_bgw_sbe_v7_0.hub_name_length.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Type
 
 ice_icefutures_bgw_sbe_v7_0.implied_type = {}
@@ -3358,7 +3358,7 @@ ice_icefutures_bgw_sbe_v7_0.implied_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Increment Price
 
 ice_icefutures_bgw_sbe_v7_0.increment_price = {}
@@ -3392,7 +3392,7 @@ ice_icefutures_bgw_sbe_v7_0.increment_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Increment Qty
 
 ice_icefutures_bgw_sbe_v7_0.increment_qty = {}
@@ -3426,7 +3426,7 @@ ice_icefutures_bgw_sbe_v7_0.increment_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Margin
 
 ice_icefutures_bgw_sbe_v7_0.initial_margin = {}
@@ -3454,7 +3454,7 @@ ice_icefutures_bgw_sbe_v7_0.initial_margin.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Decision
 
 ice_icefutures_bgw_sbe_v7_0.investment_decision = {}
@@ -3487,7 +3487,7 @@ ice_icefutures_bgw_sbe_v7_0.investment_decision.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ip Address
 
 ice_icefutures_bgw_sbe_v7_0.ip_address = {}
@@ -3533,7 +3533,7 @@ ice_icefutures_bgw_sbe_v7_0.ip_address.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ip Session Token
 
 ice_icefutures_bgw_sbe_v7_0.ip_session_token = {}
@@ -3579,7 +3579,7 @@ ice_icefutures_bgw_sbe_v7_0.ip_session_token.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Dividend Adjusted
 
 ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted = {}
@@ -3617,7 +3617,7 @@ ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Par Px
 
 ice_icefutures_bgw_sbe_v7_0.last_par_px = {}
@@ -3661,7 +3661,7 @@ ice_icefutures_bgw_sbe_v7_0.last_par_px.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 ice_icefutures_bgw_sbe_v7_0.last_px = {}
@@ -3705,7 +3705,7 @@ ice_icefutures_bgw_sbe_v7_0.last_px.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares
 
 ice_icefutures_bgw_sbe_v7_0.last_shares = {}
@@ -3739,7 +3739,7 @@ ice_icefutures_bgw_sbe_v7_0.last_shares.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 ice_icefutures_bgw_sbe_v7_0.leaves_qty = {}
@@ -3773,7 +3773,7 @@ ice_icefutures_bgw_sbe_v7_0.leaves_qty.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Deals Suppressed
 
 ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed = {}
@@ -3806,7 +3806,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Memo Field
 
 ice_icefutures_bgw_sbe_v7_0.leg_memo_field = {}
@@ -3852,7 +3852,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_memo_field.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Opt Attribute
 
 ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute = {}
@@ -3885,7 +3885,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Option Delta: Required if legSecurityType is FUT or CS
 
 ice_icefutures_bgw_sbe_v7_0.leg_option_delta = {}
@@ -3918,7 +3918,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_option_delta.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price: Required if legSecurityType is FUT
 
 ice_icefutures_bgw_sbe_v7_0.leg_price = {}
@@ -3962,7 +3962,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Qty
 
 ice_icefutures_bgw_sbe_v7_0.leg_qty = {}
@@ -4006,7 +4006,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_qty.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Price Denominator
 
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator = {}
@@ -4034,7 +4034,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Price Numerator
 
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator = {}
@@ -4062,7 +4062,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty Denominator
 
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator = {}
@@ -4090,7 +4090,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty Denominator Optional: Required if legSecurityType is OPT or FUT
 
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional = {}
@@ -4123,7 +4123,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty Numerator
 
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator = {}
@@ -4151,7 +4151,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty Numerator Optional: Required if legSecurityType is OPT or FUT
 
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional = {}
@@ -4184,7 +4184,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id
 
 ice_icefutures_bgw_sbe_v7_0.leg_security_id = {}
@@ -4230,7 +4230,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_security_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id Source
 
 ice_icefutures_bgw_sbe_v7_0.leg_security_id_source = {}
@@ -4263,7 +4263,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_security_id_source.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Sub Type
 
 ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type = {}
@@ -4296,7 +4296,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type
 
 ice_icefutures_bgw_sbe_v7_0.leg_security_type = {}
@@ -4331,7 +4331,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_security_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 ice_icefutures_bgw_sbe_v7_0.leg_side = {}
@@ -4364,7 +4364,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_side.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol
 
 ice_icefutures_bgw_sbe_v7_0.leg_symbol = {}
@@ -4392,7 +4392,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol Optional: legSymbol
 
 ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional = {}
@@ -4425,7 +4425,7 @@ ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Exec Id
 
 ice_icefutures_bgw_sbe_v7_0.link_exec_id = {}
@@ -4458,7 +4458,7 @@ ice_icefutures_bgw_sbe_v7_0.link_exec_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provision
 
 ice_icefutures_bgw_sbe_v7_0.liquidity_provision = {}
@@ -4496,7 +4496,7 @@ ice_icefutures_bgw_sbe_v7_0.liquidity_provision.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Seq No
 
 ice_icefutures_bgw_sbe_v7_0.list_seq_no = {}
@@ -4524,7 +4524,7 @@ ice_icefutures_bgw_sbe_v7_0.list_seq_no.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size
 
 ice_icefutures_bgw_sbe_v7_0.lot_size = {}
@@ -4552,7 +4552,7 @@ ice_icefutures_bgw_sbe_v7_0.lot_size.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Multiplier
 
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier = {}
@@ -4586,7 +4586,7 @@ ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Multiplier Optional: lotSizeMultiplier
 
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional = {}
@@ -4630,7 +4630,7 @@ ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Order Indicator
 
 ice_icefutures_bgw_sbe_v7_0.manual_order_indicator = {}
@@ -4668,7 +4668,7 @@ ice_icefutures_bgw_sbe_v7_0.manual_order_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Transparency Type
 
 ice_icefutures_bgw_sbe_v7_0.market_transparency_type = {}
@@ -4706,7 +4706,7 @@ ice_icefutures_bgw_sbe_v7_0.market_transparency_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Type I D Optional: marketTypeID
 
 ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional = {}
@@ -4739,7 +4739,7 @@ ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Type Id
 
 ice_icefutures_bgw_sbe_v7_0.market_type_id = {}
@@ -4767,7 +4767,7 @@ ice_icefutures_bgw_sbe_v7_0.market_type_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason
 
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason = {}
@@ -4811,7 +4811,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Type
 
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type = {}
@@ -4844,7 +4844,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response
 
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_response = {}
@@ -4878,7 +4878,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_cancel_response.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quotes Allowed
 
 ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed = {}
@@ -4916,7 +4916,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 ice_icefutures_bgw_sbe_v7_0.maturity_date = {}
@@ -4949,7 +4949,7 @@ ice_icefutures_bgw_sbe_v7_0.maturity_date.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price
 
 ice_icefutures_bgw_sbe_v7_0.max_price = {}
@@ -4983,7 +4983,7 @@ ice_icefutures_bgw_sbe_v7_0.max_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Show
 
 ice_icefutures_bgw_sbe_v7_0.max_show = {}
@@ -5027,7 +5027,7 @@ ice_icefutures_bgw_sbe_v7_0.max_show.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Me Acceptance Time
 
 ice_icefutures_bgw_sbe_v7_0.me_acceptance_time = {}
@@ -5055,7 +5055,7 @@ ice_icefutures_bgw_sbe_v7_0.me_acceptance_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Me Acceptance Time Optional: meAcceptanceTime
 
 ice_icefutures_bgw_sbe_v7_0.me_acceptance_time_optional = {}
@@ -5090,7 +5090,7 @@ ice_icefutures_bgw_sbe_v7_0.me_acceptance_time_optional.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo
 
 ice_icefutures_bgw_sbe_v7_0.memo = {}
@@ -5136,7 +5136,7 @@ ice_icefutures_bgw_sbe_v7_0.memo.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length
 
 ice_icefutures_bgw_sbe_v7_0.message_length = {}
@@ -5164,7 +5164,7 @@ ice_icefutures_bgw_sbe_v7_0.message_length.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Id
 
 ice_icefutures_bgw_sbe_v7_0.mifid_id = {}
@@ -5197,7 +5197,7 @@ ice_icefutures_bgw_sbe_v7_0.mifid_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Regulated Market
 
 ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market = {}
@@ -5230,7 +5230,7 @@ ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Regulated Market Optional: mifidRegulatedMarket
 
 ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional = {}
@@ -5268,7 +5268,7 @@ ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price
 
 ice_icefutures_bgw_sbe_v7_0.min_price = {}
@@ -5302,7 +5302,7 @@ ice_icefutures_bgw_sbe_v7_0.min_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No
 
 ice_icefutures_bgw_sbe_v7_0.new_seq_no = {}
@@ -5330,7 +5330,7 @@ ice_icefutures_bgw_sbe_v7_0.new_seq_no.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Leg Executions
 
 ice_icefutures_bgw_sbe_v7_0.no_leg_executions = {}
@@ -5363,7 +5363,7 @@ ice_icefutures_bgw_sbe_v7_0.no_leg_executions.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Rpts
 
 ice_icefutures_bgw_sbe_v7_0.no_rpts = {}
@@ -5391,7 +5391,7 @@ ice_icefutures_bgw_sbe_v7_0.no_rpts.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Commoditized Market
 
 ice_icefutures_bgw_sbe_v7_0.non_commoditized_market = {}
@@ -5429,7 +5429,7 @@ ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 ice_icefutures_bgw_sbe_v7_0.num_in_group = {}
@@ -5457,7 +5457,7 @@ ice_icefutures_bgw_sbe_v7_0.num_in_group.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Cycles
 
 ice_icefutures_bgw_sbe_v7_0.num_of_cycles = {}
@@ -5485,7 +5485,7 @@ ice_icefutures_bgw_sbe_v7_0.num_of_cycles.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Cycles Optional: numOfCycles
 
 ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional = {}
@@ -5518,7 +5518,7 @@ ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Decimal Price
 
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price = {}
@@ -5546,7 +5546,7 @@ ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Decimal Qty
 
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty = {}
@@ -5574,7 +5574,7 @@ ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Decimal Strike Price
 
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price = {}
@@ -5607,7 +5607,7 @@ ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Lots
 
 ice_icefutures_bgw_sbe_v7_0.num_of_lots = {}
@@ -5640,7 +5640,7 @@ ice_icefutures_bgw_sbe_v7_0.num_of_lots.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Exchange Increment Price
 
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price = {}
@@ -5674,7 +5674,7 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Exchange Increment Price Optional: offExchangeIncrementPrice
 
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional = {}
@@ -5718,7 +5718,7 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Exchange Increment Qty
 
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty = {}
@@ -5752,7 +5752,7 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Exchange Increment Qty Optional: offExchangeIncrementQty
 
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional = {}
@@ -5796,7 +5796,7 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px
 
 ice_icefutures_bgw_sbe_v7_0.offer_px = {}
@@ -5830,7 +5830,7 @@ ice_icefutures_bgw_sbe_v7_0.offer_px.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Sz
 
 ice_icefutures_bgw_sbe_v7_0.offer_sz = {}
@@ -5864,7 +5864,7 @@ ice_icefutures_bgw_sbe_v7_0.offer_sz.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- On Behalf Of Comp Id
 
 ice_icefutures_bgw_sbe_v7_0.on_behalf_of_comp_id = {}
@@ -5910,7 +5910,7 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_comp_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- On Behalf Of Location I D Optional: onBehalfOfLocationID
 
 ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional = {}
@@ -5956,7 +5956,7 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- On Behalf Of Location Id
 
 ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id = {}
@@ -5997,7 +5997,7 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- On Behalf Of Sub I D Optional: onBehalfOfSubID
 
 ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional = {}
@@ -6043,7 +6043,7 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- On Behalf Of Sub Id
 
 ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id = {}
@@ -6084,7 +6084,7 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Allowed
 
 ice_icefutures_bgw_sbe_v7_0.options_allowed = {}
@@ -6122,7 +6122,7 @@ ice_icefutures_bgw_sbe_v7_0.options_allowed.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 ice_icefutures_bgw_sbe_v7_0.ord_type = {}
@@ -6157,7 +6157,7 @@ ice_icefutures_bgw_sbe_v7_0.ord_type.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type Optional: ordType
 
 ice_icefutures_bgw_sbe_v7_0.ord_type_optional = {}
@@ -6201,7 +6201,7 @@ ice_icefutures_bgw_sbe_v7_0.ord_type_optional.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 ice_icefutures_bgw_sbe_v7_0.order_id = {}
@@ -6229,7 +6229,7 @@ ice_icefutures_bgw_sbe_v7_0.order_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 ice_icefutures_bgw_sbe_v7_0.order_qty = {}
@@ -6263,7 +6263,7 @@ ice_icefutures_bgw_sbe_v7_0.order_qty.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty Optional: orderQty
 
 ice_icefutures_bgw_sbe_v7_0.order_qty_optional = {}
@@ -6307,7 +6307,7 @@ ice_icefutures_bgw_sbe_v7_0.order_qty_optional.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State
 
 ice_icefutures_bgw_sbe_v7_0.order_state = {}
@@ -6354,7 +6354,7 @@ ice_icefutures_bgw_sbe_v7_0.order_state.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status
 
 ice_icefutures_bgw_sbe_v7_0.order_status = {}
@@ -6404,7 +6404,7 @@ ice_icefutures_bgw_sbe_v7_0.order_status.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord I D Optional: origClOrdID
 
 ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional = {}
@@ -6437,7 +6437,7 @@ ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id
 
 ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id = {}
@@ -6465,7 +6465,7 @@ ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Creation Timestamp
 
 ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp = {}
@@ -6493,7 +6493,7 @@ ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original System Id
 
 ice_icefutures_bgw_sbe_v7_0.original_system_id = {}
@@ -6521,7 +6521,7 @@ ice_icefutures_bgw_sbe_v7_0.original_system_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Originator User Id
 
 ice_icefutures_bgw_sbe_v7_0.originator_user_id = {}
@@ -6562,7 +6562,7 @@ ice_icefutures_bgw_sbe_v7_0.originator_user_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Override Block Min
 
 ice_icefutures_bgw_sbe_v7_0.override_block_min = {}
@@ -6600,7 +6600,7 @@ ice_icefutures_bgw_sbe_v7_0.override_block_min.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Physical Code Data
 
 ice_icefutures_bgw_sbe_v7_0.physical_code_data = {}
@@ -6621,7 +6621,7 @@ ice_icefutures_bgw_sbe_v7_0.physical_code_data.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Physical Code Length
 
 ice_icefutures_bgw_sbe_v7_0.physical_code_length = {}
@@ -6649,7 +6649,7 @@ ice_icefutures_bgw_sbe_v7_0.physical_code_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Port
 
 ice_icefutures_bgw_sbe_v7_0.port = {}
@@ -6682,7 +6682,7 @@ ice_icefutures_bgw_sbe_v7_0.port.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Effect
 
 ice_icefutures_bgw_sbe_v7_0.position_effect = {}
@@ -6735,7 +6735,7 @@ ice_icefutures_bgw_sbe_v7_0.position_effect.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 ice_icefutures_bgw_sbe_v7_0.price = {}
@@ -6769,7 +6769,7 @@ ice_icefutures_bgw_sbe_v7_0.price.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Denomination Data
 
 ice_icefutures_bgw_sbe_v7_0.price_denomination_data = {}
@@ -6790,7 +6790,7 @@ ice_icefutures_bgw_sbe_v7_0.price_denomination_data.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Denomination Length
 
 ice_icefutures_bgw_sbe_v7_0.price_denomination_length = {}
@@ -6818,7 +6818,7 @@ ice_icefutures_bgw_sbe_v7_0.price_denomination_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Optional: price
 
 ice_icefutures_bgw_sbe_v7_0.price_optional = {}
@@ -6862,7 +6862,7 @@ ice_icefutures_bgw_sbe_v7_0.price_optional.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type
 
 ice_icefutures_bgw_sbe_v7_0.price_type = {}
@@ -6912,7 +6912,7 @@ ice_icefutures_bgw_sbe_v7_0.price_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Unit Data
 
 ice_icefutures_bgw_sbe_v7_0.price_unit_data = {}
@@ -6933,7 +6933,7 @@ ice_icefutures_bgw_sbe_v7_0.price_unit_data.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Unit Length
 
 ice_icefutures_bgw_sbe_v7_0.price_unit_length = {}
@@ -6961,7 +6961,7 @@ ice_icefutures_bgw_sbe_v7_0.price_unit_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Desc Data
 
 ice_icefutures_bgw_sbe_v7_0.product_desc_data = {}
@@ -6982,7 +6982,7 @@ ice_icefutures_bgw_sbe_v7_0.product_desc_data.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Desc Length
 
 ice_icefutures_bgw_sbe_v7_0.product_desc_length = {}
@@ -7010,7 +7010,7 @@ ice_icefutures_bgw_sbe_v7_0.product_desc_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Group Data
 
 ice_icefutures_bgw_sbe_v7_0.product_group_data = {}
@@ -7031,7 +7031,7 @@ ice_icefutures_bgw_sbe_v7_0.product_group_data.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Group Length
 
 ice_icefutures_bgw_sbe_v7_0.product_group_length = {}
@@ -7059,7 +7059,7 @@ ice_icefutures_bgw_sbe_v7_0.product_group_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product I D Optional: productID
 
 ice_icefutures_bgw_sbe_v7_0.product_i_d_optional = {}
@@ -7092,7 +7092,7 @@ ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id
 
 ice_icefutures_bgw_sbe_v7_0.product_id = {}
@@ -7120,7 +7120,7 @@ ice_icefutures_bgw_sbe_v7_0.product_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Name Data
 
 ice_icefutures_bgw_sbe_v7_0.product_name_data = {}
@@ -7141,7 +7141,7 @@ ice_icefutures_bgw_sbe_v7_0.product_name_data.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Name Length
 
 ice_icefutures_bgw_sbe_v7_0.product_name_length = {}
@@ -7169,7 +7169,7 @@ ice_icefutures_bgw_sbe_v7_0.product_name_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Type
 
 ice_icefutures_bgw_sbe_v7_0.product_type = {}
@@ -7215,7 +7215,7 @@ ice_icefutures_bgw_sbe_v7_0.product_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call
 
 ice_icefutures_bgw_sbe_v7_0.put_or_call = {}
@@ -7253,7 +7253,7 @@ ice_icefutures_bgw_sbe_v7_0.put_or_call.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Status
 
 ice_icefutures_bgw_sbe_v7_0.quote_ack_status = {}
@@ -7289,7 +7289,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_ack_status.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Type
 
 ice_icefutures_bgw_sbe_v7_0.quote_cancel_type = {}
@@ -7323,7 +7323,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Exchange Code
 
 ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code = {}
@@ -7356,7 +7356,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Id
 
 ice_icefutures_bgw_sbe_v7_0.quote_entry_id = {}
@@ -7384,7 +7384,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_entry_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Reject Reason
 
 ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason = {}
@@ -7425,7 +7425,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Reject Reason Text
 
 ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason_text = {}
@@ -7471,7 +7471,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason_text.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id
 
 ice_icefutures_bgw_sbe_v7_0.quote_id = {}
@@ -7499,7 +7499,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject Reason
 
 ice_icefutures_bgw_sbe_v7_0.quote_reject_reason = {}
@@ -7573,7 +7573,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_reject_reason.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Set Id
 
 ice_icefutures_bgw_sbe_v7_0.quote_set_id = {}
@@ -7601,7 +7601,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_set_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data
 
 ice_icefutures_bgw_sbe_v7_0.raw_data = {}
@@ -7642,7 +7642,7 @@ ice_icefutures_bgw_sbe_v7_0.raw_data.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Sequence Id
 
 ice_icefutures_bgw_sbe_v7_0.ref_sequence_id = {}
@@ -7670,7 +7670,7 @@ ice_icefutures_bgw_sbe_v7_0.ref_sequence_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Sprd Product Id
 
 ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id = {}
@@ -7703,7 +7703,7 @@ ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason
 
 ice_icefutures_bgw_sbe_v7_0.reject_reason = {}
@@ -7771,7 +7771,7 @@ ice_icefutures_bgw_sbe_v7_0.reject_reason.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Response To
 
 ice_icefutures_bgw_sbe_v7_0.reject_response_to = {}
@@ -7805,7 +7805,7 @@ ice_icefutures_bgw_sbe_v7_0.reject_response_to.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfc Status
 
 ice_icefutures_bgw_sbe_v7_0.rfc_status = {}
@@ -7841,7 +7841,7 @@ ice_icefutures_bgw_sbe_v7_0.rfc_status.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Futures Allowed
 
 ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed = {}
@@ -7879,7 +7879,7 @@ ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Options Allowed
 
 ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed = {}
@@ -7917,7 +7917,7 @@ ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Req Id
 
 ice_icefutures_bgw_sbe_v7_0.rfq_req_id = {}
@@ -7945,7 +7945,7 @@ ice_icefutures_bgw_sbe_v7_0.rfq_req_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq System Id
 
 ice_icefutures_bgw_sbe_v7_0.rfq_system_id = {}
@@ -7973,7 +7973,7 @@ ice_icefutures_bgw_sbe_v7_0.rfq_system_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Protection Reset
 
 ice_icefutures_bgw_sbe_v7_0.risk_protection_reset = {}
@@ -8011,7 +8011,7 @@ ice_icefutures_bgw_sbe_v7_0.risk_protection_reset.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id
 
 ice_icefutures_bgw_sbe_v7_0.schema_id = {}
@@ -8043,7 +8043,7 @@ ice_icefutures_bgw_sbe_v7_0.schema_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Screen Last Trade Date
 
 ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date = {}
@@ -8076,7 +8076,7 @@ ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Screen Tick Value
 
 ice_icefutures_bgw_sbe_v7_0.screen_tick_value = {}
@@ -8110,7 +8110,7 @@ ice_icefutures_bgw_sbe_v7_0.screen_tick_value.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Exec Id
 
 ice_icefutures_bgw_sbe_v7_0.secondary_exec_id = {}
@@ -8143,7 +8143,7 @@ ice_icefutures_bgw_sbe_v7_0.secondary_exec_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id: ISIN of equity related market if securityAltIDSource is 4 or as required by
 -- MiFID if securityAltIDSource is U4
 
@@ -8190,7 +8190,7 @@ ice_icefutures_bgw_sbe_v7_0.security_alt_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id Source
 
 ice_icefutures_bgw_sbe_v7_0.security_alt_id_source = {}
@@ -8236,7 +8236,7 @@ ice_icefutures_bgw_sbe_v7_0.security_alt_id_source.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc Data
 
 ice_icefutures_bgw_sbe_v7_0.security_desc_data = {}
@@ -8257,7 +8257,7 @@ ice_icefutures_bgw_sbe_v7_0.security_desc_data.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc Length
 
 ice_icefutures_bgw_sbe_v7_0.security_desc_length = {}
@@ -8285,7 +8285,7 @@ ice_icefutures_bgw_sbe_v7_0.security_desc_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange Data
 
 ice_icefutures_bgw_sbe_v7_0.security_exchange_data = {}
@@ -8306,7 +8306,7 @@ ice_icefutures_bgw_sbe_v7_0.security_exchange_data.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange Length
 
 ice_icefutures_bgw_sbe_v7_0.security_exchange_length = {}
@@ -8334,7 +8334,7 @@ ice_icefutures_bgw_sbe_v7_0.security_exchange_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Data
 
 ice_icefutures_bgw_sbe_v7_0.security_id_data = {}
@@ -8355,7 +8355,7 @@ ice_icefutures_bgw_sbe_v7_0.security_id_data.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Length
 
 ice_icefutures_bgw_sbe_v7_0.security_id_length = {}
@@ -8383,7 +8383,7 @@ ice_icefutures_bgw_sbe_v7_0.security_id_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Req Id
 
 ice_icefutures_bgw_sbe_v7_0.security_req_id = {}
@@ -8411,7 +8411,7 @@ ice_icefutures_bgw_sbe_v7_0.security_req_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Request Type
 
 ice_icefutures_bgw_sbe_v7_0.security_request_type = {}
@@ -8449,7 +8449,7 @@ ice_icefutures_bgw_sbe_v7_0.security_request_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Response Id
 
 ice_icefutures_bgw_sbe_v7_0.security_response_id = {}
@@ -8477,7 +8477,7 @@ ice_icefutures_bgw_sbe_v7_0.security_response_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Response Type
 
 ice_icefutures_bgw_sbe_v7_0.security_response_type = {}
@@ -8512,7 +8512,7 @@ ice_icefutures_bgw_sbe_v7_0.security_response_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type
 
 ice_icefutures_bgw_sbe_v7_0.security_sub_type = {}
@@ -8540,7 +8540,7 @@ ice_icefutures_bgw_sbe_v7_0.security_sub_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type Optional: securitySubType
 
 ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional = {}
@@ -8573,7 +8573,7 @@ ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 ice_icefutures_bgw_sbe_v7_0.security_trading_status = {}
@@ -8612,7 +8612,7 @@ ice_icefutures_bgw_sbe_v7_0.security_trading_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 ice_icefutures_bgw_sbe_v7_0.security_type = {}
@@ -8647,7 +8647,7 @@ ice_icefutures_bgw_sbe_v7_0.security_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type Optional: securityType
 
 ice_icefutures_bgw_sbe_v7_0.security_type_optional = {}
@@ -8691,7 +8691,7 @@ ice_icefutures_bgw_sbe_v7_0.security_type_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Block Allowed
 
 ice_icefutures_bgw_sbe_v7_0.self_block_allowed = {}
@@ -8729,7 +8729,7 @@ ice_icefutures_bgw_sbe_v7_0.self_block_allowed.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Id
 
 ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id = {}
@@ -8762,7 +8762,7 @@ ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Instruction
 
 ice_icefutures_bgw_sbe_v7_0.self_match_prevention_instruction = {}
@@ -8818,7 +8818,7 @@ ice_icefutures_bgw_sbe_v7_0.self_match_prevention_instruction.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp of when the message was sent, nanoseconds since Unix epoch (January 1st,
 -- 1970, 00:00:00 GMT)
 
@@ -8847,7 +8847,7 @@ ice_icefutures_bgw_sbe_v7_0.send_time.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Id: Outbound sequence number assigned per Bgw session, reset to 1 at the start of each
 -- trading session
 
@@ -8876,7 +8876,7 @@ ice_icefutures_bgw_sbe_v7_0.sequence_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Method
 
 ice_icefutures_bgw_sbe_v7_0.settl_method = {}
@@ -8921,7 +8921,7 @@ ice_icefutures_bgw_sbe_v7_0.settl_method.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Severity Level
 
 ice_icefutures_bgw_sbe_v7_0.severity_level = {}
@@ -8965,7 +8965,7 @@ ice_icefutures_bgw_sbe_v7_0.severity_level.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 ice_icefutures_bgw_sbe_v7_0.side = {}
@@ -8998,7 +8998,7 @@ ice_icefutures_bgw_sbe_v7_0.side.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: side
 
 ice_icefutures_bgw_sbe_v7_0.side_optional = {}
@@ -9036,7 +9036,7 @@ ice_icefutures_bgw_sbe_v7_0.side_optional.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date
 
 ice_icefutures_bgw_sbe_v7_0.start_date = {}
@@ -9069,7 +9069,7 @@ ice_icefutures_bgw_sbe_v7_0.start_date.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status
 
 ice_icefutures_bgw_sbe_v7_0.status = {}
@@ -9103,7 +9103,7 @@ ice_icefutures_bgw_sbe_v7_0.status.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px
 
 ice_icefutures_bgw_sbe_v7_0.stop_px = {}
@@ -9147,7 +9147,7 @@ ice_icefutures_bgw_sbe_v7_0.stop_px.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stops Allowed
 
 ice_icefutures_bgw_sbe_v7_0.stops_allowed = {}
@@ -9185,7 +9185,7 @@ ice_icefutures_bgw_sbe_v7_0.stops_allowed.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Security Id Data
 
 ice_icefutures_bgw_sbe_v7_0.strategy_security_id_data = {}
@@ -9206,7 +9206,7 @@ ice_icefutures_bgw_sbe_v7_0.strategy_security_id_data.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Security Id Length
 
 ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length = {}
@@ -9234,7 +9234,7 @@ ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Exercise Style
 
 ice_icefutures_bgw_sbe_v7_0.strike_exercise_style = {}
@@ -9275,7 +9275,7 @@ ice_icefutures_bgw_sbe_v7_0.strike_exercise_style.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 ice_icefutures_bgw_sbe_v7_0.strike_price = {}
@@ -9319,7 +9319,7 @@ ice_icefutures_bgw_sbe_v7_0.strike_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Id
 
 ice_icefutures_bgw_sbe_v7_0.strip_id = {}
@@ -9347,7 +9347,7 @@ ice_icefutures_bgw_sbe_v7_0.strip_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Name Data
 
 ice_icefutures_bgw_sbe_v7_0.strip_name_data = {}
@@ -9368,7 +9368,7 @@ ice_icefutures_bgw_sbe_v7_0.strip_name_data.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Name Length
 
 ice_icefutures_bgw_sbe_v7_0.strip_name_length = {}
@@ -9396,7 +9396,7 @@ ice_icefutures_bgw_sbe_v7_0.strip_name_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Type
 
 ice_icefutures_bgw_sbe_v7_0.strip_type = {}
@@ -9424,7 +9424,7 @@ ice_icefutures_bgw_sbe_v7_0.strip_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Success
 
 ice_icefutures_bgw_sbe_v7_0.success = {}
@@ -9462,7 +9462,7 @@ ice_icefutures_bgw_sbe_v7_0.success.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supported Schema Version
 
 ice_icefutures_bgw_sbe_v7_0.supported_schema_version = {}
@@ -9503,7 +9503,7 @@ ice_icefutures_bgw_sbe_v7_0.supported_schema_version.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 ice_icefutures_bgw_sbe_v7_0.symbol = {}
@@ -9531,7 +9531,7 @@ ice_icefutures_bgw_sbe_v7_0.symbol.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Optional: symbol
 
 ice_icefutures_bgw_sbe_v7_0.symbol_optional = {}
@@ -9564,7 +9564,7 @@ ice_icefutures_bgw_sbe_v7_0.symbol_optional.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id
 
 ice_icefutures_bgw_sbe_v7_0.system_id = {}
@@ -9592,7 +9592,7 @@ ice_icefutures_bgw_sbe_v7_0.system_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Sequence Id
 
 ice_icefutures_bgw_sbe_v7_0.system_sequence_id = {}
@@ -9620,7 +9620,7 @@ ice_icefutures_bgw_sbe_v7_0.system_sequence_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 ice_icefutures_bgw_sbe_v7_0.template_id = {}
@@ -9693,7 +9693,7 @@ ice_icefutures_bgw_sbe_v7_0.template_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Market Indicator
 
 ice_icefutures_bgw_sbe_v7_0.test_market_indicator = {}
@@ -9726,7 +9726,7 @@ ice_icefutures_bgw_sbe_v7_0.test_market_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Market Indicator Optional: testMarketIndicator
 
 ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional = {}
@@ -9764,7 +9764,7 @@ ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text
 
 ice_icefutures_bgw_sbe_v7_0.text = {}
@@ -9810,7 +9810,7 @@ ice_icefutures_bgw_sbe_v7_0.text.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Data
 
 ice_icefutures_bgw_sbe_v7_0.text_data = {}
@@ -9831,7 +9831,7 @@ ice_icefutures_bgw_sbe_v7_0.text_data.dissect = function(buffer, offset, packet,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Length
 
 ice_icefutures_bgw_sbe_v7_0.text_length = {}
@@ -9859,7 +9859,7 @@ ice_icefutures_bgw_sbe_v7_0.text_length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value
 
 ice_icefutures_bgw_sbe_v7_0.tick_value = {}
@@ -9893,7 +9893,7 @@ ice_icefutures_bgw_sbe_v7_0.tick_value.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 ice_icefutures_bgw_sbe_v7_0.time_in_force = {}
@@ -9929,7 +9929,7 @@ ice_icefutures_bgw_sbe_v7_0.time_in_force.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force Optional: timeInForce
 
 ice_icefutures_bgw_sbe_v7_0.time_in_force_optional = {}
@@ -9976,7 +9976,7 @@ ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Priority
 
 ice_icefutures_bgw_sbe_v7_0.time_priority = {}
@@ -10004,7 +10004,7 @@ ice_icefutures_bgw_sbe_v7_0.time_priority.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 ice_icefutures_bgw_sbe_v7_0.trade_type = {}
@@ -10050,7 +10050,7 @@ ice_icefutures_bgw_sbe_v7_0.trade_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Capacity
 
 ice_icefutures_bgw_sbe_v7_0.trading_capacity = {}
@@ -10091,7 +10091,7 @@ ice_icefutures_bgw_sbe_v7_0.trading_capacity.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Details
 
 ice_icefutures_bgw_sbe_v7_0.transact_details = {}
@@ -10137,7 +10137,7 @@ ice_icefutures_bgw_sbe_v7_0.transact_details.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 ice_icefutures_bgw_sbe_v7_0.transact_time = {}
@@ -10165,7 +10165,7 @@ ice_icefutures_bgw_sbe_v7_0.transact_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time Optional: transactTime
 
 ice_icefutures_bgw_sbe_v7_0.transact_time_optional = {}
@@ -10200,7 +10200,7 @@ ice_icefutures_bgw_sbe_v7_0.transact_time_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time Utc Timestamp: transactTime
 
 ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp = {}
@@ -10228,7 +10228,7 @@ ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uds Futures Allowed
 
 ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed = {}
@@ -10266,7 +10266,7 @@ ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uds Options Allowed
 
 ice_icefutures_bgw_sbe_v7_0.uds_options_allowed = {}
@@ -10304,7 +10304,7 @@ ice_icefutures_bgw_sbe_v7_0.uds_options_allowed.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Product
 
 ice_icefutures_bgw_sbe_v7_0.underlying_product = {}
@@ -10337,7 +10337,7 @@ ice_icefutures_bgw_sbe_v7_0.underlying_product.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Id
 
 ice_icefutures_bgw_sbe_v7_0.underlying_security_id = {}
@@ -10370,7 +10370,7 @@ ice_icefutures_bgw_sbe_v7_0.underlying_security_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Strategy Symbol
 
 ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol = {}
@@ -10398,7 +10398,7 @@ ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol
 
 ice_icefutures_bgw_sbe_v7_0.underlying_symbol = {}
@@ -10426,7 +10426,7 @@ ice_icefutures_bgw_sbe_v7_0.underlying_symbol.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Optional: underlyingSymbol
 
 ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional = {}
@@ -10459,7 +10459,7 @@ ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Data
 
 ice_icefutures_bgw_sbe_v7_0.unit_of_measure_data = {}
@@ -10480,7 +10480,7 @@ ice_icefutures_bgw_sbe_v7_0.unit_of_measure_data.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Length
 
 ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length = {}
@@ -10508,7 +10508,7 @@ ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id
 
 ice_icefutures_bgw_sbe_v7_0.user_id = {}
@@ -10549,7 +10549,7 @@ ice_icefutures_bgw_sbe_v7_0.user_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version
 
 ice_icefutures_bgw_sbe_v7_0.version = {}
@@ -10581,7 +10581,7 @@ ice_icefutures_bgw_sbe_v7_0.version.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Indicator
 
 ice_icefutures_bgw_sbe_v7_0.waiver_indicator = {}
@@ -10627,7 +10627,7 @@ end
 -- Dissect Ice IceFutures Bgw Sbe 7.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message
 
 ice_icefutures_bgw_sbe_v7_0.sequence_reset_message = {}
@@ -10673,7 +10673,7 @@ ice_icefutures_bgw_sbe_v7_0.sequence_reset_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Report Message
 
 ice_icefutures_bgw_sbe_v7_0.resend_report_message = {}
@@ -10731,7 +10731,7 @@ ice_icefutures_bgw_sbe_v7_0.resend_report_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Request Message
 
 ice_icefutures_bgw_sbe_v7_0.resend_request_message = {}
@@ -10777,7 +10777,7 @@ ice_icefutures_bgw_sbe_v7_0.resend_request_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Report Message No Quote Sets Group: noQuoteSets
 
 ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group = {}
@@ -10849,7 +10849,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_group.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding
 
 ice_icefutures_bgw_sbe_v7_0.group_size_encoding = {}
@@ -10895,7 +10895,7 @@ ice_icefutures_bgw_sbe_v7_0.group_size_encoding.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Report Message No Quote Sets Groups: noQuoteSets Block
 
 ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups = {}
@@ -10954,7 +10954,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message_no_quote_sets_groups.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Report Message
 
 ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message = {}
@@ -11046,7 +11046,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_report_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Report Message
 
 ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_report_message = {}
@@ -11124,7 +11124,7 @@ ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_report_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Report Message
 
 ice_icefutures_bgw_sbe_v7_0.new_order_cross_report_message = {}
@@ -11190,7 +11190,7 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_report_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Report Message
 
 ice_icefutures_bgw_sbe_v7_0.quote_report_message = {}
@@ -11264,7 +11264,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_report_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: TradeFlags bit set
 
 ice_icefutures_bgw_sbe_v7_0.trade_flags = {}
@@ -11319,7 +11319,7 @@ ice_icefutures_bgw_sbe_v7_0.trade_flags.dissect = function(buffer, offset, packe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Order Id: ExecutionReport_NewMessage
 
 ice_icefutures_bgw_sbe_v7_0.orig_order_id = {}
@@ -11365,7 +11365,7 @@ ice_icefutures_bgw_sbe_v7_0.orig_order_id.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Message: ExecutionReport_TradeMessage
 
 ice_icefutures_bgw_sbe_v7_0.execution_report_trade_message = {}
@@ -11523,7 +11523,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec I D order Exec Id: ExecutionReport_NewMessage
 
 ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id = {}
@@ -11573,7 +11573,7 @@ ice_icefutures_bgw_sbe_v7_0.exec_i_d_order_exec_id.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Snapshot Message: ExecutionReport_SnapshotMessage
 
 ice_icefutures_bgw_sbe_v7_0.execution_report_snapshot_message = {}
@@ -11775,7 +11775,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_snapshot_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Reject Message: ExecutionReport_RejectMessage
 
 ice_icefutures_bgw_sbe_v7_0.execution_report_reject_message = {}
@@ -11869,7 +11869,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_reject_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Cancel Message: ExecutionReport_CancelMessage
 
 ice_icefutures_bgw_sbe_v7_0.execution_report_cancel_message = {}
@@ -11959,7 +11959,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_cancel_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modification Flags: OrderFlags bit set
 
 ice_icefutures_bgw_sbe_v7_0.order_modification_flags = {}
@@ -12014,7 +12014,7 @@ ice_icefutures_bgw_sbe_v7_0.order_modification_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Modify Message: ExecutionReport_ModifyMessage
 
 ice_icefutures_bgw_sbe_v7_0.execution_report_modify_message = {}
@@ -12128,7 +12128,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_modify_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report New Message: ExecutionReport_NewMessage
 
 ice_icefutures_bgw_sbe_v7_0.execution_report_new_message = {}
@@ -12218,7 +12218,7 @@ ice_icefutures_bgw_sbe_v7_0.execution_report_new_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Request Create Flex Message: SecurityDefinitionRequest_CreateFlexMessage
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_flex_message = {}
@@ -12288,7 +12288,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_flex_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Request Create Strategy Message No Legs Group: noLegs
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_group = {}
@@ -12360,7 +12360,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Request Create Strategy Message No Legs Groups: noLegs Block
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_no_legs_groups = {}
@@ -12419,7 +12419,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Request Create Strategy Message:
 -- SecurityDefinitionRequest_CreateStrategyMessage
 
@@ -12507,7 +12507,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_create_strategy_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Request Message No Quote Entries Group: noQuoteEntries
 
 ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group = {}
@@ -12563,7 +12563,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_group.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Request Message No Quote Entries Groups: noQuoteEntries Block
 
 ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups = {}
@@ -12622,7 +12622,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message_no_quote_entries_groups
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Request Message
 
 ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message = {}
@@ -12684,7 +12684,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_request_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Request Message No Quote Sets Group: noQuoteSets
 
 ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group = {}
@@ -12760,7 +12760,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_group.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Request Message No Quote Sets Groups: noQuoteSets Block
 
 ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups = {}
@@ -12819,7 +12819,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message_no_quote_sets_groups.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Request Message
 
 ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message = {}
@@ -12931,7 +12931,7 @@ ice_icefutures_bgw_sbe_v7_0.mass_quote_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Request Message
 
 ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_request_message = {}
@@ -13009,7 +13009,7 @@ ice_icefutures_bgw_sbe_v7_0.order_mass_cancel_request_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Request Message No Legs Group: noLegs
 
 ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group = {}
@@ -13085,7 +13085,7 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_group.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Request Message No Legs Groups: noLegs Block
 
 ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups = {}
@@ -13144,7 +13144,7 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_legs_groups.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Request Message No Sides Group: noSides
 
 ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group = {}
@@ -13288,7 +13288,7 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_group.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Request Message No Sides Groups: noSides Block
 
 ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups = {}
@@ -13347,7 +13347,7 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message_no_sides_groups.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Request Message
 
 ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message = {}
@@ -13484,7 +13484,7 @@ ice_icefutures_bgw_sbe_v7_0.new_order_cross_request_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Message
 
 ice_icefutures_bgw_sbe_v7_0.quote_request_message = {}
@@ -13562,7 +13562,7 @@ ice_icefutures_bgw_sbe_v7_0.quote_request_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Request Message
 
 ice_icefutures_bgw_sbe_v7_0.cancel_request_message = {}
@@ -13620,7 +13620,7 @@ ice_icefutures_bgw_sbe_v7_0.cancel_request_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Replace Request Message
 
 ice_icefutures_bgw_sbe_v7_0.cancel_replace_request_message = {}
@@ -13798,7 +13798,7 @@ ice_icefutures_bgw_sbe_v7_0.cancel_replace_request_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Request Message
 
 ice_icefutures_bgw_sbe_v7_0.new_order_request_message = {}
@@ -13980,7 +13980,7 @@ ice_icefutures_bgw_sbe_v7_0.new_order_request_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Logout Report Message
 
 ice_icefutures_bgw_sbe_v7_0.trader_logout_report_message = {}
@@ -14030,7 +14030,7 @@ ice_icefutures_bgw_sbe_v7_0.trader_logout_report_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Logout Request Message
 
 ice_icefutures_bgw_sbe_v7_0.trader_logout_request_message = {}
@@ -14072,7 +14072,7 @@ ice_icefutures_bgw_sbe_v7_0.trader_logout_request_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Logon Report Message
 
 ice_icefutures_bgw_sbe_v7_0.trader_logon_report_message = {}
@@ -14126,7 +14126,7 @@ ice_icefutures_bgw_sbe_v7_0.trader_logon_report_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Logon Request Message
 
 ice_icefutures_bgw_sbe_v7_0.trader_logon_request_message = {}
@@ -14204,7 +14204,7 @@ ice_icefutures_bgw_sbe_v7_0.trader_logon_request_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- I P Report Message No Users Group: noUsers
 
 ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group = {}
@@ -14268,7 +14268,7 @@ ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_group.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- I P Report Message No Users Groups: noUsers Block
 
 ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups = {}
@@ -14327,7 +14327,7 @@ ice_icefutures_bgw_sbe_v7_0.i_p_report_message_no_users_groups.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ip Report Message
 
 ice_icefutures_bgw_sbe_v7_0.ip_report_message = {}
@@ -14384,7 +14384,7 @@ ice_icefutures_bgw_sbe_v7_0.ip_report_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- I P Request Message No Users Group: noUsers
 
 ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group = {}
@@ -14432,7 +14432,7 @@ ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- I P Request Message No Users Groups: noUsers Block
 
 ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups = {}
@@ -14491,7 +14491,7 @@ ice_icefutures_bgw_sbe_v7_0.i_p_request_message_no_users_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ip Request Message
 
 ice_icefutures_bgw_sbe_v7_0.ip_request_message = {}
@@ -14543,7 +14543,7 @@ ice_icefutures_bgw_sbe_v7_0.ip_request_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Group: productGroup data struct
 
 ice_icefutures_bgw_sbe_v7_0.product_group = {}
@@ -14616,7 +14616,7 @@ ice_icefutures_bgw_sbe_v7_0.product_group.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Desc: productDesc data struct
 
 ice_icefutures_bgw_sbe_v7_0.product_desc = {}
@@ -14689,7 +14689,7 @@ ice_icefutures_bgw_sbe_v7_0.product_desc.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Name: productName data struct
 
 ice_icefutures_bgw_sbe_v7_0.product_name = {}
@@ -14762,7 +14762,7 @@ ice_icefutures_bgw_sbe_v7_0.product_name.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Product Message: SecurityDefinitionReport_ProductMessage
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_product_message = {}
@@ -14919,7 +14919,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_product_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Request Message
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_request_message = {}
@@ -14969,7 +14969,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Reject Message
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_reject_message = {}
@@ -15035,7 +15035,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_reject_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Home Exchange: homeExchange data struct
 
 ice_icefutures_bgw_sbe_v7_0.home_exchange = {}
@@ -15108,7 +15108,7 @@ ice_icefutures_bgw_sbe_v7_0.home_exchange.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Physical Code: physicalCode data struct
 
 ice_icefutures_bgw_sbe_v7_0.physical_code = {}
@@ -15181,7 +15181,7 @@ ice_icefutures_bgw_sbe_v7_0.physical_code.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: securityExchange data struct
 
 ice_icefutures_bgw_sbe_v7_0.security_exchange = {}
@@ -15254,7 +15254,7 @@ ice_icefutures_bgw_sbe_v7_0.security_exchange.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hub Alias: hubAlias data struct
 
 ice_icefutures_bgw_sbe_v7_0.hub_alias = {}
@@ -15327,7 +15327,7 @@ ice_icefutures_bgw_sbe_v7_0.hub_alias.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hub Name: hubName data struct
 
 ice_icefutures_bgw_sbe_v7_0.hub_name = {}
@@ -15400,7 +15400,7 @@ ice_icefutures_bgw_sbe_v7_0.hub_name.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Name: stripName data struct
 
 ice_icefutures_bgw_sbe_v7_0.strip_name = {}
@@ -15473,7 +15473,7 @@ ice_icefutures_bgw_sbe_v7_0.strip_name.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Unit: priceUnit data struct
 
 ice_icefutures_bgw_sbe_v7_0.price_unit = {}
@@ -15546,7 +15546,7 @@ ice_icefutures_bgw_sbe_v7_0.price_unit.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc: securityDesc data struct
 
 ice_icefutures_bgw_sbe_v7_0.security_desc = {}
@@ -15619,7 +15619,7 @@ ice_icefutures_bgw_sbe_v7_0.security_desc.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cleared Alias: clearedAlias data struct
 
 ice_icefutures_bgw_sbe_v7_0.cleared_alias = {}
@@ -15692,7 +15692,7 @@ ice_icefutures_bgw_sbe_v7_0.cleared_alias.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Denomination: priceDenomination data struct
 
 ice_icefutures_bgw_sbe_v7_0.price_denomination = {}
@@ -15765,7 +15765,7 @@ ice_icefutures_bgw_sbe_v7_0.price_denomination.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure: unitOfMeasure data struct
 
 ice_icefutures_bgw_sbe_v7_0.unit_of_measure = {}
@@ -15838,7 +15838,7 @@ ice_icefutures_bgw_sbe_v7_0.unit_of_measure.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: securityID data struct
 
 ice_icefutures_bgw_sbe_v7_0.security_id = {}
@@ -15911,7 +15911,7 @@ ice_icefutures_bgw_sbe_v7_0.security_id.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Message No Security Alt I D Group: noSecurityAltID
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_group = {}
@@ -15963,7 +15963,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Message No Security Alt I D Groups: noSecurityAltID Block
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i_d_groups = {}
@@ -16022,7 +16022,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_security_alt_i
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Message No Block Details Group: noBlockDetails
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_group = {}
@@ -16078,7 +16078,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Message No Block Details Groups: noBlockDetails Block
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_groups = {}
@@ -16137,7 +16137,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message_no_block_details_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Message
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_message = {}
@@ -16564,7 +16564,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Security Id: strategySecurityID data struct
 
 ice_icefutures_bgw_sbe_v7_0.strategy_security_id = {}
@@ -16637,7 +16637,7 @@ ice_icefutures_bgw_sbe_v7_0.strategy_security_id.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Strategy Message No Legs Group: noLegs
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_group = {}
@@ -16721,7 +16721,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Strategy Message No Legs Groups: noLegs Block
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_groups = {}
@@ -16780,7 +16780,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_legs_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Strategy Message No Security Alt I D Group: noSecurityAltID
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_group = {}
@@ -16832,7 +16832,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_secur
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Strategy Message No Security Alt I D Groups: noSecurityAltID Block
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_security_alt_i_d_groups = {}
@@ -16891,7 +16891,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_secur
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Strategy Message No Block Details Group: noBlockDetails
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_group = {}
@@ -16947,7 +16947,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Strategy Message No Block Details Groups: noBlockDetails Block
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block_details_groups = {}
@@ -17006,7 +17006,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message_no_block
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Report Strategy Message: SecurityDefinitionReport_StrategyMessage
 
 ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message = {}
@@ -17318,7 +17318,7 @@ ice_icefutures_bgw_sbe_v7_0.security_definition_report_strategy_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text var String 16 Null: text data struct
 
 ice_icefutures_bgw_sbe_v7_0.text_var_string_16_null = {}
@@ -17391,7 +17391,7 @@ ice_icefutures_bgw_sbe_v7_0.text_var_string_16_null.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Message
 
 ice_icefutures_bgw_sbe_v7_0.news_message = {}
@@ -17448,7 +17448,7 @@ ice_icefutures_bgw_sbe_v7_0.news_message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Message
 
 ice_icefutures_bgw_sbe_v7_0.error_message = {}
@@ -17506,7 +17506,7 @@ ice_icefutures_bgw_sbe_v7_0.error_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Beat Message
 
 ice_icefutures_bgw_sbe_v7_0.heart_beat_message = {}
@@ -17525,7 +17525,7 @@ ice_icefutures_bgw_sbe_v7_0.heart_beat_message.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Report Message
 
 ice_icefutures_bgw_sbe_v7_0.logout_report_message = {}
@@ -17575,7 +17575,7 @@ ice_icefutures_bgw_sbe_v7_0.logout_report_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message
 
 ice_icefutures_bgw_sbe_v7_0.logout_request_message = {}
@@ -17617,7 +17617,7 @@ ice_icefutures_bgw_sbe_v7_0.logout_request_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Report Message
 
 ice_icefutures_bgw_sbe_v7_0.logon_report_message = {}
@@ -17675,7 +17675,7 @@ ice_icefutures_bgw_sbe_v7_0.logon_report_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Request Message
 
 ice_icefutures_bgw_sbe_v7_0.logon_request_message = {}
@@ -17745,7 +17745,7 @@ ice_icefutures_bgw_sbe_v7_0.logon_request_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Framing Header: SimpleOpenFramingHeaderMessage
 
 ice_icefutures_bgw_sbe_v7_0.framing_header = {}
@@ -17791,7 +17791,7 @@ ice_icefutures_bgw_sbe_v7_0.framing_header.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Open Framing Header Message
 
 ice_icefutures_bgw_sbe_v7_0.simple_open_framing_header_message = {}
@@ -17833,7 +17833,7 @@ ice_icefutures_bgw_sbe_v7_0.simple_open_framing_header_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 ice_icefutures_bgw_sbe_v7_0.payload = {}
@@ -17894,7 +17894,7 @@ ice_icefutures_bgw_sbe_v7_0.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Flags: Uint8 bit set carrying possDupe and possResend indicators
 
 ice_icefutures_bgw_sbe_v7_0.header_flags = {}
@@ -17949,7 +17949,7 @@ ice_icefutures_bgw_sbe_v7_0.header_flags.dissect = function(buffer, offset, pack
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Ice Binary Order Gateway Sbe message header
 
 ice_icefutures_bgw_sbe_v7_0.message_header = {}
@@ -18015,7 +18015,7 @@ ice_icefutures_bgw_sbe_v7_0.message_header.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Open Framing Header
 
 ice_icefutures_bgw_sbe_v7_0.simple_open_framing_header = {}
@@ -18061,7 +18061,7 @@ ice_icefutures_bgw_sbe_v7_0.simple_open_framing_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Open Frame
 
 ice_icefutures_bgw_sbe_v7_0.simple_open_frame = {}
@@ -18145,7 +18145,7 @@ local simple_open_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Simple Open Frame Packet
 
 ice_icefutures_bgw_sbe_v7_0.packet = {}

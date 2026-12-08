@@ -214,7 +214,7 @@ end
 -- Ltse LtseEquities MemoirDepthFeed Sbe 2.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Sequence Number
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.as_of_sequence_number = {}
@@ -242,7 +242,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.as_of_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_id = {}
@@ -270,7 +270,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_only_price = {}
@@ -304,7 +304,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_only_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_price = {}
@@ -338,7 +338,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Quantity
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_quantity = {}
@@ -366,7 +366,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_type = {}
@@ -423,7 +423,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Block length
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.block_length = {}
@@ -451,7 +451,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.block_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Auction Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_auction_price = {}
@@ -485,7 +485,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_auction_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Auction Quantity
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_auction_quantity = {}
@@ -513,7 +513,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_auction_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_price = {}
@@ -547,7 +547,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Quantity
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_quantity = {}
@@ -575,7 +575,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 1
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_sale_condition_1 = {}
@@ -617,7 +617,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_sale_condition_1.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 2
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_sale_condition_2 = {}
@@ -668,7 +668,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_sale_condition_2.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 3
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_sale_condition_3 = {}
@@ -713,7 +713,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_sale_condition_3.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 4
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_sale_condition_4 = {}
@@ -764,7 +764,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_sale_condition_4.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.halt_reason = {}
@@ -813,7 +813,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.halt_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.header_length = {}
@@ -841,7 +841,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.header_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.indicative_price = {}
@@ -875,7 +875,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.indicative_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Test Symbol
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.is_test_symbol = {}
@@ -908,7 +908,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.is_test_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.lower_collar_price = {}
@@ -942,7 +942,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.lower_collar_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.message_count = {}
@@ -970,7 +970,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.message_length = {}
@@ -998,7 +998,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Memx Udp Message Type
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.message_type = {}
@@ -1032,7 +1032,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Extensions
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.number_of_extensions = {}
@@ -1060,7 +1060,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.number_of_extensions.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_id = {}
@@ -1088,7 +1088,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Auction Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_auction_price = {}
@@ -1122,7 +1122,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_auction_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Auction Quantity
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_auction_quantity = {}
@@ -1150,7 +1150,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_auction_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_price = {}
@@ -1184,7 +1184,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Quantity
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_quantity = {}
@@ -1212,7 +1212,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 1
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_sale_condition_1 = {}
@@ -1254,7 +1254,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_sale_condition_1.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 2
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_sale_condition_2 = {}
@@ -1305,7 +1305,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_sale_condition_2.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 3
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_sale_condition_3 = {}
@@ -1350,7 +1350,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_sale_condition_3.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 4
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_sale_condition_4 = {}
@@ -1401,7 +1401,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.original_sale_condition_4.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.price = {}
@@ -1435,7 +1435,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.quantity = {}
@@ -1463,7 +1463,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Buy Quantity
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.reference_buy_quantity = {}
@@ -1491,7 +1491,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.reference_buy_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.reference_price = {}
@@ -1525,7 +1525,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.reference_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Sell Quantity
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.reference_sell_quantity = {}
@@ -1553,7 +1553,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.reference_sell_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.round_lot = {}
@@ -1581,7 +1581,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.round_lot.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 1
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sale_condition_1 = {}
@@ -1623,7 +1623,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sale_condition_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 2
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sale_condition_2 = {}
@@ -1674,7 +1674,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sale_condition_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 3
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sale_condition_3 = {}
@@ -1719,7 +1719,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sale_condition_3.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 4
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sale_condition_4 = {}
@@ -1770,7 +1770,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sale_condition_4.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.schema_id = {}
@@ -1802,7 +1802,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.schema_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.security_id = {}
@@ -1830,7 +1830,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.security_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.security_trading_status = {}
@@ -1881,7 +1881,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.security_trading_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Reason
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.security_trading_status_reason = {}
@@ -1929,7 +1929,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.security_trading_status_reason.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sequence_number = {}
@@ -1957,7 +1957,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: session identifier
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.session_id = {}
@@ -1985,7 +1985,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.session_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.short_sale_restriction = {}
@@ -2018,7 +2018,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.short_sale_restriction.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.side = {}
@@ -2063,7 +2063,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.symbol = {}
@@ -2104,7 +2104,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.symbol_sfx = {}
@@ -2145,7 +2145,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.symbol_sfx.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.template_id = {}
@@ -2193,7 +2193,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.template_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tie Breaker Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.tie_breaker_price = {}
@@ -2227,7 +2227,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.tie_breaker_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.timestamp = {}
@@ -2255,7 +2255,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.trade_id = {}
@@ -2283,7 +2283,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.trading_session = {}
@@ -2334,7 +2334,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.trading_session.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar Price
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.upper_collar_price = {}
@@ -2368,7 +2368,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.upper_collar_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.version = {}
@@ -2405,7 +2405,7 @@ end
 -- Dissect Ltse LtseEquities MemoirDepthFeed Sbe 2.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.snapshot_complete_message = {}
@@ -2451,7 +2451,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.snapshot_complete_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Auction Trade Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_auction_trade_message = {}
@@ -2553,7 +2553,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_auction_trade_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Auction Trade Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.broken_auction_trade_message = {}
@@ -2615,7 +2615,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.broken_auction_trade_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_trade_message = {}
@@ -2697,7 +2697,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_status_message = {}
@@ -2787,7 +2787,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.auction_status_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clear Book Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.clear_book_message = {}
@@ -2833,7 +2833,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.clear_book_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_trade_message = {}
@@ -2899,7 +2899,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.corrected_trade_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.broken_trade_message = {}
@@ -2957,7 +2957,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.broken_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.trade_message = {}
@@ -3015,7 +3015,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_executed_message = {}
@@ -3077,7 +3077,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_executed_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reduced Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_reduced_message = {}
@@ -3131,7 +3131,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_reduced_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_deleted_message = {}
@@ -3181,7 +3181,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_deleted_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Flags: OrderFlagsType bit set
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_flags = {}
@@ -3229,7 +3229,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_added_message = {}
@@ -3295,7 +3295,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.order_added_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.trading_session_status_message = {}
@@ -3341,7 +3341,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.trading_session_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.security_trading_status_message = {}
@@ -3399,7 +3399,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.security_trading_status_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Restriction Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.reg_sho_restriction_message = {}
@@ -3449,7 +3449,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.reg_sho_restriction_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.instrument_directory_message = {}
@@ -3511,7 +3511,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.instrument_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.payload = {}
@@ -3547,7 +3547,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sbe_header = {}
@@ -3601,7 +3601,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sbe_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sbe_message = {}
@@ -3661,7 +3661,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sbe_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Memx Udp Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.message = {}
@@ -3736,7 +3736,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Memx Udp Sequenced Message
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sequenced_message = {}
@@ -3800,7 +3800,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sequenced_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: Memx Udp session shutdown: no further sequenced message will be sent for this
 -- session id
 
@@ -3820,7 +3820,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.session_shutdown.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Memx Udp heartbeat: the session is alive and no sequenced message follows the header
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.heartbeat = {}
@@ -3839,7 +3839,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sequenced_messages = {}
@@ -3861,7 +3861,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.sequenced_messages.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Memx Udp Common Header
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.common_header = {}
@@ -3918,7 +3918,7 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0.common_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Memx Udp Packet
 
 ltse_ltseequities_memoirdepthfeed_sbe_v2_0.packet = {}

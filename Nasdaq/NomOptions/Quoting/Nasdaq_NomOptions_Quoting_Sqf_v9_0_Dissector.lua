@@ -411,7 +411,7 @@ end
 -- Nasdaq NomOptions Quoting Sqf 9.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -452,7 +452,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.accepted_sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.accepted_session = {}
@@ -477,7 +477,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.accepted_session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Counter Value: Risk counter value after processing replenishment request.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.active_counter_value = {}
@@ -505,7 +505,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.active_counter_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price
 
 nasdaq_nomoptions_quoting_sqf_v9_0.ask_price = {}
@@ -539,7 +539,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.ask_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Sequence: Day-unique order reference number assigned by NASDAQ to the Sell side of the quote
 
 nasdaq_nomoptions_quoting_sqf_v9_0.ask_sequence = {}
@@ -567,7 +567,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.ask_sequence.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size
 
 nasdaq_nomoptions_quoting_sqf_v9_0.ask_size = {}
@@ -595,7 +595,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.ask_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Duration: Duration of the auction
 
 nasdaq_nomoptions_quoting_sqf_v9_0.auction_duration = {}
@@ -623,7 +623,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.auction_duration.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Event: S=Start, U=Auction Update, E=End of Auction
 
 nasdaq_nomoptions_quoting_sqf_v9_0.auction_event = {}
@@ -657,7 +657,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.auction_event.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: The exchange assigned Auction ID as provided in the Auction Notification message if
 -- applicable.
 
@@ -686,7 +686,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.auction_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction Type Field
 
 nasdaq_nomoptions_quoting_sqf_v9_0.auction_type = {}
@@ -724,7 +724,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.auction_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Badge: Participant identifier
 
 nasdaq_nomoptions_quoting_sqf_v9_0.badge = {}
@@ -749,7 +749,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.badge.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Response Price: Best response price; 0 if not disclosed
 
 nasdaq_nomoptions_quoting_sqf_v9_0.best_response_price = {}
@@ -783,7 +783,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.best_response_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Response Size: Aggregated quantity at best response price; 0 if not disclosed
 
 nasdaq_nomoptions_quoting_sqf_v9_0.best_response_size = {}
@@ -811,7 +811,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.best_response_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 nasdaq_nomoptions_quoting_sqf_v9_0.bid_price = {}
@@ -845,7 +845,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.bid_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Sequence: Day-unique order reference number assigned by NASDAQ to the Bid side of the quote
 
 nasdaq_nomoptions_quoting_sqf_v9_0.bid_sequence = {}
@@ -873,7 +873,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.bid_sequence.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 nasdaq_nomoptions_quoting_sqf_v9_0.bid_size = {}
@@ -901,7 +901,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.bid_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Status Code: See Status Code Appendix
 
 nasdaq_nomoptions_quoting_sqf_v9_0.block_status_code = {}
@@ -996,7 +996,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.block_status_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nomoptions_quoting_sqf_v9_0.client_packet_type = {}
@@ -1032,7 +1032,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.client_packet_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Type: N=Normal Hours, L=Late Hours, W=WCO Early Closing 12:00 Noon, E=Extended Close
 -- (extended trading hours edition)
 
@@ -1067,7 +1067,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.closing_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta: 0 when auction not flagged Attributable
 
 nasdaq_nomoptions_quoting_sqf_v9_0.cmta = {}
@@ -1095,7 +1095,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.cmta.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts: Volume of contracts to sweep
 
 nasdaq_nomoptions_quoting_sqf_v9_0.contracts = {}
@@ -1123,7 +1123,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.contracts.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Identifies the execution. Can be matched with the Cross Id in the Clearing Trade
 -- Interface (CTI) messages
 
@@ -1152,7 +1152,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.cross_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Total execution volume that will trigger a rapid fire within the interval 1 <= n <=
 -- MAX_INT
 
@@ -1181,7 +1181,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.cum_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debit Credit: Indicates whether the specified sweep price is debit or credit: D=Sweep Price is
 -- Debit, C=Sweep Price is Credit, space=Sweep Price is 0.0
 
@@ -1220,7 +1220,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.debit_credit.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nomoptions_quoting_sqf_v9_0.debug_text = {}
@@ -1241,7 +1241,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.debug_text.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta: 1 <= n <= MAX_INT
 
 nasdaq_nomoptions_quoting_sqf_v9_0.delta = {}
@@ -1269,7 +1269,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.delta.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes
 
 nasdaq_nomoptions_quoting_sqf_v9_0.event_code = {}
@@ -1309,7 +1309,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.event_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Flag: 0=None, 1=AON
 
 nasdaq_nomoptions_quoting_sqf_v9_0.exec_flag = {}
@@ -1342,7 +1342,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.exec_flag.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration: Expiration Field: year (bits 0-6, 0-99), month (bits 7-10) and day (bits 11-15)
 -- encoded into a 2 byte integer; bit 15 is the least significant bit
 
@@ -1371,7 +1371,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.expiration.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Spaces when auction not flagged Attributable
 
 nasdaq_nomoptions_quoting_sqf_v9_0.firm_id = {}
@@ -1406,7 +1406,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.firm_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Timeout: Client Heartbeat Timeout in milliseconds, in ASCII. Failure to receive a
 -- message or a heartbeat for the specified duration causes the server socket to close
 
@@ -1447,7 +1447,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.heartbeat_timeout.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Simple Instrument ID
 
 nasdaq_nomoptions_quoting_sqf_v9_0.instrument_id = {}
@@ -1475,7 +1475,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.instrument_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: S=Simple Instruments, C=Complex Instruments
 
 nasdaq_nomoptions_quoting_sqf_v9_0.instrument_type = {}
@@ -1509,7 +1509,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.instrument_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interval: Time interval (in milliseconds) 100 <= n <= 30,000
 
 nasdaq_nomoptions_quoting_sqf_v9_0.interval = {}
@@ -1537,7 +1537,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.interval.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Id: Leg reference of the strategy involved in the execution: the index of the leg, starting
 -- at zero, in the Complex Instrument Directory message
 
@@ -1566,7 +1566,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.leg_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument Id: Leg Instrument ID, 0 (zero) for stock leg
 
 nasdaq_nomoptions_quoting_sqf_v9_0.leg_instrument_id = {}
@@ -1594,7 +1594,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.leg_instrument_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Strategy Leg Ratio
 
 nasdaq_nomoptions_quoting_sqf_v9_0.leg_ratio = {}
@@ -1622,7 +1622,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.leg_ratio.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: B=Buy side sweep (Leg), S=Sell side sweep (Leg)
 
 nasdaq_nomoptions_quoting_sqf_v9_0.leg_side = {}
@@ -1655,7 +1655,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.leg_side.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator
 
 nasdaq_nomoptions_quoting_sqf_v9_0.liquidity_indicator = {}
@@ -1759,7 +1759,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.liquidity_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Identifies the component of an execution
 
 nasdaq_nomoptions_quoting_sqf_v9_0.match_id = {}
@@ -1787,7 +1787,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.match_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matched Volume: For Opening Auction indicates matched volume at the specified price; for all
 -- other auction types set to 0
 
@@ -1816,7 +1816,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.matched_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Id: Message ID. Binary data type: any combination of bits.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.message_id = {}
@@ -1844,7 +1844,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.message_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: See MPV
 
 nasdaq_nomoptions_quoting_sqf_v9_0.mpv = {}
@@ -1878,7 +1878,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.mpv.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msar Type: A=Auction Response, M=SQF Market Sweep
 
 nasdaq_nomoptions_quoting_sqf_v9_0.msar_type = {}
@@ -1911,7 +1911,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.msar_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier: Spread Multiplier
 
 nasdaq_nomoptions_quoting_sqf_v9_0.multiplier = {}
@@ -1939,7 +1939,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.multiplier.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp (0 to 999999999)
 
 nasdaq_nomoptions_quoting_sqf_v9_0.nanoseconds = {}
@@ -1967,7 +1967,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.nanoseconds.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Type: E=Executed, C=Cancelled
 
 nasdaq_nomoptions_quoting_sqf_v9_0.notification_type = {}
@@ -2000,7 +2000,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.notification_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Flex Dac Legs: To be used in future to support Delta-Adjusted at Close functionality on
 -- Flex.
 
@@ -2029,7 +2029,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the combo.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.number_of_legs = {}
@@ -2057,7 +2057,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.number_of_legs.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occ Account: Account number used for clearing give up. 0 when auction not flagged Attributable
 
 nasdaq_nomoptions_quoting_sqf_v9_0.occ_account = {}
@@ -2085,7 +2085,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.occ_account.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: C=Call, P=Put
 
 nasdaq_nomoptions_quoting_sqf_v9_0.option_type = {}
@@ -2118,7 +2118,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.option_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Capacity Indicator. Not displayed for NOM and NTX Options
 
 nasdaq_nomoptions_quoting_sqf_v9_0.order_capacity = {}
@@ -2171,7 +2171,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.order_capacity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: L=Limit, M=Market, N=Not Disclosed
 
 nasdaq_nomoptions_quoting_sqf_v9_0.order_type = {}
@@ -2205,7 +2205,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.order_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nomoptions_quoting_sqf_v9_0.packet_length = {}
@@ -2233,7 +2233,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.packet_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nomoptions_quoting_sqf_v9_0.password = {}
@@ -2258,7 +2258,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.password.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage: Displayed size percentage 1 <= n <= MAX INT
 
 nasdaq_nomoptions_quoting_sqf_v9_0.percentage = {}
@@ -2286,7 +2286,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.percentage.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Permitted: Y=Permitted, N=Not Permitted
 
 nasdaq_nomoptions_quoting_sqf_v9_0.permitted = {}
@@ -2319,7 +2319,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.permitted.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price at which to sweep
 
 nasdaq_nomoptions_quoting_sqf_v9_0.price = {}
@@ -2353,7 +2353,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 6: Execution Price (6.6 format)
 
 nasdaq_nomoptions_quoting_sqf_v9_0.price_6 = {}
@@ -2387,7 +2387,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.price_6.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Protection: L=Local Market, N=National Market
 
 nasdaq_nomoptions_quoting_sqf_v9_0.price_protection = {}
@@ -2420,7 +2420,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.price_protection.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Reason: S=System initiated, Q=Anti-Internalize
 
 nasdaq_nomoptions_quoting_sqf_v9_0.purge_reason = {}
@@ -2459,7 +2459,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.purge_reason.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Count: Number of quotes in the message (1 to 200)
 
 nasdaq_nomoptions_quoting_sqf_v9_0.quote_count = {}
@@ -2487,7 +2487,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.quote_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id: Firm defined quote identifier reported on clearing executions. Overrides the message
 -- identifier on clearing executions. Binary data type.
 
@@ -2516,7 +2516,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.quote_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status Code: See Status Code Appendix
 
 nasdaq_nomoptions_quoting_sqf_v9_0.quote_status_code = {}
@@ -2611,7 +2611,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.quote_status_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reentry Indicator: N=Normal, R=Re-entry
 
 nasdaq_nomoptions_quoting_sqf_v9_0.reentry_indicator = {}
@@ -2644,7 +2644,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.reentry_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reentry Scope: N=User requested (Simple Instruments), n=User requested (Complex Instruments),
 -- K=Post-Killswitch (All Instruments)
 
@@ -2679,7 +2679,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.reentry_scope.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nomoptions_quoting_sqf_v9_0.reject_reason_code = {}
@@ -2712,7 +2712,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.reject_reason_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replenishment Value: Number of contracts for replenishment or 0 for full replenishment. Full
 -- replenishment is required after underlying purge
 
@@ -2741,7 +2741,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.replenishment_value.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Replenishment Value: Echo requested replenishment value
 
 nasdaq_nomoptions_quoting_sqf_v9_0.requested_replenishment_value = {}
@@ -2769,7 +2769,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.requested_replenishment_value.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -2810,7 +2810,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.requested_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -2836,7 +2836,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.requested_session.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved field with value zero
 
 nasdaq_nomoptions_quoting_sqf_v9_0.reserved_1 = {}
@@ -2864,7 +2864,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.reserved_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 nasdaq_nomoptions_quoting_sqf_v9_0.reserved_16 = {}
@@ -2892,7 +2892,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.reserved_16.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 32: Reserved for future enhancements
 
 nasdaq_nomoptions_quoting_sqf_v9_0.reserved_32 = {}
@@ -2920,7 +2920,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.reserved_32.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future enhancements
 
 nasdaq_nomoptions_quoting_sqf_v9_0.reserved_4 = {}
@@ -2948,7 +2948,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.reserved_4.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Unused
 
 nasdaq_nomoptions_quoting_sqf_v9_0.reserved_8 = {}
@@ -2976,7 +2976,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.reserved_8.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 9: Reserved for future use
 
 nasdaq_nomoptions_quoting_sqf_v9_0.reserved_9 = {}
@@ -3004,7 +3004,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.reserved_9.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds portion of the timestamp: whole seconds after midnight, US Eastern Time (0 to
 -- 86399)
 
@@ -3033,7 +3033,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.seconds.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Industry assigned security symbol for the option contract
 
 nasdaq_nomoptions_quoting_sqf_v9_0.security_symbol = {}
@@ -3058,7 +3058,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.security_symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sent Timestamp: UNIX epoch time in nanoseconds. Time the message is sent to the Exchange; passed
 -- to CAT
 
@@ -3087,7 +3087,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.sent_timestamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Relative sequence of the underlying purge processed by the matching engine.
 -- Quotes/purges with higher sequence number occur after quotes/purges with lower sequence number
 
@@ -3116,7 +3116,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.sequence.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Two character SQF Message Type (Type/Subtype) of the sequenced message
 
 nasdaq_nomoptions_quoting_sqf_v9_0.sequenced_message_type = {}
@@ -3167,7 +3167,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.sequenced_message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nomoptions_quoting_sqf_v9_0.server_packet_type = {}
@@ -3205,7 +3205,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.server_packet_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Unsequenced Message Type: Two character SQF Message Type (Type/Subtype) of the unsequenced
 -- message sent by the server
 
@@ -3251,7 +3251,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.server_unsequenced_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set Contract Limit: Current Set Contract limit for triggering purge
 
 nasdaq_nomoptions_quoting_sqf_v9_0.set_contract_limit = {}
@@ -3279,7 +3279,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.set_contract_limit.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set Value: Absolute value of new contract limit for self-replenishment purge
 
 nasdaq_nomoptions_quoting_sqf_v9_0.set_value = {}
@@ -3307,7 +3307,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.set_value.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B=Buy side sweep, S=Sell side sweep
 
 nasdaq_nomoptions_quoting_sqf_v9_0.side = {}
@@ -3345,7 +3345,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.side.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Code: See Status Code Appendix
 
 nasdaq_nomoptions_quoting_sqf_v9_0.status_code = {}
@@ -3440,7 +3440,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.status_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Leg Short Sale: N=Not Applicable, H=Sell Short, E=Sell Short Exempt. If this is a quote for
 -- a stock combo StockLegShortSale may be set to H or E. In all other cases value N should be used
 
@@ -3475,7 +3475,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.stock_leg_short_sale.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Denotes the explicit strike price of the option.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.strike_price = {}
@@ -3509,7 +3509,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.strike_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Version: Sub-version of the SQF Quote Interface. Currently set to 0
 
 nasdaq_nomoptions_quoting_sqf_v9_0.sub_version = {}
@@ -3537,7 +3537,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.sub_version.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription: A list of notification types to be included in the current session, 0 or more types
 -- padded with spaces on the right: U=Underlying Permission Notification, M=Opening Spread
 -- Multiplier Notification, F=MM Parameter Definition Notification, f=ActiveQP/Self-Replenishment
@@ -3570,7 +3570,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.subscription.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Y=Option is tradable, N=Option is not tradable
 
 nasdaq_nomoptions_quoting_sqf_v9_0.tradable = {}
@@ -3603,7 +3603,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.tradable.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: H=Halt in effect, T=Trading Resumed
 
 nasdaq_nomoptions_quoting_sqf_v9_0.trading_state = {}
@@ -3636,7 +3636,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.trading_state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Underlying Stock Symbol
 
 nasdaq_nomoptions_quoting_sqf_v9_0.underlying = {}
@@ -3661,7 +3661,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.underlying.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique underlying stock symbol for the option symbol. Normally
 -- matches the stock symbol.
 
@@ -3687,7 +3687,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.underlying_symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Two character SQF Message Type (Type/Subtype) of the unsequenced
 -- message sent by the client
 
@@ -3735,7 +3735,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.unsequenced_message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nomoptions_quoting_sqf_v9_0.username = {}
@@ -3760,7 +3760,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.username.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valid Quote Count: The number of valid quotes in the submitted quote block. A valid quote is a
 -- quote or purge (0 x 0 quote) that has a Quote Status Code of space
 
@@ -3789,7 +3789,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.valid_quote_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vega: 1 <= n <= MAX_INT
 
 nasdaq_nomoptions_quoting_sqf_v9_0.vega = {}
@@ -3817,7 +3817,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.vega.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of the SQF Quote Interface. Currently set to 9
 
 nasdaq_nomoptions_quoting_sqf_v9_0.version = {}
@@ -3845,7 +3845,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.version.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Total execution volume that will trigger a rapid fire interval within the interval
 
 nasdaq_nomoptions_quoting_sqf_v9_0.volume = {}
@@ -3878,7 +3878,7 @@ end
 -- Dissect Nasdaq NomOptions Quoting Sqf 9.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -3898,7 +3898,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.end_of_session_packet.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3918,7 +3918,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.server_heartbeat_packet.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Reentry Notification Message: Informs that risk protection triggered by rapid fire/purge
 -- has been reset for the specified scope. Unsequenced.
 
@@ -3989,7 +3989,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.market_reentry_notification_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Purge Notification Message: Informs the firm that all the quotes for instruments
 -- associated with the given underlying have been purged (user request, Rapid Fire/ActiveQP risk
 -- protection or Kill-Switch). Unsequenced.
@@ -4057,7 +4057,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.underlying_purge_notification_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Purge Notification Message: Informs the firm that its quotes for a given simple or
 -- complex instrument have been purged. Unsequenced.
 
@@ -4132,7 +4132,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.instrument_purge_notification_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Dac Legs: Auction Notification leg definitions, to be used in future to support
 -- Delta-Adjusted at Close functionality on Flex
 
@@ -4185,7 +4185,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.flex_dac_legs.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: Announces start, update or end of an Auction (Block, Exposure,
 -- Flash, Facilitation, Solicitation, PIM) for simple, complex and stock combo instruments. An end
 -- of auction notification has all fields after Auction ID zeroed and blanked out. Unsequenced.
@@ -4352,7 +4352,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.auction_notification_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Qp Self Replenishment Request Reentry Reply Message: Acknowledgement for the ActiveQP
 -- Request/Reentry Message. Unsequenced.
 
@@ -4419,7 +4419,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Reentry Reply Message: Market Reentry Reply Message. Unsequenced.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.market_reentry_reply_message = {}
@@ -4477,7 +4477,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.market_reentry_reply_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Purge Reply Message: Underlying Purge Reply Message including SentTimestamp.
 -- Unsequenced.
 
@@ -4536,7 +4536,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.underlying_purge_reply_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Detailed Quote Responses: 1-200 quote responses of a Detailed Quote Block Reply, one per quote of
 -- the submitted block
 
@@ -4597,7 +4597,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.detailed_quote_responses.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Detailed Quote Block Reply Message: Detailed Quote Reply Message including SentTimestamp.
 -- Response to Qa, Qm and Qd; adds individual Bid/Ask sequence numbers. Unsequenced.
 
@@ -4679,7 +4679,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.detailed_quote_block_reply_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Responses: 1-200 quote responses of a Quote Block Reply, one per quote of the submitted
 -- block
 
@@ -4732,7 +4732,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.quote_responses.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Block Reply Message: Quote Block Reply Message including SentTimestamp. Response to QA, QM
 -- and QD. Unsequenced.
 
@@ -4814,7 +4814,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.quote_block_reply_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rapid Fire Config Reply Message: Rapid-Fire Config Reply Message. Unsequenced.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.rapid_fire_config_reply_message = {}
@@ -4860,7 +4860,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.rapid_fire_config_reply_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Qp Self Replenishment Set Limit Reply Message: Acknowledgement message for Set Limit
 -- Message. Unsequenced.
 
@@ -4919,7 +4919,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_reply_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Parameter Definition Reply Message: Response to the MM Parameter Definition Request (AE)
 -- indicating the validity of the request. Unsequenced.
 
@@ -4970,7 +4970,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.mm_parameter_definition_reply_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Complex Instrument Reply Message: Response to the Add Complex Instrument Request (AC)
 -- indicating the validity of the request. Unsequenced.
 
@@ -5021,7 +5021,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.add_complex_instrument_reply_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Subscription Reply Message: Reply to a Notification Subscription Request.
 -- Unsequenced.
 
@@ -5072,7 +5072,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.notification_subscription_reply_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Unsequenced Message: The unsequenced (server to client) message carried by the packet,
 -- opaque bytes unless an application source dispatches it
 
@@ -5106,7 +5106,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.server_unsequenced_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Unsequenced Data Packet: The Unsequenced Data Packets sent by the server carry unsequenced
 -- messages from the server to the client. They are delivered on a best-effort basis and do not
 -- advance the sequence number
@@ -5163,7 +5163,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.server_unsequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Rotation Quote Spread Multiplier Notification Message: Quote Spread Multiplier Message:
 -- sent once per underlying permitted on the port and whenever the effective multiplier changes
 -- intraday. Sequenced.
@@ -5219,7 +5219,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.opening_rotation_quote_spread_multiplier_noti
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Msar Notification Message: Complex MSAR Execution Notification: the Complex MSAR Request
 -- has been executed or cancelled. Sequenced.
 
@@ -5314,7 +5314,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_msar_notification_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Msar Leg Notification Message: Leg-level information on the execution/out of an MSAR for
 -- a complex instrument. Precedes the corresponding Complex MSAR Notification. Sequenced.
 
@@ -5421,7 +5421,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_msar_leg_notification_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Msar Notification Message: Execution Notification Message: the MSAR Request for a given
 -- simple instrument has been executed or cancelled. The Side field reflects the side being swept.
 -- Sequenced.
@@ -5513,7 +5513,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_msar_notification_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Quote Leg Execution Notification Message: Leg level execution of a quote in a complex
 -- instrument. Sequenced.
 
@@ -5608,7 +5608,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_quote_leg_execution_notification_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Quote Execution Notification Message: Informs the participant that its quote for a given
 -- complex instrument has been executed. Sequenced.
 
@@ -5695,7 +5695,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_quote_execution_notification_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quote Execution Notification Message: Informs the firm that its quote for a given simple
 -- instrument has been executed. Only sent if subscribed. Sequenced.
 
@@ -5782,7 +5782,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_quote_execution_notification_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Trading Action Message: Relays changes in trading status for a complex
 -- strategy. Sequenced.
 
@@ -5837,7 +5837,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_instrument_trading_action_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Instrument Trading Action Message: Relays changes in trading status for a simple
 -- instrument. Sequenced.
 
@@ -5892,7 +5892,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_instrument_trading_action_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Legs: Leg Definitions, Repeated Number Of Legs times
 
 nasdaq_nomoptions_quoting_sqf_v9_0.complex_legs = {}
@@ -5948,7 +5948,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_legs.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Directory Message: Sent when a new complex strategy is created for the first
 -- time. Sequenced.
 
@@ -6034,7 +6034,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_instrument_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Instrument Directory Message: Disseminated at the start of each trading day for all
 -- symbols trading on the system, and intra-day when attributes change. Sequenced.
 
@@ -6125,7 +6125,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_instrument_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signals a market or data feed handler event. Sequenced.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.system_event_message = {}
@@ -6183,7 +6183,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.system_event_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Qp Self Replenishment Parameter Definition Notification Message: Optionally delivered
 -- contract limit on the badges configured for ActiveQP. Sequenced.
 
@@ -6250,7 +6250,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.active_qp_self_replenishment_parameter_defini
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rapid Fire Config Notification Message: Rapid Fire/Curtailment Config Notification, Phlx, NOM and
 -- NTX only (replaced by MM Parameter Definition Notification for ISE, GEMX and MRX). Sequenced.
 
@@ -6317,7 +6317,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.rapid_fire_config_notification_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Parameter Definition Notification Message: Optionally delivered participant
 -- per-underlying/instrument type configuration settings. Sequenced.
 
@@ -6404,7 +6404,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.mm_parameter_definition_notification_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Permission Notification Message: Sent once per badge/underlying pair, typically right
 -- after the instrument directory messages, and intra-day when permissions change. Sequenced.
 
@@ -6463,7 +6463,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.underlying_permission_notification_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Msar Reject Message: The Complex MSAR Request is invalid and therefore rejected.
 -- Sequenced.
 
@@ -6514,7 +6514,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_msar_reject_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Msar Accept Message: The Complex MSAR Request was accepted by the matching engine.
 -- Sequenced.
 
@@ -6597,7 +6597,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_msar_accept_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msar Reject Message: The MSAR Request is invalid and therefore rejected. Sequenced.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.msar_reject_message = {}
@@ -6647,7 +6647,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.msar_reject_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msar Accept Message: The MSAR Request was accepted by the matching engine. Sequenced.
 
 nasdaq_nomoptions_quoting_sqf_v9_0.msar_accept_message = {}
@@ -6717,7 +6717,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.msar_accept_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -6757,7 +6757,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.sequenced_message.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -6851,7 +6851,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.sequenced_data_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -6894,7 +6894,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.login_rejected_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -6948,7 +6948,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.login_accepted_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -7004,7 +7004,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.debug_packet.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nomoptions_quoting_sqf_v9_0.server_payload = {}
@@ -7030,7 +7030,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.server_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nomoptions_quoting_sqf_v9_0.server_packet_header = {}
@@ -7076,7 +7076,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.server_packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nomoptions_quoting_sqf_v9_0.server_soup_bin_tcp_packet = {}
@@ -7157,7 +7157,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Sqf Packet sent by the server
 
 nasdaq_nomoptions_quoting_sqf_v9_0.server_packet = {}
@@ -7211,7 +7211,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.server_packet.dissect = function(buffer, pack
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -7231,7 +7231,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.logout_request_packet.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -7251,7 +7251,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.client_heartbeat_packet.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Msar Request Message: MSAR request for a complex instrument. Price cannot be negative;
 -- the Debit/Credit indicator gives the sign.
 
@@ -7338,7 +7338,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_msar_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Msar Request Message: SQF Market Sweep and Auction Response (MSAR) request for a simple
 -- instrument. A size of zero cancels a prior auction response for the same instrument/price/side.
 
@@ -7409,7 +7409,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_msar_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Qp Self Replenishment Request Reentry Message: ActiveQP/Self-Replenishment Request/Reentry
 -- Message: partial replenishment (removes a number of contracts from the Active QP counter) or full
 -- replenishment/reentry (value 0).
@@ -7465,7 +7465,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.active_qp_self_replenishment_request_reentry_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Reentry Request Message: Market Reentry Message: resets risk protection previously
 -- triggered by a Rapid Fire/Curtailment event or a user Purge request.
 
@@ -7520,7 +7520,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.market_reentry_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Purge Request Message: Underlying Purge Message including SentTimestamp: pulls all
 -- quotes for all options contracts of the specified underlying and inhibits new quotes until
 -- reentry.
@@ -7580,7 +7580,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.underlying_purge_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Quotes: Quotes of a Complex Quote Block
 
 nasdaq_nomoptions_quoting_sqf_v9_0.complex_quotes = {}
@@ -7664,7 +7664,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_quotes.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Quote Block Detailed Message: Complex Quote Block including SentTimestamp, results in a
 -- Detailed Quote Block Reply (Qs).
 
@@ -7736,7 +7736,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_quote_block_detailed_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Quote Block Message: Complex Quote Block including SentTimestamp, results in a regular
 -- Quote Block Reply (QS). Bid/Ask prices for complex instruments can be zero or negative.
 
@@ -7808,7 +7808,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.complex_quote_block_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quotes Long Form: Quotes of a Simple Quote Block (long form)
 
 nasdaq_nomoptions_quoting_sqf_v9_0.simple_quotes_long_form = {}
@@ -7880,7 +7880,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_quotes_long_form.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quote Block Long Form Detailed Message: Simple Quote Block (long form) including
 -- SentTimestamp, results in a Detailed Quote Block Reply (Qs).
 
@@ -7952,7 +7952,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_quote_block_long_form_detailed_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quote Block Long Form Message: Simple Quote Block (long form) including SentTimestamp,
 -- results in a regular Quote Block Reply (QS). Adds a per quote QuoteID.
 
@@ -8024,7 +8024,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_quote_block_long_form_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quotes: Quotes of a Simple Quote Block (short form)
 
 nasdaq_nomoptions_quoting_sqf_v9_0.simple_quotes = {}
@@ -8092,7 +8092,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_quotes.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quote Block Short Form Detailed Message: Simple Quote Block (short form) including
 -- SentTimestamp, results in a Detailed Quote Block Reply (Qs).
 
@@ -8164,7 +8164,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_quote_block_short_form_detailed_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Quote Block Short Form Message: Simple Quote Block (short form) including SentTimestamp,
 -- results in a regular Quote Block Reply (QS). Up to 200 quotes for simple instruments; the
 -- MessageID identifies the whole block.
@@ -8237,7 +8237,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.simple_quote_block_short_form_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rapid Fire Config Request Message: Rapid Fire/Curtailment Config Request. Supported on Phlx, NOM
 -- and NTX; replaced by the MM Parameter Definition messages.
 
@@ -8296,7 +8296,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.rapid_fire_config_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Qp Self Replenishment Set Limit Message: ActiveQP/Self-Replenishment Set Limit Message:
 -- sets the contract limit for self-replenishment purge.
 
@@ -8351,7 +8351,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.active_qp_self_replenishment_set_limit_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Parameter Definition Request Message: Sets the Rapid Fire/Curtailment parameters (CumQty,
 -- Percentage, Delta, Vega and Interval) per underlying and instrument type. Rejected if the badge
 -- is configured for ActiveQP.
@@ -8435,7 +8435,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.mm_parameter_definition_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Complex Instrument Request Message: Defines a new complex instrument. A valid request results
 -- in an Add Complex Instrument Reply with Status Code space and a Complex Instrument Directory
 -- message.
@@ -8508,7 +8508,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.add_complex_instrument_request_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Subscription Request Message: Modifies the set of optional notification types
 -- delivered on the current session.
 
@@ -8559,7 +8559,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.notification_subscription_request_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -8595,7 +8595,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.unsequenced_message.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -8651,7 +8651,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.unsequenced_data_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -8710,7 +8710,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.login_request_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nomoptions_quoting_sqf_v9_0.client_payload = {}
@@ -8734,7 +8734,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.client_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nomoptions_quoting_sqf_v9_0.client_packet_header = {}
@@ -8780,7 +8780,7 @@ nasdaq_nomoptions_quoting_sqf_v9_0.client_packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nomoptions_quoting_sqf_v9_0.client_soup_bin_tcp_packet = {}
@@ -8861,7 +8861,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Sqf Packet sent by the client
 
 nasdaq_nomoptions_quoting_sqf_v9_0.client_packet = {}

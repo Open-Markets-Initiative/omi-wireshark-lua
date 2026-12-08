@@ -374,7 +374,7 @@ end
 -- Box BoxOptions SolaMulticast Hsvf 1.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Ask price for the option series
 
 box_boxoptions_solamulticast_hsvf_v1_5.ask_price = {}
@@ -414,7 +414,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.ask_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Fraction Indicator: Defines number of decimal places or fraction positions.
 
 box_boxoptions_solamulticast_hsvf_v1_5.ask_price_fraction_indicator = {}
@@ -462,7 +462,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.ask_price_fraction_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric: Ask price for the option series
 
 box_boxoptions_solamulticast_hsvf_v1_5.ask_price_quote_numeric = {}
@@ -502,7 +502,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.ask_price_quote_numeric.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Sign: For Ask Price field
 
 box_boxoptions_solamulticast_hsvf_v1_5.ask_price_sign = {}
@@ -535,7 +535,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.ask_price_sign.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Number of option contracts represented by the Ask Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.ask_size = {}
@@ -580,7 +580,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.ask_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Indicating the auction type
 
 box_boxoptions_solamulticast_hsvf_v1_5.auction_type = {}
@@ -615,7 +615,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.auction_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid price for the option series
 
 box_boxoptions_solamulticast_hsvf_v1_5.bid_price = {}
@@ -655,7 +655,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.bid_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.bid_price_fraction_indicator = {}
@@ -703,7 +703,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.bid_price_fraction_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric: Bid price for the option series
 
 box_boxoptions_solamulticast_hsvf_v1_5.bid_price_quote_numeric = {}
@@ -743,7 +743,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.bid_price_quote_numeric.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Sign: For Bid Price field
 
 box_boxoptions_solamulticast_hsvf_v1_5.bid_price_sign = {}
@@ -771,7 +771,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.bid_price_sign.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Number of option contracts represented by the Bid Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.bid_size = {}
@@ -816,7 +816,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.bid_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletin Contents: Bulletin in textual format. Left justified and blank filled
 
 box_boxoptions_solamulticast_hsvf_v1_5.bulletin_contents = {}
@@ -841,7 +841,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.bulletin_contents.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletin Type
 
 box_boxoptions_solamulticast_hsvf_v1_5.bulletin_type = {}
@@ -874,7 +874,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.bulletin_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta: Indicates the CMTA
 
 box_boxoptions_solamulticast_hsvf_v1_5.cmta = {}
@@ -902,7 +902,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.cmta.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Instrument Allow Implied: Complex Order Instrument support of Implied Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.complex_order_instrument_allow_implied = {}
@@ -936,7 +936,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_instrument_allow_implied.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Instrument Symbol: Complex Order Instrument symbol. The individual legs are defined
 -- in message type JS.
 
@@ -962,7 +962,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_instrument_symbol.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continue Marker
 
 box_boxoptions_solamulticast_hsvf_v1_5.continue_marker = {}
@@ -1007,7 +1007,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.continue_marker.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deletion Type
 
 box_boxoptions_solamulticast_hsvf_v1_5.deletion_type = {}
@@ -1053,7 +1053,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.deletion_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Month: Delivery month code of the leg of the Complex Order Instrument expiring first
 
 box_boxoptions_solamulticast_hsvf_v1_5.delivery_month = {}
@@ -1095,7 +1095,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.delivery_month.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of The Exposition: HHMMSSCC - '0' filled for PIP messages
 
 box_boxoptions_solamulticast_hsvf_v1_5.end_of_the_exposition = {}
@@ -1132,7 +1132,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.end_of_the_exposition.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Id: Q by default
 
 box_boxoptions_solamulticast_hsvf_v1_5.exchange_id = {}
@@ -1160,7 +1160,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.exchange_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Day: Expiry day of the leg of the Complex Order Instrument expiring first
 
 box_boxoptions_solamulticast_hsvf_v1_5.expiry_day = {}
@@ -1200,7 +1200,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.expiry_day.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Month Code: Delivery month for the contract
 
 box_boxoptions_solamulticast_hsvf_v1_5.expiry_month_code = {}
@@ -1242,7 +1242,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.expiry_month_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Year: Expiration year of the leg of the Complex Order Instrument expiring first. Format is
 -- YY.
 
@@ -1283,7 +1283,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.expiry_year.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Filler
 
 box_boxoptions_solamulticast_hsvf_v1_5.filler_1 = {}
@@ -1311,7 +1311,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.filler_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2
 
 box_boxoptions_solamulticast_hsvf_v1_5.filler_2 = {}
@@ -1339,7 +1339,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.filler_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 6: Filler
 
 box_boxoptions_solamulticast_hsvf_v1_5.filler_6 = {}
@@ -1367,7 +1367,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.filler_6.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Indicates the FirmId
 
 box_boxoptions_solamulticast_hsvf_v1_5.firm_id = {}
@@ -1395,7 +1395,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.firm_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Group of the instrument
 
 box_boxoptions_solamulticast_hsvf_v1_5.group = {}
@@ -1423,7 +1423,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Instrument: Group of the instrument
 
 box_boxoptions_solamulticast_hsvf_v1_5.group_instrument = {}
@@ -1451,7 +1451,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.group_instrument.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Of The Complex Order Instrument
 
 box_boxoptions_solamulticast_hsvf_v1_5.group_of_the_complex_order_instrument = {}
@@ -1479,7 +1479,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.group_of_the_complex_order_instrument.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Status: Value is O
 
 box_boxoptions_solamulticast_hsvf_v1_5.group_status = {}
@@ -1518,7 +1518,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.group_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest trade price of the day or current high price if sent after a cancellation
 
 box_boxoptions_solamulticast_hsvf_v1_5.high_price = {}
@@ -1558,7 +1558,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.high_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.high_price_fraction_indicator = {}
@@ -1606,7 +1606,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.high_price_fraction_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Sign: + or - sign
 
 box_boxoptions_solamulticast_hsvf_v1_5.high_price_sign = {}
@@ -1639,7 +1639,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.high_price_sign.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Improvement Order Side: Side
 
 box_boxoptions_solamulticast_hsvf_v1_5.improvement_order_side = {}
@@ -1677,7 +1677,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.improvement_order_side.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Improvement Phase Expiry Time: Indicates the expiry time of the Improvement Phase (value is in
 -- HHMMSSCC)
 
@@ -1710,7 +1710,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.improvement_phase_expiry_time.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Improvement Phase Sequential Number: Indicates the number of an Improvement Phase. Sequential
 -- number unique per Instrument and per trading day
 
@@ -1751,7 +1751,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.improvement_phase_sequential_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Improvement Process Expiry Duration: Indicates the expiry duration of the Improvement Phase
 -- (value is in SSCC)
 
@@ -1799,7 +1799,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.improvement_process_expiry_duration.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Order Price: Indicates the price of the Initial Order
 
 box_boxoptions_solamulticast_hsvf_v1_5.initial_order_price = {}
@@ -1839,7 +1839,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.initial_order_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Order Price Fraction Indicator: Fraction Indicator Code
 
 box_boxoptions_solamulticast_hsvf_v1_5.initial_order_price_fraction_indicator = {}
@@ -1887,7 +1887,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.initial_order_price_fraction_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Order Price Sign: + or - sign
 
 box_boxoptions_solamulticast_hsvf_v1_5.initial_order_price_sign = {}
@@ -1920,7 +1920,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.initial_order_price_sign.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Order Quantity: Indicates the quantity of the Initial Order
 
 box_boxoptions_solamulticast_hsvf_v1_5.initial_order_quantity = {}
@@ -1948,7 +1948,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.initial_order_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Order Side: Indicates the dealer side of the Initial Order
 
 box_boxoptions_solamulticast_hsvf_v1_5.initial_order_side = {}
@@ -1981,7 +1981,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.initial_order_side.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument
 
 box_boxoptions_solamulticast_hsvf_v1_5.instrument = {}
@@ -2009,7 +2009,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.instrument.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument External Code: External identifier used by traders when entering an order
 
 box_boxoptions_solamulticast_hsvf_v1_5.instrument_external_code = {}
@@ -2034,7 +2034,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.instrument_external_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Marker: Indicates instrument status
 
 box_boxoptions_solamulticast_hsvf_v1_5.instrument_status_marker = {}
@@ -2076,7 +2076,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.instrument_status_marker.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Closing or most recent trade price
 
 box_boxoptions_solamulticast_hsvf_v1_5.last_price = {}
@@ -2116,7 +2116,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.last_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.last_price_fraction_indicator = {}
@@ -2164,7 +2164,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.last_price_fraction_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Sign: Sign the Last Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.last_price_sign = {}
@@ -2192,7 +2192,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.last_price_sign.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Quantity (bought or sold)
 
 box_boxoptions_solamulticast_hsvf_v1_5.leg_ratio = {}
@@ -2232,7 +2232,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.leg_ratio.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Sign: + : Buy the leg
 
 box_boxoptions_solamulticast_hsvf_v1_5.leg_ratio_sign = {}
@@ -2265,7 +2265,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.leg_ratio_sign.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Trading symbol of the leg
 
 box_boxoptions_solamulticast_hsvf_v1_5.leg_symbol = {}
@@ -2290,7 +2290,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.leg_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Of Market Depth
 
 box_boxoptions_solamulticast_hsvf_v1_5.level_of_market_depth = {}
@@ -2329,7 +2329,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.level_of_market_depth.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Entered For An Order: For a buy order, represents the highest price that the order issuer
 -- is willing to pay For a sell order, represents the lowest price at which the order issuer is
 -- willing to sell
@@ -2371,7 +2371,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.limit_entered_for_an_order.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Entered For An Order Sign: + or - sign
 
 box_boxoptions_solamulticast_hsvf_v1_5.limit_entered_for_an_order_sign = {}
@@ -2404,7 +2404,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.limit_entered_for_an_order_sign.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Fraction Indicator: Fraction Indicator Code
 
 box_boxoptions_solamulticast_hsvf_v1_5.limit_fraction_indicator = {}
@@ -2452,7 +2452,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.limit_fraction_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest trade price of the day or current low price if sent after a cancellation
 
 box_boxoptions_solamulticast_hsvf_v1_5.low_price = {}
@@ -2492,7 +2492,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.low_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.low_price_fraction_indicator = {}
@@ -2540,7 +2540,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.low_price_fraction_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Sign: + or - sign
 
 box_boxoptions_solamulticast_hsvf_v1_5.low_price_sign = {}
@@ -2573,7 +2573,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.low_price_sign.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Number Of Contracts Per Order: Maximum authorized number of contract per order
 
 box_boxoptions_solamulticast_hsvf_v1_5.max_number_of_contracts_per_order = {}
@@ -2613,7 +2613,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.max_number_of_contracts_per_order.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Threshold Price: Maximum threshold price authorized for an option contract
 
 box_boxoptions_solamulticast_hsvf_v1_5.max_threshold_price = {}
@@ -2653,7 +2653,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.max_threshold_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Threshold Price Fraction Indicator: Number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.max_threshold_price_fraction_indicator = {}
@@ -2701,7 +2701,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.max_threshold_price_fraction_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Threshold Price Sign: + or - sign
 
 box_boxoptions_solamulticast_hsvf_v1_5.max_threshold_price_sign = {}
@@ -2734,7 +2734,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.max_threshold_price_sign.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Number Of Contracts Per Order: Maximum authorized number of contract per order
 
 box_boxoptions_solamulticast_hsvf_v1_5.maximum_number_of_contracts_per_order = {}
@@ -2774,7 +2774,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.maximum_number_of_contracts_per_order.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price: Maximum threshold price authorized for an option contract
 
 box_boxoptions_solamulticast_hsvf_v1_5.maximum_threshold_price = {}
@@ -2814,7 +2814,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.maximum_threshold_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Fraction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -2863,7 +2863,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.maximum_threshold_price_fraction_indicato
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Identifies the type of message being sent
 
 box_boxoptions_solamulticast_hsvf_v1_5.message_type = {}
@@ -2920,7 +2920,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Number Of Contracts Per Order: Minimum authorized number of contract per order
 
 box_boxoptions_solamulticast_hsvf_v1_5.min_number_of_contracts_per_order = {}
@@ -2960,7 +2960,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.min_number_of_contracts_per_order.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Threshold Price: Minimum threshold price authorized for an option contract
 
 box_boxoptions_solamulticast_hsvf_v1_5.min_threshold_price = {}
@@ -3000,7 +3000,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.min_threshold_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Threshold Price Fraction Indicator: Number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.min_threshold_price_fraction_indicator = {}
@@ -3048,7 +3048,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.min_threshold_price_fraction_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Threshold Price Sign: + or - sign
 
 box_boxoptions_solamulticast_hsvf_v1_5.min_threshold_price_sign = {}
@@ -3081,7 +3081,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.min_threshold_price_sign.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Number Of Contracts Per Order: Minimum authorized number of contract per order
 
 box_boxoptions_solamulticast_hsvf_v1_5.minimum_number_of_contracts_per_order = {}
@@ -3121,7 +3121,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.minimum_number_of_contracts_per_order.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity For Improvement Order: Enables market makers to know the minimum quantity for an
 -- Improvement Order during the Improvement Phase
 
@@ -3162,7 +3162,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.minimum_quantity_for_improvement_order.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price: Minimum threshold price authorized for an option contract
 
 box_boxoptions_solamulticast_hsvf_v1_5.minimum_threshold_price = {}
@@ -3202,7 +3202,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.minimum_threshold_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Fraction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -3251,7 +3251,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.minimum_threshold_price_fraction_indicato
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change: Net change equals last trade price minus previous close
 
 box_boxoptions_solamulticast_hsvf_v1_5.net_change = {}
@@ -3291,7 +3291,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.net_change.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Fraction Indicator: Fraction indicator for the net change price
 
 box_boxoptions_solamulticast_hsvf_v1_5.net_change_fraction_indicator = {}
@@ -3339,7 +3339,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.net_change_fraction_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Sign: For the net change field
 
 box_boxoptions_solamulticast_hsvf_v1_5.net_change_sign = {}
@@ -3372,7 +3372,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.net_change_sign.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Ask Orders: Number of Ask Orders, present at a given moment, in the order book
 
 box_boxoptions_solamulticast_hsvf_v1_5.number_of_ask_orders = {}
@@ -3417,7 +3417,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.number_of_ask_orders.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Bid Orders: Number of bid orders, present at a given moment, in the order book
 
 box_boxoptions_solamulticast_hsvf_v1_5.number_of_bid_orders = {}
@@ -3462,7 +3462,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.number_of_bid_orders.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the Complex Order Instrument
 
 box_boxoptions_solamulticast_hsvf_v1_5.number_of_legs = {}
@@ -3502,7 +3502,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.number_of_legs.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Levels: Number of level for the trading instrument
 
 box_boxoptions_solamulticast_hsvf_v1_5.number_of_levels = {}
@@ -3542,7 +3542,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.number_of_levels.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Contains the outstanding number of contracts in the series
 
 box_boxoptions_solamulticast_hsvf_v1_5.open_interest = {}
@@ -3587,7 +3587,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.open_interest.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: Price of the first trade of the day
 
 box_boxoptions_solamulticast_hsvf_v1_5.open_price = {}
@@ -3627,7 +3627,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.open_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.open_price_fraction_indicator = {}
@@ -3675,7 +3675,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.open_price_fraction_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Sign: + or - sign
 
 box_boxoptions_solamulticast_hsvf_v1_5.open_price_sign = {}
@@ -3708,7 +3708,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.open_price_sign.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Type of option
 
 box_boxoptions_solamulticast_hsvf_v1_5.option_type = {}
@@ -3741,7 +3741,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Quantity: Indicator Code
 
 box_boxoptions_solamulticast_hsvf_v1_5.order_quantity = {}
@@ -3781,7 +3781,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.order_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Sequence Number: Allocated by the Central trading engine at each valid order entry
 
 box_boxoptions_solamulticast_hsvf_v1_5.order_sequence_number = {}
@@ -3821,7 +3821,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.order_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side: The must be filled side
 
 box_boxoptions_solamulticast_hsvf_v1_5.order_side = {}
@@ -3854,7 +3854,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.order_side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage Assured To Initial Order: Indicates the quantity of the Initial Order assured to the
 -- dealer side of the IO in case of the Initial Order price is the best limit Ex: 00040.00 stands
 -- for 40.00 %
@@ -3884,7 +3884,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.percentage_assured_to_initial_order.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Indicator Marker: Identifies the type of transaction
 
 box_boxoptions_solamulticast_hsvf_v1_5.price_indicator_marker = {}
@@ -3946,7 +3946,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.price_indicator_marker.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Customer Ask Size: Number of option contracts represented by Public Customer orders on the
 -- ask side
 
@@ -3992,7 +3992,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.public_customer_ask_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Customer Bid Size: Number of option contracts represented by Public Customer orders on the
 -- bid side
 
@@ -4038,7 +4038,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.public_customer_bid_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Reference Price of the Option
 
 box_boxoptions_solamulticast_hsvf_v1_5.reference_price = {}
@@ -4078,7 +4078,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.reference_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Fraction Indicator: Number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.reference_price_fraction_indicator = {}
@@ -4126,7 +4126,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.reference_price_fraction_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Size: Size of the market requested
 
 box_boxoptions_solamulticast_hsvf_v1_5.requested_size = {}
@@ -4171,7 +4171,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.requested_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved for future use
 
 box_boxoptions_solamulticast_hsvf_v1_5.reserved = {}
@@ -4199,7 +4199,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.reserved.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Symbol: Root of the instrument group
 
 box_boxoptions_solamulticast_hsvf_v1_5.root_symbol = {}
@@ -4224,7 +4224,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.root_symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Time: Opening time of the instrument group (HHMMSS)
 
 box_boxoptions_solamulticast_hsvf_v1_5.scheduled_time = {}
@@ -4261,7 +4261,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scheduled_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence numbers will range from ascii decimal 000000001 to 999999999
 
 box_boxoptions_solamulticast_hsvf_v1_5.sequence_number = {}
@@ -4301,7 +4301,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sola Message End: End of Hsvf message
 
 box_boxoptions_solamulticast_hsvf_v1_5.sola_message_end = {}
@@ -4333,7 +4333,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.sola_message_end.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sola Message Start: Start of Hsvf message
 
 box_boxoptions_solamulticast_hsvf_v1_5.sola_message_start = {}
@@ -4365,7 +4365,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.sola_message_start.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price of the option in full
 
 box_boxoptions_solamulticast_hsvf_v1_5.strike_price = {}
@@ -4405,7 +4405,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.strike_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Currency: Currency used for the Option Strike Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.strike_price_currency = {}
@@ -4443,7 +4443,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.strike_price_currency.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Fraction Indicator: Defines the number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.strike_price_fraction_indicator = {}
@@ -4491,7 +4491,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.strike_price_fraction_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick: Determined by the difference between last price and the previous different trade price
 
 box_boxoptions_solamulticast_hsvf_v1_5.tick = {}
@@ -4524,7 +4524,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.tick.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment: Precision with which the price of an order limit can be expressed
 
 box_boxoptions_solamulticast_hsvf_v1_5.tick_increment = {}
@@ -4564,7 +4564,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.tick_increment.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Fraction Indicator: Defines number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.tick_increment_fraction_indicator = {}
@@ -4612,7 +4612,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.tick_increment_fraction_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Time at which the message is transmitted
 
 box_boxoptions_solamulticast_hsvf_v1_5.time = {}
@@ -4649,7 +4649,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time of transaction:HHMMSS
 
 box_boxoptions_solamulticast_hsvf_v1_5.timestamp = {}
@@ -4686,7 +4686,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.timestamp.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price at which the transaction took place
 
 box_boxoptions_solamulticast_hsvf_v1_5.trade_price = {}
@@ -4726,7 +4726,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.trade_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 box_boxoptions_solamulticast_hsvf_v1_5.trade_price_fraction_indicator = {}
@@ -4774,7 +4774,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.trade_price_fraction_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Sign: For Trade Price field (sign)
 
 box_boxoptions_solamulticast_hsvf_v1_5.trade_price_sign = {}
@@ -4802,7 +4802,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.trade_price_sign.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Engine Timestamp: Time stamp generated by the SOLA Trading Engine (HHMMSSmmm)
 
 box_boxoptions_solamulticast_hsvf_v1_5.trading_engine_timestamp = {}
@@ -4839,7 +4839,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.trading_engine_timestamp.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Clearing Account: Indicates the account type for which an order was entered using the
 -- clearing house member's account typology.
 
@@ -4877,7 +4877,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.type_of_clearing_account.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Instrument
 
 box_boxoptions_solamulticast_hsvf_v1_5.type_of_instrument = {}
@@ -4910,7 +4910,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.type_of_instrument.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Market
 
 box_boxoptions_solamulticast_hsvf_v1_5.type_of_market = {}
@@ -4938,7 +4938,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.type_of_market.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Options
 
 box_boxoptions_solamulticast_hsvf_v1_5.type_of_options = {}
@@ -4970,7 +4970,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.type_of_options.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Order: Type of limit entered
 
 box_boxoptions_solamulticast_hsvf_v1_5.type_of_order = {}
@@ -5003,7 +5003,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.type_of_order.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Underlying
 
 box_boxoptions_solamulticast_hsvf_v1_5.type_of_underlying = {}
@@ -5036,7 +5036,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.type_of_underlying.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Symbol root for the underlying security
 
 box_boxoptions_solamulticast_hsvf_v1_5.underlying_symbol = {}
@@ -5061,7 +5061,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.underlying_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Root: Symbol root for the underlying security
 
 box_boxoptions_solamulticast_hsvf_v1_5.underlying_symbol_root = {}
@@ -5086,7 +5086,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.underlying_symbol_root.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Number of contracts for the trade
 
 box_boxoptions_solamulticast_hsvf_v1_5.volume = {}
@@ -5131,7 +5131,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Ask Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_ask_price = {}
@@ -5222,7 +5222,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_ask_price.dissect = function(buffe
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.ask_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Ask Price Quote Numeric
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_ask_price_quote_numeric = {}
@@ -5313,7 +5313,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_ask_price_quote_numeric.dissect = 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.ask_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Bid Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_bid_price = {}
@@ -5404,7 +5404,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_bid_price.dissect = function(buffe
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.bid_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Bid Price Quote Numeric
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_bid_price_quote_numeric = {}
@@ -5495,7 +5495,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_bid_price_quote_numeric.dissect = 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.bid_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled High Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_high_price = {}
@@ -5586,7 +5586,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_high_price.dissect = function(buff
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.high_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Initial Order Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_initial_order_price = {}
@@ -5677,7 +5677,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_initial_order_price.dissect = func
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.initial_order_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Last Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_last_price = {}
@@ -5768,7 +5768,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_last_price.dissect = function(buff
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.last_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Limit Entered For An Order
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_limit_entered_for_an_order = {}
@@ -5859,7 +5859,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_limit_entered_for_an_order.dissect
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.limit_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Low Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_low_price = {}
@@ -5950,7 +5950,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_low_price.dissect = function(buffe
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.low_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Max Threshold Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_max_threshold_price = {}
@@ -6041,7 +6041,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_max_threshold_price.dissect = func
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.max_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Maximum Threshold Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_maximum_threshold_price = {}
@@ -6132,7 +6132,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_maximum_threshold_price.dissect = 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.maximum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Min Threshold Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_min_threshold_price = {}
@@ -6223,7 +6223,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_min_threshold_price.dissect = func
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.min_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Minimum Threshold Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_minimum_threshold_price = {}
@@ -6314,7 +6314,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_minimum_threshold_price.dissect = 
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.minimum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Net Change
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_net_change = {}
@@ -6405,7 +6405,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_net_change.dissect = function(buff
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.net_change_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Open Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_open_price = {}
@@ -6496,7 +6496,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_open_price.dissect = function(buff
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.open_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Reference Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_reference_price = {}
@@ -6587,7 +6587,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_reference_price.dissect = function
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.reference_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_strike_price = {}
@@ -6678,7 +6678,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_strike_price.dissect = function(bu
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.strike_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Increment
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_tick_increment = {}
@@ -6769,7 +6769,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.scaled_tick_increment.dissect = function(
   return offset + length + box_boxoptions_solamulticast_hsvf_v1_5.tick_increment_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Trade Price
 
 box_boxoptions_solamulticast_hsvf_v1_5.scaled_trade_price = {}
@@ -6865,7 +6865,7 @@ end
 -- Dissect Box BoxOptions SolaMulticast Hsvf 1.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Initial And Improvement Order Message: Initial and Improvement Order (Complex
 -- Order) / Exposed Order (Complex Order)
 
@@ -6932,7 +6932,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_initial_and_improvement_ord
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Description
 
 box_boxoptions_solamulticast_hsvf_v1_5.instrument_description = {}
@@ -7001,7 +7001,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.instrument_description.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial And Improvement Order Message: Initial and Improvement Order (Options) / Exposed Order
 
 box_boxoptions_solamulticast_hsvf_v1_5.initial_and_improvement_order_message = {}
@@ -7067,7 +7067,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.initial_and_improvement_order_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Market Sheet Initial And Improvement Order Message: Market Sheet Initial and
 -- Improvement Order (Complex Order) / Exposed Order (Complex Order)
 
@@ -7173,7 +7173,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_market_sheet_initial_and_im
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Sheet Initial And Improvement Order Message: Market Sheet Initial and Improvement Order
 
 box_boxoptions_solamulticast_hsvf_v1_5.market_sheet_initial_and_improvement_order_message = {}
@@ -7274,7 +7274,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.market_sheet_initial_and_improvement_orde
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Improvement Process Beginning Message Message: Complex Order Improvement Process
 -- Beginning Message
 
@@ -7364,7 +7364,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_improvement_process_beginni
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Improvement Process Beginning Message: Start of Option Improvement Process
 
 box_boxoptions_solamulticast_hsvf_v1_5.option_improvement_process_beginning_message = {}
@@ -7457,7 +7457,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_improvement_process_beginning_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Sales Message: This message is sent when there is no more trading activity to be
 -- transmitted
 
@@ -7508,7 +7508,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.end_of_sales_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Complex Order Summary Message: This message indicates that the beginning and the end
 -- of day Complex Order summaries
 
@@ -7551,7 +7551,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.beginning_of_complex_order_summary_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Options Summary Message: This message indicates that the beginning and the end of
 -- day option summaries
 
@@ -7594,7 +7594,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.beginning_of_options_summary_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Summary Message: Complex Order Summary
 
 box_boxoptions_solamulticast_hsvf_v1_5.complex_order_summary_message = {}
@@ -7729,7 +7729,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_summary_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Marker
 
 box_boxoptions_solamulticast_hsvf_v1_5.option_marker = {}
@@ -7775,7 +7775,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_marker.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Summary Message: Option Summary
 
 box_boxoptions_solamulticast_hsvf_v1_5.option_summary_message = {}
@@ -7909,7 +7909,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_summary_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletins Message: When a Trading instrument has been halted by BOX, a Bulletin Message
 -- explaining the reason for the halt will be transmitted.
 
@@ -7968,7 +7968,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.bulletins_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Leg: Instrument Leg Repeating Group
 
 box_boxoptions_solamulticast_hsvf_v1_5.instrument_leg = {}
@@ -8024,7 +8024,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.instrument_leg.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Instrument Keys Message: Complex Order Instrument Keys
 
 box_boxoptions_solamulticast_hsvf_v1_5.complex_order_instrument_keys_message = {}
@@ -8181,7 +8181,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_instrument_keys_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Flow Indicator
 
 box_boxoptions_solamulticast_hsvf_v1_5.market_flow_indicator = {}
@@ -8227,7 +8227,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.market_flow_indicator.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Instrument Keys Message: Option Instrument Keys
 
 box_boxoptions_solamulticast_hsvf_v1_5.option_instrument_keys_message = {}
@@ -8334,7 +8334,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_instrument_keys_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Trade Cancellation Message: Complex Order Trade Cancellation
 
 box_boxoptions_solamulticast_hsvf_v1_5.complex_order_trade_cancellation_message = {}
@@ -8411,7 +8411,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_trade_cancellation_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Trade Cancellation Message: A cancellation will reduce the total volume, value and
 -- transactions by the amount of the cancelled trade
 
@@ -8497,7 +8497,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_trade_cancellation_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Market Depth Level
 
 box_boxoptions_solamulticast_hsvf_v1_5.complex_market_depth_level = {}
@@ -8583,7 +8583,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_market_depth_level.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Market Depth Message: Complex Order Market Depth
 
 box_boxoptions_solamulticast_hsvf_v1_5.complex_order_market_depth_message = {}
@@ -8654,7 +8654,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_market_depth_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Depth Level
 
 box_boxoptions_solamulticast_hsvf_v1_5.market_depth_level = {}
@@ -8732,7 +8732,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.market_depth_level.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Market Depth Message: Option Market Depth
 
 box_boxoptions_solamulticast_hsvf_v1_5.option_market_depth_message = {}
@@ -8803,7 +8803,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_market_depth_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategies Group Status Message: This message will be sent when a group of complex trading
 -- instruments enters a new status
 
@@ -8854,7 +8854,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.strategies_group_status_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Status Message: This message will be sent when a group of trading instruments enters a new
 -- status
 
@@ -8905,7 +8905,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.group_status_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Opening Time Message: Group Opening Time
 
 box_boxoptions_solamulticast_hsvf_v1_5.group_opening_time_message = {}
@@ -8959,7 +8959,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.group_opening_time_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Quote Message: Option Request for Quote
 
 box_boxoptions_solamulticast_hsvf_v1_5.complex_order_quote_message = {}
@@ -9047,7 +9047,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_quote_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Quote Message: Option Quote
 
 box_boxoptions_solamulticast_hsvf_v1_5.option_quote_message = {}
@@ -9135,7 +9135,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_quote_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Request For Quote Message: Option Request for Quote
 
 box_boxoptions_solamulticast_hsvf_v1_5.option_request_for_quote_message = {}
@@ -9185,7 +9185,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_request_for_quote_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Instrument Trade Message: Complex Order Instrument Trade
 
 box_boxoptions_solamulticast_hsvf_v1_5.complex_order_instrument_trade_message = {}
@@ -9273,7 +9273,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.complex_order_instrument_trade_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Trade Message
 
 box_boxoptions_solamulticast_hsvf_v1_5.option_trade_message = {}
@@ -9369,7 +9369,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.option_trade_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Timestamp Message: This message is sent out every second and contains the time stamp when
 -- it was originally transmitted by the trading engine
 
@@ -9412,7 +9412,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.system_timestamp_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Circuit Assurance Message: This message is sent out if no messages are sent by BOX for more than
 -- one second after the broadcast has started
 
@@ -9455,7 +9455,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.circuit_assurance_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmission Message: This message will be sent to indicate that the day's transmission is
 -- complete
 
@@ -9502,7 +9502,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.end_of_transmission_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 box_boxoptions_solamulticast_hsvf_v1_5.message_body = {}
@@ -9550,7 +9550,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.message_body.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Hsvf Udp Market Data Packet Header
 
 box_boxoptions_solamulticast_hsvf_v1_5.message_header = {}
@@ -9596,7 +9596,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sola Frame: One Hsvf record, from STX through ETX
 
 box_boxoptions_solamulticast_hsvf_v1_5.sola_frame = {}
@@ -9672,7 +9672,7 @@ box_boxoptions_solamulticast_hsvf_v1_5.sola_frame.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Hsvf Udp Packet
 
 box_boxoptions_solamulticast_hsvf_v1_5.packet = {}

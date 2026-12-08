@@ -201,7 +201,7 @@ end
 -- Jnx JnxEquities Pts Itch 2.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Reserved. Always blank.
 
 jnx_jnxequities_pts_itch_v2_0.attribution = {}
@@ -226,7 +226,7 @@ jnx_jnxequities_pts_itch_v2_0.attribution.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of order.
 
 jnx_jnxequities_pts_itch_v2_0.buy_sell_indicator = {}
@@ -259,7 +259,7 @@ jnx_jnxequities_pts_itch_v2_0.buy_sell_indicator.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares executed.
 
 jnx_jnxequities_pts_itch_v2_0.executed_quantity = {}
@@ -287,7 +287,7 @@ jnx_jnxequities_pts_itch_v2_0.executed_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Order book group identifier. Blank if system-wide event.
 
 jnx_jnxequities_pts_itch_v2_0.group = {}
@@ -319,7 +319,7 @@ jnx_jnxequities_pts_itch_v2_0.group.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit: Minimum tradable price.
 
 jnx_jnxequities_pts_itch_v2_0.lower_price_limit = {}
@@ -353,7 +353,7 @@ jnx_jnxequities_pts_itch_v2_0.lower_price_limit.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Reference number of match.
 
 jnx_jnxequities_pts_itch_v2_0.match_number = {}
@@ -381,7 +381,7 @@ jnx_jnxequities_pts_itch_v2_0.match_number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 jnx_jnxequities_pts_itch_v2_0.message_count = {}
@@ -409,7 +409,7 @@ jnx_jnxequities_pts_itch_v2_0.message_count.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 jnx_jnxequities_pts_itch_v2_0.message_length = {}
@@ -437,7 +437,7 @@ jnx_jnxequities_pts_itch_v2_0.message_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 jnx_jnxequities_pts_itch_v2_0.message_type = {}
@@ -479,7 +479,7 @@ jnx_jnxequities_pts_itch_v2_0.message_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Number of nanoseconds since last Timestamp – Seconds Message.
 
 jnx_jnxequities_pts_itch_v2_0.nanoseconds = {}
@@ -507,7 +507,7 @@ jnx_jnxequities_pts_itch_v2_0.nanoseconds.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Number: Reference number of replaced order.
 
 jnx_jnxequities_pts_itch_v2_0.new_order_number = {}
@@ -535,7 +535,7 @@ jnx_jnxequities_pts_itch_v2_0.new_order_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Reference number of accepted order. Zero indicates a reference price message.
 
 jnx_jnxequities_pts_itch_v2_0.order_number = {}
@@ -563,7 +563,7 @@ jnx_jnxequities_pts_itch_v2_0.order_number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of order.
 
 jnx_jnxequities_pts_itch_v2_0.order_type = {}
@@ -595,7 +595,7 @@ jnx_jnxequities_pts_itch_v2_0.order_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Code: International Securities Identification Number (ISIN).
 
 jnx_jnxequities_pts_itch_v2_0.orderbook_code = {}
@@ -620,7 +620,7 @@ jnx_jnxequities_pts_itch_v2_0.orderbook_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Id: Securities Identification Code Committee (SICC) code.
 
 jnx_jnxequities_pts_itch_v2_0.orderbook_id = {}
@@ -645,7 +645,7 @@ jnx_jnxequities_pts_itch_v2_0.orderbook_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Number: Reference number of original order.
 
 jnx_jnxequities_pts_itch_v2_0.original_order_number = {}
@@ -673,7 +673,7 @@ jnx_jnxequities_pts_itch_v2_0.original_order_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price. For a reference price message, a value of 214,748,364.7 (7FFFFFFF hex)
 -- denotes no reference price available.
 
@@ -708,7 +708,7 @@ jnx_jnxequities_pts_itch_v2_0.price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals: Number of decimal places in price fields. Value is 1.
 
 jnx_jnxequities_pts_itch_v2_0.price_decimals = {}
@@ -736,7 +736,7 @@ jnx_jnxequities_pts_itch_v2_0.price_decimals.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of price range for this price tick size.
 
 jnx_jnxequities_pts_itch_v2_0.price_start = {}
@@ -770,7 +770,7 @@ jnx_jnxequities_pts_itch_v2_0.price_start.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size: Price tick size.
 
 jnx_jnxequities_pts_itch_v2_0.price_tick_size = {}
@@ -804,7 +804,7 @@ jnx_jnxequities_pts_itch_v2_0.price_tick_size.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price tick size table identifier.
 
 jnx_jnxequities_pts_itch_v2_0.price_tick_size_table_id = {}
@@ -832,7 +832,7 @@ jnx_jnxequities_pts_itch_v2_0.price_tick_size_table_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total number of shares added to order book. Ignore if reference price message.
 
 jnx_jnxequities_pts_itch_v2_0.quantity = {}
@@ -860,7 +860,7 @@ jnx_jnxequities_pts_itch_v2_0.quantity.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares that represent a round lot.
 
 jnx_jnxequities_pts_itch_v2_0.round_lot_size = {}
@@ -888,7 +888,7 @@ jnx_jnxequities_pts_itch_v2_0.round_lot_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds past midnight of the day that the trading session started.
 
 jnx_jnxequities_pts_itch_v2_0.seconds = {}
@@ -926,7 +926,7 @@ jnx_jnxequities_pts_itch_v2_0.seconds.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 jnx_jnxequities_pts_itch_v2_0.sequence_number = {}
@@ -954,7 +954,7 @@ jnx_jnxequities_pts_itch_v2_0.sequence_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 jnx_jnxequities_pts_itch_v2_0.session = {}
@@ -995,7 +995,7 @@ jnx_jnxequities_pts_itch_v2_0.session.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling State: Current short selling price restriction state.
 
 jnx_jnxequities_pts_itch_v2_0.short_selling_state = {}
@@ -1028,7 +1028,7 @@ jnx_jnxequities_pts_itch_v2_0.short_selling_state.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: Refer to Table 1 below.
 
 jnx_jnxequities_pts_itch_v2_0.system_event = {}
@@ -1065,7 +1065,7 @@ jnx_jnxequities_pts_itch_v2_0.system_event.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state.
 
 jnx_jnxequities_pts_itch_v2_0.trading_state = {}
@@ -1098,7 +1098,7 @@ jnx_jnxequities_pts_itch_v2_0.trading_state.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit: Maximum tradable price.
 
 jnx_jnxequities_pts_itch_v2_0.upper_price_limit = {}
@@ -1132,7 +1132,7 @@ jnx_jnxequities_pts_itch_v2_0.upper_price_limit.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 jnx_jnxequities_pts_itch_v2_0.timestamp = {}
@@ -1206,7 +1206,7 @@ end
 -- Dissect Jnx JnxEquities Pts Itch 2.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: An Order Replaced Message is sent whenever an order in the order book has
 -- been replaced.
 
@@ -1265,7 +1265,7 @@ jnx_jnxequities_pts_itch_v2_0.order_replaced_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message: An Order Deleted Message is sent whenever an order in the order book has
 -- been canceled.
 
@@ -1312,7 +1312,7 @@ jnx_jnxequities_pts_itch_v2_0.order_deleted_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An Order Executed Message is sent whenever an order in the order book is
 -- fully or partially executed.
 
@@ -1367,7 +1367,7 @@ jnx_jnxequities_pts_itch_v2_0.order_executed_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added With Attributes Message: An Order Added with Attributes Message is generated for
 -- orders with market-specific attributes accepted by the system.
 
@@ -1442,7 +1442,7 @@ jnx_jnxequities_pts_itch_v2_0.order_added_with_attributes_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added Message No Attributes: An Order Added Message is generated for normal orders accepted
 -- by the system.
 
@@ -1509,7 +1509,7 @@ jnx_jnxequities_pts_itch_v2_0.order_added_message_no_attributes.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling Price Restriction State Message: A Short Selling Price Restriction State Message
 -- indicates the current short selling price restriction state of an order book.
 
@@ -1564,7 +1564,7 @@ jnx_jnxequities_pts_itch_v2_0.short_selling_price_restriction_state_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State Message: A Trading State Message indicates the current trading state of an order
 -- book.
 
@@ -1619,7 +1619,7 @@ jnx_jnxequities_pts_itch_v2_0.trading_state_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Orderbook Directory Messages provide information about order books
 -- available in the Japannext PTS execution system.
 
@@ -1694,7 +1694,7 @@ jnx_jnxequities_pts_itch_v2_0.orderbook_directory_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: Price Tick Size Messages define a set of price tick size tables.
 
 jnx_jnxequities_pts_itch_v2_0.price_tick_size_message = {}
@@ -1748,7 +1748,7 @@ jnx_jnxequities_pts_itch_v2_0.price_tick_size_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages denote data feed, system, and market events.
 
 jnx_jnxequities_pts_itch_v2_0.system_event_message = {}
@@ -1798,7 +1798,7 @@ jnx_jnxequities_pts_itch_v2_0.system_event_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: A Timestamp – Seconds Message is sent for every second in which at least one
 -- other message type is sent.
 
@@ -1848,7 +1848,7 @@ jnx_jnxequities_pts_itch_v2_0.seconds_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 jnx_jnxequities_pts_itch_v2_0.payload = {}
@@ -1878,7 +1878,7 @@ jnx_jnxequities_pts_itch_v2_0.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 jnx_jnxequities_pts_itch_v2_0.message_header = {}
@@ -1924,7 +1924,7 @@ jnx_jnxequities_pts_itch_v2_0.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 jnx_jnxequities_pts_itch_v2_0.message = {}
@@ -1994,7 +1994,7 @@ jnx_jnxequities_pts_itch_v2_0.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 jnx_jnxequities_pts_itch_v2_0.end_of_session = {}
@@ -2013,7 +2013,7 @@ jnx_jnxequities_pts_itch_v2_0.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 jnx_jnxequities_pts_itch_v2_0.heartbeat = {}
@@ -2032,7 +2032,7 @@ jnx_jnxequities_pts_itch_v2_0.heartbeat.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 jnx_jnxequities_pts_itch_v2_0.messages = {}
@@ -2064,7 +2064,7 @@ jnx_jnxequities_pts_itch_v2_0.messages.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 jnx_jnxequities_pts_itch_v2_0.packet_header = {}
@@ -2117,7 +2117,7 @@ jnx_jnxequities_pts_itch_v2_0.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 jnx_jnxequities_pts_itch_v2_0.packet = {}

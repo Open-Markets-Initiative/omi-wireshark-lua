@@ -244,7 +244,7 @@ end
 -- Cboe ByxEquities MulticastDepthOfBook Spin 2.41.66 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Price at which the auction book would match using only Eligible Auction
 -- Orders.
 
@@ -279,7 +279,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.auction_only_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: O = Opening Auction, C = Closing Auction, H = Halt Auction, I = IPO Auction, M =
 -- Cboe Market Close.
 
@@ -317,7 +317,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.auction_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Shares: Number of shares on buy side at the Reference Price. Shares matched for Cboe Market
 -- Close.
 
@@ -346,7 +346,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.buy_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Long: Number of shares/contracts canceled.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.canceled_quantity_long = {}
@@ -374,7 +374,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.canceled_quantity_long.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Short: Number of shares/contracts canceled.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.canceled_quantity_short = {}
@@ -402,7 +402,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.canceled_quantity_short.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator: Space filled on all equities markets. R = Retail Priority order (EDGX
 -- Equities only).
 
@@ -445,7 +445,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.customer_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares/contracts executed.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.executed_quantity = {}
@@ -473,7 +473,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.executed_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the Trade Break message.
 
@@ -502,7 +502,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.execution_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.filler = {}
@@ -527,7 +527,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.filler.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Price at which the auction book and the continuous book would match.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.indicative_price = {}
@@ -561,7 +561,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.indicative_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Count: Number of Symbol Mapping and Complex Instrument Definition messages (if
 -- applicable) which will be contained in this spin.
 
@@ -590,7 +590,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.instrument_count.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Status: Accepted or reason for reject. All non-A status codes
 -- should be interpreted as a reject. A = Accepted, O = Out of range, S = Spin already in process.
 
@@ -625,7 +625,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.instrument_definition_respon
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -654,7 +654,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject. A = Login accepted, N = Not authorized
 -- (invalid username/password), B = Session in use, S = Invalid session.
 
@@ -690,7 +690,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.login_response_status.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message_count = {}
@@ -718,7 +718,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message_count.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message_length = {}
@@ -746,7 +746,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message_length.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message_type = {}
@@ -865,7 +865,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of Add Order messages which will be contained in this spin.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.order_count = {}
@@ -893,7 +893,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.order_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.order_id = {}
@@ -921,7 +921,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Optionally specified. If specified, the MPID (equities) of firm attributed to
 -- this quote. Alternatively "RTAL" for retail specified orders (equities). Space filled otherwise.
 
@@ -957,7 +957,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.participant_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.password = {}
@@ -982,7 +982,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.password.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The limit order price.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.price_long = {}
@@ -1016,7 +1016,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.price_long.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The limit order price.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.price_short = {}
@@ -1050,7 +1050,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.price_short.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Number of shares/contracts being added to the book (may be less than the number
 -- entered).
 
@@ -1079,7 +1079,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.quantity_long.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Number of shares/contracts being added to the book (may be less than the number
 -- entered).
 
@@ -1108,7 +1108,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.quantity_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: BBO Collared auction price. Shares matched for Cboe Market Close.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.reference_price = {}
@@ -1142,7 +1142,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.reference_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: 0 = No price test in effect, 1 = Reg SHO price test restriction in effect.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.reg_sho_action = {}
@@ -1175,7 +1175,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.reg_sho_action.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares/contracts remaining after the execution.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.remaining_quantity = {}
@@ -1203,7 +1203,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.reserved_1 = {}
@@ -1231,7 +1231,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.reserved_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement: B = Buy Side RPI, S = Sell Side RPI, A = Buy and Sell RPI, N = No RPI.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.retail_price_improvement = {}
@@ -1266,7 +1266,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.retail_price_improvement.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.second_reserved_1 = {}
@@ -1294,7 +1294,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.second_reserved_1.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Shares: Number of shares on sell side at the Reference Price. Shares matched for Cboe Market
 -- Close.
 
@@ -1323,7 +1323,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.sell_shares.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.sequence = {}
@@ -1351,7 +1351,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.sequence.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.session_sub_id = {}
@@ -1376,7 +1376,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.session_sub_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Cumulative number of shares/contracts executed during the auction or CMC matching.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.shares = {}
@@ -1404,7 +1404,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.shares.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: B = Buy Order, S = Sell Order.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.side_indicator = {}
@@ -1437,7 +1437,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.side_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject. All non-A status codes should be interpreted
 -- as a reject. A = Accepted, O = Out of range, S = Spin already in process.
 
@@ -1472,7 +1472,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.spin_response_status.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Symbol: Stock Symbol right padded with spaces.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.stock_symbol = {}
@@ -1497,7 +1497,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.stock_symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Symbol right padded with spaces.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.symbol_long = {}
@@ -1522,7 +1522,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.symbol_long.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Symbol right padded with spaces.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.symbol_short = {}
@@ -1547,7 +1547,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.symbol_short.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
 -- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.
 
@@ -1586,7 +1586,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.time_offset = {}
@@ -1614,7 +1614,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.time_offset.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: A = Accepting Orders for Queuing (Equities only), H = Halted, Q = Quote-Only, S =
 -- Exchange Specific Suspension, T = Trading.
 
@@ -1651,7 +1651,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.trading_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.unit = {}
@@ -1679,7 +1679,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.unit.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.username = {}
@@ -1704,7 +1704,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.username.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.timestamp = {}
@@ -1778,7 +1778,7 @@ end
 -- Dissect Cboe ByxEquities MulticastDepthOfBook Spin 2.41.66
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement Message: BYX and (effective 04/10/26) EDGX Only. The Retail Price
 -- Improvement message is a Retail Liquidity Indicator (RLI) that includes symbol and side, but not
 -- price and size. An RLI will be disseminated when there is a Retail Price Improving (RPI) order
@@ -1833,7 +1833,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.retail_price_improvement_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: BYX Equities, BZX Equities, and Options Only. Auction Summary messages
 -- are used to disseminate the results of an auction of a Cboe listed security on BZX, the results
 -- of an Opening or Re-Opening of any options series on C1, and for Periodic Auctions on BYX. An
@@ -1895,7 +1895,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.auction_summary_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update Message: BYX and BZX Equities Only. Auction Update messages are used to
 -- disseminate Cboe price and size information during auctions for Cboe listed securities and for
 -- Cboe Market Close (CMC) crosses on BZX, and for Periodic Auctions on BYX. This is the BZX
@@ -1968,7 +1968,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.auction_update_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a security. A Trading Status message will be sent whenever a security's trading status
 -- changes. Trading Status of S is to be implied at system startup for all symbols. Sequenced
@@ -2043,7 +2043,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.trading_status_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
 -- down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit
 -- may be received.
@@ -2087,7 +2087,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.end_of_session_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution on Cboe is broken.
 -- Trade breaks are rare and only affect applications that rely upon Cboe execution-based data.
 -- Applications that simply build a Cboe book can ignore Trade Break messages.
@@ -2135,7 +2135,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.trade_break_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Expanded Message: The expanded version of the Trade message has been made available to
 -- accommodate larger symbol sizes possible through the ISRA plan.
 
@@ -2202,7 +2202,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.trade_expanded_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Short Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers.
 
@@ -2269,7 +2269,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.trade_short_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Long Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers. Trade messages are
 -- necessary to calculate Cboe execution-based data. Trade messages do not alter the book and can be
@@ -2338,7 +2338,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.trade_long_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: The Delete Order message is sent whenever a booked order is cancelled or
 -- leaves the order book. The Order Id refers to the Order Id of the original Add Order message. An
 -- order that is deleted from the book may return to the book later under certain circumstances.
@@ -2388,7 +2388,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.delete_order_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Flags: Modify Flags bit field used in Modify Order messages.
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.modify_flags = {}
@@ -2443,7 +2443,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.modify_flags.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -2502,7 +2502,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.modify_order_short_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Long Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message. Note that Modify
 -- Order messages that appear to be "No Ops" (i.e. they do not appear to modify any relevant fields)
@@ -2563,7 +2563,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.modify_order_long_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Short Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced.
 
@@ -2614,7 +2614,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.reduce_size_short_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Long Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced.
 
@@ -2665,7 +2665,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.reduce_size_long_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed At Price Size Message: Order Executed at Price/Size messages are sent when a
 -- visible order on the Cboe book is executed in whole or in part at a different price than the
 -- limit price on the original Add Order message or the limit order price in the latest Modify Order
@@ -2731,7 +2731,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.order_executed_at_price_size
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed messages are sent when a visible order on the Cboe book is
 -- executed in whole or in part. The execution price equals the limit order price found in the
 -- original Add Order message or the limit order price in the latest Modify Order message
@@ -2788,7 +2788,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.order_executed_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Flags: Add Flags bit field used in Add Order messages. Bit 0 is reserved and set to 1. Bit 3
 -- (AON) is Options only.
 
@@ -2840,7 +2840,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.add_flags.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Expanded Message: The expanded version of the Add Order message has been made available
 -- to accommodate larger symbol sizes possible through the ISRA plan.
 
@@ -2915,7 +2915,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.add_order_expanded_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book. It includes a day-specific Order Id assigned by Cboe to the order.
 
@@ -2982,7 +2982,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.add_order_short_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book. It includes a day-specific Order Id assigned by Cboe to the order.
 
@@ -3049,7 +3049,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.add_order_long_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
 -- Cboe book in the unit specified in the Sequenced Unit Header message. For Equities only, this
 -- message will be sent at startup each day. It would also be distributed in certain recovery events
@@ -3094,7 +3094,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.unit_clear_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
 -- given clock second. If there is no PITCH event for a given clock second, then no Time message is
 -- sent for that second. The Time field is the number of seconds relative to midnight Eastern Time.
@@ -3147,7 +3147,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.time_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Finished Message: The Instrument Definition Finished message is sent to
 -- indicate that all Symbol Mapping and Complex Instrument Definition messages for this unit have
 -- been sent. An Instrument Definition Finished message is only sent if an Instrument Definition
@@ -3169,7 +3169,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.instrument_definition_finish
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Message: The Instrument Definition Response message is sent in
 -- response to a user's Instrument Definition Request message indicating whether a spin will be
 -- sent.
@@ -3221,7 +3221,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.instrument_definition_respon
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Request Message: The Instrument Definition Request message is used by a
 -- user's process to request transmission of this unit's Symbol Mappings and Complex Instrument
 -- Definitions. Included for consistency with the Options Spin Server; not typically used on
@@ -3266,7 +3266,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.instrument_definition_reques
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
 -- spin requested have been sent. A Spin Finished message is only sent if a Spin Request was not
 -- rejected. Upon receipt of a Spin Finished message, any buffered multicast messages should be
@@ -3311,7 +3311,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.spin_finished_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: The Spin Response message is sent in response to a user's Spin Request
 -- message indicating whether a spin will be sent.
 
@@ -3362,7 +3362,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.spin_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: The Spin Request message is used by a user's process to request
 -- transmission of a spin of the unit's order book.
 
@@ -3405,7 +3405,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.spin_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: The Spin Image Available message is sent once per second and
 -- indicates through what sequence number a spin is available.
 
@@ -3448,7 +3448,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.spin_image_available_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
 -- in response to a Login message. The status field is used to reflect an accepted login or the
 -- reason the session was not accepted. If login fails, the connection will be dropped after the
@@ -3493,7 +3493,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.login_response_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is the first message sent to the Spin Server by a user's process
 -- after the connection to the Spin Server is established. Failure to login before sending any other
 -- message type will result in the connection being dropped by the Spin Server. The format of the
@@ -3550,7 +3550,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.login_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.payload = {}
@@ -3681,7 +3681,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message_header = {}
@@ -3727,7 +3727,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message = {}
@@ -3791,7 +3791,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.heartbeat = {}
@@ -3810,7 +3810,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.messages = {}
@@ -3838,7 +3838,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.messages.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.packet_header = {}
@@ -3892,7 +3892,7 @@ cboe_byxequities_multicastdepthofbook_spin_v2_41_66.packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_byxequities_multicastdepthofbook_spin_v2_41_66.packet = {}

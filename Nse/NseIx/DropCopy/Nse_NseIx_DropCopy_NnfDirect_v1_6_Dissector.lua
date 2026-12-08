@@ -492,7 +492,7 @@ end
 -- Nse NseIx DropCopy NnfDirect 1.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Num: Account number or client code
 
 nse_nseix_dropcopy_nnfdirect_v1_6.account_num = {}
@@ -517,7 +517,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.account_num.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Number: Trader account number when the order is entered on behalf of a trader, blank for
 -- a broker's own order
 
@@ -553,7 +553,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.account_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Number 1: Trader account number when the order is entered on behalf of a trader, blank
 -- for a broker's own order
 
@@ -589,7 +589,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.account_number_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Time: Time the activity took place
 
 nse_nseix_dropcopy_nnfdirect_v1_6.activity_time = {}
@@ -626,7 +626,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.activity_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Type: Type of activity being confirmed
 
 nse_nseix_dropcopy_nnfdirect_v1_6.activity_type = {}
@@ -656,7 +656,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.activity_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alpha Char: First two characters of Symbol when the message carries one
 
 nse_nseix_dropcopy_nnfdirect_v1_6.alpha_char = {}
@@ -686,7 +686,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.alpha_char.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type: Book the order belongs to
 
 nse_nseix_dropcopy_nnfdirect_v1_6.book_type = {}
@@ -724,7 +724,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.book_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type 1: Book type, regular lot or special terms
 
 nse_nseix_dropcopy_nnfdirect_v1_6.book_type_1 = {}
@@ -757,7 +757,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.book_type_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Id: Branch number the broker belongs to
 
 nse_nseix_dropcopy_nnfdirect_v1_6.branch_id = {}
@@ -785,7 +785,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.branch_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Id 1: Branch number the broker belongs to
 
 nse_nseix_dropcopy_nnfdirect_v1_6.branch_id_1 = {}
@@ -813,7 +813,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.branch_id_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Id: Trading member Id
 
 nse_nseix_dropcopy_nnfdirect_v1_6.broker_id = {}
@@ -838,7 +838,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.broker_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Id 1: Trading member Id
 
 nse_nseix_dropcopy_nnfdirect_v1_6.broker_id_1 = {}
@@ -863,7 +863,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.broker_id_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell: Whether the order taking part is a buy or a sell
 
 nse_nseix_dropcopy_nnfdirect_v1_6.buy_sell = {}
@@ -896,7 +896,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.buy_sell.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell 1: Whether the first leg is a buy or a sell
 
 nse_nseix_dropcopy_nnfdirect_v1_6.buy_sell_1 = {}
@@ -929,7 +929,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.buy_sell_1.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell 2: Whether the leg is a buy or a sell
 
 nse_nseix_dropcopy_nnfdirect_v1_6.buy_sell_2 = {}
@@ -962,7 +962,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.buy_sell_2.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Whether the order is a buy or a sell
 
 nse_nseix_dropcopy_nnfdirect_v1_6.buy_sell_indicator = {}
@@ -995,7 +995,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.buy_sell_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- C Ord Filler
 
 nse_nseix_dropcopy_nnfdirect_v1_6.c_ord_filler = {}
@@ -1020,7 +1020,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.c_ord_filler.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ca Level: Corporate action level, which should be zero
 
 nse_nseix_dropcopy_nnfdirect_v1_6.ca_level = {}
@@ -1048,7 +1048,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.ca_level.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Checksum: Md5 digest of the plain message data, or the Gcm authentication tag under the new
 -- encryption
 
@@ -1094,7 +1094,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.checksum.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closeout Flag: Set to blank
 
 nse_nseix_dropcopy_nnfdirect_v1_6.closeout_flag = {}
@@ -1137,7 +1137,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.closeout_flag.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Competitor Period: Always zero
 
 nse_nseix_dropcopy_nnfdirect_v1_6.competitor_period = {}
@@ -1165,7 +1165,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.competitor_period.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Competitor Period 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.competitor_period_1 = {}
@@ -1193,7 +1193,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.competitor_period_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counter Party Broker Id: Counter party broker code for a negotiated trade order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.counter_party_broker_id = {}
@@ -1218,7 +1218,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.counter_party_broker_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deleted: The host sends N
 
 nse_nseix_dropcopy_nnfdirect_v1_6.deleted = {}
@@ -1246,7 +1246,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.deleted.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol: Quantity to be disclosed to the market
 
 nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol = {}
@@ -1274,7 +1274,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_1 = {}
@@ -1302,7 +1302,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol 2: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_2 = {}
@@ -1330,7 +1330,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol Remaining: Disclosed volume remaining after the trades
 
 nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_remaining = {}
@@ -1358,7 +1358,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_remaining.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol Remaining 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_remaining_1 = {}
@@ -1386,7 +1386,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_remaining_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol Remaining 2: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_remaining_2 = {}
@@ -1414,7 +1414,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_vol_remaining_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Volume: Quantity to be disclosed to the market
 
 nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_volume = {}
@@ -1442,7 +1442,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_volume.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Volume Remaining: Disclosed volume remaining from the original disclosed volume after
 -- trades
 
@@ -1471,7 +1471,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.disclosed_volume_remaining.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Echo Back: Sixteen character echo back field for members, which should carry the Algo Id issued
 -- by the exchange; blank for a non algo order
 
@@ -1497,7 +1497,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.echo_back.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Alpha 1
 
 nse_nseix_dropcopy_nnfdirect_v1_6.end_alpha_1 = {}
@@ -1522,7 +1522,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.end_alpha_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Date Time: Date and time the order entered the system
 
 nse_nseix_dropcopy_nnfdirect_v1_6.entry_date_time = {}
@@ -1559,7 +1559,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.entry_date_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Date Time 1: Time the order first entered the trading system
 
 nse_nseix_dropcopy_nnfdirect_v1_6.entry_date_time_1 = {}
@@ -1596,7 +1596,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.entry_date_time_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Zero when the request succeeded, otherwise an Error Response follows
 
 nse_nseix_dropcopy_nnfdirect_v1_6.error_code = {}
@@ -2057,7 +2057,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.error_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Expiry date of the contract
 
 nse_nseix_dropcopy_nnfdirect_v1_6.expiry_date = {}
@@ -2094,7 +2094,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.expiry_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifth Reserved 1: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.fifth_reserved_1 = {}
@@ -2122,7 +2122,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.fifth_reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Number: Trade number
 
 nse_nseix_dropcopy_nnfdirect_v1_6.fill_number = {}
@@ -2150,7 +2150,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.fill_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Price: Price at which the order traded, to be divided by 10000 for a contract traded in USD
 -- or by 100 for a contract traded in cents to get the actual price
 
@@ -2179,7 +2179,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.fill_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Qty: Traded volume
 
 nse_nseix_dropcopy_nnfdirect_v1_6.fill_qty = {}
@@ -2207,7 +2207,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.fill_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Volume: Quantity of the contract traded
 
 nse_nseix_dropcopy_nnfdirect_v1_6.fill_volume = {}
@@ -2235,7 +2235,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.fill_volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler
 
 nse_nseix_dropcopy_nnfdirect_v1_6.filler = {}
@@ -2263,7 +2263,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.filler.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Filler
 
 nse_nseix_dropcopy_nnfdirect_v1_6.filler_1 = {}
@@ -2291,7 +2291,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.filler_1.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1 To 16: Sixteen one bit fillers, Filler1 to Filler16, reserved for future use
 
 nse_nseix_dropcopy_nnfdirect_v1_6.filler_1_to_16 = {}
@@ -2319,7 +2319,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.filler_1_to_16.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 17: Reserved for future use
 
 nse_nseix_dropcopy_nnfdirect_v1_6.filler_17 = {}
@@ -2347,7 +2347,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.filler_17.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 18: Reserved for future use
 
 nse_nseix_dropcopy_nnfdirect_v1_6.filler_18 = {}
@@ -2375,7 +2375,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.filler_18.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 9: Filler
 
 nse_nseix_dropcopy_nnfdirect_v1_6.filler_9 = {}
@@ -2403,7 +2403,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.filler_9.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Options 1: Filler
 
 nse_nseix_dropcopy_nnfdirect_v1_6.filler_options_1 = {}
@@ -2431,7 +2431,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.filler_options_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Y: Filler
 
 nse_nseix_dropcopy_nnfdirect_v1_6.filler_y = {}
@@ -2459,7 +2459,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.filler_y.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fillerx 1: Filler
 
 nse_nseix_dropcopy_nnfdirect_v1_6.fillerx_1 = {}
@@ -2487,7 +2487,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.fillerx_1.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fillerx 2: Filler
 
 nse_nseix_dropcopy_nnfdirect_v1_6.fillerx_2 = {}
@@ -2515,7 +2515,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.fillerx_2.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fillery 1: Filler
 
 nse_nseix_dropcopy_nnfdirect_v1_6.fillery_1 = {}
@@ -2543,7 +2543,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.fillery_1.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 1: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.fourth_reserved_1 = {}
@@ -2571,7 +2571,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.fourth_reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up Trade: Whether the trade is a give up
 
 nse_nseix_dropcopy_nnfdirect_v1_6.give_up_trade = {}
@@ -2599,7 +2599,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.give_up_trade.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Giveup Flag: Give up flag, A when the give up is approved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.giveup_flag = {}
@@ -2627,7 +2627,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.giveup_flag.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Giveup Flag 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.giveup_flag_1 = {}
@@ -2655,7 +2655,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.giveup_flag_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Giveup Flag 2: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.giveup_flag_2 = {}
@@ -2683,7 +2683,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.giveup_flag_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Good Till Date: Date until which the GTD order is retained in the system
 
 nse_nseix_dropcopy_nnfdirect_v1_6.good_till_date = {}
@@ -2720,7 +2720,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.good_till_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Good Till Date 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.good_till_date_1 = {}
@@ -2757,7 +2757,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.good_till_date_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gtd: Number of days for a GTD order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.gtd = {}
@@ -2785,7 +2785,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.gtd.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Timestamp: Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the
 -- transaction codes listed in the appendix
 
@@ -2814,7 +2814,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.header_timestamp.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initiated By Control: Y or N, whether the approval was initiated by Control; the host sends N
 
 nse_nseix_dropcopy_nnfdirect_v1_6.initiated_by_control = {}
@@ -2847,7 +2847,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.initiated_by_control.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name: Instrument name of the contract
 
 nse_nseix_dropcopy_nnfdirect_v1_6.instrument_name = {}
@@ -2872,7 +2872,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.instrument_name.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Activity Reference: Unique value for the activity, currently in nanoseconds
 
 nse_nseix_dropcopy_nnfdirect_v1_6.last_activity_reference = {}
@@ -2900,7 +2900,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.last_activity_reference.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Modified: Entry date time on an order entry, then the time the order was last modified, in
 -- seconds from midnight 1 January 1980
 
@@ -2938,7 +2938,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.last_modified.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Modified 1: Time the order was last modified, in seconds from midnight 1 January 1980
 
 nse_nseix_dropcopy_nnfdirect_v1_6.last_modified_1 = {}
@@ -2975,7 +2975,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.last_modified_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Modified Date Time: Time of the last activity on the order, which could be order entry,
 -- order modification or the last trade, in seconds from midnight 1 January 1980
 
@@ -3013,7 +3013,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.last_modified_date_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Log Time: Time the message was generated by the trading system
 
 nse_nseix_dropcopy_nnfdirect_v1_6.log_time = {}
@@ -3057,7 +3057,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.log_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message including the message header, twenty two less than Packet
 -- Length
 
@@ -3086,7 +3086,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Fill Aon 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.min_fill_aon_1 = {}
@@ -3114,7 +3114,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.min_fill_aon_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Fill Aon 2: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.min_fill_aon_2 = {}
@@ -3142,7 +3142,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.min_fill_aon_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Fill Aon Volume: Minimum fill quantity when the minimum fill attribute is set for the
 -- order
 
@@ -3171,7 +3171,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.minimum_fill_aon_volume.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Replay: Set to zero
 
 nse_nseix_dropcopy_nnfdirect_v1_6.mkt_replay = {}
@@ -3199,7 +3199,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.mkt_replay.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mod Cxl By 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.mod_cxl_by_1 = {}
@@ -3227,7 +3227,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.mod_cxl_by_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modified Cancelled By: Who modified or cancelled the order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.modified_cancelled_by = {}
@@ -3261,7 +3261,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.modified_cancelled_by.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Volume: Always zero for a trade confirmation; the modified trade quantity on a trade
 -- modification approval
 
@@ -3290,7 +3290,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.new_volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nnf Field: Fifteen digit unique identifier
 
 nse_nseix_dropcopy_nnfdirect_v1_6.nnf_field = {}
@@ -3318,7 +3318,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nnf_field.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Account Number: Previous account number
 
 nse_nseix_dropcopy_nnfdirect_v1_6.old_account_number = {}
@@ -3343,7 +3343,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.old_account_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Open Close: Previous open or close indicator, the same as Open Close for a trade confirmation
 
 nse_nseix_dropcopy_nnfdirect_v1_6.old_open_close = {}
@@ -3371,7 +3371,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.old_open_close.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Participant: Old participant name when an order modification changes the participant
 
 nse_nseix_dropcopy_nnfdirect_v1_6.old_participant = {}
@@ -3396,7 +3396,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.old_participant.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Op Broker Id: Trading member Id of the counter party taking part in the trade
 
 nse_nseix_dropcopy_nnfdirect_v1_6.op_broker_id = {}
@@ -3421,7 +3421,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.op_broker_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Op Broker Id 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.op_broker_id_1 = {}
@@ -3446,7 +3446,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.op_broker_id_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Op Broker Id 2: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.op_broker_id_2 = {}
@@ -3471,7 +3471,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.op_broker_id_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Op Order Number: Order number of the counter order taking part in the trade
 
 nse_nseix_dropcopy_nnfdirect_v1_6.op_order_number = {}
@@ -3499,7 +3499,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.op_order_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Whether the trade opens or closes a position
 
 nse_nseix_dropcopy_nnfdirect_v1_6.open_close = {}
@@ -3532,7 +3532,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.open_close.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close 1: Open or close order indicator
 
 nse_nseix_dropcopy_nnfdirect_v1_6.open_close_1 = {}
@@ -3565,7 +3565,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.open_close_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close 2: Open or close order indicator
 
 nse_nseix_dropcopy_nnfdirect_v1_6.open_close_2 = {}
@@ -3598,7 +3598,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.open_close_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Option type identifier
 
 nse_nseix_dropcopy_nnfdirect_v1_6.option_type = {}
@@ -3629,7 +3629,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.option_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Order number of the approved individual order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.order_number = {}
@@ -3657,7 +3657,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number 1: Order number assigned to the order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.order_number_1 = {}
@@ -3685,7 +3685,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_number_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Sequence Number: Time the last message was received by the user, taken from Time Stamp1 of
 -- the last order confirmation's Message Header; zero to retrieve from the beginning of the trading
 -- day
@@ -3715,7 +3715,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Trade Sequence Number: Time the last message was received by the user, taken from Time
 -- Stamp1 of the last order or trade confirmation's Message Header; zero to retrieve from the
 -- beginning of the trading day
@@ -3745,7 +3745,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_trade_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Set to blank
 
 nse_nseix_dropcopy_nnfdirect_v1_6.order_type = {}
@@ -3773,7 +3773,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type 1: Set to blank
 
 nse_nseix_dropcopy_nnfdirect_v1_6.order_type_1 = {}
@@ -3801,7 +3801,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_type_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type 2: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.order_type_2 = {}
@@ -3829,7 +3829,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_type_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Vol: Original traded volume
 
 nse_nseix_dropcopy_nnfdirect_v1_6.original_vol = {}
@@ -3857,7 +3857,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.original_vol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the entire packet including this field, capped at 1024 bytes
 
 nse_nseix_dropcopy_nnfdirect_v1_6.packet_length = {}
@@ -3885,7 +3885,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.packet_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: Starts at 1 on a fresh connection and is incremented for every packet, in
 -- sequential order
 
@@ -3914,7 +3914,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.packet_sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Participant name, the same as Old Participant for a trade confirmation
 
 nse_nseix_dropcopy_nnfdirect_v1_6.participant = {}
@@ -3939,7 +3939,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.participant.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Type: Not applicable for regular lot orders
 
 nse_nseix_dropcopy_nnfdirect_v1_6.participant_type = {}
@@ -3967,7 +3967,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.participant_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Type 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.participant_type_1 = {}
@@ -3995,7 +3995,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.participant_type_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password entered by the user; alphabet, numbers and special characters are allowed
 
 nse_nseix_dropcopy_nnfdirect_v1_6.password = {}
@@ -4020,7 +4020,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.password.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price
 
 nse_nseix_dropcopy_nnfdirect_v1_6.price = {}
@@ -4048,7 +4048,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Not used for a spread order; the order price for a two or three leg order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.price_1 = {}
@@ -4076,7 +4076,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.price_1.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.price_2 = {}
@@ -4104,7 +4104,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.price_2.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Diff: Difference between the prices at which leg two and leg one should trade, a multiple
 -- of the tick size within the price range, multiplied by 10000 for a contract traded in USD or by
 -- 100 for a contract traded in cents; spread orders only
@@ -4134,7 +4134,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.price_diff.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Client 1: Whether the order is entered on behalf of a client or is the broker's own
 
 nse_nseix_dropcopy_nnfdirect_v1_6.pro_client_1 = {}
@@ -4167,7 +4167,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.pro_client_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Client Indicator: Whether the order is entered on behalf of a client or is the broker's own
 
 nse_nseix_dropcopy_nnfdirect_v1_6.pro_client_indicator = {}
@@ -4200,7 +4200,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.pro_client_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Reason code for the give up packet
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reason_code = {}
@@ -4246,7 +4246,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reason_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reason_code_1 = {}
@@ -4274,7 +4274,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reason_code_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reference = {}
@@ -4299,7 +4299,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reference.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registration Checksum: Md5 digest of the registration's message data, which is never encrypted
 
 nse_nseix_dropcopy_nnfdirect_v1_6.registration_checksum = {}
@@ -4344,7 +4344,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.registration_checksum.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Vol: Volume remaining after the trades
 
 nse_nseix_dropcopy_nnfdirect_v1_6.remaining_vol = {}
@@ -4372,7 +4372,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.remaining_vol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reserved_1 = {}
@@ -4400,7 +4400,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reserved_1.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reserved_10 = {}
@@ -4428,7 +4428,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reserved_10.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 119: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reserved_119 = {}
@@ -4456,7 +4456,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reserved_119.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reserved_2 = {}
@@ -4484,7 +4484,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reserved_2.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 30: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reserved_30 = {}
@@ -4512,7 +4512,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reserved_30.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reserved_4 = {}
@@ -4540,7 +4540,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reserved_4.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 52: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reserved_52 = {}
@@ -4568,7 +4568,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reserved_52.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 60: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reserved_60 = {}
@@ -4596,7 +4596,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reserved_60.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.reserved_8 = {}
@@ -4624,7 +4624,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.reserved_8.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Order Number: Order number of the trader's order taking part in the trade
 
 nse_nseix_dropcopy_nnfdirect_v1_6.response_order_number = {}
@@ -4652,7 +4652,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.response_order_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.second_reserved_1 = {}
@@ -4680,7 +4680,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.second_reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Time the last message was received by the user, taken from Time Stamp1 of the
 -- last trade confirmation's Message Header; zero to retrieve from the beginning of the trading day
 
@@ -4709,7 +4709,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Period: Number of days in a settlement cycle, currently 10
 
 nse_nseix_dropcopy_nnfdirect_v1_6.settlement_period = {}
@@ -4737,7 +4737,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.settlement_period.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Period 1: Number of days in a settlement cycle, currently 10
 
 nse_nseix_dropcopy_nnfdirect_v1_6.settlement_period_1 = {}
@@ -4765,7 +4765,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.settlement_period_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlor: Id of the participant responsible for settling the trades through the custodians
 
 nse_nseix_dropcopy_nnfdirect_v1_6.settlor = {}
@@ -4790,7 +4790,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.settlor.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlor 1: Id of the participant responsible for settling the trades through the custodians,
 -- blank for a broker's own order
 
@@ -4826,7 +4826,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.settlor_1.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Solicitor Period: Always zero
 
 nse_nseix_dropcopy_nnfdirect_v1_6.solicitor_period = {}
@@ -4854,7 +4854,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.solicitor_period.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Solicitor Period 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.solicitor_period_1 = {}
@@ -4882,7 +4882,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.solicitor_period_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Entry Time: Time the order entered the system, stamped at the host end
 
 nse_nseix_dropcopy_nnfdirect_v1_6.spread_entry_time = {}
@@ -4910,7 +4910,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.spread_entry_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Alpha 1
 
 nse_nseix_dropcopy_nnfdirect_v1_6.start_alpha_1 = {}
@@ -4935,7 +4935,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.start_alpha_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Valid strike for an options contract, and -1 for a futures contract
 
 nse_nseix_dropcopy_nnfdirect_v1_6.strike_price = {}
@@ -4968,7 +4968,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.strike_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Contract name
 
 nse_nseix_dropcopy_nnfdirect_v1_6.symbol = {}
@@ -4993,7 +4993,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 1: Reserved
 
 nse_nseix_dropcopy_nnfdirect_v1_6.third_reserved_1 = {}
@@ -5021,7 +5021,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.third_reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp 1: Time the message arrived at the trading system host, in jiffies; zero when sent to
 -- the host
 
@@ -5075,7 +5075,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp 2: Stream number the packet comes from; zero when sent to the host
 
 nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_2 = {}
@@ -5111,7 +5111,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Token number of the contract
 
 nse_nseix_dropcopy_nnfdirect_v1_6.token = {}
@@ -5139,7 +5139,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.token.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token 1: Token number of the first leg's contract, or -1 when only the contract descriptor is
 -- validated
 
@@ -5168,7 +5168,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.token_1.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token 2: Token number of the leg's contract, or -1 when only the contract descriptor is
 -- validated; not the same as Token1
 
@@ -5197,7 +5197,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.token_2.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token No: Token number of the contract, or -1 when only the contract descriptor is validated
 
 nse_nseix_dropcopy_nnfdirect_v1_6.token_no = {}
@@ -5225,7 +5225,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.token_no.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Vol Remaining 1: Total quantity remaining from the original quantity after trades
 
 nse_nseix_dropcopy_nnfdirect_v1_6.total_vol_remaining_1 = {}
@@ -5253,7 +5253,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.total_vol_remaining_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Vol Remaining 2: Total quantity remaining from the original quantity after trades
 
 nse_nseix_dropcopy_nnfdirect_v1_6.total_vol_remaining_2 = {}
@@ -5281,7 +5281,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.total_vol_remaining_2.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Remaining: Total quantity remaining from the original quantity after trades
 
 nse_nseix_dropcopy_nnfdirect_v1_6.total_volume_remaining = {}
@@ -5309,7 +5309,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.total_volume_remaining.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Book Type: Book the order belongs to
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trade_book_type = {}
@@ -5337,7 +5337,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trade_book_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: User Id of the user
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trader_id = {}
@@ -5365,7 +5365,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trader_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id 1: User Id
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trader_id_1 = {}
@@ -5393,7 +5393,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trader_id_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Num: Trader or user Id
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trader_num = {}
@@ -5421,7 +5421,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trader_num.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Code: Type of message sent or received
 
 nse_nseix_dropcopy_nnfdirect_v1_6.transaction_code = {}
@@ -5503,7 +5503,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.transaction_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price: Trigger price, applicable only for a stop loss order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trigger_price = {}
@@ -5531,7 +5531,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trigger_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trigger_price_1 = {}
@@ -5559,7 +5559,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trigger_price_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price 2: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trigger_price_2 = {}
@@ -5587,7 +5587,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trigger_price_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: User Id of the user
 
 nse_nseix_dropcopy_nnfdirect_v1_6.user_id = {}
@@ -5615,7 +5615,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.user_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vol Filled Today: Quantity traded today
 
 nse_nseix_dropcopy_nnfdirect_v1_6.vol_filled_today = {}
@@ -5643,7 +5643,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.vol_filled_today.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Order quantity
 
 nse_nseix_dropcopy_nnfdirect_v1_6.volume = {}
@@ -5671,7 +5671,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.volume.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume 1: Quantity of the order, in multiples of the regular lot
 
 nse_nseix_dropcopy_nnfdirect_v1_6.volume_1 = {}
@@ -5699,7 +5699,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.volume_1.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume 2: Quantity of the leg, in multiples of the regular lot
 
 nse_nseix_dropcopy_nnfdirect_v1_6.volume_2 = {}
@@ -5727,7 +5727,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.volume_2.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Filled Today: Total quantity traded in the day
 
 nse_nseix_dropcopy_nnfdirect_v1_6.volume_filled_today = {}
@@ -5755,7 +5755,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.volume_filled_today.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Filled Today 1: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.volume_filled_today_1 = {}
@@ -5783,7 +5783,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.volume_filled_today_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Filled Today 2: Not used
 
 nse_nseix_dropcopy_nnfdirect_v1_6.volume_filled_today_2 = {}
@@ -5816,7 +5816,7 @@ end
 -- Dissect Nse NseIx DropCopy NnfDirect 1.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Order Flags: Further attributes of the order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.additional_order_flags = {}
@@ -5887,7 +5887,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.additional_order_flags.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Order Flags: Attributes of the order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.st_order_flags = {}
@@ -6037,7 +6037,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.st_order_flags.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Desc: CONTRACT_DESC
 
 nse_nseix_dropcopy_nnfdirect_v1_6.contract_desc = {}
@@ -6099,7 +6099,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.contract_desc.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ms Spd Leg Info Leg 3: MS_SPD_LEG_INFO Leg 3
 
 nse_nseix_dropcopy_nnfdirect_v1_6.ms_spd_leg_info_leg_3 = {}
@@ -6221,7 +6221,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.ms_spd_leg_info_leg_3.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ms Spd Leg Info Leg 2: MS_SPD_LEG_INFO Leg 2
 
 nse_nseix_dropcopy_nnfdirect_v1_6.ms_spd_leg_info_leg_2 = {}
@@ -6343,7 +6343,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.ms_spd_leg_info_leg_2.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Thrl Order Cxl Confirmation Message: Confirms the cancellation of a three leg order; Last
 -- Modified is the cancellation time, the same as Log Time
 
@@ -6630,7 +6630,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.thrl_order_cxl_confirmation_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Twol Order Cxl Confirmation Message: Confirms the cancellation of a two leg order; Last Modified
 -- is the cancellation time, the same as Log Time
 
@@ -6917,7 +6917,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.twol_order_cxl_confirmation_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Thrl Net Order Error Message: Rejects a three leg order, the error number in the Error Code of
 -- the header
 
@@ -7204,7 +7204,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.thrl_net_order_error_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Twol Net Order Error Message: Rejects a two leg order, the error number in the Error Code of the
 -- header
 
@@ -7491,7 +7491,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.twol_net_order_error_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Thrl Order Error Message: Rejects a three leg order, the error number in the Error Code of the
 -- header
 
@@ -7778,7 +7778,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.thrl_order_error_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Twol Order Error Message: Rejects a two leg order, the error number in the Error Code of the
 -- header
 
@@ -8065,7 +8065,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.twol_order_error_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Thrl Order Confirmation Message: Confirms a three leg order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.thrl_order_confirmation_message = {}
@@ -8351,7 +8351,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.thrl_order_confirmation_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Twol Order Confirmation Message: Confirms a two leg order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.twol_order_confirmation_message = {}
@@ -8637,7 +8637,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.twol_order_confirmation_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Batch Spread Order Cancel Message: Spread batch order cancellation; Last Modified is the
 -- cancellation time, the same as Log Time
 
@@ -8924,7 +8924,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.batch_spread_order_cancel_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Cxl Reject Message: Rejects a spread order cancellation, the reason given by the Error
 -- Code in the header
 
@@ -9211,7 +9211,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.spread_cxl_reject_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Mod Reject Message: Rejects a spread order modification, the reason given by the Error
 -- Code in the header
 
@@ -9498,7 +9498,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.spread_mod_reject_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Mod Confirmation Message: Confirms a spread order modification; Last Modified is the
 -- modification time
 
@@ -9785,7 +9785,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.spread_mod_confirmation_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Cxl Confirmation Message: Confirms the cancellation of a spread order; Last Modified is
 -- the cancellation time, the same as Log Time
 
@@ -10072,7 +10072,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.spread_cxl_confirmation_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sp Net Order Error Message: Rejects a spread order, in the MS_SPD_OE_REQUEST structure
 
 nse_nseix_dropcopy_nnfdirect_v1_6.sp_net_order_error_message = {}
@@ -10358,7 +10358,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.sp_net_order_error_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sp Order Error Message: Rejects a spread order, the error number in the Error Code of the header
 
 nse_nseix_dropcopy_nnfdirect_v1_6.sp_order_error_message = {}
@@ -10644,7 +10644,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.sp_order_error_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Confirmation Message: Confirms a spread order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.spread_order_confirmation_message = {}
@@ -10930,7 +10930,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.spread_order_confirmation_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Cxl Reject Message: Rejects an NLT order cancellation, the reason given by the Error Code in
 -- the header
 
@@ -11189,7 +11189,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_cxl_reject_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Mod Reject Message: Rejects an NLT order modification, the reason given by the Error Code in
 -- the header
 
@@ -11448,7 +11448,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_mod_reject_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Cxl Confirmation Message: Confirms an NLT order cancellation; Last Modified is the
 -- cancellation time, the same as Log Time
 
@@ -11707,7 +11707,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_cxl_confirmation_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Mod Confirmation Message: Confirms an NLT order modification; Entry Date Time carries the
 -- user modified order time
 
@@ -11966,7 +11966,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_mod_confirmation_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Confirmation Message: Confirms an NLT order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.nlt_confirmation_message = {}
@@ -12224,7 +12224,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_confirmation_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Order Error Message: Rejects an order because of an error, the error number in the Error Code
 -- of the header
 
@@ -12483,7 +12483,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.net_order_error_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Batch Order Cancel Message: Batch order cancellation; Last Modified is the cancellation time, the
 -- same as Log Time
 
@@ -12742,7 +12742,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.batch_order_cancel_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Error Message: Rejects an order because of an error, the error number in the Error Code of
 -- the header; also the kill switch error response
 
@@ -13001,7 +13001,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_error_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze To Control Message: The order has gone for a freeze
 
 nse_nseix_dropcopy_nnfdirect_v1_6.freeze_to_control_message = {}
@@ -13259,7 +13259,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.freeze_to_control_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Confirmation Message: Confirms an order cancellation, unsolicited when NSE IFSC
 -- Control cancels the order, and also sent for the partial cancellation of an IOC order; Last
 -- Modified is the cancellation time, the same as Log Time
@@ -13519,7 +13519,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_cancel_confirmation_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mod Confirmation Message: Confirms an order modification; Entry Date Time carries the user
 -- modified order time
 
@@ -13778,7 +13778,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_mod_confirmation_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Confirmation Message: Confirms an order
 
 nse_nseix_dropcopy_nnfdirect_v1_6.order_confirmation_message = {}
@@ -14036,7 +14036,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_confirmation_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message: Rejects an order cancellation, the reason given by the Error Code in
 -- the header
 
@@ -14295,7 +14295,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_cancel_reject_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Out Message: Order cancellation, in the Order Confirmation structure
 
 nse_nseix_dropcopy_nnfdirect_v1_6.order_cancel_out_message = {}
@@ -14553,7 +14553,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_cancel_out_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mod Reject Message: Rejects an order modification, the reason given by the Error Code in
 -- the header
 
@@ -14812,7 +14812,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_mod_reject_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mod Out Message: Order modification, in the Order Confirmation structure
 
 nse_nseix_dropcopy_nnfdirect_v1_6.order_mod_out_message = {}
@@ -15070,7 +15070,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.order_mod_out_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Out Message: Order entry, in the Order Confirmation structure
 
 nse_nseix_dropcopy_nnfdirect_v1_6.board_lot_out_message = {}
@@ -15328,7 +15328,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.board_lot_out_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Giveup Rej Confirm Tm Message: Rejects a give up
 
 nse_nseix_dropcopy_nnfdirect_v1_6.giveup_rej_confirm_tm_message = {}
@@ -15470,7 +15470,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.giveup_rej_confirm_tm_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Giveup App Confirm Tm Message: Approves a give up
 
 nse_nseix_dropcopy_nnfdirect_v1_6.giveup_app_confirm_tm_message = {}
@@ -15612,7 +15612,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.giveup_app_confirm_tm_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Trd Cxl Reject Message: Rejects an NLT trade cancellation, in the Trade Confirmation
 -- structure
 
@@ -15835,7 +15835,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_trd_cxl_reject_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Trd Cxl Confirmation Message: Confirms an NLT trade cancellation, in the Trade Confirmation
 -- structure
 
@@ -16058,7 +16058,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_trd_cxl_confirmation_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Trd Mod Reject Message: Rejects an NLT trade modification, in the Trade Confirmation
 -- structure
 
@@ -16281,7 +16281,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_trd_mod_reject_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Trd Mod Confirmation Message: Confirms an NLT trade modification, in the Trade Confirmation
 -- structure
 
@@ -16504,7 +16504,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_trd_mod_confirmation_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nlt Trade Confirmation Message: Confirms an NLT trade, in the Trade Confirmation structure
 
 nse_nseix_dropcopy_nnfdirect_v1_6.nlt_trade_confirmation_message = {}
@@ -16726,7 +16726,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.nlt_trade_confirmation_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Reject Message: Rejection of a trade cancellation by NSE IFSC Control
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trade_cancel_reject_message = {}
@@ -16948,7 +16948,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trade_cancel_reject_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Confirm Message: Approval of a trade cancellation by NSE IFSC Control; Log Time
 -- holds the activity time, the latest modified time
 
@@ -17171,7 +17171,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trade_cancel_confirm_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Modify Reject Message: Rejection of a trade modification by NSE IFSC Control
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trade_modify_reject_message = {}
@@ -17393,7 +17393,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trade_modify_reject_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Modify Confirm Message: Confirms a trade modification and carries the new trade data; Log
 -- Time holds the activity time, the latest modified time
 
@@ -17616,7 +17616,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trade_modify_confirm_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Confirmation Message: Confirms a trade
 
 nse_nseix_dropcopy_nnfdirect_v1_6.trade_confirmation_message = {}
@@ -17838,7 +17838,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.trade_confirmation_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign On Out Message: Confirms the logon. Alpha Char carries the number of streams the drop copy
 -- feed is sent from, one download request being needed per stream. On an error the same transaction
 -- code carries the Error Response layout instead, distinguished only by a non zero Error Code
@@ -17914,7 +17914,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.sign_on_out_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Payload: Branch
 
 nse_nseix_dropcopy_nnfdirect_v1_6.server_message_payload = {}
@@ -17979,7 +17979,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.server_message_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: MESSAGE_HEADER
 
 nse_nseix_dropcopy_nnfdirect_v1_6.message_header = {}
@@ -18053,7 +18053,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Data: The message data the exchange sends, a Message Header first, as every
 -- interactive message has; on an encrypting connection, what is encrypted
 
@@ -18112,7 +18112,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.server_message_data.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Session Packet: Every packet the exchange sends after its registration response
 
 nse_nseix_dropcopy_nnfdirect_v1_6.server_session_packet = {}
@@ -18164,7 +18164,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.server_session_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Registration Packet: Secure Box Registration Response, the exchange's first packet on the
 -- connection, never encrypted
 
@@ -18228,7 +18228,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.server_registration_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Body: Branch
 
 nse_nseix_dropcopy_nnfdirect_v1_6.server_packet_body = {}
@@ -18250,7 +18250,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.server_packet_body.dissect = function(buffer, 
   return nse_nseix_dropcopy_nnfdirect_v1_6.server_session_packet.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Packet Length and Sequence number, the first six bytes of the direct interface's
 -- twenty two byte packet header; its last sixteen open each packet body branch
 
@@ -18297,7 +18297,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Direct Packet: One framed interactive message sent by the exchange
 
 nse_nseix_dropcopy_nnfdirect_v1_6.server_direct_packet = {}
@@ -18375,7 +18375,7 @@ local server_direct_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Nnf direct interface Tcp block of one or more packets sent by the exchange
 
 nse_nseix_dropcopy_nnfdirect_v1_6.server_packet = {}
@@ -18421,7 +18421,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.server_packet.dissect = function(buffer, packe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Ord Trd Request Message: Requests the order and trade download for one stream, named in the
 -- first byte of Alpha Char, from the time given in Sequence Number; orders are sent first, then
 -- trades, then live messages
@@ -18465,7 +18465,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.dc_ord_trd_request_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Order Request Message: Requests the order download for one stream, named in the first byte of
 -- Alpha Char, from the time given in Sequence Number; only order messages are sent
 
@@ -18508,7 +18508,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.dc_order_request_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Download Request Message: Requests the trade download for one stream, named in the first byte
 -- of Alpha Char, from the time given in Sequence Number; only trade messages are sent
 
@@ -18551,7 +18551,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.dc_download_request_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Keeps the connection alive during periods of inactivity
 
 nse_nseix_dropcopy_nnfdirect_v1_6.heartbeat_message = {}
@@ -18570,7 +18570,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.heartbeat_message.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Signon In Message: Logs the user on to the drop copy feed
 
 nse_nseix_dropcopy_nnfdirect_v1_6.signon_in_message = {}
@@ -18644,7 +18644,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.signon_in_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Payload: Branch
 
 nse_nseix_dropcopy_nnfdirect_v1_6.client_message_payload = {}
@@ -18668,7 +18668,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.client_message_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Data: The message data the firm sends, a Message Header first, as every
 -- interactive message has; on an encrypting connection, what is encrypted
 
@@ -18727,7 +18727,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.client_message_data.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Session Packet: Every packet the firm sends after its registration
 
 nse_nseix_dropcopy_nnfdirect_v1_6.client_session_packet = {}
@@ -18779,7 +18779,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.client_session_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Registration Packet: Secure Box Registration Request, the firm's first packet on the
 -- connection, never encrypted
 
@@ -18843,7 +18843,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.client_registration_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Body: Branch
 
 nse_nseix_dropcopy_nnfdirect_v1_6.client_packet_body = {}
@@ -18865,7 +18865,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.client_packet_body.dissect = function(buffer, 
   return nse_nseix_dropcopy_nnfdirect_v1_6.client_session_packet.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Direct Packet: One framed interactive message sent by the firm
 
 nse_nseix_dropcopy_nnfdirect_v1_6.client_direct_packet = {}
@@ -18943,7 +18943,7 @@ local client_direct_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Nnf direct interface Tcp block of one or more packets sent by the firm
 
 nse_nseix_dropcopy_nnfdirect_v1_6.client_packet = {}

@@ -295,7 +295,7 @@ end
 -- Nasdaq NordicEquities RiskControl Prm 1.00.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -336,7 +336,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.accepted_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.accepted_session = {}
@@ -361,7 +361,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.accepted_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block And Cancel: Block, unblock or cancel open orders of this PRM Account, previous value kept
 -- if ?
 
@@ -397,7 +397,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.block_and_cancel.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blow Through Protection: Enable blow through protection, previous value kept if ?
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection = {}
@@ -431,7 +431,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type = {}
@@ -467,7 +467,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency in which the settings apply
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.currency = {}
@@ -492,7 +492,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.currency.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.debug_text = {}
@@ -513,7 +513,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.debug_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- In Auction Fat Finger Protection: Enable fat finger protection, previous value kept if ?
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection = {}
@@ -547,7 +547,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- In Auction Market Order Prevention: Enable market order prevention, previous value kept if ?
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention = {}
@@ -581,7 +581,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- In Auction Market Order Protection: Enable market order protection, previous value kept if ?
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection = {}
@@ -615,7 +615,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Time
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time = {}
@@ -643,7 +643,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment: Market Segment to be restricted
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment = {}
@@ -671,7 +671,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Quantity: Maximum number of shares allowed on a per order basis, previous value kept if -1
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity = {}
@@ -699,7 +699,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Quantity Auction: Maximum number of shares allowed on a per order basis specific to auctions,
 -- previous value kept if -1
 
@@ -728,7 +728,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity_auction.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Value: Maximum order value (price * quantity) allowed on a per order basis, previous value
 -- kept if -1
 
@@ -763,7 +763,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Value Auction: Maximum order value (price * quantity) allowed on a per order basis specific
 -- to auctions, previous value kept if -1
 
@@ -798,7 +798,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Order Buy Value: Open orders buy value, previous value kept if -1
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value = {}
@@ -832,7 +832,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Order Net Value: Open orders net value, previous value kept if -1
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value = {}
@@ -866,7 +866,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Order Sell Value: Open orders sell value, previous value kept if -1
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value = {}
@@ -900,7 +900,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book: Order Book to be restricted
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book = {}
@@ -928,7 +928,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orders Buy Value
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value = {}
@@ -956,7 +956,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orders Sell Value
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value = {}
@@ -984,7 +984,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orders Total Value
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value = {}
@@ -1012,7 +1012,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length = {}
@@ -1040,7 +1040,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.password = {}
@@ -1065,7 +1065,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.password.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prm Account: PRM Account in which the settings apply
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.prm_account = {}
@@ -1090,7 +1090,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.prm_account.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: The reason the PRM change request was rejected
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason = {}
@@ -1125,7 +1125,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject All Flag: Reject all orders, previous value kept if ?
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag = {}
@@ -1159,7 +1159,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code = {}
@@ -1192,7 +1192,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repeated Order Generation: Maximum allowed number of consecutive identical orders, previous value
 -- kept if -1
 
@@ -1221,7 +1221,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.repeated_order_generation.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1262,7 +1262,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.requested_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1288,7 +1288,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.requested_session.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Total Value
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value = {}
@@ -1316,7 +1316,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type = {}
@@ -1357,7 +1357,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type = {}
@@ -1394,7 +1394,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State: Describes whether the restriction is currently active, previous value kept if ?
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state = {}
@@ -1428,7 +1428,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds past midnight in UTC
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp = {}
@@ -1480,7 +1480,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Risk Value: Total risk value (open orders plus trades), previous value kept if -1
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value = {}
@@ -1514,7 +1514,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Buy Value: Trades buy value, previous value kept if -1
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value = {}
@@ -1548,7 +1548,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Net Value: Trades net value, previous value kept if -1
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value = {}
@@ -1582,7 +1582,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Sell Value: Trades sell value, previous value kept if -1
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value = {}
@@ -1616,7 +1616,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Buy Value
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value = {}
@@ -1644,7 +1644,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Sell Value
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value = {}
@@ -1672,7 +1672,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Total Value
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value = {}
@@ -1700,7 +1700,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Restrict Symbol On Repeated Order Generation: Restrict symbol when order repetition limit
 -- is breached, previous value kept if ?
 
@@ -1735,7 +1735,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trigger_restrict_symbol_on_repeate
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type = {}
@@ -1772,7 +1772,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused: Field reserved for future use
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused = {}
@@ -1800,7 +1800,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Ref Num: A unique sequential number starting from 1 at start of day
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num = {}
@@ -1828,7 +1828,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.username = {}
@@ -1858,7 +1858,7 @@ end
 -- Dissect Nasdaq NordicEquities RiskControl Prm 1.00.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1878,7 +1878,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.end_of_session.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1898,7 +1898,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Values Message: Indicates the current Accumulated Values for a PRM Account and
 -- Currency, sent after order or trade updates
 
@@ -1977,7 +1977,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.accumulated_values_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Rate Breach Message: Indicates that a PRM Account's rate limit has been breached
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.account_rate_breach_message = {}
@@ -2027,7 +2027,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.account_rate_breach_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Api Port Rate Breach Message: Indicates that the port's rate limit has been breached
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.api_port_rate_breach_message = {}
@@ -2069,7 +2069,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.api_port_rate_breach_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Indicates that an inbound message has been rejected
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_message = {}
@@ -2115,7 +2115,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Currency Setting Response Message: Indicates that the settings for a given PRM Account's
 -- currency have been updated
 
@@ -2174,7 +2174,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.account_currency_setting_response_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Settings Response Message: Indicates that the Limit settings for a given PRM Account and
 -- Currency have been updated
 
@@ -2273,7 +2273,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.limit_settings_response_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Restriction Response Message: Indicates that a Market Segment has been restricted
 -- or non-restricted for a given PRM Account
 
@@ -2332,7 +2332,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment_restriction_respons
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Restriction Response Message: Indicates that an Order Book has been restricted or
 -- non-restricted for a given PRM Account
 
@@ -2391,7 +2391,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book_restriction_response_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Settings Response Message: Indicates that the settings for a given PRM Account have been
 -- updated
 
@@ -2462,7 +2462,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.account_settings_response_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Message: Provides the PRM API port's next expected user reference number
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.account_query_response_message = {}
@@ -2504,7 +2504,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.account_query_response_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2534,7 +2534,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2628,7 +2628,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2671,7 +2671,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.login_rejected_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2725,7 +2725,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.login_accepted_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2781,7 +2781,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.debug_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_payload = {}
@@ -2806,7 +2806,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_header = {}
@@ -2852,7 +2852,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_soup_bin_tcp_packet = {}
@@ -2933,7 +2933,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet = {}
@@ -2987,7 +2987,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet.dissect = function(b
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3007,7 +3007,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.logout_request.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3027,7 +3027,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Account Currency Setting Message: Updates the settings for a given PRM Account's currency
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.modify_account_currency_setting_message = {}
@@ -3085,7 +3085,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.modify_account_currency_setting_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Limit Settings Message: Updates the Limit settings for a given PRM Account and Currency
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.modify_limit_settings_message = {}
@@ -3183,7 +3183,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.modify_limit_settings_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Market Segment Restriction Message: Marks a Market Segment as restricted or non-restricted
 -- for a given PRM Account
 
@@ -3238,7 +3238,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.modify_market_segment_restriction_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Book Restriction Message: Marks an Order Book as restricted or non-restricted for a
 -- given PRM Account
 
@@ -3293,7 +3293,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.modify_order_book_restriction_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Account Settings Message: Updates the settings for a given PRM Account
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.modify_account_settings_message = {}
@@ -3363,7 +3363,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.modify_account_settings_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Message: Returns the PRM API port's next expected user reference number
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.account_query_message = {}
@@ -3382,7 +3382,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.account_query_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -3408,7 +3408,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3464,7 +3464,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_data_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3519,7 +3519,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.login_request_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_payload = {}
@@ -3543,7 +3543,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_header = {}
@@ -3589,7 +3589,7 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_soup_bin_tcp_packet = {}
@@ -3670,7 +3670,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet = {}

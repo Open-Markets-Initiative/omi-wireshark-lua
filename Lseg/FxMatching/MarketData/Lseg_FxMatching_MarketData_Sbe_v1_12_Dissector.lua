@@ -180,7 +180,7 @@ local tree = {
 -- Lseg FxMatching MarketData Sbe 1.12 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side: Buyside or Sellside
 
 lseg_fxmatching_marketdata_sbe_v1_12.aggressor_side = {}
@@ -214,7 +214,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.aggressor_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 lseg_fxmatching_marketdata_sbe_v1_12.block_length = {}
@@ -242,7 +242,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.block_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Depth Price Threshold: The Book Depth Price Threshold for the instrument is the maximum
 -- price offset from TOB for which price updates are sent
 
@@ -287,7 +287,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.book_depth_price_threshold.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cls: Indicates if the instrument is eligible for CLS
 
 lseg_fxmatching_marketdata_sbe_v1_12.cls = {}
@@ -315,7 +315,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.cls.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency 1: Identifies currency used for price
 
 lseg_fxmatching_marketdata_sbe_v1_12.currency_1 = {}
@@ -356,7 +356,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.currency_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency 2: Identifies currency used for price
 
 lseg_fxmatching_marketdata_sbe_v1_12.currency_2 = {}
@@ -397,7 +397,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.currency_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: DD
 
 lseg_fxmatching_marketdata_sbe_v1_12.day = {}
@@ -425,7 +425,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.day.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Of Book: the number of the price levels to be displayed in the Book for the instrument
 
 lseg_fxmatching_marketdata_sbe_v1_12.depth_of_book = {}
@@ -453,7 +453,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.depth_of_book.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Seq Num
 
 lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num = {}
@@ -481,7 +481,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.global_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hdr Len: Length of the binary packet header, 20
 
 lseg_fxmatching_marketdata_sbe_v1_12.hdr_len = {}
@@ -509,7 +509,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.hdr_len.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hdr Ver: Version of the binary packet header, 1
 
 lseg_fxmatching_marketdata_sbe_v1_12.hdr_ver = {}
@@ -537,7 +537,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.hdr_ver.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hour: HH
 
 lseg_fxmatching_marketdata_sbe_v1_12.hour = {}
@@ -565,7 +565,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.hour.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Processed: incremental refresh reference sequence number
 
 lseg_fxmatching_marketdata_sbe_v1_12.last_msg_seq_num_processed = {}
@@ -593,7 +593,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.last_msg_seq_num_processed.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Time: Date and Time of the Last Security Definition Add/Modify or Delete for the
 -- instrument
 
@@ -622,7 +622,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.last_update_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Left Dps: The maximum number of permitted left decimal places
 
 lseg_fxmatching_marketdata_sbe_v1_12.left_dps = {}
@@ -650,7 +650,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.left_dps.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px: Market Data entry price
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px = {}
@@ -694,7 +694,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_entry_px.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size: Market Data entry size
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size = {}
@@ -722,7 +722,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_entry_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Market Data entry type
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_entry_type = {}
@@ -815,7 +815,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_entry_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Statistic End Date: End time of range for which statistical data is collected
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_end_date = {}
@@ -843,7 +843,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_end_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Statistic Start Date: Start time of range for which statistical data is collected
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_start_date = {}
@@ -871,7 +871,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_start_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action: Market Data update action
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_update_action = {}
@@ -905,7 +905,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_update_action.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Millisecond: sss
 
 lseg_fxmatching_marketdata_sbe_v1_12.millisecond = {}
@@ -933,7 +933,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.millisecond.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minute: MM
 
 lseg_fxmatching_marketdata_sbe_v1_12.minute = {}
@@ -961,7 +961,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.minute.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: MM
 
 lseg_fxmatching_marketdata_sbe_v1_12.month = {}
@@ -989,7 +989,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.month.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num: Packet sequence number, unique per channel for packets carrying a business message
 -- and reset weekly
 
@@ -1018,7 +1018,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.msg_seq_num.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Trades: Number of trades
 
 lseg_fxmatching_marketdata_sbe_v1_12.no_trades = {}
@@ -1046,7 +1046,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.no_trades.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 lseg_fxmatching_marketdata_sbe_v1_12.num_in_group = {}
@@ -1074,7 +1074,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.num_in_group.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Numberof Orders
 
 lseg_fxmatching_marketdata_sbe_v1_12.numberof_orders = {}
@@ -1102,7 +1102,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.numberof_orders.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Len: Length of the packet
 
 lseg_fxmatching_marketdata_sbe_v1_12.packet_len = {}
@@ -1130,7 +1130,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.packet_len.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rate Precision: Integer value representing the highest decimal precision used to show prevailing
 -- prices in the currency pair specified by Symbol
 
@@ -1159,7 +1159,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.rate_precision.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Right Dps: The maximum number of permitted right decimal places
 
 lseg_fxmatching_marketdata_sbe_v1_12.right_dps = {}
@@ -1187,7 +1187,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.right_dps.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: ID of the system publishing the message
 
 lseg_fxmatching_marketdata_sbe_v1_12.schema_id = {}
@@ -1215,7 +1215,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.schema_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: SS
 
 lseg_fxmatching_marketdata_sbe_v1_12.second = {}
@@ -1243,7 +1243,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.second.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Instrument ID
 
 lseg_fxmatching_marketdata_sbe_v1_12.security_id = {}
@@ -1271,7 +1271,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Source
 
 lseg_fxmatching_marketdata_sbe_v1_12.security_id_source = {}
@@ -1299,7 +1299,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_id_source.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Indicates type of security
 
 lseg_fxmatching_marketdata_sbe_v1_12.security_type = {}
@@ -1336,7 +1336,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Update Action
 
 lseg_fxmatching_marketdata_sbe_v1_12.security_update_action = {}
@@ -1387,7 +1387,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_update_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Packet sending time
 
 lseg_fxmatching_marketdata_sbe_v1_12.sending_time = {}
@@ -1415,7 +1415,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.sending_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Instrument sequence number
 
 lseg_fxmatching_marketdata_sbe_v1_12.sequence_number = {}
@@ -1443,7 +1443,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument Name or Symbol
 
 lseg_fxmatching_marketdata_sbe_v1_12.symbol = {}
@@ -1484,7 +1484,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 lseg_fxmatching_marketdata_sbe_v1_12.template_id = {}
@@ -1512,7 +1512,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.template_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Start of event processing time in number of nanoseconds since Unix epoch
 
 lseg_fxmatching_marketdata_sbe_v1_12.transact_time = {}
@@ -1540,7 +1540,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.transact_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 lseg_fxmatching_marketdata_sbe_v1_12.version = {}
@@ -1568,7 +1568,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.version.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: YYYY
 
 lseg_fxmatching_marketdata_sbe_v1_12.year = {}
@@ -1606,7 +1606,7 @@ end
 -- Dissect Lseg FxMatching MarketData Sbe 1.12
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- M D Statistic No M D Entries Group: Number of entries in Market Data message
 
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group = {}
@@ -1670,7 +1670,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_group.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size: Repeating group dimensions
 
 lseg_fxmatching_marketdata_sbe_v1_12.group_size = {}
@@ -1716,7 +1716,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.group_size.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- M D Statistic No M D Entries Groups: NoMDEntries Block
 
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups = {}
@@ -1775,7 +1775,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_statistic_no_m_d_entries_groups.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Date: Instrument list and definition
 
 lseg_fxmatching_marketdata_sbe_v1_12.settl_date = {}
@@ -1825,7 +1825,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.settl_date.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Statistic: Market Data Statistics
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_statistic = {}
@@ -1902,7 +1902,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Conflation Interval: Instrument list and definition
 
 lseg_fxmatching_marketdata_sbe_v1_12.security_definition_conflation_interval = {}
@@ -1956,7 +1956,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_definition_conflation_interval.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Feed Conflation Interval: Instrument list and definition
 
 lseg_fxmatching_marketdata_sbe_v1_12.trades_feed_conflation_interval = {}
@@ -2010,7 +2010,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.trades_feed_conflation_interval.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inc Refresh Conflation Interval: Instrument list and definition
 
 lseg_fxmatching_marketdata_sbe_v1_12.inc_refresh_conflation_interval = {}
@@ -2064,7 +2064,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.inc_refresh_conflation_interval.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Conflation Interval: Instrument list and definition
 
 lseg_fxmatching_marketdata_sbe_v1_12.snapshot_conflation_interval = {}
@@ -2118,7 +2118,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.snapshot_conflation_interval.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition: Instrument list and definition
 
 lseg_fxmatching_marketdata_sbe_v1_12.security_definition = {}
@@ -2232,7 +2232,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.security_definition.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- M D Incremental Refresh Trades No M D Entries Group: Number of entries in Market Data message
 
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_group = {}
@@ -2296,7 +2296,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- M D Incremental Refresh Trades No M D Entries Groups: NoMDEntries Block
 
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entries_groups = {}
@@ -2355,7 +2355,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_trades_no_m_d_entri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Trade
 
 lseg_fxmatching_marketdata_sbe_v1_12.trade_date = {}
@@ -2405,7 +2405,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.trade_date.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Trades: Trade
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades = {}
@@ -2467,7 +2467,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh_trades.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- M D Incremental Refresh No M D Entries Group: Number of entries in Market Data message
 
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_group = {}
@@ -2531,7 +2531,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- M D Incremental Refresh No M D Entries Groups: NoMDEntries Block
 
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_groups = {}
@@ -2590,7 +2590,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_incremental_refresh_no_m_d_entries_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh: MDIncrementalRefreshBook
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh = {}
@@ -2657,7 +2657,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_incremental_refresh.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- M D Full Refresh No M D Entries Group: Number of entries in Market Data message
 
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group = {}
@@ -2717,7 +2717,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_group.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- M D Full Refresh No M D Entries Groups: NoMDEntries Block
 
 lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups = {}
@@ -2776,7 +2776,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.m_d_full_refresh_no_m_d_entries_groups.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Full Refresh
 
 lseg_fxmatching_marketdata_sbe_v1_12.md_full_refresh = {}
@@ -2853,7 +2853,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_full_refresh.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Marker: End of Conflation marker
 
 lseg_fxmatching_marketdata_sbe_v1_12.end_marker = {}
@@ -2872,7 +2872,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.end_marker.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Heartbeat
 
 lseg_fxmatching_marketdata_sbe_v1_12.admin_heartbeat = {}
@@ -2891,7 +2891,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.admin_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_fxmatching_marketdata_sbe_v1_12.payload = {}
@@ -2917,7 +2917,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Simple Binary Encoding Header
 
 lseg_fxmatching_marketdata_sbe_v1_12.sbe_header = {}
@@ -2971,7 +2971,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.sbe_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Lseg FX Matching Sbe Message
 
 lseg_fxmatching_marketdata_sbe_v1_12.message = {}
@@ -3029,7 +3029,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Packet Header: Standard technical header included in all packets sent
 
 lseg_fxmatching_marketdata_sbe_v1_12.binary_packet_header = {}
@@ -3087,7 +3087,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.binary_packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Lseg FX Matching Sbe Udp Packet
 
 lseg_fxmatching_marketdata_sbe_v1_12.packet = {}

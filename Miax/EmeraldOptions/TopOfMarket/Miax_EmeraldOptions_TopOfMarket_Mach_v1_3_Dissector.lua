@@ -282,7 +282,7 @@ end
 -- Miax EmeraldOptions TopOfMarket Mach 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active On Miax: Indicates if this symbol is tradable on Emerald in the current session
 
 miax_emeraldoptions_topofmarket_mach_v1_3.active_on_miax = {}
@@ -315,7 +315,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.active_on_miax.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_emeraldoptions_topofmarket_mach_v1_3.application_protocol = {}
@@ -340,7 +340,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.application_protocol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Condition: Bid Condition Values
 
 miax_emeraldoptions_topofmarket_mach_v1_3.bid_condition = {}
@@ -376,7 +376,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.bid_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Emerald best bid price at the time stated in Timestamp and side specified in
 -- Message Type
 
@@ -411,7 +411,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.bid_price_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Emerald best bid price at the time stated in Timestamp and side specified in
 -- Message Type
 
@@ -446,7 +446,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.bid_price_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Priority Customer Size Long: Aggregate size of Priority Customer contracts at the Emerald
 -- Best Bid Price
 
@@ -475,7 +475,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.bid_priority_customer_size_long.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Priority Customer Size Short: Aggregate size of Priority Customer contracts at the Emerald
 -- Best Bid Price
 
@@ -504,7 +504,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.bid_priority_customer_size_short.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: Aggregate size at Emerald best bid Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -533,7 +533,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.bid_size_long.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: Aggregate size at Emerald best bid Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -562,7 +562,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.bid_size_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type
 
 miax_emeraldoptions_topofmarket_mach_v1_3.call_or_put = {}
@@ -595,7 +595,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.call_or_put.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
 
 miax_emeraldoptions_topofmarket_mach_v1_3.closing_time = {}
@@ -620,7 +620,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.closing_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: issued by MIAX Emerald Options Exchange during initial setup
 
 miax_emeraldoptions_topofmarket_mach_v1_3.computer_id = {}
@@ -645,7 +645,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.computer_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number. 0 for New trades. Greater than or equal to 0 for
 -- trades resulting from corrections/adjustments.
 
@@ -674,7 +674,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.correction_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ebbo Condition: EBBO Condition Values
 
 miax_emeraldoptions_topofmarket_mach_v1_3.ebbo_condition = {}
@@ -710,7 +710,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.ebbo_condition.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- EBBO Price Long: Emerald Best price at the time stated in Timestamp and side specified in Message
 -- Type
 
@@ -745,7 +745,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.ebbo_price_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- EBBO Price Short: Emerald Best price at the time stated in Timestamp and side specified in
 -- Message Type
 
@@ -780,7 +780,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.ebbo_price_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- EBBO Priority Customer Size Long: Aggregate size of Priority Customer contracts at the Emerald
 -- Best Price
 
@@ -809,7 +809,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.ebbo_priority_customer_size_long.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- EBBO Priority Customer Size Short: Aggregate size of Priority Customer contracts at the Emerald
 -- Best Price
 
@@ -838,7 +838,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.ebbo_priority_customer_size_short.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- EBBO Size Long: Aggregate size at Emerald Best Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -867,7 +867,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.ebbo_size_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- EBBO Size Short: Aggregate size at Emerald Best Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -896,7 +896,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.ebbo_size_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emerald Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by Emerald
 
@@ -931,7 +931,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.emerald_bbo_posting_increment_indicato
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_emeraldoptions_topofmarket_mach_v1_3.end_sequence_number = {}
@@ -959,7 +959,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.end_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason: Event Reason value
 
 miax_emeraldoptions_topofmarket_mach_v1_3.event_reason = {}
@@ -992,7 +992,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.event_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
 -- Specifies number of nano-seconds since the seconds specified in "Expected Event Time Seconds"
 -- field.
@@ -1022,7 +1022,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.expected_event_time_nano_seconds_part.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
 -- in conjunction with the Nano-seconds part field.
 
@@ -1058,7 +1058,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.expected_event_time_seconds_part.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_emeraldoptions_topofmarket_mach_v1_3.expiration_date = {}
@@ -1087,7 +1087,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.expiration_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: the highest sequence number that the server currently has for the client
 
 miax_emeraldoptions_topofmarket_mach_v1_3.highest_sequence_number = {}
@@ -1115,7 +1115,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.highest_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
 -- acceptance as per Emerald rules
 
@@ -1150,7 +1150,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.liquidity_acceptance_increment_indicat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_emeraldoptions_topofmarket_mach_v1_3.login_status = {}
@@ -1203,7 +1203,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.login_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_emeraldoptions_topofmarket_mach_v1_3.logout_reason = {}
@@ -1244,7 +1244,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.logout_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_emeraldoptions_topofmarket_mach_v1_3.logout_text = {}
@@ -1265,7 +1265,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.logout_text.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option: "Y" = Far month expiration (as defined by Emerald rules), "N" = Near month
 -- expiration (as defined by Emerald rules)
 
@@ -1299,7 +1299,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.long_term_option.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Id: Matching Engine that originated the packet
 
 miax_emeraldoptions_topofmarket_mach_v1_3.matching_engine_id = {}
@@ -1327,7 +1327,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.matching_engine_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_emeraldoptions_topofmarket_mach_v1_3.message_type = {}
@@ -1374,7 +1374,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Time at which this product is added/updated on Emerald system today.
 
 miax_emeraldoptions_topofmarket_mach_v1_3.nanoseconds = {}
@@ -1402,7 +1402,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.nanoseconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Matching Engines: Count of all Matching Engines for the exchange
 
 miax_emeraldoptions_topofmarket_mach_v1_3.number_of_matching_engines = {}
@@ -1430,7 +1430,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.number_of_matching_engines.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Condition: Offer Condition Values
 
 miax_emeraldoptions_topofmarket_mach_v1_3.offer_condition = {}
@@ -1466,7 +1466,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.offer_condition.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Long: Emerald best offer price at the time stated in Timestamp and side specified in
 -- Message Type
 
@@ -1501,7 +1501,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.offer_price_long.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Short: Emerald best offer price at the time stated in Timestamp and side specified in
 -- Message Type
 
@@ -1536,7 +1536,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.offer_price_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Priority Customer Size Long: Aggregate size of Priority Customer contracts at the Emerald
 -- Best Offer Price
 
@@ -1565,7 +1565,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.offer_priority_customer_size_long.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Priority Customer Size Short: Aggregate size of Priority Customer contracts at the Emerald
 -- Best Offer Price
 
@@ -1594,7 +1594,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.offer_priority_customer_size_short.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Long: Aggregate size at Emerald best offer Price at the time stated in Timestamp and
 -- side specified in Message Type
 
@@ -1623,7 +1623,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.offer_size_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Short: Aggregate size at Emerald best offer Price at the time stated in Timestamp and
 -- side specified in Message Type
 
@@ -1652,7 +1652,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.offer_size_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
 
 miax_emeraldoptions_topofmarket_mach_v1_3.opening_time = {}
@@ -1677,7 +1677,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.opening_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
 -- quote/trade from this Underlying market
 
@@ -1730,7 +1730,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.opening_underlying_market_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet, including the header and application data
 
 miax_emeraldoptions_topofmarket_mach_v1_3.packet_length = {}
@@ -1758,7 +1758,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.packet_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Mach protocol packet type
 
 miax_emeraldoptions_topofmarket_mach_v1_3.packet_type = {}
@@ -1793,7 +1793,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.packet_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Quote Width: Maximum allowable width for a quote for this Option during regular trading
 -- in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.
 
@@ -1828,7 +1828,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.priority_quote_width.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Emerald Product ID mapped to a given option. It is assigned per trading session and
 -- is valid for that session.
 
@@ -1857,7 +1857,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.product_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Correction Number: Correction Number of the trade that was just corrected/adjusted. 0
 -- for new trades.
 
@@ -1886,7 +1886,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.reference_correction_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trade Id: 0 (zero) if new trade. Trade ID of the original trade if this trade
 -- originated as a correction of the original trade.
 
@@ -1915,7 +1915,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.reference_trade_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
 
 miax_emeraldoptions_topofmarket_mach_v1_3.refresh_message_type = {}
@@ -1950,7 +1950,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.refresh_message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number
 
 miax_emeraldoptions_topofmarket_mach_v1_3.requested_sequence_number = {}
@@ -1978,7 +1978,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.requested_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
 -- log into the currently active session
 
@@ -2007,7 +2007,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.requested_trading_session_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_emeraldoptions_topofmarket_mach_v1_3.reserved_8 = {}
@@ -2035,7 +2035,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.reserved_8.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restricted Option: Restricted Option value
 
 miax_emeraldoptions_topofmarket_mach_v1_3.restricted_option = {}
@@ -2068,7 +2068,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.restricted_option.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
 -- message gets sent again.
 
@@ -2109,7 +2109,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.seconds.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_emeraldoptions_topofmarket_mach_v1_3.security_symbol = {}
@@ -2134,7 +2134,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.security_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Original sequence number from the live feed.
 
 miax_emeraldoptions_topofmarket_mach_v1_3.sequence_number = {}
@@ -2162,7 +2162,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
 -- channel (matches the MACH UDP Message Type byte; Miax Emerald Options uses Ascii message codes)
 
@@ -2191,7 +2191,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.sequenced_message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_emeraldoptions_topofmarket_mach_v1_3.sesm_packet_length = {}
@@ -2219,7 +2219,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.sesm_packet_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_emeraldoptions_topofmarket_mach_v1_3.sesm_packet_type = {}
@@ -2262,7 +2262,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.sesm_packet_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: Protocol version
 
 miax_emeraldoptions_topofmarket_mach_v1_3.sesm_version = {}
@@ -2287,7 +2287,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.sesm_version.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Emerald assigned ID for the current trading session
 
 miax_emeraldoptions_topofmarket_mach_v1_3.session_id = {}
@@ -2315,7 +2315,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.session_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_emeraldoptions_topofmarket_mach_v1_3.session_number = {}
@@ -2343,7 +2343,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.session_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_emeraldoptions_topofmarket_mach_v1_3.start_sequence_number = {}
@@ -2371,7 +2371,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.start_sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
 
 miax_emeraldoptions_topofmarket_mach_v1_3.strike_price = {}
@@ -2405,7 +2405,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.strike_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status
 
 miax_emeraldoptions_topofmarket_mach_v1_3.system_status = {}
@@ -2440,7 +2440,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.system_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_emeraldoptions_topofmarket_mach_v1_3.test_text = {}
@@ -2461,7 +2461,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.test_text.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- To M Version: Eg: TOM1.0
 
 miax_emeraldoptions_topofmarket_mach_v1_3.to_m_version = {}
@@ -2486,7 +2486,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.to_m_version.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Trade Condition Values. Please refer to Appendix A.
 
 miax_emeraldoptions_topofmarket_mach_v1_3.trade_condition = {}
@@ -2558,7 +2558,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.trade_condition.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique Trade ID assigned to every Trade.
 
 miax_emeraldoptions_topofmarket_mach_v1_3.trade_id = {}
@@ -2586,7 +2586,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.trade_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price at which this product traded
 
 miax_emeraldoptions_topofmarket_mach_v1_3.trade_price = {}
@@ -2620,7 +2620,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.trade_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Number of contracts executed in this trade
 
 miax_emeraldoptions_topofmarket_mach_v1_3.trade_size = {}
@@ -2648,7 +2648,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.trade_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: The current trading session ID of the corresponding Matching Engine
 
 miax_emeraldoptions_topofmarket_mach_v1_3.trading_session_id = {}
@@ -2676,7 +2676,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.trading_session_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading Status value
 
 miax_emeraldoptions_topofmarket_mach_v1_3.trading_status = {}
@@ -2710,7 +2710,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.trading_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option.
 
 miax_emeraldoptions_topofmarket_mach_v1_3.underlying_symbol = {}
@@ -2735,7 +2735,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.underlying_symbol.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
 -- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
 
@@ -2770,7 +2770,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.unsequenced_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX during initial setup
 
 miax_emeraldoptions_topofmarket_mach_v1_3.username = {}
@@ -2795,7 +2795,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.username.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 miax_emeraldoptions_topofmarket_mach_v1_3.timestamp = {}
@@ -2850,7 +2850,7 @@ end
 -- Dissect Miax EmeraldOptions TopOfMarket Mach 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2906,7 +2906,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.test_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2926,7 +2926,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.client_heartbeat.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2946,7 +2946,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.server_heartbeat.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
 -- session is finished
 
@@ -2966,7 +2966,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.trading_session_update.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -3027,7 +3027,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.goodbye_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -3088,7 +3088,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.logout_request.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request a retransmission server to
 -- retransmit a range of packets
 
@@ -3135,7 +3135,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.retransmission_request.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The SesM server sends a Login response packet in response a Login
 -- request packet from the client
 
@@ -3178,7 +3178,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.synchronization_complete.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response a Login request packet
 -- from the client
 
@@ -3233,7 +3233,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.login_response.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -3296,7 +3296,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.login_request.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Refresh Notification Message: Sent by MIAX Emerald over the ToM Retransmission Interface
 -- (SesM Unsequenced Data Packet) when the refresh response is complete.
 
@@ -3339,7 +3339,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.end_of_refresh_notification_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Trading Status Notification Message: This message format will be used to notify firms
 -- of changes to the trading status of all the options of an underlying.
 
@@ -3402,7 +3402,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.underlying_trading_status_notification
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: This is the message format that will be used to disseminate canceled Trades
 -- that are resulting from Trade cancellations or corrections on Emerald during the current trading
 -- session.
@@ -3470,7 +3470,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.trade_cancel_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Message: This is the message format that will be used to disseminate Trades that are
 -- resulting from executions on Emerald during the current trading session.
 
@@ -3545,7 +3545,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.last_sale_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Double Sided Top Of Market Best Bid Or Offer Wide Message: This is the message format that
 -- will be used in the real-time feed and refresh service to disseminate both sides of the Emerald
 -- Simple Top of Market for options with high premiums or large aggregate Emerald Best Bid or Offer
@@ -3626,7 +3626,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_double_sided_top_of_market_best
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Double Sided Top Of Market Best Bid Or Offer Compact Message: This is the message format
 -- that will be used in the real-time feed and refresh service to disseminate both sides of the
 -- Emerald Simple Top of Market for options with low premiums and small aggregate Emerald Best Bid
@@ -3707,7 +3707,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_double_sided_top_of_market_best
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Top Of Market Best Bid Or Offer Wide Offer With Priority Customer Message: Simple Top of
 -- Market on Offer side with Priority Customer establishing new aggressive price. Wide format for
 -- options with high premiums or large aggregate Emerald Best Bid or Offer (EBBO) size.
@@ -3771,7 +3771,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_top_of_market_best_bid_or_offer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Top Of Market Best Bid Or Offer Wide Offer Message: This is the message format that will
 -- be used to disseminate Emerald Simple Top of Market for options with high premiums or large
 -- aggregate Emerald Best Bid or Offer (EBBO) size. "A" = Simple Top of Market on Offer side (wide).
@@ -3835,7 +3835,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_top_of_market_best_bid_or_offer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Top Of Market Best Bid Or Offer Wide Bid With Priority Customer Message: Simple Top of
 -- Market on Bid side with Priority Customer establishing new aggressive price. Wide format for
 -- options with high premiums or large aggregate Emerald Best Bid or Offer (EBBO) size.
@@ -3899,7 +3899,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_top_of_market_best_bid_or_offer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Top Of Market Best Bid Or Offer Wide Bid Message: This is the message format that will be
 -- used to disseminate Emerald Simple Top of Market for options with high premiums or large
 -- aggregate Emerald Best Bid or Offer (EBBO) size. "W" = Simple Top of Market on Bid side (wide).
@@ -3963,7 +3963,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_top_of_market_best_bid_or_offer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Top Of Market Best Bid Or Offer Compact Offer With Priority Customer Message: Simple Top
 -- of Market on Offer side with Priority Customer establishing new aggressive price. Compact format
 -- for options with low premiums and small aggregate Emerald Best Bid or Offer (EBBO) size.
@@ -4027,7 +4027,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_top_of_market_best_bid_or_offer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Top Of Market Best Bid Or Offer Compact Offer Message: This is the message format that
 -- will be used to disseminate each side of the Emerald Simple Top of Market for options with low
 -- premiums and small aggregate Emerald Best Bid or Offer (EBBO) size. "O" = Simple Top of Market on
@@ -4092,7 +4092,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_top_of_market_best_bid_or_offer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Top Of Market Best Bid Or Offer Compact Bid With Priority Customer Message: Simple Top of
 -- Market on Bid side with Priority Customer establishing new aggressive price. Compact format for
 -- options with low premiums and small aggregate Emerald Best Bid or Offer (EBBO) size.
@@ -4156,7 +4156,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_top_of_market_best_bid_or_offer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Top Of Market Best Bid Or Offer Compact Bid Message: This is the message format that will
 -- be used to disseminate each side of the Emerald Simple Top of Market for options with low
 -- premiums and small aggregate Emerald Best Bid or Offer (EBBO) size. "B" = Simple Top of Market on
@@ -4221,7 +4221,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_top_of_market_best_bid_or_offer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: This message format is used to notify the firms of the state changes of the
 -- system. This is a notification that applies to each Underlying group. Firms can use notifications
 -- as triggers in their system to ensure electronic synchronization of systems.
@@ -4277,7 +4277,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.system_state_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Series Update Message: This is the message format that will be used to disseminate all
 -- Option series traded on Emerald for the current session. The product ID sent in this message is
 -- what will be disseminated in Top of Market BBO and Last Sale messages.
@@ -4389,7 +4389,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.simple_series_update_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Time Message: This is the message format that will be used to disseminate the "seconds"
 -- part of the timestamp that is applicable to all messages that are sent in the current second.
 
@@ -4439,7 +4439,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.system_time_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_emeraldoptions_topofmarket_mach_v1_3.data = {}
@@ -4474,7 +4474,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.data.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_emeraldoptions_topofmarket_mach_v1_3.application_message = {}
@@ -4531,7 +4531,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.application_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Emerald over the ToM Retransmission Interface (SesM
 -- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
 -- Request. Note: MIAX Emerald PDF assigns Response Type "R" (uppercase) to this message, colliding
@@ -4595,7 +4595,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.refresh_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Sent by the firm over the ToM Retransmission Interface (SesM Unsequenced
 -- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
 -- Message Type.
@@ -4639,7 +4639,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.refresh_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_emeraldoptions_topofmarket_mach_v1_3.unsequenced_message = {}
@@ -4661,7 +4661,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.unsequenced_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-lever protocol
 
@@ -4717,7 +4717,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.unsequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
 -- be recoverable by the client in case of a connection loss
 
@@ -4779,7 +4779,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.sequenced_data_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_emeraldoptions_topofmarket_mach_v1_3.sesm_payload = {}
@@ -4810,7 +4810,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.sesm_payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_emeraldoptions_topofmarket_mach_v1_3.sesm_packet_header = {}
@@ -4856,7 +4856,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.sesm_packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_emeraldoptions_topofmarket_mach_v1_3.sesm_tcp_packet = {}
@@ -4937,7 +4937,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: SesM Packet
 
 miax_emeraldoptions_topofmarket_mach_v1_3.tcp_packet = {}
@@ -4991,7 +4991,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.tcp_packet.dissect = function(buffer, 
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session
 
 miax_emeraldoptions_topofmarket_mach_v1_3.end_of_session = {}
@@ -5010,7 +5010,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach Start of session
 
 miax_emeraldoptions_topofmarket_mach_v1_3.start_of_session = {}
@@ -5029,7 +5029,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.start_of_session.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet
 
 miax_emeraldoptions_topofmarket_mach_v1_3.heartbeat = {}
@@ -5048,7 +5048,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_emeraldoptions_topofmarket_mach_v1_3.payload = {}
@@ -5071,7 +5071,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_emeraldoptions_topofmarket_mach_v1_3.mach_packet_header = {}
@@ -5125,7 +5125,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.mach_packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_emeraldoptions_topofmarket_mach_v1_3.mach_message = {}
@@ -5185,7 +5185,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.mach_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet
 
 miax_emeraldoptions_topofmarket_mach_v1_3.udp_packet = {}

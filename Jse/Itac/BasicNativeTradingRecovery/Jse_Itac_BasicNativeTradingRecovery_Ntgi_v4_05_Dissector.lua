@@ -183,7 +183,7 @@ end
 -- Jse Itac BasicNativeTradingRecovery Ntgi 4.05 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Client Account information
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.account = {}
@@ -229,7 +229,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.account.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Client specified identifier of the rejected message if it is available
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.client_order_id = {}
@@ -275,7 +275,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.client_order_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comp Id: Interface User ID (CompID) assigned to the client
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.comp_id = {}
@@ -321,7 +321,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.comp_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Unique ID of the Cross Order
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_id = {}
@@ -367,7 +367,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The type of the Cross Order
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type = {}
@@ -400,7 +400,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity: Current visible quantity
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity = {}
@@ -428,7 +428,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Price: Executed price of the trade in Zac
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price = {}
@@ -462,7 +462,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity = {}
@@ -490,7 +490,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Unique Identifier of the Execution Report
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_id = {}
@@ -536,7 +536,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Instruction: Whether the order is included in the end of day volume auction uncross
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction = {}
@@ -569,7 +569,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Type: Execution Type of the order
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type = {}
@@ -646,7 +646,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm List: Pipe separated list of firms that the announcement should be sent to
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.firm_list = {}
@@ -692,7 +692,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.firm_list.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: Headline or subject of market operations announcement
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.headline = {}
@@ -738,7 +738,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.headline.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instruments: Pipe separated list of symbols of the instruments the announcements relate to
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.instruments = {}
@@ -784,7 +784,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.instruments.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Market Ops Request: Whether the request was submitted by Market Operations
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request = {}
@@ -817,7 +817,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Quantity: Quantity available for further execution
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity = {}
@@ -845,7 +845,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Whether the fill was a result of a liquidity provider providing or a
 -- liquidity taker taking the liquidity
 
@@ -881,7 +881,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.liquidity_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Status: Outcome of the mass cancel request
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status = {}
@@ -914,7 +914,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message from the Message Type field onwards
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length = {}
@@ -942,7 +942,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Type of message rejected
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type = {}
@@ -987,7 +987,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Status: Outcome of the missed message request
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status = {}
@@ -1022,7 +1022,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password: New password for Interface User ID (CompID)
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.new_password = {}
@@ -1068,7 +1068,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.new_password.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book: Order book the order belongs to
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book = {}
@@ -1100,7 +1100,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Server specified identifier of the order
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_id = {}
@@ -1146,7 +1146,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: Status of the order
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status = {}
@@ -1184,7 +1184,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time: Time the announcement was published which will be specified in UTC and in the
 -- YYYYMMDD-HH:MM:SS.uuuuuu format.
 
@@ -1231,7 +1231,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.orig_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Identity of the matching partition the request relates to
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id = {}
@@ -1259,7 +1259,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password assigned to the Interface User ID (CompID)
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.password = {}
@@ -1305,7 +1305,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.password.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Expiry: Number of days for password expiry
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry = {}
@@ -1333,7 +1333,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: Specifies the version of protocol
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version = {}
@@ -1361,7 +1361,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Order Id: Server specified public order identifier of the order
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.public_order_id = {}
@@ -1407,7 +1407,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.public_order_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for the logout
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.reason = {}
@@ -1453,7 +1453,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Will be zero or three if login is accepted
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code = {}
@@ -1481,7 +1481,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: Reason for the reject
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_reason = {}
@@ -1527,7 +1527,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Identifier of the instrument the Execution Report is sent for
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id = {}
@@ -1555,7 +1555,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Prevention Key: Client specified identifier of order relevant to self-match
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.self_trade_prevention_key = {}
@@ -1601,7 +1601,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.self_trade_prevention_key.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number immediately after that of the last message received from the
 -- partition
 
@@ -1630,7 +1630,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.side = {}
@@ -1663,7 +1663,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Indicates the start of the message; always the binary value 2
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message = {}
@@ -1691,7 +1691,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Status of the partition
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status = {}
@@ -1725,7 +1725,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Text of the market operations announcement
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.text = {}
@@ -1771,7 +1771,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.text.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Mnemonic: Concatenated identifier of the Trader Group and the JSE Trader ID
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.trader_mnemonic = {}
@@ -1817,7 +1817,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.trader_mnemonic.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time Nanoseconds: Nanoseconds elapsed since the second, the last four bytes of Transact
 -- Time. The document names them microseconds and states accuracy up to nanoseconds, the last three
 -- digits being zero
@@ -1847,7 +1847,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_nanoseconds.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time Seconds: Seconds elapsed since midnight UTC of 1 January 1970, the first four bytes
 -- of Transact Time
 
@@ -1876,7 +1876,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_seconds.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Status: Outcome of the missed message transmission
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status = {}
@@ -1910,7 +1910,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Trade: Whether the executed portion is visible or hidden
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade = {}
@@ -1945,7 +1945,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlyings: Pipe separated list of symbols of underlyings the instruments relate to
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.underlyings = {}
@@ -1991,7 +1991,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.underlyings.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Urgency: Urgency of the announcement
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency = {}
@@ -2025,7 +2025,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User List: Pipe separated list of users that the announcement should be sent to
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.user_list = {}
@@ -2071,7 +2071,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.user_list.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Indicator: Whether the order is currently being worked on
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.working_indicator = {}
@@ -2110,7 +2110,7 @@ end
 -- Dissect Jse Itac BasicNativeTradingRecovery Ntgi 4.05
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Time the Execution Report was generated
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time = {}
@@ -2173,7 +2173,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Message: Indicates that an application message could not be processed.
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.business_reject_message = {}
@@ -2235,7 +2235,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.business_reject_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Message: Carries a market operations announcement.
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.news_message = {}
@@ -2313,7 +2313,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.news_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Report Message: Indicates the outcome of an order mass cancel request.
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_mass_cancel_report_message = {}
@@ -2379,7 +2379,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_mass_cancel_report_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message: Indicates that an order cancel or cancel replace request has been
 -- rejected.
 
@@ -2446,7 +2446,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_cancel_reject_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicator Flags: Aggressor or passive side of the trade
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags = {}
@@ -2494,7 +2494,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message: Indicates the status of an order.
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_report_message = {}
@@ -2690,7 +2690,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_report_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status Message: Disseminated in the recovery channel to indicate the status of a
 -- partition.
 
@@ -2737,7 +2737,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Complete Message: Used by the server to indicate that the transmission of missed
 -- messages is complete.
 
@@ -2780,7 +2780,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_complete_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Request Ack Message: Used by the server to accept or reject a request for missed
 -- messages.
 
@@ -2823,7 +2823,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_request_ack_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Request Message: Used by the client to recover missed messages through the
 -- Recovery Channel.
 
@@ -2870,7 +2870,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_request_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Used by the server to reject a message that does not comply with the
 -- specifications.
 
@@ -2925,7 +2925,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Used by the client and server to exercise the communication line during
 -- periods of inactivity.
 
@@ -2945,7 +2945,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.heartbeat_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Used by the client or server to terminate a session.
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.logout_message = {}
@@ -2987,7 +2987,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.logout_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response Message: Used by the server to accept or reject a login request.
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.logon_response_message = {}
@@ -3033,7 +3033,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.logon_response_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Allows the client to login to the server.
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.logon_message = {}
@@ -3087,7 +3087,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.logon_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.payload = {}
@@ -3120,7 +3120,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Jse Native Trading Gateway Message Header
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_header = {}
@@ -3170,7 +3170,7 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Native Trading Gateway Message
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message = {}
@@ -3251,7 +3251,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Jse Native Trading Gateway Tcp Message Block
 
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.packet = {}

@@ -304,7 +304,7 @@ end
 -- Nasdaq IseOptions SpreadTopOfMarket Glimpse 2.02 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -345,7 +345,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.accepted_sequence_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.accepted_session = {}
@@ -370,7 +370,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.accepted_session.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Cust Size: Customer quantity on the ask side.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_cust_size = {}
@@ -398,7 +398,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_cust_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Dntt Market Size: The aggregated DNTT (Do Not Trade Through) Market Size on Ask Size.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_dntt_market_size = {}
@@ -426,7 +426,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_dntt_market_size.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Dntt Size: Aggregated Ask DNTT (Do not Trade Through) Limit Size
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_dntt_size = {}
@@ -454,7 +454,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_dntt_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Market Size: The aggregate market size on Ask side.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_market_size = {}
@@ -482,7 +482,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_market_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Best ask price in fixed point format with 6 whole number places followed by 4 decimal
 -- digits
 
@@ -517,7 +517,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Pro Cust Size: Customer professional quantity on the ask side.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_pro_cust_size = {}
@@ -545,7 +545,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_pro_cust_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Aggregated number of contracts on the ask side being displayed in the options market at
 -- the current time. Does not include the market size.
 
@@ -574,7 +574,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.ask_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Cust Size: Customer quantity on the bid side.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_cust_size = {}
@@ -602,7 +602,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_cust_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Dntt Market Size: The aggregated DNTT (Do Not Trade Through) Market Size on Bid Size.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_dntt_market_size = {}
@@ -630,7 +630,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_dntt_market_size.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Dntt Size: Aggregated Bid DNTT (Do not Trade Through) Limit Size
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_dntt_size = {}
@@ -658,7 +658,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_dntt_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Market Size: The aggregate market size on Bid side.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_market_size = {}
@@ -686,7 +686,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_market_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Best bid price in fixed point format with 6 whole number places followed by 4 decimal
 -- digits
 
@@ -721,7 +721,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Pro Cust Size: Customer professional quantity on the bid side.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_pro_cust_size = {}
@@ -749,7 +749,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_pro_cust_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Aggregated number of contracts on the bid side being displayed in the options market at
 -- the current time. Does not include the market size.
 
@@ -778,7 +778,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.bid_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.client_packet_type = {}
@@ -814,7 +814,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.client_packet_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the strategy in the options market.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.current_trading_state = {}
@@ -851,7 +851,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.current_trading_state.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Size: Customer quantity on the bid side.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.cust_size = {}
@@ -879,7 +879,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.cust_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.debug_text = {}
@@ -900,7 +900,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.debug_text.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dntt Market Size: The aggregated DNTT (Do Not Trade Through) Market Size on Bid Size.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.dntt_market_size = {}
@@ -928,7 +928,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.dntt_market_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dntt Size: Aggregated DNTT (Do Not Trade Through) Limit Size
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.dntt_size = {}
@@ -956,7 +956,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.dntt_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.event_code = {}
@@ -995,7 +995,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.event_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.expiration_day = {}
@@ -1023,7 +1023,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.expiration_day.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.expiration_month = {}
@@ -1051,7 +1051,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.expiration_month.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.expiration_year = {}
@@ -1079,7 +1079,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.expiration_year.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 -- Zero (0) for Stock Leg.
 
@@ -1114,7 +1114,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.explicit_strike_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.leg_ratio = {}
@@ -1142,7 +1142,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.leg_ratio.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Size: The aggregate market size on Bid side.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.market_size = {}
@@ -1170,7 +1170,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.market_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the strategy
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.number_of_legs = {}
@@ -1198,7 +1198,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.number_of_legs.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID for this leg, valid for the trading day. The same ID as the corresponding
 -- Option in the Options Directory Message. Zero (0) for Stock Leg.
 
@@ -1227,7 +1227,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.option_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.option_type = {}
@@ -1265,7 +1265,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.option_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.packet_length = {}
@@ -1293,7 +1293,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.packet_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.password = {}
@@ -1318,7 +1318,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.password.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Best bid price in fixed point format with 6 whole number places followed by 4 decimal
 -- digits
 
@@ -1353,7 +1353,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Cust Size: Customer professional quantity on the bid side.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.pro_cust_size = {}
@@ -1381,7 +1381,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.pro_cust_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.quote_condition = {}
@@ -1413,7 +1413,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.quote_condition.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.reject_reason_code = {}
@@ -1446,7 +1446,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.reject_reason_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1487,7 +1487,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.requested_sequence_number.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1513,7 +1513,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.requested_session.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.security_symbol = {}
@@ -1538,7 +1538,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.security_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Top of Market Spread Feed sequence number when the Glimpse snapshot was taken.
 -- To keep the stream current, process the Top of Market Spread Feed messages beginning with this
 -- sequence number.
@@ -1580,7 +1580,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.sequenced_message_type = {}
@@ -1618,7 +1618,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.sequenced_message_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_packet_type = {}
@@ -1655,7 +1655,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_packet_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the leg
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.side = {}
@@ -1688,7 +1688,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Aggregated number of contracts on the bid side being displayed in the options market at the
 -- current time. Does not include the market size.
 
@@ -1717,7 +1717,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Option ID assigned daily. Valid for trading day
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.strategy_id = {}
@@ -1745,7 +1745,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.strategy_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.strategy_type = {}
@@ -1787,7 +1787,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.strategy_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.timestamp = {}
@@ -1846,7 +1846,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.timestamp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Internal system tracking number
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.tracking_number = {}
@@ -1874,7 +1874,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.tracking_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Symbol for the strategy. All legs in this strategy belong to this
 -- Underlying
 
@@ -1900,7 +1900,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.underlying_symbol.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1922,7 +1922,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.unsequenced_message.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.unsequenced_message_type = {}
@@ -1950,7 +1950,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.unsequenced_message_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.username = {}
@@ -1980,7 +1980,7 @@ end
 -- Dissect Nasdaq IseOptions SpreadTopOfMarket Glimpse 2.02
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2000,7 +2000,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.end_of_session.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2020,7 +2020,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_heartbeat.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Message: The Snapshot message reflects the Top of Market Spread Feed sequence number at
 -- the time the GLIMPSE spin was requested.
 
@@ -2063,7 +2063,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.snapshot_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Best Ask Update Message: Whenever the best ask position changes but not the other side,
 -- the options system will send its best ask update via this feed for the affected strategy.
 
@@ -2146,7 +2146,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.strategy_best_ask_update_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Best Bid Update Message: Whenever the best bid position changes but not the other side,
 -- the options system will send its best bid update via this feed for the affected strategy.
 
@@ -2229,7 +2229,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.strategy_best_bid_update_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Best Bid And Ask Update Message: Whenever the best bid and ask position changes on both
 -- sides, the options system will send its best bid and ask update via the data feed for the
 -- affected strategy.
@@ -2341,7 +2341,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.strategy_best_bid_and_ask_upda
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trading Action Message: The options system uses this administrative message to indicate
 -- the current trading status of a strategy within the options market.
 
@@ -2396,7 +2396,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.strategy_trading_action_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Information: Leg Information, legs repeated
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.leg_information = {}
@@ -2476,7 +2476,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.leg_information.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Directory Message: A Complex Strategy Directory Message containing the strategy
 -- definition will be sent whenever a complex order is added in the system.
 
@@ -2558,7 +2558,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.complex_strategy_directory_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2609,7 +2609,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.system_event_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2636,7 +2636,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.sequenced_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2730,7 +2730,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.sequenced_data_packet.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2773,7 +2773,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.login_rejected_packet.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2827,7 +2827,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.login_accepted_packet.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2883,7 +2883,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.debug_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_payload = {}
@@ -2908,7 +2908,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_payload.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_packet_header = {}
@@ -2954,7 +2954,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_packet_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_soup_bin_tcp_packet = {}
@@ -3035,7 +3035,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_packet = {}
@@ -3089,7 +3089,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.server_packet.dissect = functi
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3109,7 +3109,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.logout_request.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3129,7 +3129,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.client_heartbeat.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3191,7 +3191,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.unsequenced_data_packet.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3246,7 +3246,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.login_request_packet.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.client_payload = {}
@@ -3270,7 +3270,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.client_payload.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.client_packet_header = {}
@@ -3316,7 +3316,7 @@ nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.client_packet_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.client_soup_bin_tcp_packet = {}
@@ -3397,7 +3397,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_iseoptions_spreadtopofmarket_glimpse_v2_02.client_packet = {}

@@ -284,7 +284,7 @@ end
 -- Asx AsxDerivatives Ntp Itch 1.05 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aot Lower Price: Lower range of the AOT.
 
 asx_asxderivatives_ntp_itch_v1_05.aot_lower_price = {}
@@ -318,7 +318,7 @@ asx_asxderivatives_ntp_itch_v1_05.aot_lower_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aot Price: Anomalous Order Threshold price (AOT).
 
 asx_asxderivatives_ntp_itch_v1_05.aot_price = {}
@@ -352,7 +352,7 @@ asx_asxderivatives_ntp_itch_v1_05.aot_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aot Upper Price: Upper range of the AOT.
 
 asx_asxderivatives_ntp_itch_v1_05.aot_upper_price = {}
@@ -386,7 +386,7 @@ asx_asxderivatives_ntp_itch_v1_05.aot_upper_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity: Total Ask Quantity available for execution.
 
 asx_asxderivatives_ntp_itch_v1_05.ask_quantity = {}
@@ -414,7 +414,7 @@ asx_asxderivatives_ntp_itch_v1_05.ask_quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basis Of Quotation: Blank filled. Not available for ASX 24 products.
 
 asx_asxderivatives_ntp_itch_v1_05.basis_of_quotation = {}
@@ -444,7 +444,7 @@ asx_asxderivatives_ntp_itch_v1_05.basis_of_quotation.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity: Total Bid Quantity available for execution.
 
 asx_asxderivatives_ntp_itch_v1_05.bid_quantity = {}
@@ -472,7 +472,7 @@ asx_asxderivatives_ntp_itch_v1_05.bid_quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Indicates the number of lots that represent a block lot for the order book.
 
 asx_asxderivatives_ntp_itch_v1_05.block_lot_size = {}
@@ -500,7 +500,7 @@ asx_asxderivatives_ntp_itch_v1_05.block_lot_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer Combination Trade Id: A non-zero value indicates that this trade is part of an execution
 -- cycle for a combination trade from the E or P message.
 
@@ -529,7 +529,7 @@ asx_asxderivatives_ntp_itch_v1_05.buyer_combination_trade_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer Order Id: Reference number of the Buyer’s order – 0 if order is aggressive.
 
 asx_asxderivatives_ntp_itch_v1_05.buyer_order_id = {}
@@ -557,7 +557,7 @@ asx_asxderivatives_ntp_itch_v1_05.buyer_order_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer Participant Id: Buying participant identifier of the owner of the aggressive order.
 
 asx_asxderivatives_ntp_itch_v1_05.buyer_participant_id = {}
@@ -596,7 +596,7 @@ asx_asxderivatives_ntp_itch_v1_05.buyer_participant_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer Side: Type of order
 
 asx_asxderivatives_ntp_itch_v1_05.buyer_side = {}
@@ -629,7 +629,7 @@ asx_asxderivatives_ntp_itch_v1_05.buyer_side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer Tradeable Instrument Id: Identifier of the Buyers Order Book.
 
 asx_asxderivatives_ntp_itch_v1_05.buyer_tradeable_instrument_id = {}
@@ -657,7 +657,7 @@ asx_asxderivatives_ntp_itch_v1_05.buyer_tradeable_instrument_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code: Indicates the type of security using ISO 10962 standard, CFI code values.
 
 asx_asxderivatives_ntp_itch_v1_05.cfi_code = {}
@@ -682,7 +682,7 @@ asx_asxderivatives_ntp_itch_v1_05.cfi_code.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Trade Id: A non-zero value indicates that this trade is part of an execution cycle
 -- for a combination trade.
 
@@ -711,7 +711,7 @@ asx_asxderivatives_ntp_itch_v1_05.combination_trade_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counter Party Id: Participant identifier of the aggressive party to the execution in
 -- non-anonymous markets. Space filled for anonymous instruments.
 
@@ -751,7 +751,7 @@ asx_asxderivatives_ntp_itch_v1_05.counter_party_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: The coupon percentage rate for bonds.
 
 asx_asxderivatives_ntp_itch_v1_05.coupon_rate = {}
@@ -779,7 +779,7 @@ asx_asxderivatives_ntp_itch_v1_05.coupon_rate.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Volume: Volume traded for the specified VOI Trade Date.
 
 asx_asxderivatives_ntp_itch_v1_05.cumulative_volume = {}
@@ -807,7 +807,7 @@ asx_asxderivatives_ntp_itch_v1_05.cumulative_volume.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency of contract.
 
 asx_asxderivatives_ntp_itch_v1_05.currency = {}
@@ -832,7 +832,7 @@ asx_asxderivatives_ntp_itch_v1_05.currency.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price: Price at which matching will occur.
 
 asx_asxderivatives_ntp_itch_v1_05.equilibrium_price = {}
@@ -866,7 +866,7 @@ asx_asxderivatives_ntp_itch_v1_05.equilibrium_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etr Lower Price: Lower range of the ETR.
 
 asx_asxderivatives_ntp_itch_v1_05.etr_lower_price = {}
@@ -900,7 +900,7 @@ asx_asxderivatives_ntp_itch_v1_05.etr_lower_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etr Price: Extreme Trade Range price (ETR), if zero, then MIR is not enforced.
 
 asx_asxderivatives_ntp_itch_v1_05.etr_price = {}
@@ -934,7 +934,7 @@ asx_asxderivatives_ntp_itch_v1_05.etr_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etr Upper Price: Upper range of the ETR.
 
 asx_asxderivatives_ntp_itch_v1_05.etr_upper_price = {}
@@ -968,7 +968,7 @@ asx_asxderivatives_ntp_itch_v1_05.etr_upper_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 asx_asxderivatives_ntp_itch_v1_05.event_code = {}
@@ -1000,7 +1000,7 @@ asx_asxderivatives_ntp_itch_v1_05.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange: Denotes the exchange identifier of the contract
 
 asx_asxderivatives_ntp_itch_v1_05.exchange = {}
@@ -1025,7 +1025,7 @@ asx_asxderivatives_ntp_itch_v1_05.exchange.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Volume traded.
 
 asx_asxderivatives_ntp_itch_v1_05.executed_quantity = {}
@@ -1053,7 +1053,7 @@ asx_asxderivatives_ntp_itch_v1_05.executed_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: The Settlement Date as specified in the ASX 24 Contract Specifications. Reported in
 -- Unix Time (number of seconds since 00:00 1 January 1970 GMT). Convert to AEST/ADST as appropriate
 -- to determine the date.
@@ -1086,7 +1086,7 @@ asx_asxderivatives_ntp_itch_v1_05.expiry_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Month: Month of expiry for futures contract types, zero otherwise.
 
 asx_asxderivatives_ntp_itch_v1_05.expiry_month = {}
@@ -1129,7 +1129,7 @@ asx_asxderivatives_ntp_itch_v1_05.expiry_month.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Year: Year of expiry (YYYY) for futures contract types, zero otherwise.
 
 asx_asxderivatives_ntp_itch_v1_05.expiry_year = {}
@@ -1157,7 +1157,7 @@ asx_asxderivatives_ntp_itch_v1_05.expiry_year.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Trade: Highest Traded Price.
 
 asx_asxderivatives_ntp_itch_v1_05.highest_trade = {}
@@ -1191,7 +1191,7 @@ asx_asxderivatives_ntp_itch_v1_05.highest_trade.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: Denotes the instrument identifier of the contract.
 
 asx_asxderivatives_ntp_itch_v1_05.instrument = {}
@@ -1216,7 +1216,7 @@ asx_asxderivatives_ntp_itch_v1_05.instrument.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: Reserved for future use.
 
 asx_asxderivatives_ntp_itch_v1_05.isin = {}
@@ -1246,7 +1246,7 @@ asx_asxderivatives_ntp_itch_v1_05.isin.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade: Last Traded Price.
 
 asx_asxderivatives_ntp_itch_v1_05.last_trade = {}
@@ -1280,7 +1280,7 @@ asx_asxderivatives_ntp_itch_v1_05.last_trade.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date: The Last Trading Day as specified in the ASX 24 Contract Specifications.
 -- Reported in Unix Time (number of seconds since 00:00 1 January 1970 GMT). Convert to AEST/ADST as
 -- appropriate to determine the date.
@@ -1313,7 +1313,7 @@ asx_asxderivatives_ntp_itch_v1_05.last_trading_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Volume: Last Traded Volume.
 
 asx_asxderivatives_ntp_itch_v1_05.last_volume = {}
@@ -1341,7 +1341,7 @@ asx_asxderivatives_ntp_itch_v1_05.last_volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs: Number of legs.
 
 asx_asxderivatives_ntp_itch_v1_05.legs = {}
@@ -1369,7 +1369,7 @@ asx_asxderivatives_ntp_itch_v1_05.legs.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Additional instrument series information.
 
 asx_asxderivatives_ntp_itch_v1_05.long_name = {}
@@ -1394,7 +1394,7 @@ asx_asxderivatives_ntp_itch_v1_05.long_name.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Or Face Value: The Contract Unit as specified in the ASX 24 Contract Specifications.
 
 asx_asxderivatives_ntp_itch_v1_05.lot_size_or_face_value = {}
@@ -1422,7 +1422,7 @@ asx_asxderivatives_ntp_itch_v1_05.lot_size_or_face_value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lowest Trade: Lowest Traded Price.
 
 asx_asxderivatives_ntp_itch_v1_05.lowest_trade = {}
@@ -1456,7 +1456,7 @@ asx_asxderivatives_ntp_itch_v1_05.lowest_trade.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matched Quantity: The indicative auction volume.
 
 asx_asxderivatives_ntp_itch_v1_05.matched_quantity = {}
@@ -1484,7 +1484,7 @@ asx_asxderivatives_ntp_itch_v1_05.matched_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Value: The number of days or years to maturity for bills or bonds as specified in the
 -- ASX 24 Contract Specifications.
 
@@ -1513,7 +1513,7 @@ asx_asxderivatives_ntp_itch_v1_05.maturity_value.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 asx_asxderivatives_ntp_itch_v1_05.message_count = {}
@@ -1541,7 +1541,7 @@ asx_asxderivatives_ntp_itch_v1_05.message_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 asx_asxderivatives_ntp_itch_v1_05.message_length = {}
@@ -1569,7 +1569,7 @@ asx_asxderivatives_ntp_itch_v1_05.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 asx_asxderivatives_ntp_itch_v1_05.message_type = {}
@@ -1626,7 +1626,7 @@ asx_asxderivatives_ntp_itch_v1_05.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the Nanoseconds, accurate to 1,000 nanoseconds.
 
 asx_asxderivatives_ntp_itch_v1_05.nanoseconds = {}
@@ -1654,7 +1654,7 @@ asx_asxderivatives_ntp_itch_v1_05.nanoseconds.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Number of open contracts at EOD for the specified VOI Trade Date.
 
 asx_asxderivatives_ntp_itch_v1_05.open_interest = {}
@@ -1682,7 +1682,7 @@ asx_asxderivatives_ntp_itch_v1_05.open_interest.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Trade: Opening Traded Price.
 
 asx_asxderivatives_ntp_itch_v1_05.opening_trade = {}
@@ -1716,7 +1716,7 @@ asx_asxderivatives_ntp_itch_v1_05.opening_trade.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opposite Order Id: Public Order Id of the order to be removed from the opposite side of the same
 -- Order Book id, as order has traded out.
 
@@ -1745,7 +1745,7 @@ asx_asxderivatives_ntp_itch_v1_05.opposite_order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opposite Side: Type of order
 
 asx_asxderivatives_ntp_itch_v1_05.opposite_side = {}
@@ -1778,7 +1778,7 @@ asx_asxderivatives_ntp_itch_v1_05.opposite_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opposite Tradeable Instrument Id: Identifier of the opposite Tradeable Instrument Id (references
 -- the combination Tradeable Instrument Id party to this trade).
 
@@ -1807,7 +1807,7 @@ asx_asxderivatives_ntp_itch_v1_05.opposite_tradeable_instrument_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Indicates the type of option
 
 asx_asxderivatives_ntp_itch_v1_05.option_type = {}
@@ -1840,7 +1840,7 @@ asx_asxderivatives_ntp_itch_v1_05.option_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Priority: Time priority of this order within the order book.
 
 asx_asxderivatives_ntp_itch_v1_05.order_book_priority = {}
@@ -1868,7 +1868,7 @@ asx_asxderivatives_ntp_itch_v1_05.order_book_priority.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Public order id of the order.
 
 asx_asxderivatives_ntp_itch_v1_05.order_id = {}
@@ -1896,7 +1896,7 @@ asx_asxderivatives_ntp_itch_v1_05.order_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Buyer: Participant identifier of the owner of the buying order. Blank for
 -- anonymous instruments.
 
@@ -1936,7 +1936,7 @@ asx_asxderivatives_ntp_itch_v1_05.participant_id_buyer.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Seller: Participant identifier of the owner of the selling order. Blank for
 -- anonymous instruments.
 
@@ -1976,7 +1976,7 @@ asx_asxderivatives_ntp_itch_v1_05.participant_id_seller.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payments Per Year: Number of payments per year for bonds.
 
 asx_asxderivatives_ntp_itch_v1_05.payments_per_year = {}
@@ -2004,7 +2004,7 @@ asx_asxderivatives_ntp_itch_v1_05.payments_per_year.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order.
 
 asx_asxderivatives_ntp_itch_v1_05.price = {}
@@ -2038,7 +2038,7 @@ asx_asxderivatives_ntp_itch_v1_05.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Display Decimals: Suggested number of decimals to display the price at.
 
 asx_asxderivatives_ntp_itch_v1_05.price_display_decimals = {}
@@ -2066,7 +2066,7 @@ asx_asxderivatives_ntp_itch_v1_05.price_display_decimals.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Fractional Denominator: Denominator of the price to yield the floating point price.
 
 asx_asxderivatives_ntp_itch_v1_05.price_fractional_denominator = {}
@@ -2094,7 +2094,7 @@ asx_asxderivatives_ntp_itch_v1_05.price_fractional_denominator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Leg: Price of the leg
 
 asx_asxderivatives_ntp_itch_v1_05.price_leg = {}
@@ -2128,7 +2128,7 @@ asx_asxderivatives_ntp_itch_v1_05.price_leg.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Method: Pricing method
 
 asx_asxderivatives_ntp_itch_v1_05.price_method = {}
@@ -2163,7 +2163,7 @@ asx_asxderivatives_ntp_itch_v1_05.price_method.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Minimum Tick: Minimum tick size. Divide by the Price Fractional Denominator to determine
 -- the floating point value.
 
@@ -2192,7 +2192,7 @@ asx_asxderivatives_ntp_itch_v1_05.price_minimum_tick.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Settlement: Prior Day Settlement price. Divide by the Price Fractional Denominator to
 -- determine the floating point value.
 
@@ -2227,7 +2227,7 @@ asx_asxderivatives_ntp_itch_v1_05.prior_day_settlement.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of lots added to the book (all volume is visible).
 
 asx_asxderivatives_ntp_itch_v1_05.quantity = {}
@@ -2255,7 +2255,7 @@ asx_asxderivatives_ntp_itch_v1_05.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Remaining: Volume remaining on Order after matching, if 0, order has traded out and
 -- should be deleted.
 
@@ -2284,7 +2284,7 @@ asx_asxderivatives_ntp_itch_v1_05.quantity_remaining.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ratio Leg: Ratio of the leg
 
 asx_asxderivatives_ntp_itch_v1_05.ratio_leg = {}
@@ -2312,7 +2312,7 @@ asx_asxderivatives_ntp_itch_v1_05.ratio_leg.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Side: Identifies side of the RFQ
 
 asx_asxderivatives_ntp_itch_v1_05.rfq_side = {}
@@ -2347,7 +2347,7 @@ asx_asxderivatives_ntp_itch_v1_05.rfq_side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC).
 
 asx_asxderivatives_ntp_itch_v1_05.second = {}
@@ -2387,7 +2387,7 @@ asx_asxderivatives_ntp_itch_v1_05.second.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seller Combination Trade Id: A non-zero value indicates that this trade is part of an execution
 -- cycle for a combination trade from the E or P message.
 
@@ -2416,7 +2416,7 @@ asx_asxderivatives_ntp_itch_v1_05.seller_combination_trade_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seller Order Id: Reference number of the Seller’s order – 0 if order is aggressive.
 
 asx_asxderivatives_ntp_itch_v1_05.seller_order_id = {}
@@ -2444,7 +2444,7 @@ asx_asxderivatives_ntp_itch_v1_05.seller_order_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seller Participant Id: Selling participant identifier of the owner of the aggressive order.
 
 asx_asxderivatives_ntp_itch_v1_05.seller_participant_id = {}
@@ -2483,7 +2483,7 @@ asx_asxderivatives_ntp_itch_v1_05.seller_participant_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seller Side: Type of order
 
 asx_asxderivatives_ntp_itch_v1_05.seller_side = {}
@@ -2516,7 +2516,7 @@ asx_asxderivatives_ntp_itch_v1_05.seller_side.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seller Tradeable Instrument Id: Identifier of the Seller’s Order Book.
 
 asx_asxderivatives_ntp_itch_v1_05.seller_tradeable_instrument_id = {}
@@ -2544,7 +2544,7 @@ asx_asxderivatives_ntp_itch_v1_05.seller_tradeable_instrument_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 asx_asxderivatives_ntp_itch_v1_05.sequence_number = {}
@@ -2572,7 +2572,7 @@ asx_asxderivatives_ntp_itch_v1_05.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 asx_asxderivatives_ntp_itch_v1_05.session = {}
@@ -2613,7 +2613,7 @@ asx_asxderivatives_ntp_itch_v1_05.session.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Indicates the current session state for the contract as per
 
 asx_asxderivatives_ntp_itch_v1_05.session_state = {}
@@ -2650,7 +2650,7 @@ asx_asxderivatives_ntp_itch_v1_05.session_state.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Type of order
 
 asx_asxderivatives_ntp_itch_v1_05.side = {}
@@ -2683,7 +2683,7 @@ asx_asxderivatives_ntp_itch_v1_05.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Leg: Side of the leg
 
 asx_asxderivatives_ntp_itch_v1_05.side_leg = {}
@@ -2731,7 +2731,7 @@ asx_asxderivatives_ntp_itch_v1_05.side_leg.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: Indicates source of message.
 
 asx_asxderivatives_ntp_itch_v1_05.source_id = {}
@@ -2756,7 +2756,7 @@ asx_asxderivatives_ntp_itch_v1_05.source_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike: Strike price of contract. Divide by the Strike Price Fractional Denominator to determine
 -- the floating point value.
 
@@ -2791,7 +2791,7 @@ asx_asxderivatives_ntp_itch_v1_05.strike.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Decimal Position: Number of decimals to display the strike price.
 
 asx_asxderivatives_ntp_itch_v1_05.strike_price_decimal_position = {}
@@ -2819,7 +2819,7 @@ asx_asxderivatives_ntp_itch_v1_05.strike_price_decimal_position.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Fractional Denominator: Denominator of the Strike Price to yield the floating point
 -- strike price.
 
@@ -2848,7 +2848,7 @@ asx_asxderivatives_ntp_itch_v1_05.strike_price_fractional_denominator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Minimum Tick: Minimum tick size for the Strike Price. Divide by the Strike Price
 -- Fractional Denominator to determine the floating point value.
 
@@ -2877,7 +2877,7 @@ asx_asxderivatives_ntp_itch_v1_05.strike_price_minimum_tick.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Name: The unique tradable instrument name.
 
 asx_asxderivatives_ntp_itch_v1_05.symbol_name = {}
@@ -2902,7 +2902,7 @@ asx_asxderivatives_ntp_itch_v1_05.symbol_name.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Message being communicated.
 
 asx_asxderivatives_ntp_itch_v1_05.text = {}
@@ -2927,7 +2927,7 @@ asx_asxderivatives_ntp_itch_v1_05.text.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Traded Volume: Total Traded Volume.
 
 asx_asxderivatives_ntp_itch_v1_05.total_traded_volume = {}
@@ -2955,7 +2955,7 @@ asx_asxderivatives_ntp_itch_v1_05.total_traded_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Trade Date. Represented as number of days since 1 January 1970.
 
 asx_asxderivatives_ntp_itch_v1_05.trade_date = {}
@@ -2983,7 +2983,7 @@ asx_asxderivatives_ntp_itch_v1_05.trade_date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Public trade id of the trade.
 
 asx_asxderivatives_ntp_itch_v1_05.trade_id = {}
@@ -3011,7 +3011,7 @@ asx_asxderivatives_ntp_itch_v1_05.trade_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price of trade (may be negative for combination trades).
 
 asx_asxderivatives_ntp_itch_v1_05.trade_price = {}
@@ -3045,7 +3045,7 @@ asx_asxderivatives_ntp_itch_v1_05.trade_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Nature of the match
 
 asx_asxderivatives_ntp_itch_v1_05.trade_type = {}
@@ -3088,7 +3088,7 @@ asx_asxderivatives_ntp_itch_v1_05.trade_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradeable Instrument Id: Identifier of the Order Book.
 
 asx_asxderivatives_ntp_itch_v1_05.tradeable_instrument_id = {}
@@ -3116,7 +3116,7 @@ asx_asxderivatives_ntp_itch_v1_05.tradeable_instrument_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradeable Instrument Id Leg: Instrument Id of the leg
 
 asx_asxderivatives_ntp_itch_v1_05.tradeable_instrument_id_leg = {}
@@ -3144,7 +3144,7 @@ asx_asxderivatives_ntp_itch_v1_05.tradeable_instrument_id_leg.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Tradeable Instrument Id: Identifier of the Underlying Tradeable Instrument (can be
 -- zero if underlying not defined).
 
@@ -3173,7 +3173,7 @@ asx_asxderivatives_ntp_itch_v1_05.underlying_tradeable_instrument_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Voi Trade Date: Trade Date the VOI information is applicable to.
 
 asx_asxderivatives_ntp_itch_v1_05.voi_trade_date = {}
@@ -3201,7 +3201,7 @@ asx_asxderivatives_ntp_itch_v1_05.voi_trade_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Volatility for an option contract.
 
 asx_asxderivatives_ntp_itch_v1_05.volatility = {}
@@ -3229,7 +3229,7 @@ asx_asxderivatives_ntp_itch_v1_05.volatility.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 asx_asxderivatives_ntp_itch_v1_05.timestamp = {}
@@ -3284,7 +3284,7 @@ end
 -- Dissect Asx AsxDerivatives Ntp Itch 1.05
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume And Open Interest Message: This message disseminates Volume and Open Interest (VOI)
 -- information for each trade date
 
@@ -3347,7 +3347,7 @@ asx_asxderivatives_ntp_itch_v1_05.volume_and_open_interest_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anomalous Order Threshold Publish Message: This message disseminates price band information to
 -- the market advising the setting, zeroing or adjusting of the Extreme Trade Range price, the
 -- Anomalous Order Threshold price and the associated ranges for a contract that requires Market
@@ -3424,7 +3424,7 @@ asx_asxderivatives_ntp_itch_v1_05.anomalous_order_threshold_publish_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Quote Message: This message is disseminated for anonymous Request for Quotes (RFQs)
 -- from the market
 
@@ -3483,7 +3483,7 @@ asx_asxderivatives_ntp_itch_v1_05.request_for_quote_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Message: This message disseminates free text information describing ad-hoc market events
 
 asx_asxderivatives_ntp_itch_v1_05.text_message = {}
@@ -3537,7 +3537,7 @@ asx_asxderivatives_ntp_itch_v1_05.text_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Settlement Message: This message disseminates the final settlement price of a future or
 -- option contracts order book for the trade date it pertains to
 
@@ -3612,7 +3612,7 @@ asx_asxderivatives_ntp_itch_v1_05.market_settlement_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open High Low Last Trade Adjustment Message: Market trade price adjustments are sent resulting
 -- from modifications of Open, High, Low, Last and volume statistics due to market operations, prior
 -- to the instrument moving to the next session within the trade date, or at the close of instrument
@@ -3688,7 +3688,7 @@ asx_asxderivatives_ntp_itch_v1_05.open_high_low_last_trade_adjustment_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price Message: This message is disseminated in response to changes in the equilibrium
 -- price for an order book during a pre-open period
 
@@ -3755,7 +3755,7 @@ asx_asxderivatives_ntp_itch_v1_05.equilibrium_price_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancellation Message: This message is sent whenever a trade is cancelled by ASX
 
 asx_asxderivatives_ntp_itch_v1_05.trade_cancellation_message = {}
@@ -3809,7 +3809,7 @@ asx_asxderivatives_ntp_itch_v1_05.trade_cancellation_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Trade Executed Message: The Combination Trade Executed Message is designed to provide
 -- details for executions where one or both orders are resting from a different order book id from
 -- the order book id of the trade
@@ -3917,7 +3917,7 @@ asx_asxderivatives_ntp_itch_v1_05.combination_trade_executed_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Executed Message: The Trade Message is designed to provide details for executions in
 -- combination order books. Trade Executed messages are reported in the same sequence as order
 -- execution messages are reported
@@ -3997,7 +3997,7 @@ asx_asxderivatives_ntp_itch_v1_05.trade_executed_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Order Deleted Message: This message is sent whenever the implied pricing or volume has
 -- changed due to price or volume movement of “real” orders for a side of a single contract number.
 -- When received, any implied volume is no longer accessible so the “implied” order of the indicated
@@ -4058,7 +4058,7 @@ asx_asxderivatives_ntp_itch_v1_05.implied_order_deleted_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Order Replaced Message: This message notifies the subscriber that an existing implied
 -- order is to be replaced when the implied price, volume or priority has changed due to a price or
 -- volume movement of “real” orders for a side of a single Tradeable Instrument Id
@@ -4130,7 +4130,7 @@ asx_asxderivatives_ntp_itch_v1_05.implied_order_replaced_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Order Added Message: This message is a similar format to the Order Added message, except
 -- the nature of this order is it has an implied price, implied volume and a priority that is
 -- derived from two or more “real” orders deriving the implied price
@@ -4202,7 +4202,7 @@ asx_asxderivatives_ntp_itch_v1_05.implied_order_added_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Executed Message: This message is sent whenever a resting order is matched with
 -- an open leg of a resting combination order in whole or in part
 
@@ -4297,7 +4297,7 @@ asx_asxderivatives_ntp_itch_v1_05.combination_order_executed_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Order Executed Message: This message is sent when orders are executed in the auction at
 -- the open of the market
 
@@ -4380,7 +4380,7 @@ asx_asxderivatives_ntp_itch_v1_05.auction_order_executed_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever a resting order of the book is executed in
 -- whole or in part and the counterparty to the trade is an aggressive order
 
@@ -4467,7 +4467,7 @@ asx_asxderivatives_ntp_itch_v1_05.order_executed_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message: This message is sent whenever an order in the book is cancelled by the
 -- owner, expired, cancelled by the exchange, purged or volume cancelled
 
@@ -4526,7 +4526,7 @@ asx_asxderivatives_ntp_itch_v1_05.order_deleted_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Volume Cancelled Message: An Order Volume Cancelled message is sent when an order is
 -- modified as a result of partial cancellation of volume
 
@@ -4589,7 +4589,7 @@ asx_asxderivatives_ntp_itch_v1_05.order_volume_cancelled_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An Order Added message indicates a new order or a restated order that has been
 -- accepted by the matching engine and added to the order book
 
@@ -4660,7 +4660,7 @@ asx_asxderivatives_ntp_itch_v1_05.add_order_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: This message indicates the current session state of a contract to the
 -- market
 
@@ -4715,7 +4715,7 @@ asx_asxderivatives_ntp_itch_v1_05.order_book_state_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bundle Leg
 
 asx_asxderivatives_ntp_itch_v1_05.bundle_leg = {}
@@ -4781,7 +4781,7 @@ asx_asxderivatives_ntp_itch_v1_05.bundle_leg.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bundles Symbol Directory: The Bundles Symbol Directory is a specialised reference data message
 -- used for defining combinations with legs greater than 6, specifically Bundle products with legs
 -- of 8, 12, 16 or 20 legs
@@ -4871,7 +4871,7 @@ asx_asxderivatives_ntp_itch_v1_05.bundles_symbol_directory.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Leg
 
 asx_asxderivatives_ntp_itch_v1_05.combination_leg = {}
@@ -4937,7 +4937,7 @@ asx_asxderivatives_ntp_itch_v1_05.combination_leg.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Symbol Directory Message: The Combination Symbol Directory is a specialised reference
 -- data message used for defining combinations with up to 6 legs. It represents both standard
 -- combinations defined by ASX and user defined combinations created by participants
@@ -5027,7 +5027,7 @@ asx_asxderivatives_ntp_itch_v1_05.combination_symbol_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Symbol Directory Message: The Options Symbol Directory message describes options and
 -- warrants contracts.
 
@@ -5190,7 +5190,7 @@ asx_asxderivatives_ntp_itch_v1_05.options_symbol_directory_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Symbol Directory Message: The Future Symbol Directory message describes futures contract
 
 asx_asxderivatives_ntp_itch_v1_05.future_symbol_directory_message = {}
@@ -5320,7 +5320,7 @@ asx_asxderivatives_ntp_itch_v1_05.future_symbol_directory_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Business Trade Date Message: This message will be sent as the last message for a Business
 -- Trade Date to signal no further messages will be disseminated for that date.
 
@@ -5371,7 +5371,7 @@ asx_asxderivatives_ntp_itch_v1_05.end_of_business_trade_date_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: A ‘seconds’ Nanoseconds is issued every second and any message thereafter will
 -- be stamped with the number of nanoseconds past the last Time message received as a time reference
 -- point
@@ -5422,7 +5422,7 @@ asx_asxderivatives_ntp_itch_v1_05.seconds_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 asx_asxderivatives_ntp_itch_v1_05.payload = {}
@@ -5467,7 +5467,7 @@ asx_asxderivatives_ntp_itch_v1_05.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 asx_asxderivatives_ntp_itch_v1_05.message_header = {}
@@ -5513,7 +5513,7 @@ asx_asxderivatives_ntp_itch_v1_05.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 asx_asxderivatives_ntp_itch_v1_05.message = {}
@@ -5583,7 +5583,7 @@ asx_asxderivatives_ntp_itch_v1_05.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 asx_asxderivatives_ntp_itch_v1_05.end_of_session = {}
@@ -5602,7 +5602,7 @@ asx_asxderivatives_ntp_itch_v1_05.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 asx_asxderivatives_ntp_itch_v1_05.heartbeat = {}
@@ -5621,7 +5621,7 @@ asx_asxderivatives_ntp_itch_v1_05.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 asx_asxderivatives_ntp_itch_v1_05.messages = {}
@@ -5653,7 +5653,7 @@ asx_asxderivatives_ntp_itch_v1_05.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 asx_asxderivatives_ntp_itch_v1_05.packet_header = {}
@@ -5706,7 +5706,7 @@ asx_asxderivatives_ntp_itch_v1_05.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 asx_asxderivatives_ntp_itch_v1_05.packet = {}

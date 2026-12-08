@@ -188,7 +188,7 @@ end
 -- Nasdaq NtxEquities LastSale Itch 4.0.2026 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in Nasdaq systems in a
 -- live/production, test, or demo state.
 
@@ -222,7 +222,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.authenticity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bloomberg Id: The composite ID that Bloomberg has assigned to the security.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.bloomberg_id = {}
@@ -247,7 +247,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.bloomberg_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.breached_level = {}
@@ -281,7 +281,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.breached_level.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Timestamp: TRF Reported timestamp. Set to 0 for non-TRF trades.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.client_timestamp = {}
@@ -340,7 +340,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.client_timestamp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition Modifier: Denotes the sale condition modifiers associated with the
 -- corrected trade transaction.
 
@@ -366,7 +366,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.corrected_sale_condition_modifier.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Control Number: Indicates the Nasdaq internal control number associated with the
 -- adjusted trade transaction.
 
@@ -392,7 +392,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.corrected_trade_control_number.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: Indicates the price for the corrected trade transaction.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.corrected_trade_price = {}
@@ -426,7 +426,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.corrected_trade_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Size: Indicates the number of shares for the corrected trade transaction.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.corrected_trade_size = {}
@@ -460,7 +460,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.corrected_trade_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the issue.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.current_trading_state = {}
@@ -495,7 +495,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.current_trading_state.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.etp_flag = {}
@@ -533,7 +533,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.etp_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.etp_leverage_factor = {}
@@ -561,7 +561,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.etp_leverage_factor.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System Event Codes
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.event_code = {}
@@ -598,7 +598,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.event_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: Indicates when a firm is not in compliance with Nasdaq continued
 -- listing requirements.
 
@@ -661,7 +661,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.financial_status_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.inverse_indicator = {}
@@ -694,7 +694,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.inverse_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.ipo_flag = {}
@@ -735,7 +735,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.ipo_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.issue_classification = {}
@@ -782,7 +782,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.issue_classification.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.issue_sub_type = {}
@@ -807,7 +807,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.issue_sub_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol: Denotes the Nasdaq-assigned issue symbol of the security for which the trade report
 -- is being generated.
 
@@ -833,7 +833,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.issue_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.level_1 = {}
@@ -867,7 +867,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.level_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.level_2 = {}
@@ -901,7 +901,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.level_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.level_3 = {}
@@ -935,7 +935,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.level_3.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -974,7 +974,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.luld_reference_price_tier.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates listing market or listing market tier for the issue.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.market_category = {}
@@ -1033,7 +1033,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.market_category.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Market Code.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.market_code = {}
@@ -1067,7 +1067,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.market_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.message_count = {}
@@ -1095,7 +1095,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.message_length = {}
@@ -1123,7 +1123,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.message_type = {}
@@ -1164,7 +1164,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Indicates the operational halt action for the security.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.operational_halt_action = {}
@@ -1197,7 +1197,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.operational_halt_action.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition Modifier: Defines the sale condition modifiers as reported on the
 -- original trade transaction.
 
@@ -1223,7 +1223,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.original_sale_condition_modifier.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Control Number: Indicates the source's internal control number associated with the
 -- given trade transaction.
 
@@ -1249,7 +1249,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.original_trade_control_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: Reported price for the transaction.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.original_trade_price = {}
@@ -1283,7 +1283,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.original_trade_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Size: Reported number of shares for transaction.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.original_trade_size = {}
@@ -1317,7 +1317,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.original_trade_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Originating Market Center Identifier: Denotes the Nasdaq market system that generated the trade
 -- report message.
 
@@ -1354,7 +1354,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.originating_market_center_identifier.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reflects the Market Ops or Market Watch code for the trading state change.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.reason = {}
@@ -1379,7 +1379,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.reason.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -1414,7 +1414,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.reg_sho_action.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.round_lot_size = {}
@@ -1442,7 +1442,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.round_lot_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.round_lots_only = {}
@@ -1475,7 +1475,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.round_lots_only.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier: Denotes the settlement type of the transaction.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.sale_condition_modifier = {}
@@ -1500,7 +1500,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.sale_condition_modifier.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Class: Indicates the primary listing market for the issue.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.security_class = {}
@@ -1539,7 +1539,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.security_class.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.sequence_number = {}
@@ -1567,7 +1567,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.session = {}
@@ -1608,7 +1608,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -1647,7 +1647,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.short_sale_threshold_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in Nasdaq execution system.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.stock = {}
@@ -1672,7 +1672,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.stock.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.timestamp = {}
@@ -1731,7 +1731,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq internal tracking number
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.tracking_number = {}
@@ -1759,7 +1759,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.tracking_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Control Number: Indicates the source's internal control number associated with the given
 -- trade transaction.
 
@@ -1785,7 +1785,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.trade_control_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Denotes the report price on the trade transaction.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.trade_price = {}
@@ -1819,7 +1819,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.trade_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Indicates the reported number of shares on the trade transaction.
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.trade_size = {}
@@ -1858,7 +1858,7 @@ end
 -- Dissect Nasdaq NtxEquities LastSale Itch 4.0.2026
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: An Operational Halt means that there has been an interruption of
 -- service on the identified security impacting only the designated Market Center.
 
@@ -1917,7 +1917,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.operational_halt_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Message: Informs data recipients when a MWCB has breached one of the established
 -- levels.
 
@@ -1968,7 +1968,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.mwcb_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -2027,7 +2027,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.mwcb_decline_level_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Nasdaq disseminates stock directory
 -- messages for all active Nasdaq and non Nasdaq listed security symbols.
 
@@ -2134,7 +2134,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.stock_directory_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Nasdaq processes orders based on the
 -- most Reg SHO Restriction status value.
 
@@ -2189,7 +2189,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.reg_sho_short_sale_price_test_restric
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Nasdaq uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -2252,7 +2252,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.stock_trading_action_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: The following message is used in the event that a trade transaction is
 -- corrected on the same business day that it is reported.
 
@@ -2347,7 +2347,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.trade_correction_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error Message: The following message is used in the event that a transaction is
 -- cancelled on the same business day that it is reported.
 
@@ -2426,7 +2426,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.trade_cancel_error_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: The following message is used to relay trade transactions that are reported
 -- for the current business day. Please note that Nasdaq only reports one-side of a trade execution
 -- on the Last Sale feeds.
@@ -2506,7 +2506,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.trade_report_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages is used to signal key market or data feed control
 -- events.
 
@@ -2557,7 +2557,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.system_event_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.payload = {}
@@ -2586,7 +2586,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.message_header = {}
@@ -2632,7 +2632,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.message = {}
@@ -2702,7 +2702,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.end_of_session = {}
@@ -2721,7 +2721,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.heartbeat = {}
@@ -2740,7 +2740,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.messages = {}
@@ -2772,7 +2772,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.messages.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.packet_header = {}
@@ -2825,7 +2825,7 @@ nasdaq_ntxequities_lastsale_itch_v4_0_2026.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_ntxequities_lastsale_itch_v4_0_2026.packet = {}

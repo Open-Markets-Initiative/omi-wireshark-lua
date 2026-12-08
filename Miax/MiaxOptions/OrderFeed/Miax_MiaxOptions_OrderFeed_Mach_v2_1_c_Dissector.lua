@@ -278,7 +278,7 @@ end
 -- Miax MiaxOptions OrderFeed Mach 2.1.c Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Order Status.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.action = {}
@@ -311,7 +311,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.action.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active On Miax: Indicates if this symbol is tradable on MIAX in the current session
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.active_on_miax = {}
@@ -344,7 +344,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.active_on_miax.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.application_protocol = {}
@@ -369,7 +369,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.application_protocol.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attributed Id: MIAX assigned Attributable ID (Executing Broker MPID) of an Order. Otherwise, it
 -- is space filled.
 
@@ -405,7 +405,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.attributed_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.call_or_put = {}
@@ -438,7 +438,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.call_or_put.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.closing_time = {}
@@ -463,7 +463,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.closing_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: issued by MIAX Futures Exchange during initial setup
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.computer_id = {}
@@ -488,7 +488,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.computer_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.end_sequence_number = {}
@@ -516,7 +516,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.end_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason: Event Reason value
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.event_reason = {}
@@ -549,7 +549,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.event_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
 -- Specifies number of nano-seconds since the seconds specified in “Expected Event Time Seconds”
 -- field.
@@ -579,7 +579,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.expected_event_time_nano_seconds_part.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
 -- in conjunction with the Nano-seconds part field.
 
@@ -615,7 +615,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.expected_event_time_seconds_part.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.expiration_date = {}
@@ -644,7 +644,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.expiration_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: the highest sequence number that the server currently has for the client
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.highest_sequence_number = {}
@@ -672,7 +672,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.highest_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of this individual leg. Number of contracts for this leg is: LegRatioQty
 -- * OrderQty
 
@@ -701,7 +701,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.leg_ratio_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of this individual leg
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.leg_side = {}
@@ -734,7 +734,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.leg_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
 -- acceptance as per MIAX rules
 
@@ -769,7 +769,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.liquidity_acceptance_increment_indicator.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.login_status = {}
@@ -822,7 +822,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.login_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.logout_reason = {}
@@ -863,7 +863,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.logout_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.logout_text = {}
@@ -884,7 +884,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.logout_text.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option: Long Term Option value
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.long_term_option = {}
@@ -917,7 +917,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.long_term_option.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Id: Matching Engine that originated the packet
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.matching_engine_id = {}
@@ -945,7 +945,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.matching_engine_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.message_type = {}
@@ -983,7 +983,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Miax Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by MIAX
 
@@ -1018,7 +1018,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.miax_bbo_posting_increment_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mor Version: Eg: MOR2.0
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.mor_version = {}
@@ -1043,7 +1043,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.mor_version.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Time at which this product is added/updated on MIAX system today.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.nanoseconds = {}
@@ -1071,7 +1071,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.nanoseconds.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of Legs. Variable from 2 to 8
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_legs = {}
@@ -1099,7 +1099,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_legs.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Matching Engines: Count of all Matching Engines for the exchange
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_matching_engines = {}
@@ -1127,7 +1127,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.number_of_matching_engines.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Openclose Indicator: Specifies if this order opens a position or closes a position. N/A when
 -- Origin is set to 4 = Market Maker or 5 = Non-Member Market Maker
 
@@ -1166,7 +1166,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.openclose_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.opening_time = {}
@@ -1191,7 +1191,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.opening_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
 -- quote/trade from this Underlying market
 
@@ -1240,7 +1240,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.opening_underlying_market_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: MIAX assigned Order ID
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_id = {}
@@ -1268,7 +1268,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Original Volume: Number of contracts specified on the order.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_original_volume = {}
@@ -1296,7 +1296,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_original_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price Long: Limit price of the order. Not applicable for Market Orders.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_long = {}
@@ -1330,7 +1330,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_long.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price Short: Limit price of the order. Zero for market orders.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_short = {}
@@ -1364,7 +1364,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_price_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side: Side of order.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_side = {}
@@ -1397,7 +1397,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order price type.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.order_type = {}
@@ -1430,7 +1430,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.order_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin: Specifies the order origin type.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.origin = {}
@@ -1467,7 +1467,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.origin.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet, including the header and application data
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.packet_length = {}
@@ -1495,7 +1495,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.packet_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Mach protocol packet type
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.packet_type = {}
@@ -1530,7 +1530,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.packet_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Quote Width: Maximum allowable width for a quote for this Option during regular trading
 -- in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.
 
@@ -1565,7 +1565,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.priority_quote_width.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: MIAX Product ID mapped to a given option. It is assigned per trading session and is
 -- valid for that session.
 
@@ -1594,7 +1594,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.product_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_message_type = {}
@@ -1629,7 +1629,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Volume Open: Number of contracts that are still open for trading at MIAX.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.remaining_volume_open = {}
@@ -1657,7 +1657,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.remaining_volume_open.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.requested_sequence_number = {}
@@ -1685,7 +1685,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.requested_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
 -- log into the currently active session
 
@@ -1714,7 +1714,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.requested_trading_session_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_1 = {}
@@ -1742,7 +1742,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_10 = {}
@@ -1770,7 +1770,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_10.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 32: Reserved for future use
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_32 = {}
@@ -1798,7 +1798,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_32.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_8 = {}
@@ -1826,7 +1826,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.reserved_8.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restricted Option: Restricted Option value
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.restricted_option = {}
@@ -1859,7 +1859,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.restricted_option.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Route Instruction: Route instruction that came with the order.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.route_instruction = {}
@@ -1892,7 +1892,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.route_instruction.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
 -- message gets sent again.
 
@@ -1933,7 +1933,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.seconds.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.security_symbol = {}
@@ -1958,7 +1958,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.security_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Original sequence number from the live feed.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.sequence_number = {}
@@ -1986,7 +1986,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
 -- channel (matches the MACH UDP Message Type byte; Miax Options uses Ascii message codes)
 
@@ -2015,7 +2015,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_message_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_length = {}
@@ -2043,7 +2043,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_type = {}
@@ -2086,7 +2086,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: Protocol version
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_version = {}
@@ -2111,7 +2111,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_version.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: MIAX assigned ID for the current trading session
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.session_id = {}
@@ -2139,7 +2139,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.session_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.session_number = {}
@@ -2167,7 +2167,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.session_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.start_sequence_number = {}
@@ -2195,7 +2195,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.start_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: MIAX Strategy ID is assigned per trading day and is valid only for that day.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.strategy_id = {}
@@ -2223,7 +2223,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.strategy_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.strike_price = {}
@@ -2257,7 +2257,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.strike_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.system_status = {}
@@ -2292,7 +2292,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.system_status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.test_text = {}
@@ -2313,7 +2313,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.test_text.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force Tif: Specifies how long the order remains in effect.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.time_in_force_tif = {}
@@ -2348,7 +2348,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.time_in_force_tif.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: The current trading session ID of the corresponding Matching Engine
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.trading_session_id = {}
@@ -2376,7 +2376,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.trading_session_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading Status value
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.trading_status = {}
@@ -2410,7 +2410,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.trading_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option.
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_symbol = {}
@@ -2435,7 +2435,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
 -- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
 
@@ -2470,7 +2470,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Reason: Update Reason value
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.update_reason = {}
@@ -2503,7 +2503,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.update_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX during initial setup
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.username = {}
@@ -2528,7 +2528,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.username.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.timestamp = {}
@@ -2583,7 +2583,7 @@ end
 -- Dissect Miax MiaxOptions OrderFeed Mach 2.1.c
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2639,7 +2639,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.test_packet.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2659,7 +2659,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.client_heartbeat.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2679,7 +2679,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.server_heartbeat.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
 -- session is finished
 
@@ -2699,7 +2699,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.trading_session_update.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -2760,7 +2760,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.goodbye_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -2821,7 +2821,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.logout_request.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request a retransmission server to
 -- retransmit a range of packets
 
@@ -2868,7 +2868,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.retransmission_request.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The SesM server sends a Login response packet in response a Login
 -- request packet from the client
 
@@ -2911,7 +2911,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.synchronization_complete.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response a Login request packet
 -- from the client
 
@@ -2966,7 +2966,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.login_response.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -3029,7 +3029,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.login_request.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Refresh Notification Message: Sent by MIAX Options over the MOR Retransmission Interface
 -- (SesM Unsequenced Data Packet) when the refresh response is complete.
 
@@ -3072,7 +3072,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_refresh_notification_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Message: This is the message format that will be used to disseminate MIAX Options
 -- Complex Orders.
 
@@ -3163,7 +3163,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.complex_order_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Definition: Complex Strategy Number of Legs
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.leg_definition = {}
@@ -3227,7 +3227,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.leg_definition.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Definition Update Message: This is the message format that will be used to
 -- disseminate stock option strategies traded on MIAX for the current session. The Strategy ID sent
 -- in this message is utilized by the Administrative Information Subscriber (AIS) Feed for Complex
@@ -3331,7 +3331,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.complex_strategy_definition_update_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Order Message: This is the message format that will be used to disseminate MIAX Options
 -- Simple Orders.
 
@@ -3434,7 +3434,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.simple_order_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Trading Status Notification Message: This message format will be used to notify firms
 -- of changes to the trading status of all the options of an underlying.
 
@@ -3497,7 +3497,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.underlying_trading_status_notification_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: This message format is used to notify the firms of the state changes of the
 -- system. This is a notification that applies to each Underlying group. Firms can use notifications
 -- as triggers in their system to ensure electronic synchronization of systems.
@@ -3553,7 +3553,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.system_state_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Series Update Message: This is the message format that will be used to disseminate all
 -- Option series traded on MIAX for the current session.
 
@@ -3664,7 +3664,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.simple_series_update_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Time Message: This is the message format that will be used to disseminate the “seconds”
 -- part of the timestamp that is applicable to all messages that are sent in the current second.
 
@@ -3714,7 +3714,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.system_time_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.data = {}
@@ -3740,7 +3740,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.data.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.application_message = {}
@@ -3797,7 +3797,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.application_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Options over the MOR Retransmission Interface (SesM
 -- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
 -- Request. Note: MIAX Options PDF assigns Response Type "R" (uppercase) to this message, colliding
@@ -3861,7 +3861,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Sent by the firm over the MOR Retransmission Interface (SesM Unsequenced
 -- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
 -- Message Type.
@@ -3905,7 +3905,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.refresh_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_message = {}
@@ -3927,7 +3927,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_message.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-lever protocol
 
@@ -3983,7 +3983,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.unsequenced_data_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
 -- be recoverable by the client in case of a connection loss
 
@@ -4045,7 +4045,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sequenced_data_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_payload = {}
@@ -4076,7 +4076,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_header = {}
@@ -4122,7 +4122,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.sesm_tcp_packet = {}
@@ -4203,7 +4203,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: SesM Packet
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.tcp_packet = {}
@@ -4257,7 +4257,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.tcp_packet.dissect = function(buffer, pac
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_session = {}
@@ -4276,7 +4276,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.end_of_session.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach Start of session
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.start_of_session = {}
@@ -4295,7 +4295,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.start_of_session.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.heartbeat = {}
@@ -4314,7 +4314,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.payload = {}
@@ -4337,7 +4337,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.mach_packet_header = {}
@@ -4391,7 +4391,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.mach_packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.mach_message = {}
@@ -4451,7 +4451,7 @@ miax_miaxoptions_orderfeed_mach_v2_1_c.mach_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet
 
 miax_miaxoptions_orderfeed_mach_v2_1_c.udp_packet = {}

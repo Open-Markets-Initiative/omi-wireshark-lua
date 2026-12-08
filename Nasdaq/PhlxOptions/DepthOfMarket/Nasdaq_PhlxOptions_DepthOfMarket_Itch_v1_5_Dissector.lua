@@ -251,7 +251,7 @@ end
 -- Nasdaq PhlxOptions DepthOfMarket Itch 1.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask: NOTE: When converted to a decimal format, this price is in fixed point format with 6 whole
 -- number places followed by 4 decimal digits. The display ask price of the new quote.
 
@@ -286,7 +286,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.ask.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The display ask price of the new quote.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.ask_price = {}
@@ -320,7 +320,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.ask_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Reference Number Delta: The ask reference number delta associated with the new quote
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.ask_reference_number_delta = {}
@@ -348,7 +348,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.ask_reference_number_delta.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: The ask contracts of the new quote.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.ask_size = {}
@@ -376,7 +376,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.ask_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Uniquely identifies the Auction for the trading day.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.auction_id = {}
@@ -404,7 +404,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.auction_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.auction_type = {}
@@ -438,7 +438,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.auction_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Reference Number: The base reference number
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.base_reference_number = {}
@@ -466,7 +466,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.base_reference_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid: The display bid price of the new quote. NOTE: When converted to a decimal format, this price
 -- is in fixed point format with 6 whole number places followed by 4 decimal digits.
 
@@ -501,7 +501,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.bid.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: NOTE: When converted to a decimal format, this price is in fixed point format with 3
 -- whole number places followed by 2 decimal digits. The display bid price of the new quote.
 
@@ -536,7 +536,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.bid_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Reference Number Delta: The bid reference number delta associated with the new quote.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.bid_reference_number_delta = {}
@@ -564,7 +564,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.bid_reference_number_delta.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: The bid contracts of the new quote.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.bid_size = {}
@@ -592,7 +592,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.bid_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Contracts: The number of contracts to be removed from the display size of the
 -- order/quote as the result of a cancellation.
 
@@ -621,7 +621,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.cancelled_contracts.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Reference Number Delta: The order/quote side reference number delta associated with the
 -- cancelled order/quote. n = 0 to (Total Number – 1)
 
@@ -650,7 +650,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.cancelled_reference_number_delta.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Reason
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.change_reason = {}
@@ -685,7 +685,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.change_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Number: Trade Group Id. Ties together all trades of a given atomic transaction in the
 -- matching engine.
 
@@ -714,7 +714,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.cross_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The PHLX® auction session for which the message is being generated.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.cross_type = {}
@@ -746,7 +746,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.cross_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the options security in the Options
 -- Market. The allowable values are:
 
@@ -782,7 +782,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.current_trading_state.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator: For Order Exposure only.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.customer_indicator = {}
@@ -818,7 +818,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.customer_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System Event Code
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.event_code = {}
@@ -846,7 +846,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.event_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Contracts: The number of contracts executed.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.executed_contracts = {}
@@ -874,7 +874,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.executed_contracts.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Day of the Month of expiration (1-31)
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.expiration_date = {}
@@ -902,7 +902,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.expiration_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month (1-12)
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.expiration_month = {}
@@ -930,7 +930,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.expiration_month.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.expiration_year = {}
@@ -958,7 +958,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.expiration_year.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.explicit_strike_price = {}
@@ -992,7 +992,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.explicit_strike_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Indicates the market side of the imbalance
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.imbalance_direction = {}
@@ -1025,7 +1025,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.imbalance_direction.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Price: The imbalance price.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.imbalance_price = {}
@@ -1059,7 +1059,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.imbalance_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Volume: The imbalance contracts.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.imbalance_volume = {}
@@ -1087,7 +1087,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.imbalance_volume.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Side: The type of order being added. Note: AON order is not posted on the option’s book.
 -- Hence it should not be used to calculate the best bid/ask.
 
@@ -1125,7 +1125,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.market_side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Execution Id. Identifies the component of an execution. Unique for a given day. The
 -- match number is also referenced in the Trade Break Message.
 
@@ -1154,7 +1154,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.match_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.message_count = {}
@@ -1182,7 +1182,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.message_length = {}
@@ -1210,7 +1210,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.message_type = {}
@@ -1268,7 +1268,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation for this option.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.mpv = {}
@@ -1302,7 +1302,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.mpv.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.nanoseconds = {}
@@ -1330,7 +1330,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.nanoseconds.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Reference Number Delta: The new reference number delta associated with the new order.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.new_reference_number_delta = {}
@@ -1358,7 +1358,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.new_reference_number_delta.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Reference Number Deltas: The number of single side deletes in this block. Max possible
 -- value = 360
 
@@ -1387,7 +1387,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.number_of_reference_number_deltas.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open State: The allowable values are:
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.open_state = {}
@@ -1420,7 +1420,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.open_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID assigned daily, valid for trading day.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.option_id = {}
@@ -1448,7 +1448,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.option_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.option_type = {}
@@ -1481,7 +1481,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.option_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Closing Type: Denotes which System Event is used to trigger the option closing process.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.options_closing_type = {}
@@ -1515,7 +1515,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.options_closing_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: PHLX ® assigned order ID.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.order_id = {}
@@ -1543,7 +1543,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number Delta: The unique reference number delta assigned to the new order. The
 -- order reference number is Increasing, but not necessarily sequential.
 
@@ -1572,7 +1572,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.order_reference_number_delta.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Ask Reference Number Delta: The original ask reference number delta associated with the
 -- order being replaced.
 
@@ -1601,7 +1601,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.original_ask_reference_number_delta.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Bid Reference Number Delta: The original bid reference number delta associated with the
 -- order being replaced.
 
@@ -1630,7 +1630,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.original_bid_reference_number_delta.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Reference Number Delta: The original reference number delta associated with the order
 -- being replaced.
 
@@ -1659,7 +1659,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.original_reference_number_delta.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Contracts: The total number of contracts that are eligible to be matched at the Current
 -- Reference Price. Zero for Order Exposure notifications.
 
@@ -1688,7 +1688,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.paired_contracts.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: NOTE: When converted to a decimal format, this price is in fixed point format with 6 whole
 -- number places followed by 4 decimal digits. The display price of the new order being added to the
 -- book.
@@ -1724,7 +1724,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected on time and sale displays and volume
 -- calculations.
 
@@ -1758,7 +1758,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.printable.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Number Delta: The order/quote reference number delta associated with the executed
 -- order.
 
@@ -1787,7 +1787,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.reference_number_delta.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.reserved_3 = {}
@@ -1815,7 +1815,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.reserved_3.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.second = {}
@@ -1853,7 +1853,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.second.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the security symbol.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.security_symbol = {}
@@ -1878,7 +1878,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.security_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.sequence_number = {}
@@ -1906,7 +1906,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.session = {}
@@ -1947,7 +1947,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Ask Size: The ask contracts of the new quote.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.short_ask_size = {}
@@ -1975,7 +1975,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.short_ask_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Bid Size: The bid contracts of the new quote.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.short_bid_size = {}
@@ -2003,7 +2003,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.short_bid_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Price: The display price of the new order being added to the book. NOTE: When converted to
 -- a decimal format, this price is in fixed point format with 3 whole number places followed by 2
 -- decimal digits.
@@ -2039,7 +2039,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.short_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Volume: The total number of contracts of the new order being added to the book.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.short_volume = {}
@@ -2067,7 +2067,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.short_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Identifies the source of the Option, valid for the trading day
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.source = {}
@@ -2095,7 +2095,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.source.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Denotes whether or not this option is tradable at the exchange. The allowable values
 -- are:
 
@@ -2129,7 +2129,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.tradable.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Indicator
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.trade_indicator = {}
@@ -2163,7 +2163,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.trade_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within exchange.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.underlying_symbol = {}
@@ -2188,7 +2188,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.underlying_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The total number of contracts of the new order being added to the book.
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.volume = {}
@@ -2216,7 +2216,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.timestamp = {}
@@ -2290,7 +2290,7 @@ end
 -- Dissect Nasdaq PhlxOptions DepthOfMarket Itch 1.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: This message is also sent as notification that there is an exposed
 -- buy (sell) order available for execution at the National Best Offer (Bid).
 
@@ -2369,7 +2369,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.auction_notification_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Order Execution Message: The Broken Trade Message is sent whenever an execution on
 -- PHLX ® is broken. An execution may be broken if it is found to be “clearly erroneous” pursuant to
 -- PHLX ® Clearly Erroneous Policy. A trade break is final; once a trade is broken, it cannot be
@@ -2422,7 +2422,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.broken_trade_order_execution_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Cross Trade Message: Options Auction Trade message is sent for every option when an
 -- auction in that option is completed. The message indicates the bulk volume associated with the
 -- auction event.
@@ -2490,7 +2490,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.options_cross_trade_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Auction Options Trade Message: This Options Trade Message is designed to provide execution
 -- details for match events involving non-displayable order types and Complex orders. (Note: There
 -- is a separate message for Option auction events.)
@@ -2558,7 +2558,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.non_auction_options_trade_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Delete Message: This message contains a block of Single Side Deletes. Each reference number
 -- inside the block represents an order or a side of a quote that is being cancelled. All remaining
 -- contracts are no longer accessible so the side should be removed from the book.
@@ -2621,7 +2621,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.block_delete_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Delete Message: The message is sent when a single quote is being cancelled. All remaining
 -- contracts are no longer accessible so the quote should be removed from the book.
 
@@ -2672,7 +2672,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.quote_delete_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Replace Long Form Message: This message is sent whenever a quote on the book is replaced.
 -- The replaced quote has new reference numbers on both sides.
 
@@ -2747,7 +2747,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.quote_replace_long_form_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Replace Short Form Message: This message is sent whenever a quote on the book is replaced.
 -- The replaced quote has new reference numbers on both sides.
 
@@ -2822,7 +2822,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.quote_replace_short_form_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Message: This message is sent whenever an order or a side of a quote is being
 -- updated for price and (or) contracts. The reference number associated with the order quote is
 -- unchanged.
@@ -2882,7 +2882,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.single_side_update_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Delete Message: The message is sent when an order or a side of a quote is being
 -- cancelled. All remaining contracts are no longer accessible so the side should be removed from
 -- the book.
@@ -2930,7 +2930,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.single_side_delete_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Long Form Message: This message is sent whenever an order on the book is
 -- replaced. The replacement has a new reference number and replaces the prior reference number.
 
@@ -2993,7 +2993,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.single_side_replace_long_form_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message Short Form: This message is sent whenever an order on the book is replaced.
 -- The replacement has a new reference number and replaces the prior reference number.
 
@@ -3056,7 +3056,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.order_replace_message_short_form.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Message Long Form: This message is sent whenever one side of a quote on the
 -- book is replaced. The replacement has a new reference number and replaces the prior reference
 -- number.
@@ -3116,7 +3116,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.single_side_replace_message_long_form
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Message Short Form: This message is sent whenever one side of a quote on the
 -- book is replaced. The replacement has a new reference number and replaces the prior reference
 -- number.
@@ -3176,7 +3176,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.single_side_replace_message_short_for
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Cancel Message: This message is sent whenever an order or a side of a quote on the
 -- book is modified as a result of a partial cancellation.
 
@@ -3227,7 +3227,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.single_side_cancel_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Executed With Price Message: This message is sent whenever an incoming Side order is
 -- executed against the book in whole or in part at a price different from the initial display
 -- price. Since the execution price is different than the display price of the original Add/Replace,
@@ -3299,7 +3299,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.single_side_executed_with_price_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Executed Message: This message is sent whenever a Side order is executed in whole or
 -- in part. It is possible to receive several Single Side Executed Messages for the same Side order
 -- if that Side order is executed in several parts. The multiple Single Side Executed Messages on
@@ -3363,7 +3363,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.single_side_executed_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Message Long Form: An Add Quote Message indicates that a new quote has been accepted by
 -- the PHLX ® options system and was added to the displayable book. The message includes a unique
 -- Bid/Ask Reference Numbers used by the options system to track the quote.
@@ -3435,7 +3435,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.add_quote_message_long_form.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Message Short Form: An Add Quote Message indicates that a new quote has been accepted
 -- by the PHLX ® options system and was added to the displayable book. The message includes a unique
 -- Bid/Ask Reference Numbers used by the options system to track the quote.
@@ -3507,7 +3507,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.add_quote_message_short_form.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message Long Form: An Add Order Message indicates that a new order has been accepted by
 -- the options system and was added to the displayable book. The message includes a day-unique Order
 -- Reference Number used by options system to track the order.
@@ -3575,7 +3575,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.add_order_message_long_form.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message Short Form: An Add Order Message indicates that a new order has been accepted
 -- by the options system and was added to the displayable book. The message includes a day-unique
 -- Order Reference Number used by options system to track the order.
@@ -3643,7 +3643,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.add_order_message_short_form.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Open Message: The options system plans to disseminate the Option Open Message for each
 -- option as soon as the opening is completed. Upon receipt of the open state message, firms should
 -- be advised that the option denoted in the message is now available for auto execution within the
@@ -3697,7 +3697,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.security_open_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: The options system uses this administrative message to indicate the
 -- current trading status of an index or equity option within the PHLX ® Options Market.
 
@@ -3748,7 +3748,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.trading_action_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Directory Message: At the start of each trading day, the options system disseminates
 -- option symbol directory messages for all active option symbols in the PHLX ® options system.
 
@@ -3839,7 +3839,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.option_directory_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Reference Message: This message indicates the base reference number to which all the
 -- order/quote/trade reference number deltas must be added to obtain the absolute order/quote PHLX
 -- reference number.
@@ -3887,7 +3887,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.base_reference_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event. The format is as follows:
 
@@ -3934,7 +3934,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.system_event_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: The system event message type is used to signal a market or data feed handler
 -- event.
 
@@ -3984,7 +3984,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.seconds_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.payload = {}
@@ -4030,7 +4030,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.message_header = {}
@@ -4076,7 +4076,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.message = {}
@@ -4146,7 +4146,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.end_of_session = {}
@@ -4165,7 +4165,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.heartbeat = {}
@@ -4184,7 +4184,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.messages = {}
@@ -4216,7 +4216,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.messages.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.packet_header = {}
@@ -4269,7 +4269,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_5.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_phlxoptions_depthofmarket_itch_v1_5.packet = {}

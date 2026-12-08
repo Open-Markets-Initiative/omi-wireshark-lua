@@ -306,7 +306,7 @@ end
 -- Bist BorsaIstanbul GeniumInet Ouch 2025.0206 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -347,7 +347,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.accepted_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.accepted_session = {}
@@ -372,7 +372,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.accepted_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid price. Number of decimals and allowed tick steps are given by the Order book
 -- Directory message in ITCH
 
@@ -401,7 +401,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Bid quantity
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_size = {}
@@ -429,7 +429,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.bid_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Account: Pass-thru field. Mandatory for Fund orders (Agency/Fund Code). Account Info
 -- should use this field for the derivatives market
 
@@ -455,7 +455,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_account.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Category: Type of client. Not used by the derivatives market
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_category = {}
@@ -493,7 +493,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_category.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_type = {}
@@ -529,7 +529,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Info: Pass-thru client reference field. Non-printable ASCII characters should not exist
 -- in this field
 
@@ -555,7 +555,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.customer_info.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_text = {}
@@ -576,7 +576,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity: Display quantity if reserved order, otherwise set to zero (0)
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.display_quantity = {}
@@ -604,7 +604,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.display_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Info Alpha 16: Client account number
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.exchange_info_alpha_16 = {}
@@ -629,7 +629,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.exchange_info_alpha_16.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Info Alpha 32: Client account number. Only the first 16 bytes are used. Account Info
 -- should use this field for the equity market
 
@@ -655,7 +655,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.exchange_info_alpha_32.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Order Token: Should be the Order Token from the original Enter Order, not from any
 -- intermediate replaces
 
@@ -681,7 +681,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.existing_order_token.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Backend-generated identifier, unique per trade message
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.match_id = {}
@@ -709,7 +709,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.match_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: UNIX time (number of nanoseconds since 1970-01-01 00:00:00 UTC)
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.nanoseconds = {}
@@ -737,7 +737,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.nanoseconds.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Quote Entries: Number of double-sided quotes in the following QuoteSet repeating group.
 -- Currently restricted to a maximum of 5
 
@@ -766,7 +766,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.no_quote_entries.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Hours: Off-hours indicator. Used by the derivatives market
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.off_hours = {}
@@ -799,7 +799,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.off_hours.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price: Offer price. Number of decimals and allowed tick steps are given by the Order book
 -- Directory message in ITCH
 
@@ -828,7 +828,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size: Offer quantity
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_size = {}
@@ -856,7 +856,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.offer_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Position update for the account
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.open_close = {}
@@ -890,7 +890,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.open_close.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Order book identifier
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_book_id = {}
@@ -918,7 +918,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_book_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The identifier assigned to the order by the system
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_id = {}
@@ -946,7 +946,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_state = {}
@@ -981,7 +981,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Token: Client-generated order identifier
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_token = {}
@@ -1006,7 +1006,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_token.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.packet_length = {}
@@ -1034,7 +1034,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.packet_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.password = {}
@@ -1059,7 +1059,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.password.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Quantity: Pre-trade quantity
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.pre_trade_quantity = {}
@@ -1087,7 +1087,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.pre_trade_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Order Token: Order token of the order that was replaced
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.previous_order_token = {}
@@ -1112,7 +1112,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.previous_order_token.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Signed integer price. Number of decimals and allowed tick steps are given by the Order
 -- book Directory message in ITCH
 
@@ -1141,7 +1141,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Order quantity. Must be a multiple of the Round Lot Size for the order book
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.quantity = {}
@@ -1169,7 +1169,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.quantity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Side: Side of the acknowledged quote
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_side = {}
@@ -1202,7 +1202,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_side.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status: Identifies the status of the mass quote acknowledgement
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_status = {}
@@ -1239,7 +1239,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: System change reason code for the cancellation
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reason = {}
@@ -1322,7 +1322,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Backend error code. See System Error Messages Reference for more information
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_code = {}
@@ -1350,7 +1350,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_reason_code = {}
@@ -1383,7 +1383,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reject_reason_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Open Close: Position update for the account
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_open_close = {}
@@ -1418,7 +1418,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_open_close.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replacement Order Token: Client-generated replacement order identifier. Must not be a token
 -- previously used in Enter Order or Replace Order transactions
 
@@ -1444,7 +1444,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.replacement_order_token.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1485,7 +1485,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.requested_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1511,7 +1511,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.requested_session.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Numeric Unsigned 16: Reserved for future use
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_16 = {}
@@ -1539,7 +1539,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_16.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Numeric Unsigned 2: Reserved for future use
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_2 = {}
@@ -1567,7 +1567,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_2.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Numeric Unsigned 8: Reserved for future use
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_8 = {}
@@ -1595,7 +1595,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.reserved_numeric_unsigned_8.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_message_type = {}
@@ -1633,7 +1633,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_type = {}
@@ -1670,7 +1670,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Order side
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.side = {}
@@ -1704,7 +1704,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.side.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Smp Id: Defines that the order is eligible for self-match prevention. For SMP Level 1, assigned
 -- by member; for SMP Level 2, assigned by the exchange
 
@@ -1730,7 +1730,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Smp Level: Indicates the scope of self-match prevention
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_level = {}
@@ -1764,7 +1764,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_level.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Smp Method: Indicates the action that should be undertaken by the trading system in case of a
 -- potential self-match
 
@@ -1800,7 +1800,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.smp_method.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.time_in_force = {}
@@ -1834,7 +1834,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.time_in_force.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Signed integer trade price. Number of decimals is given by the Order book Directory
 -- message in ITCH
 
@@ -1863,7 +1863,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.trade_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity: Quantity executed in this trade
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.traded_quantity = {}
@@ -1891,7 +1891,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.traded_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_message_type = {}
@@ -1927,7 +1927,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.username = {}
@@ -1957,7 +1957,7 @@ end
 -- Dissect Bist BorsaIstanbul GeniumInet Ouch 2025.0206
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1977,7 +1977,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.end_of_session.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1997,7 +1997,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Rejection: A negative response to a Mass Quote message. If an individual quote in the
 -- mass quote is rejected, a single Mass Quote Rejection is sent for that quote with the Order Book
 -- Id populated. If all quotes in the mass quote message are rejected, only one Mass Quote Rejection
@@ -2054,7 +2054,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_rejection.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Acknowledgement: A positive response to a Mass Quote message. Every quote in a mass
 -- quote message must be responded to with an individual message (Mass Quote Acknowledgement or Mass
 -- Quote Rejection). If the individual quote in mass quote is accepted, the system sends two Mass
@@ -2127,7 +2127,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote_acknowledgement.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed: Returned when a partial or full fill occurs. In case of a combination order fill,
 -- one Order Executed message will be received per leg.
 
@@ -2198,7 +2198,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_executed.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled: Informs that an order has been canceled. This could be acknowledging a Cancel
 -- Order message, or the result of system cancellation. Order Canceled messages are sent when orders
 -- are suspended due to connection loss; more than one Order Canceled message may be received for
@@ -2263,7 +2263,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_canceled.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced: Acknowledges the receipt and acceptance of a valid Replace Order message. The
 -- data fields from the Replace Order message are echoed back, though accepted values may differ
 -- from entered values for some fields. Uses the Order State field to denote that a replace was
@@ -2372,7 +2372,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_replaced.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected: Used to reject Enter Order messages, Cancel Order messages, and Replace Order
 -- messages.
 
@@ -2423,7 +2423,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_rejected.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted: Acknowledges the receipt and acceptance of a valid Enter Order message. The data
 -- fields from the Enter Order message are echoed back, though accepted values may differ from
 -- entered values for some fields. Accepted messages are guaranteed to come before any Executed or
@@ -2544,7 +2544,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.order_accepted.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2571,7 +2571,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2665,7 +2665,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.sequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2708,7 +2708,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_rejected_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2762,7 +2762,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_accepted_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2818,7 +2818,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.debug_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_payload = {}
@@ -2843,7 +2843,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_header = {}
@@ -2889,7 +2889,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_soup_bin_tcp_packet = {}
@@ -2970,7 +2970,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet = {}
@@ -3024,7 +3024,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.server_packet.dissect = function(b
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3044,7 +3044,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.logout_request.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3064,7 +3064,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Set: One double-sided quote entry in a repeating Mass Quote QuoteSet group. Repeats No
 -- Quote Entries times, up to a maximum of 5, within the containing Mass Quote message.
 
@@ -3129,7 +3129,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.quote_set.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote: Used by market makers to send two-sided quotes into a market. Allows submission of
 -- multiple quotes (currently restricted to 5) in a single message. Quotes for different securities
 -- must belong to the same partition. One quote (two-sided) per participant per instrument is
@@ -3209,7 +3209,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.mass_quote.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel By Order Id: Cancels any order in the book, regardless of which session it was inserted
 -- over, using the system-generated Order ID. The response to a successful Cancel by Order Id is an
 -- Order Canceled message. Failed requests are rejected with the Order Rejected message.
@@ -3261,7 +3261,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_by_order_id.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order: Cancels an existing order entered via OUCH. Partial cancels are not supported; use
 -- Replace Order to modify an existing order. The response to a successful Cancel Order is an Order
 -- Canceled message. Failed Cancel Order messages are rejected with the Order Rejected message.
@@ -3305,7 +3305,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.cancel_order.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order: Modifies an existing order entered via OUCH. The response is an Order Replaced
 -- message if the modification was successful, or an Order Rejected message if the replace failed.
 
@@ -3388,7 +3388,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.replace_order.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order: Enters a new order into the system. The response to a successful Enter Order is an
 -- Order Accepted message. If the order is rejected, the Order Rejected message will be returned.
 
@@ -3495,7 +3495,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.enter_order.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -3520,7 +3520,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3576,7 +3576,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.unsequenced_data_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3631,7 +3631,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.login_request_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_payload = {}
@@ -3655,7 +3655,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_header = {}
@@ -3701,7 +3701,7 @@ bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_soup_bin_tcp_packet = {}
@@ -3782,7 +3782,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 bist_borsaistanbul_geniuminet_ouch_v2025_0206.client_packet = {}

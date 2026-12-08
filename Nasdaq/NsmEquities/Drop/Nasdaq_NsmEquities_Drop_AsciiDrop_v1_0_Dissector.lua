@@ -181,7 +181,7 @@ end
 -- Nasdaq NsmEquities Drop AsciiDrop 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell: The side of the trade executed.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.buy_sell = {}
@@ -216,7 +216,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.buy_sell.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: For cancel messages, the cancel reason value.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.cancel_reason = {}
@@ -255,7 +255,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.cancel_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: The capacity as specified by the order entry firm.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.capacity = {}
@@ -289,7 +289,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.capacity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Code: The clearing path this trade will take.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.clearing_code = {}
@@ -321,7 +321,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.clearing_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comma: Field separator
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.comma = {}
@@ -349,7 +349,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.comma.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cr: Carriage return ending the line
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.cr = {}
@@ -381,7 +381,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.cr.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: The order entry firm.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.firm = {}
@@ -406,7 +406,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.firm.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lf: Line feed ending the line
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.lf = {}
@@ -438,7 +438,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.lf.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Code: For execution messages, the liquidity code value.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.liquidity_code = {}
@@ -506,7 +506,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.liquidity_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The match number assigned by Nasdaq to this trade. Each match consists of an
 -- execution between a buy order and a sell order.
 
@@ -547,7 +547,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.match_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The event the line reports
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.message_type = {}
@@ -582,7 +582,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: For a new order accepted, the limit price of the order; for an execution, the execution
 -- price; for a cancel, the limit price of the open order.
 
@@ -623,7 +623,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference: The order unique reference number assigned by Nasdaq to this order.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.reference = {}
@@ -663,7 +663,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.reference.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: For a new order accept, the total number of shares entered; for a cancel, the incremental
 -- number of shares canceled; for an execution, the incremental number of shares executed in this
 -- trade; for a broken execution, the number of shares in the previously transmitted execution.
@@ -705,7 +705,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.shares.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: The source of the order. Typically the account of the OUCH port used to enter the order,
 -- but can also have the special value "$PHON " for orders received via the phone desk.
 
@@ -731,7 +731,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.source.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: The stock symbol.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.stock = {}
@@ -756,7 +756,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.stock.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: On messages other than executions and breaks the Match field carries the order's
 -- Time in Force (TIF).
 
@@ -797,7 +797,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.time_in_force.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp: The time the event occurred, seconds past midnight Eastern with a written decimal
 -- point and three decimals (milliseconds)
 
@@ -823,7 +823,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.time_stamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: The free form Token field as specified by the order entry firm when the order was entered.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.token = {}
@@ -848,7 +848,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.token.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User: The free form User field as specified by the order entry firm when the order was entered.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.user = {}
@@ -878,7 +878,7 @@ end
 -- Dissect Nasdaq NsmEquities Drop AsciiDrop 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Execution Broken Message: Previous execution broken.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.previous_execution_broken_message = {}
@@ -1016,7 +1016,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.previous_execution_broken_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Order Canceled Message: Existing order canceled.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.existing_order_canceled_message = {}
@@ -1154,7 +1154,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.existing_order_canceled_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Order Executed Message: Existing order executed.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.existing_order_executed_message = {}
@@ -1292,7 +1292,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.existing_order_executed_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Accepted Message: New order accepted.
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.new_order_accepted_message = {}
@@ -1430,7 +1430,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.new_order_accepted_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Branch
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.message = {}
@@ -1453,7 +1453,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.message.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Time Stamp and Type opening every Drop message line
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.message_header = {}
@@ -1503,7 +1503,7 @@ nasdaq_nsmequities_drop_asciidrop_v1_0.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: A fixed length, comma delimited, CR/LF terminated Drop message line
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.frame = {}
@@ -1592,7 +1592,7 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line: Drop line session: a run of CR/LF terminated lines
 
 nasdaq_nsmequities_drop_asciidrop_v1_0.line = {}

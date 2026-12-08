@@ -146,7 +146,7 @@ end
 -- Bmv BmvMarketData Product28 Intra 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime: Date and time the packet is created
 
 bmv_bmvmarketdata_product28_intra_v1_1.datetime = {}
@@ -174,7 +174,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.datetime.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ending Time: Recess official ending time. Only used when an official recess or automatic recess
 -- occurred.
 
@@ -203,7 +203,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.ending_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See the table of System Event Codes Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product28_intra_v1_1.event_code = {}
@@ -255,7 +255,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.event_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Number: Always zero
 
 bmv_bmvmarketdata_product28_intra_v1_1.instrument_number = {}
@@ -283,7 +283,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.instrument_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Packet length, including header and all attached messages
 
 bmv_bmvmarketdata_product28_intra_v1_1.length = {}
@@ -311,7 +311,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: See the table of Markets Catalog (only used when there is an official recess) on the
 -- Connections and Appendix document
 
@@ -383,7 +383,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.market.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: See Market Data Groups Catalog
 
 bmv_bmvmarketdata_product28_intra_v1_1.market_data_group = {}
@@ -450,7 +450,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.market_data_group.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Indicates message length contained in this message block
 
 bmv_bmvmarketdata_product28_intra_v1_1.message_length = {}
@@ -478,7 +478,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.message_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the message
 
 bmv_bmvmarketdata_product28_intra_v1_1.message_type = {}
@@ -513,7 +513,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin Price
 
 bmv_bmvmarketdata_product28_intra_v1_1.origin_price = {}
@@ -547,7 +547,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.origin_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending: A: Preopening C: After closing
 
 bmv_bmvmarketdata_product28_intra_v1_1.sending = {}
@@ -580,7 +580,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.sending.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Recess’s official sending time. Only used when official recess has occurred.
 
 bmv_bmvmarketdata_product28_intra_v1_1.sending_time = {}
@@ -608,7 +608,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.sending_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message attached to header
 
 bmv_bmvmarketdata_product28_intra_v1_1.sequence_number = {}
@@ -636,7 +636,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Current session identifier
 
 bmv_bmvmarketdata_product28_intra_v1_1.session = {}
@@ -664,7 +664,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.session.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Messages: Number of messages after the header
 
 bmv_bmvmarketdata_product28_intra_v1_1.total_messages = {}
@@ -697,7 +697,7 @@ end
 -- Dissect Bmv BmvMarketData Product28 Intra 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Origin Message: Closing price origin
 
 bmv_bmvmarketdata_product28_intra_v1_1.closing_price_origin_message = {}
@@ -747,7 +747,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.closing_price_origin_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Events System Message: The system of events message is used to inform that an event has occurred,
 -- which needs to be of public domain.
 
@@ -806,7 +806,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.events_system_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bmv_bmvmarketdata_product28_intra_v1_1.payload = {}
@@ -825,7 +825,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message length and message type
 
 bmv_bmvmarketdata_product28_intra_v1_1.message_header = {}
@@ -871,7 +871,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: BMV INTRA Multicast message block
 
 bmv_bmvmarketdata_product28_intra_v1_1.message_block = {}
@@ -937,7 +937,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.message_block.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- INTRA Multicast Header: BMV INTRA Multicast Header
 
 bmv_bmvmarketdata_product28_intra_v1_1.intra_multicast_header = {}
@@ -999,7 +999,7 @@ bmv_bmvmarketdata_product28_intra_v1_1.intra_multicast_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bmv INTRA Multicast Udp Packet
 
 bmv_bmvmarketdata_product28_intra_v1_1.packet = {}

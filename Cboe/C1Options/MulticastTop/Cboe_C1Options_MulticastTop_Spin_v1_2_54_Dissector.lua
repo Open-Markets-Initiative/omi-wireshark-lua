@@ -234,7 +234,7 @@ end
 -- Cboe C1Options MulticastTop Spin 1.2.54 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Quantity Long: Number of customer contracts on the inside ask. A zero value denotes
 -- there are no customer contracts at the inside price. If Customer bit is set, this will be the
 -- number of customer contracts on the inside ask considering only customer firm quotes. Will always
@@ -265,7 +265,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.ask_customer_quantity_long.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Quantity Short: Number of customer contracts on the inside ask. A zero value denotes
 -- there are no customer contracts at the inside price. If Customer bit is set, this will be the
 -- number of customer contracts on the inside ask considering only customer firm quotes. Will always
@@ -296,7 +296,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.ask_customer_quantity_short.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: Ask Price.
 
 cboe_c1options_multicasttop_spin_v1_2_54.ask_price_long = {}
@@ -330,7 +330,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.ask_price_long.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: Ask Price.
 
 cboe_c1options_multicasttop_spin_v1_2_54.ask_price_short = {}
@@ -364,7 +364,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.ask_price_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Long: Total number of contracts on the inside ask (customer and non-customer). A
 -- zero value indicates there is no ask. If Customer bit is set, this will be zero.
 
@@ -393,7 +393,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.ask_quantity_long.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Short: Total number of contracts on the inside ask (customer and non-customer). A
 -- zero value indicates there is no ask. If Customer bit is set, this will be zero.
 
@@ -422,7 +422,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.ask_quantity_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Quantity Long: Number of customer contracts on the inside bid. A zero value denotes
 -- there are no customer contracts at the inside price. If Customer bit is set, this will be the
 -- number of customer contracts on the inside bid considering only customer firm quotes. Will always
@@ -453,7 +453,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.bid_customer_quantity_long.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Quantity Short: Number of customer contracts on the inside bid. A zero value denotes
 -- there are no customer contracts at the inside price. If Customer bit is set, this will be the
 -- number of customer contracts on the inside bid considering only customer firm quotes. Will always
@@ -484,7 +484,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.bid_customer_quantity_short.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Bid Price.
 
 cboe_c1options_multicasttop_spin_v1_2_54.bid_price_long = {}
@@ -518,7 +518,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.bid_price_long.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Bid Price.
 
 cboe_c1options_multicasttop_spin_v1_2_54.bid_price_short = {}
@@ -552,7 +552,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.bid_price_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Long: Total number of contracts on the inside bid (customer and non-customer). A
 -- zero value indicates there is no bid. If Customer bit is set, this will be zero.
 
@@ -581,7 +581,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.bid_quantity_long.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Short: Total number of contracts on the inside bid (customer and non-customer). A
 -- zero value indicates there is no bid. If Customer bit is set, this will be zero.
 
@@ -610,7 +610,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.bid_quantity_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Quantity Long: Number of customer contracts on the inside book. A zero value denotes
 -- that there are no customer contracts at the inside price. If Customer bit is set, this will be
 -- the number of customer contracts on the inside book considering only customer firm quotes. Will
@@ -641,7 +641,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.customer_quantity_long.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Quantity Short: Number of customer contracts on the inside book. A zero value denotes
 -- that there are no customer contracts at the inside price. If Customer bit is set, this will be
 -- the number of customer contracts on the inside book considering only customer firm quotes. Will
@@ -672,7 +672,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.customer_quantity_short.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Epoch Time: C1 Options Only. Number of whole seconds since the Epoch (midnight January 1, 1970
 -- UTC).
 
@@ -701,7 +701,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.epoch_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this trade. Execution Id is also
 -- referenced in the Trade Break message.
 
@@ -730,7 +730,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.execution_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_c1options_multicasttop_spin_v1_2_54.feed_symbol = {}
@@ -755,7 +755,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.feed_symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_c1options_multicasttop_spin_v1_2_54.filler = {}
@@ -780,7 +780,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.filler.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gth Trading Status: C1 Only. H = Halted, Q = Quote-Only, R = Opening Rotation, T = Trading.
 
 cboe_c1options_multicasttop_spin_v1_2_54.gth_trading_status = {}
@@ -815,7 +815,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.gth_trading_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Count: Number of Symbol Mapping and Complex Instrument Definition Expanded (if
 -- applicable) messages which will be contained in this spin.
 
@@ -844,7 +844,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.instrument_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Status: Accepted or reason for reject.
 
 cboe_c1options_multicasttop_spin_v1_2_54.instrument_definition_response_status = {}
@@ -878,7 +878,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.instrument_definition_response_status.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -907,7 +907,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject.
 
 cboe_c1options_multicasttop_spin_v1_2_54.login_response_status = {}
@@ -942,7 +942,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.login_response_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_c1options_multicasttop_spin_v1_2_54.message_count = {}
@@ -970,7 +970,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.message_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_c1options_multicasttop_spin_v1_2_54.message_length = {}
@@ -998,7 +998,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.message_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_c1options_multicasttop_spin_v1_2_54.message_type = {}
@@ -1078,7 +1078,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Always zero.
 
 cboe_c1options_multicasttop_spin_v1_2_54.order_count = {}
@@ -1106,7 +1106,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.order_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol: OSI Symbol.
 
 cboe_c1options_multicasttop_spin_v1_2_54.osi_symbol = {}
@@ -1131,7 +1131,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.osi_symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe.
 
 cboe_c1options_multicasttop_spin_v1_2_54.password = {}
@@ -1156,7 +1156,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.password.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Price.
 
 cboe_c1options_multicasttop_spin_v1_2_54.price_long = {}
@@ -1190,7 +1190,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.price_long.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Price.
 
 cboe_c1options_multicasttop_spin_v1_2_54.price_short = {}
@@ -1224,7 +1224,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.price_short.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Total number of contracts on the inside book (customer and non-customer). If
 -- Customer bit is set, this will be zero.
 
@@ -1253,7 +1253,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.quantity_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Total number of contracts on the inside book (customer and non-customer). If
 -- Customer bit is set, this will be zero.
 
@@ -1282,7 +1282,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.quantity_short.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved.
 
 cboe_c1options_multicasttop_spin_v1_2_54.reserved_1 = {}
@@ -1310,7 +1310,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved.
 
 cboe_c1options_multicasttop_spin_v1_2_54.reserved_2 = {}
@@ -1338,7 +1338,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.reserved_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved.
 
 cboe_c1options_multicasttop_spin_v1_2_54.second_reserved_1 = {}
@@ -1366,7 +1366,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.second_reserved_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_c1options_multicasttop_spin_v1_2_54.sequence = {}
@@ -1394,7 +1394,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.sequence.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe.
 
 cboe_c1options_multicasttop_spin_v1_2_54.session_sub_id = {}
@@ -1419,7 +1419,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.session_sub_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B = Bid Side, S = Ask Side.
 
 cboe_c1options_multicasttop_spin_v1_2_54.side = {}
@@ -1452,7 +1452,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.side.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject. All non-A status codes should be interpreted
 -- as a reject.
 
@@ -1487,7 +1487,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.spin_response_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_c1options_multicasttop_spin_v1_2_54.symbol = {}
@@ -1512,7 +1512,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: N = Normal, C = Closing Only.
 
 cboe_c1options_multicasttop_spin_v1_2_54.symbol_condition = {}
@@ -1545,7 +1545,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.symbol_condition.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
 -- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.
 
@@ -1584,7 +1584,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_c1options_multicasttop_spin_v1_2_54.time_offset = {}
@@ -1612,7 +1612,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.time_offset.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total number of contracts traded on the current trading session (may decrease if
 -- the Trade Condition field indicates a canceled trade).
 
@@ -1641,7 +1641,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.total_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: See Options Trade Condition Codes for details.
 
 cboe_c1options_multicasttop_spin_v1_2_54.trade_condition = {}
@@ -1695,7 +1695,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.trade_condition.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, R = Opening Rotation, T =
 -- RTH Trading.
 
@@ -1732,7 +1732,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.trading_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces.
 
 cboe_c1options_multicasttop_spin_v1_2_54.underlying = {}
@@ -1757,7 +1757,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.underlying.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_c1options_multicasttop_spin_v1_2_54.unit = {}
@@ -1785,7 +1785,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.unit.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe.
 
 cboe_c1options_multicasttop_spin_v1_2_54.username = {}
@@ -1810,7 +1810,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.username.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_c1options_multicasttop_spin_v1_2_54.timestamp = {}
@@ -1884,7 +1884,7 @@ end
 -- Dissect Cboe C1Options MulticastTop Spin 1.2.54
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of an options contract. A Trading Status message will be sent whenever a security's trading
 -- status changes. The Trading Status field will be used to represent the status of the RTH (9:30
@@ -1967,7 +1967,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.trading_status_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Trade Message: The Top Trade message provides information about executions of orders on the
 -- book. Top Trade messages are necessary to calculate execution-based data. Top Trade messages do
 -- not alter the book. One or more Single Side Update Expanded or Two Side Update Expanded messages
@@ -2040,7 +2040,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.top_trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bit Fields: Bit field used in Single Side Update Expanded and Two Side Update Expanded messages.
 -- Bit 3 indicates AON (All or None) price level; Bit 4 (C1 Only) indicates the price level is
 -- specifically for firm customer quotes.
@@ -2100,7 +2100,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.bit_fields.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Side Update Expanded Long Message: Two Side Update Expanded (Long) message is used when the
 -- Price cannot be represented by a Binary Short Price or the Quantity cannot be represented by an
 -- unsigned 16-bit integer.
@@ -2176,7 +2176,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.two_side_update_expanded_long_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Side Update Expanded Short Message: Two Side Update messages provide an updated price and
 -- size for both sides of a Symbol. One Two Side Update message may reflect one or more updates to
 -- the inside book that were processed at the same time, but will only be done so in a way that can
@@ -2254,7 +2254,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.two_side_update_expanded_short_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Expanded Long Message: Single Side Update Expanded (Long) message is used when
 -- the Price cannot be represented by a Binary Short Price or the Quantity cannot be represented by
 -- an unsigned 16-bit integer.
@@ -2322,7 +2322,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.single_side_update_expanded_long_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Expanded Short Message: Single Side Update messages provide an updated price
 -- and size for a single side of a Symbol. The side is denoted by the Side field. One Single Side
 -- Update message may reflect one or more updates to the inside book that were processed at the same
@@ -2392,7 +2392,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.single_side_update_expanded_short_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A Symbol Mapping message is sent as an unsequenced message. One
 -- unsequenced Symbol Mapping message for each Symbol is sent in a continuous loop as bandwidth
 -- allows.
@@ -2448,7 +2448,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.symbol_mapping_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a Top event for a
 -- given clock second. If there is no Top event for a given clock second, then no Time message is
 -- sent for that second. All subsequent time offset fields for the same unit will use the new Time
@@ -2508,7 +2508,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.time_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Finished Message: The Instrument Definition Finished message is sent to
 -- indicate that all Symbol Mapping and Complex Instrument Definition Expanded messages for this
 -- unit have been sent. An Instrument Definition Finished message is only sent if an Instrument
@@ -2530,7 +2530,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.instrument_definition_finished_message.
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Message: The Instrument Definition Response message is sent in
 -- response to a user's Instrument Definition Request message indicating whether a spin will be
 -- sent.
@@ -2582,7 +2582,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.instrument_definition_response_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Request Message: The Instrument Definition Request message is used by a
 -- user's process to request transmission of this unit's Symbol Mappings and Complex Instrument
 -- Definitions. All Symbol Mapping messages will be sent before Complex Instrument Definition
@@ -2627,7 +2627,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.instrument_definition_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
 -- spin requested have been sent. A Spin Finished message is only sent if a Spin Request was not
 -- rejected. Upon receipt of a Spin Finished message, any buffered multicast messages should be
@@ -2672,7 +2672,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.spin_finished_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: The Spin Response message is sent in response to a user's Spin Request
 -- message indicating whether a spin will be sent.
 
@@ -2723,7 +2723,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.spin_response_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: The Spin Request message is used by a user's process to request
 -- transmission of a spin of the unit's order book.
 
@@ -2766,7 +2766,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.spin_request_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: The Spin Image Available message is sent once per second and
 -- indicates through what sequence number a spin is available.
 
@@ -2809,7 +2809,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.spin_image_available_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
 -- in response to a Login message. The status field is used to reflect an accepted login or the
 -- reason the session was not accepted. If login fails, the connection will be dropped after the
@@ -2854,7 +2854,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.login_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is the first message sent to the Spin Server by a user's process
 -- after the connection to the Spin Server is established. Failure to login before sending any other
 -- message type will result in the connection being dropped by the Spin Server. The format of the
@@ -2911,7 +2911,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.login_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c1options_multicasttop_spin_v1_2_54.payload = {}
@@ -2990,7 +2990,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_c1options_multicasttop_spin_v1_2_54.message_header = {}
@@ -3036,7 +3036,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.message_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_c1options_multicasttop_spin_v1_2_54.message = {}
@@ -3100,7 +3100,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_c1options_multicasttop_spin_v1_2_54.heartbeat = {}
@@ -3119,7 +3119,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_c1options_multicasttop_spin_v1_2_54.messages = {}
@@ -3147,7 +3147,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.messages.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_c1options_multicasttop_spin_v1_2_54.packet_header = {}
@@ -3201,7 +3201,7 @@ cboe_c1options_multicasttop_spin_v1_2_54.packet_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_c1options_multicasttop_spin_v1_2_54.packet = {}

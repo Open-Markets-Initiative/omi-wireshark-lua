@@ -427,7 +427,7 @@ end
 -- Cme Globex Streamlined Sbe 5.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrual Days: How many days have passed since settlement price was last calculated
 
 cme_globex_streamlined_sbe_v5_8.accrual_days = {}
@@ -460,7 +460,7 @@ cme_globex_streamlined_sbe_v5_8.accrual_days.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side: Indicates which side is aggressor of the trade. If there is no value present,
 -- then there is no aggressor.
 
@@ -502,7 +502,7 @@ cme_globex_streamlined_sbe_v5_8.aggressor_side.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Id: This value indicates the channel ID as defined in the XML configuration file.
 
 cme_globex_streamlined_sbe_v5_8.appl_id = {}
@@ -535,7 +535,7 @@ cme_globex_streamlined_sbe_v5_8.appl_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Batch Total Messages: Total number of messages contained within batch which is defined by match
 -- event indicator (5799)
 
@@ -564,7 +564,7 @@ cme_globex_streamlined_sbe_v5_8.batch_total_messages.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Batch Total Messages Optional: Total number of messages contained within batch which is defined
 -- by match event indicator (5799)
 
@@ -598,7 +598,7 @@ cme_globex_streamlined_sbe_v5_8.batch_total_messages_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 cme_globex_streamlined_sbe_v5_8.block_length = {}
@@ -626,7 +626,7 @@ cme_globex_streamlined_sbe_v5_8.block_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: Coupon Rate of the Swap.
 
 cme_globex_streamlined_sbe_v5_8.coupon_rate = {}
@@ -670,7 +670,7 @@ cme_globex_streamlined_sbe_v5_8.coupon_rate.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Identifies the currency for the instrument traded.
 
 cme_globex_streamlined_sbe_v5_8.currency = {}
@@ -711,7 +711,7 @@ cme_globex_streamlined_sbe_v5_8.currency.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: DD
 
 cme_globex_streamlined_sbe_v5_8.day = {}
@@ -744,7 +744,7 @@ cme_globex_streamlined_sbe_v5_8.day.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type
 
 cme_globex_streamlined_sbe_v5_8.encoding_type = {}
@@ -776,7 +776,7 @@ cme_globex_streamlined_sbe_v5_8.encoding_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Leg Ratio Qty: The ratio of quantity for this individual leg relative to the entire
 -- multi-leg instrument.
 
@@ -810,7 +810,7 @@ cme_globex_streamlined_sbe_v5_8.eris_leg_ratio_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time: Time of event. This is number of days since unix epoch
 
 cme_globex_streamlined_sbe_v5_8.event_time = {}
@@ -838,7 +838,7 @@ cme_globex_streamlined_sbe_v5_8.event_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time Optional: Time of event. This is number of days since unix epoch
 
 cme_globex_streamlined_sbe_v5_8.event_time_optional = {}
@@ -871,7 +871,7 @@ cme_globex_streamlined_sbe_v5_8.event_time_optional.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type: Code to represent the type of event.
 
 cme_globex_streamlined_sbe_v5_8.event_type = {}
@@ -899,7 +899,7 @@ cme_globex_streamlined_sbe_v5_8.event_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type Indices: Code to represent the type of event.
 
 cme_globex_streamlined_sbe_v5_8.event_type_indices = {}
@@ -933,7 +933,7 @@ cme_globex_streamlined_sbe_v5_8.event_type_indices.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type Optional: Code to represent the type of event
 
 cme_globex_streamlined_sbe_v5_8.event_type_optional = {}
@@ -966,7 +966,7 @@ cme_globex_streamlined_sbe_v5_8.event_type_optional.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exponent
 
 cme_globex_streamlined_sbe_v5_8.exponent = {}
@@ -994,7 +994,7 @@ cme_globex_streamlined_sbe_v5_8.exponent.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exponent Optional: exponent
 
 cme_globex_streamlined_sbe_v5_8.exponent_optional = {}
@@ -1027,7 +1027,7 @@ cme_globex_streamlined_sbe_v5_8.exponent_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fed Funds Date: The date that the for which the fed funds date was published
 
 cme_globex_streamlined_sbe_v5_8.fed_funds_date = {}
@@ -1060,7 +1060,7 @@ cme_globex_streamlined_sbe_v5_8.fed_funds_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: The headline of a News message.
 
 cme_globex_streamlined_sbe_v5_8.headline = {}
@@ -1101,7 +1101,7 @@ cme_globex_streamlined_sbe_v5_8.headline.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int: Heartbeat interval (seconds)
 
 cme_globex_streamlined_sbe_v5_8.heart_bt_int = {}
@@ -1129,7 +1129,7 @@ cme_globex_streamlined_sbe_v5_8.heart_bt_int.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Open Close Settl Flag: Indicates whether the price is preliminary or previous day
 
 cme_globex_streamlined_sbe_v5_8.indices_open_close_settl_flag = {}
@@ -1162,7 +1162,7 @@ cme_globex_streamlined_sbe_v5_8.indices_open_close_settl_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Attrib Type: Code to represent the type of instrument attribute.
 
 cme_globex_streamlined_sbe_v5_8.inst_attrib_type = {}
@@ -1190,7 +1190,7 @@ cme_globex_streamlined_sbe_v5_8.inst_attrib_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Attrib Value: Attribute value appropriate to the InstrAttribType (871) field.
 
 cme_globex_streamlined_sbe_v5_8.inst_attrib_value = {}
@@ -1231,7 +1231,7 @@ cme_globex_streamlined_sbe_v5_8.inst_attrib_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Benchmark Curve Name: Required for Floating Rate Leg. Floating rate reference.
 
 cme_globex_streamlined_sbe_v5_8.leg_benchmark_curve_name = {}
@@ -1272,7 +1272,7 @@ cme_globex_streamlined_sbe_v5_8.leg_benchmark_curve_name.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Credit Rating: Description of Float Rate.
 
 cme_globex_streamlined_sbe_v5_8.leg_credit_rating = {}
@@ -1313,7 +1313,7 @@ cme_globex_streamlined_sbe_v5_8.leg_credit_rating.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Currency: Currency associated with a particular Leg's quantity
 
 cme_globex_streamlined_sbe_v5_8.leg_currency = {}
@@ -1354,7 +1354,7 @@ cme_globex_streamlined_sbe_v5_8.leg_currency.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Date Offset: Float reset date offset, specified when LegType = FLOAT.
 
 cme_globex_streamlined_sbe_v5_8.leg_date_offset = {}
@@ -1387,7 +1387,7 @@ cme_globex_streamlined_sbe_v5_8.leg_date_offset.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Id: Used to correlate leg instrument definitions with their executions.Cross referenced in
 -- Tag 654
 
@@ -1429,7 +1429,7 @@ cme_globex_streamlined_sbe_v5_8.leg_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Maturity Date: Multileg instrument's individual security's leg MaturityDate
 
 cme_globex_streamlined_sbe_v5_8.leg_maturity_date = {}
@@ -1462,7 +1462,7 @@ cme_globex_streamlined_sbe_v5_8.leg_maturity_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Pay Frequencey: Payment frequency of fixed and floating rates expresses as a period.
 
 cme_globex_streamlined_sbe_v5_8.leg_pay_frequencey = {}
@@ -1503,7 +1503,7 @@ cme_globex_streamlined_sbe_v5_8.leg_pay_frequencey.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Put Or Call: Multileg instrument's individual security's leg option put or call
 
 cme_globex_streamlined_sbe_v5_8.leg_put_or_call = {}
@@ -1536,7 +1536,7 @@ cme_globex_streamlined_sbe_v5_8.leg_put_or_call.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of quantity for this individual leg relative to the entire multileg
 -- security
 
@@ -1570,7 +1570,7 @@ cme_globex_streamlined_sbe_v5_8.leg_ratio_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ref Id: Used to correlate leg instrument definitions with their executions. Cross referenced
 -- to Tag 1788
 
@@ -1612,7 +1612,7 @@ cme_globex_streamlined_sbe_v5_8.leg_ref_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Alt Id: Multileg instrument's individual security's SecurityAltID.
 
 cme_globex_streamlined_sbe_v5_8.leg_security_alt_id = {}
@@ -1653,7 +1653,7 @@ cme_globex_streamlined_sbe_v5_8.leg_security_alt_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Alt Id Source: Multileg instrument's individual security's SecurityAltIDSource.
 
 cme_globex_streamlined_sbe_v5_8.leg_security_alt_id_source = {}
@@ -1686,7 +1686,7 @@ cme_globex_streamlined_sbe_v5_8.leg_security_alt_id_source.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Exchange: Multileg instrument's individual security's leg SecurityExchange
 
 cme_globex_streamlined_sbe_v5_8.leg_security_exchange = {}
@@ -1727,7 +1727,7 @@ cme_globex_streamlined_sbe_v5_8.leg_security_exchange.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Group: Leg equivalent of body tag 1151-SecurityGroup (i.e. leg 'product code')
 
 cme_globex_streamlined_sbe_v5_8.leg_security_group = {}
@@ -1768,7 +1768,7 @@ cme_globex_streamlined_sbe_v5_8.leg_security_group.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id: Multileg instrument's individual security's SecurityID.
 
 cme_globex_streamlined_sbe_v5_8.leg_security_id = {}
@@ -1801,7 +1801,7 @@ cme_globex_streamlined_sbe_v5_8.leg_security_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type: Identifies the type of leg instrument
 
 cme_globex_streamlined_sbe_v5_8.leg_security_type = {}
@@ -1842,7 +1842,7 @@ cme_globex_streamlined_sbe_v5_8.leg_security_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- leg Security Type 4: Identifies the type of instrument.
 
 cme_globex_streamlined_sbe_v5_8.leg_security_type_4 = {}
@@ -1883,7 +1883,7 @@ cme_globex_streamlined_sbe_v5_8.leg_security_type_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of this individual leg (multileg security)
 
 cme_globex_streamlined_sbe_v5_8.leg_side = {}
@@ -1916,7 +1916,7 @@ cme_globex_streamlined_sbe_v5_8.leg_side.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Strike Price: Multileg instrument's individual security's StrikePrice
 
 cme_globex_streamlined_sbe_v5_8.leg_strike_price = {}
@@ -1960,7 +1960,7 @@ cme_globex_streamlined_sbe_v5_8.leg_strike_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: This tag contains the instrument group of the requested security definition. Must be
 -- present when tag 555-NoLegs is present. Also must be first tag in repeating group. Multileg
 -- instrument's individual security's Symbol.
@@ -2003,7 +2003,7 @@ cme_globex_streamlined_sbe_v5_8.leg_symbol.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Unit Of Measure: Multileg instrument's individual security's leg UnitOfMeasure
 
 cme_globex_streamlined_sbe_v5_8.leg_unit_of_measure = {}
@@ -2044,7 +2044,7 @@ cme_globex_streamlined_sbe_v5_8.leg_unit_of_measure.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Unit Of Measure Currency: Indicates the currency of the unit of measure. Conditionally
 -- required when LegUnitOfMeasure(999) = Ccy
 
@@ -2086,7 +2086,7 @@ cme_globex_streamlined_sbe_v5_8.leg_unit_of_measure_currency.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Unit Of Measure Qty: Multileg instrument's individual security's leg UnitOfMeasureQty
 
 cme_globex_streamlined_sbe_v5_8.leg_unit_of_measure_qty = {}
@@ -2130,7 +2130,7 @@ cme_globex_streamlined_sbe_v5_8.leg_unit_of_measure_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mantissa
 
 cme_globex_streamlined_sbe_v5_8.mantissa = {}
@@ -2163,7 +2163,7 @@ cme_globex_streamlined_sbe_v5_8.mantissa.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mantissa 32: mantissa
 
 cme_globex_streamlined_sbe_v5_8.mantissa_32 = {}
@@ -2196,7 +2196,7 @@ cme_globex_streamlined_sbe_v5_8.mantissa_32.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Depth: Indicated the level on the book traded.
 
 cme_globex_streamlined_sbe_v5_8.market_depth = {}
@@ -2229,7 +2229,7 @@ cme_globex_streamlined_sbe_v5_8.market_depth.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Sector: Identifies the market in which a product trades. For e.g. CDS, Dairy
 
 cme_globex_streamlined_sbe_v5_8.market_sector = {}
@@ -2270,7 +2270,7 @@ cme_globex_streamlined_sbe_v5_8.market_sector.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Maturity date of instrument
 
 cme_globex_streamlined_sbe_v5_8.maturity_date = {}
@@ -2303,7 +2303,7 @@ cme_globex_streamlined_sbe_v5_8.maturity_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Code: List of conditions describing a index value
 
 cme_globex_streamlined_sbe_v5_8.md_entry_code = {}
@@ -2350,7 +2350,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Date: Indicates Market Data Entry Date
 
 cme_globex_streamlined_sbe_v5_8.md_entry_date = {}
@@ -2383,7 +2383,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Id: Market data entry identifier to map multiple prices of a single trade
 
 cme_globex_streamlined_sbe_v5_8.md_entry_id = {}
@@ -2424,7 +2424,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Position No: Position in the book.
 
 cme_globex_streamlined_sbe_v5_8.md_entry_position_no = {}
@@ -2457,7 +2457,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_position_no.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Optional: Price of the Market Data Entry
 
 cme_globex_streamlined_sbe_v5_8.md_entry_px_optional = {}
@@ -2501,7 +2501,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_px_optional.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size Optional: Quantity or volume represented by the Market Data Entry
 
 cme_globex_streamlined_sbe_v5_8.md_entry_size_optional = {}
@@ -2534,7 +2534,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_size_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Time: Indicates Market Data Entry Timestamp
 
 cme_globex_streamlined_sbe_v5_8.md_entry_time = {}
@@ -2567,7 +2567,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Indicates the type of Market Data entry
 
 cme_globex_streamlined_sbe_v5_8.md_entry_type = {}
@@ -2605,7 +2605,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type Indices: Indicates Market Data Entry Type
 
 cme_globex_streamlined_sbe_v5_8.md_entry_type_indices = {}
@@ -2674,7 +2674,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_type_indices.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Feed Type: Describes a class of service for a given data feed.
 
 cme_globex_streamlined_sbe_v5_8.md_feed_type = {}
@@ -2715,7 +2715,7 @@ cme_globex_streamlined_sbe_v5_8.md_feed_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Feed Type 3: Describes a class of service for a given data feed. This value will always be EBX
 -- for Eris
 
@@ -2757,7 +2757,7 @@ cme_globex_streamlined_sbe_v5_8.md_feed_type_3.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Quote Type: Identifies the type of quote. 0=Indicative, 1=Tradeable
 
 cme_globex_streamlined_sbe_v5_8.md_quote_type = {}
@@ -2790,7 +2790,7 @@ cme_globex_streamlined_sbe_v5_8.md_quote_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action: Market Data update Action
 
 cme_globex_streamlined_sbe_v5_8.md_update_action = {}
@@ -2827,7 +2827,7 @@ cme_globex_streamlined_sbe_v5_8.md_update_action.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action Char: Indicates the type of Market Data update action
 
 cme_globex_streamlined_sbe_v5_8.md_update_action_char = {}
@@ -2865,7 +2865,7 @@ cme_globex_streamlined_sbe_v5_8.md_update_action_char.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: Packet Sequence Number
 
 cme_globex_streamlined_sbe_v5_8.message_sequence_number = {}
@@ -2893,7 +2893,7 @@ cme_globex_streamlined_sbe_v5_8.message_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size
 
 cme_globex_streamlined_sbe_v5_8.message_size = {}
@@ -2921,7 +2921,7 @@ cme_globex_streamlined_sbe_v5_8.message_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: MM
 
 cme_globex_streamlined_sbe_v5_8.month = {}
@@ -2954,7 +2954,7 @@ cme_globex_streamlined_sbe_v5_8.month.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Fixed Payment Date: The date the next fixed payment will be made
 
 cme_globex_streamlined_sbe_v5_8.next_fixed_payment_date = {}
@@ -2987,7 +2987,7 @@ cme_globex_streamlined_sbe_v5_8.next_fixed_payment_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Floating Payment Date: The date the next floating payment will be made
 
 cme_globex_streamlined_sbe_v5_8.next_floating_payment_date = {}
@@ -3020,7 +3020,7 @@ cme_globex_streamlined_sbe_v5_8.next_floating_payment_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal: This is the notional value used to calculate NPV and Fixed and Floating Payment amounts
 
 cme_globex_streamlined_sbe_v5_8.nominal = {}
@@ -3053,7 +3053,7 @@ cme_globex_streamlined_sbe_v5_8.nominal.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Percentage Outstanding: Indicates the notional percentage of the deal that is still
 -- outstanding based on the remaining components of the index
 
@@ -3098,7 +3098,7 @@ cme_globex_streamlined_sbe_v5_8.notional_percentage_outstanding.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 cme_globex_streamlined_sbe_v5_8.num_in_group = {}
@@ -3126,7 +3126,7 @@ cme_globex_streamlined_sbe_v5_8.num_in_group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group 8
 
 cme_globex_streamlined_sbe_v5_8.num_in_group_8 = {}
@@ -3154,7 +3154,7 @@ cme_globex_streamlined_sbe_v5_8.num_in_group_8.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: The total number of real orders per instrument that participated in a match
 -- step within a match event
 
@@ -3188,7 +3188,7 @@ cme_globex_streamlined_sbe_v5_8.number_of_orders.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Settl Flag: Flag that identifies a market data entry
 
 cme_globex_streamlined_sbe_v5_8.open_close_settl_flag = {}
@@ -3221,7 +3221,7 @@ cme_globex_streamlined_sbe_v5_8.open_close_settl_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Quantity Requested
 
 cme_globex_streamlined_sbe_v5_8.order_qty = {}
@@ -3254,7 +3254,7 @@ cme_globex_streamlined_sbe_v5_8.order_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time: Time of message origination expressed as number of nanoseconds since unix epoch
 
 cme_globex_streamlined_sbe_v5_8.orig_time = {}
@@ -3289,7 +3289,7 @@ cme_globex_streamlined_sbe_v5_8.orig_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number
 
 cme_globex_streamlined_sbe_v5_8.packet_sequence_number = {}
@@ -3317,7 +3317,7 @@ cme_globex_streamlined_sbe_v5_8.packet_sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id: Party identifier/code
 
 cme_globex_streamlined_sbe_v5_8.party_id = {}
@@ -3358,7 +3358,7 @@ cme_globex_streamlined_sbe_v5_8.party_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role: Identifies the type or role of the PartyID specified
 
 cme_globex_streamlined_sbe_v5_8.party_role = {}
@@ -3399,7 +3399,7 @@ cme_globex_streamlined_sbe_v5_8.party_role.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Fixing Date: Issue date for one leg of a multi-issue trade. It is the previous fixing
 -- date on the float leg.
 
@@ -3433,7 +3433,7 @@ cme_globex_streamlined_sbe_v5_8.previous_fixing_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Valid price types for intraday trade
 
 cme_globex_streamlined_sbe_v5_8.price_type = {}
@@ -3466,7 +3466,7 @@ cme_globex_streamlined_sbe_v5_8.price_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product: Indicates the type of product the instrument is associated with in the message
 
 cme_globex_streamlined_sbe_v5_8.product = {}
@@ -3494,7 +3494,7 @@ cme_globex_streamlined_sbe_v5_8.product.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Complex: Identifies an entire suite of products for a given market.
 
 cme_globex_streamlined_sbe_v5_8.product_complex = {}
@@ -3535,7 +3535,7 @@ cme_globex_streamlined_sbe_v5_8.product_complex.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Optional: Identifies the type of product.
 
 cme_globex_streamlined_sbe_v5_8.product_optional = {}
@@ -3568,7 +3568,7 @@ cme_globex_streamlined_sbe_v5_8.product_optional.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Indicates whether an option instrument is a put or call
 
 cme_globex_streamlined_sbe_v5_8.put_or_call = {}
@@ -3601,7 +3601,7 @@ cme_globex_streamlined_sbe_v5_8.put_or_call.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Condition describing a quote
 
 cme_globex_streamlined_sbe_v5_8.quote_condition = {}
@@ -3639,7 +3639,7 @@ cme_globex_streamlined_sbe_v5_8.quote_condition.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id: Quote request ID defined by the exchange.
 
 cme_globex_streamlined_sbe_v5_8.quote_req_id = {}
@@ -3680,7 +3680,7 @@ cme_globex_streamlined_sbe_v5_8.quote_req_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Type: Type of quote requested. A tradable quote can trade against other orders and quotes
 -- upon acceptance.
 
@@ -3714,7 +3714,7 @@ cme_globex_streamlined_sbe_v5_8.quote_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rate Descriptor: Rate Descriptor.
 
 cme_globex_streamlined_sbe_v5_8.rate_descriptor = {}
@@ -3755,7 +3755,7 @@ cme_globex_streamlined_sbe_v5_8.rate_descriptor.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rate Type: Rate type for the swap and spread.
 
 cme_globex_streamlined_sbe_v5_8.rate_type = {}
@@ -3796,7 +3796,7 @@ cme_globex_streamlined_sbe_v5_8.rate_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Id 100: For future use
 
 cme_globex_streamlined_sbe_v5_8.reference_id_100 = {}
@@ -3837,7 +3837,7 @@ cme_globex_streamlined_sbe_v5_8.reference_id_100.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Id 50: For future use
 
 cme_globex_streamlined_sbe_v5_8.reference_id_50 = {}
@@ -3878,7 +3878,7 @@ cme_globex_streamlined_sbe_v5_8.reference_id_50.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Instrument Type: The type of instrument relationship
 
 cme_globex_streamlined_sbe_v5_8.related_instrument_type = {}
@@ -3911,7 +3911,7 @@ cme_globex_streamlined_sbe_v5_8.related_instrument_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Security Group: Instrument Symbol Suffix for T+1 (Next Trading day)
 
 cme_globex_streamlined_sbe_v5_8.related_security_group = {}
@@ -3952,7 +3952,7 @@ cme_globex_streamlined_sbe_v5_8.related_security_group.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Symbol: Related instrument Symbol
 
 cme_globex_streamlined_sbe_v5_8.related_symbol = {}
@@ -3993,7 +3993,7 @@ cme_globex_streamlined_sbe_v5_8.related_symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restructuring Type: A category of CDS credit event in which the underlying bond experiences a
 -- restructuring
 
@@ -4035,7 +4035,7 @@ cme_globex_streamlined_sbe_v5_8.restructuring_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Seq: Sequence number per Index update
 
 cme_globex_streamlined_sbe_v5_8.rpt_seq = {}
@@ -4063,7 +4063,7 @@ cme_globex_streamlined_sbe_v5_8.rpt_seq.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id
 
 cme_globex_streamlined_sbe_v5_8.schema_id = {}
@@ -4095,7 +4095,7 @@ cme_globex_streamlined_sbe_v5_8.schema_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector Group: Group of related products. For e.g. High Yield, Cheese
 
 cme_globex_streamlined_sbe_v5_8.sector_group = {}
@@ -4136,7 +4136,7 @@ cme_globex_streamlined_sbe_v5_8.sector_group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector Sub Group: A further qualification of Sector Group For e.g. North American
 
 cme_globex_streamlined_sbe_v5_8.sector_sub_group = {}
@@ -4177,7 +4177,7 @@ cme_globex_streamlined_sbe_v5_8.sector_sub_group.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id: Expanded instrument description.
 
 cme_globex_streamlined_sbe_v5_8.security_alt_id = {}
@@ -4218,7 +4218,7 @@ cme_globex_streamlined_sbe_v5_8.security_alt_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id 50: Expanded instrument description.
 
 cme_globex_streamlined_sbe_v5_8.security_alt_id_50 = {}
@@ -4259,7 +4259,7 @@ cme_globex_streamlined_sbe_v5_8.security_alt_id_50.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id Source: Identifies class or source of the SecurityAltID (455) value.
 
 cme_globex_streamlined_sbe_v5_8.security_alt_id_source = {}
@@ -4297,7 +4297,7 @@ cme_globex_streamlined_sbe_v5_8.security_alt_id_source.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id Source Optional: Identifies class or source of the SecurityAltID (455) value.
 
 cme_globex_streamlined_sbe_v5_8.security_alt_id_source_optional = {}
@@ -4340,7 +4340,7 @@ cme_globex_streamlined_sbe_v5_8.security_alt_id_source_optional.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Description: Ticker symbol. Common, &amp;quot;human understood&amp;quot; representation
 -- of the security.
 
@@ -4382,7 +4382,7 @@ cme_globex_streamlined_sbe_v5_8.security_description.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Market used to help identify an instrument
 
 cme_globex_streamlined_sbe_v5_8.security_exchange = {}
@@ -4423,7 +4423,7 @@ cme_globex_streamlined_sbe_v5_8.security_exchange.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange 4: Market used to help identify an instrument
 
 cme_globex_streamlined_sbe_v5_8.security_exchange_4 = {}
@@ -4464,7 +4464,7 @@ cme_globex_streamlined_sbe_v5_8.security_exchange_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group 12: Product code.
 
 cme_globex_streamlined_sbe_v5_8.security_group_12 = {}
@@ -4505,7 +4505,7 @@ cme_globex_streamlined_sbe_v5_8.security_group_12.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group 26: Indicates the product code for the instrument
 
 cme_globex_streamlined_sbe_v5_8.security_group_26 = {}
@@ -4546,7 +4546,7 @@ cme_globex_streamlined_sbe_v5_8.security_group_26.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Unique security ID
 
 cme_globex_streamlined_sbe_v5_8.security_id = {}
@@ -4579,7 +4579,7 @@ cme_globex_streamlined_sbe_v5_8.security_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type: SecuritySubType for CDS only
 
 cme_globex_streamlined_sbe_v5_8.security_sub_type = {}
@@ -4620,7 +4620,7 @@ cme_globex_streamlined_sbe_v5_8.security_sub_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Indicates type of security
 
 cme_globex_streamlined_sbe_v5_8.security_type = {}
@@ -4661,7 +4661,7 @@ cme_globex_streamlined_sbe_v5_8.security_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type 4: Identifies the type of instrument.
 
 cme_globex_streamlined_sbe_v5_8.security_type_4 = {}
@@ -4702,7 +4702,7 @@ cme_globex_streamlined_sbe_v5_8.security_type_4.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Update Action: Included on the message when a modification or deletion occurs.
 
 cme_globex_streamlined_sbe_v5_8.security_update_action = {}
@@ -4750,7 +4750,7 @@ cme_globex_streamlined_sbe_v5_8.security_update_action.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Packet Sending Time
 
 cme_globex_streamlined_sbe_v5_8.sending_time = {}
@@ -4778,7 +4778,7 @@ cme_globex_streamlined_sbe_v5_8.sending_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seniority: Specifies which issue (underlying bond) will receive payment priority in the event of
 -- a default
 
@@ -4820,7 +4820,7 @@ cme_globex_streamlined_sbe_v5_8.seniority.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Date: Indicates date of settlement
 
 cme_globex_streamlined_sbe_v5_8.settl_date = {}
@@ -4853,7 +4853,7 @@ cme_globex_streamlined_sbe_v5_8.settl_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Link Id: Identifies the multileg strategy (e.g. spread) to which the trade belongs. This
 -- links together trade legs executed as part of a strategy during a single match event.
 
@@ -4895,7 +4895,7 @@ cme_globex_streamlined_sbe_v5_8.strategy_link_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price for an option instrument
 
 cme_globex_streamlined_sbe_v5_8.strike_price = {}
@@ -4939,7 +4939,7 @@ cme_globex_streamlined_sbe_v5_8.strike_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument Name or Symbol.
 
 cme_globex_streamlined_sbe_v5_8.symbol = {}
@@ -4980,7 +4980,7 @@ cme_globex_streamlined_sbe_v5_8.symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Sending Time: Packet Sending Time
 
 cme_globex_streamlined_sbe_v5_8.tcp_sending_time = {}
@@ -5008,7 +5008,7 @@ cme_globex_streamlined_sbe_v5_8.tcp_sending_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 cme_globex_streamlined_sbe_v5_8.template_id = {}
@@ -5053,7 +5053,7 @@ cme_globex_streamlined_sbe_v5_8.template_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free format text string. May include logout confirmation or reason for logout
 
 cme_globex_streamlined_sbe_v5_8.text = {}
@@ -5094,7 +5094,7 @@ cme_globex_streamlined_sbe_v5_8.text.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text 500: This general purpose text field could contain any post-trade instructions used by
 -- customers based on mutual understanding with their clearing firm. If incoming value is greater
 -- than max length then take the right most fifty bytes. No validation is done for valid values and
@@ -5139,7 +5139,7 @@ cme_globex_streamlined_sbe_v5_8.text_500.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Indicates date of trade referenced in this message in YYYYMMDD format (expressed in
 -- local time at place of trade). Returned only in trade and trade cancel execution reports.
 
@@ -5173,7 +5173,7 @@ cme_globex_streamlined_sbe_v5_8.trade_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique Trade Entry ID per Instrument and Trading Date
 
 cme_globex_streamlined_sbe_v5_8.trade_id = {}
@@ -5201,7 +5201,7 @@ cme_globex_streamlined_sbe_v5_8.trade_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Reference Date: Indicates the business date for previous settlement price
 
 cme_globex_streamlined_sbe_v5_8.trading_reference_date = {}
@@ -5234,7 +5234,7 @@ cme_globex_streamlined_sbe_v5_8.trading_reference_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Start of event processing time in number of nanoseconds since Unix epoch
 
 cme_globex_streamlined_sbe_v5_8.transact_time = {}
@@ -5262,7 +5262,7 @@ cme_globex_streamlined_sbe_v5_8.transact_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time Optional: Start of event processing time in number of nanoseconds since Unix epoch.
 -- Not present for EFP (828=2) and EFR (828=11) transactions
 
@@ -5298,7 +5298,7 @@ cme_globex_streamlined_sbe_v5_8.transact_time_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Type: Valid trade types for intraday trade
 
 cme_globex_streamlined_sbe_v5_8.trd_type = {}
@@ -5331,7 +5331,7 @@ cme_globex_streamlined_sbe_v5_8.trd_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Exchange: Underlying Security's SecurityExchange
 
 cme_globex_streamlined_sbe_v5_8.underlying_security_exchange = {}
@@ -5372,7 +5372,7 @@ cme_globex_streamlined_sbe_v5_8.underlying_security_exchange.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Type: Underlying Security's SecurityType
 
 cme_globex_streamlined_sbe_v5_8.underlying_security_type = {}
@@ -5413,7 +5413,7 @@ cme_globex_streamlined_sbe_v5_8.underlying_security_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Security's symbol
 
 cme_globex_streamlined_sbe_v5_8.underlying_symbol = {}
@@ -5454,7 +5454,7 @@ cme_globex_streamlined_sbe_v5_8.underlying_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure: Unit of measure for the products' original contract size
 
 cme_globex_streamlined_sbe_v5_8.unit_of_measure = {}
@@ -5495,7 +5495,7 @@ cme_globex_streamlined_sbe_v5_8.unit_of_measure.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Currency: Indicates the ISO Currency code if it is a currency product
 
 cme_globex_streamlined_sbe_v5_8.unit_of_measure_currency = {}
@@ -5536,7 +5536,7 @@ cme_globex_streamlined_sbe_v5_8.unit_of_measure_currency.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Currency 3: Indicates the ISO Currency code if it is a currency product
 
 cme_globex_streamlined_sbe_v5_8.unit_of_measure_currency_3 = {}
@@ -5577,7 +5577,7 @@ cme_globex_streamlined_sbe_v5_8.unit_of_measure_currency_3.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Qty Optional: This field contains the notional value for each instrument. The
 -- notional value is equivalent to the corresponding premium-quoted contract
 
@@ -5622,7 +5622,7 @@ cme_globex_streamlined_sbe_v5_8.unit_of_measure_qty_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Defined Instrument: Identifies user-defined instruments. If the tag is not present, the
 -- instrument is not user-defined.
 
@@ -5666,7 +5666,7 @@ cme_globex_streamlined_sbe_v5_8.user_defined_instrument.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version
 
 cme_globex_streamlined_sbe_v5_8.version = {}
@@ -5698,7 +5698,7 @@ cme_globex_streamlined_sbe_v5_8.version.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vol Type: Volume types for end of day volume
 
 cme_globex_streamlined_sbe_v5_8.vol_type = {}
@@ -5731,7 +5731,7 @@ cme_globex_streamlined_sbe_v5_8.vol_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Week: WW
 
 cme_globex_streamlined_sbe_v5_8.week = {}
@@ -5764,7 +5764,7 @@ cme_globex_streamlined_sbe_v5_8.week.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: YYYY
 
 cme_globex_streamlined_sbe_v5_8.year = {}
@@ -5797,7 +5797,7 @@ cme_globex_streamlined_sbe_v5_8.year.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield Type: Type of yield
 
 cme_globex_streamlined_sbe_v5_8.yield_type = {}
@@ -5843,7 +5843,7 @@ end
 -- Dissect Cme Globex Streamlined Sbe 5.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Leg Security Alt Id Group: Multileg instrument's individual security's NoSecurityAltID.
 
 cme_globex_streamlined_sbe_v5_8.eris_leg_security_alt_id_group = {}
@@ -5895,7 +5895,7 @@ cme_globex_streamlined_sbe_v5_8.eris_leg_security_alt_id_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size: Repeating group dimensions
 
 cme_globex_streamlined_sbe_v5_8.group_size = {}
@@ -5941,7 +5941,7 @@ cme_globex_streamlined_sbe_v5_8.group_size.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Leg Security Alt Id Groups: NoLegSecurityAltID Block
 
 cme_globex_streamlined_sbe_v5_8.eris_leg_security_alt_id_groups = {}
@@ -6000,7 +6000,7 @@ cme_globex_streamlined_sbe_v5_8.eris_leg_security_alt_id_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interpolation Factor: Number of legs (repeating groups)
 
 cme_globex_streamlined_sbe_v5_8.interpolation_factor = {}
@@ -6056,7 +6056,7 @@ cme_globex_streamlined_sbe_v5_8.interpolation_factor.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Fixing Rate: Number of legs (repeating groups)
 
 cme_globex_streamlined_sbe_v5_8.previous_fixing_rate = {}
@@ -6112,7 +6112,7 @@ cme_globex_streamlined_sbe_v5_8.previous_fixing_rate.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Legs Group: Number of legs (repeating groups)
 
 cme_globex_streamlined_sbe_v5_8.eris_legs_group = {}
@@ -6230,7 +6230,7 @@ cme_globex_streamlined_sbe_v5_8.eris_legs_group.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Legs Groups: NoLegs Block
 
 cme_globex_streamlined_sbe_v5_8.eris_legs_groups = {}
@@ -6290,7 +6290,7 @@ cme_globex_streamlined_sbe_v5_8.eris_legs_groups.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Security Alt Id Group: Number of entries in AltID group.
 
 cme_globex_streamlined_sbe_v5_8.eris_security_alt_id_group = {}
@@ -6342,7 +6342,7 @@ cme_globex_streamlined_sbe_v5_8.eris_security_alt_id_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Security Alt Id Groups: NoSecurityAltID Block
 
 cme_globex_streamlined_sbe_v5_8.eris_security_alt_id_groups = {}
@@ -6401,7 +6401,7 @@ cme_globex_streamlined_sbe_v5_8.eris_security_alt_id_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Events Group: Number of repeating EventType entries.
 
 cme_globex_streamlined_sbe_v5_8.events_group = {}
@@ -6453,7 +6453,7 @@ cme_globex_streamlined_sbe_v5_8.events_group.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Events Groups: NoEvents Block
 
 cme_globex_streamlined_sbe_v5_8.events_groups = {}
@@ -6512,7 +6512,7 @@ cme_globex_streamlined_sbe_v5_8.events_groups.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Feed Types Group: Number of feed type repeating group entries.
 
 cme_globex_streamlined_sbe_v5_8.eris_feed_types_group = {}
@@ -6564,7 +6564,7 @@ cme_globex_streamlined_sbe_v5_8.eris_feed_types_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Feed Types Groups: NoMDFeedTypes Block
 
 cme_globex_streamlined_sbe_v5_8.eris_feed_types_groups = {}
@@ -6623,7 +6623,7 @@ cme_globex_streamlined_sbe_v5_8.eris_feed_types_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment: MDInstrumentDefinitionEris
 
 cme_globex_streamlined_sbe_v5_8.min_price_increment = {}
@@ -6679,7 +6679,7 @@ cme_globex_streamlined_sbe_v5_8.min_price_increment.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Definition Eris
 
 cme_globex_streamlined_sbe_v5_8.md_instrument_definition_eris = {}
@@ -6806,7 +6806,7 @@ cme_globex_streamlined_sbe_v5_8.md_instrument_definition_eris.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Security Alt Id Group: Number of entries in AltID group.
 
 cme_globex_streamlined_sbe_v5_8.otc_security_alt_id_group = {}
@@ -6858,7 +6858,7 @@ cme_globex_streamlined_sbe_v5_8.otc_security_alt_id_group.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Security Alt Id Groups: NoSecurityAltID Block
 
 cme_globex_streamlined_sbe_v5_8.otc_security_alt_id_groups = {}
@@ -6917,7 +6917,7 @@ cme_globex_streamlined_sbe_v5_8.otc_security_alt_id_groups.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Maturity Month Year: Number of underlying legs that make up the security
 
 cme_globex_streamlined_sbe_v5_8.underlying_maturity_month_year = {}
@@ -6980,7 +6980,7 @@ cme_globex_streamlined_sbe_v5_8.underlying_maturity_month_year.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Underlyings Group: Number of underlying legs that make up the security
 
 cme_globex_streamlined_sbe_v5_8.otc_underlyings_group = {}
@@ -7040,7 +7040,7 @@ cme_globex_streamlined_sbe_v5_8.otc_underlyings_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Underlyings Groups: NoUnderlyings Block
 
 cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups = {}
@@ -7099,7 +7099,7 @@ cme_globex_streamlined_sbe_v5_8.otc_underlyings_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Qty Decimal: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.unit_of_measure_qty_decimal = {}
@@ -7155,7 +7155,7 @@ cme_globex_streamlined_sbe_v5_8.unit_of_measure_qty_decimal.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Decimal: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.strike_price_decimal = {}
@@ -7211,7 +7211,7 @@ cme_globex_streamlined_sbe_v5_8.strike_price_decimal.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.maturity_month_year = {}
@@ -7274,7 +7274,7 @@ cme_globex_streamlined_sbe_v5_8.maturity_month_year.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.md_entry_size = {}
@@ -7330,7 +7330,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_size.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Original Group: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.otc_original_group = {}
@@ -7548,7 +7548,7 @@ cme_globex_streamlined_sbe_v5_8.otc_original_group.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Original Groups: NoMDEntries Block
 
 cme_globex_streamlined_sbe_v5_8.otc_original_groups = {}
@@ -7608,7 +7608,7 @@ cme_globex_streamlined_sbe_v5_8.otc_original_groups.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Event Indicator: MatchEventIndicator bit set
 
 cme_globex_streamlined_sbe_v5_8.match_event_indicator = {}
@@ -7698,7 +7698,7 @@ cme_globex_streamlined_sbe_v5_8.match_event_indicator.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Otc
 
 cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_otc = {}
@@ -7765,7 +7765,7 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_otc.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Eris Events Group: Number of repeating EventType entries.
 
 cme_globex_streamlined_sbe_v5_8.incremental_refresh_eris_events_group = {}
@@ -7817,7 +7817,7 @@ cme_globex_streamlined_sbe_v5_8.incremental_refresh_eris_events_group.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Eris Events Groups: NoEvents Block
 
 cme_globex_streamlined_sbe_v5_8.incremental_refresh_eris_events_groups = {}
@@ -7876,7 +7876,7 @@ cme_globex_streamlined_sbe_v5_8.incremental_refresh_eris_events_groups.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cal Fut Px: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.cal_fut_px = {}
@@ -7932,7 +7932,7 @@ cme_globex_streamlined_sbe_v5_8.cal_fut_px.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Decimal: Number of entries in Market Data message
 
 cme_globex_streamlined_sbe_v5_8.md_entry_px_decimal = {}
@@ -7988,7 +7988,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_px_decimal.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Group: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.eris_group = {}
@@ -8136,7 +8136,7 @@ cme_globex_streamlined_sbe_v5_8.eris_group.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Groups: NoMDEntries Block
 
 cme_globex_streamlined_sbe_v5_8.eris_groups = {}
@@ -8196,7 +8196,7 @@ cme_globex_streamlined_sbe_v5_8.eris_groups.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Eris 353: MDIncrementalRefreshEris
 
 cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353 = {}
@@ -8258,7 +8258,7 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_353.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Original Group: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.eris_original_group = {}
@@ -8401,7 +8401,7 @@ cme_globex_streamlined_sbe_v5_8.eris_original_group.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Original Groups: NoMDEntries Block
 
 cme_globex_streamlined_sbe_v5_8.eris_original_groups = {}
@@ -8461,7 +8461,7 @@ cme_globex_streamlined_sbe_v5_8.eris_original_groups.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Eris 351: MDIncrementalRefreshEris
 
 cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351 = {}
@@ -8523,7 +8523,7 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_351.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Maturity Month Year: Number of legs (repeating groups)
 
 cme_globex_streamlined_sbe_v5_8.leg_maturity_month_year = {}
@@ -8586,7 +8586,7 @@ cme_globex_streamlined_sbe_v5_8.leg_maturity_month_year.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Original Legs Group: Number of legs (repeating groups)
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_original_legs_group = {}
@@ -8690,7 +8690,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_original_legs_group.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Original Legs Groups: NoLegs Block
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_original_legs_groups = {}
@@ -8749,7 +8749,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_original_legs_groups.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Party Ids Group: Number of party roles
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_party_ids_group = {}
@@ -8801,7 +8801,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_party_ids_group.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Party Ids Groups: NoPartyIDs Block
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_party_ids_groups = {}
@@ -8860,7 +8860,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_party_ids_groups.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Underlyings Group: Number of underlying legs that make up the security
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group = {}
@@ -8920,7 +8920,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Underlyings Groups: NoUnderlyings Block
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups = {}
@@ -8979,7 +8979,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_underlyings_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Legacy Group: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_legacy_group = {}
@@ -9187,7 +9187,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_legacy_group.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Legacy Groups: NoMDEntries Block
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_legacy_groups = {}
@@ -9247,7 +9247,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_legacy_groups.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Trade Blocks 349: MDIncrementalRefreshTradeBlocks
 
 cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349 = {}
@@ -9314,7 +9314,7 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_349.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percent Trading: Number of entries in Market Data message
 
 cme_globex_streamlined_sbe_v5_8.percent_trading = {}
@@ -9370,7 +9370,7 @@ cme_globex_streamlined_sbe_v5_8.percent_trading.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Pct Chg: Number of entries in Market Data message
 
 cme_globex_streamlined_sbe_v5_8.net_pct_chg = {}
@@ -9426,7 +9426,7 @@ cme_globex_streamlined_sbe_v5_8.net_pct_chg.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Chg Prev Day: Number of entries in Market Data message
 
 cme_globex_streamlined_sbe_v5_8.net_chg_prev_day = {}
@@ -9482,7 +9482,7 @@ cme_globex_streamlined_sbe_v5_8.net_chg_prev_day.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield: Number of entries in Market Data message
 
 cme_globex_streamlined_sbe_v5_8.yield = {}
@@ -9538,7 +9538,7 @@ cme_globex_streamlined_sbe_v5_8.yield.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Indices Group: Number of entries in Market Data message
 
 cme_globex_streamlined_sbe_v5_8.incremental_refresh_indices_group = {}
@@ -9642,7 +9642,7 @@ cme_globex_streamlined_sbe_v5_8.incremental_refresh_indices_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Indices Groups: NoMDEntries Block
 
 cme_globex_streamlined_sbe_v5_8.incremental_refresh_indices_groups = {}
@@ -9701,7 +9701,7 @@ cme_globex_streamlined_sbe_v5_8.incremental_refresh_indices_groups.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Indices
 
 cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_indices = {}
@@ -9768,7 +9768,7 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_indices.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Events Group: Number of repeating EventType entries.
 
 cme_globex_streamlined_sbe_v5_8.indices_events_group = {}
@@ -9820,7 +9820,7 @@ cme_globex_streamlined_sbe_v5_8.indices_events_group.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding: Repeating group dimensions
 
 cme_globex_streamlined_sbe_v5_8.group_size_encoding = {}
@@ -9866,7 +9866,7 @@ cme_globex_streamlined_sbe_v5_8.group_size_encoding.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Events Groups: NoEvents Block
 
 cme_globex_streamlined_sbe_v5_8.indices_events_groups = {}
@@ -9925,7 +9925,7 @@ cme_globex_streamlined_sbe_v5_8.indices_events_groups.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Attrib Group: Number of repeating InstrAttribType entries.
 
 cme_globex_streamlined_sbe_v5_8.inst_attrib_group = {}
@@ -9977,7 +9977,7 @@ cme_globex_streamlined_sbe_v5_8.inst_attrib_group.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Attrib Groups: NoInstAttrib Block
 
 cme_globex_streamlined_sbe_v5_8.inst_attrib_groups = {}
@@ -10036,7 +10036,7 @@ cme_globex_streamlined_sbe_v5_8.inst_attrib_groups.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Definition Indices
 
 cme_globex_streamlined_sbe_v5_8.md_instrument_definition_indices = {}
@@ -10123,7 +10123,7 @@ cme_globex_streamlined_sbe_v5_8.md_instrument_definition_indices.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Related Sym Group: Specifies the number of repeating symbols specified.
 
 cme_globex_streamlined_sbe_v5_8.quote_request_related_sym_group = {}
@@ -10221,7 +10221,7 @@ cme_globex_streamlined_sbe_v5_8.quote_request_related_sym_group.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Related Sym Groups: NoRelatedSym Block
 
 cme_globex_streamlined_sbe_v5_8.quote_request_related_sym_groups = {}
@@ -10281,7 +10281,7 @@ cme_globex_streamlined_sbe_v5_8.quote_request_related_sym_groups.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request
 
 cme_globex_streamlined_sbe_v5_8.quote_request = {}
@@ -10343,7 +10343,7 @@ cme_globex_streamlined_sbe_v5_8.quote_request.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Original Group: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_original_group = {}
@@ -10551,7 +10551,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_original_group.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Blocks Original Groups: NoMDEntries Block
 
 cme_globex_streamlined_sbe_v5_8.trade_blocks_original_groups = {}
@@ -10611,7 +10611,7 @@ cme_globex_streamlined_sbe_v5_8.trade_blocks_original_groups.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Trade Blocks 340: MDIncrementalRefreshTradeBlocks
 
 cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340 = {}
@@ -10673,7 +10673,7 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_trade_blocks_340.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lines Of Text Group: Identifies number of lines of text body.
 
 cme_globex_streamlined_sbe_v5_8.lines_of_text_group = {}
@@ -10721,7 +10721,7 @@ cme_globex_streamlined_sbe_v5_8.lines_of_text_group.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lines Of Text Groups: NoLinesOfText Block
 
 cme_globex_streamlined_sbe_v5_8.lines_of_text_groups = {}
@@ -10780,7 +10780,7 @@ cme_globex_streamlined_sbe_v5_8.lines_of_text_groups.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Indices Related Sym Group: Specifies the number of repeating symbols specified.
 
 cme_globex_streamlined_sbe_v5_8.news_indices_related_sym_group = {}
@@ -10828,7 +10828,7 @@ cme_globex_streamlined_sbe_v5_8.news_indices_related_sym_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Indices Related Sym Groups: NoRelatedSym Block
 
 cme_globex_streamlined_sbe_v5_8.news_indices_related_sym_groups = {}
@@ -10887,7 +10887,7 @@ cme_globex_streamlined_sbe_v5_8.news_indices_related_sym_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md News Indices
 
 cme_globex_streamlined_sbe_v5_8.md_news_indices = {}
@@ -10954,7 +10954,7 @@ cme_globex_streamlined_sbe_v5_8.md_news_indices.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Eris Related Instruments Group: Number of related instruments group
 
 cme_globex_streamlined_sbe_v5_8.incremental_refresh_eris_related_instruments_group = {}
@@ -11010,7 +11010,7 @@ cme_globex_streamlined_sbe_v5_8.incremental_refresh_eris_related_instruments_gro
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Eris Related Instruments Groups: NoRelatedInstruments Block
 
 cme_globex_streamlined_sbe_v5_8.incremental_refresh_eris_related_instruments_groups = {}
@@ -11069,7 +11069,7 @@ cme_globex_streamlined_sbe_v5_8.incremental_refresh_eris_related_instruments_gro
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Reference Data Security Alt Id Group: Number of entries in AltID group.
 
 cme_globex_streamlined_sbe_v5_8.eris_reference_data_security_alt_id_group = {}
@@ -11121,7 +11121,7 @@ cme_globex_streamlined_sbe_v5_8.eris_reference_data_security_alt_id_group.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Reference Data Security Alt Id Groups: NoSecurityAltID Block
 
 cme_globex_streamlined_sbe_v5_8.eris_reference_data_security_alt_id_groups = {}
@@ -11180,7 +11180,7 @@ cme_globex_streamlined_sbe_v5_8.eris_reference_data_security_alt_id_groups.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Settlement Futures Price: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.final_settlement_futures_price = {}
@@ -11236,7 +11236,7 @@ cme_globex_streamlined_sbe_v5_8.final_settlement_futures_price.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Npv: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.settlement_npv = {}
@@ -11292,7 +11292,7 @@ cme_globex_streamlined_sbe_v5_8.settlement_npv.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D V 01: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.d_v_01 = {}
@@ -11348,7 +11348,7 @@ cme_globex_streamlined_sbe_v5_8.d_v_01.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- P V 01: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.p_v_01 = {}
@@ -11404,7 +11404,7 @@ cme_globex_streamlined_sbe_v5_8.p_v_01.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Contract Multiplier: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.leg_contract_multiplier = {}
@@ -11460,7 +11460,7 @@ cme_globex_streamlined_sbe_v5_8.leg_contract_multiplier.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Eris Pai: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.previous_eris_pai = {}
@@ -11516,7 +11516,7 @@ cme_globex_streamlined_sbe_v5_8.previous_eris_pai.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Floating Payment Amount: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.next_floating_payment_amount = {}
@@ -11572,7 +11572,7 @@ cme_globex_streamlined_sbe_v5_8.next_floating_payment_amount.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Fixed Payment Amount: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.next_fixed_payment_amount = {}
@@ -11628,7 +11628,7 @@ cme_globex_streamlined_sbe_v5_8.next_fixed_payment_amount.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Floating Payment: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.floating_payment = {}
@@ -11684,7 +11684,7 @@ cme_globex_streamlined_sbe_v5_8.floating_payment.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Payment: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.fixed_payment = {}
@@ -11740,7 +11740,7 @@ cme_globex_streamlined_sbe_v5_8.fixed_payment.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Optional: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.min_price_increment_optional = {}
@@ -11796,7 +11796,7 @@ cme_globex_streamlined_sbe_v5_8.min_price_increment_optional.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fed Funds Rate: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.fed_funds_rate = {}
@@ -11852,7 +11852,7 @@ cme_globex_streamlined_sbe_v5_8.fed_funds_rate.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Pai: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.eris_pai = {}
@@ -11908,7 +11908,7 @@ cme_globex_streamlined_sbe_v5_8.eris_pai.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Incremental Eris Pai: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.daily_incremental_eris_pai = {}
@@ -11964,7 +11964,7 @@ cme_globex_streamlined_sbe_v5_8.daily_incremental_eris_pai.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Coupons: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.accrued_coupons = {}
@@ -12020,7 +12020,7 @@ cme_globex_streamlined_sbe_v5_8.accrued_coupons.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Npv: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.npv = {}
@@ -12076,7 +12076,7 @@ cme_globex_streamlined_sbe_v5_8.npv.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Float Npv: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.float_npv = {}
@@ -12132,7 +12132,7 @@ cme_globex_streamlined_sbe_v5_8.float_npv.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Npv: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.fixed_npv = {}
@@ -12188,7 +12188,7 @@ cme_globex_streamlined_sbe_v5_8.fixed_npv.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Purchase Rate: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.leg_purchase_rate = {}
@@ -12244,7 +12244,7 @@ cme_globex_streamlined_sbe_v5_8.leg_purchase_rate.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fair Coupon Pct: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.fair_coupon_pct = {}
@@ -12300,7 +12300,7 @@ cme_globex_streamlined_sbe_v5_8.fair_coupon_pct.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate Optional: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.coupon_rate_optional = {}
@@ -12356,7 +12356,7 @@ cme_globex_streamlined_sbe_v5_8.coupon_rate_optional.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cal Fut Px Optional: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.cal_fut_px_optional = {}
@@ -12412,7 +12412,7 @@ cme_globex_streamlined_sbe_v5_8.cal_fut_px_optional.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Price Type: SettlPriceType bit set
 
 cme_globex_streamlined_sbe_v5_8.settl_price_type = {}
@@ -12481,7 +12481,7 @@ cme_globex_streamlined_sbe_v5_8.settl_price_type.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Decimal Optional: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.md_entry_px_decimal_optional = {}
@@ -12537,7 +12537,7 @@ cme_globex_streamlined_sbe_v5_8.md_entry_px_decimal_optional.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Reference Data Group: Number of entries in Market Data message.
 
 cme_globex_streamlined_sbe_v5_8.eris_reference_data_group = {}
@@ -12825,7 +12825,7 @@ cme_globex_streamlined_sbe_v5_8.eris_reference_data_group.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eris Reference Data Groups: NoMDEntries Block
 
 cme_globex_streamlined_sbe_v5_8.eris_reference_data_groups = {}
@@ -12885,7 +12885,7 @@ cme_globex_streamlined_sbe_v5_8.eris_reference_data_groups.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Eris Reference Data And Daily Statistics
 
 cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_reference_data_and_daily_statistics = {}
@@ -12947,7 +12947,7 @@ cme_globex_streamlined_sbe_v5_8.md_incremental_refresh_eris_reference_data_and_d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Logout
 
 cme_globex_streamlined_sbe_v5_8.admin_logout = {}
@@ -12989,7 +12989,7 @@ cme_globex_streamlined_sbe_v5_8.admin_logout.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Login
 
 cme_globex_streamlined_sbe_v5_8.admin_login = {}
@@ -13031,7 +13031,7 @@ cme_globex_streamlined_sbe_v5_8.admin_login.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Heartbeat
 
 cme_globex_streamlined_sbe_v5_8.admin_heartbeat = {}
@@ -13050,7 +13050,7 @@ cme_globex_streamlined_sbe_v5_8.admin_heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cme_globex_streamlined_sbe_v5_8.payload = {}
@@ -13083,7 +13083,7 @@ cme_globex_streamlined_sbe_v5_8.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Binary Header: Template ID and length of message root
 
 cme_globex_streamlined_sbe_v5_8.simple_binary_header = {}
@@ -13137,7 +13137,7 @@ cme_globex_streamlined_sbe_v5_8.simple_binary_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message Size followed by the Simple Binary Header
 
 cme_globex_streamlined_sbe_v5_8.message_header = {}
@@ -13183,7 +13183,7 @@ cme_globex_streamlined_sbe_v5_8.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Message: Cme Market Data Message
 
 cme_globex_streamlined_sbe_v5_8.tcp_message = {}
@@ -13241,7 +13241,7 @@ cme_globex_streamlined_sbe_v5_8.tcp_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Header: Cme Technical Header
 
 cme_globex_streamlined_sbe_v5_8.technical_header = {}
@@ -13291,7 +13291,7 @@ cme_globex_streamlined_sbe_v5_8.technical_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Frame: One technical header framed Cme Sbe message
 
 cme_globex_streamlined_sbe_v5_8.tcp_frame = {}
@@ -13369,7 +13369,7 @@ local tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: Cme Sbe Tcp Packet
 
 cme_globex_streamlined_sbe_v5_8.tcp_packet = {}
@@ -13415,7 +13415,7 @@ cme_globex_streamlined_sbe_v5_8.tcp_packet.dissect = function(buffer, packet, pa
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mdp3 Message: Cme Market Data Message
 
 cme_globex_streamlined_sbe_v5_8.mdp3_message = {}
@@ -13475,7 +13475,7 @@ cme_globex_streamlined_sbe_v5_8.mdp3_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Packet Header: Cme Mdp Packet Header
 
 cme_globex_streamlined_sbe_v5_8.binary_packet_header = {}
@@ -13521,7 +13521,7 @@ cme_globex_streamlined_sbe_v5_8.binary_packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Cme Mdp Packet
 
 cme_globex_streamlined_sbe_v5_8.udp_packet = {}

@@ -226,7 +226,7 @@ end
 -- Nasdaq NsmEquities Nois Itch 2.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Denotes the type of Nasdaq cross for which the NOII message is being generated
 
 nasdaq_nsmequities_nois_itch_v2_2.cross_type = {}
@@ -260,7 +260,7 @@ nasdaq_nsmequities_nois_itch_v2_2.cross_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Reference Price: Indicates price at which the NOII shares are being calculated
 
 nasdaq_nsmequities_nois_itch_v2_2.current_reference_price = {}
@@ -307,7 +307,7 @@ nasdaq_nsmequities_nois_itch_v2_2.current_reference_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes below
 
 nasdaq_nsmequities_nois_itch_v2_2.event_code = {}
@@ -344,7 +344,7 @@ nasdaq_nsmequities_nois_itch_v2_2.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Indicates the market side of the imbalance
 
 nasdaq_nsmequities_nois_itch_v2_2.imbalance_direction = {}
@@ -379,7 +379,7 @@ nasdaq_nsmequities_nois_itch_v2_2.imbalance_direction.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Shares: Number of shares not paired at the Current Reference Price.
 
 nasdaq_nsmequities_nois_itch_v2_2.imbalance_shares = {}
@@ -419,7 +419,7 @@ nasdaq_nsmequities_nois_itch_v2_2.imbalance_shares.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issues as assigned by Nasdaq. See
 -- Appendix for allowable values
 
@@ -467,7 +467,7 @@ nasdaq_nsmequities_nois_itch_v2_2.issue_classification.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq. See
 -- Appendix for allowable values.
 
@@ -554,7 +554,7 @@ nasdaq_nsmequities_nois_itch_v2_2.issue_sub_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue
 
 nasdaq_nsmequities_nois_itch_v2_2.market_category = {}
@@ -593,7 +593,7 @@ nasdaq_nsmequities_nois_itch_v2_2.market_category.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nsmequities_nois_itch_v2_2.message_count = {}
@@ -621,7 +621,7 @@ nasdaq_nsmequities_nois_itch_v2_2.message_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nsmequities_nois_itch_v2_2.message_length = {}
@@ -649,7 +649,7 @@ nasdaq_nsmequities_nois_itch_v2_2.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_nois_itch_v2_2.message_type = {}
@@ -684,7 +684,7 @@ nasdaq_nsmequities_nois_itch_v2_2.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Price: A hypothetical auction-clearing price for cross orders as well as continuous orders
 
 nasdaq_nsmequities_nois_itch_v2_2.near_price = {}
@@ -731,7 +731,7 @@ nasdaq_nsmequities_nois_itch_v2_2.near_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Trading Action reason
 
 nasdaq_nsmequities_nois_itch_v2_2.reason = {}
@@ -759,7 +759,7 @@ nasdaq_nsmequities_nois_itch_v2_2.reason.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfu: Reserved for future use
 
 nasdaq_nsmequities_nois_itch_v2_2.rfu = {}
@@ -787,7 +787,7 @@ nasdaq_nsmequities_nois_itch_v2_2.rfu.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the number of shares that represent a round lot for the issue
 
 nasdaq_nsmequities_nois_itch_v2_2.round_lot_size = {}
@@ -827,7 +827,7 @@ nasdaq_nsmequities_nois_itch_v2_2.round_lot_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue
 
 nasdaq_nsmequities_nois_itch_v2_2.round_lots_only = {}
@@ -860,7 +860,7 @@ nasdaq_nsmequities_nois_itch_v2_2.round_lots_only.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nsmequities_nois_itch_v2_2.sequence_number = {}
@@ -888,7 +888,7 @@ nasdaq_nsmequities_nois_itch_v2_2.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nsmequities_nois_itch_v2_2.session = {}
@@ -929,7 +929,7 @@ nasdaq_nsmequities_nois_itch_v2_2.session.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Denotes the security symbol for the issue in the NASDAQ execution system.
 
 nasdaq_nsmequities_nois_itch_v2_2.symbol = {}
@@ -954,7 +954,7 @@ nasdaq_nsmequities_nois_itch_v2_2.symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Number of nanoseconds past midnight
 
 nasdaq_nsmequities_nois_itch_v2_2.timestamp = {}
@@ -1013,7 +1013,7 @@ nasdaq_nsmequities_nois_itch_v2_2.timestamp.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Indicates the current trading state for the stock.
 
 nasdaq_nsmequities_nois_itch_v2_2.trading_state = {}
@@ -1053,7 +1053,7 @@ end
 -- Dissect Nasdaq NsmEquities Nois Itch 2.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nois Message: Nasdaq Net Order Imbalance Snapshot (NOIS) provides a snapshot of the Nasdaq net
 -- order imbalance data at selected time intervals.
 
@@ -1116,7 +1116,7 @@ nasdaq_nsmequities_nois_itch_v2_2.nois_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action: Nasdaq uses this administrative message to indicate the current trading
 -- status of a security to the trading community.
 
@@ -1167,7 +1167,7 @@ nasdaq_nsmequities_nois_itch_v2_2.stock_trading_action.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory: At the start of each trading day, Nasdaq disseminates stock directory messages
 -- for all active symbols in the Nasdaq execution system.
 
@@ -1234,7 +1234,7 @@ nasdaq_nsmequities_nois_itch_v2_2.stock_directory.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -1277,7 +1277,7 @@ nasdaq_nsmequities_nois_itch_v2_2.system_event_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nsmequities_nois_itch_v2_2.payload = {}
@@ -1300,7 +1300,7 @@ nasdaq_nsmequities_nois_itch_v2_2.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp Message Header
 
 nasdaq_nsmequities_nois_itch_v2_2.message_header = {}
@@ -1346,7 +1346,7 @@ nasdaq_nsmequities_nois_itch_v2_2.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Mold Udp message data
 
 nasdaq_nsmequities_nois_itch_v2_2.message_data = {}
@@ -1403,7 +1403,7 @@ nasdaq_nsmequities_nois_itch_v2_2.message_data.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp end of session
 
 nasdaq_nsmequities_nois_itch_v2_2.end_of_session = {}
@@ -1422,7 +1422,7 @@ nasdaq_nsmequities_nois_itch_v2_2.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 nasdaq_nsmequities_nois_itch_v2_2.message_body = {}
@@ -1443,7 +1443,7 @@ nasdaq_nsmequities_nois_itch_v2_2.message_body.dissect = function(buffer, offset
   return nasdaq_nsmequities_nois_itch_v2_2.message_data.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp Message
 
 nasdaq_nsmequities_nois_itch_v2_2.message = {}
@@ -1510,7 +1510,7 @@ nasdaq_nsmequities_nois_itch_v2_2.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp heartbeat
 
 nasdaq_nsmequities_nois_itch_v2_2.heartbeat = {}
@@ -1529,7 +1529,7 @@ nasdaq_nsmequities_nois_itch_v2_2.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nsmequities_nois_itch_v2_2.messages = {}
@@ -1570,7 +1570,7 @@ nasdaq_nsmequities_nois_itch_v2_2.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp Packet Header
 
 nasdaq_nsmequities_nois_itch_v2_2.packet_header = {}
@@ -1623,7 +1623,7 @@ nasdaq_nsmequities_nois_itch_v2_2.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Udp Packet
 
 nasdaq_nsmequities_nois_itch_v2_2.packet = {}

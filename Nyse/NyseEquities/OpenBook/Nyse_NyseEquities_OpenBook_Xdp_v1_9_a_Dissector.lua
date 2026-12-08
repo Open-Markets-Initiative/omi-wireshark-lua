@@ -209,7 +209,7 @@ end
 -- Nyse NyseEquities OpenBook Xdp 1.9.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Time: Projected Auction Time (hhmm)
 
 nyse_nyseequities_openbook_xdp_v1_9_a.auction_time = {}
@@ -240,7 +240,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.auction_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type. For the NYSE / NYSE MKT, the opening imbalance will have an "M"
 -- Auction Type.
 
@@ -295,7 +295,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.auction_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only Clearing Price: This field contains the indicative price against closing only order
 -- only. This field is a future enhancement for NYSE Arca and will have a '0' value until such time.
 -- This field is not yet implemented and is left as a future release.
@@ -325,7 +325,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.closing_only_clearing_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price: The Continuous Book Clearing Price is defined as the price
 -- closest to last sale where imbalance is zero. If a Book Clearing Price is not reached, a zero
 -- will be published. This field is a future enhancement for NYSE Arca and will have a '0' value
@@ -356,7 +356,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.continuous_book_clearing_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message.
 
@@ -399,7 +399,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.delivery_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: This field provides market participant's firm ID
 
 nyse_nyseequities_openbook_xdp_v1_9_a.firm_id = {}
@@ -424,7 +424,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.firm_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: This field indicates the side of the imbalance Buy/sell. This field is a future
 -- enhancement for NYSE Arca and will have a '0' value until such time. This field is not yet
 -- implemented and is left as a future release.
@@ -474,7 +474,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: This field indicates the total market order imbalance at the reference
 -- price. For NYSE Arca, positive or negative Imbalance Quantities denote a Buy or Sell imbalance,
 -- respectively.
@@ -504,7 +504,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.market_imbalance_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in this packet
 
 nyse_nyseequities_openbook_xdp_v1_9_a.message_count = {}
@@ -532,7 +532,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_nyseequities_openbook_xdp_v1_9_a.message_size = {}
@@ -560,7 +560,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_nyseequities_openbook_xdp_v1_9_a.message_type = {}
@@ -599,7 +599,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_nyseequities_openbook_xdp_v1_9_a.nanoseconds = {}
@@ -627,7 +627,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.nanoseconds.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The Order ID identifies a unique order.
 
 nyse_nyseequities_openbook_xdp_v1_9_a.order_id = {}
@@ -655,7 +655,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.order_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Idgtc Indicator: This field specifies if Trade Order ID is a GTC order
 
 nyse_nyseequities_openbook_xdp_v1_9_a.order_idgtc_indicator = {}
@@ -688,7 +688,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.order_idgtc_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_nyseequities_openbook_xdp_v1_9_a.packet_size = {}
@@ -716,7 +716,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.packet_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: This field contains the paired off quantity at the reference price point
 
 nyse_nyseequities_openbook_xdp_v1_9_a.paired_qty = {}
@@ -744,7 +744,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.paired_qty.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: This field contains the price point. Use the Price scale from the symbol-mapping index.
 
 nyse_nyseequities_openbook_xdp_v1_9_a.price = {}
@@ -772,7 +772,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Modify Reason: 5 - Change (lost position in book), 6 - Routed (keep position in
 -- book), 7 - Modify Fill keep position. Reason Code 7 not applicable to NYSE or NYSE MKT. This
 -- field is left as a future enhancement. The default value is currently set as 0, which has no
@@ -803,7 +803,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.reason_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The Reference Price is the Last Sale if the last sale is at or between the
 -- current best quote. Otherwise the Reference Price is the Bid Price if last sale is lower than Bid
 -- price, or the Offer price if last sale is higher than Offer price.
@@ -833,7 +833,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.reference_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
 -- 1, 1970 00:00:00 UTC.
 
@@ -862,7 +862,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.seconds.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The message sequence number of the first message in this packet
 
 nyse_nyseequities_openbook_xdp_v1_9_a.sequence_number = {}
@@ -890,7 +890,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: This field indicates the side of the order Buy/Sell.
 
 nyse_nyseequities_openbook_xdp_v1_9_a.side = {}
@@ -935,7 +935,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: This field specifies the time when the msg was generated in the order book. The
 -- number represents the number of seconds in UTC time (EPOCH)
 
@@ -976,7 +976,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.source_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: This field represents the nanosecond offset from the time reference second in UTC
 -- time (EPOCH)
 
@@ -1005,7 +1005,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.source_time_ns.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Filing Price: This field contains the SSR Filing Price, the price at which Sell Short
 -- interest will be filed in the matching in the event a Sell Short Restriction is in effect for the
 -- security. It is based on the National Best Bid at 9:30am and remains static after it has been
@@ -1037,7 +1037,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.ssr_filing_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: This field identifies the numerical representation of the symbol.
 
 nyse_nyseequities_openbook_xdp_v1_9_a.symbol_index = {}
@@ -1065,7 +1065,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.symbol_index.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: This field contains the symbol sequence number
 
 nyse_nyseequities_openbook_xdp_v1_9_a.symbol_seq_num = {}
@@ -1093,7 +1093,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.symbol_seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: This field contains the total imbalance quantity at the reference price
 -- point. For NYSE Arca, positive or negative Imbalance Quantities denote a Buy or Sell imbalance,
 -- respectively.
@@ -1123,7 +1123,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.total_imbalance_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: The TradeID identifies a unique transaction in the matching engine and allows clients
 -- to correlate execution reports to the last sale.
 
@@ -1152,7 +1152,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.trade_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Session: Trading sessions the order is eligible for. For NYSE and NYSE MKT, only 2 is
 -- applicable.
 
@@ -1190,7 +1190,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.trade_session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: This field contains the order quantity in shares.
 
 nyse_nyseequities_openbook_xdp_v1_9_a.volume = {}
@@ -1218,7 +1218,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_nyseequities_openbook_xdp_v1_9_a.timestamp = {}
@@ -1273,7 +1273,7 @@ end
 -- Dissect Nyse NyseEquities OpenBook Xdp 1.9.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: Imbalance message. Size of the message: 52 bytes (NYSE, NYSE MKT and NYSE
 -- Arca).
 
@@ -1375,7 +1375,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.imbalance_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attributed Add Order Refresh Message: Sent by NYSE Arca only during a refresh or after a symbol
 -- clear which will result in a book refresh. Size of the message: NYSE 35 bytes, NYSE MKT 35 bytes,
 -- NYSE Arca 40 bytes.
@@ -1466,7 +1466,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_refresh_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Refresh Message: Sent only during a refresh or after a symbol clear which will result
 -- in a book refresh. Size of the message: 35 bytes (NYSE, NYSE MKT and NYSE Arca).
 
@@ -1552,7 +1552,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.add_order_refresh_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Message: Order Book Execution message. With reason codes set to zero, a partial fill is
 -- followed by a modify message and a full fill by a delete message for the executed OrderID; with
 -- reason codes in use, only the execution message is sent, with reason code 7 (reduce the order's
@@ -1629,7 +1629,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.execution_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: Sent when an order is taken off of the order book: the order is cancelled,
 -- expires, or is routed to an away market. Size of the message: 23 bytes (NYSE, NYSE MKT and NYSE
 -- Arca).
@@ -1697,7 +1697,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.delete_order_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: Sent when an order in the Order Book is modified: the price or the size of
 -- the order changes, or the order is routed to an away market with some shares remaining in the
 -- Order Book. The Order ID refers to the original order sent in the add order message. Size of the
@@ -1774,7 +1774,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.modify_order_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attributed Add Order Message: Order Book Attribution Add Order message. Size of the message: NYSE
 -- 31 bytes, NYSE MKT 31 bytes, NYSE Arca 36 bytes.
 
@@ -1853,7 +1853,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.attributed_add_order_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Order Book Add Order message. Size of the message: 31 bytes (NYSE, NYSE MKT
 -- and NYSE Arca).
 
@@ -1928,7 +1928,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.add_order_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nyseequities_openbook_xdp_v1_9_a.payload = {}
@@ -1955,7 +1955,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nyse_nyseequities_openbook_xdp_v1_9_a.message_header = {}
@@ -2001,7 +2001,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nyse_nyseequities_openbook_xdp_v1_9_a.message = {}
@@ -2067,7 +2067,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_nyseequities_openbook_xdp_v1_9_a.send_time = {}
@@ -2130,7 +2130,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.send_time.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nyse_nyseequities_openbook_xdp_v1_9_a.packet_header = {}
@@ -2188,7 +2188,7 @@ nyse_nyseequities_openbook_xdp_v1_9_a.packet_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Xdp Udp Packet
 
 nyse_nyseequities_openbook_xdp_v1_9_a.packet = {}

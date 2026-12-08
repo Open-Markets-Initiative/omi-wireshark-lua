@@ -344,7 +344,7 @@ local tree = {
 -- Cboe C2Options BinaryOrderEntry Boe3 1.1.23 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Reflected back on execution reports associated with this order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.account = {}
@@ -390,7 +390,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.account.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Acknowledgement Style
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.acknowledgement_style = {}
@@ -433,7 +433,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.acknowledgement_style.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attributed Quote: Allows for an order to be attributed to a firm's Executing Broker ID in Cboe
 -- market data feeds
 
@@ -490,7 +490,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.attributed_quote.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Auction order identifier supplied by Cboe
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.auction_id = {}
@@ -518,7 +518,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.auction_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Liquidity Indicator: Indicates whether the trade added or removed liquidity
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.base_liquidity_indicator = {}
@@ -574,7 +574,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.base_liquidity_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orig On Reject: Indicates handling of original order on failure to modify
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_orig_on_reject = {}
@@ -624,7 +624,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_orig_on_reject.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Single character code for the cancellation reason
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_reason = {}
@@ -667,7 +667,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Reason: Single character code for the cancel rejection reason
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_reject_reason = {}
@@ -710,7 +710,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_reject_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Sub Reason: Single character code for the cancellation sub-reason
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_sub_reason = {}
@@ -753,7 +753,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_sub_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Order Count: Number of orders cancelled by the mass cancel or purge operation
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cancelled_order_count = {}
@@ -781,7 +781,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cancelled_order_count.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: The capacity of the order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.capacity = {}
@@ -849,7 +849,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.capacity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code: CFI Code for leg
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cfi_code = {}
@@ -894,7 +894,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cfi_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: ID chosen by the client
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cl_ord_id = {}
@@ -940,7 +940,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cl_ord_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account: Corresponds to OnBehalfOfSubID (116) and ClearingAccount (440) in
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.clearing_account = {}
@@ -986,7 +986,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.clearing_account.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm: EFID that will clear the trade
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.clearing_firm = {}
@@ -1032,7 +1032,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.clearing_firm.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm Filter
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.clearing_firm_filter = {}
@@ -1075,7 +1075,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.clearing_firm_filter.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Optional Data
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.clearing_optional_data = {}
@@ -1121,7 +1121,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.clearing_optional_data.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id Attr: User defined identifier for quote attribution
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.client_id_attr = {}
@@ -1167,7 +1167,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.client_id_attr.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sequence: Last inbound (TPH to CFE) message sequence number processed by CFE on this port.
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.client_sequence = {}
@@ -1195,7 +1195,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.client_sequence.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta Number: CMTA Number of the firm that will clear the trade
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cmta_number = {}
@@ -1223,7 +1223,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cmta_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Order: Declare the order as a Combo
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.combo_order = {}
@@ -1266,7 +1266,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.combo_order.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compression: Order is a compression trade
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.compression = {}
@@ -1309,7 +1309,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.compression.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: Internally matched simple executions will identify the OCC clearing number of the
 -- contra on the execution
 
@@ -1356,7 +1356,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.contra_broker.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Capacity: Capacity of the contra for this execution
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.contra_capacity = {}
@@ -1399,7 +1399,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.contra_capacity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Trader: Only present on local book trades, not present on routed trades
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.contra_trader = {}
@@ -1445,7 +1445,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.contra_trader.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Price: Price of the trade after adjustment
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.corrected_price = {}
@@ -1479,7 +1479,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.corrected_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Size: Number of shares after trade adjustment
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.corrected_size = {}
@@ -1507,7 +1507,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.corrected_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Exclusion Indicator
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cross_exclusion_indicator = {}
@@ -1550,7 +1550,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cross_exclusion_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Initiator: MPID field required on cross orders routed to destinations via NYSE
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cross_initiator = {}
@@ -1596,7 +1596,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cross_initiator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross On Behalf Of Id: Optional identifier of the initiating customer on orders routed to
 -- destinations via NYSE Chicago using EquityExDestination
 
@@ -1643,7 +1643,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cross_on_behalf_of_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: The total quantity traded by the order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cum_qty = {}
@@ -1671,7 +1671,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cum_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Group Id: Used to group orders for use inPurge Ordersmessages where multiple orders can be
 -- cancelled by specifying a list of CustomGroupIds
 
@@ -1700,7 +1700,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.custom_group_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Group Id Cnt: Number of CustomGroupID fields in the message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.custom_group_id_cnt = {}
@@ -1728,7 +1728,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.custom_group_id_cnt.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Indicator
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.display_indicator = {}
@@ -1784,7 +1784,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.display_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Price: Only present when order is fully or partially booked
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.display_price = {}
@@ -1818,7 +1818,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.display_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Range: Used for random replenishment of reserve orders
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.display_range = {}
@@ -1846,7 +1846,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.display_range.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Drill Thru Protection: Amount sender is willing to trade through the SNBBO
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.drill_thru_protection = {}
@@ -1880,7 +1880,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.drill_thru_protection.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity Ex Destination: Valid when an equity symbol is present in the complex instrument
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.equity_ex_destination = {}
@@ -1923,7 +1923,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.equity_ex_destination.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity Leg Short Sell
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.equity_leg_short_sell = {}
@@ -1966,7 +1966,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.equity_leg_short_sell.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity Party Id: MPID used to clear the equity leg being cleared via the Exchange
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.equity_party_id = {}
@@ -2012,7 +2012,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.equity_party_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Destination: Used to specify the designated away venue
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.ex_destination = {}
@@ -2116,7 +2116,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.ex_destination.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message Type: type of message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.exchange_message_type = {}
@@ -2229,7 +2229,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.exchange_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Execution ID
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.exec_id = {}
@@ -2257,7 +2257,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.exec_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.exec_inst = {}
@@ -2304,7 +2304,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.exec_inst.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id: Refers to the ExecID of the fill being cancelled or corrected
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.exec_ref_id = {}
@@ -2332,7 +2332,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.exec_ref_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: Required for TimeInForce = 6 orders, specifies the date-time (in UTC)
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.expire_time = {}
@@ -2360,7 +2360,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.expire_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fee Code: Indicates fee associated with an execution
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.fee_code = {}
@@ -2406,7 +2406,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.fee_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message Type: type of message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.firm_message_type = {}
@@ -2483,7 +2483,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.firm_message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Floor Destination: Specifies a default PAR workstation (ex
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.floor_destination = {}
@@ -2529,7 +2529,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.floor_destination.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Floor Routing Inst
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.floor_routing_inst = {}
@@ -2572,7 +2572,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.floor_routing_inst.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Floor Trade Time: Trade time reported by the trading floor
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.floor_trade_time = {}
@@ -2600,7 +2600,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.floor_trade_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Floor Trader Acronym: Floor Acronym of member submitting trade
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.floor_trader_acronym = {}
@@ -2646,7 +2646,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.floor_trader_acronym.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frequent Trader Id: Identifies the frequent trader program in which the order is participating
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.frequent_trader_id = {}
@@ -2692,7 +2692,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.frequent_trader_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gtc Order Filter
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.gtc_order_filter = {}
@@ -2735,7 +2735,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.gtc_order_filter.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Held: Indicates if order should be designated as 'Held' upon order entry
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.held = {}
@@ -2778,7 +2778,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.held.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- In Flight: Total number of messages "in-flight" from the port
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.in_flight = {}
@@ -2806,7 +2806,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.in_flight.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instruction Details
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.instruction_details = {}
@@ -2852,7 +2852,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.instruction_details.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Filter
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.instrument_type_filter = {}
@@ -2895,7 +2895,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.instrument_type_filter.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of this fill
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.last_px = {}
@@ -2929,7 +2929,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.last_px.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares: Executed share quantity
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.last_shares = {}
@@ -2957,7 +2957,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.last_shares.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity still open for further execution
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.leaves_qty = {}
@@ -2985,7 +2985,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.leaves_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Cnt: Number of leg repeating groups in the message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.leg_cnt = {}
@@ -3013,7 +3013,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.leg_cnt.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Position Effect: Indicates status of member position in the option leg of a complex order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.leg_position_effect = {}
@@ -3066,7 +3066,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.leg_position_effect.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lockout Instruction
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.lockout_instruction = {}
@@ -3109,7 +3109,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.lockout_instruction.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted, or the reason for the rejection.
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.login_response_status = {}
@@ -3150,7 +3150,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.login_response_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Text: Human-readable text with additional information about the reason for
 -- rejection. ASCII NUL (0x00) filled on the right, if necessary.
 
@@ -3197,7 +3197,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.login_response_text.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: reason for the logout
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.logout_reason = {}
@@ -3232,7 +3232,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.logout_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason Text: Human-readable text with additional information about the reason for logout
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.logout_reason_text = {}
@@ -3278,7 +3278,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.logout_reason_text.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marketing Fee Code
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.marketing_fee_code = {}
@@ -3324,7 +3324,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.marketing_fee_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Id: If the populated value ends in a space the message will be rejected
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_id = {}
@@ -3370,7 +3370,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Lockout: Reports the status of the mass cancel lockout
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_lockout = {}
@@ -3420,7 +3420,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_lockout.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: Single character code for the rejection of a mass cancel reject
 -- request
 
@@ -3464,7 +3464,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_reject_reason.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Unit: The matching unit which created this message. Matching units in BOE correspond to
 -- matching units on Multicast PITCH
 
@@ -3493,7 +3493,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.matching_unit.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: When sending Cboe native symbology, set MaturityDate to zero
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.maturity_date = {}
@@ -3524,7 +3524,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.maturity_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor: Portion of OrderQty to display
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.max_floor = {}
@@ -3552,7 +3552,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.max_floor.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes for the message, including this field but not including the two
 -- bytes of the StartOfMessage field
 
@@ -3581,7 +3581,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.message_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum fill quantity for IOC orders which only interact with liquidity
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.min_qty = {}
@@ -3609,7 +3609,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.min_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Reject Reason: Single character code for the rejection of a modify
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.modify_reject_reason = {}
@@ -3652,7 +3652,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.modify_reject_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mtp Modifier: Instrument type filter
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.mtp_modifier = {}
@@ -3695,7 +3695,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.mtp_modifier.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multileg Reporting Type: Indicates the type of Order Execution message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.multileg_reporting_type = {}
@@ -3751,7 +3751,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.multileg_reporting_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Securities: Indicates the number of securities created by the member in this trading
 -- session
 
@@ -3780,7 +3780,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.no_of_securities.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Units: The number (possibly 0) of unit/sequence pairs to follow, one per unit from
 -- which the TPH has received messages over this port. The value must be 0 or 1 since all BOEv3
 -- ports are associated to a single unit.
@@ -3810,7 +3810,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.number_of_units.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Indicates status of member position in the option
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.open_close = {}
@@ -3863,7 +3863,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.open_close.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.ord_type = {}
@@ -3919,7 +3919,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.ord_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Order identifier supplied by Cboe
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_id = {}
@@ -3947,7 +3947,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Origin: Floor acronym of Market Maker on whose behalf this order is being
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_origin = {}
@@ -3993,7 +3993,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_origin.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Order quantity
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_qty = {}
@@ -4021,7 +4021,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty Short: Order quantity
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_qty_short = {}
@@ -4049,7 +4049,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_qty_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: Single character code for the rejection of an order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_reject_reason = {}
@@ -4092,7 +4092,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_reject_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restatement Reason: The reason for this Order Restated message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_restatement_reason = {}
@@ -4154,7 +4154,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_restatement_reason.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Router Subsidy: Order router subsidy eligibility
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_router_subsidy = {}
@@ -4197,7 +4197,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_router_subsidy.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.orig_cl_ord_id = {}
@@ -4243,7 +4243,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.orig_cl_ord_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time: Time of the original transaction
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.orig_time = {}
@@ -4271,7 +4271,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.orig_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: The password associated with the SessionId and SessionSubId.
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.password = {}
@@ -4317,7 +4317,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.password.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Posting Instruction
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.posting_instruction = {}
@@ -4376,7 +4376,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.posting_instruction.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.price = {}
@@ -4410,7 +4410,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Limit price
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.price_short = {}
@@ -4444,7 +4444,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.price_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.price_type = {}
@@ -4487,7 +4487,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.price_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Reject Reason: Single character code for the rejection of a purge request
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.purge_reject_reason = {}
@@ -4530,7 +4530,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.purge_reject_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: When sending Cboe native symbology, set PutOrCall to ASCII NUL (0x00)
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.put_or_call = {}
@@ -4580,7 +4580,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.put_or_call.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cnt: Number of quotes in the message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_cnt = {}
@@ -4608,7 +4608,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_cnt.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject Reason: Single character code for the rejection of an order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_reject_reason = {}
@@ -4651,7 +4651,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_reject_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject Sub Reason: Single character sub-reason code for the rejection of a quote
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_reject_sub_reason = {}
@@ -4694,7 +4694,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_reject_sub_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Result: Result of the quote request
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_result = {}
@@ -4795,7 +4795,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_result.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Symbol: Entire Cboe format symbol for a quote update
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_symbol = {}
@@ -4841,7 +4841,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Id: ID chosen by the member
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_update_id = {}
@@ -4887,7 +4887,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_update_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ratio Qty: Integer ratio of a complex leg with respect to the other legs of a
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.ratio_qty = {}
@@ -4915,7 +4915,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.ratio_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Instruction: Controls replay behavior for unknown units.
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.replay_instruction = {}
@@ -4950,7 +4950,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.replay_instruction.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Received Time: A hardware timestamp, populated with nanosecond precision, that
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.request_received_time = {}
@@ -4978,7 +4978,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.request_received_time.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.reserved = {}
@@ -5006,7 +5006,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.reserved.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Field: Reserved header field
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.reserved_field = {}
@@ -5034,7 +5034,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.reserved_field.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restatement Reason: The reason for this Quote Restated message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.restatement_reason = {}
@@ -5084,7 +5084,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.restatement_reason.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Reset: For use by customers using Cboe's Risk Management tools to reset or release EFID
 -- Group, EFID, Risk Root, or Custom Group ID level lockout conditions resulting from risk profile
 -- trips or self-imposed lockouts issued via Cancel Orderor Purge Orders messages
@@ -5132,7 +5132,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.risk_reset.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Reset Result: <space> = Ignored; exceeds 1 reset per 100 milliseconds
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.risk_reset_result = {}
@@ -5212,7 +5212,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.risk_reset_result.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Root: The underlying symbol
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.risk_root = {}
@@ -5258,7 +5258,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.risk_root.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Status Id: User defined identifier of a Reset Risk message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.risk_status_id = {}
@@ -5304,7 +5304,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.risk_status_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rout Strategy: Routing Strategy
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.rout_strategy = {}
@@ -5350,7 +5350,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.rout_strategy.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Route Delivery Method
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.route_delivery_method = {}
@@ -5396,7 +5396,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.route_delivery_method.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routing Firm Id: Used to optionally convey the routing firm of the order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.routing_firm_id = {}
@@ -5442,7 +5442,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.routing_firm_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routing Inst: Routing Instruction
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.routing_inst = {}
@@ -5488,7 +5488,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.routing_inst.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scratch Pad: Field ignored by Cboe (any value is accepted)
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.scratch_pad = {}
@@ -5516,7 +5516,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.scratch_pad.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Exec Id: Indicates whether a fill or partial fill is a complex instrument fill or a
 -- single leg fill that comprises a complex execution
 
@@ -5545,7 +5545,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.secondary_exec_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: Denotes an alternative OrderID which is present on Cboe market data
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.secondary_order_id = {}
@@ -5573,7 +5573,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.secondary_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: GMT timestamp when the mass cancel or purge was sent by the Market Maker to the
 -- Exchange
 
@@ -5602,7 +5602,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.send_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Location Id
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.sender_location_id = {}
@@ -5652,7 +5652,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.sender_location_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Last Received Sequence number for the unit.
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.sequence_number = {}
@@ -5680,7 +5680,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Eligibility
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.session_eligibility = {}
@@ -5723,7 +5723,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.session_eligibility.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Session Id as supplied by CFE
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.session_id = {}
@@ -5769,7 +5769,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.session_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: Session Sub Id as supplied by CFE
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.session_sub_id = {}
@@ -5815,7 +5815,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.session_sub_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.side = {}
@@ -5865,7 +5865,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Modifier: Controls the behavior of the quote OrderQty field
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.size_modifier = {}
@@ -5915,7 +5915,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.size_modifier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Matching Unit: Matching unit originating the message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.source_matching_unit = {}
@@ -5943,7 +5943,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.source_matching_unit.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: B0 E3 (58288)
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.start_of_message = {}
@@ -5971,7 +5971,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.start_of_message.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px: Stop price
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.stop_px = {}
@@ -6005,7 +6005,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.stop_px.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px Type: Indicates what kind of stop price is being sent
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.stop_px_type = {}
@@ -6058,7 +6058,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.stop_px_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Used to declare when a strategy is used
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.strategy_id = {}
@@ -6101,7 +6101,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.strategy_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price for option
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.strike_price = {}
@@ -6135,7 +6135,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.strike_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Liquidity Indicator: Additional information about an execution
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.sub_liquidity_indicator = {}
@@ -6194,7 +6194,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.sub_liquidity_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Entire Cboe format symbol
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.symbol = {}
@@ -6240,7 +6240,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Matching Unit: Matching unit to which the message is to be directed
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.target_matching_unit = {}
@@ -6268,7 +6268,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.target_matching_unit.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Party Id: A valid Parent ID of the Directed Market Maker
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.target_party_id = {}
@@ -6314,7 +6314,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.target_party_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Printable ASCII text, null (0x00) terminated
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.text = {}
@@ -6360,7 +6360,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.text.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tied Hedge: Order is a tied hedge
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.tied_hedge = {}
@@ -6403,7 +6403,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.tied_hedge.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.time_in_force = {}
@@ -6468,7 +6468,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.time_in_force.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.trade_date = {}
@@ -6499,7 +6499,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.trade_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Through Alert Type: Indication of a type of trade through
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.trade_through_alert_type = {}
@@ -6542,7 +6542,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.trade_through_alert_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Group Id
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.trading_group_id = {}
@@ -6585,7 +6585,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.trading_group_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The exchange timestamp of the transaction
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.transaction_time = {}
@@ -6613,7 +6613,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.transaction_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unique Id Level: Gtc Order Filter
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.unique_id_level = {}
@@ -6656,7 +6656,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.unique_id_level.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Number: A unit number.
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.unit_number = {}
@@ -6684,7 +6684,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.unit_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Use Drill Thru Override: Specifies whether to apply the value in DrillThruProtection
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.use_drill_thru_override = {}
@@ -6734,7 +6734,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.use_drill_thru_override.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price: If price had to be adjusted to a less aggressive value for some reason, the
 -- adjusted price will be reported here, otherwise equals price
 
@@ -6774,7 +6774,7 @@ end
 -- Dissect Cboe C2Options BinaryOrderEntry Boe3 1.1.23
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Done For Day Message: The Done For Day messages represent orders persisted during the current day
 -- session to carry over to the next session
 
@@ -6837,7 +6837,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.done_for_day_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevent Match
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.prevent_match = {}
@@ -6887,7 +6887,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.prevent_match.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Carried Restatement Message: The Carried Restatement message is used to indicate the restoration
 -- of a multi-day GTC or GTD order at the start of a new business day
 
@@ -7134,7 +7134,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.carried_restatement_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Instrument Rejected Message: The New Complex Instrument Rejected message is used to
 -- indicate that a requested complex strategy has been rejected
 
@@ -7197,7 +7197,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.new_complex_instrument_rejected_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Leg
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.complex_leg = {}
@@ -7265,7 +7265,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.complex_leg.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Instrument Accepted Message: The New Complex Instrument Accepted message is used to
 -- indicate acceptance of a complex strategy
 
@@ -7347,7 +7347,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.new_complex_instrument_accepted_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Notification Message: One Purge Notification message is sent for each matching unit that
 -- cancelled orders for that order entry port
 
@@ -7418,7 +7418,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.purge_notification_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Acknowledgement Message: A Purge Acknowledgment message is an unsequenced message sent when
 -- a Purge Orders message requesting an order purge has completed canceling all individual orders
 
@@ -7481,7 +7481,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.purge_acknowledgement_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Message: A Mass Cancel Rejected message is sent in response to a Mass Cancel
 -- message to indicate that the mass cancellation cannot occur
 
@@ -7540,7 +7540,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_rejected_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Acknowledgment Message: A Mass Cancel Acknowledgment message is an unsequenced
 -- message sent when a Mass Cancel Order message requesting a mass cancellation has completed
 -- canceling all individual orders
@@ -7600,7 +7600,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_acknowledgment_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset Risk Acknowledgement Message: Response to a Reset Risk message request
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.reset_risk_acknowledgement_message = {}
@@ -7654,7 +7654,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.reset_risk_acknowledgement_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Message: A Purge Rejected message is sent in response to a Purge Orders message to
 -- indicate that the mass cancellation cannot occur
 
@@ -7713,7 +7713,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.purge_rejected_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Correct Message: Used to relay a trade which has been cancelled (busted) or
 -- corrected
 
@@ -7848,7 +7848,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.trade_cancel_correct_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Execution Message: A Quote Execution message is used to indicate an execution has occurred
 -- on a resting quote
 
@@ -7959,7 +7959,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_execution_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message: An Order Execution message is sent for each fill on an order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_execution_message = {}
@@ -8113,7 +8113,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_execution_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Message: A Cancel Rejected message is sent in response to a Cancel Order message
 -- to indicate that the cancellation cannot occur
 
@@ -8180,7 +8180,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_rejected_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancelled Message: A Quote Cancelled message will be sent to indicate an unsolicited
 -- cancellation of a quote entered with a Quote Update message
 
@@ -8251,7 +8251,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_cancelled_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Message: This message indicates an order has been cancelled
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_cancelled_message = {}
@@ -8325,7 +8325,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_cancelled_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Rejected Message: User Modify Rejected messages are sent in response to a Modify Order
 -- message for an order which cannot be modified
 
@@ -8396,7 +8396,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.modify_rejected_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Restated Message: Quote Restated messages are sent to inform the Member that an order has
 -- been asynchronously modified for some reason by the Exchange
 
@@ -8471,7 +8471,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_restated_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Message: Order Restated messages are sent to inform the Member that an order has
 -- been asynchronously modified
 
@@ -8578,7 +8578,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_restated_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Message: Order Modified messages are sent in response to a Modify Request message
 -- to indicate that the order has been successfully modified
 
@@ -8693,7 +8693,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_modified_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Rejected Message: Quote Update Rejected messages are sent in response to a Quote
 -- Update message when the entire quote block is rejected by the order handler
 
@@ -8748,7 +8748,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_update_rejected_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Message: Order Rejected messages are sent in response to a New Order message which
 -- must be rejected
 
@@ -8815,7 +8815,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_rejected_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Acknowledgement
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_acknowledgement = {}
@@ -8875,7 +8875,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_acknowledgement.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Acknowledgement Message: Quote Update Acknowledgment messages are sent in response
 -- to a Quote Update message
 
@@ -8952,7 +8952,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_update_acknowledgement_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgement Message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.order_acknowledgement_message = {}
@@ -9050,7 +9050,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.order_acknowledgement_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: Boe3 server sends a heartbeat to indicate the connection is alive; carries no
 -- payload
 
@@ -9070,7 +9070,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.server_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Response Message: A Logout Response is usually sent in response to a Logout Request
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.logout_response_message = {}
@@ -9116,7 +9116,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.logout_response_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete: Boe3 server signals that the replay of missed messages is complete; carries no
 -- payload
 
@@ -9136,7 +9136,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.replay_complete.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Sequence
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.unit_sequence = {}
@@ -9188,7 +9188,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.unit_sequence.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: A Login Response message is sent in response to a Login Request message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.login_response_message = {}
@@ -9259,7 +9259,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.login_response_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message: Branch
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.exchange_message = {}
@@ -9382,7 +9382,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.exchange_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message Header: Message header of a packet sent by the exchange
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.exchange_message_header = {}
@@ -9448,7 +9448,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.exchange_message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Packet: Binary Order Entry Tcp Packet sent by the exchange
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.exchange_packet = {}
@@ -9474,7 +9474,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.exchange_packet.dissect = function(
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset Risk Message: Reset or release Firm, Risk Root, or Custom Group ID level lockout conditions
 -- resulting from risk profile trips or self-imposed lockouts issued via Cancel Order or Purge
 -- Orders messages
@@ -9542,7 +9542,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.reset_risk_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Inst
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_inst = {}
@@ -9604,7 +9604,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_inst.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Orders V 2 Message: Request to cancel a group of orders across all the firm’s sessions
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.purge_orders_v_2_message = {}
@@ -9700,7 +9700,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.purge_orders_v_2_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Short
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_short = {}
@@ -9768,7 +9768,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_short.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Short Message: QuRequest to enter or update one or more quotes
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_update_short_message = {}
@@ -9869,7 +9869,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_update_short_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote = {}
@@ -9937,7 +9937,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Message: Request to enter or update one or more quotes
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_update_message = {}
@@ -10048,7 +10048,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.quote_update_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: Request to modify an order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.modify_order_message = {}
@@ -10138,7 +10138,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.modify_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Order Message
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_order_message = {}
@@ -10204,7 +10204,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.mass_cancel_order_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: Request to cancel a single order
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_order_message = {}
@@ -10258,7 +10258,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.cancel_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Order Short Message: A New Complex Order message contains the details required to
 -- enter an order on a complex instrument created with previously entered New Complex Instrument
 -- message request
@@ -10446,7 +10446,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.new_complex_order_short_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Order V 2 Message: A New Complex Order message contains the details required to enter
 -- an order on a complex instrument created with previously entered New Complex Instrument message
 -- request
@@ -10739,7 +10739,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.new_complex_order_v_2_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Order Message: A New Complex Order message contains the details required to enter an
 -- order on a complex instrument created with previously entered New Complex Instrument message
 -- request
@@ -11022,7 +11022,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.new_complex_order_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Instrument Message: A New Complex Instrument message is used to request that the
 -- system create a complex strategy.
 
@@ -11094,7 +11094,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.new_complex_instrument_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Short Message: Submission of a new simple (single leg) order to Cboe
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.new_order_short_message = {}
@@ -11240,7 +11240,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.new_order_short_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: Submission of a new simple (single leg) order to Cboe
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.new_order_message = {}
@@ -11458,7 +11458,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.new_order_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: Boe3 client sends a heartbeat to indicate the connection is alive; carries no
 -- payload
 
@@ -11478,7 +11478,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.client_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: Boe3 client requests session logout; server completes any in-flight messages then
 -- closes. Carries no payload
 
@@ -11498,7 +11498,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.logout_request.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: A Login Request message must be sent as the first message upon connection
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.login_request_message = {}
@@ -11574,7 +11574,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.login_request_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message: Branch
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.firm_message = {}
@@ -11649,7 +11649,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.firm_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message Header: Message header of a packet sent by the firm
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.firm_message_header = {}
@@ -11715,7 +11715,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.firm_message_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Packet: Binary Order Entry Tcp Packet sent by the firm
 
 cboe_c2options_binaryorderentry_boe3_v1_1_23.firm_packet = {}

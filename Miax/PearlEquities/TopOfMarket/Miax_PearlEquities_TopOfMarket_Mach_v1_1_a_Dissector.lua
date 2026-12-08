@@ -211,7 +211,7 @@ end
 -- Miax PearlEquities TopOfMarket Mach 1.1.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Displayed bid price.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.bid_price = {}
@@ -245,7 +245,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.bid_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Aggregate size in shares at the displayed bid price.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.bid_size = {}
@@ -273,7 +273,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.bid_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. Eg: 16:00:00
 
 miax_pearlequities_topofmarket_mach_v1_1_a.closing_time = {}
@@ -298,7 +298,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.closing_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number. Set to zero for new trades. Increments by 1 for each
 -- subsequent correction.
 
@@ -327,7 +327,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.correction_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round Lot size in shares.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.lot_size = {}
@@ -355,7 +355,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.lot_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Length: Length of the packet. This includes the header and application data
 
 miax_pearlequities_topofmarket_mach_v1_1_a.mach_packet_length = {}
@@ -383,7 +383,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.mach_packet_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Type: Mach protocol packet type
 
 miax_pearlequities_topofmarket_mach_v1_1_a.mach_packet_type = {}
@@ -418,7 +418,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.mach_packet_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: Market State enum
 
 miax_pearlequities_topofmarket_mach_v1_1_a.market_state = {}
@@ -453,7 +453,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.market_state.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_pearlequities_topofmarket_mach_v1_1_a.message_type = {}
@@ -492,7 +492,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds part of the time that applies to this message.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.nanoseconds = {}
@@ -520,7 +520,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.nanoseconds.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price: Displayed offer price.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.offer_price = {}
@@ -554,7 +554,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.offer_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size: Aggregate size in shares at the displayed offer price.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.offer_size = {}
@@ -582,7 +582,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.offer_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
 
 miax_pearlequities_topofmarket_mach_v1_1_a.opening_time = {}
@@ -607,7 +607,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.opening_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Execution price.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.price = {}
@@ -641,7 +641,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Market Code: Primary Market Code Enum
 
 miax_pearlequities_topofmarket_mach_v1_1_a.primary_market_code = {}
@@ -690,7 +690,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.primary_market_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 miax_pearlequities_topofmarket_mach_v1_1_a.reserved_1 = {}
@@ -718,7 +718,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use
 
 miax_pearlequities_topofmarket_mach_v1_1_a.second_reserved_1 = {}
@@ -746,7 +746,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.second_reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
 -- message gets sent again.
 
@@ -787,7 +787,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.seconds.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this data packet
 
 miax_pearlequities_topofmarket_mach_v1_1_a.sequence_number = {}
@@ -815,7 +815,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Current trading session identifier.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.session_id = {}
@@ -843,7 +843,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.session_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_pearlequities_topofmarket_mach_v1_1_a.session_number = {}
@@ -871,7 +871,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.session_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction: Current state of short sale restriction.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.short_sale_restriction = {}
@@ -904,7 +904,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.short_sale_restriction.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of shares executed.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.size = {}
@@ -932,7 +932,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol ID mapped to a given symbol. It is assigned per trading session and is valid
 -- for that session.
 
@@ -961,7 +961,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.symbol_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: System Status enum
 
 miax_pearlequities_topofmarket_mach_v1_1_a.system_status = {}
@@ -996,7 +996,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.system_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Security Indicator: ‘Y’ – Yes, ‘N’ – No
 
 miax_pearlequities_topofmarket_mach_v1_1_a.test_security_indicator = {}
@@ -1029,7 +1029,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.test_security_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ticker Symbol: Ticker symbol for the security in NASDAQ Integrated Platform format.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.ticker_symbol = {}
@@ -1054,7 +1054,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.ticker_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- To M Version: Eg: ToM1.0
 
 miax_pearlequities_topofmarket_mach_v1_1_a.to_m_version = {}
@@ -1079,7 +1079,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.to_m_version.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique ID assigned by the Matching Engine.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.trade_id = {}
@@ -1107,7 +1107,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading Status enums
 
 miax_pearlequities_topofmarket_mach_v1_1_a.trading_status = {}
@@ -1143,7 +1143,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.trading_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 miax_pearlequities_topofmarket_mach_v1_1_a.timestamp = {}
@@ -1198,7 +1198,7 @@ end
 -- Dissect Miax PearlEquities TopOfMarket Mach 1.1.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: This is the message format that will be used to disseminate canceled trades
 -- that are resulting from Trade cancellations on MIAX PEARL Equities during the current trading
 -- session.
@@ -1262,7 +1262,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.trade_cancel_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: Last Sale trade flags. Bit 0 indicates SIP reportability; bits 1-7 are undefined.
 
 miax_pearlequities_topofmarket_mach_v1_1_a.flags = {}
@@ -1310,7 +1310,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.flags.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Message: This is the message format that will be used to disseminate Trades that are
 -- resulting from executions on MIAX PEARL Equities during the current trading session. It includes
 -- a Trade ID that is unique to the trade across the exchange for the trading day. Trade corrections
@@ -1379,7 +1379,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.last_sale_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Top Of Market Best Bid And Offer Message: This is the message format that will be used to
 -- publish MIAX PEARL Best Bid and Offer (MPBBO) of a security with MPBBO values that will not fit
 -- in the compact format.
@@ -1443,7 +1443,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.wide_top_of_market_best_bid_and_offer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Top Of Market Best Bid And Offer Message: This is the message format that will be used to
 -- publish MIAX PEARL Best Bid and Offer (MPBBO) of a security with MPBBO values that can fit in
 -- this compact format. In the compact format both bid and offer prices have 2 decimal places and
@@ -1508,7 +1508,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.compact_top_of_market_best_bid_and_of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Notification Message: This is the message format that will be used to
 -- notify firms of changes to the trading status of a particular security.
 
@@ -1567,7 +1567,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.security_trading_status_notification_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: This is the message format that will be used to notify firms of the state
 -- changes of the system. This is a notification that applies to all symbols on the feed. Firms can
 -- use notifications as triggers in their system to ensure electronic synchronization of systems.
@@ -1623,7 +1623,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.system_state_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Update Message: This is the message format that will be used to disseminate all security
 -- symbols traded on MIAX PEARL Equities for the current trading session. The Symbol ID sent in this
 -- message will be disseminated in Top of Market and Last Sale messages.
@@ -1711,7 +1711,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.symbol_update_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Time Message: This is the message format that will be used to disseminate the “seconds”
 -- part of the timestamp that is applicable to all messages that are sent in the current second.
 
@@ -1761,7 +1761,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.system_time_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_pearlequities_topofmarket_mach_v1_1_a.data = {}
@@ -1788,7 +1788,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.data.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_pearlequities_topofmarket_mach_v1_1_a.application_message = {}
@@ -1843,7 +1843,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.application_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session
 
 miax_pearlequities_topofmarket_mach_v1_1_a.end_of_session = {}
@@ -1862,7 +1862,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach Start of session
 
 miax_pearlequities_topofmarket_mach_v1_1_a.start_of_session = {}
@@ -1881,7 +1881,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.start_of_session.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet
 
 miax_pearlequities_topofmarket_mach_v1_1_a.heartbeat = {}
@@ -1900,7 +1900,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_pearlequities_topofmarket_mach_v1_1_a.payload = {}
@@ -1923,7 +1923,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_pearlequities_topofmarket_mach_v1_1_a.mach_packet_header = {}
@@ -1977,7 +1977,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.mach_packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_pearlequities_topofmarket_mach_v1_1_a.mach_message = {}
@@ -2037,7 +2037,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.mach_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet
 
 miax_pearlequities_topofmarket_mach_v1_1_a.packet = {}

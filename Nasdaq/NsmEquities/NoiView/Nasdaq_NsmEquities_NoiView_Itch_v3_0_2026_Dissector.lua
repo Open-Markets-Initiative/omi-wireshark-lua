@@ -184,7 +184,7 @@ end
 -- Nasdaq NsmEquities NoiView Itch 3.0.2026 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Live/production, test, or demo state
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.authenticity = {}
@@ -217,7 +217,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.authenticity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Price: Price at which the cross occurred
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.cross_price = {}
@@ -251,7 +251,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.cross_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Type of Nasdaq cross
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.cross_type = {}
@@ -286,7 +286,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.cross_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Reference Price: Price at which NOII shares are calculated
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.current_reference_price = {}
@@ -320,7 +320,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.current_reference_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Current trading state for the issue
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.current_trading_state = {}
@@ -355,7 +355,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.current_trading_state.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates if security is an exchange traded product
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.etp_flag = {}
@@ -393,7 +393,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.etp_flag.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Integral relationship of ETP to underlying index
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.etp_leverage_factor = {}
@@ -421,7 +421,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.etp_leverage_factor.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System Event Code identifier
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.event_code = {}
@@ -449,7 +449,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.event_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: Hypothetical clearing price for cross orders only
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.far_price = {}
@@ -483,7 +483,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.far_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: Nasdaq-listed compliance status
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.financial_status_indicator = {}
@@ -545,7 +545,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.financial_status_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Market side of the imbalance
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.imbalance_direction = {}
@@ -581,7 +581,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.imbalance_direction.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Shares: Shares not paired at Current Reference Price
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.imbalance_shares = {}
@@ -609,7 +609,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.imbalance_shares.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Directional relationship between ETP and underlying index
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.inverse_indicator = {}
@@ -642,7 +642,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.inverse_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if security is set up for IPO release
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.ipo_flag = {}
@@ -683,7 +683,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.ipo_flag.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Price: IPO price for intraday net change calculations
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.ipo_price = {}
@@ -717,7 +717,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.ipo_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Qualifier: Indicates anticipated release or cancellation/postponement
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.ipo_quotation_release_qualifier = {}
@@ -750,7 +750,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.ipo_quotation_release_qualifier.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Time: IPO release time for quotation in HHMMSS format
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.ipo_quotation_release_time = {}
@@ -782,7 +782,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.ipo_quotation_release_time.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Security class assigned by Nasdaq
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.issue_classification = {}
@@ -829,7 +829,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.issue_classification.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Security sub-type assigned by Nasdaq
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.issue_sub_type = {}
@@ -915,7 +915,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.issue_sub_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Range Collar: Lower Auction Collar Threshold (10% below Near Execution Price)
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.lower_price_range_collar = {}
@@ -949,7 +949,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.lower_price_range_collar.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Limit Up / Limit Down price band calculation parameter
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.luld_reference_price_tier = {}
@@ -987,7 +987,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.luld_reference_price_tier.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Listing market or listing market tier for the issue
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.market_category = {}
@@ -1027,7 +1027,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.market_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Nasdaq generated day-unique match number
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.match_number = {}
@@ -1055,7 +1055,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.match_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Allowable Price: 80% above Registration Statement Highest Price
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.maximum_allowable_price = {}
@@ -1089,7 +1089,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.maximum_allowable_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.message_count = {}
@@ -1117,7 +1117,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.message_length = {}
@@ -1145,7 +1145,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.message_type = {}
@@ -1184,7 +1184,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Allowable Price: 20% below Registration Statement Lower Price
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.minimum_allowable_price = {}
@@ -1218,7 +1218,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.minimum_allowable_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Execution Price: Reference price when DLCR volatility test has passed
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.near_execution_price = {}
@@ -1252,7 +1252,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.near_execution_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Execution Time: Time at which near execution price was set
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.near_execution_time = {}
@@ -1280,7 +1280,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.near_execution_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Price: Hypothetical clearing price for cross and continuous orders
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.near_price = {}
@@ -1314,7 +1314,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.near_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Eligibility Status: Indicates if security is eligible for trading release
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.open_eligibility_status = {}
@@ -1342,7 +1342,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.open_eligibility_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Shares: Total shares eligible to match at Current Reference Price
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.paired_shares = {}
@@ -1370,7 +1370,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.paired_shares.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Variation Indicator: Deviation percentage of Near Indicative Clearing Price to Current
 -- Reference Price
 
@@ -1442,7 +1442,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.price_variation_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Market Ops or MarketWatch code for trading state change
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.reason = {}
@@ -1570,7 +1570,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.reason.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Reg SHO restriction status at time of dissemination
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.reg_sho_action = {}
@@ -1604,7 +1604,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.reg_sho_action.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares in a round lot
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.round_lot_size = {}
@@ -1632,7 +1632,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.round_lot_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if system limits order entry to round lots
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.round_lots_only = {}
@@ -1665,7 +1665,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.round_lots_only.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.sequence_number = {}
@@ -1693,7 +1693,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.session = {}
@@ -1734,7 +1734,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Number of shares matched in the Nasdaq Cross
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.shares = {}
@@ -1762,7 +1762,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.shares.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Subject to mandatory close-out under SEC Rule 203(b)(3)
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.short_sale_threshold_indicator = {}
@@ -1800,7 +1800,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.short_sale_threshold_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Stock symbol right padded with spaces
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.stock = {}
@@ -1825,7 +1825,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.stock.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.timestamp = {}
@@ -1884,7 +1884,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.timestamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq internal tracking number
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.tracking_number = {}
@@ -1912,7 +1912,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.tracking_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Range Collar: Upper Auction Collar Threshold (10% above Near Execution Price)
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.upper_price_range_collar = {}
@@ -1951,7 +1951,7 @@ end
 -- Dissect Nasdaq NsmEquities NoiView Itch 3.0.2026
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direct Listing With Capital Raise Price Discovery Message: Disseminated for DLCR securities once
 -- volatility test has passed
 
@@ -2030,7 +2030,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.direct_listing_with_capital_raise_pric
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quoting Period Update Message: Indicates the anticipated IPO quotation release time of a
 -- security
 
@@ -2093,7 +2093,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.ipo_quoting_period_update_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Trade Message: Indicates Nasdaq has completed its cross process for a specific security
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.cross_trade_message = {}
@@ -2159,7 +2159,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.cross_trade_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Order Imbalance Indicator Message: Net Order Imbalance Indicator for Opening, Closing, and
 -- Extended Trading crosses
 
@@ -2242,7 +2242,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.net_order_imbalance_indicator_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Indicates Rule 201 Reg SHO
 -- restriction status for a security
 
@@ -2297,7 +2297,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.reg_sho_short_sale_price_test_restrict
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Indicates the current trading status of a security
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.stock_trading_action_message = {}
@@ -2355,7 +2355,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.stock_trading_action_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: Disseminates stock directory info for all active symbols at start of
 -- trading day
 
@@ -2458,7 +2458,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.stock_directory_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: Signals a market or data feed handler event
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.system_event = {}
@@ -2508,7 +2508,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.system_event.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.payload = {}
@@ -2535,7 +2535,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.message_header = {}
@@ -2581,7 +2581,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.message = {}
@@ -2651,7 +2651,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.end_of_session = {}
@@ -2670,7 +2670,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.heartbeat = {}
@@ -2689,7 +2689,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.messages = {}
@@ -2721,7 +2721,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.messages.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.packet_header = {}
@@ -2774,7 +2774,7 @@ nasdaq_nsmequities_noiview_itch_v3_0_2026.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nsmequities_noiview_itch_v3_0_2026.packet = {}

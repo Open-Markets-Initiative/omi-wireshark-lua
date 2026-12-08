@@ -304,7 +304,7 @@ end
 -- Tradelogiq LynxAts TcpLevel2 Itch 2.01 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number of the next Sequenced Message to be sent. Left
 -- padded with spaces
 
@@ -345,7 +345,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.accepted_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: Session ID of the session that is now logged into. Left padded with spaces
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.accepted_session = {}
@@ -370,7 +370,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.accepted_session.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Size: Indicates a board lot size
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size = {}
@@ -398,7 +398,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker Id: Buy broker number or '1' for anonymous
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id = {}
@@ -426,7 +426,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of order
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator = {}
@@ -459,7 +459,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bypass: Whether the cross bypassed the order book
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass = {}
@@ -492,7 +492,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Shares: The number of shares to be removed from the display size of the order as the
 -- result of a cancellation
 
@@ -521,7 +521,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.cancelled_shares.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying the packet the client sends
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type = {}
@@ -556,7 +556,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker Id: Broker number for contra side or '1' for anonymous
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id = {}
@@ -584,7 +584,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: Price associated with the trade correction reported
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price = {}
@@ -618,7 +618,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Size: Number of shares with the trade correction
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size = {}
@@ -646,7 +646,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The kind of cross being reported
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type = {}
@@ -681,7 +681,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Indicates currency for the symbol
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.currency = {}
@@ -711,7 +711,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.currency.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Description of Security
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.description = {}
@@ -736,7 +736,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.description.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Indicator: Dividend frequency of the security
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator = {}
@@ -771,7 +771,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes below
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code = {}
@@ -810,7 +810,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Broker Id: Firm number or '1' for anonymous orders
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id = {}
@@ -838,7 +838,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: The number of shares executed
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares = {}
@@ -866,7 +866,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The display price of this execution if different from the original.
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price = {}
@@ -900,7 +900,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Date of expiry in the format YYYYMMDD
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.expiry_date = {}
@@ -929,7 +929,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.expiry_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frequency: Dividend frequency of the security
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency = {}
@@ -964,7 +964,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Internal instrument identifier for Omega ATS and Lynx ATS
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id = {}
@@ -992,7 +992,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker: Used to denote specialty markers
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.marker = {}
@@ -1020,7 +1020,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.marker.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: Indicates the listing market of security
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.market = {}
@@ -1057,7 +1057,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.market.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Day unique Match Number for this execution.
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number = {}
@@ -1085,7 +1085,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type = {}
@@ -1130,7 +1130,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Midpoint Book Trade: Yes represents Midpoint Book trade on Lynx ATS
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade = {}
@@ -1163,7 +1163,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Reference Number: The order reference number for this order at time of replacement
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number = {}
@@ -1191,7 +1191,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: Unique reference number assigned to the new order.
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number = {}
@@ -1219,7 +1219,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number: The original reference number of the order being replaced
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number = {}
@@ -1247,7 +1247,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Id: Original internal number of the given trade transaction
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id = {}
@@ -1275,7 +1275,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: Original price associated with the trade transaction
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price = {}
@@ -1309,7 +1309,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Size: Trade Size reported on the original trade transaction
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size = {}
@@ -1337,7 +1337,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Number of bytes after this field until the next packet
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length = {}
@@ -1365,7 +1365,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password, case-insensitive and padded on the right with spaces
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.password = {}
@@ -1390,7 +1390,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.password.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order.
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.price = {}
@@ -1424,7 +1424,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason the security is halted. Note: Field may be blank
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reason = {}
@@ -1454,7 +1454,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Why the login was rejected
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code = {}
@@ -1487,7 +1487,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number the client wants to receive upon
 -- connection or 0 to start receiving the most recently generated message
 
@@ -1528,7 +1528,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.requested_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies session to log onto. All blanks to log onto the currently active
 -- session
 
@@ -1554,7 +1554,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.requested_session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1 = {}
@@ -1582,7 +1582,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2 = {}
@@ -1610,7 +1610,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3 = {}
@@ -1638,7 +1638,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 9: Reserved for future use
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9 = {}
@@ -1666,7 +1666,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Instrument class of the security
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type = {}
@@ -1702,7 +1702,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker Id: Sell broker number or '1' for anonymous
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id = {}
@@ -1730,7 +1730,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying the packet the server sends
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type = {}
@@ -1765,7 +1765,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement terms of the cross
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type = {}
@@ -1800,7 +1800,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Total number of shares associated with the order being added to the book
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.shares = {}
@@ -1828,7 +1828,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.shares.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shortable: Indicates the short status of a security
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable = {}
@@ -1862,7 +1862,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of execution. Note: side will always be 'B'
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.side = {}
@@ -1895,7 +1895,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol on Omega ATS and Lynx ATS
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.stock = {}
@@ -1920,7 +1920,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.stock.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp = {}
@@ -1972,7 +1972,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: The current trading state for the issue
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state = {}
@@ -2005,7 +2005,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Data defined by a higher protocol
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.unsequenced_message = {}
@@ -2026,7 +2026,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.unsequenced_message.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username, case-insensitive and padded on the right with spaces
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.username = {}
@@ -2056,7 +2056,7 @@ end
 -- Dissect Tradelogiq LynxAts TcpLevel2 Itch 2.01
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Amend Message: The Trade Amend/Correction message is sent whenever an execution on Omega
 -- ATS or Lynx ATS is amended.
 
@@ -2131,7 +2131,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.trade_amend_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message: The Trade Bust message is sent whenever an execution on Omega ATS or Lynx ATS
 -- is cancelled.
 
@@ -2190,7 +2190,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.trade_bust_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Trade Message: Cross trades are only accepted on Omega ATS.
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_trade_message = {}
@@ -2276,7 +2276,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_trade_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: The Trade Message is designed to provide execution details for normal match events
 -- involving non-displayed order types.
 
@@ -2351,7 +2351,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.trade_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of a partial cancellation.
 
@@ -2414,7 +2414,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.order_cancel_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: This message is sent whenever an order on the book has been cancelled and
 -- replaced.
 
@@ -2485,7 +2485,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.order_replace_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: This message is sent whenever an order on the book is being cancelled.
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.order_delete_message = {}
@@ -2543,7 +2543,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.order_delete_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: This message is sent whenever an order on the book is executed
 -- at a display price different from the original.
 
@@ -2622,7 +2622,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.order_executed_with_price_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever an order on the book is executed in whole
 -- or in part.
 
@@ -2697,7 +2697,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.order_executed_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An Add Order Message indicates that a new order has been accepted by Omega ATS
 -- or Lynx ATS and was added to the visible order book.
 
@@ -2772,7 +2772,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.add_order_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Tradelogiq uses this administrative message to indicate the current
 -- trading status of a security.
 
@@ -2827,7 +2827,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.stock_trading_action_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Stock Directory Message: Extended Stock Directory messages carry the additional
 -- reference data of bonds, debentures, rights, notes and warrants.
 
@@ -2926,7 +2926,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.extended_stock_directory_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Tradelogiq disseminates stock
 -- directory messages for all supported securities.
 
@@ -3005,7 +3005,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.stock_directory_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -3060,7 +3060,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.system_event_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.payload = {}
@@ -3093,7 +3093,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The higher-level protocol message carried by a Sequenced Data Packet
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.sequenced_message = {}
@@ -3147,7 +3147,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.sequenced_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets carry a higher-level protocol message; zero
 -- message bytes indicate no more messages available
 
@@ -3246,7 +3246,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.sequenced_data_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The server should send a Server Heartbeat Packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -3266,7 +3266,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.server_heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The server sends this packet in response to an invalid Login Request
 -- Packet from the client and closes the socket connection
 
@@ -3309,7 +3309,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.login_rejected_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The server sends a Login Accepted Packet in response to receiving a valid
 -- Login Request from the client
 
@@ -3363,7 +3363,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.login_accepted_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.server_payload = {}
@@ -3386,7 +3386,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.server_payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Tradelogiq SoupTcp Server Packet Header
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_header = {}
@@ -3432,7 +3432,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Tcp Packet: Soup Tcp Packet sent by the server
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.server_soup_tcp_packet = {}
@@ -3513,7 +3513,7 @@ local server_soup_tcp_packet_bytes_remaining = function(buffer, index, available
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Tradelogiq SoupTcp Packet sent by the server
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet = {}
@@ -3567,7 +3567,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet.dissect = function(buffer,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout Request Packet to request the connection be
 -- terminated
 
@@ -3587,7 +3587,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.logout_request.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The client should send a Client Heartbeat Packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -3607,7 +3607,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.client_heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3663,7 +3663,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.unsequenced_data_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The client must send a Login Request Packet immediately upon establishing a
 -- new TCP/IP socket connection
 
@@ -3718,7 +3718,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.login_request_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.client_payload = {}
@@ -3741,7 +3741,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.client_payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Tradelogiq SoupTcp Client Packet Header
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_header = {}
@@ -3787,7 +3787,7 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Tcp Packet: Soup Tcp Packet sent by the client
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.client_soup_tcp_packet = {}
@@ -3868,7 +3868,7 @@ local client_soup_tcp_packet_bytes_remaining = function(buffer, index, available
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Tradelogiq SoupTcp Packet sent by the client
 
 tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet = {}

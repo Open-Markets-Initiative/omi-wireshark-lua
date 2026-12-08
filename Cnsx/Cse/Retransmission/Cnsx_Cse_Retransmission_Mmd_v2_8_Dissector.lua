@@ -332,7 +332,7 @@ end
 -- Cnsx Cse Retransmission Mmd 2.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anonymous Setting: "Y" = Anonymous enabled, "N" = Anonymous disabled.
 
 cnsx_cse_retransmission_mmd_v2_8.anonymous_setting = {}
@@ -365,7 +365,7 @@ cnsx_cse_retransmission_mmd_v2_8.anonymous_setting.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid: Best buy price.
 
 cnsx_cse_retransmission_mmd_v2_8.best_bid = {}
@@ -399,7 +399,7 @@ cnsx_cse_retransmission_mmd_v2_8.best_bid.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Total quantity at the best buy price.
 
 cnsx_cse_retransmission_mmd_v2_8.best_bid_size = {}
@@ -427,7 +427,7 @@ cnsx_cse_retransmission_mmd_v2_8.best_bid_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer: Best sell price.
 
 cnsx_cse_retransmission_mmd_v2_8.best_offer = {}
@@ -461,7 +461,7 @@ cnsx_cse_retransmission_mmd_v2_8.best_offer.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Total quantity at the best sell price.
 
 cnsx_cse_retransmission_mmd_v2_8.best_offer_size = {}
@@ -489,7 +489,7 @@ cnsx_cse_retransmission_mmd_v2_8.best_offer_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of entire block of messages including this header
 
 cnsx_cse_retransmission_mmd_v2_8.block_length = {}
@@ -517,7 +517,7 @@ cnsx_cse_retransmission_mmd_v2_8.block_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Number Of Messages: Number of messages to follow this header
 
 cnsx_cse_retransmission_mmd_v2_8.block_number_of_messages = {}
@@ -545,7 +545,7 @@ cnsx_cse_retransmission_mmd_v2_8.block_number_of_messages.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Start Sequence: Sequence of first message to follow this header. Zero on a message that
 -- exists only on the Tcp session
 
@@ -574,7 +574,7 @@ cnsx_cse_retransmission_mmd_v2_8.block_start_sequence.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccp Session Trade: "Y" = CCP Session Trade, "N" = Not CCP Session Trade.
 
 cnsx_cse_retransmission_mmd_v2_8.ccp_session_trade = {}
@@ -607,7 +607,7 @@ cnsx_cse_retransmission_mmd_v2_8.ccp_session_trade.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Identifier: Optional client identifier.
 
 cnsx_cse_retransmission_mmd_v2_8.client_identifier = {}
@@ -635,7 +635,7 @@ cnsx_cse_retransmission_mmd_v2_8.client_identifier.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Firm Id: 3 digit integer FirmId. "001" means anonymous.
 
 cnsx_cse_retransmission_mmd_v2_8.contra_firm_id = {}
@@ -660,7 +660,7 @@ cnsx_cse_retransmission_mmd_v2_8.contra_firm_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Type of cross the trade resulted from.
 
 cnsx_cse_retransmission_mmd_v2_8.cross_type = {}
@@ -716,7 +716,7 @@ cnsx_cse_retransmission_mmd_v2_8.cross_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency.
 
 cnsx_cse_retransmission_mmd_v2_8.currency = {}
@@ -741,7 +741,7 @@ cnsx_cse_retransmission_mmd_v2_8.currency.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cusip: CUSIP code.
 
 cnsx_cse_retransmission_mmd_v2_8.cusip = {}
@@ -766,7 +766,7 @@ cnsx_cse_retransmission_mmd_v2_8.cusip.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Event Code (see System Event Codes).
 
 cnsx_cse_retransmission_mmd_v2_8.event_code = {}
@@ -812,7 +812,7 @@ cnsx_cse_retransmission_mmd_v2_8.event_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Timestamp: Official exchange time. Milliseconds since EPOCH (Jan 1, 0:0:0, 1970).
 
 cnsx_cse_retransmission_mmd_v2_8.exchange_timestamp = {}
@@ -840,7 +840,7 @@ cnsx_cse_retransmission_mmd_v2_8.exchange_timestamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares executed.
 
 cnsx_cse_retransmission_mmd_v2_8.executed_quantity = {}
@@ -868,7 +868,7 @@ cnsx_cse_retransmission_mmd_v2_8.executed_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: Price at which the execution occurred.
 
 cnsx_cse_retransmission_mmd_v2_8.execution_price = {}
@@ -902,7 +902,7 @@ cnsx_cse_retransmission_mmd_v2_8.execution_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry: YYYYMMDD. 0 represents no expiry date.
 
 cnsx_cse_retransmission_mmd_v2_8.expiry = {}
@@ -939,7 +939,7 @@ cnsx_cse_retransmission_mmd_v2_8.expiry.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: 3 digit integer FirmId. "001" means anonymous.
 
 cnsx_cse_retransmission_mmd_v2_8.firm_id = {}
@@ -964,7 +964,7 @@ cnsx_cse_retransmission_mmd_v2_8.firm_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Sec Name: Long security name.
 
 cnsx_cse_retransmission_mmd_v2_8.full_sec_name = {}
@@ -989,7 +989,7 @@ cnsx_cse_retransmission_mmd_v2_8.full_sec_name.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gmf Setting: "Y" = GMF enabled, "N" = GMF disabled.
 
 cnsx_cse_retransmission_mmd_v2_8.gmf_setting = {}
@@ -1022,7 +1022,7 @@ cnsx_cse_retransmission_mmd_v2_8.gmf_setting.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gmf Volume: Volume of GMF order.
 
 cnsx_cse_retransmission_mmd_v2_8.gmf_volume = {}
@@ -1050,7 +1050,7 @@ cnsx_cse_retransmission_mmd_v2_8.gmf_volume.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: ID for symbol grouping. 0: System Level event.
 
 cnsx_cse_retransmission_mmd_v2_8.group = {}
@@ -1078,7 +1078,7 @@ cnsx_cse_retransmission_mmd_v2_8.group.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing: YYYYMMDD. 0 represents no listing date.
 
 cnsx_cse_retransmission_mmd_v2_8.listing = {}
@@ -1115,7 +1115,7 @@ cnsx_cse_retransmission_mmd_v2_8.listing.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: Listing market of the security.
 
 cnsx_cse_retransmission_mmd_v2_8.listing_market = {}
@@ -1151,7 +1151,7 @@ cnsx_cse_retransmission_mmd_v2_8.listing_market.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Tier: Listing tier of the security.
 
 cnsx_cse_retransmission_mmd_v2_8.listing_tier = {}
@@ -1185,7 +1185,7 @@ cnsx_cse_retransmission_mmd_v2_8.listing_tier.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status.
 
 cnsx_cse_retransmission_mmd_v2_8.login_status = {}
@@ -1217,7 +1217,7 @@ cnsx_cse_retransmission_mmd_v2_8.login_status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Lot size for the Symbol. Based on Reference price, lot size will be calculated at Start
 -- of Day.
 
@@ -1246,7 +1246,7 @@ cnsx_cse_retransmission_mmd_v2_8.lot_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Name: Market Maker name.
 
 cnsx_cse_retransmission_mmd_v2_8.market_maker_name = {}
@@ -1271,7 +1271,7 @@ cnsx_cse_retransmission_mmd_v2_8.market_maker_name.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Phone Number: Market Maker phone number.
 
 cnsx_cse_retransmission_mmd_v2_8.market_maker_phone_number = {}
@@ -1296,7 +1296,7 @@ cnsx_cse_retransmission_mmd_v2_8.market_maker_phone_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Imbalance Side: The buy or sell side of the Market Order Only Imbalance Volume.
 
 cnsx_cse_retransmission_mmd_v2_8.market_order_imbalance_side = {}
@@ -1334,7 +1334,7 @@ cnsx_cse_retransmission_mmd_v2_8.market_order_imbalance_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Imbalance Volume: Indicates the volume of shares on the Imbalance based on MOC
 -- orders only.
 
@@ -1363,7 +1363,7 @@ cnsx_cse_retransmission_mmd_v2_8.market_order_imbalance_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Unique match identifier.
 
 cnsx_cse_retransmission_mmd_v2_8.match_number = {}
@@ -1388,7 +1388,7 @@ cnsx_cse_retransmission_mmd_v2_8.match_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Text: Message Text.
 
 cnsx_cse_retransmission_mmd_v2_8.message_text = {}
@@ -1413,7 +1413,7 @@ cnsx_cse_retransmission_mmd_v2_8.message_text.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type
 
 cnsx_cse_retransmission_mmd_v2_8.message_type = {}
@@ -1469,7 +1469,7 @@ cnsx_cse_retransmission_mmd_v2_8.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Millisecond: Millisecond portion of the time when this time message was generated.
 
 cnsx_cse_retransmission_mmd_v2_8.millisecond = {}
@@ -1497,7 +1497,7 @@ cnsx_cse_retransmission_mmd_v2_8.millisecond.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc And Loc Only Closing Price: The closing price based on MOC and LOC orders only.
 
 cnsx_cse_retransmission_mmd_v2_8.moc_and_loc_only_closing_price = {}
@@ -1531,7 +1531,7 @@ cnsx_cse_retransmission_mmd_v2_8.moc_and_loc_only_closing_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc And Loc Only Imbalance Side: Marker to indicate which side has a Volume Imbalance for
 -- Market-on-Close (MOC).
 
@@ -1570,7 +1570,7 @@ cnsx_cse_retransmission_mmd_v2_8.moc_and_loc_only_imbalance_side.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc And Loc Only Imbalance Volume: Identifies the volume of shares of the Imbalance side of MOC.
 
 cnsx_cse_retransmission_mmd_v2_8.moc_and_loc_only_imbalance_volume = {}
@@ -1598,7 +1598,7 @@ cnsx_cse_retransmission_mmd_v2_8.moc_and_loc_only_imbalance_volume.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc And Loc Only Paired Volume: The number of MOC and LOC shares that can be matched at the MRP.
 
 cnsx_cse_retransmission_mmd_v2_8.moc_and_loc_only_paired_volume = {}
@@ -1626,7 +1626,7 @@ cnsx_cse_retransmission_mmd_v2_8.moc_and_loc_only_paired_volume.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Eligible: "Y" = MOC Eligible, "N" = Not MOC Eligible.
 
 cnsx_cse_retransmission_mmd_v2_8.moc_eligible = {}
@@ -1659,7 +1659,7 @@ cnsx_cse_retransmission_mmd_v2_8.moc_eligible.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Imbalance Reference Price: The MOC Reference Price (MRP).
 
 cnsx_cse_retransmission_mmd_v2_8.moc_imbalance_reference_price = {}
@@ -1693,7 +1693,7 @@ cnsx_cse_retransmission_mmd_v2_8.moc_imbalance_reference_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Indicative Closing Price: This price is what the closing price would be if it occurred at
 -- that moment in time.
 
@@ -1728,7 +1728,7 @@ cnsx_cse_retransmission_mmd_v2_8.moc_indicative_closing_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Trade Marker: To indicate which trades are MOC or LOC trades. "Y" = MOC or LOC trade, "N" =
 -- Not MOC or LOC trade.
 
@@ -1762,7 +1762,7 @@ cnsx_cse_retransmission_mmd_v2_8.moc_trade_marker.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Messages: Number of messages requested. -1 to indicate all messages are up to date.
 
 cnsx_cse_retransmission_mmd_v2_8.number_of_messages = {}
@@ -1790,7 +1790,7 @@ cnsx_cse_retransmission_mmd_v2_8.number_of_messages.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Flag: "Y" = Odd lot order, "N" = Not an odd lot.
 
 cnsx_cse_retransmission_mmd_v2_8.odd_lot_flag = {}
@@ -1823,7 +1823,7 @@ cnsx_cse_retransmission_mmd_v2_8.odd_lot_flag.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Trade: "Y" = Opening Trade, "N" = Not Opening Trade.
 
 cnsx_cse_retransmission_mmd_v2_8.opening_trade = {}
@@ -1856,7 +1856,7 @@ cnsx_cse_retransmission_mmd_v2_8.opening_trade.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Unique reference number assigned to the new order.
 
 cnsx_cse_retransmission_mmd_v2_8.order_number = {}
@@ -1881,7 +1881,7 @@ cnsx_cse_retransmission_mmd_v2_8.order_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Verb: "B" Buy, "S" Sell.
 
 cnsx_cse_retransmission_mmd_v2_8.order_verb = {}
@@ -1914,7 +1914,7 @@ cnsx_cse_retransmission_mmd_v2_8.order_verb.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password assigned by CSE.
 
 cnsx_cse_retransmission_mmd_v2_8.password = {}
@@ -1939,7 +1939,7 @@ cnsx_cse_retransmission_mmd_v2_8.password.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Closing Price: Adjusted previous closing price.
 
 cnsx_cse_retransmission_mmd_v2_8.previous_closing_price = {}
@@ -1973,7 +1973,7 @@ cnsx_cse_retransmission_mmd_v2_8.previous_closing_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the new order.
 
 cnsx_cse_retransmission_mmd_v2_8.price = {}
@@ -2007,7 +2007,7 @@ cnsx_cse_retransmission_mmd_v2_8.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Variation: Indicates the absolute value of the percent deviation of the MOC Indicative
 -- Closing Price to the MRP. Format NNNDD, three digits before and two after the decimal place.
 -- Disseminated as 999.99 if the calculated value exceeds 999.99.
@@ -2056,7 +2056,7 @@ cnsx_cse_retransmission_mmd_v2_8.price_variation.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Timestamp: Priority timestamp. Milliseconds since EPOCH (Jan 1, 0:0:0, 1970).
 
 cnsx_cse_retransmission_mmd_v2_8.priority_timestamp = {}
@@ -2084,7 +2084,7 @@ cnsx_cse_retransmission_mmd_v2_8.priority_timestamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total quantity of the order being added to the book.
 
 cnsx_cse_retransmission_mmd_v2_8.quantity = {}
@@ -2112,7 +2112,7 @@ cnsx_cse_retransmission_mmd_v2_8.quantity.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason the trade was broken (see Broken Trade Reasons).
 
 cnsx_cse_retransmission_mmd_v2_8.reason = {}
@@ -2145,7 +2145,7 @@ cnsx_cse_retransmission_mmd_v2_8.reason.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Status: Status.
 
 cnsx_cse_retransmission_mmd_v2_8.retransmission_status = {}
@@ -2178,7 +2178,7 @@ cnsx_cse_retransmission_mmd_v2_8.retransmission_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Name: Short security name.
 
 cnsx_cse_retransmission_mmd_v2_8.sec_name = {}
@@ -2203,7 +2203,7 @@ cnsx_cse_retransmission_mmd_v2_8.sec_name.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight (Eastern Time) of the first day of the system cycle.
 
 cnsx_cse_retransmission_mmd_v2_8.second = {}
@@ -2241,7 +2241,7 @@ cnsx_cse_retransmission_mmd_v2_8.second.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sets The Last Price: "Y" = Last sale, "N" = Not last sale.
 
 cnsx_cse_retransmission_mmd_v2_8.sets_the_last_price = {}
@@ -2274,7 +2274,7 @@ cnsx_cse_retransmission_mmd_v2_8.sets_the_last_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Term: Override Settlement Term. "T" = Cash Today (T+0), "N" = Non-Net, "R" =
 -- Non-Resident, or a Special Settlement Date in YYYYMMDD format. Left blank " " if default
 -- settlement.
@@ -2301,7 +2301,7 @@ cnsx_cse_retransmission_mmd_v2_8.settlement_term.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Status: Status.
 
 cnsx_cse_retransmission_mmd_v2_8.spin_status = {}
@@ -2334,7 +2334,7 @@ cnsx_cse_retransmission_mmd_v2_8.spin_status.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence: Start sequence number.
 
 cnsx_cse_retransmission_mmd_v2_8.start_sequence = {}
@@ -2362,7 +2362,7 @@ cnsx_cse_retransmission_mmd_v2_8.start_sequence.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Group: Stock Group.
 
 cnsx_cse_retransmission_mmd_v2_8.stock_group = {}
@@ -2395,7 +2395,7 @@ cnsx_cse_retransmission_mmd_v2_8.stock_group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Length: Message length including this field. The exchange may append fields to a message, so
 -- this and not a table total bounds it
 
@@ -2424,7 +2424,7 @@ cnsx_cse_retransmission_mmd_v2_8.sub_length.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol.
 
 cnsx_cse_retransmission_mmd_v2_8.symbol = {}
@@ -2449,7 +2449,7 @@ cnsx_cse_retransmission_mmd_v2_8.symbol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: The state of the symbol "E" Closing Delayed.
 
 cnsx_cse_retransmission_mmd_v2_8.system_event = {}
@@ -2481,7 +2481,7 @@ cnsx_cse_retransmission_mmd_v2_8.system_event.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Price: Current opening price for this symbol.
 
 cnsx_cse_retransmission_mmd_v2_8.theoretical_opening_price = {}
@@ -2515,7 +2515,7 @@ cnsx_cse_retransmission_mmd_v2_8.theoretical_opening_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Quantity: Total quantity eligible to be matched at the current Theoretical
 -- Opening Price.
 
@@ -2544,7 +2544,7 @@ cnsx_cse_retransmission_mmd_v2_8.theoretical_opening_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanoseconds since last Timestamp-Seconds message.
 
 cnsx_cse_retransmission_mmd_v2_8.time_offset = {}
@@ -2572,7 +2572,7 @@ cnsx_cse_retransmission_mmd_v2_8.time_offset.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Attribute: "B" for ByPass order, " " default.
 
 cnsx_cse_retransmission_mmd_v2_8.trade_attribute = {}
@@ -2607,7 +2607,7 @@ cnsx_cse_retransmission_mmd_v2_8.trade_attribute.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state for symbol (see Trading Action).
 
 cnsx_cse_retransmission_mmd_v2_8.trading_state = {}
@@ -2643,7 +2643,7 @@ cnsx_cse_retransmission_mmd_v2_8.trading_state.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: User ID assigned by CSE.
 
 cnsx_cse_retransmission_mmd_v2_8.user_id = {}
@@ -2668,7 +2668,7 @@ cnsx_cse_retransmission_mmd_v2_8.user_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cnsx_cse_retransmission_mmd_v2_8.timestamp = {}
@@ -2742,7 +2742,7 @@ end
 -- Dissect Cnsx Cse Retransmission Mmd 2.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Sent by the exchange once per defined period for line integrity testing. The
 -- client must send the same message back on receipt, and two consecutive missed heartbeats
 -- terminate the connection.
@@ -2786,7 +2786,7 @@ cnsx_cse_retransmission_mmd_v2_8.heartbeat_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: Brackets a book snapshot. The exchange acknowledges the spin request with
 -- "S", retransmits the book over the same socket, then sends a second response with "E" to mark the
 -- end.
@@ -2834,7 +2834,7 @@ cnsx_cse_retransmission_mmd_v2_8.spin_response_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: Asks for a snapshot of the whole order book, used by a client that has lost
 -- its book rather than detected a gap.
 
@@ -2877,7 +2877,7 @@ cnsx_cse_retransmission_mmd_v2_8.spin_request_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Response Message: States whether the requested retransmission will follow. The
 -- replayed messages are framed exactly as the multicast feed sent them.
 
@@ -2928,7 +2928,7 @@ cnsx_cse_retransmission_mmd_v2_8.retransmission_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Asks the exchange to replay a range of sequenced messages the
 -- client missed.
 
@@ -2975,7 +2975,7 @@ cnsx_cse_retransmission_mmd_v2_8.retransmission_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Reply to a Login Request. Always "Y": an invalid user id or password is
 -- signalled by the exchange closing the socket after 5 seconds without a response.
 
@@ -3022,7 +3022,7 @@ cnsx_cse_retransmission_mmd_v2_8.login_response_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: The first message a client sends once a Tcp connection to the
 -- Retransmission or Spin server is established.
 
@@ -3069,7 +3069,7 @@ cnsx_cse_retransmission_mmd_v2_8.login_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eop Moc Imbalance Message: The market-on-close imbalance during an Extended Offset Period, which
 -- affects only symbols in a Closing Delayed state. Transmitted once, after the MOC closing price
 -- calculation is complete.
@@ -3137,7 +3137,7 @@ cnsx_cse_retransmission_mmd_v2_8.eop_moc_imbalance_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Imbalance Notification Message: The market-on-close imbalance for a symbol, disseminated at
 -- regular intervals from the beginning of the MOC Imbalance state until 10 seconds before the
 -- close.
@@ -3225,7 +3225,7 @@ cnsx_cse_retransmission_mmd_v2_8.moc_imbalance_notification_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Message: Free text bulletin from the exchange.
 
 cnsx_cse_retransmission_mmd_v2_8.general_message = {}
@@ -3271,7 +3271,7 @@ cnsx_cse_retransmission_mmd_v2_8.general_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Message: The closing price for a symbol.
 
 cnsx_cse_retransmission_mmd_v2_8.closing_price_message = {}
@@ -3321,7 +3321,7 @@ cnsx_cse_retransmission_mmd_v2_8.closing_price_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Offer Message: The best bid and offer for a symbol with the quantity at each. During an
 -- auction with an indicative price set, the indicative price overwrites both sides.
 
@@ -3388,7 +3388,7 @@ cnsx_cse_retransmission_mmd_v2_8.best_bid_offer_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price Quantity Message: The theoretical opening price and matchable quantity for a
 -- symbol during an auction.
 
@@ -3447,7 +3447,7 @@ cnsx_cse_retransmission_mmd_v2_8.indicative_price_quantity_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: An order on the book replaced with a new quantity and price, keeping its
 -- order number.
 
@@ -3506,7 +3506,7 @@ cnsx_cse_retransmission_mmd_v2_8.order_replace_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: An order cancelled and removed from the displayed book.
 
 cnsx_cse_retransmission_mmd_v2_8.order_delete_message = {}
@@ -3556,7 +3556,7 @@ cnsx_cse_retransmission_mmd_v2_8.order_delete_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: A previously transmitted execution that has been broken, naming the match
 -- number it cancels.
 
@@ -3611,7 +3611,7 @@ cnsx_cse_retransmission_mmd_v2_8.broken_trade_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: A trade that does not change the displayed book, carrying the full attribution and
 -- classification of the execution.
 
@@ -3714,7 +3714,7 @@ cnsx_cse_retransmission_mmd_v2_8.trade_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: An order on the book executed in whole or in part at a price
 -- other than the one it was displayed at.
 
@@ -3777,7 +3777,7 @@ cnsx_cse_retransmission_mmd_v2_8.order_executed_with_price_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An order on the book executed in whole or in part at the price it was
 -- displayed at.
 
@@ -3836,7 +3836,7 @@ cnsx_cse_retransmission_mmd_v2_8.order_executed_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: A new order added to the displayed book.
 
 cnsx_cse_retransmission_mmd_v2_8.add_order_message = {}
@@ -3918,7 +3918,7 @@ cnsx_cse_retransmission_mmd_v2_8.add_order_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: Current trading state for a symbol. A symbol suspended intra-day with "V"
 -- is unsuspended with "N".
 
@@ -3973,7 +3973,7 @@ cnsx_cse_retransmission_mmd_v2_8.trading_action_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Dynamics Message: Values and rules for a symbol that can be updated intra-day. Sent for
 -- every symbol in the morning, and again during the day if a symbol changes.
 
@@ -4040,7 +4040,7 @@ cnsx_cse_retransmission_mmd_v2_8.symbol_dynamics_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Directory Message: Static properties of a symbol. Sent for every symbol in the morning,
 -- and again during the day if a symbol changes.
 
@@ -4143,7 +4143,7 @@ cnsx_cse_retransmission_mmd_v2_8.symbol_directory_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signals a market or data feed handler event, either for the system as a
 -- whole or for one symbol group.
 
@@ -4198,7 +4198,7 @@ cnsx_cse_retransmission_mmd_v2_8.system_event_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: Anchors the feed clock. Every following message states its own time as nanoseconds
 -- elapsed since this message.
 
@@ -4252,7 +4252,7 @@ cnsx_cse_retransmission_mmd_v2_8.time_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cnsx_cse_retransmission_mmd_v2_8.payload = {}
@@ -4296,7 +4296,7 @@ cnsx_cse_retransmission_mmd_v2_8.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Two byte sub header prefixing every message, carrying its length and its type
 
 cnsx_cse_retransmission_mmd_v2_8.message_header = {}
@@ -4342,7 +4342,7 @@ cnsx_cse_retransmission_mmd_v2_8.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Cnsx Mmd sub message: a two byte sub header and a payload the message type selects
 
 cnsx_cse_retransmission_mmd_v2_8.message = {}
@@ -4408,7 +4408,7 @@ cnsx_cse_retransmission_mmd_v2_8.message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Header: Prefix of a block of messages, carrying the unique information to identify and
 -- route them
 
@@ -4459,7 +4459,7 @@ cnsx_cse_retransmission_mmd_v2_8.block_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block: A block header followed by Number of Messages message(s)
 
 cnsx_cse_retransmission_mmd_v2_8.block = {}
@@ -4547,7 +4547,7 @@ local block_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Cnsx Mmd Tcp Packet
 
 cnsx_cse_retransmission_mmd_v2_8.packet = {}

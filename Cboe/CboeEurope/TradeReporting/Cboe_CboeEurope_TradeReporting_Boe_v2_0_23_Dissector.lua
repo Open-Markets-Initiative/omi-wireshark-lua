@@ -1115,7 +1115,7 @@ local tree = {
 -- Cboe CboeEurope TradeReporting Boe 2.0.23 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Corresponds to Account (1) in Cboe FIX. Contains the Account specified on this leg on
 -- the trade capture, if any. Reflected back on trade capture report confirmations. Allowed charac-
 -- ters are alphanumeric and colon.
@@ -1163,7 +1163,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.account.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Indicator
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.algorithmic_indicator = {}
@@ -1213,7 +1213,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.algorithmic_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.bid_px = {}
@@ -1247,7 +1247,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.bid_px.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.bid_size = {}
@@ -1275,7 +1275,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.bid_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.capacity = {}
@@ -1328,7 +1328,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.capacity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Central Counterparty: The CCP handling the trade Counterparty N = None
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.central_counterparty = {}
@@ -1371,7 +1371,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.central_counterparty.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.clearing_firm = {}
@@ -1417,7 +1417,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.clearing_firm.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: Corresponds to ContraBroker (375) in Cboe FIX. Indicates the market of execution.
 -- 1
 
@@ -1464,7 +1464,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.contra_broker.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.currency = {}
@@ -1510,7 +1510,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.currency.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Reason
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.deferral_reason = {}
@@ -1572,7 +1572,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.deferral_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Method
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.execution_method = {}
@@ -1625,7 +1625,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.execution_method.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fee Code: Indicates fee associated with an execution. Fee codes are published in the pricing
 -- schedule. New fee codes may be sent with little to no notice. Participants are encouraged to code
 -- their sys- tems to accept unknown fee codes.
@@ -1673,7 +1673,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.fee_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Trade Amt
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.gross_trade_amt = {}
@@ -1707,7 +1707,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.gross_trade_amt.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id Source
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.id_source = {}
@@ -1757,7 +1757,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.id_source.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Large Size
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.large_size = {}
@@ -1785,7 +1785,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.large_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Corresponds to LastPx (31) in Cboe FIX. Price of this fill. A value of zero or an
 -- indicative price may be used if the price is pending, as denoted by PriceFormation
 
@@ -1820,7 +1820,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.last_px.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Received Sequence Number: Last inbound (Participant to Cboe) message se- quence number
 -- processed by Cboe.
 
@@ -1849,7 +1849,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.last_received_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares: Corresponds to LastShares (32) in Cboe FIX. Executed share quantity. If the
 -- LargeSize op- tional field is specified, that value holds pre- cedance over this field.
 
@@ -1878,7 +1878,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.last_shares.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted, or the reason for the rejection. A = Login Accepted N = Not
 -- authorized (invalid user- name/password) D = Session is disabled B = Session in use S = Invalid
 -- session Q = Sequence ahead in Login message I = Invalid unit given in Login message F = Invalid
@@ -1952,7 +1952,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.login_response_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Text: Human-readable text with additional informa- tion about the reason for
 -- rejection. For suc- cessful logins, this is empty. ASCII NUL (0x00) filled on the right, if
 -- necessary.
@@ -2000,7 +2000,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.login_response_text.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: The reason why the Logout message was sent. U = User Requested E = End of Day A =
 -- Administrative ! = Protocol Violation
 
@@ -2057,7 +2057,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.logout_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason Text: Human-readable text with additional informa- tion about the reason for
 -- logout. Particularly useful if LogoutReason = ! (Protocol Viola- tion).
 
@@ -2104,7 +2104,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.logout_reason_text.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Type
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.match_type = {}
@@ -2138,7 +2138,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.match_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Unit: The matching unit which created this message. Only populated on sequenced,
 -- non-session level messages sent from Cboe to the Member; 0 for inbound and all session level
 -- messages.
@@ -2168,7 +2168,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.matching_unit.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes for the message, including this field but not including the two
 -- bytes of the StartOfMessage field.
 
@@ -2197,7 +2197,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Return message type for which the bitfields are being specified (e.g., 0x30 for a
 -- Trade Cap- ture Report Acknowledgment V2 mes- sage)
 
@@ -2275,7 +2275,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Quote Entries: Mandatory. Corresponds to NoQuoteEntries- Text (295) in Cboe FIX. Indicates the
 -- number of repeating groups to fol- low. Currently, can be 0 or 1. 0 - Cancel all symbols 1 -
 -- Cancel quote for the specified symbol
@@ -2305,7 +2305,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.no_quote_entries.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Sides: Corresponds to NoSides (552) in Cboe FIX. Indicates the number of repeating groups to
 -- fol- low. Currently, can be 1 or 2.
 
@@ -2334,7 +2334,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.no_sides.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Unspecified Unit Replay: Echoed back from the original Login Request V2 message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.no_unspecified_unit_replay = {}
@@ -2362,7 +2362,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.no_unspecified_unit_replay.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Param Groups: A number, n (possibly 0), of parameter groups to follow.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.number_of_param_groups = {}
@@ -2390,7 +2390,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.number_of_param_groups.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Quote Cancel V 2 Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -2419,7 +2419,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.number_of_quote_cancel_v_2_bitfields.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Quote V 2 Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -2448,7 +2448,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.number_of_quote_v_2_bitfields.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Return Bitfields: Number of bitfields that follow; the fields they gate are appended.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.number_of_return_bitfields = {}
@@ -2476,7 +2476,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.number_of_return_bitfields.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trade Capture Report V 2 Bitfields: Number of bitfields that follow; the fields they
 -- gate are appended.
 
@@ -2505,7 +2505,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.number_of_trade_capture_report_v_2_bi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Units: A number, n, of unit/sequence pairs to follow, one per unit. A pair for every
 -- unit will be sent, even if no messages have been sent to this port today. For unsuccessful
 -- logins, this will be 0.
@@ -2535,7 +2535,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.number_of_units.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.offer_px = {}
@@ -2569,7 +2569,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.offer_px.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.offer_size = {}
@@ -2597,7 +2597,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.offer_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Category
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.order_category = {}
@@ -2630,7 +2630,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.order_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.order_qty = {}
@@ -2658,7 +2658,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.order_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Param Group Length: Number of bytes for the parameter group, in- cluding this field.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.param_group_length = {}
@@ -2686,7 +2686,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.param_group_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Param Group Type: 0x80 = Unit Sequences, 0x81 = Return Bitfields
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.param_group_type = {}
@@ -2714,7 +2714,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.param_group_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id: Corresponds to PartyID (448) in Cboe FIX. The end-client responsible for the trade.
 -- Must be an identifier (4 uppercase letters) known to Cboe.
 
@@ -2761,7 +2761,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.party_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role: Corresponds to PartyRole (452) in Cboe FIX. Contains the PartyRole specified on this
 -- leg on the trade capture, if any. Reflected back on trade capture report confirmations. 2 =
 -- EnteringFirm (the party reporting the trade)
@@ -2806,7 +2806,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.party_role.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.password = {}
@@ -2852,7 +2852,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Formation
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.price_formation = {}
@@ -2902,7 +2902,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.price_formation.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id: Corresponds to QuoteID (117) in Cboe FIX. Mandatory unique ID chosen by client for a
 -- Quote or QuoteCancel. 18 characters or less. Characters in ASCII range 33–126 are allowed, except
 -- for comma, semi- colon, and pipe. Please note that the last two bytes are for inter- nal use.
@@ -2952,7 +2952,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for a Trade Capture Report reject or decline. See Reason Codes (§ 8, p. 61) for a
 -- list of possible reasons.
 
@@ -3006,7 +3006,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.reason.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Time
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.report_time = {}
@@ -3034,7 +3034,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.report_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for Cboe internal use.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.reserved_1 = {}
@@ -3062,7 +3062,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Bitfield: Bitfield identifying fields to return.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.return_bitfield = {}
@@ -3090,7 +3090,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.return_bitfield.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Time
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.rpt_time = {}
@@ -3118,7 +3118,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.rpt_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Trd Type
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.secondary_trd_type = {}
@@ -3146,7 +3146,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.secondary_trd_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.security_exchange = {}
@@ -3192,7 +3192,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.security_exchange.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.security_id = {}
@@ -3238,7 +3238,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.security_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence number for this message. Cboe-to-Member messages sequenced
 -- distinctly per matching unit; Member-to-Cboe sequenced across all matching units with a single
 -- stream.
@@ -3268,7 +3268,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: Session Sub ID supplied by Cboe.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.session_sub_id = {}
@@ -3314,7 +3314,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.session_sub_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Corresponds to Side (54) in Cboe FIX. 1 = Buy 2 = Sell 8 = Cross
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.side = {}
@@ -3367,7 +3367,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: BA BA (47802). Two initial bytes present to aid in message reassembly for
 -- network capture purposes.
 
@@ -3396,7 +3396,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.start_of_message.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Indicates the acceptance or otherwise of a Quote or QuoteCancel message. 0 = Accepted in
 -- response to a Quote message 1 = Cancelled in response to a QuoteCancel message
 
@@ -3447,7 +3447,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.symbol = {}
@@ -3493,7 +3493,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Human readable text with more information about the reject reason.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.text = {}
@@ -3539,7 +3539,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.text.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_id = {}
@@ -3567,7 +3567,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Condition
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_price_condition = {}
@@ -3601,7 +3601,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_price_condition.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Publish Ind
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_publish_ind = {}
@@ -3635,7 +3635,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_publish_ind.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Publish Indicator
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_publish_indicator = {}
@@ -3669,7 +3669,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_publish_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Id: Corresponds to TradeReportID (571) in Cboe FIX. Day-unique ID chosen by client.
 -- Cboe will en- force port level day-uniqueness. 20 characters or less. Characters in ASCII range
 -- 33–126 are allowed, except for comma, semi- colon, and pipe. If the TradeReportID matches a live
@@ -3719,7 +3719,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_report_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Ref Id
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_report_ref_id = {}
@@ -3765,7 +3765,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_report_ref_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Trans Type
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_report_trans_type = {}
@@ -3800,7 +3800,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_report_trans_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Type Return
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_report_type_return = {}
@@ -3828,7 +3828,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_report_type_return.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_time = {}
@@ -3856,7 +3856,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trading_session_sub_id = {}
@@ -3895,7 +3895,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trading_session_sub_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.transaction_category = {}
@@ -3948,7 +3948,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.transaction_category.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time the event occurred in the Cboe match- ing engine (not the time the
 -- message was sent).
 
@@ -3977,7 +3977,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.transaction_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Sub Type
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trd_sub_type = {}
@@ -4005,7 +4005,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trd_sub_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Number: A unit number.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.unit_number = {}
@@ -4033,7 +4033,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.unit_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Sequence: Highest available Cboe to Participant sequence number for the unit.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.unit_sequence = {}
@@ -4061,7 +4061,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.unit_sequence.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.username = {}
@@ -4107,7 +4107,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.username.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Type
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.venue_type = {}
@@ -4172,7 +4172,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.venue_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Type
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.waiver_type = {}
@@ -4236,7 +4236,7 @@ end
 -- Dissect Cboe CboeEurope TradeReporting Boe 2.0.23
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 15: BitSet QuoteRejectV2 byte 15.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_15 = {}
@@ -4330,7 +4330,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_15.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 14: BitSet QuoteRejectV2 byte 14.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_14 = {}
@@ -4424,7 +4424,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_14.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 13: BitSet QuoteRejectV2 byte 13.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_13 = {}
@@ -4518,7 +4518,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_13.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 12: BitSet QuoteRejectV2 byte 12.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_12 = {}
@@ -4612,7 +4612,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_12.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 11: BitSet QuoteRejectV2 byte 11.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_11 = {}
@@ -4706,7 +4706,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_11.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 10: BitSet QuoteRejectV2 byte 10.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_10 = {}
@@ -4800,7 +4800,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_10.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 9: BitSet QuoteRejectV2 byte 9.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_9 = {}
@@ -4894,7 +4894,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_9.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 8: BitSet QuoteRejectV2 byte 8.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_8 = {}
@@ -4988,7 +4988,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_8.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 7: BitSet QuoteRejectV2 byte 7.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_7 = {}
@@ -5082,7 +5082,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_7.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 6: BitSet QuoteRejectV2 byte 6.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_6 = {}
@@ -5176,7 +5176,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_6.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 5: BitSet QuoteRejectV2 byte 5.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_5 = {}
@@ -5270,7 +5270,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_5.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 4: BitSet QuoteRejectV2 byte 4.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_4 = {}
@@ -5364,7 +5364,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_4.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 3: BitSet QuoteRejectV2 byte 3.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_3 = {}
@@ -5458,7 +5458,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_3.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 2: BitSet QuoteRejectV2 byte 2.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_2 = {}
@@ -5552,7 +5552,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_2.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Return Bitfield 1: BitSet QuoteRejectV2 byte 1.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_1 = {}
@@ -5646,7 +5646,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_return_bitfield_1.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject V 2 Message: Quote Reject V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_message = {}
@@ -5978,7 +5978,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_reject_v_2_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 15: BitSet QuoteStatusV2 byte 15.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_15 = {}
@@ -6072,7 +6072,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_15.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 14: BitSet QuoteStatusV2 byte 14.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_14 = {}
@@ -6166,7 +6166,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_14.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 13: BitSet QuoteStatusV2 byte 13.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_13 = {}
@@ -6260,7 +6260,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_13.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 12: BitSet QuoteStatusV2 byte 12.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_12 = {}
@@ -6354,7 +6354,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_12.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 11: BitSet QuoteStatusV2 byte 11.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_11 = {}
@@ -6448,7 +6448,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_11.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 10: BitSet QuoteStatusV2 byte 10.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_10 = {}
@@ -6542,7 +6542,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_10.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 9: BitSet QuoteStatusV2 byte 9.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_9 = {}
@@ -6636,7 +6636,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_9.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 8: BitSet QuoteStatusV2 byte 8.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_8 = {}
@@ -6730,7 +6730,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_8.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 7: BitSet QuoteStatusV2 byte 7.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_7 = {}
@@ -6824,7 +6824,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_7.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 6: BitSet QuoteStatusV2 byte 6.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_6 = {}
@@ -6918,7 +6918,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_6.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 5: BitSet QuoteStatusV2 byte 5.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_5 = {}
@@ -7012,7 +7012,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_5.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 4: BitSet QuoteStatusV2 byte 4.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_4 = {}
@@ -7106,7 +7106,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_4.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 3: BitSet QuoteStatusV2 byte 3.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_3 = {}
@@ -7200,7 +7200,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_3.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 2: BitSet QuoteStatusV2 byte 2.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_2 = {}
@@ -7294,7 +7294,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_2.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Return Bitfield 1: BitSet QuoteStatusV2 byte 1.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_1 = {}
@@ -7388,7 +7388,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_return_bitfield_1.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status V 2 Message: Quote Status V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_message = {}
@@ -7717,7 +7717,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_status_v_2_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Trd Cap Ack Side Grp: Repeating group stated NoSides times.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_trd_cap_ack_side_grp = {}
@@ -7805,7 +7805,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_trd_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 15: BitSet TradeCaptureReportDeclineV2 byte 15.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_15 = {}
@@ -7899,7 +7899,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 14: BitSet TradeCaptureReportDeclineV2 byte 14.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_14 = {}
@@ -7993,7 +7993,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 13: BitSet TradeCaptureReportDeclineV2 byte 13.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_13 = {}
@@ -8087,7 +8087,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 12: BitSet TradeCaptureReportDeclineV2 byte 12.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_12 = {}
@@ -8181,7 +8181,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 11: BitSet TradeCaptureReportDeclineV2 byte 11.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_11 = {}
@@ -8275,7 +8275,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 10: BitSet TradeCaptureReportDeclineV2 byte 10.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_10 = {}
@@ -8369,7 +8369,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 9: BitSet TradeCaptureReportDeclineV2 byte 9.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_9 = {}
@@ -8463,7 +8463,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 8: BitSet TradeCaptureReportDeclineV2 byte 8.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_8 = {}
@@ -8557,7 +8557,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 7: BitSet TradeCaptureReportDeclineV2 byte 7.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_7 = {}
@@ -8651,7 +8651,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 6: BitSet TradeCaptureReportDeclineV2 byte 6.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_6 = {}
@@ -8745,7 +8745,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 5: BitSet TradeCaptureReportDeclineV2 byte 5.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_5 = {}
@@ -8839,7 +8839,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 4: BitSet TradeCaptureReportDeclineV2 byte 4.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_4 = {}
@@ -8933,7 +8933,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 3: BitSet TradeCaptureReportDeclineV2 byte 3.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_3 = {}
@@ -9027,7 +9027,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 2: BitSet TradeCaptureReportDeclineV2 byte 2.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_2 = {}
@@ -9121,7 +9121,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 1: BitSet TradeCaptureReportDeclineV2 byte 1.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_return_bitfield_1 = {}
@@ -9215,7 +9215,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_retu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Message: Trade Capture Report Decline V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_message = {}
@@ -9600,7 +9600,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_decline_v_2_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Trd Cap Ack Side Grp: Repeating group stated NoSides times.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_trd_cap_ack_side_grp = {}
@@ -9706,7 +9706,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_trd_cap_ack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 15: BitSet TradeCaptureConfirmV2 byte 15.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_15 = {}
@@ -9800,7 +9800,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 14: BitSet TradeCaptureConfirmV2 byte 14.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_14 = {}
@@ -9894,7 +9894,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 13: BitSet TradeCaptureConfirmV2 byte 13.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_13 = {}
@@ -9988,7 +9988,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 12: BitSet TradeCaptureConfirmV2 byte 12.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_12 = {}
@@ -10082,7 +10082,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 11: BitSet TradeCaptureConfirmV2 byte 11.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_11 = {}
@@ -10176,7 +10176,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 10: BitSet TradeCaptureConfirmV2 byte 10.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_10 = {}
@@ -10270,7 +10270,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 9: BitSet TradeCaptureConfirmV2 byte 9.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_9 = {}
@@ -10364,7 +10364,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 8: BitSet TradeCaptureConfirmV2 byte 8.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_8 = {}
@@ -10458,7 +10458,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 7: BitSet TradeCaptureConfirmV2 byte 7.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_7 = {}
@@ -10552,7 +10552,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 6: BitSet TradeCaptureConfirmV2 byte 6.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_6 = {}
@@ -10646,7 +10646,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 5: BitSet TradeCaptureConfirmV2 byte 5.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_5 = {}
@@ -10740,7 +10740,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 4: BitSet TradeCaptureConfirmV2 byte 4.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_4 = {}
@@ -10834,7 +10834,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 3: BitSet TradeCaptureConfirmV2 byte 3.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_3 = {}
@@ -10928,7 +10928,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 2: BitSet TradeCaptureConfirmV2 byte 2.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_2 = {}
@@ -11022,7 +11022,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 1: BitSet TradeCaptureConfirmV2 byte 1.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitfield_1 = {}
@@ -11116,7 +11116,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_return_bitf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Message: Trade Capture Confirm V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_message = {}
@@ -11531,7 +11531,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_confirm_v_2_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Trd Cap Ack Side Grp: Repeating group stated NoSides times.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_trd_cap_ack_side_grp = {}
@@ -11619,7 +11619,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_trd_c
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 15: BitSet TradeCaptureReportRejectV2 byte 15.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_15 = {}
@@ -11713,7 +11713,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 14: BitSet TradeCaptureReportRejectV2 byte 14.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_14 = {}
@@ -11807,7 +11807,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 13: BitSet TradeCaptureReportRejectV2 byte 13.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_13 = {}
@@ -11901,7 +11901,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 12: BitSet TradeCaptureReportRejectV2 byte 12.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_12 = {}
@@ -11995,7 +11995,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 11: BitSet TradeCaptureReportRejectV2 byte 11.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_11 = {}
@@ -12089,7 +12089,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 10: BitSet TradeCaptureReportRejectV2 byte 10.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_10 = {}
@@ -12183,7 +12183,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 9: BitSet TradeCaptureReportRejectV2 byte 9.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_9 = {}
@@ -12277,7 +12277,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 8: BitSet TradeCaptureReportRejectV2 byte 8.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_8 = {}
@@ -12371,7 +12371,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 7: BitSet TradeCaptureReportRejectV2 byte 7.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_7 = {}
@@ -12465,7 +12465,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 6: BitSet TradeCaptureReportRejectV2 byte 6.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_6 = {}
@@ -12559,7 +12559,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 5: BitSet TradeCaptureReportRejectV2 byte 5.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_5 = {}
@@ -12653,7 +12653,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 4: BitSet TradeCaptureReportRejectV2 byte 4.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_4 = {}
@@ -12747,7 +12747,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 3: BitSet TradeCaptureReportRejectV2 byte 3.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_3 = {}
@@ -12841,7 +12841,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 2: BitSet TradeCaptureReportRejectV2 byte 2.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_2 = {}
@@ -12935,7 +12935,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 1: BitSet TradeCaptureReportRejectV2 byte 1.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_return_bitfield_1 = {}
@@ -13029,7 +13029,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_retur
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Message: Trade Capture Report Reject V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_message = {}
@@ -13399,7 +13399,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_reject_v_2_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Cap Ack Side Grp: Repeating group stated NoSides times.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trd_cap_ack_side_grp = {}
@@ -13487,7 +13487,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trd_cap_ack_side_grp.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 15: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 15.
 
@@ -13582,7 +13582,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 14: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 14.
 
@@ -13677,7 +13677,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 13: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 13.
 
@@ -13772,7 +13772,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 12: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 12.
 
@@ -13867,7 +13867,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 11: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 11.
 
@@ -13962,7 +13962,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 10: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 10.
 
@@ -14057,7 +14057,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 9: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 9.
 
@@ -14152,7 +14152,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 8: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 8.
 
@@ -14247,7 +14247,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 7: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 7.
 
@@ -14342,7 +14342,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 6: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 6.
 
@@ -14437,7 +14437,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 5: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 5.
 
@@ -14532,7 +14532,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 4: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 4.
 
@@ -14627,7 +14627,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 3: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 3.
 
@@ -14722,7 +14722,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 2: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 2.
 
@@ -14817,7 +14817,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 1: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 1.
 
@@ -14912,7 +14912,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Message: Trade Capture Report Acknowledgment V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v_2_message = {}
@@ -15276,7 +15276,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_acknowledgment_v
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Rpt Grp: Repeating group stated NoQuoteEntries times.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_cancel_rpt_grp = {}
@@ -15364,7 +15364,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_cancel_rpt_grp.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel V 2 Bitfield 1: BitSet QuoteCancelV2 byte 1.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_cancel_v_2_bitfield_1 = {}
@@ -15458,7 +15458,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_cancel_v_2_bitfield_1.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel V 2 Message: Quote Cancel V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_cancel_v_2_message = {}
@@ -15541,7 +15541,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_cancel_v_2_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote V 2 Bitfield 1: BitSet QuoteV2 byte 1.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_v_2_bitfield_1 = {}
@@ -15635,7 +15635,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_v_2_bitfield_1.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote V 2 Message: Quote V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_v_2_message = {}
@@ -15791,7 +15791,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.quote_v_2_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Cap Rpt Side Grp: Repeating group stated NoSides times.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trd_cap_rpt_side_grp = {}
@@ -15867,7 +15867,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trd_cap_rpt_side_grp.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 6: BitSet TradeCaptureReportV2 byte 6.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_6 = {}
@@ -15961,7 +15961,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_6.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 5: BitSet TradeCaptureReportV2 byte 5.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_5 = {}
@@ -16055,7 +16055,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_5.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 4: BitSet TradeCaptureReportV2 byte 4.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_4 = {}
@@ -16149,7 +16149,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_4.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 3: BitSet TradeCaptureReportV2 byte 3.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_3 = {}
@@ -16243,7 +16243,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_3.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 2: BitSet TradeCaptureReportV2 byte 2.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_2 = {}
@@ -16337,7 +16337,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_2.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 1: BitSet TradeCaptureReportV2 byte 1.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_1 = {}
@@ -16431,7 +16431,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_bitfield_1.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Message: Trade Capture Report V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_message = {}
@@ -16782,7 +16782,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.trade_capture_report_v_2_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: Replay Complete Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.replay_complete_message = {}
@@ -16801,7 +16801,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.replay_complete_message.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Message: Server Heartbeat Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.server_heartbeat_message = {}
@@ -16820,7 +16820,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.server_heartbeat_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Units: Repeating group stated NumberOfUnits times.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.units = {}
@@ -16872,7 +16872,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.units.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Logout Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.logout_message = {}
@@ -16938,7 +16938,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.logout_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Bitfields: Repeating group stated NumberOfReturnBitfields times.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.return_bitfields = {}
@@ -16986,7 +16986,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.return_bitfields.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Bitfields Param Group
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.return_bitfields_param_group = {}
@@ -17047,7 +17047,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.return_bitfields_param_group.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Sequences Param Group
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.unit_sequences_param_group = {}
@@ -17108,7 +17108,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.unit_sequences_param_group.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ParamGroupPayload: Raw parameter group bytes, read as the group its ParamGroupType names
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.paramgrouppayload = {}
@@ -17127,7 +17127,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.paramgrouppayload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Param Group: Repeating group stated NumberOfParamGroups times.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.param_group = {}
@@ -17193,7 +17193,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.param_group.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response V 2 Message: Login Response V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.login_response_v_2_message = {}
@@ -17270,7 +17270,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.login_response_v_2_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Message: Client Heartbeat Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.client_heartbeat_message = {}
@@ -17289,7 +17289,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.client_heartbeat_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message: Logout Request Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.logout_request_message = {}
@@ -17308,7 +17308,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.logout_request_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request V 2 Message: Login Request V2 Message.
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.login_request_v_2_message = {}
@@ -17374,7 +17374,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.login_request_v_2_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Branch
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.message = {}
@@ -17449,7 +17449,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.message.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: 10-byte BOE v2 message header. Every message starts with StartOfMessage = 0xBA
 -- 0xBA.
 
@@ -17508,7 +17508,7 @@ cboe_cboeeurope_tradereporting_boe_v2_0_23.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Binary Order Entry Tcp Packet
 
 cboe_cboeeurope_tradereporting_boe_v2_0_23.packet = {}

@@ -226,7 +226,7 @@ end
 -- Lseg TradeEcho Level2IncrementalReplay Gtp 26.1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Daily Turnover Adt: Average Daily Turnover as reported by the Source Venue.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.average_daily_turnover_adt = {}
@@ -257,7 +257,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.average_daily_turnover_adt.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages to be resent.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.count = {}
@@ -285,7 +285,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency Code as per ISO 4217. For additional currencies supported refer to the
 -- Additional Field Values section of this document.
 
@@ -321,7 +321,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.currency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.dynamic_circuit_breaker_tolerances = {}
@@ -352,7 +352,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.dynamic_circuit_breaker_toler
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Session transition event.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.event_code = {}
@@ -408,7 +408,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.event_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Message: Sequence number of the first message in range to be retransmitted.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.first_message = {}
@@ -436,7 +436,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.first_message.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.instrument = {}
@@ -464,7 +464,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.instrument.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Internal Id: Internal ID for system use. This field should be ignored by consumers.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.internal_id = {}
@@ -492,7 +492,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.internal_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of an instrument.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.isin = {}
@@ -527,7 +527,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.isin.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.length = {}
@@ -555,7 +555,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status of the login request.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.login_status = {}
@@ -620,7 +620,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.login_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.market_data_group = {}
@@ -648,7 +648,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.market_data_group.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message_count = {}
@@ -676,7 +676,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message_count.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message_length = {}
@@ -704,7 +704,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message_type = {}
@@ -766,7 +766,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.new_end_time = {}
@@ -805,7 +805,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.new_end_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book type the status applies to.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.order_book_type = {}
@@ -837,7 +837,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.order_book_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.order_id = {}
@@ -865,7 +865,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of the order.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.order_type = {}
@@ -897,7 +897,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.order_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Identity of trading participant that submitted the order.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.participant = {}
@@ -932,7 +932,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.participant.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Price: Price of the order that was deleted from the book.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.previous_price = {}
@@ -963,7 +963,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.previous_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Quantity: Quantity of the order that was deleted from the book.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.previous_quantity = {}
@@ -997,7 +997,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.previous_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order. Implied price if instrument trades in yield.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.price = {}
@@ -1028,7 +1028,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Band Tolerances: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.price_band_tolerances = {}
@@ -1059,7 +1059,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.price_band_tolerances.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Status: Status of the replay request.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.replay_status = {}
@@ -1121,7 +1121,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.replay_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: The value set in this will be echoed back in the corresponding Replay Response. The
 -- system will not validate uniqueness of the set value.
 
@@ -1150,7 +1150,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.request_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_1 = {}
@@ -1178,7 +1178,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved field.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_10 = {}
@@ -1206,7 +1206,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_10.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_12 = {}
@@ -1234,7 +1234,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_12.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_4 = {}
@@ -1262,7 +1262,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_4.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_8 = {}
@@ -1290,7 +1290,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.second_reserved_1 = {}
@@ -1318,7 +1318,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.second_reserved_1.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.second_reserved_8 = {}
@@ -1346,7 +1346,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.second_reserved_8.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.security_exchange = {}
@@ -1381,7 +1381,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.security_exchange.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to. UVIN for the Non-XLON Instrument Universe,
 -- otherwise the XLON Instrument Universe segment code.
 
@@ -1417,7 +1417,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.segment.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.sequence_number = {}
@@ -1445,7 +1445,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason for the session change.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.session_change_reason = {}
@@ -1477,7 +1477,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.session_change_reason.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order that was deleted.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.side = {}
@@ -1527,7 +1527,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.side.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Displayed Size of the order.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.size = {}
@@ -1561,7 +1561,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Venue from which market data is received for the instrument.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.source_venue = {}
@@ -1593,7 +1593,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.source_venue.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.static_circuit_breaker_tolerances = {}
@@ -1624,7 +1624,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.static_circuit_breaker_tolera
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.third_reserved_8 = {}
@@ -1652,7 +1652,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.third_reserved_8.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: Not Applicable to TRADEcho
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.tick_id = {}
@@ -1687,7 +1687,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.tick_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.timestamp = {}
@@ -1715,7 +1715,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.timestamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
 -- at the end of individual order book snapshots during a trading session. Blank if not applicable.
 
@@ -1772,7 +1772,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.trading_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.username = {}
@@ -1807,7 +1807,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.username.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.venue_instrument_id = {}
@@ -1842,7 +1842,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.venue_instrument_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Publication: Identification of the regulatory regime under which the transaction was
 -- published. The value sent by the source venue is passed on.
 
@@ -1883,7 +1883,7 @@ end
 -- Dissect Lseg TradeEcho Level2IncrementalReplay Gtp 26.1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Si Quote Message: Publishing Systematic Internaliser (SI) Quotes
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.si_quote_message = {}
@@ -1981,7 +1981,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.si_quote_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct recipients to remove all quotes from the book for the
 -- specified instrument
 
@@ -2036,7 +2036,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.order_book_clear_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: Sent to instruct recipients to delete a quote
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.delete_order_message = {}
@@ -2110,7 +2110,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.delete_order_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate status of an instrument. Instrument status
 -- messages are disseminated prior to system event start of day message
 
@@ -2177,7 +2177,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.instrument_status_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order-book types that are allowed for the instrument
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.allowed_book_types = {}
@@ -2228,7 +2228,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.allowed_book_types.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Used to disseminate a limited set of data for all configured
 -- instrument types on the real-time channels
 
@@ -2379,7 +2379,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.instrument_directory_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Broadcast at the start and end of day on TRADEcho. Customers should
 -- consider the SI Quote book to be empty following receipt of this message; no explicit Order Book
 -- Clear or delete order messages will be sent
@@ -2431,7 +2431,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.system_event_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
 -- servicing a message replay or a recovery request
 
@@ -2478,7 +2478,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.replay_and_recovery_complete_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Response Message: Used by the server to respond to a retransmission request on the replay
 -- channel
 
@@ -2533,7 +2533,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.replay_response_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Used by the server to accept or reject a login request to the replay or
 -- recovery channel
 
@@ -2576,7 +2576,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.login_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Used by the client to request a retransmission of messages on the replay
 -- channel
 
@@ -2627,7 +2627,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.replay_request_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Used by the client to log in to the replay or recovery channel
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.login_request_message = {}
@@ -2669,7 +2669,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.login_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.payload = {}
@@ -2724,7 +2724,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Tcp Message Header
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message_header = {}
@@ -2770,7 +2770,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Gtp Tcp Message
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message = {}
@@ -2836,7 +2836,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header: Gtp Tcp Unit Header
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.unit_header = {}
@@ -2890,7 +2890,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.unit_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.tcp_unit = {}
@@ -3003,7 +3003,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Tcp Packet
 
 lseg_tradeecho_level2incrementalreplay_gtp_v26_1_2.packet = {}

@@ -160,7 +160,7 @@ end
 -- Nyse NationalEquities DepthFeedRequest Pillar 1.7 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.begin_seq_num = {}
@@ -188,7 +188,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.begin_seq_num.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel on which the gap occurred.
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.channel_id = {}
@@ -216,7 +216,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.channel_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -259,7 +259,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.delivery_flag.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.end_seq_num = {}
@@ -287,7 +287,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.end_seq_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.message_size = {}
@@ -315,7 +315,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.message_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.message_type = {}
@@ -351,7 +351,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.nanoseconds = {}
@@ -379,7 +379,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.nanoseconds.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.number_msgs = {}
@@ -407,7 +407,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.number_msgs.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.pkt_size = {}
@@ -435,7 +435,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.pkt_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID of the feed for which a retransmission is requested (listed in the
 -- feed's client specification).
 
@@ -464,7 +464,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.product_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client. This can be used
 -- by the client to couple this response with the original request message.
 
@@ -493,7 +493,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.request_seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information. Valid
 -- values: 0 - deliver via UDP.
 
@@ -526,7 +526,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.retransmit_method.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.seconds = {}
@@ -554,7 +554,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.seconds.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.seq_num = {}
@@ -582,7 +582,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
 -- NULL.
 
@@ -624,7 +624,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.source_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.status = {}
@@ -690,7 +690,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID (from the Symbol Index msg) of the symbol for which a refresh is requested.
 -- To request a refresh for all symbols in the specified channel, set this field to 0.
 
@@ -724,7 +724,7 @@ end
 -- Dissect Nyse NationalEquities DepthFeedRequest Pillar 1.7
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client's request for retransmission, refresh or Symbol Mapping messages.
 
@@ -791,7 +791,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.request_response_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.server_payload = {}
@@ -811,7 +811,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.server_payload.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.message_header = {}
@@ -857,7 +857,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Pillar message sent by the Request Server
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.server_message = {}
@@ -923,7 +923,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.server_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was sent on the request channel
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.send_time = {}
@@ -986,7 +986,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.send_time.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client tcp packet header
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.packet_header = {}
@@ -1044,7 +1044,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Pillar common client tcp packet sent by the Request Server
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.server_packet = {}
@@ -1077,7 +1077,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.server_packet.dissect = funct
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Refresh Request message via TCP to the
 -- Request Controller.
@@ -1133,7 +1133,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.refresh_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -1192,7 +1192,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.symbol_index_mapping_request_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -1236,7 +1236,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.heartbeat_response_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller.
@@ -1296,7 +1296,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.retransmission_request_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.client_payload = {}
@@ -1319,7 +1319,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.client_payload.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Pillar message sent by the client
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.client_message = {}
@@ -1385,7 +1385,7 @@ nyse_nationalequities_depthfeedrequest_pillar_v1_7.client_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Pillar common client tcp packet sent by the client
 
 nyse_nationalequities_depthfeedrequest_pillar_v1_7.client_packet = {}

@@ -177,7 +177,7 @@ end
 -- Currenex CurrenexForex Now Cbp 10 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Indicator: 45s
 
 currenex_currenexforex_now_cbp_v10.activity_indicator = {}
@@ -215,7 +215,7 @@ currenex_currenexforex_now_cbp_v10.activity_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amount: Aggregated amount at this level
 
 currenex_currenexforex_now_cbp_v10.amount = {}
@@ -249,7 +249,7 @@ currenex_currenexforex_now_cbp_v10.amount.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 currenex_currenexforex_now_cbp_v10.bid_price = {}
@@ -283,7 +283,7 @@ currenex_currenexforex_now_cbp_v10.bid_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Timestamp: Epoch microseconds of WAMR calc
 
 currenex_currenexforex_now_cbp_v10.calculation_timestamp = {}
@@ -311,7 +311,7 @@ currenex_currenexforex_now_cbp_v10.calculation_timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Currency pair or metal code
 
 currenex_currenexforex_now_cbp_v10.instrument_id = {}
@@ -336,7 +336,7 @@ currenex_currenexforex_now_cbp_v10.instrument_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Index: Instrument numeric index
 
 currenex_currenexforex_now_cbp_v10.instrument_index = {}
@@ -364,7 +364,7 @@ currenex_currenexforex_now_cbp_v10.instrument_index.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: 1=Foreign Exchange,2=Cash Metals
 
 currenex_currenexforex_now_cbp_v10.instrument_type = {}
@@ -409,7 +409,7 @@ currenex_currenexforex_now_cbp_v10.instrument_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Itch Message End: End of Currenex Itch message
 
 currenex_currenexforex_now_cbp_v10.itch_message_end = {}
@@ -437,7 +437,7 @@ currenex_currenexforex_now_cbp_v10.itch_message_end.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Itch Message Start: Start of Currenex Itch message
 
 currenex_currenexforex_now_cbp_v10.itch_message_start = {}
@@ -469,7 +469,7 @@ currenex_currenexforex_now_cbp_v10.itch_message_start.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of message being sent
 
 currenex_currenexforex_now_cbp_v10.message_type = {}
@@ -514,7 +514,7 @@ currenex_currenexforex_now_cbp_v10.message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price
 
 currenex_currenexforex_now_cbp_v10.offer_price = {}
@@ -548,7 +548,7 @@ currenex_currenexforex_now_cbp_v10.offer_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paid Given Indicator: Paid or given
 
 currenex_currenexforex_now_cbp_v10.paid_given_indicator = {}
@@ -586,7 +586,7 @@ currenex_currenexforex_now_cbp_v10.paid_given_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: User password
 
 currenex_currenexforex_now_cbp_v10.password = {}
@@ -611,7 +611,7 @@ currenex_currenexforex_now_cbp_v10.password.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: WAMR scaled six decimals
 
 currenex_currenexforex_now_cbp_v10.price = {}
@@ -645,7 +645,7 @@ currenex_currenexforex_now_cbp_v10.price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rate: Trade rate
 
 currenex_currenexforex_now_cbp_v10.rate = {}
@@ -679,7 +679,7 @@ currenex_currenexforex_now_cbp_v10.rate.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Alpha 3: Logout reason code
 
 currenex_currenexforex_now_cbp_v10.reason_alpha_3 = {}
@@ -704,7 +704,7 @@ currenex_currenexforex_now_cbp_v10.reason_alpha_3.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Alpha 50: Rejection reason text
 
 currenex_currenexforex_now_cbp_v10.reason_alpha_50 = {}
@@ -729,7 +729,7 @@ currenex_currenexforex_now_cbp_v10.reason_alpha_50.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Msg Type: Message type rejected
 
 currenex_currenexforex_now_cbp_v10.reject_msg_type = {}
@@ -767,7 +767,7 @@ currenex_currenexforex_now_cbp_v10.reject_msg_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Directional session based sequence number
 
 currenex_currenexforex_now_cbp_v10.sequence_number = {}
@@ -795,7 +795,7 @@ currenex_currenexforex_now_cbp_v10.sequence_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Unique session ID
 
 currenex_currenexforex_now_cbp_v10.session_id = {}
@@ -823,7 +823,7 @@ currenex_currenexforex_now_cbp_v10.session_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: Epoch ms for settlement date
 
 currenex_currenexforex_now_cbp_v10.settlement_date = {}
@@ -851,7 +851,7 @@ currenex_currenexforex_now_cbp_v10.settlement_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Indicator: 2M
 
 currenex_currenexforex_now_cbp_v10.size_indicator = {}
@@ -889,7 +889,7 @@ currenex_currenexforex_now_cbp_v10.size_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscribe To Now Depth Of Book: Subscribe to price updates with full depth of the book
 
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_depth_of_book = {}
@@ -934,7 +934,7 @@ currenex_currenexforex_now_cbp_v10.subscribe_to_now_depth_of_book.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscribe To Now Mid Activity Indicator: Subscribe to Mid Activity Indicator updates
 
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_mid_activity_indicator = {}
@@ -972,7 +972,7 @@ currenex_currenexforex_now_cbp_v10.subscribe_to_now_mid_activity_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscribe To Now Paid Given With Bucketed Size: Subscribe to now paid/given with bucketed size
 
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size = {}
@@ -1000,7 +1000,7 @@ currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_siz
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscribe To Now Wamr With Confidence Factor: Subscribe to WAMR updates with confidence factor
 
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_wamr_with_confidence_factor = {}
@@ -1038,7 +1038,7 @@ currenex_currenexforex_now_cbp_v10.subscribe_to_now_wamr_with_confidence_factor.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Type
 
 currenex_currenexforex_now_cbp_v10.subscription_type = {}
@@ -1086,7 +1086,7 @@ currenex_currenexforex_now_cbp_v10.subscription_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time in milliseconds since midnight GMT
 
 currenex_currenexforex_now_cbp_v10.timestamp = {}
@@ -1138,7 +1138,7 @@ currenex_currenexforex_now_cbp_v10.timestamp.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Epoch ms of trade
 
 currenex_currenexforex_now_cbp_v10.transact_time = {}
@@ -1166,7 +1166,7 @@ currenex_currenexforex_now_cbp_v10.transact_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type: 1=Accepted,2=Rejected
 
 currenex_currenexforex_now_cbp_v10.type = {}
@@ -1204,7 +1204,7 @@ currenex_currenexforex_now_cbp_v10.type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: User session login id
 
 currenex_currenexforex_now_cbp_v10.user_id = {}
@@ -1234,7 +1234,7 @@ end
 -- Dissect Currenex CurrenexForex Now Cbp 10
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Reject incorrectly formatted or invalid messages
 
 currenex_currenexforex_now_cbp_v10.reject_message = {}
@@ -1284,7 +1284,7 @@ currenex_currenexforex_now_cbp_v10.reject_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Activity Indicator Message: Indicator of mid-rate activity windows
 
 currenex_currenexforex_now_cbp_v10.mid_activity_indicator_message = {}
@@ -1330,7 +1330,7 @@ currenex_currenexforex_now_cbp_v10.mid_activity_indicator_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conf Factor 25: 25th percentile confidence factor
 
 currenex_currenexforex_now_cbp_v10.conf_factor_25 = {}
@@ -1376,7 +1376,7 @@ currenex_currenexforex_now_cbp_v10.conf_factor_25.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conf Factor 50: 50th percentile confidence factor
 
 currenex_currenexforex_now_cbp_v10.conf_factor_50 = {}
@@ -1422,7 +1422,7 @@ currenex_currenexforex_now_cbp_v10.conf_factor_50.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conf Factor 75: 75th percentile confidence factor
 
 currenex_currenexforex_now_cbp_v10.conf_factor_75 = {}
@@ -1468,7 +1468,7 @@ currenex_currenexforex_now_cbp_v10.conf_factor_75.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wamr With Confidence Factor Message: Weighted average mid-rate with confidence factors
 
 currenex_currenexforex_now_cbp_v10.wamr_with_confidence_factor_message = {}
@@ -1530,7 +1530,7 @@ currenex_currenexforex_now_cbp_v10.wamr_with_confidence_factor_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paid Given Message: Latest trade versus liquidity
 
 currenex_currenexforex_now_cbp_v10.paid_given_message = {}
@@ -1588,7 +1588,7 @@ currenex_currenexforex_now_cbp_v10.paid_given_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer: Market level offer
 
 currenex_currenexforex_now_cbp_v10.offer = {}
@@ -1634,7 +1634,7 @@ currenex_currenexforex_now_cbp_v10.offer.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid: Market level bid
 
 currenex_currenexforex_now_cbp_v10.bid = {}
@@ -1680,7 +1680,7 @@ currenex_currenexforex_now_cbp_v10.bid.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level: Market level
 
 currenex_currenexforex_now_cbp_v10.level = {}
@@ -1732,7 +1732,7 @@ currenex_currenexforex_now_cbp_v10.level.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Of Book Message: Depth of book updates up to 20 levels
 
 currenex_currenexforex_now_cbp_v10.depth_of_book_message = {}
@@ -1780,7 +1780,7 @@ currenex_currenexforex_now_cbp_v10.depth_of_book_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Subscription Reply Message: Response to MassSubscriptionRequest
 
 currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message = {}
@@ -1830,7 +1830,7 @@ currenex_currenexforex_now_cbp_v10.mass_subscription_reply_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Reply Message: Response to SubscriptionRequest
 
 currenex_currenexforex_now_cbp_v10.subscription_reply_message = {}
@@ -1884,7 +1884,7 @@ currenex_currenexforex_now_cbp_v10.subscription_reply_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Subscription Request Message: Subscribe or unsubscribe all instruments at once
 
 currenex_currenexforex_now_cbp_v10.mass_subscription_request_message = {}
@@ -1946,7 +1946,7 @@ currenex_currenexforex_now_cbp_v10.mass_subscription_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Request Message: Request market data for a specific instrument
 
 currenex_currenexforex_now_cbp_v10.subscription_request_message = {}
@@ -2012,7 +2012,7 @@ currenex_currenexforex_now_cbp_v10.subscription_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info Ack Message: Acknowledge receipt of InstrumentInfo
 
 currenex_currenexforex_now_cbp_v10.instrument_info_ack_message = {}
@@ -2058,7 +2058,7 @@ currenex_currenexforex_now_cbp_v10.instrument_info_ack_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info: Definition of a currency or metal instrument
 
 currenex_currenexforex_now_cbp_v10.instrument_info = {}
@@ -2116,7 +2116,7 @@ currenex_currenexforex_now_cbp_v10.instrument_info.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Beat Message: Keep-alive ping sent every 15 seconds; client must respond
 
 currenex_currenexforex_now_cbp_v10.heart_beat_message = {}
@@ -2158,7 +2158,7 @@ currenex_currenexforex_now_cbp_v10.heart_beat_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Terminate a session by sending or receiving a Logout message
 
 currenex_currenexforex_now_cbp_v10.logout_message = {}
@@ -2208,7 +2208,7 @@ currenex_currenexforex_now_cbp_v10.logout_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Client initiates a session by submitting a Logon message to Currenex_NOW
 
 currenex_currenexforex_now_cbp_v10.logon_message = {}
@@ -2258,7 +2258,7 @@ currenex_currenexforex_now_cbp_v10.logon_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 currenex_currenexforex_now_cbp_v10.message_body = {}
@@ -2291,7 +2291,7 @@ currenex_currenexforex_now_cbp_v10.message_body.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Currenex Itch Market Data Message Header
 
 currenex_currenexforex_now_cbp_v10.message_header = {}
@@ -2341,7 +2341,7 @@ currenex_currenexforex_now_cbp_v10.message_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Itch Frame: One Currenex Itch record, from SOH through ETX
 
 currenex_currenexforex_now_cbp_v10.itch_frame = {}
@@ -2417,7 +2417,7 @@ currenex_currenexforex_now_cbp_v10.itch_frame.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Currenex Itch Udp Packet
 
 currenex_currenexforex_now_cbp_v10.packet = {}

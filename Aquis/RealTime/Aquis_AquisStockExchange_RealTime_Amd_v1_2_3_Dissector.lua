@@ -206,7 +206,7 @@ end
 -- Aquis AquisStockExchange RealTime Amd 1.2.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The price of the bid shares
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.bid_price = {}
@@ -240,7 +240,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.bid_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity: Number of available bid shares
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.bid_quantity = {}
@@ -268,7 +268,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.bid_quantity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency for the security
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.currency = {}
@@ -309,7 +309,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.currency.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The execution price
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.execution_price = {}
@@ -343,7 +343,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.execution_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Indicative auction price
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.indicative_price = {}
@@ -377,7 +377,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.indicative_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN for the security
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.isin = {}
@@ -418,7 +418,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.isin.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Vol: Indicative matched volume
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.match_vol = {}
@@ -446,7 +446,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.match_vol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: number of messages (n) in this packet
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.message_count = {}
@@ -474,7 +474,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.message_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: MIC for the security's market of listing
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.mic = {}
@@ -515,7 +515,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.mic.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.msg_length = {}
@@ -543,7 +543,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.msg_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.msg_type = {}
@@ -591,7 +591,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.msg_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name: Short name
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.name = {}
@@ -632,7 +632,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.name.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price: The price of the offer shares
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.offer_price = {}
@@ -666,7 +666,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.offer_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Quantity: Number of available offer shares
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.offer_quantity = {}
@@ -694,7 +694,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.offer_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Ref: Unique order reference number for the day
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.order_ref = {}
@@ -727,7 +727,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.order_ref.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Price: Previous accepted trade report message (not necessarily the initial trade report
 -- message) execution price
 
@@ -762,7 +762,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Quantity: Previous accepted trade report message (not necessarily the initial trade report
 -- message) number of shares traded
 
@@ -791,7 +791,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Security Id: Previous accepted trade report message (not necessarily the initial trade
 -- report message) numeric identifier of the relevant security
 
@@ -820,7 +820,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_security_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Timestamp: Previous accepted trade report message (not necessarily the initial trade report
 -- message) timestamp of market data event
 
@@ -849,7 +849,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_timestamp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Trade Ref: Previous accepted trade report message (not necessarily the initial trade report
 -- message) reference number
 
@@ -878,7 +878,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_trade_ref.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Trade Type: Previous accepted trade report message (not necessarily the initial trade report
 -- message) code identifying type of trade, see section 3.6.2 for values
 
@@ -907,7 +907,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_trade_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Transact Time: Date and time when the original transaction occurred
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_transact_time = {}
@@ -935,7 +935,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_transact_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the order
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.price = {}
@@ -969,7 +969,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Whether the price is the opening or the closing price
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.price_type = {}
@@ -1002,7 +1002,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.price_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares being added to the book
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.quantity = {}
@@ -1030,7 +1030,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Received Timestamp: System received timestamp
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.received_timestamp = {}
@@ -1058,7 +1058,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.received_timestamp.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares remaining in the book
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.remaining_quantity = {}
@@ -1086,7 +1086,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.remaining_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Numeric identifier of the relevant security
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.security_id = {}
@@ -1114,7 +1114,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.security_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Id: SenderID of the trader
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.sender_id = {}
@@ -1155,7 +1155,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.sender_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.seq_no = {}
@@ -1183,7 +1183,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.seq_no.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.side = {}
@@ -1216,7 +1216,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Price: Price of security
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.statistics_price = {}
@@ -1250,7 +1250,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.statistics_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold: The price threshold at which this tick data applies
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.threshold = {}
@@ -1284,7 +1284,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.threshold.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: The tick size (price increment)
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.tick_size = {}
@@ -1318,7 +1318,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.tick_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Id: Numeric identifier for this tick table or static tick
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.tick_table_id = {}
@@ -1346,7 +1346,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.tick_table_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp of this market data event
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.timestamp = {}
@@ -1374,7 +1374,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Ref: Trade reference number
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_ref = {}
@@ -1402,7 +1402,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_ref.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Code identifying type of trade
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_type = {}
@@ -1437,7 +1437,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity: Number of shares traded
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.traded_quantity = {}
@@ -1465,7 +1465,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.traded_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: Numeric identifier of the market maker quoting
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.trader_id = {}
@@ -1493,7 +1493,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trader_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the security
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.trading_status = {}
@@ -1527,7 +1527,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trading_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Date and time when the transaction occurred
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.transact_time = {}
@@ -1555,7 +1555,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.transact_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Umtf: This field is not applicable to AQSE
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.umtf = {}
@@ -1601,7 +1601,7 @@ end
 -- Dissect Aquis AquisStockExchange RealTime Amd 1.2.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aod Update Message: During the AoD this message is used to publish the indicative price and
 -- indicative matched volume. The first AoD update message signals the start of an auction.
 
@@ -1656,7 +1656,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.aod_update_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Flags: Market status flags
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.market_flags = {}
@@ -1714,7 +1714,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.market_flags.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: The Security Status message is published when the trading status of a
 -- security changes or when there is a change to the status of the market on AQSE to which the
 -- security belongs.
@@ -1770,7 +1770,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.security_status_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message: A series of Security Definition messages are published pre-market to
 -- identify the securities traded on AQSE (those relevant to the particular feed e.g. Euronext
 -- securities).
@@ -1834,7 +1834,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.security_definition_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Data Message: A series of Tick Table Data messages are published pre-market to specify
 -- the dynamic tick tables and static ticks that apply to the securities traded on AQSE.
 
@@ -1889,7 +1889,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.tick_table_data_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Definition Message: A series of Trader Definition messages are published pre-market to
 -- identify the quote originators.
 
@@ -1936,7 +1936,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trader_definition_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Statistics Message: The Security Statistics message is published to disseminate the
 -- opening and closing prices of a security.
 
@@ -1991,7 +1991,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.security_statistics_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Mmt: 4-byte field representing the applicable MMT flags on Trade messages
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.binary_mmt = {}
@@ -2094,7 +2094,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.binary_mmt.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message: If a trade has been declared erroneous by AQSE then a Trade Bust message is
 -- published. This message is only applicable to order generated trades.
 
@@ -2157,7 +2157,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_bust_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Cancel Message: Whenever a previously published trade report is cancelled, a Trade
 -- Report Cancel message is published. Members can cancel trades for up to five business days from
 -- the day on which the trade was reported.
@@ -2241,7 +2241,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_report_cancel_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Modify Message: Whenever a previously published trade report is modified, a Trade
 -- Report Modify message is published. Members can modify trades for up to five business days from
 -- the day on which the trade was reported.
@@ -2321,7 +2321,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_report_modify_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: Whenever a new trade report is submitted to AQSE, a Trade Report message is
 -- published.
 
@@ -2392,7 +2392,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_report_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Whenever an order trades, partially or fully, a Trade message is published.
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_message = {}
@@ -2462,7 +2462,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Message: The Quote Cancel message is published when a quote is removed for a
 -- particular security. The quote may have been cancelled by the trading Member or by the Aquis
 -- support team or the market may have closed.
@@ -2514,7 +2514,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.quote_cancel_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Add Replace Message: The Quote Add/Replace message is published when a quote is available
 -- for a particular security.
 
@@ -2581,7 +2581,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.quote_add_replace_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Message: The Order Modify message is published when a visible order is modified by
 -- the client (change of price and/or quantity). The order reference number remains the same on
 -- order modification. This message is only applicable to continuous trading.
@@ -2641,7 +2641,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.order_modify_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: The Order Cancel message is published when a visible order is removed from
 -- the book. This message is only applicable to continuous trading.
 
@@ -2692,7 +2692,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.order_cancel_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: The Order Add message is published when order quantity is posted to the order
 -- book for a particular security. This message is only applicable to continuous trading.
 
@@ -2755,7 +2755,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.order_add_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: The Heartbeat message carries no data; it is simply a message header with
 -- msgType of 1.
 
@@ -2775,7 +2775,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.heartbeat_message.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.payload = {}
@@ -2811,7 +2811,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Aquis market data message header
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.message_header = {}
@@ -2861,7 +2861,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Aquis Amd Message
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.message = {}
@@ -2927,7 +2927,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Aquis udp packet header
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.packet_header = {}
@@ -2969,7 +2969,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aquis Udp Packet
 
 aquis_aquisstockexchange_realtime_amd_v1_2_3.packet = {}

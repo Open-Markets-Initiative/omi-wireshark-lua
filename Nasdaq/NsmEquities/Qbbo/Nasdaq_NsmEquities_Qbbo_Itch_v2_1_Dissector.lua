@@ -181,7 +181,7 @@ end
 -- Nasdaq NsmEquities Qbbo Itch 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in Nasdaq systems in a
 -- live/production, test, or demo state.
 
@@ -215,7 +215,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.authenticity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: Denotes the best bid price, or the highest price for market buy order(s) in the
 -- execution system.
 
@@ -250,7 +250,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.best_bid_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Denotes the aggregated number of shares available for display within the execution
 -- system at the best bid price.
 
@@ -279,7 +279,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.best_bid_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price: Denotes the Nasdaq exchange's best offer price, or the lowest price for market
 -- sell order(s) in the execution system.
 
@@ -314,7 +314,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.best_offer_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Denotes the aggregated number of shares available for display within the
 -- execution system at the best offer price.
 
@@ -343,7 +343,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.best_offer_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.breached_level = {}
@@ -377,7 +377,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.breached_level.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the issue.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.current_trading_state = {}
@@ -412,7 +412,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.current_trading_state.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product (ETP).
 
 nasdaq_nsmequities_qbbo_itch_v2_1.etp_flag = {}
@@ -450,7 +450,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.etp_flag.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.etp_leverage_factor = {}
@@ -478,7 +478,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.etp_leverage_factor.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the type of event for which the message is being generated.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.event_code = {}
@@ -515,7 +515,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For Nasdaq-listed issues, this field indicates when a firm is not in
 -- compliance with Nasdaq continued listing requirements.
 
@@ -578,7 +578,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.financial_status_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Flag: Indicates the type of price improvement available
 
 nasdaq_nsmequities_qbbo_itch_v2_1.interest_flag = {}
@@ -613,7 +613,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.interest_flag.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.inverse_indicator = {}
@@ -646,7 +646,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.inverse_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.ipo_flag = {}
@@ -687,7 +687,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.ipo_flag.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Price: Denotes the IPO price to be used for intraday net change calculations.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.ipo_price = {}
@@ -721,7 +721,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.ipo_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Qualifier: Denotes the IPO release qualifier
 
 nasdaq_nsmequities_qbbo_itch_v2_1.ipo_quotation_release_qualifier = {}
@@ -754,7 +754,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.ipo_quotation_release_qualifier.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Time: Denotes the IPO release time, in seconds since midnight, for
 -- quotation to the nearest second.
 
@@ -783,7 +783,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.ipo_quotation_release_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq. See
 -- Appendix for allowable values.
 
@@ -831,7 +831,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.issue_classification.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq. See
 -- Appendix for allowable values.
 
@@ -918,7 +918,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.issue_sub_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.level_1 = {}
@@ -952,7 +952,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.level_1.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.level_2 = {}
@@ -986,7 +986,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.level_2.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.level_3 = {}
@@ -1020,7 +1020,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.level_3.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -1059,7 +1059,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.luld_reference_price_tier.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue
 
 nasdaq_nsmequities_qbbo_itch_v2_1.market_category = {}
@@ -1118,7 +1118,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.market_category.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Identifies the applicable Nasdaq market center
 
 nasdaq_nsmequities_qbbo_itch_v2_1.market_code = {}
@@ -1152,7 +1152,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.market_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nsmequities_qbbo_itch_v2_1.message_count = {}
@@ -1180,7 +1180,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.message_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nsmequities_qbbo_itch_v2_1.message_length = {}
@@ -1208,7 +1208,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_qbbo_itch_v2_1.message_type = {}
@@ -1249,7 +1249,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Denotes the operational halt action
 
 nasdaq_nsmequities_qbbo_itch_v2_1.operational_halt_action = {}
@@ -1282,7 +1282,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.operational_halt_action.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reflects the Market Ops or MarketWatch code for the trading state change.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.reason = {}
@@ -1307,7 +1307,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.reason.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -1342,7 +1342,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.reg_sho_action.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the number of shares that represent a round lot for the issue
 
 nasdaq_nsmequities_qbbo_itch_v2_1.round_lot_size = {}
@@ -1370,7 +1370,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.round_lot_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue
 
 nasdaq_nsmequities_qbbo_itch_v2_1.round_lots_only = {}
@@ -1403,7 +1403,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.round_lots_only.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Class: Indicates the primary listing market for the issue.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.security_class = {}
@@ -1441,7 +1441,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.security_class.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nsmequities_qbbo_itch_v2_1.sequence_number = {}
@@ -1469,7 +1469,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nsmequities_qbbo_itch_v2_1.session = {}
@@ -1510,7 +1510,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.session.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -1549,7 +1549,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.short_sale_threshold_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the execution system.
 
 nasdaq_nsmequities_qbbo_itch_v2_1.stock = {}
@@ -1574,7 +1574,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.stock.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp
 
 nasdaq_nsmequities_qbbo_itch_v2_1.time_stamp = {}
@@ -1633,7 +1633,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.time_stamp.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking: Nasdaq internal tracking number
 
 nasdaq_nsmequities_qbbo_itch_v2_1.tracking = {}
@@ -1661,7 +1661,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.tracking.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq internal tracking number
 
 nasdaq_nsmequities_qbbo_itch_v2_1.tracking_number = {}
@@ -1694,7 +1694,7 @@ end
 -- Dissect Nasdaq NsmEquities Qbbo Itch 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quoting Period Update Message: Indicates the anticipated IPO quotation release time of a
 -- security.
 
@@ -1757,7 +1757,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.ipo_quoting_period_update_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Improvement Message: Indicates a retail interest indication of the Bid, Ask or both the Bid
 -- and Ask for Nasdaq-listed securities.
 
@@ -1812,7 +1812,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.price_improvement_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Quotation Message: BBO products will broadcast a real-time update every time that the
 -- exchange's best bid and offer quote is updated during the trading day.
 
@@ -1883,7 +1883,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.bbo_quotation_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: The Exchange uses this message to indicate the current Operational
 -- Status of a security to the trading community.
 
@@ -1942,7 +1942,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.operational_halt_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Breach Message: Informs data recipients when a MWCB has breached one of the established
 -- levels
 
@@ -1993,7 +1993,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.mwcb_breach_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -2052,7 +2052,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.mwcb_decline_level_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Restriction Message: Nasdaq introduced the Reg SHO Short Sale Price Test Restricted
 -- Indicator message format.
 
@@ -2107,7 +2107,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.reg_sho_restriction_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Nasdaq uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -2170,7 +2170,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.stock_trading_action_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Nasdaq disseminates stock directory
 -- messages for all active symbols in its market center system.
 
@@ -2273,7 +2273,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.stock_directory_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The System Event message is used to signal key market or data feed control
 -- events.
 
@@ -2324,7 +2324,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.system_event_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nsmequities_qbbo_itch_v2_1.payload = {}
@@ -2353,7 +2353,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nsmequities_qbbo_itch_v2_1.message_header = {}
@@ -2399,7 +2399,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nsmequities_qbbo_itch_v2_1.message = {}
@@ -2469,7 +2469,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nsmequities_qbbo_itch_v2_1.end_of_session = {}
@@ -2488,7 +2488,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nsmequities_qbbo_itch_v2_1.heartbeat = {}
@@ -2507,7 +2507,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nsmequities_qbbo_itch_v2_1.messages = {}
@@ -2539,7 +2539,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nsmequities_qbbo_itch_v2_1.packet_header = {}
@@ -2592,7 +2592,7 @@ nasdaq_nsmequities_qbbo_itch_v2_1.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nsmequities_qbbo_itch_v2_1.packet = {}

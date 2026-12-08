@@ -234,7 +234,7 @@ local tree = {
 -- Coinbase Deribit MarketDataApi Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Instrument Count
 
 coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count = {}
@@ -262,7 +262,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num
 
 coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num = {}
@@ -290,7 +290,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 coinbase_deribit_marketdataapi_sbe_v1_0.block_length = {}
@@ -318,7 +318,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Rfq Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id = {}
@@ -351,7 +351,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Trade Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id = {}
@@ -379,7 +379,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Channel identifier for the product / instrument set
 
 coinbase_deribit_marketdataapi_sbe_v1_0.channel_id = {}
@@ -407,7 +407,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Funding
 
 coinbase_deribit_marketdataapi_sbe_v1_0.current_funding = {}
@@ -435,7 +435,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deepest Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price = {}
@@ -469,7 +469,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price = {}
@@ -513,7 +513,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Details
 
 coinbase_deribit_marketdataapi_sbe_v1_0.details = {}
@@ -554,7 +554,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.details.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Delivery Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price = {}
@@ -598,7 +598,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Timestamp
 
 coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp = {}
@@ -633,7 +633,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Time
 
 coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time = {}
@@ -668,7 +668,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_price = {}
@@ -702,7 +702,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Qty Mantissa
 
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa = {}
@@ -730,7 +730,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Funding 8h
 
 coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h = {}
@@ -758,7 +758,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Volatility
 
 coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility = {}
@@ -786,7 +786,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Increment Seq Num
 
 coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num = {}
@@ -814,7 +814,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Seq Num
 
 coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num = {}
@@ -842,7 +842,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Timestamp
 
 coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp = {}
@@ -870,7 +870,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.index_id = {}
@@ -898,7 +898,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.index_price = {}
@@ -932,7 +932,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id = {}
@@ -960,7 +960,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Large Tick Size
 
 coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size = {}
@@ -994,7 +994,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id = {}
@@ -1022,7 +1022,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maker Order Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id = {}
@@ -1055,7 +1055,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mark Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.mark_price = {}
@@ -1089,7 +1089,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.match_id = {}
@@ -1117,7 +1117,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.match_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Buy Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price = {}
@@ -1151,7 +1151,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Count of messages contained within the packet
 
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count = {}
@@ -1179,7 +1179,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count Short: messageCount
 
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short = {}
@@ -1207,7 +1207,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message including this header
 
 coinbase_deribit_marketdataapi_sbe_v1_0.message_length = {}
@@ -1235,7 +1235,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Order Quantity
 
 coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity = {}
@@ -1263,7 +1263,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Sell Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price = {}
@@ -1297,7 +1297,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name
 
 coinbase_deribit_marketdataapi_sbe_v1_0.name = {}
@@ -1338,7 +1338,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.name.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group = {}
@@ -1366,7 +1366,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs
 
 coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs = {}
@@ -1394,7 +1394,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest
 
 coinbase_deribit_marketdataapi_sbe_v1_0.open_interest = {}
@@ -1422,7 +1422,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.order_id = {}
@@ -1450,7 +1450,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.order_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding: Alignment padding out to the message length
 
 coinbase_deribit_marketdataapi_sbe_v1_0.padding = {}
@@ -1471,7 +1471,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.padding.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 2
 
 coinbase_deribit_marketdataapi_sbe_v1_0.padding_2 = {}
@@ -1499,7 +1499,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.price = {}
@@ -1533,7 +1533,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Asset
 
 coinbase_deribit_marketdataapi_sbe_v1_0.price_asset = {}
@@ -1574,7 +1574,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.price_asset.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Asset
 
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_asset = {}
@@ -1615,7 +1615,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.quantity_asset.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Exponent
 
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent = {}
@@ -1643,7 +1643,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Mantissa
 
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa = {}
@@ -1671,7 +1671,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ratio
 
 coinbase_deribit_marketdataapi_sbe_v1_0.ratio = {}
@@ -1699,7 +1699,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.ratio.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason
 
 coinbase_deribit_marketdataapi_sbe_v1_0.reason = {}
@@ -1734,7 +1734,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retry Delay Nanos
 
 coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos = {}
@@ -1762,7 +1762,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Version
 
 coinbase_deribit_marketdataapi_sbe_v1_0.schema_version = {}
@@ -1790,7 +1790,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: UTC timestamp of when the packet was sent, nanoseconds since Unix epoch (January
 -- 1st, 1970, 00:00:00 GMT)
 
@@ -1819,7 +1819,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.sending_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 coinbase_deribit_marketdataapi_sbe_v1_0.seq_num = {}
@@ -1847,7 +1847,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price = {}
@@ -1891,7 +1891,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sort Order Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id = {}
@@ -1919,7 +1919,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status
 
 coinbase_deribit_marketdataapi_sbe_v1_0.status = {}
@@ -1956,7 +1956,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.strike_price = {}
@@ -2000,7 +2000,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Taker Order Id
 
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id = {}
@@ -2028,7 +2028,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.template_id = {}
@@ -2079,7 +2079,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.template_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Price
 
 coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price = {}
@@ -2113,7 +2113,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size
 
 coinbase_deribit_marketdataapi_sbe_v1_0.tick_size = {}
@@ -2147,7 +2147,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 coinbase_deribit_marketdataapi_sbe_v1_0.timestamp = {}
@@ -2175,7 +2175,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.timestamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Filled Mantissa
 
 coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa = {}
@@ -2203,7 +2203,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Count
 
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_count = {}
@@ -2231,7 +2231,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 coinbase_deribit_marketdataapi_sbe_v1_0.trading_status = {}
@@ -2268,7 +2268,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: UTC timestamp of when the transaction occurred, nanoseconds since Unix epoch
 -- (January 1st, 1970, 00:00:00 GMT)
 
@@ -2304,7 +2304,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.transact_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type
 
 coinbase_deribit_marketdataapi_sbe_v1_0.type = {}
@@ -2341,7 +2341,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying
 
 coinbase_deribit_marketdataapi_sbe_v1_0.underlying = {}
@@ -2387,7 +2387,7 @@ end
 -- Dissect Coinbase Deribit MarketDataApi Sbe 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Reject Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_reject_message = {}
@@ -2437,7 +2437,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_reject_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Request Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_request_message = {}
@@ -2483,7 +2483,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.retransmit_request_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Cycle Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.end_of_cycle_message = {}
@@ -2525,7 +2525,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.end_of_cycle_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Trailer Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_trailer_message = {}
@@ -2575,7 +2575,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_trailer_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Header Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_header_message = {}
@@ -2625,7 +2625,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.snapshot_header_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Taker Flags: TradeFlags bit set
 
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags = {}
@@ -2687,7 +2687,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Trade Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_message = {}
@@ -2789,7 +2789,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maker Flags: TradeFlags bit set
 
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags = {}
@@ -2851,7 +2851,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_message = {}
@@ -2913,7 +2913,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trade_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Summary Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_summary_message = {}
@@ -2983,7 +2983,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trade_summary_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Delete Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.ask_delete_message = {}
@@ -3029,7 +3029,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.ask_delete_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Delete Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.bid_delete_message = {}
@@ -3075,7 +3075,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.bid_delete_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Qty Reduced Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.ask_qty_reduced_message = {}
@@ -3125,7 +3125,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.ask_qty_reduced_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Qty Reduced Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.bid_qty_reduced_message = {}
@@ -3175,7 +3175,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.bid_qty_reduced_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Put Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.ask_put_message = {}
@@ -3233,7 +3233,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.ask_put_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Put Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.bid_put_message = {}
@@ -3291,7 +3291,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.bid_put_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Update Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_status_update_message = {}
@@ -3337,7 +3337,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_status_update_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Ref Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_ref_message = {}
@@ -3403,7 +3403,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_ref_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_info_message = {}
@@ -3457,7 +3457,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_info_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Info Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.index_info_message = {}
@@ -3503,7 +3503,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_info_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Definition Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.index_definition_message = {}
@@ -3549,7 +3549,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_definition_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Message Legs Group: legs
 
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group = {}
@@ -3601,7 +3601,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding
 
 coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding = {}
@@ -3647,7 +3647,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.group_size_encoding.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Message Legs Groups: legs Block
 
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_groups = {}
@@ -3706,7 +3706,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_legs_group
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Message Large Tick Sizes Group: largeTickSizes
 
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_group = {}
@@ -3758,7 +3758,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Message Large Tick Sizes Groups: largeTickSizes Block
 
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick_sizes_groups = {}
@@ -3817,7 +3817,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message_large_tick
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: InstrumentFlags bit set
 
 coinbase_deribit_marketdataapi_sbe_v1_0.flags = {}
@@ -3879,7 +3879,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.flags.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Message
 
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message = {}
@@ -4001,7 +4001,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_definition_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 coinbase_deribit_marketdataapi_sbe_v1_0.payload = {}
@@ -4040,7 +4040,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Flags: Uint16 bit set carrying transaction boundary indicators
 
 coinbase_deribit_marketdataapi_sbe_v1_0.message_flags = {}
@@ -4095,7 +4095,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Message Header: Coinbase Deribit Market Data per-message header
 
 coinbase_deribit_marketdataapi_sbe_v1_0.md_message_header = {}
@@ -4153,7 +4153,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.md_message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Message: Coinbase Deribit Market Data per-message wrapper — Md Message Header plus payload
 
 coinbase_deribit_marketdataapi_sbe_v1_0.md_message = {}
@@ -4231,7 +4231,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.md_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Empty Packet: A packet header with no messages behind it, message count zero
 
 coinbase_deribit_marketdataapi_sbe_v1_0.empty_packet = {}
@@ -4250,7 +4250,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.empty_packet.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Messages: Branch
 
 coinbase_deribit_marketdataapi_sbe_v1_0.md_messages = {}
@@ -4278,7 +4278,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.md_messages.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Uint16 bit set carrying the packet type (INCREMENTAL_UPDATE / SNAPSHOT / RETRANSMIT)
 
 coinbase_deribit_marketdataapi_sbe_v1_0.packet_type = {}
@@ -4340,7 +4340,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Coinbase Deribit Market Data packet header — 24 bytes, common to all multicast
 -- channels
 
@@ -4399,7 +4399,7 @@ coinbase_deribit_marketdataapi_sbe_v1_0.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Coinbase Deribit Market Data Udp Packet
 
 coinbase_deribit_marketdataapi_sbe_v1_0.packet = {}

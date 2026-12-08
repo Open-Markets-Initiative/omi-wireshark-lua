@@ -266,7 +266,7 @@ end
 -- Siac Opra Output Obi 4.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Type
 
 siac_opra_output_obi_v4_0.administrative_message_type = {}
@@ -298,7 +298,7 @@ siac_opra_output_obi_v4_0.administrative_message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Indicator: Indicates the effect the new quote has on the Best Bid and/or the Best Offer.
 
 siac_opra_output_obi_v4_0.bbo_indicator = {}
@@ -378,7 +378,7 @@ siac_opra_output_obi_v4_0.bbo_indicator.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Denominator Code: The Bed Bid Denominator Code field indicates the position of the
 -- floating decimal point within the Best Bid Price field.
 
@@ -419,7 +419,7 @@ siac_opra_output_obi_v4_0.best_bid_denominator_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Participant Id: Identifies the participant that entered the Best Bid.
 
 siac_opra_output_obi_v4_0.best_bid_participant_id = {}
@@ -467,7 +467,7 @@ siac_opra_output_obi_v4_0.best_bid_participant_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: Represents the best price at which a buyer is willing to buy an option.
 
 siac_opra_output_obi_v4_0.best_bid_price = {}
@@ -495,7 +495,7 @@ siac_opra_output_obi_v4_0.best_bid_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: The Best Bid Size identifies the number of contracts being bought for an option at
 -- the Best Bid price.
 
@@ -524,7 +524,7 @@ siac_opra_output_obi_v4_0.best_bid_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Denominator Code: The Bed OFFER Denominator Code field indicates the position of the
 -- floating decimal point within the Best Offer Price field.
 
@@ -565,7 +565,7 @@ siac_opra_output_obi_v4_0.best_offer_denominator_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Participant Id: Identifies the participant that entered the Best Bid.
 
 siac_opra_output_obi_v4_0.best_offer_participant_id = {}
@@ -613,7 +613,7 @@ siac_opra_output_obi_v4_0.best_offer_participant_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price: Represents the best price at which a seller is offering to sell an option.
 
 siac_opra_output_obi_v4_0.best_offer_price = {}
@@ -641,7 +641,7 @@ siac_opra_output_obi_v4_0.best_offer_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: The Best Offer Size identifies the number of contracts being bought for an
 -- option at the Best Offer price.
 
@@ -670,7 +670,7 @@ siac_opra_output_obi_v4_0.best_offer_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Index Value: The Bid Index Value represents the value of the index’s calculation formula
 -- using the current bid values of the component securities.
 
@@ -699,7 +699,7 @@ siac_opra_output_obi_v4_0.bid_index_value.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Represents the price at which a buyer is willing to buy an option.
 
 siac_opra_output_obi_v4_0.bid_price = {}
@@ -727,7 +727,7 @@ siac_opra_output_obi_v4_0.bid_price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Represents the price at which a buyer is willing to buy an option.
 
 siac_opra_output_obi_v4_0.bid_price_short = {}
@@ -761,7 +761,7 @@ siac_opra_output_obi_v4_0.bid_price_short.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: The Bid Size identifies the number of contracts being bought for an option at the Bid
 -- Price.
 
@@ -790,7 +790,7 @@ siac_opra_output_obi_v4_0.bid_size.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: The Bid Size identifies the number of contracts being bought for an option at the
 -- Bid Price.
 
@@ -819,7 +819,7 @@ siac_opra_output_obi_v4_0.bid_size_short.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Checksum: Lower 16 bits of the 32 bit sum of all bytes in the block, excluding the Block
 -- Checksum field
 
@@ -865,7 +865,7 @@ siac_opra_output_obi_v4_0.block_checksum.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Pad Byte
 
 siac_opra_output_obi_v4_0.block_pad_byte = {}
@@ -893,7 +893,7 @@ siac_opra_output_obi_v4_0.block_pad_byte.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Sequence Number: Packet Sequence Number
 
 siac_opra_output_obi_v4_0.block_sequence_number = {}
@@ -921,7 +921,7 @@ siac_opra_output_obi_v4_0.block_sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Size: Size in bytes of entire transmission block
 
 siac_opra_output_obi_v4_0.block_size = {}
@@ -949,7 +949,7 @@ siac_opra_output_obi_v4_0.block_size.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Type
 
 siac_opra_output_obi_v4_0.control_message_type = {}
@@ -995,7 +995,7 @@ siac_opra_output_obi_v4_0.control_message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Feed Indicator: Value is ‘O’ for OPRA
 
 siac_opra_output_obi_v4_0.data_feed_indicator = {}
@@ -1027,7 +1027,7 @@ siac_opra_output_obi_v4_0.data_feed_indicator.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Denominator Code: The Bid Size identifies the number of contracts being bought for an option at
 -- the Bid Price.
 
@@ -1056,7 +1056,7 @@ siac_opra_output_obi_v4_0.denominator_code.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity And Index End Of Day Summary Message Type
 
 siac_opra_output_obi_v4_0.equity_and_index_end_of_day_summary_message_type = {}
@@ -1088,7 +1088,7 @@ siac_opra_output_obi_v4_0.equity_and_index_end_of_day_summary_message_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity And Index Last Sale Message Type
 
 siac_opra_output_obi_v4_0.equity_and_index_last_sale_message_type = {}
@@ -1243,7 +1243,7 @@ siac_opra_output_obi_v4_0.equity_and_index_last_sale_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Contains Hex 0x01 to 0x1F (decimal 1 to 31), indicating the day of the month the
 -- series expires.
 
@@ -1272,7 +1272,7 @@ siac_opra_output_obi_v4_0.expiration_day.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Indicates the expiration month and identifies the option as a Call or a Put.
 
 siac_opra_output_obi_v4_0.expiration_month = {}
@@ -1327,7 +1327,7 @@ siac_opra_output_obi_v4_0.expiration_month.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Contains Hex 0x00 to 0x63 (decimal 0 to 99). Represents the year, starting with
 -- year 2000.
 
@@ -1356,7 +1356,7 @@ siac_opra_output_obi_v4_0.expiration_year.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Represents the highest price paid for an option during the trading day.
 
 siac_opra_output_obi_v4_0.high_price = {}
@@ -1384,7 +1384,7 @@ siac_opra_output_obi_v4_0.high_price.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value: Contains the index value using last sale values of index components.
 
 siac_opra_output_obi_v4_0.index_value = {}
@@ -1412,7 +1412,7 @@ siac_opra_output_obi_v4_0.index_value.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Denominator Code: Contains the index value using last sale values of index
 -- components.
 
@@ -1452,7 +1452,7 @@ siac_opra_output_obi_v4_0.index_value_denominator_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Represents the last price paid for an option during the trading day.
 
 siac_opra_output_obi_v4_0.last_price = {}
@@ -1480,7 +1480,7 @@ siac_opra_output_obi_v4_0.last_price.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Equity And Index Quote Message Type
 
 siac_opra_output_obi_v4_0.long_equity_and_index_quote_message_type = {}
@@ -1542,7 +1542,7 @@ siac_opra_output_obi_v4_0.long_equity_and_index_quote_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Represents the lowest price paid for an option during the trading day.
 
 siac_opra_output_obi_v4_0.low_price = {}
@@ -1570,7 +1570,7 @@ siac_opra_output_obi_v4_0.low_price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category: Message identifier
 
 siac_opra_output_obi_v4_0.message_category = {}
@@ -1609,7 +1609,7 @@ siac_opra_output_obi_v4_0.message_category.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Represents the Message Data field.
 
 siac_opra_output_obi_v4_0.message_data = {}
@@ -1630,7 +1630,7 @@ siac_opra_output_obi_v4_0.message_data.dissect = function(buffer, offset, packet
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data Length: Represents the length of the Message Data field
 
 siac_opra_output_obi_v4_0.message_data_length = {}
@@ -1658,7 +1658,7 @@ siac_opra_output_obi_v4_0.message_data_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Indicator: Message identifier
 
 siac_opra_output_obi_v4_0.message_indicator = {}
@@ -1686,7 +1686,7 @@ siac_opra_output_obi_v4_0.message_indicator.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages In Block: The number of messages contained in the block data of the transmission block.
 
 siac_opra_output_obi_v4_0.messages_in_block = {}
@@ -1714,7 +1714,7 @@ siac_opra_output_obi_v4_0.messages_in_block.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: the nanosecond portion of the time currently rounded to the nearest microsecond
 
 siac_opra_output_obi_v4_0.nanoseconds = {}
@@ -1742,7 +1742,7 @@ siac_opra_output_obi_v4_0.nanoseconds.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change: Represents the change in the price of an option from the closing price of one day to
 -- the closing price on the next day on which the option is traded.
 
@@ -1771,7 +1771,7 @@ siac_opra_output_obi_v4_0.net_change.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Index Value: The Offer Index Value represents the value of the index’s calculation formula
 -- using the current Offer values of the component securities.
 
@@ -1800,7 +1800,7 @@ siac_opra_output_obi_v4_0.offer_index_value.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price: Represents the price at which a seller is offering to sell an option.
 
 siac_opra_output_obi_v4_0.offer_price = {}
@@ -1828,7 +1828,7 @@ siac_opra_output_obi_v4_0.offer_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Short: Represents the price at which a seller is offering to sell an option.
 
 siac_opra_output_obi_v4_0.offer_price_short = {}
@@ -1862,7 +1862,7 @@ siac_opra_output_obi_v4_0.offer_price_short.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size: The Offer Size identifies the number of contracts for sale for an option at the Offer
 -- Price.
 
@@ -1891,7 +1891,7 @@ siac_opra_output_obi_v4_0.offer_size.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Short: The Offer Size identifies the number of contracts for sale for an option at the
 -- Offer Price.
 
@@ -1920,7 +1920,7 @@ siac_opra_output_obi_v4_0.offer_size_short.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message Type
 
 siac_opra_output_obi_v4_0.open_interest_message_type = {}
@@ -1952,7 +1952,7 @@ siac_opra_output_obi_v4_0.open_interest_message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Volume: Represents the total number of outstanding option contracts that have not
 -- been exercised and have not yet reached expiration.
 
@@ -1981,7 +1981,7 @@ siac_opra_output_obi_v4_0.open_interest_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: Represents the first price paid for an option during the trading day.
 
 siac_opra_output_obi_v4_0.open_price = {}
@@ -2009,7 +2009,7 @@ siac_opra_output_obi_v4_0.open_price.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: ASCII character that identifies the Participant or Processor that initiated the
 -- message.
 
@@ -2058,7 +2058,7 @@ siac_opra_output_obi_v4_0.participant_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Premium Price: Represents the price of an option contract, determined in the competitive
 -- marketplace, which the buyer of the option pays to the option writer for the rights conveyed by
 -- the option contract.
@@ -2088,7 +2088,7 @@ siac_opra_output_obi_v4_0.premium_price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Premium Price Denominator Code: Represents the first price paid for an option during the trading
 -- day.
 
@@ -2128,7 +2128,7 @@ siac_opra_output_obi_v4_0.premium_price_denominator_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Represents the price at which a buyer is willing to buy an option.
 
 siac_opra_output_obi_v4_0.price = {}
@@ -2156,7 +2156,7 @@ siac_opra_output_obi_v4_0.price.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: One reserved byte
 
 siac_opra_output_obi_v4_0.reserved_1 = {}
@@ -2184,7 +2184,7 @@ siac_opra_output_obi_v4_0.reserved_1.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Four reserved bytes
 
 siac_opra_output_obi_v4_0.reserved_4 = {}
@@ -2212,7 +2212,7 @@ siac_opra_output_obi_v4_0.reserved_4.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Indicator: Contains either a space; not a retransmitted message or V; indicating a
 -- retransmission of the block.
 
@@ -2248,7 +2248,7 @@ siac_opra_output_obi_v4_0.retransmission_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Contains the number seconds from epoch 1/1/1970, 00:00:00 UTC
 
 siac_opra_output_obi_v4_0.seconds = {}
@@ -2276,7 +2276,7 @@ siac_opra_output_obi_v4_0.seconds.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Identifies the unique symbol assigned to the underlying security.
 
 siac_opra_output_obi_v4_0.security_symbol = {}
@@ -2301,7 +2301,7 @@ siac_opra_output_obi_v4_0.security_symbol.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol Short: Identifies the unique symbol assigned to the underlying security.
 
 siac_opra_output_obi_v4_0.security_symbol_short = {}
@@ -2326,7 +2326,7 @@ siac_opra_output_obi_v4_0.security_symbol_short.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Indicator: 0x00 for regular trading session
 
 siac_opra_output_obi_v4_0.session_indicator = {}
@@ -2361,7 +2361,7 @@ siac_opra_output_obi_v4_0.session_indicator.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Equity And Index Quote Message Type
 
 siac_opra_output_obi_v4_0.short_equity_and_index_quote_message_type = {}
@@ -2423,7 +2423,7 @@ siac_opra_output_obi_v4_0.short_equity_and_index_quote_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Identifies the number of contracts being bought for an option at the Price.
 
 siac_opra_output_obi_v4_0.size = {}
@@ -2451,7 +2451,7 @@ siac_opra_output_obi_v4_0.size.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Represents the stated price per share for which the underlying security may be
 -- purchased (in the case of a call) or sold (in the case of a put) by the option holder upon
 -- exercise of the option contract.
@@ -2481,7 +2481,7 @@ siac_opra_output_obi_v4_0.strike_price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Denominator Code: The Strike Price Denominator Code field indicates the position of
 -- the floating decimal point within the Strike Price field.
 
@@ -2519,7 +2519,7 @@ siac_opra_output_obi_v4_0.strike_price_denominator_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Short: Represents the stated price per share for which the underlying security may
 -- be purchased (in the case of a call) or sold (in the case of a put) by the option holder upon
 -- exercise of the option contract.
@@ -2555,7 +2555,7 @@ siac_opra_output_obi_v4_0.strike_price_short.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Identifier: FOR FUTURE USE. Filled with Hex 0x00.
 
 siac_opra_output_obi_v4_0.trade_identifier = {}
@@ -2583,7 +2583,7 @@ siac_opra_output_obi_v4_0.trade_identifier.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Id: Reserved for Internal Use only
 
 siac_opra_output_obi_v4_0.transaction_id = {}
@@ -2611,7 +2611,7 @@ siac_opra_output_obi_v4_0.transaction_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Price: Represents the price of the underlying security.
 
 siac_opra_output_obi_v4_0.underlying_price = {}
@@ -2639,7 +2639,7 @@ siac_opra_output_obi_v4_0.underlying_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Price Denominator Code: The Underlying Price Denominator Code field indicates the
 -- position of the floating decimal point within the Underlying Price field.
 
@@ -2680,7 +2680,7 @@ siac_opra_output_obi_v4_0.underlying_price_denominator_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Value Message Type
 
 siac_opra_output_obi_v4_0.underlying_value_message_type = {}
@@ -2715,7 +2715,7 @@ siac_opra_output_obi_v4_0.underlying_value_message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Designates the OPRA binary version
 
 siac_opra_output_obi_v4_0.version = {}
@@ -2747,7 +2747,7 @@ siac_opra_output_obi_v4_0.version.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Represents the total number of contracts traded for an option in one trade, or the total
 -- number of contracts traded for an option for the entire trading day.
 
@@ -2776,7 +2776,7 @@ siac_opra_output_obi_v4_0.volume.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Bid Price
 
 siac_opra_output_obi_v4_0.scaled_best_bid_price = {}
@@ -2842,7 +2842,7 @@ siac_opra_output_obi_v4_0.scaled_best_bid_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Offer Price
 
 siac_opra_output_obi_v4_0.scaled_best_offer_price = {}
@@ -2908,7 +2908,7 @@ siac_opra_output_obi_v4_0.scaled_best_offer_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Bid Index Value
 
 siac_opra_output_obi_v4_0.scaled_bid_index_value = {}
@@ -2971,7 +2971,7 @@ siac_opra_output_obi_v4_0.scaled_bid_index_value.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Bid Price
 
 siac_opra_output_obi_v4_0.scaled_bid_price = {}
@@ -3034,7 +3034,7 @@ siac_opra_output_obi_v4_0.scaled_bid_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled High Price
 
 siac_opra_output_obi_v4_0.scaled_high_price = {}
@@ -3097,7 +3097,7 @@ siac_opra_output_obi_v4_0.scaled_high_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Index Value
 
 siac_opra_output_obi_v4_0.scaled_index_value = {}
@@ -3160,7 +3160,7 @@ siac_opra_output_obi_v4_0.scaled_index_value.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Last Price
 
 siac_opra_output_obi_v4_0.scaled_last_price = {}
@@ -3223,7 +3223,7 @@ siac_opra_output_obi_v4_0.scaled_last_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Low Price
 
 siac_opra_output_obi_v4_0.scaled_low_price = {}
@@ -3286,7 +3286,7 @@ siac_opra_output_obi_v4_0.scaled_low_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Net Change
 
 siac_opra_output_obi_v4_0.scaled_net_change = {}
@@ -3349,7 +3349,7 @@ siac_opra_output_obi_v4_0.scaled_net_change.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Offer Index Value
 
 siac_opra_output_obi_v4_0.scaled_offer_index_value = {}
@@ -3412,7 +3412,7 @@ siac_opra_output_obi_v4_0.scaled_offer_index_value.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Offer Price
 
 siac_opra_output_obi_v4_0.scaled_offer_price = {}
@@ -3475,7 +3475,7 @@ siac_opra_output_obi_v4_0.scaled_offer_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Open Price
 
 siac_opra_output_obi_v4_0.scaled_open_price = {}
@@ -3538,7 +3538,7 @@ siac_opra_output_obi_v4_0.scaled_open_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Premium Price
 
 siac_opra_output_obi_v4_0.scaled_premium_price = {}
@@ -3601,7 +3601,7 @@ siac_opra_output_obi_v4_0.scaled_premium_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price
 
 siac_opra_output_obi_v4_0.scaled_strike_price = {}
@@ -3658,7 +3658,7 @@ siac_opra_output_obi_v4_0.scaled_strike_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Underlying Price
 
 siac_opra_output_obi_v4_0.scaled_underlying_price = {}
@@ -3729,7 +3729,7 @@ end
 -- Dissect Siac Opra Output Obi 4.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Value Bid And Offer Message
 
 siac_opra_output_obi_v4_0.underlying_value_bid_and_offer_message = {}
@@ -3799,7 +3799,7 @@ siac_opra_output_obi_v4_0.underlying_value_bid_and_offer_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Value Last Sale Message
 
 siac_opra_output_obi_v4_0.underlying_value_last_sale_message = {}
@@ -3873,7 +3873,7 @@ siac_opra_output_obi_v4_0.underlying_value_last_sale_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Value Message Payload: Branch
 
 siac_opra_output_obi_v4_0.underlying_value_message_payload = {}
@@ -3894,7 +3894,7 @@ siac_opra_output_obi_v4_0.underlying_value_message_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Value Category: Underlying Value Message
 
 siac_opra_output_obi_v4_0.underlying_value_category = {}
@@ -3949,7 +3949,7 @@ siac_opra_output_obi_v4_0.underlying_value_category.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message
 
 siac_opra_output_obi_v4_0.control_message = {}
@@ -4012,7 +4012,7 @@ siac_opra_output_obi_v4_0.control_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Payload: Branch
 
 siac_opra_output_obi_v4_0.control_message_payload = {}
@@ -4027,7 +4027,7 @@ siac_opra_output_obi_v4_0.control_message_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Category: Control Message
 
 siac_opra_output_obi_v4_0.control_category = {}
@@ -4082,7 +4082,7 @@ siac_opra_output_obi_v4_0.control_category.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message
 
 siac_opra_output_obi_v4_0.administrative_message = {}
@@ -4145,7 +4145,7 @@ siac_opra_output_obi_v4_0.administrative_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Payload: Branch
 
 siac_opra_output_obi_v4_0.administrative_message_payload = {}
@@ -4165,7 +4165,7 @@ siac_opra_output_obi_v4_0.administrative_message_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Category: Administrative Message
 
 siac_opra_output_obi_v4_0.administrative_category = {}
@@ -4220,7 +4220,7 @@ siac_opra_output_obi_v4_0.administrative_category.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Appendage
 
 siac_opra_output_obi_v4_0.best_offer_appendage = {}
@@ -4274,7 +4274,7 @@ siac_opra_output_obi_v4_0.best_offer_appendage.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Appendage
 
 siac_opra_output_obi_v4_0.best_bid_appendage = {}
@@ -4328,7 +4328,7 @@ siac_opra_output_obi_v4_0.best_bid_appendage.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Block
 
 siac_opra_output_obi_v4_0.expiration_block = {}
@@ -4378,7 +4378,7 @@ siac_opra_output_obi_v4_0.expiration_block.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Equity And Index Quote Message: New quote does not affect the Best Bid or Best Offer. No
 -- appendage is required.
 
@@ -4498,7 +4498,7 @@ siac_opra_output_obi_v4_0.short_equity_and_index_quote_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Equity And Index Quote Message Payload: Branch
 
 siac_opra_output_obi_v4_0.short_equity_and_index_quote_message_payload = {}
@@ -4513,7 +4513,7 @@ siac_opra_output_obi_v4_0.short_equity_and_index_quote_message_payload.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Equity And Index Quote Category: Short Equity And Index Quote Message
 
 siac_opra_output_obi_v4_0.short_equity_and_index_quote_category = {}
@@ -4568,7 +4568,7 @@ siac_opra_output_obi_v4_0.short_equity_and_index_quote_category.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid And Offer Appendage
 
 siac_opra_output_obi_v4_0.best_bid_and_offer_appendage = {}
@@ -4638,7 +4638,7 @@ siac_opra_output_obi_v4_0.best_bid_and_offer_appendage.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Equity And Index Quote Message: New quote does not affect the Best Bid or Best Offer. No
 -- appendage is required.
 
@@ -4793,7 +4793,7 @@ siac_opra_output_obi_v4_0.long_equity_and_index_quote_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Equity And Index Quote Message Payload: Branch
 
 siac_opra_output_obi_v4_0.long_equity_and_index_quote_message_payload = {}
@@ -4808,7 +4808,7 @@ siac_opra_output_obi_v4_0.long_equity_and_index_quote_message_payload.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Equity And Index Quote Category: Long Equity And Index Quote Message
 
 siac_opra_output_obi_v4_0.long_equity_and_index_quote_category = {}
@@ -4863,7 +4863,7 @@ siac_opra_output_obi_v4_0.long_equity_and_index_quote_category.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity And Index End Of Day Summary Message: The Equity and Index End of Day Summary messages are
 -- transmitted shortly before the Good Night messages.
 
@@ -4982,7 +4982,7 @@ siac_opra_output_obi_v4_0.equity_and_index_end_of_day_summary_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity And Index End Of Day Summary Message Payload: Branch
 
 siac_opra_output_obi_v4_0.equity_and_index_end_of_day_summary_message_payload = {}
@@ -5002,7 +5002,7 @@ siac_opra_output_obi_v4_0.equity_and_index_end_of_day_summary_message_payload.di
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity And Index End Of Day Summary Category: Equity And Index End Of Day Summary Message
 
 siac_opra_output_obi_v4_0.equity_and_index_end_of_day_summary_category = {}
@@ -5057,7 +5057,7 @@ siac_opra_output_obi_v4_0.equity_and_index_end_of_day_summary_category.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message: The Open Interest message is used to report contract volume on current
 -- options that have not been exercised and have not yet reached expiration.
 
@@ -5132,7 +5132,7 @@ siac_opra_output_obi_v4_0.open_interest_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message Payload: Branch
 
 siac_opra_output_obi_v4_0.open_interest_message_payload = {}
@@ -5152,7 +5152,7 @@ siac_opra_output_obi_v4_0.open_interest_message_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Category: Open Interest Message
 
 siac_opra_output_obi_v4_0.open_interest_category = {}
@@ -5207,7 +5207,7 @@ siac_opra_output_obi_v4_0.open_interest_category.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity And Index Last Sale Message: The Equity and Index Last Sale message is used to report
 -- equity and index options last sale information.
 
@@ -5302,7 +5302,7 @@ siac_opra_output_obi_v4_0.equity_and_index_last_sale_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity And Index Last Sale Message Payload: Branch
 
 siac_opra_output_obi_v4_0.equity_and_index_last_sale_message_payload = {}
@@ -5317,7 +5317,7 @@ siac_opra_output_obi_v4_0.equity_and_index_last_sale_message_payload.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity And Index Last Sale Category: Equity And Index Last Sale Message
 
 siac_opra_output_obi_v4_0.equity_and_index_last_sale_category = {}
@@ -5372,7 +5372,7 @@ siac_opra_output_obi_v4_0.equity_and_index_last_sale_category.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 siac_opra_output_obi_v4_0.payload = {}
@@ -5399,7 +5399,7 @@ siac_opra_output_obi_v4_0.payload.dissect = function(buffer, offset, packet, par
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Opra Message Header first level dispatch
 
 siac_opra_output_obi_v4_0.message_header = {}
@@ -5445,7 +5445,7 @@ siac_opra_output_obi_v4_0.message_header.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Opra Obi Block Data containing messages
 
 siac_opra_output_obi_v4_0.message = {}
@@ -5509,7 +5509,7 @@ siac_opra_output_obi_v4_0.message.dissect = function(buffer, offset, packet, par
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Timestamp
 
 siac_opra_output_obi_v4_0.block_timestamp = {}
@@ -5572,7 +5572,7 @@ siac_opra_output_obi_v4_0.block_timestamp.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Header: Opra packet header
 
 siac_opra_output_obi_v4_0.block_header = {}
@@ -5646,7 +5646,7 @@ siac_opra_output_obi_v4_0.block_header.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Opra Udp Packet
 
 siac_opra_output_obi_v4_0.packet = {}

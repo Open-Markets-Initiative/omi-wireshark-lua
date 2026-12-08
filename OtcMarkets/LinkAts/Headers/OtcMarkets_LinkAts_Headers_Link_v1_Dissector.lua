@@ -113,7 +113,7 @@ local tree = {
 -- OtcMarkets LinkAts Headers Link 1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in packet
 
 otcmarkets_linkats_headers_link_v1.message_count = {}
@@ -141,7 +141,7 @@ otcmarkets_linkats_headers_link_v1.message_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Size of message in bytes
 
 otcmarkets_linkats_headers_link_v1.message_size = {}
@@ -169,7 +169,7 @@ otcmarkets_linkats_headers_link_v1.message_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 otcmarkets_linkats_headers_link_v1.message_type = {}
@@ -197,7 +197,7 @@ otcmarkets_linkats_headers_link_v1.message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Milli: Milliseconds since local time midnight (EST/EDT)
 
 otcmarkets_linkats_headers_link_v1.packet_milli = {}
@@ -256,7 +256,7 @@ otcmarkets_linkats_headers_link_v1.packet_milli.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: Size of packet in bytes
 
 otcmarkets_linkats_headers_link_v1.packet_size = {}
@@ -284,7 +284,7 @@ otcmarkets_linkats_headers_link_v1.packet_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload
 
 otcmarkets_linkats_headers_link_v1.payload = {}
@@ -312,7 +312,7 @@ otcmarkets_linkats_headers_link_v1.payload.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Channel specific Sequence number of packet
 
 otcmarkets_linkats_headers_link_v1.seq_num = {}
@@ -345,7 +345,7 @@ end
 -- Dissect OtcMarkets LinkAts Headers Link 1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Otc Udp Message Header
 
 otcmarkets_linkats_headers_link_v1.message_header = {}
@@ -391,7 +391,7 @@ otcmarkets_linkats_headers_link_v1.message_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 otcmarkets_linkats_headers_link_v1.message = {}
@@ -452,7 +452,7 @@ otcmarkets_linkats_headers_link_v1.message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Packet: Otc Markets heartbeat, a packet header with no messages behind it
 
 otcmarkets_linkats_headers_link_v1.heartbeat_packet = {}
@@ -471,7 +471,7 @@ otcmarkets_linkats_headers_link_v1.heartbeat_packet.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: Branch
 
 otcmarkets_linkats_headers_link_v1.message_block = {}
@@ -499,7 +499,7 @@ otcmarkets_linkats_headers_link_v1.message_block.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flag: Packet Flags
 
 otcmarkets_linkats_headers_link_v1.packet_flag = {}
@@ -568,7 +568,7 @@ otcmarkets_linkats_headers_link_v1.packet_flag.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 otcmarkets_linkats_headers_link_v1.packet_header = {}
@@ -626,7 +626,7 @@ otcmarkets_linkats_headers_link_v1.packet_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Otc Udp Packet
 
 otcmarkets_linkats_headers_link_v1.packet = {}

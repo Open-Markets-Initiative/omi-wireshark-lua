@@ -186,7 +186,7 @@ end
 -- CixAts CixAspen Snapshot TcpOut 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Size: Board Lot Size in Shares
 
 cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size = {}
@@ -214,7 +214,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker: Three digit number Broker Number or 001 for anonymous
 
 cixats_cixaspen_snapshot_tcpout_v1_1.broker = {}
@@ -239,7 +239,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.broker.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: Three digit number Broker Number of the contra order or 001 for anonymous
 
 cixats_cixaspen_snapshot_tcpout_v1_1.contra_broker = {}
@@ -264,7 +264,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.contra_broker.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event: Session state event code
 
 cixats_cixaspen_snapshot_tcpout_v1_1.event = {}
@@ -300,7 +300,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.event.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Market Issued Unique Execution ID
 
 cixats_cixaspen_snapshot_tcpout_v1_1.execution_id = {}
@@ -328,7 +328,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Identifier: Unique code for feed
 
 cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier = {}
@@ -365,7 +365,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Info: optional text
 
 cixats_cixaspen_snapshot_tcpout_v1_1.info = {}
@@ -390,7 +390,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.info.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message including this field
 
 cixats_cixaspen_snapshot_tcpout_v1_1.length = {}
@@ -418,7 +418,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.length.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: Code identifying the primary listing market
 
 cixats_cixaspen_snapshot_tcpout_v1_1.listing_market = {}
@@ -453,7 +453,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Day Identifier: Unique identifier for trading day
 
 cixats_cixaspen_snapshot_tcpout_v1_1.market_day_identifier = {}
@@ -493,7 +493,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.market_day_identifier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the encapsulated message type
 
 cixats_cixaspen_snapshot_tcpout_v1_1.message_type = {}
@@ -532,7 +532,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.message_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence: Ascii sequence number of the next Binary Data Message
 
 cixats_cixaspen_snapshot_tcpout_v1_1.next_sequence = {}
@@ -572,7 +572,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.next_sequence.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Market Issued Unique Order ID
 
 cixats_cixaspen_snapshot_tcpout_v1_1.order_id = {}
@@ -600,7 +600,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.order_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Code identifying the TcpOut packet type
 
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_type = {}
@@ -637,7 +637,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pass: Password
 
 cixats_cixaspen_snapshot_tcpout_v1_1.pass = {}
@@ -662,7 +662,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.pass.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price - 6 implied decimals
 
 cixats_cixaspen_snapshot_tcpout_v1_1.price = {}
@@ -696,7 +696,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quantity - 6 implied decimals
 
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity = {}
@@ -730,7 +730,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.quantity.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Canceled: Quantity canceled - Quantity 6 implied decimals
 
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled = {}
@@ -764,7 +764,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Reject Reason
 
 cixats_cixaspen_snapshot_tcpout_v1_1.reason_code = {}
@@ -798,7 +798,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence: Requested starting sequence, 0 starts at the latest message and snapshot
 -- connections must specify 1
 
@@ -839,7 +839,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.requested_sequence.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1 = {}
@@ -867,7 +867,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use
 
 cixats_cixaspen_snapshot_tcpout_v1_1.reserved_2 = {}
@@ -892,7 +892,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.reserved_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Multicast output feed sequence number of the previous message, where this snapshot ends
 
 cixats_cixaspen_snapshot_tcpout_v1_1.sequence = {}
@@ -920,7 +920,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.sequence.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 cixats_cixaspen_snapshot_tcpout_v1_1.side = {}
@@ -953,7 +953,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.side.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State: Symbol trading state
 
 cixats_cixaspen_snapshot_tcpout_v1_1.state = {}
@@ -986,7 +986,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.state.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Stock Symbol
 
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol = {}
@@ -1011,7 +1011,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol Index
 
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id = {}
@@ -1039,7 +1039,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds Since Epoch (UTC)
 
 cixats_cixaspen_snapshot_tcpout_v1_1.timestamp = {}
@@ -1067,7 +1067,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.timestamp.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User: Username
 
 cixats_cixaspen_snapshot_tcpout_v1_1.user = {}
@@ -1097,7 +1097,7 @@ end
 -- Dissect CixAts CixAspen Snapshot TcpOut 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: Sent once the snapshot has completed
 
 cixats_cixaspen_snapshot_tcpout_v1_1.end_of_snapshot_message = {}
@@ -1139,7 +1139,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.end_of_snapshot_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent when an order is executed
 
 cixats_cixaspen_snapshot_tcpout_v1_1.order_executed_message = {}
@@ -1209,7 +1209,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.order_executed_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel All Message: Sent when the order is canceled in its entirety
 
 cixats_cixaspen_snapshot_tcpout_v1_1.order_cancel_all_message = {}
@@ -1255,7 +1255,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.order_cancel_all_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Partial Cancel Message: Part of a resting order is canceled
 
 cixats_cixaspen_snapshot_tcpout_v1_1.order_partial_cancel_message = {}
@@ -1305,7 +1305,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.order_partial_cancel_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Add Message: A new resting order added to the book
 
 cixats_cixaspen_snapshot_tcpout_v1_1.new_order_add_message = {}
@@ -1379,7 +1379,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.new_order_add_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol State Message: Individual symbol trading state (halts)
 
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_state_message = {}
@@ -1441,7 +1441,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.symbol_state_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Information Message: Reference data for each symbol that may be traded
 
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_information_message = {}
@@ -1499,7 +1499,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.symbol_information_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Event Message: Transitions in the overall session state
 
 cixats_cixaspen_snapshot_tcpout_v1_1.market_event_message = {}
@@ -1549,7 +1549,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.market_event_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cixats_cixaspen_snapshot_tcpout_v1_1.payload = {}
@@ -1576,7 +1576,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Data Message: Carries one encapsulated application message as a Message Type byte followed
 -- by its payload
 
@@ -1632,7 +1632,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.binary_data_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Message: The server sends heartbeats to the client whenever there is otherwise
 -- no data for a period of time
 
@@ -1652,7 +1652,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.server_heartbeat_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Message: Sent by the server to reject a Login Message
 
 cixats_cixaspen_snapshot_tcpout_v1_1.login_reject_message = {}
@@ -1694,7 +1694,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.login_reject_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Successful Login Message: Sent by the server to accept a Login Message
 
 cixats_cixaspen_snapshot_tcpout_v1_1.successful_login_message = {}
@@ -1744,7 +1744,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.successful_login_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Message: Clients should send heartbeats to the server at least once per second,
 -- connections are terminated by the server if it stops receiving heartbeats
 
@@ -1764,7 +1764,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.client_heartbeat_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The client must login to the server before it will receive data
 
 cixats_cixaspen_snapshot_tcpout_v1_1.login_message = {}
@@ -1822,7 +1822,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.login_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Payload: Branch
 
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_payload = {}
@@ -1847,7 +1847,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.packet_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: TcpOut packet header
 
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_header = {}
@@ -1893,7 +1893,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.packet_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: Length delimited TcpOut packet
 
 cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet = {}
@@ -1974,7 +1974,7 @@ local tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: TcpOut Packet
 
 cixats_cixaspen_snapshot_tcpout_v1_1.packet = {}

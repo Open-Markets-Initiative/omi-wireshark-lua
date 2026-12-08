@@ -239,7 +239,7 @@ end
 -- Cboe ByxEquities Top AsciiPitch 1.3.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: Ask price; 0 if no offers
 
 cboe_byxequities_top_asciipitch_v1_3_2.ask_price_long = {}
@@ -286,7 +286,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_price_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: Ask price; 0 if no offers
 
 cboe_byxequities_top_asciipitch_v1_3_2.ask_price_short = {}
@@ -333,7 +333,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_price_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Long: Ask quantity; 0 if no offers
 
 cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_long = {}
@@ -373,7 +373,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Short: Ask size; 0 if no offers
 
 cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_short = {}
@@ -413,7 +413,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Bid price; 0 if no bids
 
 cboe_byxequities_top_asciipitch_v1_3_2.bid_price_long = {}
@@ -460,7 +460,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_price_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Bid price; 0 if no bids
 
 cboe_byxequities_top_asciipitch_v1_3_2.bid_price_short = {}
@@ -507,7 +507,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_price_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Long: Bid quantity; 0 if no bids
 
 cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_long = {}
@@ -547,7 +547,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Short: Bid size; 0 if no bids
 
 cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_short = {}
@@ -587,7 +587,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Volume Long: Cumulative volume executed today; 0 if no trades
 
 cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_long = {}
@@ -627,7 +627,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_long.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Volume Short: Cumulative number of shares traded today
 
 cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_short = {}
@@ -667,7 +667,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_short.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Status
 
 cboe_byxequities_top_asciipitch_v1_3_2.halt_status = {}
@@ -703,7 +703,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.halt_status.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Long: Last trade price
 
 cboe_byxequities_top_asciipitch_v1_3_2.last_price_long = {}
@@ -750,7 +750,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_price_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Short: Last trade price
 
 cboe_byxequities_top_asciipitch_v1_3_2.last_price_short = {}
@@ -797,7 +797,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_price_short.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Quantity Long: Last trade quantity
 
 cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_long = {}
@@ -837,7 +837,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Quantity Short: Last trade quantity
 
 cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_short = {}
@@ -877,7 +877,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price: Last trade price; 0 if no trades
 
 cboe_byxequities_top_asciipitch_v1_3_2.last_trade_price = {}
@@ -924,7 +924,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Size: Last trade size; 0 if no trades
 
 cboe_byxequities_top_asciipitch_v1_3_2.last_trade_size = {}
@@ -964,7 +964,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Time: Time of last trade; milliseconds since midnight, Eastern time
 
 cboe_byxequities_top_asciipitch_v1_3_2.last_trade_time = {}
@@ -1042,7 +1042,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Single ASCII byte identifying this packet type
 
 cboe_byxequities_top_asciipitch_v1_3_2.message_type = {}
@@ -1095,7 +1095,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Milliseconds: Number of milliseconds since last Second message
 
 cboe_byxequities_top_asciipitch_v1_3_2.milliseconds = {}
@@ -1135,7 +1135,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.milliseconds.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password, assigned by Cboe
 
 cboe_byxequities_top_asciipitch_v1_3_2.password = {}
@@ -1160,7 +1160,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.password.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action
 
 cboe_byxequities_top_asciipitch_v1_3_2.reg_sho_action = {}
@@ -1193,7 +1193,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.reg_sho_action.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: "A" = Authentication or authorization problem (currently the only reason sent)
 
 cboe_byxequities_top_asciipitch_v1_3_2.reject_reason = {}
@@ -1221,7 +1221,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.reject_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 cboe_byxequities_top_asciipitch_v1_3_2.reserved_1 = {}
@@ -1249,7 +1249,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.reserved_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 cboe_byxequities_top_asciipitch_v1_3_2.reserved_2 = {}
@@ -1277,7 +1277,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.reserved_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since midnight; e.g,. 32400 = 9:00am
 
 cboe_byxequities_top_asciipitch_v1_3_2.seconds = {}
@@ -1353,7 +1353,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.seconds.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Flag: If "Y", spin current top of book
 
 cboe_byxequities_top_asciipitch_v1_3_2.spin_flag = {}
@@ -1381,7 +1381,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.spin_flag.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Expanded: Symbol
 
 cboe_byxequities_top_asciipitch_v1_3_2.symbol_expanded = {}
@@ -1406,7 +1406,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.symbol_expanded.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Symbol
 
 cboe_byxequities_top_asciipitch_v1_3_2.symbol_long = {}
@@ -1431,7 +1431,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.symbol_long.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Symbol
 
 cboe_byxequities_top_asciipitch_v1_3_2.symbol_short = {}
@@ -1456,7 +1456,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.symbol_short.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time of top of book update; milliseconds since midnight, Eastern time
 
 cboe_byxequities_top_asciipitch_v1_3_2.timestamp = {}
@@ -1534,7 +1534,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.timestamp.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Lf: Terminating line feed character (0x0A)
 
 cboe_byxequities_top_asciipitch_v1_3_2.top_lf = {}
@@ -1566,7 +1566,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.top_lf.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username, assigned by Cboe
 
 cboe_byxequities_top_asciipitch_v1_3_2.username = {}
@@ -1596,7 +1596,7 @@ end
 -- Dissect Cboe ByxEquities Top AsciiPitch 1.3.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status Message is used to indicate the current trading status
 -- of a security.
 
@@ -1655,7 +1655,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.trading_status_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Trade Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.short_trade_message = {}
@@ -1709,7 +1709,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.short_trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Trade Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.long_trade_message = {}
@@ -1763,7 +1763,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.long_trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expanded Trade Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_trade_message = {}
@@ -1817,7 +1817,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_trade_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Two Sided Update Message: Short Two-Sided Update Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.short_two_sided_update_message = {}
@@ -1875,7 +1875,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.short_two_sided_update_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Two Sided Update Message: Long Two-Sided Update Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.long_two_sided_update_message = {}
@@ -1933,7 +1933,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.long_two_sided_update_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expanded Two Sided Update Message: Expanded Two-Sided Update Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_two_sided_update_message = {}
@@ -1991,7 +1991,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_two_sided_update_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Ask Update Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.short_ask_update_message = {}
@@ -2041,7 +2041,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.short_ask_update_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Ask Update Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.long_ask_update_message = {}
@@ -2091,7 +2091,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.long_ask_update_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expanded Ask Update Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_ask_update_message = {}
@@ -2141,7 +2141,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_ask_update_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Bid Update Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.short_bid_update_message = {}
@@ -2191,7 +2191,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.short_bid_update_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Bid Update Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.long_bid_update_message = {}
@@ -2241,7 +2241,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.long_bid_update_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expanded Bid Update Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_bid_update_message = {}
@@ -2291,7 +2291,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_bid_update_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.client_heartbeat_message = {}
@@ -2310,7 +2310,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.client_heartbeat_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.server_heartbeat_message = {}
@@ -2329,7 +2329,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.server_heartbeat_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Done Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.spin_done_message = {}
@@ -2348,7 +2348,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.spin_done_message.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expanded Spin Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.expanded_spin_message = {}
@@ -2442,7 +2442,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.expanded_spin_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Accepted Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.logon_accepted_message = {}
@@ -2461,7 +2461,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.logon_accepted_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Milliseconds Message: Sent for every millisecond for which at least one message is being
 -- generated.
 
@@ -2504,7 +2504,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.milliseconds_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Sent for every second for which at least one message is being generated.
 
 cboe_byxequities_top_asciipitch_v1_3_2.seconds_message = {}
@@ -2546,7 +2546,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.seconds_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Rejected Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.logon_rejected_message = {}
@@ -2588,7 +2588,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.logon_rejected_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message
 
 cboe_byxequities_top_asciipitch_v1_3_2.logon_message = {}
@@ -2638,7 +2638,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.logon_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_byxequities_top_asciipitch_v1_3_2.payload = {}
@@ -2679,7 +2679,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Cboe TOP Tcp Lf terminated record — packet type byte, type-determined payload, terminating
 -- LF
 
@@ -2763,7 +2763,7 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Cboe TOP Tcp packet
 
 cboe_byxequities_top_asciipitch_v1_3_2.packet = {}

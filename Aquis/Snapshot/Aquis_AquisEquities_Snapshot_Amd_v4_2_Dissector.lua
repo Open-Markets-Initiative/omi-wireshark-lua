@@ -151,7 +151,7 @@ end
 -- Aquis AquisEquities Snapshot Amd 4.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Buy Qty: Total order quantity on the buy side during the closing market
 
 aquis_aquisequities_snapshot_amd_v4_2.closing_buy_qty = {}
@@ -184,7 +184,7 @@ aquis_aquisequities_snapshot_amd_v4_2.closing_buy_qty.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Sell Qty: Total order quantity on the sell side during the closing market
 
 aquis_aquisequities_snapshot_amd_v4_2.closing_sell_qty = {}
@@ -217,7 +217,7 @@ aquis_aquisequities_snapshot_amd_v4_2.closing_sell_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entries: Number of open orders in the book for this security
 
 aquis_aquisequities_snapshot_amd_v4_2.entries = {}
@@ -245,7 +245,7 @@ aquis_aquisequities_snapshot_amd_v4_2.entries.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Indicative auction price
 
 aquis_aquisequities_snapshot_amd_v4_2.indicative_price = {}
@@ -279,7 +279,7 @@ aquis_aquisequities_snapshot_amd_v4_2.indicative_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: number of messages (n) in this packet
 
 aquis_aquisequities_snapshot_amd_v4_2.message_count = {}
@@ -307,7 +307,7 @@ aquis_aquisequities_snapshot_amd_v4_2.message_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 aquis_aquisequities_snapshot_amd_v4_2.msg_length = {}
@@ -335,7 +335,7 @@ aquis_aquisequities_snapshot_amd_v4_2.msg_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 aquis_aquisequities_snapshot_amd_v4_2.msg_type = {}
@@ -370,7 +370,7 @@ aquis_aquisequities_snapshot_amd_v4_2.msg_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Ref: Unique order reference number for the day
 
 aquis_aquisequities_snapshot_amd_v4_2.order_ref = {}
@@ -398,7 +398,7 @@ aquis_aquisequities_snapshot_amd_v4_2.order_ref.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the order
 
 aquis_aquisequities_snapshot_amd_v4_2.price = {}
@@ -432,7 +432,7 @@ aquis_aquisequities_snapshot_amd_v4_2.price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of open shares
 
 aquis_aquisequities_snapshot_amd_v4_2.quantity = {}
@@ -460,7 +460,7 @@ aquis_aquisequities_snapshot_amd_v4_2.quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Count: Number of securities reported in this snapshot
 
 aquis_aquisequities_snapshot_amd_v4_2.security_count = {}
@@ -488,7 +488,7 @@ aquis_aquisequities_snapshot_amd_v4_2.security_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Numeric identifier of the relevant security
 
 aquis_aquisequities_snapshot_amd_v4_2.security_id = {}
@@ -516,7 +516,7 @@ aquis_aquisequities_snapshot_amd_v4_2.security_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 aquis_aquisequities_snapshot_amd_v4_2.seq_no = {}
@@ -544,7 +544,7 @@ aquis_aquisequities_snapshot_amd_v4_2.seq_no.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 aquis_aquisequities_snapshot_amd_v4_2.side = {}
@@ -577,7 +577,7 @@ aquis_aquisequities_snapshot_amd_v4_2.side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Seq No: The sequence number of the last message in the continuous stream which relates to
 -- this snapshot
 
@@ -606,7 +606,7 @@ aquis_aquisequities_snapshot_amd_v4_2.stream_seq_no.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp of this snapshot
 
 aquis_aquisequities_snapshot_amd_v4_2.timestamp = {}
@@ -634,7 +634,7 @@ aquis_aquisequities_snapshot_amd_v4_2.timestamp.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the security
 
 aquis_aquisequities_snapshot_amd_v4_2.trading_status = {}
@@ -675,7 +675,7 @@ end
 -- Dissect Aquis AquisEquities Snapshot Amd 4.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mac Book Entry Message: During the MaC phase, Aquis will publish the volume of the first 5 valid
 -- best bid and offer orders per security in chronological order using the MaC Book Entry Message.
 
@@ -734,7 +734,7 @@ aquis_aquisequities_snapshot_amd_v4_2.mac_book_entry_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Entry Message: An appropriate number of Book Entry messages is published after each Book
 -- Status message to provide details of each order and allow the book to be built.
 
@@ -793,7 +793,7 @@ aquis_aquisequities_snapshot_amd_v4_2.book_entry_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Flags: Market status flags
 
 aquis_aquisequities_snapshot_amd_v4_2.market_flags = {}
@@ -872,7 +872,7 @@ aquis_aquisequities_snapshot_amd_v4_2.market_flags.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Status Message: A Book Status message is published to report the trading and market status
 -- of each security and the number of open orders on the order book for the security at the time of
 -- the snapshot.
@@ -940,7 +940,7 @@ aquis_aquisequities_snapshot_amd_v4_2.book_status_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Start Message: A Snapshot Start message is published as the first message in a snapshot
 -- to identify the sequence number in the continuous stream that this snapshot relates to. It also
 -- states the number of securities being reported in this snapshot.
@@ -992,7 +992,7 @@ aquis_aquisequities_snapshot_amd_v4_2.snapshot_start_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 aquis_aquisequities_snapshot_amd_v4_2.payload = {}
@@ -1015,7 +1015,7 @@ aquis_aquisequities_snapshot_amd_v4_2.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Aquis market data message header
 
 aquis_aquisequities_snapshot_amd_v4_2.message_header = {}
@@ -1065,7 +1065,7 @@ aquis_aquisequities_snapshot_amd_v4_2.message_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Aquis Amd Message
 
 aquis_aquisequities_snapshot_amd_v4_2.message = {}
@@ -1131,7 +1131,7 @@ aquis_aquisequities_snapshot_amd_v4_2.message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Aquis udp packet header
 
 aquis_aquisequities_snapshot_amd_v4_2.packet_header = {}
@@ -1173,7 +1173,7 @@ aquis_aquisequities_snapshot_amd_v4_2.packet_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aquis Udp Packet
 
 aquis_aquisequities_snapshot_amd_v4_2.packet = {}

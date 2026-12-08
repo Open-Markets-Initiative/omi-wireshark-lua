@@ -148,7 +148,7 @@ end
 -- A2X A2XEquities Snapshot Amd 1.3.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Buy Qty: Total order quantity on the buy side during the closing market
 
 a2x_a2xequities_snapshot_amd_v1_3_2.closing_buy_qty = {}
@@ -181,7 +181,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.closing_buy_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Sell Qty: Total order quantity on the sell side during the closing market
 
 a2x_a2xequities_snapshot_amd_v1_3_2.closing_sell_qty = {}
@@ -214,7 +214,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.closing_sell_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entries: Number of open orders in the book for this security
 
 a2x_a2xequities_snapshot_amd_v1_3_2.entries = {}
@@ -242,7 +242,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.entries.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Indicative auction price
 
 a2x_a2xequities_snapshot_amd_v1_3_2.indicative_price = {}
@@ -276,7 +276,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.indicative_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: number of messages in this packet
 
 a2x_a2xequities_snapshot_amd_v1_3_2.message_count = {}
@@ -304,7 +304,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.message_count.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 a2x_a2xequities_snapshot_amd_v1_3_2.msg_length = {}
@@ -332,7 +332,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.msg_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 a2x_a2xequities_snapshot_amd_v1_3_2.msg_type = {}
@@ -368,7 +368,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.msg_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Ref: Order reference number
 
 a2x_a2xequities_snapshot_amd_v1_3_2.order_ref = {}
@@ -396,7 +396,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.order_ref.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the order
 
 a2x_a2xequities_snapshot_amd_v1_3_2.price = {}
@@ -430,7 +430,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of open shares
 
 a2x_a2xequities_snapshot_amd_v1_3_2.quantity = {}
@@ -458,7 +458,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.quantity.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Count: Number of securities reported in this snapshot
 
 a2x_a2xequities_snapshot_amd_v1_3_2.security_count = {}
@@ -486,7 +486,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.security_count.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Numeric identifier of the relevant security
 
 a2x_a2xequities_snapshot_amd_v1_3_2.security_id = {}
@@ -514,7 +514,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.security_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 a2x_a2xequities_snapshot_amd_v1_3_2.seq_no = {}
@@ -542,7 +542,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.seq_no.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 a2x_a2xequities_snapshot_amd_v1_3_2.side = {}
@@ -575,7 +575,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.side.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Seq No: The sequence number of the last message in the continuous stream which relates to
 -- this snapshot
 
@@ -604,7 +604,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.stream_seq_no.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp of this snapshot
 
 a2x_a2xequities_snapshot_amd_v1_3_2.timestamp = {}
@@ -632,7 +632,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.timestamp.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the security
 
 a2x_a2xequities_snapshot_amd_v1_3_2.trading_status = {}
@@ -673,7 +673,7 @@ end
 -- Dissect A2X A2XEquities Snapshot Amd 1.3.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mac Book Entry Message: During the MaC phase, A2X will publish the volume of the 5 best bid and
 -- offer orders per security in chronological order using the MaC Book Entry Message.
 
@@ -732,7 +732,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.mac_book_entry_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Entry Message: An appropriate number of Book Entry messages is published after each Book
 -- Status message to provide details of each order and allow the book to be built.
 
@@ -791,7 +791,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.book_entry_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Flags
 
 a2x_a2xequities_snapshot_amd_v1_3_2.market_flags = {}
@@ -853,7 +853,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.market_flags.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Status Message: A Book Status message is published to report the trading and market status
 -- of each security and the number of open orders on the order book for the security at the time of
 -- the snapshot.
@@ -921,7 +921,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.book_status_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Start Message: A Snapshot Start message is published as the first message in a snapshot
 -- to identify the sequence number in the continuous stream that this snapshot relates to.
 
@@ -972,7 +972,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.snapshot_start_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: The Heartbeat message carries no data; it is simply a message header with
 -- msgType of 1.
 
@@ -992,7 +992,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.heartbeat_message.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 a2x_a2xequities_snapshot_amd_v1_3_2.payload = {}
@@ -1016,7 +1016,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: A2X message header
 
 a2x_a2xequities_snapshot_amd_v1_3_2.message_header = {}
@@ -1066,7 +1066,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.message_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: A2X Amd Message
 
 a2x_a2xequities_snapshot_amd_v1_3_2.message = {}
@@ -1132,7 +1132,7 @@ a2x_a2xequities_snapshot_amd_v1_3_2.message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A2X Udp Packet
 
 a2x_a2xequities_snapshot_amd_v1_3_2.packet = {}

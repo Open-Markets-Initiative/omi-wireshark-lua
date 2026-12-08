@@ -229,7 +229,7 @@ end
 -- Gpw Wse PricesAndTrades Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price: Adjusted VWAP/Closing Price (To be calculated with the ScaleCode)
 
 gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price = {}
@@ -257,7 +257,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amount Traded: Total cumulated amount traded on this instrument since the beginning of the
 -- Trading day (To be calculated with the ScaleCode) Not Provided for Derivatives
 
@@ -286,7 +286,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.amount_traded.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Current VWAP/Closing Price (To be calculated with the ScaleCode) Not Provided for
 -- Derivatives
 
@@ -315,7 +315,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.closing_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Rule: Indicates the Closing Price calculation rule
 
 gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule = {}
@@ -348,7 +348,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Quantity: Cumulative number of securities traded on UTP since the start of the current
 -- trading session Note: Value accumulated within the individual segments
 
@@ -377,7 +377,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.cumulative_quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
 -- is ZliB compressed
 
@@ -414,7 +414,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.delivery_flag.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Price: First traded price for the current trading day (To be calculated with the
 -- PriceScaleCode)
 
@@ -443,7 +443,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.first_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Price: Highest Price traded during the day(To be calculated with the PriceScaleCode)
 
 gpw_wse_pricesandtrades_xdp_v6_8.highest_price = {}
@@ -471,7 +471,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.highest_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id Code: ISIN code used to identify the financial instrument, as defined in ISO 6166
 
 gpw_wse_pricesandtrades_xdp_v6_8.instrument_id_code = {}
@@ -496,7 +496,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.instrument_id_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id Code Type: Code type used to identify the financial instrument Always equal to
 -- 'ISIN'
 
@@ -522,7 +522,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.instrument_id_code_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Valuation Price: Indicates whether the data item "last price" is a valuation price
 -- following a valuation trade
 
@@ -556,7 +556,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.instrument_valuation_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Most recent traded price for the current trading day (until the message is sent)
 
 gpw_wse_pricesandtrades_xdp_v6_8.last_price = {}
@@ -584,7 +584,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.last_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Indicator: Last trade at same price indicator
 
 gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator = {}
@@ -617,7 +617,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lowest Price: Lowest Price traded during the day(To be calculated with the PriceScaleCode)
 
 gpw_wse_pricesandtrades_xdp_v6_8.lowest_price = {}
@@ -645,7 +645,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.lowest_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Length of the message body, excluding the 2 byte MsgSize field
 
 gpw_wse_pricesandtrades_xdp_v6_8.message_size = {}
@@ -673,7 +673,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.message_size.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 gpw_wse_pricesandtrades_xdp_v6_8.message_type = {}
@@ -709,7 +709,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Agency Cross Indicator: Transactions where an investment firm has brought together clients'
 -- orders with the purchase and the sale conducted as one transaction and involving the same volume
 -- and price
@@ -736,7 +736,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_agency_cross_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Algorithmic Indicator: Defines the algorithmic indicator following MMT level 3.9
 
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_algorithmic_indicator = {}
@@ -761,7 +761,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_algorithmic_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Benchmark Indicator: Defines the benchmark indicator or the reference price indicator
 -- following MMT level 3.5
 
@@ -787,7 +787,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_benchmark_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Contribution To Price: Defines the contribution to price or the price discovery process
 -- following MMT level 3.8
 
@@ -813,7 +813,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_contribution_to_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Duplicative Indicator: Defines the duplicative indicator following MMT level 5
 
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_duplicative_indicator = {}
@@ -838,7 +838,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_duplicative_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Market Mechanism: Defines the market mechanism following MMT level 1
 
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism = {}
@@ -866,7 +866,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Modification Indicator: Defines the modification indicator following MMT level 3.4
 
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_modification_indicator = {}
@@ -891,7 +891,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_modification_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Negotiation Indicator: Defines the negotiation indicator or pre-trade transparency waiver
 -- following MMT level 3.2
 
@@ -917,7 +917,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_negotiation_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Publication Mode: Defines the publication mode or post- trade deferral reason following MMT
 -- level 4.1
 
@@ -943,7 +943,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_publication_mode.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Special Dividend Indicator: Defines the special dividend indicator following MMT level 3.6
 
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_special_dividend_indicator = {}
@@ -968,7 +968,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_special_dividend_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Trading Mode: Defines the trading Mode mechanism following MMT level 2 Possible values: -
 -- '1': Undefined Auction (not used) - 'O': Scheduled Opening Auction - 'K': Scheduled Closing
 -- Auction - 'I': Scheduled Intraday Auction (not used) - 'U': Unscheduled Auction - '2': Continuous
@@ -1001,7 +1001,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_trading_mode.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Transaction Category: Defines the transaction category following MMT level 3.1
 
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_transaction_category = {}
@@ -1026,7 +1026,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_transaction_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier Scale Code: To be combined with PriceMultiplier
 
 gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code = {}
@@ -1054,7 +1054,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nb Trades: Number of Trades executed on this Instrument since the beginning of the Trading Day
 
 gpw_wse_pricesandtrades_xdp_v6_8.nb_trades = {}
@@ -1082,7 +1082,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.nb_trades.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Nominal amount or notional amount
 
 gpw_wse_pricesandtrades_xdp_v6_8.notional_amount = {}
@@ -1107,7 +1107,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.notional_amount.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency: Currency in which the notional is denominated as defined by ISO 4217
 
 gpw_wse_pricesandtrades_xdp_v6_8.notional_currency = {}
@@ -1132,7 +1132,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.notional_currency.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msg Entries: The number of messages that are contained within the packet
 
 gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries = {}
@@ -1160,7 +1160,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Trade Indicator: If the trade took place during the opening auction or during the core
 -- session
 
@@ -1199,7 +1199,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.opening_trade_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet including the 16 byte packet header
 
 gpw_wse_pricesandtrades_xdp_v6_8.packet_length = {}
@@ -1227,7 +1227,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.packet_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
 -- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
 -- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
@@ -1258,7 +1258,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.packet_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
 -- value, 501 for Market Data messages, for every feed the document specifies
 
@@ -1291,7 +1291,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.packet_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Last Price of the trading day (To be calculated with the ScaleCode)
 
 gpw_wse_pricesandtrades_xdp_v6_8.price = {}
@@ -1319,7 +1319,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Currency: Currency in which the price is expressed as defined by ISO 4217 (applicable if
 -- the price is expressed as monetary value)
 
@@ -1345,7 +1345,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.price_currency.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Multiplier: Number of units of the financial instrument that are contained a trading lot
 -- (to be calculated with the MultiplierScaleCode)
 
@@ -1374,7 +1374,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.price_multiplier.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation: Indication as to whether the price is expressed in monetary value, in percentage
 -- or in yield
 
@@ -1400,7 +1400,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.price_notation.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Applicable to all prices in the message except for the field "Price"
 
 gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code = {}
@@ -1428,7 +1428,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Date Time: Date and time when the transaction was published by a trading venue
 
 gpw_wse_pricesandtrades_xdp_v6_8.publication_date_time = {}
@@ -1453,7 +1453,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.publication_date_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qty Shares: Cumulated Quantity traded (number of securities) on this instrument since the
 -- beginning of the Trading Day Not Provided for Derivatives
 
@@ -1482,7 +1482,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.qty_shares.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of units of the financial instrument, or the number of derivative contracts in
 -- the transaction
 
@@ -1508,7 +1508,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.quantity.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: For future use
 
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_1 = {}
@@ -1536,7 +1536,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.reserved_1.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: For future use
 
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_2 = {}
@@ -1564,7 +1564,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.reserved_2.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 5: Reserved for future use
 
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_5 = {}
@@ -1592,7 +1592,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.reserved_5.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scale Code: Applicable to ClosingPrice, AdjustedClosingPrice and AmountTraded
 
 gpw_wse_pricesandtrades_xdp_v6_8.scale_code = {}
@@ -1620,7 +1620,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.scale_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
 -- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
 -- trait represents, so the field carries no epoch and a reader resolves the absolute time against
@@ -1651,7 +1651,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.send_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Indicator: Indicates the "sending mode"
 
 gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator = {}
@@ -1684,7 +1684,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
 -- values are described in the XDP CDE Configuration document, a companion this specification does
 -- not reproduce, so no value set is declared here
@@ -1714,7 +1714,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.service_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Seq Num: This field specifies the sequence number assigned by the source system to this
 -- message
 
@@ -1743,7 +1743,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.source_seq_num.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: This field specifies the Trade generation time
 
 gpw_wse_pricesandtrades_xdp_v6_8.source_time = {}
@@ -1795,7 +1795,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.source_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Micro Secs: Number of micro seconds
 
 gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs = {}
@@ -1823,7 +1823,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: UTP-MD proprietary identification of the instrument
 
 gpw_wse_pricesandtrades_xdp_v6_8.symbol_index = {}
@@ -1851,7 +1851,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.symbol_index.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: The ID of the originating Exchange/System of the message
 
 gpw_wse_pricesandtrades_xdp_v6_8.system_id = {}
@@ -1885,7 +1885,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.system_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcs Trade Id: Unique reference of the trade
 
 gpw_wse_pricesandtrades_xdp_v6_8.tcs_trade_id = {}
@@ -1910,7 +1910,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.tcs_trade_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Direction: Symbol of the variation of the price versus the previous (traded or reference)
 -- price
 
@@ -1945,7 +1945,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.tick_direction.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id Number: Unique numeric and increasing Identifier of the trade, set by the trading engine
 
 gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number = {}
@@ -1973,7 +1973,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Origin: This field indicates the origin of the trade
 
 gpw_wse_pricesandtrades_xdp_v6_8.trade_origin = {}
@@ -2010,7 +2010,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.trade_origin.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Price: Traded price of the transaction excluding, where applicable, commission and accrued
 -- interest
 
@@ -2036,7 +2036,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.traded_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date Time: Date and time when the transaction was executed
 
 gpw_wse_pricesandtrades_xdp_v6_8.trading_date_time = {}
@@ -2061,7 +2061,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.trading_date_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Id Code: Alphanumerical code assigned by trading venue used in any subsequent
 -- reference to the specific trade
 
@@ -2087,7 +2087,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.transaction_id_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction To Be Cleared: Code to identify whether the transaction will be cleared
 
 gpw_wse_pricesandtrades_xdp_v6_8.transaction_to_be_cleared = {}
@@ -2112,7 +2112,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.transaction_to_be_cleared.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Last Price: Indicates the message trade type
 
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price = {}
@@ -2145,7 +2145,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Price: Market- Code identifying the type of price that is updated
 
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_price = {}
@@ -2185,7 +2185,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.type_of_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Trade: Trade related conditions
 
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade = {}
@@ -2221,7 +2221,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation: Percentage variation of the last trade price against the previous day's reference
 -- price for the instrument (signed) concerned, ie the last known price or the last price indication
 -- (variation price).(To be calculated with the VariationScaleCode)
@@ -2251,7 +2251,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.variation.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation Last Price: Percentage variation of Last Traded Price to last reference price (signed)
 -- (To be calculated with the VariationScaleCode)
 
@@ -2280,7 +2280,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.variation_last_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation Scale Code: To be combined with VariationLastPrice
 
 gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code = {}
@@ -2308,7 +2308,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution: Identification of the venue where the transaction was executed
 
 gpw_wse_pricesandtrades_xdp_v6_8.venue_of_execution = {}
@@ -2338,7 +2338,7 @@ end
 -- Dissect Gpw Wse PricesAndTrades Xdp 6.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap Closing Price Message: This message contains the Volume-Weighted Average Price for an
 -- instrument, along with few statistical information related to the cumulated traded value and
 -- volume
@@ -2438,7 +2438,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.vwap_closing_price_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: An Auction Summary message summarizes an instrument's opening or auction
 -- trades
 
@@ -2541,7 +2541,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.auction_summary_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Publication Message: A trade publication message is sent by the reporting system whenever a
 -- trade is reported
 
@@ -2728,7 +2728,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.trade_publication_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Update Message: The Price update message contains a bid price or an ask price in case of
 -- alternative indicative price (AIP), or the modification of the last reference price on a given
 -- instrument
@@ -2824,7 +2824,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.price_update_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Full Information Message: Trade full information message is sent each time a trade or a
 -- cancellation of a trade has occurred
 
@@ -3023,7 +3023,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.trade_full_information_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 gpw_wse_pricesandtrades_xdp_v6_8.payload = {}
@@ -3047,7 +3047,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 gpw_wse_pricesandtrades_xdp_v6_8.message_header = {}
@@ -3093,7 +3093,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 gpw_wse_pricesandtrades_xdp_v6_8.message = {}
@@ -3159,7 +3159,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
 
 gpw_wse_pricesandtrades_xdp_v6_8.message_buffer = {}
@@ -3240,7 +3240,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.message_buffer.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: All messages are preceded by a common packet header format, which section 1.1
 -- states for every Market Information message
 
@@ -3307,7 +3307,7 @@ gpw_wse_pricesandtrades_xdp_v6_8.packet_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gpw Xdp Udp Packet
 
 gpw_wse_pricesandtrades_xdp_v6_8.packet = {}

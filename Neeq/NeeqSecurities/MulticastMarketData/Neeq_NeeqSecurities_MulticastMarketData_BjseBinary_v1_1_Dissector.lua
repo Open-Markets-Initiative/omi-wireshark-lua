@@ -315,7 +315,7 @@ end
 -- Neeq NeeqSecurities MulticastMarketData BjseBinary 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Beg Seq Num: Starting sequence number, effective when ResendType = 1
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.appl_beg_seq_num = {}
@@ -343,7 +343,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.appl_beg_seq_num.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl End Seq Num: Ending sequence number, effective when ResendType = 1; when 0 the gateway sets
 -- it to the highest sequence number of the channel it holds in memory
 
@@ -372,7 +372,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.appl_end_seq_num.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Last Seq Num: Sequence number of the last market data message
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.appl_last_seq_num = {}
@@ -400,7 +400,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.appl_last_seq_num.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Num: Message sequence number, counting from 1
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.appl_seq_num = {}
@@ -428,7 +428,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.appl_seq_num.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Appl Seq Num: Sell order index, counting from 1; 0 means no corresponding order
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.ask_appl_seq_num = {}
@@ -456,7 +456,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.ask_appl_seq_num.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Value Trade: Matching trade value
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.auction_value_trade = {}
@@ -490,7 +490,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.auction_value_trade.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Volume Trade: Matching trade volume
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.auction_volume_trade = {}
@@ -524,7 +524,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.auction_volume_trade.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Appl Seq Num: Buy order index, counting from 1; 0 means no corresponding order
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.bid_appl_seq_num = {}
@@ -552,7 +552,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.bid_appl_seq_num.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Length: The length of a message body
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.body_length = {}
@@ -580,7 +580,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.body_length.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reason: Reject reason
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_reason = {}
@@ -608,7 +608,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_reason.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Ref Id: Business layer ID of the rejected message
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_ref_id = {}
@@ -633,7 +633,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_ref_id.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Text: Reject reason text, up to 50 bytes that may include Chinese characters
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_text = {}
@@ -658,7 +658,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_text.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel: Channel number; channels in the same market are not repeated and the data content of one
 -- channel is in order
 
@@ -687,7 +687,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.channel.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel No: Channel code
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.channel_no = {}
@@ -715,7 +715,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.channel_no.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Checksum: Adler32 checksum calculated from the start of the packet header to the end of the
 -- packet body
 
@@ -761,7 +761,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.checksum.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compressed Size: The length of the transmitted packet body after compression
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.compressed_size = {}
@@ -789,7 +789,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.compressed_size.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Confirm Id: Trade agreement number
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.confirm_id = {}
@@ -817,7 +817,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.confirm_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encrypted Size: The length of the transmitted packet body after encryption
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.encrypted_size = {}
@@ -845,7 +845,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.encrypted_size.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Channel: End of channel flag
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.end_of_channel = {}
@@ -878,7 +878,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.end_of_channel.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Execution type
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.exec_type = {}
@@ -911,7 +911,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.exec_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Days: Term in days
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.expiration_days = {}
@@ -939,7 +939,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.expiration_days.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Type: Term type
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.expiration_type = {}
@@ -971,7 +971,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.expiration_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Size: The length of the entire packet header, counted in 4 byte words from Protocol to the
 -- end of Padding
 
@@ -1000,7 +1000,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.header_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: Announcement title, up to 128 bytes that may include Chinese characters
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.headline = {}
@@ -1025,7 +1025,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.headline.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px: Price, N18(5)
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_px = {}
@@ -1059,7 +1059,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_px.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size: Quantity. In a spot bond trading snapshot the last price entry (MDEntryType 2)
 -- uses it for the trading method that produced the price: 0.001 = matching, 0.002 = click, 0.003 =
 -- negotiated, 0.004 = inquiry, 0.005 = bidding
@@ -1095,7 +1095,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_size.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Market data entry type
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_type = {}
@@ -1145,7 +1145,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_entry_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Price Level: Bid or offer book level
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_price_level = {}
@@ -1173,7 +1173,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_price_level.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Stream Id: Market data category
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_id = {}
@@ -1210,7 +1210,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mddp Market Id: Market identifier, a reserved field currently fixed as 1. Qualified with the Mddp
 -- prefix because the Bjse Binary payload declares its own MarketID, a Char[8] market code, and an
 -- unqualified name merges with it
@@ -1240,7 +1240,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.mddp_market_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: The length in bytes of one application message in the packet body
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.message_length = {}
@@ -1268,7 +1268,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.message_length.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: The count of application messages carried in the packet body
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.msg_count = {}
@@ -1296,7 +1296,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.msg_count.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of a message
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.msg_type = {}
@@ -1342,7 +1342,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.msg_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Id: Announcement identifier, effective when ResendType = 2; an empty string requests the
 -- announcement summary
 
@@ -1368,7 +1368,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.news_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Type: Announcement type
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.news_type = {}
@@ -1406,7 +1406,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.news_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Entries: Number of market data entries
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_md_entries = {}
@@ -1434,7 +1434,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_md_entries.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Stream Id: Number of market data categories
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_md_stream_id = {}
@@ -1462,7 +1462,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_md_stream_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Orders: Number of orders disclosed at the price level; 0 means not disclosed
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_orders = {}
@@ -1490,7 +1490,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_orders.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Sub Trading Phase Codes: Number of trading phase subdivisions, reserved
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes = {}
@@ -1518,7 +1518,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_sub_trading_phase_cod
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Switch: Number of switches
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_switch = {}
@@ -1546,7 +1546,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.no_switch.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Trades: Number of trades
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.num_trades = {}
@@ -1574,7 +1574,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.num_trades.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: Total number of orders at the price level; 0 means not disclosed
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.number_of_orders = {}
@@ -1602,7 +1602,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.number_of_orders.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Order type
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.ord_type = {}
@@ -1636,7 +1636,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.ord_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Order quantity
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.order_qty = {}
@@ -1670,7 +1670,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.order_qty.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time: Time the channel heartbeat was generated
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.orig_time = {}
@@ -1721,7 +1721,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.orig_time.dissect = func
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Size: The length of the packet body before compression and encryption
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.original_size = {}
@@ -1749,7 +1749,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.original_size.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding: Byte aligned padding, meaningless, ensuring the length of the packet header is an
 -- integer multiple of 4 bytes
 
@@ -1778,7 +1778,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.padding.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Close Px: Previous close price
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.pre_close_px = {}
@@ -1812,7 +1812,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.pre_close_px.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.price = {}
@@ -1846,7 +1846,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol: Protocol identifier, fixed as 0xFF
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.protocol = {}
@@ -1874,7 +1874,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.protocol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data: Binary data, its length given by the leading RawDataLength
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.raw_data = {}
@@ -1895,7 +1895,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.raw_data.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data Format: Binary data format, such as TXT, PDF or DOC
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_format = {}
@@ -1920,7 +1920,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_format.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data Length: Binary data length
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_length = {}
@@ -1948,7 +1948,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.raw_data_length.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type: Message type of the rejected message
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.ref_msg_type = {}
@@ -1976,7 +1976,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.ref_msg_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Num: Sequence number of the rejected message
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.ref_seq_num = {}
@@ -2004,7 +2004,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.ref_seq_num.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Text: Effective only on the gateway reply; when the request is rejected, the error code is
 -- returned here
 
@@ -2030,7 +2030,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.reject_text.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Status: Retransmission status, effective only on the gateway reply
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.resend_status = {}
@@ -2065,7 +2065,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.resend_status.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Type: Retransmission type
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.resend_type = {}
@@ -2098,7 +2098,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.resend_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Security code, six digits behind two leading spaces
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_id = {}
@@ -2123,7 +2123,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Source: Security code source, behind one leading space
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_id_source = {}
@@ -2152,7 +2152,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_id_source.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Switch Status: Switch status
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_status = {}
@@ -2185,7 +2185,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_status.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Switch Type: Switch type
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_type = {}
@@ -2227,7 +2227,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_switch_type.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Security short name
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_symbol = {}
@@ -2252,7 +2252,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_symbol.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Id: Identifies different senders on the same multicast address and port
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.sender_id = {}
@@ -2280,7 +2280,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.sender_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the packet, maintained per sender per channel and advancing by one
 -- for each message carried
 
@@ -2309,7 +2309,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.seq_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Period: Settlement period
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.settl_period = {}
@@ -2344,7 +2344,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.settl_period.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Type: Settlement method
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.settl_type = {}
@@ -2377,7 +2377,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.settl_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.side = {}
@@ -2412,7 +2412,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Num: Number of securities
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.stock_num = {}
@@ -2440,7 +2440,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.stock_num.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Trading Phase Code: Trading phase code of the trading type
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_code = {}
@@ -2465,7 +2465,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_code.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Value Trade: Total trade value
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.total_value_trade = {}
@@ -2499,7 +2499,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.total_value_trade.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Trade: Total trade volume
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.total_volume_trade = {}
@@ -2533,7 +2533,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.total_volume_trade.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Money: Trade value in yuan
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trade_money = {}
@@ -2567,7 +2567,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trade_money.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trade_price = {}
@@ -2601,7 +2601,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trade_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qty: Trade quantity
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trade_qty = {}
@@ -2635,7 +2635,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trade_qty.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Time of the most recent trade
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trade_time = {}
@@ -2686,7 +2686,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trade_time.dissect = fun
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Code: Trading phase code of the product. Only the first two characters are used:
 -- character 0 is the phase, S = start before the open, O = opening call auction, T = continuous
 -- trading, E = closed, H = temporary halt, V = volatility interruption; character 1 is 0 = cannot
@@ -2714,7 +2714,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trading_phase_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Type
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trading_type = {}
@@ -2750,7 +2750,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trading_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Order time
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.transact_time = {}
@@ -2801,7 +2801,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.transact_time.dissect = 
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Protocol version number, currently 0x01
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.version = {}
@@ -2834,7 +2834,7 @@ end
 -- Dissect Neeq NeeqSecurities MulticastMarketData BjseBinary 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Trailer: Bjse Mddp Packet Trailer, transmitted without encryption
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_trailer = {}
@@ -2876,7 +2876,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_trailer.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Lending Trade Tick Message: Trade tick of refinancing securities lending, market data
 -- category 023, published in real time; it has no extension fields and is not yet enabled.
 
@@ -2963,7 +2963,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_trade
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Negotiated Trade Tick Message: Trade tick of negotiated trading in spot bond trading,
 -- market data category 012, published in real time.
 
@@ -3058,7 +3058,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_negotiated_tra
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Matching Large Trade Tick Message: Trade tick of large lot matching in spot bond
 -- trading, market data category 011, published in real time.
 
@@ -3153,7 +3153,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Lending Order Tick Message: Order tick of refinancing securities lending, market data
 -- category 023, published in real time; not yet enabled.
 
@@ -3236,7 +3236,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.securities_lending_order
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agreement Trading Order Tick Message: Order tick of agreement trading on the trading support
 -- platform, market data category 021, published in real time; not yet enabled.
 
@@ -3315,7 +3315,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.agreement_trading_order_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Matching Large Order Tick Message: Order tick of large lot matching in spot bond
 -- trading, market data category 011, published in real time.
 
@@ -3402,7 +3402,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_matching_large
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Md Entries: Market data entries giving the index points
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.index_md_entries = {}
@@ -3454,7 +3454,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.index_md_entries.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Snapshot Message: Snapshot of Beijing Stock Exchange indices and volume statistics, market
 -- data category 030, published every 3 seconds; not yet enabled.
 
@@ -3561,7 +3561,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.index_snapshot_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orders: The individual order quantities disclosed at this price level
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.orders = {}
@@ -3609,7 +3609,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.orders.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entries: Market data entries disclosing the order book, with the orders at each price level
 -- nested inside
 
@@ -3697,7 +3697,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_entries.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trading Snapshot Message: Snapshot of centralized auction trading of stocks, convertible
 -- bonds and other cash products, market data category 020, published every 3 seconds; not yet
 -- enabled.
@@ -3806,7 +3806,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.auction_trading_snapshot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Trading Phase Codes: One entry per trading phase subdivision, giving its code and trading
 -- type
 
@@ -3859,7 +3859,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Trading Snapshot Message: Snapshot of spot bond trading, market data category 010,
 -- published every 3 seconds.
 
@@ -3996,7 +3996,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.bond_spot_trading_snapsh
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcement Message: Carries an announcement file; an empty NewsID marks the announcement
 -- summary, a text list of NewsNo, NewsID, Headline, RawDataLength, OrigTime and NewsType for every
 -- announcement issued. Under the multicast distribution protocol with announcement landing enabled,
@@ -4083,7 +4083,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.announcement_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Switch: One entry per security switch, giving its type and status
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.switch = {}
@@ -4135,7 +4135,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.switch.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Real Time Status Message: Real time status of a security, published every 10 minutes;
 -- the switch types are not yet enabled.
 
@@ -4217,7 +4217,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.security_real_time_statu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Message: Rejects an application message that satisfies the session layer rules
 -- but not the business layer rules, mainly an invalid retransmission request.
 
@@ -4276,7 +4276,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.business_reject_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Stream I Ds: One entry per market data category carried on the channel
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_i_ds = {}
@@ -4332,7 +4332,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.md_stream_i_ds.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Channel Statistics Message: Sent by each snapshot channel every 15 seconds.
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message = {}
@@ -4398,7 +4398,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.snapshot_channel_statist
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Message: Sent by the Vendor Supplied System to request tick data or announcements
 -- again; the gateway returns the data and then the same message type to mark the retransmission
 -- complete or report why it failed, so both sides transmit this message type.
@@ -4466,7 +4466,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.retransmission_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Heartbeat Message: Sent on a market data channel every 3 seconds, carrying the sequence
 -- number of the last tick message on the channel.
 
@@ -4521,7 +4521,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.channel_heartbeat_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.payload = {}
@@ -4555,7 +4555,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.payload.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Bjse Binary message header, defining the type and body length of a message
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.message_header = {}
@@ -4601,7 +4601,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.message_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Bjse Binary application messages carried by this packet; messages are never transmitted
 -- across packets
 
@@ -4670,7 +4670,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.messages.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Lengths: Table giving the length of each application message in the packet, letting a
 -- receiver split messages without parsing them
 
@@ -4719,7 +4719,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.message_lengths.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: Bjse Mddp message block, an optional table of message lengths followed by the
 -- application messages; this is the packet body proper, named apart from the Packet Body branch
 -- that selects it
@@ -4776,7 +4776,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.message_block.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Flow Heartbeat: Sent periodically on a data flow whose Resend By Seq Num flag is set, to
 -- inform the receiver of the sequence number of the last data message sent on the flow; the Seq Num
 -- is 0 when no application message has been sent. It has no packet body
@@ -4797,7 +4797,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.data_flow_heartbeat.diss
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Flow End: A special data flow heartbeat packet informing the receiver that all service data
 -- on the current data flow has been sent, marked by a Msg Count of 0xFFFF on a non zero Channel
 
@@ -4817,7 +4817,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.data_flow_end.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multicast Heartbeat: Sent every 5 seconds on a multicast flow carrying no application data so a
 -- receiver can detect the status of the multicast channel; it has no packet body and can be
 -- discarded on receipt. Failure to receive any data within 3 heartbeat periods indicates the
@@ -4839,7 +4839,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.multicast_heartbeat.diss
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Body: Branch
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_body = {}
@@ -4863,7 +4863,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_body.dissect = fu
   return neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.message_block.dissect(buffer, offset, packet, parent, flag, msg_count)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flag: Flag bits identifying packet attributes, most significant bit first
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.flag = {}
@@ -4934,7 +4934,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.flag.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Bjse Mddp Packet Header, transmitted without encryption
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header = {}
@@ -5083,7 +5083,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_header.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bjse Mddp Multicast Packet
 
 neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet = {}

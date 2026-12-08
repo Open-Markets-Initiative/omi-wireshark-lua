@@ -250,7 +250,7 @@ end
 -- Nasdaq NtxOptions DepthOfMarket Itch 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask: The display ask price of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask = {}
@@ -284,7 +284,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The display ask price of the new quote. NOTE: When converted to a decimal format, this
 -- price is in fixed point format with 3 whole number places followed by 2 decimal digits.
 
@@ -319,7 +319,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: The display ask price of the replaced quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_price_long = {}
@@ -353,7 +353,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_price_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Reference Delta Number: The ask reference number delta associated with the replaced quote
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_reference_delta_number = {}
@@ -381,7 +381,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_reference_delta_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Reference Number Delta: The ask reference number delta associated with the new quote
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_reference_number_delta = {}
@@ -409,7 +409,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_reference_number_delta.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: The ask contracts of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_size = {}
@@ -437,7 +437,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Long: The ask contracts of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_size_long = {}
@@ -465,7 +465,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.ask_size_long.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Uniquely identifies the Auction for the trading day.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.auction_id = {}
@@ -493,7 +493,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.auction_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of Auction:
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.auction_type = {}
@@ -528,7 +528,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.auction_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Reference Number
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.base_reference_number = {}
@@ -556,7 +556,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.base_reference_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid: The display bid price of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid = {}
@@ -590,7 +590,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The display bid price of the new quote. NOTE: When converted to a decimal format, this
 -- price is in fixed point format with 3 whole number places followed by 2 decimal digits.
 
@@ -625,7 +625,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: The display bid price of the replaced quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid_price_long = {}
@@ -659,7 +659,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid_price_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Reference Number Delta: The bid reference number delta associated with the new quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid_reference_number_delta = {}
@@ -687,7 +687,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid_reference_number_delta.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: The bid contracts of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid_size = {}
@@ -715,7 +715,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: The bid contracts of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid_size_long = {}
@@ -743,7 +743,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.bid_size_long.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of non-display order on the book being matched.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.buy_sell_indicator = {}
@@ -776,7 +776,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.buy_sell_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Contracts: The number of contracts to be removed from the display size of the order as
 -- the result of a cancellation.
 
@@ -805,7 +805,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.cancelled_contracts.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Reason
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.change_reason = {}
@@ -839,7 +839,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.change_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Number: Trade Group Id. Ties together all trades of a given atomic transaction in the
 -- matching engine.
 
@@ -868,7 +868,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.cross_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The BX auction session for which the message is being generated.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.cross_type = {}
@@ -901,7 +901,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.cross_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the options security in the BX
 -- Options Market. The allowable values are:
 
@@ -937,7 +937,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.current_trading_state.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Firm Indicator: For Order Exposure (AuctionType=I) only. Indicates the order capacity:
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.customer_firm_indicator = {}
@@ -973,7 +973,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.customer_firm_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.event_code = {}
@@ -1011,7 +1011,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.event_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Contracts: The number of contracts executed.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.executed_contracts = {}
@@ -1039,7 +1039,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.executed_contracts.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Day of the Month of expiration (1- 31)
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.expiration_date = {}
@@ -1067,7 +1067,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.expiration_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month (1-12)
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.expiration_month = {}
@@ -1095,7 +1095,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.expiration_month.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.expiration_year = {}
@@ -1123,7 +1123,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.expiration_year.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.explicit_strike_price = {}
@@ -1157,7 +1157,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.explicit_strike_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Indicates the market side of the imbalance
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.imbalance_direction = {}
@@ -1190,7 +1190,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.imbalance_direction.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Price: The imbalance price. 0 for Price Improvement (PRISM) Auction
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.imbalance_price = {}
@@ -1224,7 +1224,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.imbalance_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Volume: The imbalance contracts.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.imbalance_volume = {}
@@ -1252,7 +1252,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.imbalance_volume.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Side: The type of order being added.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.market_side = {}
@@ -1285,7 +1285,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.market_side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Execution Id. Identifies the component of an execution. Unique for a given day. The
 -- match number is also referenced in the Trade Break Message.
 
@@ -1314,7 +1314,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.match_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.message_count = {}
@@ -1342,7 +1342,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.message_length = {}
@@ -1370,7 +1370,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.message_type = {}
@@ -1426,7 +1426,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation for this option. See Notes below for further explanation:
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.mpv = {}
@@ -1460,7 +1460,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.mpv.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of timestamp
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.nanoseconds = {}
@@ -1488,7 +1488,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.nanoseconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Reference Number Delta: The new reference number delta associated with the new order.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.new_reference_number_delta = {}
@@ -1516,7 +1516,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.new_reference_number_delta.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open State: The allowable values are Yes and No
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.open_state = {}
@@ -1549,7 +1549,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.open_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID assigned daily, valid for trading day.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.option_id = {}
@@ -1577,7 +1577,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.option_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: “C” = Call option “P” = Put option
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.option_type = {}
@@ -1610,7 +1610,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.option_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Closing Type: Denotes which System Event is used to trigger the option closing process.
 -- “N” = Normal Hours “L” = Late Hours
 
@@ -1644,7 +1644,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.options_closing_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number Delta: The unique reference number delta assigned to the new order. The
 -- order reference number is Increasing, but not necessarily sequential.
 
@@ -1673,7 +1673,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.order_reference_number_delta.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Ask Reference Number Delta: The original ask reference number delta that is replaced
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.original_ask_reference_number_delta = {}
@@ -1701,7 +1701,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.original_ask_reference_number_delta.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Bid Reference Number Delta: The original bid reference number delta that is replaced
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.original_bid_reference_number_delta = {}
@@ -1729,7 +1729,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.original_bid_reference_number_delta.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Reference Number Delta: The original reference number delta associated with the order
 -- being replaced.
 
@@ -1758,7 +1758,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.original_reference_number_delta.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Contracts: The total number of contracts that are eligible to be matched at the Current
 -- Reference Price. 0 for Price Improvement (PRISM) Auction.
 
@@ -1787,7 +1787,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.paired_contracts.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order being added to the book. NOTE: When converted to a
 -- decimal format, this price is in fixed point format with 3 whole number places followed by 2
 -- decimal digits.
@@ -1823,7 +1823,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The display price of the new order being added to the book.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.price_long = {}
@@ -1857,7 +1857,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.price_long.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected on time and sale displays and volume
 -- calculations.
 
@@ -1891,7 +1891,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.printable.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Number Delta: The order/quote reference number delta associated with the executed
 -- order.
 
@@ -1920,7 +1920,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.reference_number_delta.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Number Deltan: The order/quote side reference number delta associated with the
 -- cancelled order/quote. n = 0 to (Total Number – 1)
 
@@ -1949,7 +1949,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.reference_number_deltan.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.reserved_3 = {}
@@ -1977,7 +1977,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.reserved_3.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.second = {}
@@ -2015,7 +2015,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.second.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the security symbol.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.security_symbol = {}
@@ -2040,7 +2040,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.security_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.sequence_number = {}
@@ -2068,7 +2068,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.session = {}
@@ -2109,7 +2109,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Identifies the source of the Option, valid for the trading day
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.source = {}
@@ -2137,7 +2137,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.source.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Reference Number Deltas: The number of single side deletes in this block. Max
 -- possible value = 360
 
@@ -2166,7 +2166,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.total_number_of_reference_number_delta
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Denotes whether or not this option is tradable at the exchange. The allowable values
 -- are:
 
@@ -2200,7 +2200,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.tradable.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within exchange.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.underlying_symbol = {}
@@ -2225,7 +2225,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.underlying_symbol.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The total number of contracts of the new order being added to the book.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.volume = {}
@@ -2253,7 +2253,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.volume.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Long: The total number of contracts of the new order being added to the book.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.volume_long = {}
@@ -2281,7 +2281,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.volume_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.timestamp = {}
@@ -2355,7 +2355,7 @@ end
 -- Dissect Nasdaq NtxOptions DepthOfMarket Itch 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Order Imbalance Indicator Message: BX disseminates NOII data at 5-second intervals in the
 -- minutes leading up to the BX Opening Auction events. This message is also used for price
 -- improvement (PRISM) auctions.
@@ -2435,7 +2435,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.net_order_imbalance_indicator_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Or Order Execution Message: An Add Quote Message indicates that a new quote has been
 -- accepted by the BX Option system and was added to the displayable book. The message includes a
 -- unique
@@ -2487,7 +2487,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.broken_trade_or_order_execution_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Cross Trade Message: Options Auction Trade message is sent for every option when an
 -- auction in that option is completed. The message indicates the bulk volume associated with the
 -- auction event.
@@ -2555,7 +2555,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.options_cross_trade_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Auction Options Trade Message: This Options Trade Message is designed to provide execution
 -- details for normal match events involving non-displayable order types. (Note: There is a separate
 -- message for BX Option auction events.)
@@ -2623,7 +2623,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.non_auction_options_trade_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Delete Message: This message contains a block of Single Side Deletes. Each reference number
 -- inside the block represents an order or a side of a quote that is being cancelled. All remaining
 -- contracts are no longer accessible so the side should be removed from the book.
@@ -2675,7 +2675,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.block_delete_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Delete Message: The message is sent when a single quote is being cancelled. All remaining
 -- contracts are no longer accessible so the quote should be removed from the book.
 
@@ -2726,7 +2726,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.quote_delete_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Replace Message Long Form: This message is sent whenever a quote on the book is replaced.
 -- The replaced quote has new sequence numbers on both sides. These new sequence numbers replace the
 -- prior sequence numbers on the quote.
@@ -2802,7 +2802,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.quote_replace_message_long_form.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Replace Message Short Form: This message is sent whenever a quote on the book is replaced.
 -- The replaced quote has new sequence numbers on both sides. These new sequence numbers replace the
 -- prior sequence numbers on the quote.
@@ -2878,7 +2878,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.quote_replace_message_short_form.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Message: This message is sent whenever an order or a side of a quote is being
 -- updated for price and (or) contracts. The reference number associated with the order quote is
 -- unchanged.
@@ -2938,7 +2938,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.single_side_update_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Delete Message: The message is sent when an order or a side of a quote is being
 -- cancelled. All remaining contracts are no longer accessible so the side should be removed from
 -- the book.
@@ -2986,7 +2986,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.single_side_delete_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Message Long Form: This message is sent whenever an order or one side of a
 -- quote on the book is replaced. The replacement has a new sequence number and replaces the prior
 -- sequence number. For bandwidth efficiency reasons, this message can be published in either short
@@ -3047,7 +3047,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.single_side_replace_message_long_form.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Message Short Form: This message is sent whenever an order or one side of a
 -- quote on the book is replaced. The replacement has a new sequence number and replaces the prior
 -- sequence number. For bandwidth efficiency reasons, this message can be published in either short
@@ -3108,7 +3108,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.single_side_replace_message_short_form
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of a partial cancellation.
 
@@ -3159,7 +3159,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.order_cancel_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Order Executed With Price Message: This message is sent whenever an incoming Side
 -- order is executed against the book in whole or in part at a price different from the initial
 -- display price. Since the execution price is different than the display price of the original
@@ -3231,7 +3231,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.single_side_order_executed_with_price_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Executed Message: A “Side order” represents an order or one side of a quote.
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.single_side_executed_message = {}
@@ -3289,7 +3289,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.single_side_executed_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Message Long Form: An Add Quote Message indicates that a new quote has been accepted by
 -- the BX Option system and was added to the displayable book. The message includes a unique
 
@@ -3360,7 +3360,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.add_quote_message_long_form.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Message Short Form: An Add Quote Message indicates that a new quote has been accepted
 -- by the BX Option system and was added to the displayable book. The message includes a unique
 
@@ -3431,7 +3431,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.add_quote_message_short_form.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message Long Form: An Add Order Message indicates that a new order has been accepted by
 -- the BX Option system and was added to the displayable book. The message includes a day-unique
 -- Order Reference Number used by BX to track the order.
@@ -3495,7 +3495,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.add_order_message_long_form.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message Short Form: An Add Order Message indicates that a new order has been accepted
 -- by the BX Option system and was added to the displayable book. The message includes a day-unique
 -- Order Reference Number used by BX to track the order.
@@ -3559,7 +3559,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.add_order_message_short_form.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Open Message: BX plans to disseminate the Option Open Message for each option as soon as
 -- the opening is completed. Upon receipt of the open state message, firms should be advised that
 -- the option denoted in the message is now available for auto execution within the BX Options
@@ -3613,7 +3613,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.option_open_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: BX uses this administrative message to indicate the current trading
 -- status of an index or equity option within the BX Options Market.
 
@@ -3664,7 +3664,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.trading_action_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Directory Message: At the start of each trading day, BX disseminates options symbol
 -- directory messages for all active options symbols in the BX option system.
 
@@ -3755,7 +3755,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.option_directory_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Reference Message: This message indicates the base reference number to which all the
 -- order/quote/trade reference number deltas must be added to obtain the absolute order/quote BX
 -- reference number.
@@ -3803,7 +3803,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.base_reference_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event. The format is as follows:
 
@@ -3850,7 +3850,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.system_event_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: This message is sent every second for which at least one BX Depth message is
 -- being generated.
 
@@ -3900,7 +3900,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.seconds_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.payload = {}
@@ -3944,7 +3944,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.message_header = {}
@@ -3990,7 +3990,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.message = {}
@@ -4060,7 +4060,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.end_of_session = {}
@@ -4079,7 +4079,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.heartbeat = {}
@@ -4098,7 +4098,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.messages = {}
@@ -4130,7 +4130,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.messages.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.packet_header = {}
@@ -4183,7 +4183,7 @@ nasdaq_ntxoptions_depthofmarket_itch_v1_3.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_ntxoptions_depthofmarket_itch_v1_3.packet = {}

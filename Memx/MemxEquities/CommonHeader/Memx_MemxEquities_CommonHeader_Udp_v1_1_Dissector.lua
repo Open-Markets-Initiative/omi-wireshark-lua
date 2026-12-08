@@ -106,7 +106,7 @@ end
 -- Memx MemxEquities CommonHeader Udp 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 memx_memxequities_commonheader_udp_v1_1.header_length = {}
@@ -134,7 +134,7 @@ memx_memxequities_commonheader_udp_v1_1.header_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 memx_memxequities_commonheader_udp_v1_1.message_count = {}
@@ -162,7 +162,7 @@ memx_memxequities_commonheader_udp_v1_1.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 memx_memxequities_commonheader_udp_v1_1.message_length = {}
@@ -190,7 +190,7 @@ memx_memxequities_commonheader_udp_v1_1.message_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type
 
 memx_memxequities_commonheader_udp_v1_1.message_type = {}
@@ -224,7 +224,7 @@ memx_memxequities_commonheader_udp_v1_1.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message: The wrapped protocol's sbe message, read as the bytes remaining in the frame
 
 memx_memxequities_commonheader_udp_v1_1.sbe_message = {}
@@ -245,7 +245,7 @@ memx_memxequities_commonheader_udp_v1_1.sbe_message.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number
 
 memx_memxequities_commonheader_udp_v1_1.sequence_number = {}
@@ -273,7 +273,7 @@ memx_memxequities_commonheader_udp_v1_1.sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Session identifier
 
 memx_memxequities_commonheader_udp_v1_1.session_id = {}
@@ -306,7 +306,7 @@ end
 -- Dissect Memx MemxEquities CommonHeader Udp 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Message List Element
 
 memx_memxequities_commonheader_udp_v1_1.message = {}
@@ -372,7 +372,7 @@ memx_memxequities_commonheader_udp_v1_1.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message
 
 memx_memxequities_commonheader_udp_v1_1.sequenced_message = {}
@@ -436,7 +436,7 @@ memx_memxequities_commonheader_udp_v1_1.sequenced_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: No further sequenced messages will be sent for this session
 
 memx_memxequities_commonheader_udp_v1_1.session_shutdown = {}
@@ -455,7 +455,7 @@ memx_memxequities_commonheader_udp_v1_1.session_shutdown.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: The session is active; no data follows the header
 
 memx_memxequities_commonheader_udp_v1_1.heartbeat = {}
@@ -474,7 +474,7 @@ memx_memxequities_commonheader_udp_v1_1.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 memx_memxequities_commonheader_udp_v1_1.sequenced_messages = {}
@@ -496,7 +496,7 @@ memx_memxequities_commonheader_udp_v1_1.sequenced_messages.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header
 
 memx_memxequities_commonheader_udp_v1_1.common_header = {}
@@ -550,7 +550,7 @@ memx_memxequities_commonheader_udp_v1_1.common_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Datagram
 
 memx_memxequities_commonheader_udp_v1_1.packet = {}

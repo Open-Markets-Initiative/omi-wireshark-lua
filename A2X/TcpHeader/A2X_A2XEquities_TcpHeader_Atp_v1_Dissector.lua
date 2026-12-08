@@ -91,7 +91,7 @@ end
 -- A2X A2XEquities TcpHeader Atp 1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of message including this header
 
 a2x_a2xequities_tcpheader_atp_v1.length = {}
@@ -119,7 +119,7 @@ a2x_a2xequities_tcpheader_atp_v1.length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq No: Message sequence number from the user or A2X
 
 a2x_a2xequities_tcpheader_atp_v1.msg_seq_no = {}
@@ -147,7 +147,7 @@ a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type
 
 a2x_a2xequities_tcpheader_atp_v1.msg_type = {}
@@ -175,7 +175,7 @@ a2x_a2xequities_tcpheader_atp_v1.msg_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload
 
 a2x_a2xequities_tcpheader_atp_v1.payload = {}
@@ -201,7 +201,7 @@ end
 -- Dissect A2X A2XEquities TcpHeader Atp 1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: A2X Atp message header
 
 a2x_a2xequities_tcpheader_atp_v1.message_header = {}
@@ -251,7 +251,7 @@ a2x_a2xequities_tcpheader_atp_v1.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: A2X Atp Message
 
 a2x_a2xequities_tcpheader_atp_v1.message = {}
@@ -335,7 +335,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A2X Atp Tcp Message Block
 
 a2x_a2xequities_tcpheader_atp_v1.packet = {}

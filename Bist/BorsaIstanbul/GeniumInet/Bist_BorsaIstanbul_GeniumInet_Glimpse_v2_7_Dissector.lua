@@ -322,7 +322,7 @@ end
 -- Bist BorsaIstanbul GeniumInet Glimpse 2.7 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -363,7 +363,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.accepted_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.accepted_session = {}
@@ -388,7 +388,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.accepted_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Indicates the number of securities that represents a block lot for the order
 -- book. A value of 0 indicates that this lot type is undefined for the order book
 
@@ -417,7 +417,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type = {}
@@ -453,7 +453,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Id: Denotes the primary identifier of the combination order book
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id = {}
@@ -481,7 +481,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.debug_text = {}
@@ -502,7 +502,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.debug_text.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Nominal Value: Number of decimals in Nominal Value
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value = {}
@@ -543,7 +543,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Price: Number of decimals used in price for this order book. A value of 256 means
 -- that the instrument is traded in fractions (each fraction is 1/256)
 
@@ -572,7 +572,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Strike Price: Number of decimals used in Strike Price for this order book. Only
 -- applicable for derivative instruments
 
@@ -614,7 +614,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Date of order expiration. Only applicable for derivative instruments. Valid
 -- format is YYYYMMDD
 
@@ -646,7 +646,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Financial product type of the order book
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product = {}
@@ -693,7 +693,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code identifying security
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.isin = {}
@@ -718,7 +718,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.isin.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Order Book Id: Order book ID of the leg instrument
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id = {}
@@ -746,7 +746,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio = {}
@@ -774,7 +774,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Leg side of the combination
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side = {}
@@ -807,7 +807,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human-readable long name of security
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.long_name = {}
@@ -832,7 +832,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.long_name.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type = {}
@@ -864,7 +864,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds = {}
@@ -892,7 +892,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value = {}
@@ -920,7 +920,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs. Only applicable for combination instruments
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs = {}
@@ -948,7 +948,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size: Indicates the number of securities that represents an odd lot for the order book. A
 -- value of 0 indicates that this lot type is undefined for the order book
 
@@ -977,7 +977,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.odd_lot_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Denotes the primary identifier of an order book. Expired Order book IDs may be
 -- reused for new instruments.
 
@@ -1043,7 +1043,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The identifier assigned to the new order. Only unique per order book and side
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id = {}
@@ -1071,7 +1071,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length = {}
@@ -1099,7 +1099,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Market participant identifier associated with the entered order
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.participant_id = {}
@@ -1124,7 +1124,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.participant_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.password = {}
@@ -1149,7 +1149,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order. If bit 31 is set (MIN_INT), this represents a market
 -- order
 
@@ -1183,7 +1183,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from = {}
@@ -1216,7 +1216,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry. Zero (0) means infinity
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to = {}
@@ -1252,7 +1252,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Option type. A value of 0 indicates that Put or Call is undefined for the order book
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call = {}
@@ -1286,7 +1286,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The visible quantity of the order. Orders with an undisclosed quantity will have this
 -- field set to 0
 
@@ -1315,7 +1315,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Sequence Number: Transaction-based and sequential number starting from 1. Used only in
 -- ranking logic with ranking time. Does not show order book position
 
@@ -1344,7 +1344,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Time: Ranking timestamp, in nanoseconds
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_time = {}
@@ -1372,7 +1372,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Type: Specifies what ranking type should be used. 1 = Price Time
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type = {}
@@ -1404,7 +1404,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code = {}
@@ -1437,7 +1437,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1478,7 +1478,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.requested_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1504,7 +1504,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.requested_session.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4 = {}
@@ -1532,7 +1532,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the quantity that represents a round lot for the issue
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size = {}
@@ -1560,7 +1560,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.second = {}
@@ -1600,7 +1600,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.second.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Genium INET ITCH SoupBinTCP sequence number when the snapshot was taken. To be
 -- used when logging in to the SoupBinTCP ITCH feed. While GLIMPSE is a binary feed, the SoupBinTCP
 -- sequence number is represented using ASCII characters
@@ -1627,7 +1627,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type = {}
@@ -1667,7 +1667,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type = {}
@@ -1704,7 +1704,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction: Specifies Short Sell status and what Short Sell validation rule should be
 -- used
 
@@ -1739,7 +1739,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Buy or sell order
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.side = {}
@@ -1772,7 +1772,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of Order Book State
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.state_name = {}
@@ -1797,7 +1797,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.state_name.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Only applicable for derivative instruments
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price = {}
@@ -1830,7 +1830,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security short name
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.symbol = {}
@@ -1855,7 +1855,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the given price range
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size = {}
@@ -1883,7 +1883,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.trading_currency = {}
@@ -1908,7 +1908,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.trading_currency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Order Book Id: Order book ID of underlying instrument. Only applicable for derivative
 -- instruments except for combinations
 
@@ -1937,7 +1937,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1959,7 +1959,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type = {}
@@ -1987,7 +1987,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.username = {}
@@ -2012,7 +2012,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.username.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.timestamp = {}
@@ -2062,7 +2062,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.timestamp.dissect = function(buffer, 
   return bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Nominal Value
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value = {}
@@ -2131,7 +2131,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price = {}
@@ -2198,7 +2198,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.dissect = function(buffe
   return bist_borsaistanbul_geniuminet_glimpse_v2_7.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price From
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from = {}
@@ -2265,7 +2265,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from.dissect = function(
   return bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price To
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to = {}
@@ -2339,7 +2339,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to.dissect = function(bu
   return bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price = {}
@@ -2416,7 +2416,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Size
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size = {}
@@ -2478,7 +2478,7 @@ end
 -- Dissect Bist BorsaIstanbul GeniumInet Glimpse 2.7
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2498,7 +2498,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2518,7 +2518,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.server_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: Returns the current ITCH sequence number to be used when connecting to
 -- the ITCH feed. To maintain a real-time order display, firms should begin to process real-time
 -- Genium INET ITCH messages beginning with the sequence number stated in this snapshot message.
@@ -2563,7 +2563,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.end_of_snapshot_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Attributes: Additional order attributes. Applicable types may be defined by the marketplace
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes = {}
@@ -2614,7 +2614,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order With Mpid Attribution: Note: not applicable for BIST markets. Would be generated for
 -- attributed orders and quotations entered into the Genium INET Trading system.
 
@@ -2697,7 +2697,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.add_order_with_mpid_attribution.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order No Mpid Attribution: Indicates that a new order has been accepted by the Genium INET
 -- Trading system and was added to the displayable book. Generated for unattributed orders. The
 -- message includes an Order ID that is unique per order book and side.
@@ -2777,7 +2777,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.add_order_no_mpid_attribution.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: Relays information on order book state changes.
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_state_message = {}
@@ -2827,7 +2827,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_state_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Status: Indicates the short sell rules of an order book. Sent for order books which
 -- might have short sell allowing prior to the start of system. If an order book is absent from this
 -- message, clients should assume that the order book has no short selling rules at the start-of-day
@@ -2880,7 +2880,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sell_status.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry: Contains information on a tick size for a price range. Together, all Tick
 -- Size messages with the same order book ID form a complete Tick Size Table.
 
@@ -2939,7 +2939,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size_table_entry.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Leg: A specialized directory message used when Combination order books are
 -- traded at the marketplace. It represents both standard combinations defined by the exchange, and
 -- tailor-made combinations created by members.
@@ -2999,7 +2999,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_leg.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory: Order book directory messages are disseminated for all active securities,
 -- including halted securities, in the Genium INET Trading system.
 
@@ -3128,7 +3128,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Sent every second for which at least one message is being generated. Contains
 -- the number of seconds since the start of 1970-01-01 00:00:00 UTC, also called Unix Time.
 
@@ -3178,7 +3178,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.seconds_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -3207,7 +3207,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -3301,7 +3301,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_data_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -3344,7 +3344,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.login_rejected_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -3398,7 +3398,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.login_accepted_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3454,7 +3454,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.debug_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.server_payload = {}
@@ -3479,7 +3479,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.server_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_header = {}
@@ -3525,7 +3525,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.server_soup_bin_tcp_packet = {}
@@ -3606,7 +3606,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet = {}
@@ -3662,7 +3662,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet.dissect = function(buff
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3682,7 +3682,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.logout_request.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3702,7 +3702,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.client_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3764,7 +3764,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3819,7 +3819,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.login_request_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.client_payload = {}
@@ -3843,7 +3843,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.client_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_header = {}
@@ -3889,7 +3889,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.client_soup_bin_tcp_packet = {}
@@ -3970,7 +3970,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet = {}

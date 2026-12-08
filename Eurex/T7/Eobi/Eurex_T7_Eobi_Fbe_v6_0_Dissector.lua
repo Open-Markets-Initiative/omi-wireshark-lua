@@ -239,7 +239,7 @@ end
 -- Eurex T7 Eobi Fbe 6.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side
 
 eurex_t7_eobi_fbe_v6_0.aggressor_side = {}
@@ -277,7 +277,7 @@ eurex_t7_eobi_fbe_v6_0.aggressor_side.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Time
 
 eurex_t7_eobi_fbe_v6_0.aggressor_time = {}
@@ -312,7 +312,7 @@ eurex_t7_eobi_fbe_v6_0.aggressor_time.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Trade Indicator
 
 eurex_t7_eobi_fbe_v6_0.algorithmic_trade_indicator = {}
@@ -347,7 +347,7 @@ eurex_t7_eobi_fbe_v6_0.algorithmic_trade_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Num: Application sequence number per Market Segment / Partition
 
 eurex_t7_eobi_fbe_v6_0.appl_seq_num = {}
@@ -380,7 +380,7 @@ eurex_t7_eobi_fbe_v6_0.appl_seq_num.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Reset Indicator: Indicates whether Application Sequence Number was reset for this Market
 -- Segment
 
@@ -419,7 +419,7 @@ eurex_t7_eobi_fbe_v6_0.appl_seq_reset_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px
 
 eurex_t7_eobi_fbe_v6_0.bid_px = {}
@@ -463,7 +463,7 @@ eurex_t7_eobi_fbe_v6_0.bid_px.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 eurex_t7_eobi_fbe_v6_0.bid_size = {}
@@ -496,7 +496,7 @@ eurex_t7_eobi_fbe_v6_0.bid_size.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Len: Total packet body length in bytes (header + messages)
 
 eurex_t7_eobi_fbe_v6_0.body_len = {}
@@ -529,7 +529,7 @@ eurex_t7_eobi_fbe_v6_0.body_len.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Completion Indicator: End-of-event marker (0 = more to follow, 1 = last packet of event)
 
 eurex_t7_eobi_fbe_v6_0.completion_indicator = {}
@@ -567,7 +567,7 @@ eurex_t7_eobi_fbe_v6_0.completion_indicator.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty
 
 eurex_t7_eobi_fbe_v6_0.display_qty = {}
@@ -600,7 +600,7 @@ eurex_t7_eobi_fbe_v6_0.display_qty.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id
 
 eurex_t7_eobi_fbe_v6_0.exec_id = {}
@@ -635,7 +635,7 @@ eurex_t7_eobi_fbe_v6_0.exec_id.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fast Market Indicator
 
 eurex_t7_eobi_fbe_v6_0.fast_market_indicator = {}
@@ -673,7 +673,7 @@ eurex_t7_eobi_fbe_v6_0.fast_market_indicator.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Qty
 
 eurex_t7_eobi_fbe_v6_0.imbalance_qty = {}
@@ -706,7 +706,7 @@ eurex_t7_eobi_fbe_v6_0.imbalance_qty.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Market Indicator
 
 eurex_t7_eobi_fbe_v6_0.implied_market_indicator = {}
@@ -744,7 +744,7 @@ eurex_t7_eobi_fbe_v6_0.implied_market_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Processed: Last message sequence number that was processed, regardless of
 -- message type
 
@@ -778,7 +778,7 @@ eurex_t7_eobi_fbe_v6_0.last_msg_seq_num_processed.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 eurex_t7_eobi_fbe_v6_0.last_px = {}
@@ -822,7 +822,7 @@ eurex_t7_eobi_fbe_v6_0.last_px.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Total executed matched quantity of this match event
 
 eurex_t7_eobi_fbe_v6_0.last_qty = {}
@@ -855,7 +855,7 @@ eurex_t7_eobi_fbe_v6_0.last_qty.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Time
 
 eurex_t7_eobi_fbe_v6_0.last_update_time = {}
@@ -890,7 +890,7 @@ eurex_t7_eobi_fbe_v6_0.last_update_time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty
 
 eurex_t7_eobi_fbe_v6_0.leg_ratio_qty = {}
@@ -923,7 +923,7 @@ eurex_t7_eobi_fbe_v6_0.leg_ratio_qty.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id
 
 eurex_t7_eobi_fbe_v6_0.leg_security_id = {}
@@ -956,7 +956,7 @@ eurex_t7_eobi_fbe_v6_0.leg_security_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 eurex_t7_eobi_fbe_v6_0.leg_side = {}
@@ -994,7 +994,7 @@ eurex_t7_eobi_fbe_v6_0.leg_side.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol
 
 eurex_t7_eobi_fbe_v6_0.leg_symbol = {}
@@ -1027,7 +1027,7 @@ eurex_t7_eobi_fbe_v6_0.leg_symbol.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Condition
 
 eurex_t7_eobi_fbe_v6_0.market_condition = {}
@@ -1065,7 +1065,7 @@ eurex_t7_eobi_fbe_v6_0.market_condition.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Market Segment identifier for the partition
 
 eurex_t7_eobi_fbe_v6_0.market_segment_id = {}
@@ -1098,7 +1098,7 @@ eurex_t7_eobi_fbe_v6_0.market_segment_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Sub Type
 
 eurex_t7_eobi_fbe_v6_0.match_sub_type = {}
@@ -1145,7 +1145,7 @@ eurex_t7_eobi_fbe_v6_0.match_sub_type.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Type
 
 eurex_t7_eobi_fbe_v6_0.match_type = {}
@@ -1186,7 +1186,7 @@ eurex_t7_eobi_fbe_v6_0.match_type.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px
 
 eurex_t7_eobi_fbe_v6_0.md_entry_px = {}
@@ -1230,7 +1230,7 @@ eurex_t7_eobi_fbe_v6_0.md_entry_px.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size
 
 eurex_t7_eobi_fbe_v6_0.md_entry_size = {}
@@ -1263,7 +1263,7 @@ eurex_t7_eobi_fbe_v6_0.md_entry_size.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type
 
 eurex_t7_eobi_fbe_v6_0.md_entry_type = {}
@@ -1331,7 +1331,7 @@ eurex_t7_eobi_fbe_v6_0.md_entry_type.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num: Per-packet sequence number; 0xFFFFFFFF for unsequenced packets (heartbeats)
 
 eurex_t7_eobi_fbe_v6_0.msg_seq_num = {}
@@ -1364,7 +1364,7 @@ eurex_t7_eobi_fbe_v6_0.msg_seq_num.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Legs
 
 eurex_t7_eobi_fbe_v6_0.no_legs = {}
@@ -1397,7 +1397,7 @@ eurex_t7_eobi_fbe_v6_0.no_legs.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Entries
 
 eurex_t7_eobi_fbe_v6_0.no_md_entries = {}
@@ -1430,7 +1430,7 @@ eurex_t7_eobi_fbe_v6_0.no_md_entries.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px
 
 eurex_t7_eobi_fbe_v6_0.offer_px = {}
@@ -1474,7 +1474,7 @@ eurex_t7_eobi_fbe_v6_0.offer_px.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size
 
 eurex_t7_eobi_fbe_v6_0.offer_size = {}
@@ -1507,7 +1507,7 @@ eurex_t7_eobi_fbe_v6_0.offer_size.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 eurex_t7_eobi_fbe_v6_0.ord_type = {}
@@ -1542,7 +1542,7 @@ eurex_t7_eobi_fbe_v6_0.ord_type.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad1
 
 eurex_t7_eobi_fbe_v6_0.pad1 = {}
@@ -1570,7 +1570,7 @@ eurex_t7_eobi_fbe_v6_0.pad1.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad2
 
 eurex_t7_eobi_fbe_v6_0.pad2 = {}
@@ -1598,7 +1598,7 @@ eurex_t7_eobi_fbe_v6_0.pad2.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad3
 
 eurex_t7_eobi_fbe_v6_0.pad3 = {}
@@ -1626,7 +1626,7 @@ eurex_t7_eobi_fbe_v6_0.pad3.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad4
 
 eurex_t7_eobi_fbe_v6_0.pad4 = {}
@@ -1654,7 +1654,7 @@ eurex_t7_eobi_fbe_v6_0.pad4.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad5
 
 eurex_t7_eobi_fbe_v6_0.pad5 = {}
@@ -1682,7 +1682,7 @@ eurex_t7_eobi_fbe_v6_0.pad5.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad6
 
 eurex_t7_eobi_fbe_v6_0.pad6 = {}
@@ -1710,7 +1710,7 @@ eurex_t7_eobi_fbe_v6_0.pad6.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad7
 
 eurex_t7_eobi_fbe_v6_0.pad7 = {}
@@ -1738,7 +1738,7 @@ eurex_t7_eobi_fbe_v6_0.pad7.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Partition identifier within the market segment
 
 eurex_t7_eobi_fbe_v6_0.partition_id = {}
@@ -1771,7 +1771,7 @@ eurex_t7_eobi_fbe_v6_0.partition_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Potential Security Trading Event
 
 eurex_t7_eobi_fbe_v6_0.potential_security_trading_event = {}
@@ -1809,7 +1809,7 @@ eurex_t7_eobi_fbe_v6_0.potential_security_trading_event.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Display Qty
 
 eurex_t7_eobi_fbe_v6_0.prev_display_qty = {}
@@ -1842,7 +1842,7 @@ eurex_t7_eobi_fbe_v6_0.prev_display_qty.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Price
 
 eurex_t7_eobi_fbe_v6_0.prev_price = {}
@@ -1886,7 +1886,7 @@ eurex_t7_eobi_fbe_v6_0.prev_price.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 eurex_t7_eobi_fbe_v6_0.price = {}
@@ -1930,7 +1930,7 @@ eurex_t7_eobi_fbe_v6_0.price.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Complex
 
 eurex_t7_eobi_fbe_v6_0.product_complex = {}
@@ -1986,7 +1986,7 @@ eurex_t7_eobi_fbe_v6_0.product_complex.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Time
 
 eurex_t7_eobi_fbe_v6_0.request_time = {}
@@ -2021,7 +2021,7 @@ eurex_t7_eobi_fbe_v6_0.request_time.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resting Cxl Qty
 
 eurex_t7_eobi_fbe_v6_0.resting_cxl_qty = {}
@@ -2054,7 +2054,7 @@ eurex_t7_eobi_fbe_v6_0.resting_cxl_qty.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resting Hidden Qty
 
 eurex_t7_eobi_fbe_v6_0.resting_hidden_qty = {}
@@ -2087,7 +2087,7 @@ eurex_t7_eobi_fbe_v6_0.resting_hidden_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Unique instrument identifier
 
 eurex_t7_eobi_fbe_v6_0.security_id = {}
@@ -2120,7 +2120,7 @@ eurex_t7_eobi_fbe_v6_0.security_id.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status
 
 eurex_t7_eobi_fbe_v6_0.security_status = {}
@@ -2164,7 +2164,7 @@ eurex_t7_eobi_fbe_v6_0.security_status.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type
 
 eurex_t7_eobi_fbe_v6_0.security_sub_type = {}
@@ -2197,7 +2197,7 @@ eurex_t7_eobi_fbe_v6_0.security_sub_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Event
 
 eurex_t7_eobi_fbe_v6_0.security_trading_event = {}
@@ -2235,7 +2235,7 @@ eurex_t7_eobi_fbe_v6_0.security_trading_event.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 eurex_t7_eobi_fbe_v6_0.security_trading_status = {}
@@ -2318,7 +2318,7 @@ eurex_t7_eobi_fbe_v6_0.security_trading_status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 eurex_t7_eobi_fbe_v6_0.side = {}
@@ -2356,7 +2356,7 @@ eurex_t7_eobi_fbe_v6_0.side.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: SBE template identifier of the packet header (e.g., 13004 RefreshHeader / 13005
 -- BeaconMessage)
 
@@ -2458,7 +2458,7 @@ eurex_t7_eobi_fbe_v6_0.template_id.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot No Orders
 
 eurex_t7_eobi_fbe_v6_0.tot_no_orders = {}
@@ -2491,7 +2491,7 @@ eurex_t7_eobi_fbe_v6_0.tot_no_orders.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status
 
 eurex_t7_eobi_fbe_v6_0.trad_ses_status = {}
@@ -2532,7 +2532,7 @@ eurex_t7_eobi_fbe_v6_0.trad_ses_status.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition
 
 eurex_t7_eobi_fbe_v6_0.trade_condition = {}
@@ -2573,7 +2573,7 @@ eurex_t7_eobi_fbe_v6_0.trade_condition.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 eurex_t7_eobi_fbe_v6_0.trading_session_id = {}
@@ -2620,7 +2620,7 @@ eurex_t7_eobi_fbe_v6_0.trading_session_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id
 
 eurex_t7_eobi_fbe_v6_0.trading_session_sub_id = {}
@@ -2667,7 +2667,7 @@ eurex_t7_eobi_fbe_v6_0.trading_session_sub_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Matching-engine transaction time in nanoseconds since Unix epoch
 
 eurex_t7_eobi_fbe_v6_0.transact_time = {}
@@ -2702,7 +2702,7 @@ eurex_t7_eobi_fbe_v6_0.transact_time.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id
 
 eurex_t7_eobi_fbe_v6_0.trd_match_id = {}
@@ -2735,7 +2735,7 @@ eurex_t7_eobi_fbe_v6_0.trd_match_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Execution Time
 
 eurex_t7_eobi_fbe_v6_0.trd_reg_ts_execution_time = {}
@@ -2770,7 +2770,7 @@ eurex_t7_eobi_fbe_v6_0.trd_reg_ts_execution_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Prev Time Priority
 
 eurex_t7_eobi_fbe_v6_0.trd_reg_ts_prev_time_priority = {}
@@ -2805,7 +2805,7 @@ eurex_t7_eobi_fbe_v6_0.trd_reg_ts_prev_time_priority.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Time In
 
 eurex_t7_eobi_fbe_v6_0.trd_reg_ts_time_in = {}
@@ -2840,7 +2840,7 @@ eurex_t7_eobi_fbe_v6_0.trd_reg_ts_time_in.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Time Priority
 
 eurex_t7_eobi_fbe_v6_0.trd_reg_ts_time_priority = {}
@@ -2880,7 +2880,7 @@ end
 -- Dissect Eurex T7 Eobi Fbe 6.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Trade Entry Grp Comp
 
 eurex_t7_eobi_fbe_v6_0.md_trade_entry_grp_comp = {}
@@ -2950,7 +2950,7 @@ eurex_t7_eobi_fbe_v6_0.md_trade_entry_grp_comp.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Reversal
 
 eurex_t7_eobi_fbe_v6_0.trade_reversal = {}
@@ -3034,7 +3034,7 @@ eurex_t7_eobi_fbe_v6_0.trade_reversal.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report
 
 eurex_t7_eobi_fbe_v6_0.trade_report = {}
@@ -3116,7 +3116,7 @@ eurex_t7_eobi_fbe_v6_0.trade_report.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book
 
 eurex_t7_eobi_fbe_v6_0.top_of_book = {}
@@ -3170,7 +3170,7 @@ eurex_t7_eobi_fbe_v6_0.top_of_book.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Details Comp
 
 eurex_t7_eobi_fbe_v6_0.order_details_comp = {}
@@ -3236,7 +3236,7 @@ eurex_t7_eobi_fbe_v6_0.order_details_comp.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Order
 
 eurex_t7_eobi_fbe_v6_0.snapshot_order = {}
@@ -3278,7 +3278,7 @@ eurex_t7_eobi_fbe_v6_0.snapshot_order.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request
 
 eurex_t7_eobi_fbe_v6_0.quote_request = {}
@@ -3340,7 +3340,7 @@ eurex_t7_eobi_fbe_v6_0.quote_request.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Summary
 
 eurex_t7_eobi_fbe_v6_0.product_summary = {}
@@ -3410,7 +3410,7 @@ eurex_t7_eobi_fbe_v6_0.product_summary.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product State Change
 
 eurex_t7_eobi_fbe_v6_0.product_state_change = {}
@@ -3480,7 +3480,7 @@ eurex_t7_eobi_fbe_v6_0.product_state_change.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Order Execution
 
 eurex_t7_eobi_fbe_v6_0.partial_order_execution = {}
@@ -3562,7 +3562,7 @@ eurex_t7_eobi_fbe_v6_0.partial_order_execution.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Same Prio
 
 eurex_t7_eobi_fbe_v6_0.order_modify_same_prio = {}
@@ -3628,7 +3628,7 @@ eurex_t7_eobi_fbe_v6_0.order_modify_same_prio.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify
 
 eurex_t7_eobi_fbe_v6_0.order_modify = {}
@@ -3698,7 +3698,7 @@ eurex_t7_eobi_fbe_v6_0.order_modify.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Delete
 
 eurex_t7_eobi_fbe_v6_0.order_mass_delete = {}
@@ -3744,7 +3744,7 @@ eurex_t7_eobi_fbe_v6_0.order_mass_delete.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete
 
 eurex_t7_eobi_fbe_v6_0.order_delete = {}
@@ -3798,7 +3798,7 @@ eurex_t7_eobi_fbe_v6_0.order_delete.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add
 
 eurex_t7_eobi_fbe_v6_0.order_add = {}
@@ -3848,7 +3848,7 @@ eurex_t7_eobi_fbe_v6_0.order_add.dissect = function(buffer, offset, packet, pare
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Entry Grp Comp
 
 eurex_t7_eobi_fbe_v6_0.md_instrument_entry_grp_comp = {}
@@ -3922,7 +3922,7 @@ eurex_t7_eobi_fbe_v6_0.md_instrument_entry_grp_comp.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Summary
 
 eurex_t7_eobi_fbe_v6_0.instrument_summary = {}
@@ -4006,7 +4006,7 @@ eurex_t7_eobi_fbe_v6_0.instrument_summary.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State Change
 
 eurex_t7_eobi_fbe_v6_0.instrument_state_change = {}
@@ -4080,7 +4080,7 @@ eurex_t7_eobi_fbe_v6_0.instrument_state_change.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat
 
 eurex_t7_eobi_fbe_v6_0.heartbeat = {}
@@ -4130,7 +4130,7 @@ eurex_t7_eobi_fbe_v6_0.heartbeat.dissect = function(buffer, offset, packet, pare
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Order Execution
 
 eurex_t7_eobi_fbe_v6_0.full_order_execution = {}
@@ -4212,7 +4212,7 @@ eurex_t7_eobi_fbe_v6_0.full_order_execution.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Summary
 
 eurex_t7_eobi_fbe_v6_0.execution_summary = {}
@@ -4298,7 +4298,7 @@ eurex_t7_eobi_fbe_v6_0.execution_summary.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Request
 
 eurex_t7_eobi_fbe_v6_0.cross_request = {}
@@ -4356,7 +4356,7 @@ eurex_t7_eobi_fbe_v6_0.cross_request.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Clearing Price
 
 eurex_t7_eobi_fbe_v6_0.auction_clearing_price = {}
@@ -4430,7 +4430,7 @@ eurex_t7_eobi_fbe_v6_0.auction_clearing_price.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Bbo
 
 eurex_t7_eobi_fbe_v6_0.auction_bbo = {}
@@ -4504,7 +4504,7 @@ eurex_t7_eobi_fbe_v6_0.auction_bbo.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrmt Leg Grp Comp
 
 eurex_t7_eobi_fbe_v6_0.instrmt_leg_grp_comp = {}
@@ -4586,7 +4586,7 @@ eurex_t7_eobi_fbe_v6_0.instrmt_leg_grp_comp.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Complex Instrument
 
 eurex_t7_eobi_fbe_v6_0.add_complex_instrument = {}
@@ -4662,7 +4662,7 @@ eurex_t7_eobi_fbe_v6_0.add_complex_instrument.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 eurex_t7_eobi_fbe_v6_0.payload = {}
@@ -4703,7 +4703,7 @@ eurex_t7_eobi_fbe_v6_0.payload.dissect = function(buffer, offset, packet, parent
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header Comp
 
 eurex_t7_eobi_fbe_v6_0.message_header_comp = {}
@@ -4753,7 +4753,7 @@ eurex_t7_eobi_fbe_v6_0.message_header_comp.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Eurex Eobi Message
 
 eurex_t7_eobi_fbe_v6_0.message = {}
@@ -4813,7 +4813,7 @@ eurex_t7_eobi_fbe_v6_0.message.dissect = function(buffer, offset, packet, parent
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eobi Header: EOBI PacketHeader MessageHeaderComp (BodyLen + TemplateID + MsgSeqNum) — first 8
 -- bytes of every Eurex T7 EOBI packet.
 
@@ -4864,7 +4864,7 @@ eurex_t7_eobi_fbe_v6_0.eobi_header.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Eurex Eobi Packet Header
 
 eurex_t7_eobi_fbe_v6_0.packet_header = {}
@@ -4938,7 +4938,7 @@ eurex_t7_eobi_fbe_v6_0.packet_header.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Eurex Eobi Packet
 
 eurex_t7_eobi_fbe_v6_0.packet = {}

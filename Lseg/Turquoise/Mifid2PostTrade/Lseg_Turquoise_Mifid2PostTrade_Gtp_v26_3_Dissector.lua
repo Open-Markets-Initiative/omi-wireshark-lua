@@ -296,7 +296,7 @@ end
 -- Lseg Turquoise Mifid2PostTrade Gtp 26.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agency Cross Indicator
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.agency_cross_indicator = {}
@@ -343,7 +343,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.agency_cross_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Indicator
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.algorithmic_indicator = {}
@@ -393,7 +393,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.algorithmic_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Not Applicable to Turquoise
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.auction_type = {}
@@ -440,7 +440,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.auction_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Daily Turnover Adt: Not Applicable to Turquoise.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.average_daily_turnover_adt = {}
@@ -471,7 +471,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.average_daily_turnover_adt.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: The unique ID of the BTF Order.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.cross_id = {}
@@ -506,7 +506,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.cross_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The type of the BTF Order.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.cross_type = {}
@@ -539,7 +539,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.cross_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency Code as per ISO 4217.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.currency = {}
@@ -574,7 +574,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.currency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Enrichment Type: Deferral/ Enrichment Type
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.deferral_enrichment_type = {}
@@ -621,7 +621,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.deferral_enrichment_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duplicative Indicator
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.duplicative_indicator = {}
@@ -668,7 +668,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.duplicative_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.dynamic_circuit_breaker_tolerances = {}
@@ -699,7 +699,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.dynamic_circuit_breaker_tolerances.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.event_code = {}
@@ -749,7 +749,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.event_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.fourth_reserved_8 = {}
@@ -777,7 +777,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.fourth_reserved_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.instrument = {}
@@ -805,7 +805,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.instrument.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code: Instrument identification number (ISIN code).
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.instrument_identification_code = {}
@@ -840,7 +840,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.instrument_identification_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code Type
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.instrument_identification_code_type = {}
@@ -875,7 +875,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.instrument_identification_code_type.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of an instrument.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.isin = {}
@@ -910,7 +910,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.isin.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.length = {}
@@ -938,7 +938,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Closing Price Flag
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.market_closing_price_flag = {}
@@ -973,7 +973,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.market_closing_price_flag.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.market_data_group = {}
@@ -1001,7 +1001,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.market_data_group.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Mechanism
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.market_mechanism = {}
@@ -1054,7 +1054,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.market_mechanism.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.message_count = {}
@@ -1082,7 +1082,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.message_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.message_length = {}
@@ -1110,7 +1110,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.message_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.message_type = {}
@@ -1154,7 +1154,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Price: MiFID compliant Price field populated using executed price.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.mi_fid_price = {}
@@ -1201,7 +1201,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.mi_fid_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Quantity: Number of units of the financial instrument. {DECIMAL-18/17}
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.mi_fid_quantity = {}
@@ -1248,7 +1248,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.mi_fid_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Indicator
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.modification_indicator = {}
@@ -1298,7 +1298,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.modification_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Indicator
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.negotiation_indicator = {}
@@ -1348,7 +1348,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.negotiation_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. The field will contain only spaces if Session Change
 -- Reason is "0" or the Session Change Reason is not present. New End Time will be in terms of the
 -- local time on the server (i.e., not UTC).
@@ -1389,7 +1389,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.new_end_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Notional value relevant to the security.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.notional_amount = {}
@@ -1436,7 +1436,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.notional_amount.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency: Major currency in which the notional amount is denominated.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.notional_currency = {}
@@ -1471,7 +1471,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.notional_currency.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nt Pre Trade Waiver Flag: NT Pre-Trade Waiver Flag
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.nt_pre_trade_waiver_flag = {}
@@ -1506,7 +1506,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.nt_pre_trade_waiver_flag.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Automated Indicator
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.off_book_automated_indicator = {}
@@ -1553,7 +1553,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.off_book_automated_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book the status applies to.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.order_book_type = {}
@@ -1585,7 +1585,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.order_book_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Trading System's partition in which the instrument is traded.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.partition_id = {}
@@ -1628,7 +1628,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.partition_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Trade Deferral Reason: Post-Trade Deferral Reason
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.post_trade_deferral_reason = {}
@@ -1675,7 +1675,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.post_trade_deferral_reason.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Formation Indicator
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.price_formation_indicator = {}
@@ -1722,7 +1722,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.price_formation_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Major Currency: Major currency in which the price is expressed (applicable if the price is
 -- expressed as monetary value).
 
@@ -1758,7 +1758,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.price_major_currency.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.price_notation = {}
@@ -1797,7 +1797,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.price_notation.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Algo Trade
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.pt_algo_trade = {}
@@ -1832,7 +1832,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.pt_algo_trade.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Amendment Flag
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.pt_amendment_flag = {}
@@ -1867,7 +1867,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.pt_amendment_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Cancellation Flag
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.pt_cancellation_flag = {}
@@ -1902,7 +1902,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.pt_cancellation_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Ref Price Waiver Flag
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.pt_ref_price_waiver_flag = {}
@@ -1937,7 +1937,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.pt_ref_price_waiver_flag.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Date And Time: Date and time when the transaction was published.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.publication_date_and_time = {}
@@ -1972,7 +1972,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.publication_date_and_time.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Indicator
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.reference_price_indicator = {}
@@ -2028,7 +2028,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.reference_price_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_1 = {}
@@ -2056,7 +2056,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_12 = {}
@@ -2084,7 +2084,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_12.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 20: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_20 = {}
@@ -2112,7 +2112,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_20.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_3 = {}
@@ -2140,7 +2140,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_3.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_4 = {}
@@ -2168,7 +2168,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_8 = {}
@@ -2196,7 +2196,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.reserved_8.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 4: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.second_reserved_4 = {}
@@ -2224,7 +2224,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.second_reserved_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.second_reserved_8 = {}
@@ -2252,7 +2252,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.second_reserved_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Market Identifier Code.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.security_exchange = {}
@@ -2287,7 +2287,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.security_exchange.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.segment = {}
@@ -2322,7 +2322,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.segment.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.sequence_number = {}
@@ -2350,7 +2350,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason the trading session changed.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.session_change_reason = {}
@@ -2388,7 +2388,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.session_change_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Venue from which market data is received for the instrument
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.source_venue = {}
@@ -2425,7 +2425,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.source_venue.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Dividend Indicator
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.special_dividend_indicator = {}
@@ -2472,7 +2472,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.special_dividend_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.static_circuit_breaker_tolerances = {}
@@ -2503,7 +2503,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.static_circuit_breaker_tolerances.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.third_reserved_8 = {}
@@ -2531,7 +2531,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.third_reserved_8.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: The tick structure applicable for the instrument.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.tick_id = {}
@@ -2566,7 +2566,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.tick_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.timestamp = {}
@@ -2594,7 +2594,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.timestamp.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.trade_qualifier = {}
@@ -2644,7 +2644,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.trade_qualifier.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.trade_type = {}
@@ -2678,7 +2678,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.trade_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date And Time: Date and time when the transaction was executed/agreed upon.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_date_and_time = {}
@@ -2713,7 +2713,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_date_and_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mode
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_mode = {}
@@ -2769,7 +2769,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_mode.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current trading status of the instrument.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_status = {}
@@ -2840,7 +2840,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System: Type of trading system where the transaction was executed.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_system = {}
@@ -2882,7 +2882,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_system.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.transaction_category = {}
@@ -2932,7 +2932,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.transaction_category.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Identification Code: A unique trade identifier. The value will be right aligned.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.transaction_identification_code = {}
@@ -2967,7 +2967,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.transaction_identification_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: MTF symbol used by the source venue. It will contain the suffixes as
 -- specified in the table below:
 
@@ -3003,7 +3003,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.venue_instrument_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution: Identification of the venue where the transaction was executed.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.venue_of_execution = {}
@@ -3043,7 +3043,7 @@ end
 -- Dissect Lseg Turquoise Mifid2PostTrade Gtp 26.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Ii Trade Cross Message: Sent to indicate a MiFID compliant cross trade
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.mifid_ii_trade_cross_message = {}
@@ -3265,7 +3265,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.mifid_ii_trade_cross_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Ii Trade Message: Sent to represent different types of MiFID compliant trades published by
 -- markets
 
@@ -3488,7 +3488,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.mifid_ii_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate scheduled and unscheduled session changes
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.instrument_status_message = {}
@@ -3554,7 +3554,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.instrument_status_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Allowed Book Types Flags
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.allowed_book_types = {}
@@ -3605,7 +3605,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.allowed_book_types.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Used to disseminate a common and limited set of data for all
 -- configured instrument types, except strategy instruments, on the real-time channels
 
@@ -3756,7 +3756,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.instrument_directory_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.system_event_message = {}
@@ -3806,7 +3806,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.system_event_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.payload = {}
@@ -3837,7 +3837,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Udp Message Header
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.message_header = {}
@@ -3883,7 +3883,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.message_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.message = {}
@@ -3955,7 +3955,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.unit_header = {}
@@ -4012,7 +4012,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.unit_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Udp Packet
 
 lseg_turquoise_mifid2posttrade_gtp_v26_3.packet = {}

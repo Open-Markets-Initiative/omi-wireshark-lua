@@ -99,7 +99,7 @@ end
 -- A2X A2XEquities UdpHeader Amd 1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: number of messages in this packet
 
 a2x_a2xequities_udpheader_amd_v1.message_count = {}
@@ -127,7 +127,7 @@ a2x_a2xequities_udpheader_amd_v1.message_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 a2x_a2xequities_udpheader_amd_v1.msg_length = {}
@@ -155,7 +155,7 @@ a2x_a2xequities_udpheader_amd_v1.msg_length.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 a2x_a2xequities_udpheader_amd_v1.msg_type = {}
@@ -183,7 +183,7 @@ a2x_a2xequities_udpheader_amd_v1.msg_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload
 
 a2x_a2xequities_udpheader_amd_v1.payload = {}
@@ -211,7 +211,7 @@ a2x_a2xequities_udpheader_amd_v1.payload.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 a2x_a2xequities_udpheader_amd_v1.seq_no = {}
@@ -244,7 +244,7 @@ end
 -- Dissect A2X A2XEquities UdpHeader Amd 1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: A2X message header
 
 a2x_a2xequities_udpheader_amd_v1.message_header = {}
@@ -294,7 +294,7 @@ a2x_a2xequities_udpheader_amd_v1.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: A2X Amd Message
 
 a2x_a2xequities_udpheader_amd_v1.message = {}
@@ -357,7 +357,7 @@ a2x_a2xequities_udpheader_amd_v1.message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A2X Udp Packet
 
 a2x_a2xequities_udpheader_amd_v1.packet = {}

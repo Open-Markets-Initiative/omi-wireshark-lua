@@ -435,7 +435,7 @@ end
 -- Koscom MdcsRealtime NightDerivatives Exture 2.020 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Designated Number For An Issue: A designated number for each issue on a daily basis -
 -- Market(Information Product) : KOSPI(Securities A, Securities C), KOSDAQ(Securities B),
 -- KONEX(Securities B), Derivatives(DRV A), Spot Gold(Commodit.
@@ -477,7 +477,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.a_designated_number_for_an_is
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Code: Abbreviated Issue Code.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.abbreviated_issue_code = {}
@@ -502,7 +502,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.abbreviated_issue_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Name: Abbreviated issue Name.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.abbreviated_issue_name = {}
@@ -527,7 +527,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.abbreviated_issue_name.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Name In En: Abbreviated issue Name in EN.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.abbreviated_issue_name_in_en = {}
@@ -552,7 +552,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.abbreviated_issue_name_in_en.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Value: Accumulated trading value Trading value=trading amount*trading price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.accumulated_trading_value = {}
@@ -599,7 +599,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.accumulated_trading_value.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Volume: Accumulated Trading Volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.accumulated_trading_volume = {}
@@ -639,7 +639,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.accumulated_trading_volume.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Base Price: Adjusted Base Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.adjusted_base_price = {}
@@ -686,7 +686,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.adjusted_base_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjustment Coefficient Of Open Intetest Volumes That Have Been Adjusted: Adjustment Coefficient
 -- of Open Intetest Volumes that have been adjusted.
 
@@ -727,7 +727,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.adjustment_coefficient_of_ope
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjustment Reason Code: 10: Paid-in capital increase (given to the existing shareholders) 11:
 -- Paid-in capital increase (given to the third party) 12: Paid-in capital increase (by public
 -- offering) 13: Paid-in capital increase.
@@ -754,7 +754,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.adjustment_reason_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Type Code: 1: Bid_Upper Limit 2: Bid_Lower Limit 3: Ask_Upper Limit 4: Ask_Lower
 -- Limit.
 
@@ -783,7 +783,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.allocation_type_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Date: Application Date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.application_date = {}
@@ -808,7 +808,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.application_date.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Order Counts: Ask Level 1_Order Counts.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_order_counts = {}
@@ -852,7 +852,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_order_counts.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The best ask.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_price = {}
@@ -892,7 +892,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Valid Counts: Ask Price_ Valid Counts.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_price_valid_counts = {}
@@ -936,7 +936,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_price_valid_counts.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Total Volume: Ask Total Volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_total_volume = {}
@@ -980,7 +980,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_total_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Value: Ask Trading Value(Trading price*trading volume).
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_trading_value = {}
@@ -1027,7 +1027,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_trading_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Volume: Ask Trading Volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_trading_volume = {}
@@ -1067,7 +1067,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_trading_volume.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Volume: The best ask volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_volume = {}
@@ -1111,7 +1111,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.ask_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Atm: An exercise price almost the same as base price of underlying asset.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.atm = {}
@@ -1151,7 +1151,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.atm.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Atm Type Code: 0: Futures 1: ATM 2: ITM 3: OTM.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.atm_type_code = {}
@@ -1179,7 +1179,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.atm_type_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Date: Risk Free Reference rate Base Date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_date = {}
@@ -1208,7 +1208,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price: A base price of a day. A base price to calculate a upper/lower price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_price = {}
@@ -1248,7 +1248,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price Adjustment Type Code: To distinguish whether the base price of underlying asset is
 -- adjusted by integral multiple(open interest) or non-integral multiple(trading multipler) N:
 -- Normal O: Open interest C: Trading multiplier.
@@ -1278,7 +1278,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_price_adjustment_type_co
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price For Trading Type Code: 0: N/A 1: Regular Price 2: Price change with no trade 3:
 -- theoretical price 4: closing price of underlying asset.
 
@@ -1307,7 +1307,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_price_for_trading_type_c
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price Of Clearing Margins: Base Price of Clearing Margins.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_price_of_clearing_margins = {}
@@ -1354,7 +1354,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_price_of_clearing_margin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price Of Clearing Margins Type Code: 10: No BPMM 11: Today's Closing Price (regular price)
 -- 12: Today's quote with no trade (a quote with no trade made after trade) 13: Previous day’s BPMM
 -- (no closing price after trade) 14: Today’s theore.
@@ -1381,7 +1381,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_price_of_clearing_margin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price Type Code: A code for a base price of derivatives products decided based on the
 -- condition of adjustment, transaction, theoretical value. * Futures 11: Previous day's settlement
 -- price 12: Previous day's base pric.
@@ -1408,7 +1408,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_price_type_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Product Id: Base Product ID.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_product_id = {}
@@ -1433,7 +1433,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_product_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Theoretical Price: Base Theoretical Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_theoretical_price = {}
@@ -1480,7 +1480,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.base_theoretical_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Favorable Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill
 -- Or Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
 -- (Good Till Date).
@@ -1522,7 +1522,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.best_favorable_order_permissi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Order Counts: Bid Level 1_Order Counts.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_order_counts = {}
@@ -1566,7 +1566,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_order_counts.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The best bid.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_price = {}
@@ -1606,7 +1606,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Valid Counts: Bid Price_ Valid Counts.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_price_valid_counts = {}
@@ -1650,7 +1650,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_price_valid_counts.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Total Volume: Bid Total Volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_total_volume = {}
@@ -1694,7 +1694,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_total_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Value: Bid Trading Value(trading price*trading volume).
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_trading_value = {}
@@ -1741,7 +1741,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_trading_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Volume: Bid Trading Volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_trading_volume = {}
@@ -1781,7 +1781,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_trading_volume.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Volume: The best bid volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_volume = {}
@@ -1825,7 +1825,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bid_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bis Announcement Date: BIS_Announcement Date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_announcement_date = {}
@@ -1850,7 +1850,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_announcement_date.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bis Announcement Time: BIS_Announcement Time (HHMMSS).
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_announcement_time = {}
@@ -1882,7 +1882,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_announcement_time.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bis Time Of Inputting Yield Rate: BIS_Time of Inputting Yield Rate (HHMM or HH" ").
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_time_of_inputting_yield_rate = {}
@@ -1921,7 +1921,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_time_of_inputting_yield_r
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bis Yield Ratio: BIS_Yield Ratio.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_yield_ratio = {}
@@ -1968,7 +1968,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.bis_yield_ratio.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Trading Type Code: Y: Relevant to block trading (CLASS: 3year KTB Futures, USD Futures,
 -- Euro Futures and JPY Futures) N: No relevant to block trading.
 
@@ -1997,7 +1997,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.block_trading_type_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Group Code: Board Event Group Code (Bitwise operation) ▦▦ Code ▦▦ 1: A regular Issue
 -- (Not an issue on the last trading day) 2: An issue on the Last trading day 4: A regular issue
 -- (Not a discrete-time traded issue.
@@ -2039,7 +2039,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.board_event_group_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Id: An ID indicates an event that occurs on a Board in a designated time.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.board_event_id = {}
@@ -2064,7 +2064,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.board_event_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Processing Time: Board Event Processing Time.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.board_event_processing_time = {}
@@ -2089,7 +2089,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.board_event_processing_time.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Id: The Board ID refers to each Board in which an issue is traded under different trading
 -- schedules and rules. Individual issue can be traded on more than two Boards under each Board's
 -- schedule and with d.
@@ -2116,7 +2116,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.board_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date: Business Date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.business_date = {}
@@ -2145,7 +2145,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.business_date.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculating Date: Calculating Date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.calculating_date = {}
@@ -2174,7 +2174,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.calculating_date.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Time Activities: Calculation Time (HHMMSS).
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.calculation_time_activities = {}
@@ -2206,7 +2206,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.calculation_time_activities.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Time Sensitivity: Calculation Time.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.calculation_time_sensitivity = {}
@@ -2231,7 +2231,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.calculation_time_sensitivity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Averaged Implied Volatility: Call_Averaged Implied Volatility.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.call_averaged_implied_volatility = {}
@@ -2278,7 +2278,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.call_averaged_implied_volatil
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Closing price on the day's regular session.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.closing_price = {}
@@ -2318,7 +2318,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.closing_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Of Underlying Asset: Closing Price of underlying Asset.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.closing_price_of_underlying_asset = {}
@@ -2358,7 +2358,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.closing_price_of_underlying_a
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Type Code: 1: Closing price 2: Quotation 3: No Trades 4: Quotation of an Issue of
 -- which base price is settled with a today's single price.
 
@@ -2397,7 +2397,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.closing_price_type_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conditioned Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
 -- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
 -- (Good Till Date).
@@ -2439,7 +2439,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.conditioned_order_permission_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor: Conversion Factor.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.conversion_factor = {}
@@ -2486,7 +2486,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.conversion_factor.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Time 1 Minute Interval: Current Time (1-minute interval).
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.current_time_1_minute_interval = {}
@@ -2525,7 +2525,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.current_time_1_minute_interva
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date: A date of creation of data.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.date = {}
@@ -2554,7 +2554,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: Delisting date for Issues (Spot: the next of a last trading date, Derv: the last
 -- payment date).
 
@@ -2580,7 +2580,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.delisting_date.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Denominator Coefficient Of Adjustment: Denominator Coefficient of Adjustment.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.denominator_coefficient_of_adjustment = {}
@@ -2627,7 +2627,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.denominator_coefficient_of_ad
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designation Date For Suspended Stocks: Designation Date for Suspended Stocks.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.designation_date_for_suspended_stocks = {}
@@ -2652,7 +2652,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.designation_date_for_suspende
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direction Of Price Limit Expansion Type Code: A direction of a price limit to expand, if it
 -- expands by several stages. X: N/A F: Forward B: Backward T: Two-way.
 
@@ -2681,7 +2681,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.direction_of_price_limit_expa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosure Date: Disclosure date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.disclosure_date = {}
@@ -2706,7 +2706,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.disclosure_date.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosure Type: 1: Periodic disclosure 2 or more: Occasional disclosure.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.disclosure_type = {}
@@ -2746,7 +2746,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.disclosure_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disparate Ratio: Disparate Ratio.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.disparate_ratio = {}
@@ -2793,7 +2793,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.disparate_ratio.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Distant Month Contract Trading Price: A trading price of distant month (a component of a futures
 -- spread).
 
@@ -2834,7 +2834,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.distant_month_contract_tradin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Value For Settlement Price: - the Future value of a settlement price (Futures) - the
 -- present value of a settlement price (Options).
 
@@ -2882,7 +2882,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.dividend_value_for_settlement
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Price Limit Type Code: Dynamic Price Limit Type Code 0: Removal 1: Applying 2:
 -- Reapplying.
 
@@ -2911,7 +2911,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.dynamic_price_limit_type_code
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efp Trading Item: EFP Trading Item.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.efp_trading_item = {}
@@ -2939,7 +2939,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.efp_trading_item.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efp Trading Value: EFP Trading Value.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.efp_trading_value = {}
@@ -2986,7 +2986,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.efp_trading_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efp Trading Volume: EFP Trading Volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.efp_trading_volume = {}
@@ -3026,7 +3026,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.efp_trading_volume.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Keyword: End of text sentinel (0xFF).
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.end_keyword = {}
@@ -3058,7 +3058,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.end_keyword.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- English Issue Name: English Issue Name.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.english_issue_name = {}
@@ -3083,7 +3083,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.english_issue_name.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Trading Price: An estimated trading price before the single price trade session.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.estimated_trading_price = {}
@@ -3123,7 +3123,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.estimated_trading_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Trading Volume: An estimated trading volume before the single price trade session.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.estimated_trading_volume = {}
@@ -3163,7 +3163,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.estimated_trading_volume.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Price: Exercise Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.exercise_price = {}
@@ -3210,7 +3210,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.exercise_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Price After Adjustment: Exercise Price after Adjustment.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.exercise_price_after_adjustment = {}
@@ -3257,7 +3257,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.exercise_price_after_adjustme
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Price Before Adjustment: Exercise Price before Adjustment.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.exercise_price_before_adjustment = {}
@@ -3304,7 +3304,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.exercise_price_before_adjustm
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Price For Displaying Not For Trading: Exercise Price for Displaying (not for trading).
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.exercise_price_for_displaying_not_for_trading = {}
@@ -3351,7 +3351,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.exercise_price_for_displaying
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Time Of Expanding Price Limit Range: Expected Time of Expanding Price Limit Range.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.expected_time_of_expanding_price_limit_range = {}
@@ -3376,7 +3376,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.expected_time_of_expanding_pr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration Date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.expiration_date = {}
@@ -3405,7 +3405,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.expiration_date.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Ask Bid Type Code: Ask/Bid Type Code space: order filled with single price 0: N/A 1: ASK 2:
 -- BID.
 
@@ -3447,7 +3447,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.final_ask_bid_type_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Stage Of Price Limit Expansion: Final stage of price limit expansion when a limit expands
 -- by several stages.
 
@@ -3488,7 +3488,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.final_stage_of_price_limit_ex
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Trading Item: FLEX Trading Item.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.flex_trading_item = {}
@@ -3516,7 +3516,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.flex_trading_item.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Circuit Breakers Lower Limit Price: low limit pirce to exercise Futures CB (If the "base
 -- price +/-5%" is the condition to exercise CB, base price -5% is low limit price) ex)
 -- 9999999999.99.
@@ -3558,7 +3558,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.futures_circuit_breakers_lowe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Circuit Breakers Upper Limit Price: high limit pirce to exercise Futures CB (If the "base
 -- price +/-5%" is the condition to exercise CB, base price +5% is high limit price) ex)
 -- 9999999999.99.
@@ -3600,7 +3600,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.futures_circuit_breakers_uppe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Options Type Code: 0: N/A C: Call Options F: Futures P: Put Options.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.futures_options_type_code = {}
@@ -3628,7 +3628,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.futures_options_type_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Between Lower Limit Price Of Dynamic Price And Trading Value: Lower Limit Price of Dynamic
 -- Price=Previous trading price + Gap between Lower Limit Price of Dynamic Price and Trading Value.
 
@@ -3669,7 +3669,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.gap_between_lower_limit_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Between Upper Limit Price Of Dynamic Price And Trading Value: Upper Limit Price of Dynamic
 -- Price=Previous trading price + Gap between Upper Limit Price of Dynamic Price and Trading Value.
 
@@ -3710,7 +3710,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.gap_between_upper_limit_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Volatility 90 Days: Historical Volatility (90 days).
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.historical_volatility_90_days = {}
@@ -3757,7 +3757,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.historical_volatility_90_days
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Volatility: Implied Volatility.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.implied_volatility = {}
@@ -3804,7 +3804,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.implied_volatility.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Volatility Type Code: 1: Yesterday's final data 2: Today's temporary data 3: Today's
 -- final data.
 
@@ -3833,7 +3833,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.implied_volatility_type_code.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indexed Interest Rate: Indexed interest rate 9999V99999999.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.indexed_interest_rate = {}
@@ -3858,7 +3858,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.indexed_interest_rate.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate: -Equity Derivatives: a term structure of interest rate -FICC and products without
 -- a calculated theoretical price(VIX, KOSPI High Dividend 50 Futures, KOSPI Dividend Growth 50
 -- Futures and Spreads): CD .
@@ -3907,7 +3907,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.interest_rate.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate 180 Day: 180 day average interest rate 9999V99999999.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.interest_rate_180_day = {}
@@ -3932,7 +3932,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.interest_rate_180_day.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate 30 Day: 30 day average interest rate 9999V99999999.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.interest_rate_30_day = {}
@@ -3957,7 +3957,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.interest_rate_30_day.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate 90 Day: 90 day average interest rate 9999V99999999.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.interest_rate_90_day = {}
@@ -3982,7 +3982,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.interest_rate_90_day.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Code: Investor Code 1000: Financial Investors 2000: Insurance Company 3000: Asset
 -- Management Company and Investment Trust Company 3100: Private Equity Fund 4000: Banks 5000: Other
 -- Financial Institutions 600.
@@ -4009,7 +4009,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.investor_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: ISIN Code.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.isin_code = {}
@@ -4034,7 +4034,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.isin_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code Of A Common Stock: ISIN code of a Common Stock.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.isin_code_of_a_common_stock = {}
@@ -4059,7 +4059,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.isin_code_of_a_common_stock.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Of Base Issue For Payment: ISIN of Base Issue for Payment.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.isin_of_base_issue_for_payment = {}
@@ -4084,7 +4084,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.isin_of_base_issue_for_paymen
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Of Underlying Asset: ISIN of Underlying Asset.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.isin_of_underlying_asset = {}
@@ -4109,7 +4109,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.isin_of_underlying_asset.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Name: Issue Name.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.issue_name = {}
@@ -4134,7 +4134,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.issue_name.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ktb Isin: KTB_ISIN.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.ktb_isin = {}
@@ -4159,7 +4159,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.ktb_isin.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Payment Date: Last Payment Date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.last_payment_date = {}
@@ -4184,7 +4184,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.last_payment_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Settlement Price Type Code: 1: Closing price of underlying asset 2: A price with calculation
 -- 3: No final settlement price 4: Special Quotation(SQ) 5: Closing price of underlying asset on a
 -- recent day (limited to equities) 6: Adj.
@@ -4214,7 +4214,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.last_settlement_price_type_co
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date: Last Trading Date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.last_trading_date = {}
@@ -4243,7 +4243,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.last_trading_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Day: Y/N to whether it is the last trading day.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.last_trading_day = {}
@@ -4271,7 +4271,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.last_trading_day.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or Kill)
 -- 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD (Good
 -- Till Date).
@@ -4313,7 +4313,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.limit_order_permission_type_c
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limitation Of Dynamic Price: Limitation of Dynamic Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.limitation_of_dynamic_price = {}
@@ -4341,7 +4341,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.limitation_of_dynamic_price.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Date: Listing Date of derivatives(CLASS) or issues.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.listing_date = {}
@@ -4366,7 +4366,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.listing_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Type Code: 1: New listing 2: Additional Listing 3: Existing Issue 4: Initial Listing 5:
 -- Adjusted Issue 6: Special Case.
 
@@ -4395,7 +4395,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.listing_type_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Of Dynamic Price Range: Lower Limit of Dynamic Price Range.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_limit_of_dynamic_price_range = {}
@@ -4435,7 +4435,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_limit_of_dynamic_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Price: A price subtracting the price limit from the base price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_limit_price = {}
@@ -4475,7 +4475,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_limit_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Quantity: Lower Limit Quantity.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_limit_quantity = {}
@@ -4522,7 +4522,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_limit_quantity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Quantity For Block Trade: Lower Limit Quantity for Block Trade.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_limit_quantity_for_block_trade = {}
@@ -4569,7 +4569,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_limit_quantity_for_bloc
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit 1 St Stage: A price subtracting the first stage of the price limit from the
 -- base price.
 
@@ -4610,7 +4610,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_price_limit_1_st_stage.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit 2 Nd Stage: A price subtracting the second stage of the price limit from the
 -- base price.
 
@@ -4651,7 +4651,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_price_limit_2_nd_stage.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit 3 Rd Stage: A price subtracting the third stage of the price limit from the
 -- base price.
 
@@ -4692,7 +4692,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.lower_price_limit_3_rd_stage.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Holidays: Market Holidays.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.market_holidays = {}
@@ -4720,7 +4720,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.market_holidays.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Market ID (KOSPI, KOSDAQ, Index Derivatives, Equities Derivatives, Bonds Derivatives
 -- etc.).
 
@@ -4746,7 +4746,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.market_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Operation Product Id: The ID refers to a group of products that are traded with the same
 -- trading schedule control.
 
@@ -4772,7 +4772,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.market_operation_product_id.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
 -- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
 -- (Good Till Date).
@@ -4814,7 +4814,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.market_price_order_permission
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Me Group Number: Matching Engine Group Number.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.me_group_number = {}
@@ -4839,7 +4839,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.me_group_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
 -- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
 -- number is given by Information Ca.
@@ -4876,7 +4876,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.message_sequence_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nearby Month Contract Trading Price: A trading price of nearby month (a component of a futures
 -- spread).
 
@@ -4917,7 +4917,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.nearby_month_contract_trading
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues For Base Product: Number of Issues for Base Product.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_issues_for_base_product = {}
@@ -4957,7 +4957,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_issues_for_base_pro
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues For Subsidiary Product: Number of Issues for Subsidiary Product.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_issues_for_subsidiary_product = {}
@@ -4997,7 +4997,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_issues_for_subsidia
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Listing Days Per Year: Number of Listing Days per Year.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_listing_days_per_year = {}
@@ -5037,7 +5037,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_listing_days_per_ye
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Previous Days Trading: Number of Previous Day's Trading.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_previous_days_trading = {}
@@ -5077,7 +5077,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_previous_days_tradi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trading Days Per Month: Number of Trading Days per Month.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_trading_days_per_month = {}
@@ -5117,7 +5117,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_trading_days_per_mo
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trading Days Per Year: Number of Trading Days per Year.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_trading_days_per_year = {}
@@ -5157,7 +5157,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.number_of_trading_days_per_ye
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Numerator Adjustment Of Coefficient: Numerator Adjustment of Coefficient.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.numerator_adjustment_of_coefficient = {}
@@ -5204,7 +5204,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.numerator_adjustment_of_coeff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset Rate Of Asset Group: Offset Rate of Asset Group.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.offset_rate_of_asset_group = {}
@@ -5251,7 +5251,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.offset_rate_of_asset_group.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Open interest is the total number of outstanding derivative contracts, such as
 -- options or futures that have not been settled for an asset after the end of session.
 
@@ -5292,7 +5292,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.open_interest.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Limit Quantity: Open Interest Limit Quantity.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.open_interest_limit_quantity = {}
@@ -5332,7 +5332,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.open_interest_limit_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Type Code: Open Interest Type Code M0: Morning data M1: Real-time data M2:
 -- Confirmed data.
 
@@ -5358,7 +5358,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.open_interest_type_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: The first price that a security traded upon the opening of the regular session.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.opening_price = {}
@@ -5398,7 +5398,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.opening_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payment Methods: Payment methods C: Cash D: Spot A: Cash + Spot O: N/A.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.payment_methods = {}
@@ -5426,7 +5426,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.payment_methods.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Adjusted Closing Price: Previous Day's Adjusted Closing Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_adjusted_closing_price = {}
@@ -5473,7 +5473,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_adjusted_closin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Best Ask: Previous Day’s Best Ask.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_best_ask = {}
@@ -5513,7 +5513,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_best_ask.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Best Bid: Previous Day’s Best Bid.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_best_bid = {}
@@ -5553,7 +5553,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_best_bid.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Bpmm: Previous Day's BPMM.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_bpmm = {}
@@ -5600,7 +5600,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_bpmm.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days High Price: Previous Day's High Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_high_price = {}
@@ -5640,7 +5640,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_high_price.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Low Price: Previous Day's Low price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_low_price = {}
@@ -5680,7 +5680,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_low_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Open Interest: Previous Day's Open Interest.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_open_interest = {}
@@ -5720,7 +5720,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_open_interest.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Opening Price: Previous Day's Opening Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_opening_price = {}
@@ -5760,7 +5760,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_opening_price.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Settlement Price: Previous Day’s Settlement Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_settlement_price = {}
@@ -5807,7 +5807,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_settlement_pric
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Total Accumulated Trading Value: Previous Day's Total Accumulated Trading Value.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_total_accumulated_trading_value = {}
@@ -5854,7 +5854,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_total_accumulat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Total Accumulated Trading Volume: Previous Day's Total Accumulated Trading Volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_total_accumulated_trading_volume = {}
@@ -5894,7 +5894,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_days_total_accumulat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Price: A trading price made right before the final trading price as of now but with a
 -- differenct value. E.g.) 10 am: 90 KRW, 10:10 a.m: 100 KRW, 10:20 a.m (now): 100 -> the previous
 -- price is 90 KRW.
@@ -5936,7 +5936,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.previous_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limit Expansion Lower Limit: Price Limit Expansion_Lower Limit.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.price_limit_expansion_lower_limit = {}
@@ -5976,7 +5976,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.price_limit_expansion_lower_l
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limit Expansion Upper Limit: Price Limit Expansion_Upper Limit.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.price_limit_expansion_upper_limit = {}
@@ -6016,7 +6016,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.price_limit_expansion_upper_l
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limit Range Expansion For Base Issue Type Code: A code to expand price limit range for Base
 -- Issue D: descending U: Up X: N/A.
 
@@ -6045,7 +6045,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.price_limit_range_expansion_f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Processing Time Of Trading System: HHMMSSuuuuuu.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.processing_time_of_trading_system = {}
@@ -6077,7 +6077,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.processing_time_of_trading_sy
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Product ID.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.product_id = {}
@@ -6102,7 +6102,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.product_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Averaged Implied Volatility: Put_Averaged Implied Volatility.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.put_averaged_implied_volatility = {}
@@ -6149,7 +6149,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.put_averaged_implied_volatili
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Days: number of remaining days before the last trading day of derivatives.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.remaining_days = {}
@@ -6189,7 +6189,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.remaining_days.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Representative Implied Volatility: Representative Implied Volatility.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.representative_implied_volatility = {}
@@ -6236,7 +6236,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.representative_implied_volati
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfr: 999V999999 Based on the previous business day(RP settlement date) of the disclosure date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.rfr = {}
@@ -6261,7 +6261,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.rfr.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rights Execution Type Code: Rights Execution_Type Code A: American E: European Z: Others.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.rights_execution_type_code = {}
@@ -6289,7 +6289,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.rights_execution_type_code.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Delta: Sensitivity Delta.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_delta = {}
@@ -6336,7 +6336,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_delta.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Gamma: Sensitivity Gamma.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_gamma = {}
@@ -6383,7 +6383,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_gamma.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Rho: Sensitivity Rho.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_rho = {}
@@ -6430,7 +6430,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_rho.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Theta: Sensitivity Theta.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_theta = {}
@@ -6477,7 +6477,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_theta.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Vega: Sensitivity Vega.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_vega = {}
@@ -6524,7 +6524,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.sensitivity_vega.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number For Delivery Month: e.g.) The nearest-month contract: 1 The next nearest-month
 -- contract: 2.
 
@@ -6565,7 +6565,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.sequence_number_for_delivery_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: A Session is a subordinate concept of a Board and each session follows different
 -- trading methods and rules.
 
@@ -6591,7 +6591,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.session_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Start End Code: A code refers to the start/end of session. Board will end when the last
 -- session ends. BS: Board Start BE: Board End SS: Session Start SE: Session End SH: Session Halt
 -- SR: Session Resumption.
@@ -6618,7 +6618,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.session_start_end_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price: Settlement Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.settlement_price = {}
@@ -6665,7 +6665,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.settlement_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price After Exercising An Option: Settlement Price after Exercising an Option.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.settlement_price_after_exercising_an_option = {}
@@ -6712,7 +6712,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.settlement_price_after_exerci
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Type Code: 10: No settlement price 11: Today’s closing price(real trade) 12:
 -- today's quote with no trade 13: previous day's settled price 14: Today’s theoretical price(no
 -- closing price after traded) 15: Closing .
@@ -6739,7 +6739,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.settlement_price_type_code.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Week: Settlement Week.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.settlement_week = {}
@@ -6764,7 +6764,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.settlement_week.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Ask Trading Value: Spread_Ask Trading value.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_ask_trading_value = {}
@@ -6811,7 +6811,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_ask_trading_value.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Ask Trading Volume: Spread_Ask Trading volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_ask_trading_volume = {}
@@ -6851,7 +6851,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_ask_trading_volume.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Bid Trading Value: Spread_Bid Trading value.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_bid_trading_value = {}
@@ -6898,7 +6898,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_bid_trading_value.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Bid Trading Volume: Spread_Bid Trading volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_bid_trading_volume = {}
@@ -6938,7 +6938,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_bid_trading_volume.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Composition Code: A composition of spread contract replaing combination quote. The
 -- composition method varies depends on the type of spread. ▦▦Code Value▦▦ 1. Time Spread - T1: The
 -- nearest month contract + the next-near.
@@ -6965,7 +6965,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_composition_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Issue Isin 1: Nearby month contract in case of time spread ATM contract in case of money
 -- spread ISIN of base product contract in case of intercommodity spread.
 
@@ -6991,7 +6991,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_issue_isin_1.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Issue Isin 2: Farther month contract in case of time spread Non-ATM contract in case of
 -- time spread ISIN of subsidiary product contract in case of intercommodity spread.
 
@@ -7017,7 +7017,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_issue_isin_2.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Type Code: F: Farther month contract(Time spread) N: Nearby month contract(Time spread H:
 -- High Price Contract (Money Spread) L: Low Price Contract (Money Spread) C: Short-term
 -- contract(Intercommodity spread).
@@ -7047,7 +7047,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.spread_type_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start End Of Allocation: 1: Start of Allocation 2: End of Allocation.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.start_end_of_allocation = {}
@@ -7075,7 +7075,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.start_end_of_allocation.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time Of A Board Event: The time when a Board Event occurs.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.start_time_of_a_board_event = {}
@@ -7100,7 +7100,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.start_time_of_a_board_event.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Step Applied: Managing steps to be applied.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.step_applied = {}
@@ -7140,7 +7140,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.step_applied.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsidiary Product Id: Subsidiary Product ID.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.subsidiary_product_id = {}
@@ -7165,7 +7165,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.subsidiary_product_id.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspended Stocks: Suspended Stocks.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.suspended_stocks = {}
@@ -7193,7 +7193,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.suspended_stocks.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Date Of The Highest Premium In A Year: The Date of the Highest Premium in a Year.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_date_of_the_highest_premium_in_a_year = {}
@@ -7218,7 +7218,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_date_of_the_highest_premi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Date Of The Highest Premium Of The Lifetime: The Date of the Highest premium of the
 -- Life-time.
 
@@ -7244,7 +7244,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_date_of_the_highest_premi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Date Of The Lowest Premium In A Year: The Date of the Lowest Premium in a Year.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_date_of_the_lowest_premium_in_a_year = {}
@@ -7269,7 +7269,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_date_of_the_lowest_premiu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Date Of The Lowest Premium Of The Lifetime: The Date of the Lowest premium of the Life-time.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_date_of_the_lowest_premium_of_the_lifetime = {}
@@ -7294,7 +7294,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_date_of_the_lowest_premiu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The First Trading Date: The First Trading Date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_first_trading_date = {}
@@ -7319,7 +7319,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_first_trading_date.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Highest Premium In A Year: The Highest Premium in a Year.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_highest_premium_in_a_year = {}
@@ -7359,7 +7359,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_highest_premium_in_a_year
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Highest Premium Of The Lifetime: The Highest premium of the Life-time.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_highest_premium_of_the_lifetime = {}
@@ -7399,7 +7399,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_highest_premium_of_the_li
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Last Settlement Price: The Last Settlement Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_last_settlement_price = {}
@@ -7446,7 +7446,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_last_settlement_price.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Last Trading Time: The Last Trading Time.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_last_trading_time = {}
@@ -7471,7 +7471,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_last_trading_time.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Lowest Premium In A Year: The Lowest Premium in a Year.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_lowest_premium_in_a_year = {}
@@ -7511,7 +7511,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_lowest_premium_in_a_year.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Lowest Premium Of The Lifetime: The Lowest premium of the Life-time.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_lowest_premium_of_the_lifetime = {}
@@ -7551,7 +7551,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_lowest_premium_of_the_lif
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Time Imposing A Price Limit: The time when a price limit is imposed.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_time_imposing_a_price_limit = {}
@@ -7576,7 +7576,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.the_time_imposing_a_price_lim
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Settlement Price: Theoretical Settlement Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.theoretical_settlement_price = {}
@@ -7623,7 +7623,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.theoretical_settlement_price.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time When Allocation Ended: Time when Allocation ended.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.time_when_allocation_ended = {}
@@ -7648,7 +7648,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.time_when_allocation_ended.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays High: The highest price at which an instrument traded during the course of the trading
 -- day. Also, the record high of a year refers to the highest price of a year.
 
@@ -7689,7 +7689,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.todays_high.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays Low: The lowest price or index at which an issue traded during the course of a day, week,
 -- month or year.
 
@@ -7730,7 +7730,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.todays_low.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Accumulated Trading Value: Total Accumulated Trading Value.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.total_accumulated_trading_value = {}
@@ -7777,7 +7777,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.total_accumulated_trading_val
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Accumulated Trading Volume: Total Accumulated Trading volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.total_accumulated_trading_volume = {}
@@ -7817,7 +7817,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.total_accumulated_trading_vol
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Instruments Of The Contract: - Total number of instruments per each Information
 -- Category.
 
@@ -7858,7 +7858,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.total_number_of_instruments_o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tr Code: Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by
 -- concatenating a 2-character Data Category (message family, e.g. "IA" Krx Index, "B6" Quote, "C4"
 -- Negotiated Trade, "A7" Market Operation TS) with a 3-character Information Category
@@ -8230,7 +8230,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.tr_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date: Trading date.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_date = {}
@@ -8259,7 +8259,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt: Y/N to Trading Halt.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_halt = {}
@@ -8287,7 +8287,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_halt.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Reason Code: Trading Halt Reason Code 1XX~301: KOSPI 6XX: KOSDAQ + KONEX 7XX: KONEX
 -- BXX: Bond RXX: REPO.
 
@@ -8313,7 +8313,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_halt_reason_code.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Type Code: 1: Treasury Stock 2: Warrant 3: Right 4: Underlying Asset ELW 5: Issue
 -- ELW 6: Listed Company 7: Underlying Asset Applied Market 8: Index(not using) 9: Issue ETN D:
 -- Issue (New securities).
@@ -8343,7 +8343,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_halt_type_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Multiplier: A multiplier used for calculating trading value and settlement.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_multiplier = {}
@@ -8390,7 +8390,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_multiplier.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Multiplier After Adjustment Equity Options 10: Trading Multiplier after Adjustment
 -- (Equity options: 10).
 
@@ -8438,7 +8438,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_multiplier_after_adju
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Multiplier Before Adjustment: Trading Multiplier before Adjustment (Equity options: 10).
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_multiplier_before_adjustment = {}
@@ -8485,7 +8485,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_multiplier_before_adj
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Price: The price at which a security is currently selling in the market.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_price = {}
@@ -8525,7 +8525,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Unit: Trading Unit.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_unit = {}
@@ -8572,7 +8572,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_unit.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume: Trading volume.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_volume = {}
@@ -8612,7 +8612,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.trading_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Status Type Code: Transaction Status Type Code 00: Data occurred on the previous day
 -- 01: Data occurred during the regular session 02: Confirmed Data E1: Transmission completed
 -- regular session data E2: Transmission comp.
@@ -8639,7 +8639,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.transaction_status_type_code.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Code Of Settlement Price After Exercising An Option: Type Code of Settlement Price after
 -- Exercising an Option 1: KOSPI200 Closing Price Index 2: No KOSPI200 3: Sprecial Quotation 4:
 -- Adjusted closing price 5: closing price on the recent day.
@@ -8669,7 +8669,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.type_code_of_settlement_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Liquidity Providing Lp: 0: An issue which is not designated as a subject to the LP until
 -- the effective date. 1: An issues which is designated as a subject to the LP on the effective date
 -- 2: An issues which had been designate.
@@ -8699,7 +8699,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.type_of_liquidity_providing_l
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Id: Underlying Asset ID of Derivatives.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.underlying_asset_id = {}
@@ -8724,7 +8724,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.underlying_asset_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Market Id: Underlying Asset Market ID.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.underlying_asset_market_id = {}
@@ -8749,7 +8749,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.underlying_asset_market_id.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Product Id: Underlying Asset_Product ID.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.underlying_asset_product_id = {}
@@ -8774,7 +8774,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.underlying_asset_product_id.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Of Dynamic Price Range: Upper Limit of Dynamic Price Range.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_limit_of_dynamic_price_range = {}
@@ -8814,7 +8814,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_limit_of_dynamic_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Price: A price adding up the price limit to the base price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_limit_price = {}
@@ -8854,7 +8854,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_limit_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Quantity: Upper Limit Quantity.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_limit_quantity = {}
@@ -8901,7 +8901,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_limit_quantity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Quantity For Block Trade: Upper Limit Quantity for Block Trade.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_limit_quantity_for_block_trade = {}
@@ -8948,7 +8948,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_limit_quantity_for_bloc
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit 1 St Stage: A price adding the first stage of the price limit to the base
 -- price.
 
@@ -8989,7 +8989,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_price_limit_1_st_stage.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit 2 Nd Stage: A price adding the second stage of the price limit to the base
 -- price.
 
@@ -9030,7 +9030,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_price_limit_2_nd_stage.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit 3 Rd Stage: A price adding the third stage of the price limit to the base
 -- price.
 
@@ -9071,7 +9071,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.upper_price_limit_3_rd_stage.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Accumulated Trading Amount: Yesterday's Accumulated Trading Amount.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.yesterdays_accumulated_trading_amount = {}
@@ -9111,7 +9111,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.yesterdays_accumulated_tradin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Accumulated Trading Value: Yesterday's Accumulated Trading Value.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.yesterdays_accumulated_trading_value = {}
@@ -9158,7 +9158,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.yesterdays_accumulated_tradin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Closing Price: Yesterday's Closing Price.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.yesterdays_closing_price = {}
@@ -9198,7 +9198,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.yesterdays_closing_price.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Closing Price Type Code: 1: Regular closing price 2: Quotation 3: No Trades 4:
 -- Quotation of an Issue of which base price is settled with a today's single price.
 
@@ -9232,7 +9232,7 @@ end
 -- Dissect Koscom MdcsRealtime NightDerivatives Exture 2.020
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Disclosed Rfr Message: Daily disclosed Risk-Free Rate (RFR) reference.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.daily_disclosed_rfr_message = {}
@@ -9306,7 +9306,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.daily_disclosed_rfr_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Futures Spot Settlement Reference Message: Commodity Futures Spot Market Info
 -- Settlement Reference.
 
@@ -9377,7 +9377,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.commodity_futures_spot_settle
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Sensitivity Message: Options Sensitivity. Greeks (Delta, Gamma, Theta, Vega, Rho) per
 -- option contract.
 
@@ -9464,7 +9464,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.options_sensitivity_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Implied Volatility Message: Options Implied Volatility per option contract.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.options_implied_volatility_message = {}
@@ -9522,7 +9522,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.options_implied_volatility_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Base Price Of Clearing Margins Message: Options Base Price of Clearing Margins. Base
 -- price used for margin calculation.
 
@@ -9589,7 +9589,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.options_base_price_of_clearin
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Settled Price Message: Futures Settled Price. Daily settled price for futures contracts.
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.futures_settled_price_message = {}
@@ -9655,7 +9655,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.futures_settled_price_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Open Interest Message: Derivatives Open Interest. Total open interest per derivatives
 -- contract.
 
@@ -9718,7 +9718,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_open_interest_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Investor Activities Message: Investor Activities per Derivatives. Aggregated bid/ask
 -- volumes and values by investor category per derivatives product.
 
@@ -9817,7 +9817,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_investor_activiti
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Futures Settlement Reference Ktb Message: Commodity Futures Settlement Reference for
 -- KTB.
 
@@ -9884,7 +9884,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.commodity_futures_settlement_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity Derivatives Adjustment Details Message: Equity Derivatives Adjustment Details.
 -- Corporate-action and contract-spec adjustments to equity-derivatives positions.
 
@@ -9967,7 +9967,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.equity_derivatives_adjustment
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Batch Data Message: Derivatives Batch Data. Comprehensive per-issue reference data
 -- dumped at start-of-day for futures, options, and other derivatives.
 
@@ -10490,7 +10490,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_batch_data_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Group Order Acceptance Halt Message: Derivatives Group Order Acceptance Halt/Release.
 -- Matching engine group-order halt and release events for futures and options.
 
@@ -10557,7 +10557,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_group_order_accep
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Quantity Allocation Message: Derivatives Quantity Allocation. Reports the quantity
 -- allocated to each price level at a single price trade match.
 
@@ -10628,7 +10628,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_quantity_allocati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Price Limit Range Increase Message: Derivatives Increasing Price Limit Range.
 -- Per-issue price-limit range expansion event.
 
@@ -10707,7 +10707,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_price_limit_range
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Dynamic Upper Lower Limit Message: Derivatives Applying/Removing Dynamic Upper/Lower
 -- Limit. Per-issue dynamic price-limit application or removal.
 
@@ -10782,7 +10782,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_dynamic_upper_low
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Market Operation Schedule Message: Derivatives Market Operation Schedule.
 -- Session-level schedule and configuration changes.
 
@@ -10885,7 +10885,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_market_operation_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Issue Closing Message: Derivatives Issue Closing. Per-issue closing event for futures
 -- and options.
 
@@ -10960,7 +10960,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_issue_closing_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Market Operation Ts Message: Derivatives Market Operation TS. Per-issue session-state
 -- events for futures, options, and other derivatives.
 
@@ -11043,7 +11043,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_market_operation_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Negotiated Trade Message: Derivatives Negotiated Trade Data. Off-book negotiated
 -- trades for futures and options.
 
@@ -11102,7 +11102,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_negotiated_trade_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ten Levels: One of the book's best 10 levels: price, volume and order count of each side (empty
 -- level: volume 0)
 
@@ -11171,7 +11171,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.ten_levels.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Market Operation Ts Plus Quote Ten Levels Message: Derivatives Market Operation TS
 -- plus Quote (Ten levels). Per-issue session-state event followed by full ten-level quote state.
 
@@ -11288,7 +11288,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_market_operation_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Five Levels: One of the book's best 5 levels: price, volume and order count of each side (empty
 -- level: volume 0)
 
@@ -11357,7 +11357,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.five_levels.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Market Operation Ts Plus Quote Five Levels Message: Derivatives Market Operation TS
 -- plus Quote (Five levels). Per-issue session-state event followed by full five-level quote state.
 
@@ -11474,7 +11474,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_market_operation_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Order Filled Plus Quote Ten Levels Message: Derivatives Order Filled plus Quote (Ten
 -- levels). Trade print followed by full ten-level quote state.
 
@@ -11615,7 +11615,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_order_filled_plus
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Order Filled Plus Quote Five Levels Message: Derivatives Order Filled plus Quote
 -- (Five levels). Trade print followed by full five-level quote state.
 
@@ -11756,7 +11756,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_order_filled_plus
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Order Filled Message: Derivatives Order Filled. Real-time trade prints with running
 -- totals for futures and options.
 
@@ -11875,7 +11875,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_order_filled_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Snapshot Ten Levels Message: Derivatives Market Data Snapshot (Ten Levels). Periodic
 -- full state snapshot with ten levels of depth.
 
@@ -12012,7 +12012,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_snapshot_ten_leve
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Snapshot Five Levels Message: Derivatives Market Data Snapshot (Five Levels).
 -- Periodic full state snapshot with five levels of depth.
 
@@ -12149,7 +12149,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_snapshot_five_lev
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Quote Ten Levels Message: Derivatives Quote (Ten levels). Multi-level bid/ask quotes
 -- with ten levels of depth.
 
@@ -12246,7 +12246,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_quote_ten_levels_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Quote Five Levels Message: Derivatives Quote (Five levels). Multi-level bid/ask
 -- quotes for futures, options, and other derivatives. Five levels of depth.
 
@@ -12343,7 +12343,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.derivatives_quote_five_levels
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Polling Data Message: Polling Data. Transmitted at one-minute intervals on every market data
 -- line, all markets, 24 hours a day.
 
@@ -12390,7 +12390,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.polling_data_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.payload = {}
@@ -12749,7 +12749,7 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_020.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Koscom MDCS Exture Udp Packet
 
 koscom_mdcsrealtime_nightderivatives_exture_v2_020.packet = {}

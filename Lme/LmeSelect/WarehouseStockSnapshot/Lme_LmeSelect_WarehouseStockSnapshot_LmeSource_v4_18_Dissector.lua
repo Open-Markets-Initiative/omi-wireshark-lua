@@ -146,7 +146,7 @@ end
 -- Lme LmeSelect WarehouseStockSnapshot LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Filler aligning the sequence number to a four byte boundary
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler = {}
@@ -174,7 +174,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Grade Code: Grade of the commodity. Space if ReportLevel is Summary or Location.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.grade_code = {}
@@ -209,7 +209,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.grade_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Sequence number in the real-time channel with which the refresh is synchronised.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num = {}
@@ -237,7 +237,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Location: Location where the commodity exists, as a four character code. Space if ReportLevel is
 -- Summary or Grade.
 
@@ -273,7 +273,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.location.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count = {}
@@ -301,7 +301,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Message length, including this field
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size = {}
@@ -329,7 +329,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of message, selecting the payload that follows the message header
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type = {}
@@ -363,7 +363,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no = {}
@@ -391,7 +391,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet, including this field
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size = {}
@@ -419,7 +419,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: Product code. This identifies the commodity.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.product_code = {}
@@ -444,7 +444,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.product_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Count: Number of repeating records in this message.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count = {}
@@ -472,7 +472,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Records: Number of remaining records to be published for a product. When the value of
 -- RemainingRecords equals RecordCount this is the last message for the report level.
 
@@ -501,7 +501,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.remaining_records.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Date: The business date for which the stock movement is being reported, as YYYYMMDD.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date = {}
@@ -532,7 +532,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Level: Indicates the level at which the stock movement quantity is being reported.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_level = {}
@@ -564,7 +564,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_level.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
 -- to the nearest microsecond
 
@@ -593,7 +593,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.send_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num = {}
@@ -621,7 +621,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Quantity: Stock quantity.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity = {}
@@ -649,7 +649,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Status: Stock status.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_status = {}
@@ -689,7 +689,7 @@ end
 -- Dissect Lme LmeSelect WarehouseStockSnapshot LmeSource 4.18
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complete Message: Published to mark the end of a refresh cycle.
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.refresh_complete_message = {}
@@ -731,7 +731,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.refresh_complete_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Records: One warehouse stock movement record. The specification's length formula names the
 -- repeat NoOfRecords, a field no table of this message declares; RecordCount is the count it gives,
 -- as the number of repeating records in this message
@@ -797,7 +797,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_records.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warehouse Stock Movement Message: Provides stock movement data from LME approved warehouses by
 -- product, grade, stock status and location in tonnes. Stock figures for one location, or port, are
 -- the aggregate of all the stocks in all the warehouses in that one location.
@@ -870,7 +870,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.warehouse_stock_movement_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
 -- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
 -- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
@@ -915,7 +915,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.sequence_reset_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.payload = {}
@@ -937,7 +937,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: LMEsource message header, giving the size of the message and its type
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.message_header = {}
@@ -983,7 +983,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.message_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: LMEsource application messages carried by this packet; a message is never fragmented
 -- across packets
 
@@ -1047,7 +1047,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
 -- carries, the sequence number of the first of them and the time the packet was sent
 
@@ -1106,7 +1106,7 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
 
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.packet = {}

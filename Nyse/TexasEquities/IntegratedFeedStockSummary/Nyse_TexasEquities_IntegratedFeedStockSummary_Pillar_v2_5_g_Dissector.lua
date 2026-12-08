@@ -220,7 +220,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.conversation.current
 -- Nyse TexasEquities IntegratedFeedStockSummary Pillar 2.5.g Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.channel_id = {}
@@ -248,7 +248,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.channel_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close: The exchange Closing price of this stock for the day. Use the Price Scale in the symbol
 -- index msg.
 
@@ -277,7 +277,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.close.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -320,7 +320,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.delivery_flag.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.exchange_code = {}
@@ -383,7 +383,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.exchange_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: The halt or other condition associated with the security status change.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.halt_condition = {}
@@ -473,7 +473,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.halt_condition.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The exchange high price of this stock for the day. Use the Price Scale in the symbol
 -- index msg.
 
@@ -502,7 +502,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.high_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.id = {}
@@ -530,7 +530,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.lot_size = {}
@@ -558,7 +558,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.lot_size.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The exchange Low price of this stock for the day. Use the Price Scale in the symbol
 -- index msg.
 
@@ -587,7 +587,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.low_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.market_id = {}
@@ -626,7 +626,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.market_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -681,7 +681,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.market_state.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.message_size = {}
@@ -709,7 +709,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.message_size.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.message_type = {}
@@ -746,7 +746,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.message_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
 -- for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -775,7 +775,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.mpv.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.nanoseconds = {}
@@ -803,7 +803,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.nanoseconds.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.next_source_seq_num = {}
@@ -831,7 +831,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.next_source_seq_num.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.number_msgs = {}
@@ -859,7 +859,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.number_msgs.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: The exchange Opening price of this stock for the day. Use the Price Scale in the symbol
 -- index msg.
 
@@ -888,7 +888,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.open.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.pkt_size = {}
@@ -916,7 +916,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.pkt_size.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day's closing price for this security.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.prev_close_price = {}
@@ -944,7 +944,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.prev_close_price.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day's closing volume for the security.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.prev_close_volume = {}
@@ -972,7 +972,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.prev_close_volume.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
 -- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
 -- the Indication Low Price.
@@ -1002,7 +1002,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.price_1.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
 -- Price.
 
@@ -1031,7 +1031,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.price_2.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.price_resolution = {}
@@ -1065,7 +1065,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.price_resolution.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.price_scale_code = {}
@@ -1093,7 +1093,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.price_scale_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.product_id = {}
@@ -1121,7 +1121,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.product_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field is reserved for future use.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.reserved_1 = {}
@@ -1149,7 +1149,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.reserved_1.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use. Disregard any content.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.reserved_2 = {}
@@ -1177,7 +1177,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.reserved_2.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.reserved_4 = {}
@@ -1205,7 +1205,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.reserved_4.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted: Y - Yes, N - No.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.round_lot = {}
@@ -1250,7 +1250,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.round_lot.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.seconds = {}
@@ -1278,7 +1278,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.seconds.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.security_status = {}
@@ -1359,7 +1359,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.security_status.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Pillar-powered markets.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.security_type = {}
@@ -1446,7 +1446,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.security_type.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.seq_num = {}
@@ -1474,7 +1474,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.seq_num.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.session_state = {}
@@ -1517,7 +1517,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.session_state.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -1558,7 +1558,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.source_time.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the SourceTime
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.source_time_ns = {}
@@ -1586,7 +1586,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.source_time_ns.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code.
 
@@ -1632,7 +1632,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.ssr_state.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -1738,7 +1738,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.ssr_triggering_excha
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
 -- and this security is listed on this exchange.
 
@@ -1767,7 +1767,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.ssr_triggering_volum
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.symbol = {}
@@ -1808,7 +1808,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.symbol.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID of the symbol in the Symbol Index msg
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.symbol_index = {}
@@ -1877,7 +1877,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.symbol_index.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: Reserved for future use. Ignore any content.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.symbol_seq_num = {}
@@ -1905,7 +1905,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.symbol_seq_num.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.system_id = {}
@@ -1933,7 +1933,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.system_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
 -- security is listed on this exchange, then this field is the SSR Trigger Time.
 
@@ -1972,7 +1972,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: The exchange cumulative volume for the stock throughout the day.
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.total_volume = {}
@@ -2000,7 +2000,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.total_volume.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100.
 
@@ -2029,7 +2029,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.unit_of_trade.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Calculate
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.close_calculate = {}
@@ -2069,7 +2069,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.close_calculate.diss
   return nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.close.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Calculate
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.high_price_calculate = {}
@@ -2109,7 +2109,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.high_price_calculate
   return nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.high_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Calculate
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.low_price_calculate = {}
@@ -2149,7 +2149,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.low_price_calculate.
   return nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.low_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Calculate
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.open_calculate = {}
@@ -2189,7 +2189,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.open_calculate.disse
   return nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.open.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.timestamp = {}
@@ -2244,7 +2244,7 @@ end
 -- Dissect Nyse TexasEquities IntegratedFeedStockSummary Pillar 2.5.g
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Summary Message: A Stock Summary message per symbol is sent every 60 seconds, on a separate
 -- Stock Summary channel from the main feed.
 
@@ -2322,7 +2322,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.stock_summary_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -2432,7 +2432,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.security_status_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an Pillar
 -- Publisher, the publisher may send a full state refresh for every symbol affected. This
 -- unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of
@@ -2497,7 +2497,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.symbol_clear_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
 -- Publisher failover. It provides referential data for a single specified symbol.
@@ -2620,7 +2620,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.symbol_index_mapping
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: For high-volume feeds, this message is sent at the start of every
 -- second during periods of active data publication. The client can concatenate the SourceTime field
 -- with the SourceTimeNS field in subsequent market data messages to get full 8-byte Matching Engine
@@ -2680,7 +2680,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.source_time_referenc
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -2742,7 +2742,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.sequence_number_rese
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.payload = {}
@@ -2767,7 +2767,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.payload.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.message_header = {}
@@ -2813,7 +2813,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.message_header.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.message = {}
@@ -2883,7 +2883,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.heartbeat = {}
@@ -2902,7 +2902,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.heartbeat.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.messages = {}
@@ -2930,7 +2930,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.messages.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.send_time = {}
@@ -2993,7 +2993,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.send_time.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.packet_header = {}
@@ -3054,7 +3054,7 @@ nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.packet_header.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_g.packet = {}

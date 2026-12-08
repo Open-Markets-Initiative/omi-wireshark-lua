@@ -373,7 +373,7 @@ end
 -- Nyse TexasEquities BinaryGateway PillarStream 6.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Access: Available access on the stream
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.access = {}
@@ -401,7 +401,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.access.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Status: Acknowledgement status of the session configuration.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.ack_status = {}
@@ -435,7 +435,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ack_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Type: Acknowledgement type indicating the result or status of the order action.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.ack_type = {}
@@ -482,7 +482,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ack_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adv Risk Range Id: ADV risk range identifier used for the Single Order Maximum Quantity as
 -- Percentage of Symbol ADV risk control.
 
@@ -511,7 +511,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.adv_risk_range_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: AuctionType enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.auction_type = {}
@@ -545,7 +545,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.auction_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blocked By Breach Indicator: Indicates whether the entity is blocked due to a breach.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.blocked_by_breach_indicator = {}
@@ -580,7 +580,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.blocked_by_breach_indicator.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blocked By Kill Switch Indicator: Indicates whether the entity is blocked by a kill switch.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.blocked_by_kill_switch_indicator = {}
@@ -613,7 +613,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.blocked_by_kill_switch_indica
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bold Designation: NYSE American Options - Session level default for the BOLD setting on all Order
 -- and Cancel/Replace requests entered on the session. For all other markets - this field will be
 -- treated as filler. Any value specified will not be processed
@@ -643,7 +643,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.bold_designation.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book: Book Name
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.book = {}
@@ -668,7 +668,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.book.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Action Request: Breach Action Request enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.breach_action_request = {}
@@ -703,7 +703,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.breach_action_request.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Action Response: Action taken when a risk breach occurs.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.breach_action_response = {}
@@ -738,7 +738,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.breach_action_response.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Cancel Type: Cancellation scope and behavior code
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.bulk_cancel_type = {}
@@ -782,7 +782,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.bulk_cancel_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Dmm Available Qty: All buy DMM shares priced at and higher than the specified Price.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.buy_dmm_available_qty = {}
@@ -810,7 +810,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.buy_dmm_available_qty.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel On Disconnect: CancelOnDisconnect enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.cancel_on_disconnect = {}
@@ -844,7 +844,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.cancel_on_disconnect.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: Unique ID of the new Order, Cancel/Replace, Cancel, Modify, or Bulk Cancel request as
 -- assigned by the firm.
 
@@ -873,7 +873,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.cl_ord_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Number: Reserved for future use. Risk Entity – Clearing Number associated with the
 -- specified MPID. Populate if applicable.
 
@@ -915,7 +915,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.clearing_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close On Trade Max Qty: Maximum print quantity for electronic Closing Auction represented in
 -- number of shares
 
@@ -944,7 +944,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.close_on_trade_max_qty.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count Calculation: Current calculated count for applicable risk controls.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.count_calculation = {}
@@ -972,7 +972,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.count_calculation.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count Limit: Count
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.count_limit = {}
@@ -1000,7 +1000,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.count_limit.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Cumulative quantity executed for the order.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.cum_qty = {}
@@ -1028,7 +1028,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.cum_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Id: Unique identifier of a transaction assigned by the Exchange.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.deal_id = {}
@@ -1056,7 +1056,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.deal_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deliver To Comp Id: Not applicable.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.deliver_to_comp_id = {}
@@ -1097,7 +1097,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.deliver_to_comp_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dmm Allocated Qty: Allocated quantity for the auction trade.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_allocated_qty = {}
@@ -1125,7 +1125,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_allocated_qty.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dmm Available Qty: DMM available quantity for auction-related actions.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_available_qty = {}
@@ -1153,7 +1153,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_available_qty.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dmm Reject Reason: Optional reject reason displayed on DBK GUI when ManualResponseType=2.
 -- Printable ASCII only.
 
@@ -1179,7 +1179,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_reject_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dmm Requested Qty: Requested quantity associated with the manual action.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_requested_qty = {}
@@ -1207,7 +1207,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_requested_qty.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dmm Unit Num: DMM Unit Identification Number
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_unit_num = {}
@@ -1232,7 +1232,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_unit_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Time: Reserved for future use
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.effective_time = {}
@@ -1260,7 +1260,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.effective_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq: End sequence (ignored for write request)
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.end_seq = {}
@@ -1288,7 +1288,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.end_seq.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: Imbalance side enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.imbalance_side = {}
@@ -1322,7 +1322,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.imbalance_side.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Volume: Unpaired better-priced shares relative to Price, excluding DMM.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.imbalance_volume = {}
@@ -1350,7 +1350,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.imbalance_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intraday Sell Short Qty: Number of shares to mark as Sell Short for applicable ManualActionTypes.
 -- Populate 0 when not applicable.
 
@@ -1379,7 +1379,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.intraday_sell_short_qty.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Introducing Badge Id: NYSE Floor DMM supervisor badge when ManualOverride is 1 or 2.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.introducing_badge_id = {}
@@ -1420,7 +1420,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.introducing_badge_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioc Attribution: IOC Attribution enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.ioc_attribution = {}
@@ -1454,7 +1454,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ioc_attribution.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of current partial fill or fill message.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.last_px = {}
@@ -1488,7 +1488,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.last_px.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Quantity of the current partial fill or fill.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.last_qty = {}
@@ -1516,7 +1516,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.last_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Remaining quantity open on the order.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.leaves_qty = {}
@@ -1544,7 +1544,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.leaves_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Liquidity indicator for partial fills and fills.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.liquidity_indicator = {}
@@ -1585,7 +1585,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.liquidity_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listed Mic: Market Identifier Code (MIC) of primary market.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.listed_mic = {}
@@ -1610,7 +1610,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.listed_mic.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lmocp: Listing Market Official Closing Price
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.lmocp = {}
@@ -1644,7 +1644,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.lmocp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Broker: For orders with Side of Sell Short, Sell Short Exempt, Cross Short, and Cross
 -- Short Exempt, identifies which broker has loaned the stock to settle the short sale.
 
@@ -1686,7 +1686,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.locate_broker.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Reqd U 81: 0 = No LocateReqd or not applicable. Orders with Side of Sell Short, Sell Short
 -- Exempt, Cross Short, or Cross Short Exempt must be entered with LocateReqd = 0 or will be
 -- rejected.
@@ -1721,7 +1721,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.locate_reqd_u_81.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luldmpv: Numeric value of the Minimum Price Variation for LULD bands for securities belonging to
 -- the MPVClass.
 
@@ -1756,7 +1756,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.luldmpv.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Action Type: Type of manual action performed by the DMM.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.manual_action_type = {}
@@ -1794,7 +1794,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.manual_action_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Override: Indicates whether a DBK GUI manual override occurred.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.manual_override = {}
@@ -1828,7 +1828,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.manual_override.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Override Reason: Optional reason provided for a manual override.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.manual_override_reason = {}
@@ -1853,7 +1853,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.manual_override_reason.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Response Type: Response type: 1=Approve Manual Action Request, 2=Reject Manual Action
 -- Request.
 
@@ -1887,7 +1887,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.manual_response_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker: Character representation of the market maker.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.market_maker = {}
@@ -1912,7 +1912,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.market_maker.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker NUL: Risk Entity. Options Market Maker identifier – alphanumeric MMID associated
 -- with the specified MPID. Populate if applicable.
 
@@ -1954,7 +1954,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.market_maker_nul.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor: 0 = No MaxFloor
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.max_floor = {}
@@ -1982,7 +1982,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.max_floor.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Order Quantity: Maximum allowable order quantity for the session.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.max_order_quantity = {}
@@ -2010,7 +2010,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.max_order_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Median Volume: Depth Guidelines - the symbol’s median adjusted volume for Trailing Period;
 -- minimum is 1 round lot
 
@@ -2039,7 +2039,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.median_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: Market Identifier Code of the connected market.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.mic = {}
@@ -2072,7 +2072,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mic.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: 0 = no MinQty Otherwise, Must be ≥ Round Lot and ≤ OrderQty
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.min_qty = {}
@@ -2100,7 +2100,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.min_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmid: This value represents the integer representation of a Market Maker, LMM, SLP, SLMM or DMM,
 -- agreed upon between the firm and the Exchange
 
@@ -2129,7 +2129,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mmid.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mode: Mode requested
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.mode = {}
@@ -2157,7 +2157,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mode.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Firm Identifier – MPID.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.mpid = {}
@@ -2198,7 +2198,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mpid.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Status: Indicates the status of the MPID
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.mpid_status = {}
@@ -2232,7 +2232,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mpid_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MPSubID 1: Customer defined – identifies specific entity/trading desk of customer firm.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.mpsubid_1 = {}
@@ -2260,7 +2260,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mpsubid_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MPSubID 4: Risk Entity – SubID associated with the specified MPID. Populate if applicable.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.mpsubid_4 = {}
@@ -2301,7 +2301,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mpsubid_4.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Class Id: Identification number assigned to the MPV class.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.mpv_class_id = {}
@@ -2329,7 +2329,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mpv_class_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Class Name: Name of the Minimum Price Variant (MPV) Class.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.mpv_class_name = {}
@@ -2354,7 +2354,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mpv_class_name.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Level Name: Name of the Minimum Price Variant (MPV) Level. Naming convention includes the
 -- MPVClassName
 
@@ -2380,7 +2380,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mpv_level_name.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Total message length, including this header
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.msg_length = {}
@@ -2408,7 +2408,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.msg_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Pillar stream message type
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.msg_type = {}
@@ -2464,7 +2464,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.msg_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq: Next sequence number
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.next_seq = {}
@@ -2492,7 +2492,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.next_seq.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nyse Symbol: NYSE/XDP Market Data symbology.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.nyse_symbol = {}
@@ -2517,7 +2517,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.nyse_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset Price: 0 = No OffsetPrice. Otherwise, value must be: - For Market Peg order - equal to or
 -- multiple of 0.01 - For Retail Price Improvement order (optional modifier on NYSE only) - equal to
 -- or multiple of 0.001
@@ -2553,7 +2553,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.offset_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open On Trade Max Qty: Maximum print quantity for electronic Opening/Re-opening Auction
 -- represented in number of shares
 
@@ -2582,7 +2582,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.open_on_trade_max_qty.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique order identifier assigned by the Exchange.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.order_id = {}
@@ -2610,7 +2610,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Update Ack Subscription: OrderPriorityUpdateAckSubscription enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.order_priority_update_ack_subscription = {}
@@ -2643,7 +2643,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.order_priority_update_ack_sub
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: 1 - 999,999,999
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.order_qty = {}
@@ -2671,7 +2671,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.order_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: Refers to the ClOrdID of a previously entered order.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.orig_cl_ord_id = {}
@@ -2699,7 +2699,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.orig_cl_ord_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: Paired shares at the specified Price, excluding DMM.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.paired_qty = {}
@@ -2727,7 +2727,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.paired_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Type: Identifies the participant type.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.participant_type = {}
@@ -2763,7 +2763,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.participant_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: User password in plain text
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.password = {}
@@ -2804,7 +2804,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.password.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage Limit: Percentage (%). Must be specified for RiskControlTypes: Activity-based –
 -- Percentage; Limit Order Price Protection – Custom Limits; Single Order Maximum Quantity as
 -- Percentage of Symbol ADV. For other RiskControlTypes set to 0.
@@ -2834,7 +2834,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.percentage_limit.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post: NYSE Trading Floor Location
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.post = {}
@@ -2859,7 +2859,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.post.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ppp 1: Depth Guidelines - the symbol’s Price Participation Point 1 for the trade date
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.ppp_1 = {}
@@ -2893,7 +2893,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ppp_1.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ppp 2: Depth Guidelines - the symbol’s Price Participation Point 2 for the trade date
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.ppp_2 = {}
@@ -2927,7 +2927,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ppp_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ppp 3: Depth Guidelines - the symbol’s Price Participation Point 3 for the trade date
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.ppp_3 = {}
@@ -2961,7 +2961,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ppp_3.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Liquidity Indicator: Indicator describing the order’s potential to establish or join a
 -- displayed market.
 
@@ -3005,7 +3005,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.pre_liquidity_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: 0.000001-999999.999999
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.price = {}
@@ -3039,7 +3039,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale: 0=no decimals; interpret as integer. 2=two decimals; interpret with two decimals
 -- (e.g., USDLimit=25 with PriceScale=2 represents $0.25). Must be specified for Limit Order Price
 -- Protection - Custom Limits and applied to USDLimit; otherwise set to 0.
@@ -3074,7 +3074,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.price_scale.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quoting Mpv: Numeric value of the Quoting Minimum Price Variation for the MPVLevel and Price
 -- defined in this message.
 
@@ -3109,7 +3109,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.quoting_mpv.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rd Seq: Depth Guidelines - the symbol’s Relevant Depth Sequence size for the trade date
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.rd_seq = {}
@@ -3137,7 +3137,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.rd_seq.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Matching engine reason code qualifying the event that produced the message.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reason_code = {}
@@ -3526,7 +3526,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reason_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Cl Ord Id: Refers to the ClOrdID of the incoming Modify, Cancel, or Bulk Cancel Request, or
 -- context-specific value for UROUTs.
 
@@ -3555,7 +3555,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ref_cl_ord_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reinstatement Required By Other: Indicates whether reinstatement approval is required from other
 -- risk users.
 
@@ -3589,7 +3589,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_oth
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reinstatement Required By Self: Indicates whether reinstatement approval is required from the
 -- receiving risk user.
 
@@ -3623,7 +3623,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reinstatement_required_by_sel
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Type: Reject type indicating which request was rejected.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reject_type = {}
@@ -3665,7 +3665,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reject_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 100: Bytes reserved for future use.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_100 = {}
@@ -3693,7 +3693,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_100.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 190: Bytes reserved for future use.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_190 = {}
@@ -3721,7 +3721,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_190.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 199: Reserved for future use.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_199 = {}
@@ -3749,7 +3749,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_199.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 200: Reserved for future use.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_200 = {}
@@ -3777,7 +3777,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_200.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 27: Reserved for future use
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_27 = {}
@@ -3805,7 +3805,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_27.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Bytes reserved for future use
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_3 = {}
@@ -3833,7 +3833,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_3.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Bytes reserved for future use.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_4 = {}
@@ -3861,7 +3861,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_4.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 49: Bytes reserved for future use
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_49 = {}
@@ -3889,7 +3889,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_49.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 50: Bytes reserved for future use.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_50 = {}
@@ -3917,7 +3917,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_50.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7: Bytes reserved for future use.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_7 = {}
@@ -3945,7 +3945,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_7.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_8 = {}
@@ -3973,7 +3973,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ridge Price: Depth Guidelines - the symbol’s Relevant Individual Depth Guideline for the trade
 -- date
 
@@ -4008,7 +4008,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ridge_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Ack Type: Indicates whether the acknowledgement is solicited or unsolicited.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.risk_ack_type = {}
@@ -4041,7 +4041,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_ack_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Action Type: Risk action to perform, including query, kill switch actions, reinstatement,
 -- and symbol-level entity management.
 
@@ -4084,7 +4084,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_action_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Control Activation: Risk Control Activation enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.risk_control_activation = {}
@@ -4117,7 +4117,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_control_activation.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Control Type: Risk Control Type enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.risk_control_type = {}
@@ -4180,7 +4180,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_control_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Minimum Value: Minimum value for which to apply the risk control. For RiskControlType 22 may
 -- specify minimum Symbol ADV threshold; for other RiskControlTypes set to 0.
 
@@ -4209,7 +4209,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_minimum_value.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Range Id: Quantity or price range to which the risk limit is applied. 0=Not
 -- Applicable/Optional per RiskControlType, 1..10=[see below]. Range meanings depend on
 -- RiskControlType (e.g., ADV buckets for RiskControlType 22; price buckets for RiskControlType 23).
@@ -4239,7 +4239,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_range_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk User Crd: Risk User – CRD of the firm that owns the risk control represented by this
 -- message.
 
@@ -4268,7 +4268,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_user_crd.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk User Type: Risk User – type of firm that owns the risk control represented by this message.
 -- E = Entering Firm, C = Clearing Firm, O = Options Market Maker Firm.
 
@@ -4303,7 +4303,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_user_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Round lot size.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.round_lot_size = {}
@@ -4331,7 +4331,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.round_lot_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routing Strategy
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.routing_strategy = {}
@@ -4365,7 +4365,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.routing_strategy.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpimpv: Numeric value of the Minimum Price Variation for Retail Price Improvement (RPI) orders
 -- for securities belonging to the MPVClass.
 
@@ -4400,7 +4400,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.rpimpv.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Prevention: SelfTradePrevention enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.self_trade_prevention = {}
@@ -4436,7 +4436,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.self_trade_prevention.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Type Bits: Self-trade prevention setting: 0=Use default/Cancel Newest, 1=No STP,
 -- 2=Cancel Newest, 3=Cancel Oldest, 4=Cancel Both, 5=Cancel Decrement.
 
@@ -4474,7 +4474,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.self_trade_type_bits.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Dmm Available Qty: All sell DMM shares priced at and lower than the specified Price.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.sell_dmm_available_qty = {}
@@ -4502,7 +4502,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.sell_dmm_available_qty.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Indicator: Sets the side for DMM requested quantity: 0=Not applicable, 2=Sell, 3=Sell Short,
 -- 4=Sell Short Exempt. Applicability depends on ManualActionType and request side.
 
@@ -4531,7 +4531,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.sell_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq: Message sequence number
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.seq = {}
@@ -4559,7 +4559,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.seq.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Length: Length of sequenced data message including this field
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.seq_msg_length = {}
@@ -4587,7 +4587,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.seq_msg_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Type: Code identifying this message type
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.seq_msg_type = {}
@@ -4715,7 +4715,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.seq_msg_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sess: 32 bit session id (env_id[31:24], sess_num[23:0])
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.sess = {}
@@ -4743,7 +4743,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.sess.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.settlement_type = {}
@@ -4793,7 +4793,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.settlement_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.side = {}
@@ -4832,7 +4832,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.side.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Of Unpaired Qty: SideOfUnpairedQty enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.side_of_unpaired_qty = {}
@@ -4866,7 +4866,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.side_of_unpaired_qty.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Filing Price: Sell Short Restriction Filing Price used for the auction; set to 0 if not
 -- available.
 
@@ -4901,7 +4901,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ssr_filing_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Seq: Start sequence number
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.start_seq = {}
@@ -4929,7 +4929,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.start_seq.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Pillar Status Code
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.status = {}
@@ -4976,7 +4976,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Msg Length: Length of sub message including this field
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.sub_msg_length = {}
@@ -5004,7 +5004,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.sub_msg_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Msg Type: Code identifying sub message type
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.sub_msg_type = {}
@@ -5032,7 +5032,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.sub_msg_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Status: Subscription status enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.subscription_status = {}
@@ -5065,7 +5065,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.subscription_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Eligibility: Session-level permission controlling eligible symbol types.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.symbol_eligibility = {}
@@ -5098,7 +5098,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.symbol_eligibility.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Identification number assigned to the security
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.symbol_id = {}
@@ -5126,7 +5126,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.symbol_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Symbol Indicator: Test Symbol Indicator enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.test_symbol_indicator = {}
@@ -5159,7 +5159,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.test_symbol_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Breach Level: Percentage level at which the threshold breach occurred.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.threshold_breach_level = {}
@@ -5195,7 +5195,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.threshold_breach_level.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Preference: ThrottlePreference enum
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.throttle_preference = {}
@@ -5228,7 +5228,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.throttle_preference.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Threshold: Maximum number of inbound messages allowed in the throttle window.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.throttle_threshold = {}
@@ -5256,7 +5256,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.throttle_threshold.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Window: Time period over which the throttle threshold is enforced.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.throttle_window = {}
@@ -5284,7 +5284,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.throttle_window.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Limit: Microsecond time period. Must be specified for RiskControlTypes: Activity-based
 -- Rolling Transaction/Volume/Percentage; Activity-based Global Risk Mitigation Protection; Max
 -- Duplicative Orders; Order Rate Threshold – Max Orders across All Symbols. For other
@@ -5315,7 +5315,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.time_limit.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Message timestamp
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.timestamp = {}
@@ -5343,7 +5343,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.timestamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mpv: Numeric value of the Trading Minimum Price Variation for the MPVLevel and Price
 -- defined in this message.
 
@@ -5378,7 +5378,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.trading_mpv.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Exchange application time.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.transact_time = {}
@@ -5406,7 +5406,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.transact_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Qty: Unpaired at- and better-priced shares relative to Price, excluding DMM.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.unpaired_qty = {}
@@ -5434,7 +5434,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.unpaired_qty.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Calculation 1: Gross Credit calculation for open orders.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.usd_calculation_1 = {}
@@ -5462,7 +5462,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.usd_calculation_1.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Calculation 2: Gross Credit calculation for auction orders.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.usd_calculation_2 = {}
@@ -5490,7 +5490,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.usd_calculation_2.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Calculation 3: Gross Credit calculation for executed orders.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.usd_calculation_3 = {}
@@ -5518,7 +5518,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.usd_calculation_3.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Calculation 4: Gross Credit calculation for executed auction orders.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.usd_calculation_4 = {}
@@ -5546,7 +5546,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.usd_calculation_4.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Limit: US Dollar limit. Must be specified for RiskControlTypes: Single Order Max Notional
 -- Value; Gross Credit – Executed/Open/Open+Executed; Limit Order Price Protection – Custom Limits.
 -- For other RiskControlTypes set to 0.
@@ -5576,7 +5576,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.usd_limit.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Data: Customer defined up to 8 characters; only printable ASCII characters allowed,
 -- excluding comma, semicolon, pipe delimiter, “at” symbol, greater than/less than, ampersand (&)
 -- and single/double quotation mark..
@@ -5619,7 +5619,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.user_data.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Session Status: Indicates the status of the gateway session.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.user_session_status = {}
@@ -5653,7 +5653,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.user_session_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Session Type: Defines the permission type assigned to the gateway session.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.user_session_type = {}
@@ -5689,7 +5689,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.user_session_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Unique identifier of the gateway session – SenderCompID.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.username = {}
@@ -5714,7 +5714,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.username.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: Stream identifier value (stream_type[31:24], user_id[23:8], sub_id[7:0])
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.value = {}
@@ -5742,7 +5742,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Protocol version, should be 1.1
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.version = {}
@@ -5783,7 +5783,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.version.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Away From Display: Indicates whether the working price differs from the display price.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.working_away_from_display = {}
@@ -5816,7 +5816,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.working_away_from_display.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price: Working price in the range 0.000001 to 999999.999999.
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.working_price = {}
@@ -5855,7 +5855,7 @@ end
 -- Dissect Nyse TexasEquities BinaryGateway PillarStream 6.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Control Alert Message: Provides notification of threshold or breach events, reinstatement
 -- events, and kill switch actions for firms using Pillar Risk Controls.
 
@@ -5994,7 +5994,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_control_alert_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Control Acknowledgement Message: Provides current configurations and calculations of a Risk
 -- Entity for Pillar Risk Controls.
 
@@ -6148,7 +6148,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_control_acknowledgement_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Pillar Stream Protocol Stream Identifier
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.stream_id = {}
@@ -6194,7 +6194,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.stream_id.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Action Id
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.manual_action_id = {}
@@ -6240,7 +6240,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.manual_action_id.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Action Request Message: Manual action details initiated by a DMM on the NYSE Trading Floor
 -- via DBK GUI.
 
@@ -6335,7 +6335,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.manual_action_request_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Request Message: Request from Pillar to open, re-open, or close a symbol with an auction
 -- trade.
 
@@ -6397,7 +6397,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.auction_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Price Data Message: Provides opening, re-opening, and closing auction imbalance and DMM
 -- interest information at each eligible auction price point. Sent as part of a multi-message
 -- between GT Begin and GT End.
@@ -6478,7 +6478,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.auction_price_data_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gt End Message: Defines the ending boundary of a multi-message sequence originating from Pillar
 -- that must be processed atomically by the firm.
 
@@ -6531,7 +6531,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.gt_end_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gt Begin Message: Defines the beginning boundary of a multi-message sequence originating from
 -- Pillar that must be processed atomically by the firm.
 
@@ -6584,7 +6584,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.gt_begin_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Subscription Acknowledgement Message: Response to a Symbol Subscription Request indicating
 -- whether the DMM session is subscribed to the symbol.
 
@@ -6646,7 +6646,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.symbol_subscription_acknowled
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Layer Reject Message: This message informs the firm that a New Order, Cancel,
 -- Cancel/Replace, or Modify request has been rejected. For NYSE DMM sessions it is also used to
 -- reject TG Action and Manual Action Response.
@@ -6725,7 +6725,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.application_layer_reject_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Msg Id: Pillar reference sequenced message identifier
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.ref_seq_msg_id = {}
@@ -6771,7 +6771,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.ref_seq_msg_id.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Correct Message: This message is sent as a result of a report bust or correction (NYSE
 -- Texas only).
 
@@ -6854,7 +6854,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.trade_bust_correct_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Msg Header: Pillar Stream Sub Message Item Header
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.sub_msg_header = {}
@@ -6900,7 +6900,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.sub_msg_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optional Settlement Type Add On
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.optional_settlement_type_add_on = {}
@@ -6946,7 +6946,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.optional_settlement_type_add_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bitfield Execution Details: BitfieldExecutionDetails is a data structure defining the trading
 -- session in which the execution occurred.
 
@@ -6993,7 +6993,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.bitfield_execution_details.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message: Returned on executions for Orders and indicates whether an order has
 -- been partially or entirely filled.
 
@@ -7110,7 +7110,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.execution_report_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Update Acknowledgment Message: Unsolicited message sent by the Exchange to notify
 -- the firm of a Reserve Order replenishment event. The displayed portion of a Reserve Order has
 -- been replenished according to MaxFloor and assigned a new OrderID.
@@ -7194,7 +7194,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.order_priority_update_acknowl
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bitfield Flow Indicator: BitfieldFlowIndicator is a data structure defining whether the inbound
 -- message was throttled.
 
@@ -7243,7 +7243,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.bitfield_flow_indicator.disse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Cancel Request Acknowledgment And Urout Message: Used as a Modify Request
 -- Acknowledgement, Cancel Request Acknowledgement, UROUT, and Billable Cancel, distinguished by
 -- AckType.
@@ -7339,7 +7339,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.order_modify_cancel_request_a
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optional Routing Strategy Add On
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.optional_routing_strategy_add_on = {}
@@ -7393,7 +7393,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.optional_routing_strategy_add
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optional Order Add On
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.optional_order_add_on = {}
@@ -7463,7 +7463,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.optional_order_add_on.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bitfield Order Instructions: BitfieldOrderInstructions is a data structure defining a number of
 -- order instructions, attributes, and modifiers.
 
@@ -7568,7 +7568,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.bitfield_order_instructions.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order And Cancel Replace Acknowledgement Message: Exchange acknowledgement in response to an
 -- Order or Cancel/Replace request.
 
@@ -7708,7 +7708,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.order_and_cancel_replace_ackn
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Configuration Acknowledgement Message: Indicates the current configured settings for the
 -- gateway session.
 
@@ -7810,7 +7810,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.session_configuration_acknowl
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmid Configuration Message: This message is published for each MMID configured on a gateway
 -- session and provides the character representation of a Market Maker and the integer MMID value
 -- assigned to it.
@@ -7880,7 +7880,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mmid_configuration_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Configuration Message: This message is published for each MPID configured on a gateway
 -- session and indicates the current status of the MPID.
 
@@ -7949,7 +7949,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mpid_configuration_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Level Definition
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.mpv_level_definition = {}
@@ -8007,7 +8007,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.mpv_level_definition.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Price Variant Level Reference Data Message: Defines one or more Minimum Price Variant
 -- (MPV) Levels within a single MPV Class. Each embedded MPVLevelDefinition structure defines a
 -- single MPV Level.
@@ -8077,7 +8077,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.minimum_price_variant_level_r
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Price Variant Class Reference Data Message: Defines a single Minimum Price Variant (MPV)
 -- Class by name and identification number and provides attributes belonging to that class.
 
@@ -8142,7 +8142,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.minimum_price_variant_class_r
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dmm Symbol Reference Data Message: DMM Symbol Reference Data
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_symbol_reference_data_message = {}
@@ -8239,7 +8239,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.dmm_symbol_reference_data_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equities Symbol Reference Data Message: This message is published for each security traded on the
 -- market for which a gateway session is configured to trade and provides the information needed to
 -- enter orders for those securities.
@@ -8321,7 +8321,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.equities_symbol_reference_dat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sequenced Message: Branch
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.server_sequenced_message = {}
@@ -8416,7 +8416,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.server_sequenced_message.diss
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Header: Pillar Stream Sequenced Message Header
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.seq_msg_header = {}
@@ -8462,7 +8462,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.seq_msg_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Id: Pillar Stream Sequenced Message Identifier
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.seq_msg_id = {}
@@ -8508,7 +8508,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.seq_msg_id.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Header: Pillar Stream Message Header
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.msg_header = {}
@@ -8554,7 +8554,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.msg_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Seq Msg: Used to transmit a stream message
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.server_seq_msg = {}
@@ -8628,7 +8628,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.server_seq_msg.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Response: Response to Close Message
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.close_response = {}
@@ -8686,7 +8686,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.close_response.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Response: Response to Open
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.open_response = {}
@@ -8747,7 +8747,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.open_response.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Heartbeat must be sent once a second
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.heartbeat = {}
@@ -8799,7 +8799,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.heartbeat.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Avail: The message contains stream ID and sequence of next message on stream
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.stream_avail = {}
@@ -8860,7 +8860,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.stream_avail.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: Pillar Stream Login Response Message Branch
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.login_response = {}
@@ -8918,7 +8918,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.login_response.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Branch
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.server_message = {}
@@ -8954,7 +8954,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.server_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Pillar Message: Pillar Stream message sent by Pillar
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.server_pillar_message = {}
@@ -8974,7 +8974,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.server_pillar_message.dissect
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Action Request Message
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.risk_action_request_message = {}
@@ -9070,7 +9070,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_action_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Limit Update Request Message: Risk limit update request used by Risk Admin to configure or
 -- update risk controls for a specified risk entity. Field applicability depends on RiskControlType;
 -- non-applicable fields should be set to 0 or ignored as documented.
@@ -9192,7 +9192,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.risk_limit_update_request_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Action Response Message: Response message used by a DMM to approve or reject a Manual
 -- Action Request. Depending on the ManualResponseType, this message may result in order creation or
 -- rejection with an optional reject reason.
@@ -9276,7 +9276,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.manual_action_response_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tg End Message: This is used to define the ending boundary of a multi-message, which is a set of
 -- messages originating from the firm that is intended to be read and processed atomically by
 -- Pillar.
@@ -9297,7 +9297,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.tg_end_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tg Begin Message: This is used to define the beginning boundary of a multi-message originating
 -- from the firm, which is a sequence of messages that is intended to be read and processed
 -- atomically by Pillar.
@@ -9318,7 +9318,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.tg_begin_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Subscription Request Message: This message is sent by a NYSE Designated Market Maker to
 -- designate a gateway session to receive auction price data, auction requests, manual action
 -- requests, and echo messages of DMM manual order activity for a specified symbol.
@@ -9375,7 +9375,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.symbol_subscription_request_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Cancel Request Message: This message is used to bulk cancel multiple orders based on the
 -- specified combination of criteria. MPID must be valid for the session. Depending on
 -- BulkCancelType, cancellation may apply at the session or MPID level. Certain order types are
@@ -9448,7 +9448,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.bulk_cancel_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Request Message: This message is used to reduce the total order quantity or change
 -- the side of an existing order between Sell, Sell Short, and Sell Short Exempt while preserving
 -- the order’s ranking and original OrderID. The modified order receives a new ClOrdID equal to the
@@ -9521,7 +9521,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.order_modify_request_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message: This message is used to cancel a single targeted order. Populate
 -- the field OrigClOrdID with the ClOrdID of the order intended for cancellation.
 
@@ -9583,7 +9583,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.order_cancel_request_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single And Cancel Replace Request Message: This message type is used as both a New
 -- Order message or a Cancel/Replacement message
 
@@ -9696,7 +9696,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.new_order_single_and_cancel_r
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Filler Message: This message type is used to increase the next expected sequence number
 -- of a TG stream by 1 on a given gateway session.
 
@@ -9716,7 +9716,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.sequenced_filler_message.diss
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Configuration Request Message: This message may be sent by the firm to change their
 -- configuration settings for a given gateway session, as defined by its Username). If accepted by
 -- the gateway, the updated settings will be applied on a go forward basis only.
@@ -9792,7 +9792,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.session_configuration_request
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sequenced Message: Branch
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.client_sequenced_message = {}
@@ -9851,7 +9851,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.client_sequenced_message.diss
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Seq Msg: Used to transmit a stream message
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.client_seq_msg = {}
@@ -9925,7 +9925,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.client_seq_msg.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close: Request close stream
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.close = {}
@@ -9980,7 +9980,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.close.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: Request open a stream for reading or writing
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.open = {}
@@ -10047,7 +10047,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.open.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: Client must send Login before any other message
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.login_message = {}
@@ -10111,7 +10111,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.login_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Branch
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.client_message = {}
@@ -10143,7 +10143,7 @@ nyse_texasequities_binarygateway_pillarstream_v6_0.client_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Pillar Message: Pillar Stream message sent by the member firm
 
 nyse_texasequities_binarygateway_pillarstream_v6_0.client_pillar_message = {}

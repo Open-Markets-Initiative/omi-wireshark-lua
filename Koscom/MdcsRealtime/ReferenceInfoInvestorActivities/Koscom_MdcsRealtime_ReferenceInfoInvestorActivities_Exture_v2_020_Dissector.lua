@@ -269,7 +269,7 @@ end
 -- Koscom MdcsRealtime ReferenceInfoInvestorActivities Exture 2.020 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Designated Number For An Issue: A designated number for each issue on a daily basis -
 -- Market(Information Product) : KOSPI(Securities A, Securities C), KOSDAQ(Securities B),
 -- KONEX(Securities B), Derivatives(DRV A), Spot Gold(Commodit.
@@ -311,7 +311,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.a_designated_n
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Ask Trading Value: Accumulated Ask Trading Value.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_ask_trading_value = {}
@@ -358,7 +358,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_as
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Ask Trading Volume: Accumulated Ask Trading Volume.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_ask_trading_volume = {}
@@ -398,7 +398,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_as
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Bid Trading Value: Accumulated Bid Trading Volume.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bid_trading_value = {}
@@ -445,7 +445,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Bid Trading Volume: Accumulated Bid Trading Volume.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bid_trading_volume = {}
@@ -485,7 +485,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_bi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Cash: Accumulated cash position (26 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_cash = {}
@@ -532,7 +532,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_ca
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Value: Accumulated trading value of the index constituents (12 ASCII digits).
 -- Unit: Million KRW.
 
@@ -573,7 +573,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_tr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Volume: Accumulated trading volume of the index constituents (12 ASCII
 -- digits). Unit: 1,000 shares.
 
@@ -614,7 +614,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.accumulated_tr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Treasury Stock Declaration Id: Ask_Treasury Stock Declaration ID 0: N/A N: Treasury
 -- Stock_direct_general S: Treasury Stock_direct_stock options 1 - 99999 Treasury Stock_Trust(report
 -- sequence number).
@@ -641,7 +641,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.ask_treasury_s
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Convexity: Average convexity across the index constituents (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -689,7 +689,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_convex
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Coupon Price: Average coupon price (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_coupon_price = {}
@@ -736,7 +736,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_coupon
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Current Yield: Average current yield (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_current_yield = {}
@@ -783,7 +783,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_curren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Duration: Average duration across the index constituents (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -831,7 +831,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_durati
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Forward Ytm: Average forward yield to maturity (7 ASCII digits with 3 implied decimal
 -- places). Unit: percent.
 
@@ -879,7 +879,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_forwar
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Remaining Maturity Price: Average remaining maturity (16 ASCII digits with 6 implied
 -- decimal places). Unit: year.
 
@@ -927,7 +927,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_remain
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Spread: Magnitude of the average spread (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread = {}
@@ -974,7 +974,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Spread Sign: Sign of the average spread. '+' ascended, ' ' unchanged, '-' declined.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread_sign = {}
@@ -1012,7 +1012,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_spread
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Yld: Average yield across the index constituents (16 ASCII digits with 6 implied decimal
 -- places). Unit: percent.
 
@@ -1060,7 +1060,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_yld.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Ytm: Average yield to maturity (7 ASCII digits with 3 implied decimal places). Unit:
 -- percent.
 
@@ -1108,7 +1108,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.average_ytm.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Date: Base date for the index calculation in YYYYMMDD format.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_date = {}
@@ -1137,7 +1137,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_date.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Time: Base time for the index calculation in HHMMSS format.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_time = {}
@@ -1169,7 +1169,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.base_time.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basis Price: Basis price of the constituent (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.basis_price = {}
@@ -1216,7 +1216,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.basis_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Treasury Stock Declaration Id: Bid_Treasury Stock Declaration ID 0: N/A N: Treasury
 -- Stock_direct_general S: Treasury Stock_direct_stock options 1 - 99999 Treasury Stock_Trust(report
 -- sequence number).
@@ -1243,7 +1243,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bid_treasury_s
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Index Id: Bond index identifier. Examples: BGG01T (KTB Index), BGG03T (KTB 10Y Index).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_id = {}
@@ -1268,7 +1268,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_id.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date: Business date for the index calculation in YYYYMMDD format.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.business_date = {}
@@ -1297,7 +1297,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.business_date.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy In Type Code: Buy-in Type Code 1: Regular Buy-in 2: Same day Buy-in.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_type_code = {}
@@ -1325,7 +1325,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_type_co
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy In Volume: Buy-in Volume.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_volume = {}
@@ -1365,7 +1365,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.buy_in_volume.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculating Date: Calculation date in YYYYMMDD format.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_date = {}
@@ -1394,7 +1394,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_da
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculating Time: Calculation time in HHMMSS plus two trailing spaces.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_time = {}
@@ -1423,7 +1423,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculating_ti
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Time: Calculation Time (HHMMSS).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculation_time = {}
@@ -1455,7 +1455,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.calculation_ti
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re Investment Index Weight: Weighted call re-investment index value (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -1503,7 +1503,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_re_invest
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re-Investment Index Krx: Call re-investment index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -1551,7 +1551,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_reinvestm
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re-Investment Index Ktb: Call re-investment index (11 ASCII digits with 4 implied decimal
 -- places).
 
@@ -1599,7 +1599,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.call_reinvestm
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Inflow: Cash inflow during the calculation period (26 ASCII digits with 6 implied decimal
 -- places).
 
@@ -1647,7 +1647,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.cash_inflow.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price: Clean price of the constituent (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price = {}
@@ -1694,7 +1694,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Krx: Clean price index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_index_krx = {}
@@ -1741,7 +1741,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Ktb: Clean price index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_index_ktb = {}
@@ -1788,7 +1788,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Weight: Weighted clean price index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -1836,7 +1836,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.clean_price_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Convexity: Bond index average convexity (7 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.convexity = {}
@@ -1883,7 +1883,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.convexity.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Covered Short Selling Trading Value: Covered Short Selling_Trading Value.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_selling_trading_value = {}
@@ -1930,7 +1930,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Covered Short Selling Trading Volume: Covered Short Selling_Trading Volume.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_selling_trading_volume = {}
@@ -1970,7 +1970,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.covered_short_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code: ISO 4217 currency code of the index value.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.currency_code = {}
@@ -2006,7 +2006,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.currency_code.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Time: Current time in HHMM format, transmitted at one-minute intervals.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.current_time = {}
@@ -2045,7 +2045,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.current_time.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duration: Bond index average duration (7 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.duration = {}
@@ -2092,7 +2092,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.duration.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Keyword: End of text sentinel (0xFF).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.end_keyword = {}
@@ -2124,7 +2124,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.end_keyword.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 3: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_3 = {}
@@ -2152,7 +2152,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_3.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Reserved filler. Always 4 ASCII space characters.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_4 = {}
@@ -2180,7 +2180,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.filler_4.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Basis Price: Futures basis price (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.futures_basis_price = {}
@@ -2227,7 +2227,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.futures_basis_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Code: Bond Prime Index Group Code. JA000 group identifier; check the TR-CODE for the
 -- specific group.
 
@@ -2253,7 +2253,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.group_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index: Current index value (9 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index = {}
@@ -2300,7 +2300,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Change Against The Previous Day: Magnitude of the index change against the previous day (9
 -- ASCII digits with 2 implied decimal places).
 
@@ -2348,7 +2348,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_change_a
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Change Sign Against The Previous Day: Sign of the index change against the previous day.
 -- '+' ascended, ' ' unchanged, '-' declined.
 
@@ -2387,7 +2387,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_change_s
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Constituent: Flag identifying whether the security is included in the index. '0' securities
 -- are included in the ETF but not in the Index; '1' securities are included in the Index.
 
@@ -2421,7 +2421,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_constitu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Id: Index ID comprising of 6 digits.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_id = {}
@@ -2446,7 +2446,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_id.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market Capitalization: Total market capitalization of the index constituents (20 ASCII
 -- digits). Unit: KRW.
 
@@ -2487,7 +2487,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_market_c
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Number Of Securities: Number of constituent securities included in the index (8 ASCII
 -- digits).
 
@@ -2528,7 +2528,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.index_number_o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Code: Investor Code 1000: Financial Investors 2000: Insurance Company 3000: Asset
 -- Management Company and Investment Trust Company 3100: Private Equity Fund 4000: Banks 5000: Other
 -- Financial Institutions 600.
@@ -2555,7 +2555,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.investor_code.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: ISIN Code.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.isin_code = {}
@@ -2580,7 +2580,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.isin_code.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Amount: Total issued amount across constituents (20 ASCII digits). Unit: KRW.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount = {}
@@ -2620,7 +2620,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Amount Weight: Weighted issued amount (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount_weight = {}
@@ -2667,7 +2667,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.issued_amount_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Capitalization Weight: Weighted market capitalization (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -2715,7 +2715,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_capital
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Krx: Market price index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_index_krx = {}
@@ -2762,7 +2762,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Ktb: Market price index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_index_ktb = {}
@@ -2809,7 +2809,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Weight: Weighted market price index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -2857,7 +2857,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.market_price_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Code: Bond Prime Index Maturity Code. JA000 maturity identifier; check the TR-CODE for
 -- the specific maturity bucket.
 
@@ -2883,7 +2883,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.maturity_code.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
 -- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
 -- number is given by Information Ca.
@@ -2920,7 +2920,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.message_sequen
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reinvest Call Cash: Reinvested call cash during the calculation period (26 ASCII digits with 6
 -- implied decimal places).
 
@@ -2968,7 +2968,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.reinvest_call_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group Id: Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options
 -- etc.).
 
@@ -2994,7 +2994,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.security_group
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: A Session is a subordinate concept of a Board and each session follows different
 -- trading methods and rules.
 
@@ -3020,7 +3020,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.session_id.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Earnings Index: Total earnings index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_earnings_index = {}
@@ -3067,7 +3067,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_earnings
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Earnings Index Weight: Weighted total earnings index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -3115,7 +3115,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_earnings
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Profit Index: Total profit index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_profit_index = {}
@@ -3162,7 +3162,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.total_profit_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tr Code: Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by
 -- concatenating a 2-character Data Category (message family, e.g. "IA" Krx Index, "B6" Quote, "C4"
 -- Negotiated Trade, "A7" Market Operation TS) with a 3-character Information Category
@@ -3232,7 +3232,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.tr_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Price: The price at which a security is currently selling in the market.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_price = {}
@@ -3272,7 +3272,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_price.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume: Trading volume.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_volume = {}
@@ -3312,7 +3312,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.trading_volume
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Date: Transmission Date.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_date = {}
@@ -3337,7 +3337,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Time: Transmission time in HHMMSSMM format (8 ASCII digits).
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_time = {}
@@ -3369,7 +3369,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.transmission_t
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uptick Rule Applied Covered Short Selling Trading Value: Uptick Rule Applied Covered Short
 -- Selling Trading Value.
 
@@ -3417,7 +3417,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_ap
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uptick Rule Applied Covered Short Selling Trading Volume: Uptick Rule Applied Covered Short
 -- Selling Trading Volume.
 
@@ -3458,7 +3458,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_ap
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uptick Rule Unapplied Covered Short Selling Trading Value: Uptick Rule Unapplied Covered Short
 -- Selling Trading Value.
 
@@ -3506,7 +3506,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_un
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uptick Rule Unapplied Covered Short Selling Trading Volume: Uptick Rule Unapplied Covered Short
 -- Selling Trading Volume.
 
@@ -3547,7 +3547,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.uptick_rule_un
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Call Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
 -- the call re-investment index value (16 ASCII digits with 6 implied decimal places).
 
@@ -3595,7 +3595,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_call
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Clean Index Value For Integrity Index Weight: Integrity-index weight for the clean
 -- index value (16 ASCII digits with 6 implied decimal places).
 
@@ -3643,7 +3643,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_clea
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Sum Index Value For Integrity Index Weight: Integrity-index weight for the sum index
 -- value (16 ASCII digits with 6 implied decimal places).
 
@@ -3691,7 +3691,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_sum_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Zero Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
 -- the zero re-investment index value (16 ASCII digits with 6 implied decimal places).
 
@@ -3739,7 +3739,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.weight_of_zero
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re Investment Index Weight: Weighted zero re-investment index value (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -3787,7 +3787,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_re_invest
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re-Investment Index Krx: Zero re-investment index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -3835,7 +3835,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.zero_reinvestm
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re-Investment Index Ktb: Zero re-investment index (11 ASCII digits with 4 implied decimal
 -- places).
 
@@ -3888,7 +3888,7 @@ end
 -- Dissect Koscom MdcsRealtime ReferenceInfoInvestorActivities Exture 2.020
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Buy In Volume Message: Buy-in Volume reference.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_buy_in_volume_message = {}
@@ -3954,7 +3954,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_buy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Treasury Stocks Traded Message: Treasury Stocks Traded Information. Real-time
 -- treasury-stock trade dissemination per issue.
 
@@ -4025,7 +4025,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_tre
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Short Selling Message: Short Selling activity per issue.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_short_selling_message = {}
@@ -4095,7 +4095,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_sho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Investor Activities Per Commodities Message: Investor Activities per Commodities.
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_investor_activities_per_commodities_message = {}
@@ -4161,7 +4161,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_inv
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Investor Activities Per Issue Eod Message: Investor Activities per Issue EOD.
 -- Aggregated bid/ask volumes and values per investor category and ISIN at end-of-day.
 
@@ -4232,7 +4232,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_inv
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Investor Activities Per Industry Message: Investor Activities per Industry. Aggregated
 -- bid/ask volumes and values per investor category and industry.
 
@@ -4315,7 +4315,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.securities_inv
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Index Krx Message: KRX Aggregate Bond Index (AA- or higher) end-of-day index data. Reports
 -- clean-price, total-earnings, market-price, and re-investment indices, their weighted variants,
 -- integrity-index weights, average duration, convexity, yield, coupon, remaining maturity, spread,
@@ -4492,7 +4492,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_index_krx
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Ktb Index Term Structure Message: Bond KTB Index TermStructure. One record per ISIN
 -- constituent of a KTB Index showing its basis price, clean price, YTM, and the Index Constituent
 -- flag.
@@ -4568,7 +4568,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Ktb Index Message: Bond KTB Index intraday calculation. Reports total profit, clean price,
 -- market price, call and zero re-investment indices, futures basis price, duration, convexity, and
 -- YTM for one KTB-based Bond Index ID.
@@ -4664,7 +4664,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_ktb_index
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Prime Index Message: Bond Prime Index intraday calculation. Reports clean and total-earnings
 -- index values plus their weighted variants and average duration / convexity / yield for one Group
 -- Code and Maturity Code pair.
@@ -4764,7 +4764,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.bond_prime_ind
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Index Message: Global Index real-time message. Reports the current value of a foreign
 -- index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native
 -- currency.
@@ -4848,7 +4848,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.global_index_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Estimated Index Message: Krx Estimated Index real-time message. Reports the estimated index
 -- value during the pre-opening simultaneous-trading window or during regular session estimation.
 -- Identical field layout to the Krx Index Message.
@@ -4932,7 +4932,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_estimated_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Index Message: Krx Index real-time message. Reports current index value, change against
 -- previous day, accumulated trading volume, and accumulated trading value for one index. The Index
 -- ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity
@@ -5017,7 +5017,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.krx_index_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Polling Data Message: Polling data transmitted at one-minute intervals on every market data feed.
 -- Carries Current Time as a heartbeat.
 
@@ -5064,7 +5064,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.polling_data_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.payload = {}
@@ -5121,7 +5121,7 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.payload.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Koscom MDCS Exture Udp Packet
 
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_020.packet = {}

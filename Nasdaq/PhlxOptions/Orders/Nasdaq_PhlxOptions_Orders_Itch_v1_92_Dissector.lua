@@ -332,7 +332,7 @@ end
 -- Nasdaq PhlxOptions Orders Itch 1.92 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -373,7 +373,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.accepted_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_phlxoptions_orders_itch_v1_92.accepted_session = {}
@@ -398,7 +398,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.accepted_session.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Defines the state of the strategy
 
 nasdaq_phlxoptions_orders_itch_v1_92.action = {}
@@ -431,7 +431,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.action.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- All Or None: Indicates if order is All or None Order:
 
 nasdaq_phlxoptions_orders_itch_v1_92.all_or_none = {}
@@ -464,7 +464,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.all_or_none.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Uniquely identifies the Auction for the trading day. Presently the Auction ID will be
 -- zero for non-PIXL auctions.
 
@@ -493,7 +493,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.auction_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Side: Indicates the side of the auction:
 
 nasdaq_phlxoptions_orders_itch_v1_92.auction_side = {}
@@ -527,7 +527,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.auction_side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of Auction:
 
 nasdaq_phlxoptions_orders_itch_v1_92.auction_type = {}
@@ -564,7 +564,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.auction_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_phlxoptions_orders_itch_v1_92.client_packet_type = {}
@@ -600,7 +600,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.client_packet_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the option on the PHLX market.
 
 nasdaq_phlxoptions_orders_itch_v1_92.current_trading_state = {}
@@ -633,7 +633,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.current_trading_state.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Firm Indicator: Indicates whether this is a Customer/Firm
 
 nasdaq_phlxoptions_orders_itch_v1_92.customer_firm_indicator = {}
@@ -680,7 +680,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.customer_firm_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debit Or Credit: Price Debit or Credit value
 
 nasdaq_phlxoptions_orders_itch_v1_92.debit_or_credit = {}
@@ -721,7 +721,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.debit_or_credit.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_phlxoptions_orders_itch_v1_92.debug_text = {}
@@ -742,7 +742,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.debug_text.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Number: Use this sequence number to resume on the real time Mold Channel.
 -- ASCII representation of the sequence number.
 
@@ -768,7 +768,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.end_of_replay_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_phlxoptions_orders_itch_v1_92.event_code = {}
@@ -807,7 +807,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.event_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executable Order Volume: Volume available for execution at PHLX.
 
 nasdaq_phlxoptions_orders_itch_v1_92.executable_order_volume = {}
@@ -835,7 +835,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.executable_order_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Denotes the explicit strike price of the option. Refer to Data Types for
 -- field processing notes.
 
@@ -870,7 +870,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.explicit_strike_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Volume: Total number of contracts better than Price (includes Orders that cannot be
 -- filled). The Exposed Order size.
 
@@ -899,7 +899,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.imbalance_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Open Close Indicator: Indicates whether this Order opens or closes a position for leg:
 
 nasdaq_phlxoptions_orders_itch_v1_92.leg_open_close_indicator = {}
@@ -937,7 +937,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.leg_open_close_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Strategy Leg Ratio
 
 nasdaq_phlxoptions_orders_itch_v1_92.leg_ratio = {}
@@ -965,7 +965,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.leg_ratio.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price: Limit Price of Limit or Stop Order. Otherwise field is zero.
 
 nasdaq_phlxoptions_orders_itch_v1_92.limit_price = {}
@@ -999,7 +999,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.limit_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Qualifier: Market Qualifier value
 
 nasdaq_phlxoptions_orders_itch_v1_92.market_qualifier = {}
@@ -1037,7 +1037,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.market_qualifier.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matched Volume: Volume that can be traded at Price. For Order Exposure, Matched Volume is zero
 
 nasdaq_phlxoptions_orders_itch_v1_92.matched_volume = {}
@@ -1065,7 +1065,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.matched_volume.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_phlxoptions_orders_itch_v1_92.message_count = {}
@@ -1093,7 +1093,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.message_count.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_phlxoptions_orders_itch_v1_92.message_length = {}
@@ -1121,7 +1121,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.message_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_phlxoptions_orders_itch_v1_92.message_type = {}
@@ -1163,7 +1163,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.message_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp
 
 nasdaq_phlxoptions_orders_itch_v1_92.nanoseconds = {}
@@ -1191,7 +1191,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.nanoseconds.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the strategy
 
 nasdaq_phlxoptions_orders_itch_v1_92.number_of_legs = {}
@@ -1219,7 +1219,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.number_of_legs.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Indicator: Indicates whether this Order opens or closes a position
 
 nasdaq_phlxoptions_orders_itch_v1_92.open_close_indicator = {}
@@ -1257,7 +1257,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.open_close_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open State: Reflects the current eligibility for auto execution of the options security on the
 -- PHLX. The allowable values are:
 
@@ -1291,7 +1291,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.open_state.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Closing Type: Denotes the closing of the option.
 
 nasdaq_phlxoptions_orders_itch_v1_92.option_closing_type = {}
@@ -1325,7 +1325,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.option_closing_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: PHLX Option ID assigned daily, valid for the trading day
 
 nasdaq_phlxoptions_orders_itch_v1_92.option_id = {}
@@ -1353,7 +1353,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.option_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_phlxoptions_orders_itch_v1_92.option_type = {}
@@ -1391,7 +1391,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.option_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: PHLX assigned order id
 
 nasdaq_phlxoptions_orders_itch_v1_92.order_id = {}
@@ -1419,7 +1419,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.order_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: Indicates the current status of the order
 
 nasdaq_phlxoptions_orders_itch_v1_92.order_status = {}
@@ -1454,7 +1454,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.order_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Indicates the type of order
 
 nasdaq_phlxoptions_orders_itch_v1_92.order_type = {}
@@ -1488,7 +1488,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.order_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Volume: Original Order Volume for this order
 
 nasdaq_phlxoptions_orders_itch_v1_92.original_order_volume = {}
@@ -1516,7 +1516,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.original_order_volume.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_phlxoptions_orders_itch_v1_92.packet_length = {}
@@ -1544,7 +1544,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.packet_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_phlxoptions_orders_itch_v1_92.password = {}
@@ -1569,7 +1569,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.password.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Phlx Tradable: Denotes whether or not this option is tradable at the PHLX exchange.
 
 nasdaq_phlxoptions_orders_itch_v1_92.phlx_tradable = {}
@@ -1602,7 +1602,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.phlx_tradable.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price at which auction is started. For PIXL auctions, price is zero. The price at which an
 -- exposed order is available for execution.
 
@@ -1637,7 +1637,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_phlxoptions_orders_itch_v1_92.reject_reason_code = {}
@@ -1670,7 +1670,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.reject_reason_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1711,7 +1711,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.requested_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1737,7 +1737,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.requested_session.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use
 
 nasdaq_phlxoptions_orders_itch_v1_92.reserved_3 = {}
@@ -1765,7 +1765,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.reserved_3.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds portion of the timestamp
 
 nasdaq_phlxoptions_orders_itch_v1_92.seconds = {}
@@ -1793,7 +1793,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.seconds.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option symbol (security symbol) post-symbology rollout. Denotes the
 -- root portion of the OPRA symbol pre-symbology rollout
 
@@ -1829,7 +1829,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.security_symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence Number of the first message to follow this header
 
 nasdaq_phlxoptions_orders_itch_v1_92.sequence_number = {}
@@ -1857,7 +1857,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_phlxoptions_orders_itch_v1_92.sequenced_message_type = {}
@@ -1900,7 +1900,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.sequenced_message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_phlxoptions_orders_itch_v1_92.server_packet_type = {}
@@ -1937,7 +1937,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.server_packet_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session the payload relates to
 
 nasdaq_phlxoptions_orders_itch_v1_92.session = {}
@@ -1962,7 +1962,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.session.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the order
 
 nasdaq_phlxoptions_orders_itch_v1_92.side = {}
@@ -1996,7 +1996,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.side.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Identifies the source of the Option, valid for the trading day
 
 nasdaq_phlxoptions_orders_itch_v1_92.source = {}
@@ -2024,7 +2024,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.source.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: PHLX Strategy ID assigned daily, valid while there are any open complex orders for
 -- the day
 
@@ -2053,7 +2053,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.strategy_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Indicates duration of the order
 
 nasdaq_phlxoptions_orders_itch_v1_92.time_in_force = {}
@@ -2087,7 +2087,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.time_in_force.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Symbol for the strategy. All legs in this strategy belong to this
 -- Underlying
 
@@ -2113,7 +2113,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.underlying_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2135,7 +2135,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.unsequenced_message.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_phlxoptions_orders_itch_v1_92.unsequenced_message_type = {}
@@ -2163,7 +2163,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.unsequenced_message_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_phlxoptions_orders_itch_v1_92.username = {}
@@ -2188,7 +2188,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.username.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of PHLX Orders. Currently set to 1
 
 nasdaq_phlxoptions_orders_itch_v1_92.version = {}
@@ -2216,7 +2216,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.version.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Total volume available in COLA/PIXL/Solicitation. This field will be 0 under certain
 -- conditions for COLA when the strategy is opening.
 
@@ -2250,7 +2250,7 @@ end
 -- Dissect Nasdaq PhlxOptions Orders Itch 1.92
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was sent: seconds after midnight and the nanosecond portion, U.S.
 -- Eastern Time
 
@@ -2310,7 +2310,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.timestamp.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Auction Notification Message: When a Complex Order Live Auction (COLA) or
 -- PIXL/Solicitation auction starts for a strategy of an underlying, a COLA/PIXL/Solicitation
 -- notification message containing the auction information will be sent.
@@ -2382,7 +2382,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.complex_auction_notification_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration: Expiration Year, Month and Day Bitfield
 
 nasdaq_phlxoptions_orders_itch_v1_92.expiration = {}
@@ -2435,7 +2435,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.expiration.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: When a symbol goes into an auction, an Auction Notification Message
 -- is sent. Also if any auction parameters change during the auction, size for example, a new
 -- Auction Notification message will be sent for that symbol.
@@ -2531,7 +2531,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.auction_notification_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Leg: Complex Order Leg Information
 
 nasdaq_phlxoptions_orders_itch_v1_92.complex_order_leg = {}
@@ -2607,7 +2607,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.complex_order_leg.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Message: When a Complex Order is received or any change is made to a complex order
 -- for an underlying, a Complex Order Message containing the order information will be sent.
 
@@ -2734,7 +2734,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.complex_order_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Order Message: When a Single Order is received or any change is made to an order, an Order
 -- message containing the current order status will be sent.
 
@@ -2845,7 +2845,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.simple_order_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Open Closed Message: PHLX uses this administrative message to indicate when a strategy
 -- has completed the opening process or when the strategy has closed and is no longer available for
 -- auto execution.
@@ -2897,7 +2897,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.strategy_open_closed_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Open Closed Message: PHLX uses this administrative message to indicate when an option
 -- has completed the opening process and is now available for auto execution or when the option has
 -- closed and is no longer available for auto execution.
@@ -2965,7 +2965,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.security_open_closed_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Trading Action Message: PHLX uses this administrative message to indicate the current
 -- trading status of a strategy within the PHLX Options Market.
 
@@ -3016,7 +3016,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.complex_trading_action_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Action Message: PHLX uses this administrative message to indicate the current
 -- trading status of an index or equity option within the PHLX Options Market.
 
@@ -3083,7 +3083,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.security_trading_action_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Strategy Leg: Complex Order Strategy Leg Information
 
 nasdaq_phlxoptions_orders_itch_v1_92.complex_order_strategy_leg = {}
@@ -3155,7 +3155,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.complex_order_strategy_leg.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Strategy Message: Whenever a complex order is added in the system for an
 -- underlying, the order is normalized and results in either the creation of a new complex strategy
 -- or is added to an existing strategy. A Complex Order Strategy Message containing the strategy
@@ -3239,7 +3239,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.complex_order_strategy_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Directory Message: At the start of each trading day, PHLX disseminates directory messages
 -- for all symbols trading on the PHLX option system.
 
@@ -3318,7 +3318,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.options_directory_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -3369,7 +3369,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.system_event_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_phlxoptions_orders_itch_v1_92.payload = {}
@@ -3399,7 +3399,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nasdaq_phlxoptions_orders_itch_v1_92.message_header = {}
@@ -3441,7 +3441,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.message_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Mold Udp message data
 
 nasdaq_phlxoptions_orders_itch_v1_92.message_data = {}
@@ -3498,7 +3498,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.message_data.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp end of session
 
 nasdaq_phlxoptions_orders_itch_v1_92.end_of_session = {}
@@ -3517,7 +3517,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.end_of_session.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 nasdaq_phlxoptions_orders_itch_v1_92.message_body = {}
@@ -3538,7 +3538,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.message_body.dissect = function(buffer, off
   return nasdaq_phlxoptions_orders_itch_v1_92.message_data.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nasdaq_phlxoptions_orders_itch_v1_92.message = {}
@@ -3605,7 +3605,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp heartbeat
 
 nasdaq_phlxoptions_orders_itch_v1_92.heartbeat = {}
@@ -3624,7 +3624,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_phlxoptions_orders_itch_v1_92.messages = {}
@@ -3665,7 +3665,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.messages.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nasdaq_phlxoptions_orders_itch_v1_92.packet_header = {}
@@ -3718,7 +3718,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.packet_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Udp Packet
 
 nasdaq_phlxoptions_orders_itch_v1_92.packet = {}
@@ -3744,7 +3744,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.packet.dissect = function(buffer, packet, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -3764,7 +3764,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.end_of_session_packet.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3784,7 +3784,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.server_heartbeat_packet.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Message: The End of replay Sequence message reflects the sequence number
 -- at the time replay of existing messages is complete. The firms can then use this sequence number
 -- to resume on the real time Mold channel. Only for SoupBINTCP.
@@ -3828,7 +3828,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.end_of_replay_sequence_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -3860,7 +3860,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.sequenced_message.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -3954,7 +3954,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.sequenced_data_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -3997,7 +3997,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.login_rejected_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -4051,7 +4051,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.login_accepted_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -4107,7 +4107,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.debug_packet.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_phlxoptions_orders_itch_v1_92.server_payload = {}
@@ -4132,7 +4132,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.server_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_phlxoptions_orders_itch_v1_92.server_packet_header = {}
@@ -4178,7 +4178,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.server_packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_phlxoptions_orders_itch_v1_92.server_soup_bin_tcp_packet = {}
@@ -4259,7 +4259,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_phlxoptions_orders_itch_v1_92.server_packet = {}
@@ -4313,7 +4313,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.server_packet.dissect = function(buffer, pa
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -4333,7 +4333,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.logout_request_packet.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4353,7 +4353,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.client_heartbeat_packet.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -4415,7 +4415,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.unsequenced_data_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -4470,7 +4470,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.login_request_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_phlxoptions_orders_itch_v1_92.client_payload = {}
@@ -4494,7 +4494,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.client_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_phlxoptions_orders_itch_v1_92.client_packet_header = {}
@@ -4540,7 +4540,7 @@ nasdaq_phlxoptions_orders_itch_v1_92.client_packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_phlxoptions_orders_itch_v1_92.client_soup_bin_tcp_packet = {}
@@ -4621,7 +4621,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_phlxoptions_orders_itch_v1_92.client_packet = {}

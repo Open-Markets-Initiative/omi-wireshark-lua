@@ -135,7 +135,7 @@ end
 -- Txse TxseEquities Framing Tcp 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Known Sequence Number: The highest sequence number the server knows at the time of logon
 
 txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number = {}
@@ -163,7 +163,7 @@ txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instance: Informational only. A unique ID for this RAKE server instance. Differs between primary
 -- and backup; a change on successive intra-day connections indicates the server has been restarted.
 
@@ -192,7 +192,7 @@ txse_txseequities_framing_tcp_v1_0.instance.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response Code: Success or failure code from a Logon Request
 
 txse_txseequities_framing_tcp_v1_0.logon_response_code = {}
@@ -229,7 +229,7 @@ txse_txseequities_framing_tcp_v1_0.logon_response_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of rake message not including this field
 
 txse_txseequities_framing_tcp_v1_0.message_length = {}
@@ -257,7 +257,7 @@ txse_txseequities_framing_tcp_v1_0.message_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Higher-level protocol message type code identifying the payload that follows.
 -- Interpretation is protocol-specific.
 
@@ -286,7 +286,7 @@ txse_txseequities_framing_tcp_v1_0.message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: 1-based numbering. Use 0 to skip currently stored messages; use 1 to replay
 -- all messages; otherwise send the next sequence number expected to receive from the Exchange to
 -- recover from a disconnection
@@ -316,7 +316,7 @@ txse_txseequities_framing_tcp_v1_0.next_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Stream Ids: The total number of stream ids that will be used in this trading session
 
 txse_txseequities_framing_tcp_v1_0.number_stream_ids = {}
@@ -344,7 +344,7 @@ txse_txseequities_framing_tcp_v1_0.number_stream_ids.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Code identifying this packet type
 
 txse_txseequities_framing_tcp_v1_0.packet_type = {}
@@ -383,7 +383,7 @@ txse_txseequities_framing_tcp_v1_0.packet_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Comp: Unique id of the sender, assigned by exchange
 
 txse_txseequities_framing_tcp_v1_0.sender_comp = {}
@@ -408,7 +408,7 @@ txse_txseequities_framing_tcp_v1_0.sender_comp.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Raw sequenced message bytes
 
 txse_txseequities_framing_tcp_v1_0.sequenced_message = {}
@@ -429,7 +429,7 @@ txse_txseequities_framing_tcp_v1_0.sequenced_message.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: The currently active trading session
 
 txse_txseequities_framing_tcp_v1_0.session = {}
@@ -457,7 +457,7 @@ txse_txseequities_framing_tcp_v1_0.session.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: The internal exchange stream id that created this message
 
 txse_txseequities_framing_tcp_v1_0.stream_id = {}
@@ -485,7 +485,7 @@ txse_txseequities_framing_tcp_v1_0.stream_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free form human readable text
 
 txse_txseequities_framing_tcp_v1_0.text = {}
@@ -506,7 +506,7 @@ txse_txseequities_framing_tcp_v1_0.text.dissect = function(buffer, offset, packe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Assigned by exchange
 
 txse_txseequities_framing_tcp_v1_0.token = {}
@@ -531,7 +531,7 @@ txse_txseequities_framing_tcp_v1_0.token.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Raw unsequenced message bytes
 
 txse_txseequities_framing_tcp_v1_0.unsequenced_message = {}
@@ -557,7 +557,7 @@ end
 -- Dissect Txse TxseEquities Framing Tcp 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Sequenced Message: A sequenced message from the exchange
 
 txse_txseequities_framing_tcp_v1_0.tcp_sequenced_message = {}
@@ -621,7 +621,7 @@ txse_txseequities_framing_tcp_v1_0.tcp_sequenced_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response Message: Response to a logon request
 
 txse_txseequities_framing_tcp_v1_0.logon_response_message = {}
@@ -683,7 +683,7 @@ txse_txseequities_framing_tcp_v1_0.logon_response_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The exchange trading session has ended
 
 txse_txseequities_framing_tcp_v1_0.end_of_session_message = {}
@@ -702,7 +702,7 @@ txse_txseequities_framing_tcp_v1_0.end_of_session_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Message: human readable debug message
 
 txse_txseequities_framing_tcp_v1_0.debug_message = {}
@@ -757,7 +757,7 @@ txse_txseequities_framing_tcp_v1_0.debug_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 txse_txseequities_framing_tcp_v1_0.server_payload = {}
@@ -780,7 +780,7 @@ txse_txseequities_framing_tcp_v1_0.server_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rake Message Header: Rake Tcp per-message header carrying the frame length and packet-level
 -- dispatch byte
 
@@ -827,7 +827,7 @@ txse_txseequities_framing_tcp_v1_0.rake_message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Rake Tcp Message: Rake Tcp Message sent by the Exchange to the Member
 
 txse_txseequities_framing_tcp_v1_0.server_rake_tcp_message = {}
@@ -908,7 +908,7 @@ local server_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Rake Packet sent by the Exchange
 
 txse_txseequities_framing_tcp_v1_0.server_packet = {}
@@ -954,7 +954,7 @@ txse_txseequities_framing_tcp_v1_0.server_packet.dissect = function(buffer, pack
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unsequenced Message: Send message from member to higher level protocol at exchange
 
 txse_txseequities_framing_tcp_v1_0.tcp_unsequenced_message = {}
@@ -1015,7 +1015,7 @@ txse_txseequities_framing_tcp_v1_0.tcp_unsequenced_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Request Packet: Must be the first message a Member sends to the Exchange after establishing
 -- a TCP/IP connection
 
@@ -1070,7 +1070,7 @@ txse_txseequities_framing_tcp_v1_0.logon_request_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 txse_txseequities_framing_tcp_v1_0.client_payload = {}
@@ -1091,7 +1091,7 @@ txse_txseequities_framing_tcp_v1_0.client_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Rake Tcp Message: Rake Tcp Message sent by the Member to the Exchange
 
 txse_txseequities_framing_tcp_v1_0.client_rake_tcp_message = {}
@@ -1172,7 +1172,7 @@ local client_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Rake Packet sent by the Member
 
 txse_txseequities_framing_tcp_v1_0.client_packet = {}

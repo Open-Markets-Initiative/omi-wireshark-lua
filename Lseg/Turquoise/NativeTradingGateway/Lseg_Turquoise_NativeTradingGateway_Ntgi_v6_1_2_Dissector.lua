@@ -255,7 +255,7 @@ end
 -- Lseg Turquoise NativeTradingGateway Ntgi 6.1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Optional reference of the desk the order is submitted for.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.account = {}
@@ -301,7 +301,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.account.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- App Id: Partition ID.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id = {}
@@ -336,7 +336,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auto Cancel: Checks Participant preferences on logout/disconnection of session.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel = {}
@@ -369,7 +369,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Client Id: Identifier of the client. Short codes 4 - 4294967295.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id = {}
@@ -403,7 +403,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Executing Trader: Identifier of the trading member/participant who made the execution
 -- decision.
 
@@ -436,7 +436,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_executing_trader.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Investment Decision Maker: Identifier of the trading member/participant who made investment
 -- decision.
 
@@ -469,7 +469,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_investment_decision_maker.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Cl Ord Id: Client specified identifier of the buy side.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_cl_ord_id = {}
@@ -515,7 +515,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_cl_ord_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Clearing Account: Clearing Account Type.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account = {}
@@ -548,7 +548,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Firm Id: Identifier of the Buy Side Firm.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_firm_id = {}
@@ -594,7 +594,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_firm_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Order Capacity: Capacity of the buy side.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity = {}
@@ -628,7 +628,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Order Quantity: Total quantity of the BTF pre-arranged Trade.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity = {}
@@ -656,7 +656,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Original Cl Ord Id: The Buy Side ClOrdID of the BTF pre-arranged Trade to be cancelled.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_original_cl_ord_id = {}
@@ -702,7 +702,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_original_cl_ord_id.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Party Role: Role of the specified Firm.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role = {}
@@ -735,7 +735,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Reason: Code specifying the reason for the reject.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason = {}
@@ -763,7 +763,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Capacity of the order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity = {}
@@ -797,7 +797,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Link Id: Identifier linking the Order to the OSR. Must be populated with the Order ID of
 -- the OSR.
 
@@ -844,7 +844,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cl_ord_link_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account: Clearing Account Type.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account = {}
@@ -877,7 +877,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: Identifier of the client. Short codes 4 - 4,294,967,295.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id = {}
@@ -911,7 +911,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Participant specified identifier of the rejected message if it is available.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_order_id = {}
@@ -957,7 +957,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Symbol: MTF Common Symbol of the instrument.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.common_symbol = {}
@@ -1003,7 +1003,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.common_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comp Id: Participant name.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.comp_id = {}
@@ -1049,7 +1049,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.comp_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty: Own Firm ID if internalised, Contra Party Firm ID if not cleared, else the CCP
 -- (ECCP, LCH, X-Clear).
 
@@ -1096,7 +1096,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.counterparty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: An identifier of the BTF pre-arranged Trade.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_id = {}
@@ -1142,7 +1142,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The type of the BTF pre-arranged Trade.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type = {}
@@ -1175,7 +1175,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Maximum quantity that may be displayed.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty = {}
@@ -1203,7 +1203,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Instruction: Indicates if the order should participate only in Turquoise Dark Uncross
 -- events, or in continuous trading as well.
 
@@ -1240,7 +1240,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_instruction.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: The reason the Execution Report is being sent.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type = {}
@@ -1281,7 +1281,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Price: Value of this fill. Required if ExecType is Trade.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price = {}
@@ -1315,7 +1315,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Qty: Quantity that was executed in this fill.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty = {}
@@ -1343,7 +1343,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Within Firm: Identifier of the trading member/participant who made the execution
 -- decision. Short codes 4 - 4,294,967,295.
 
@@ -1376,7 +1376,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executing_within_firm.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Unique ID of the Execution Report. Unique across all partitions.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.execution_id = {}
@@ -1422,7 +1422,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.execution_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Ref Id: Execution ID of the trade being cancelled or corrected. Populated if
 -- ExecType is Trade Cancel.
 
@@ -1469,7 +1469,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.execution_report_ref_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Date Time: Time the order expires on, in Unix (Posix) time: seconds since midnight 1
 -- January 1970 UTC, not counting leap seconds. Ignored if the TIF is not GTT.
 
@@ -1498,7 +1498,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.expire_date_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Decision Maker: Identifier of the trading member/participant who made investment
 -- decision. Short codes 4 - 4,294,967,295.
 
@@ -1531,7 +1531,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.investment_decision_maker.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Market: Market (Segment MIC) where execution took place.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market = {}
@@ -1568,7 +1568,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity available for further execution.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty = {}
@@ -1596,7 +1596,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price: Limit Price. Required if OrderType is Limit. Else this field will be ignored.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price = {}
@@ -1630,7 +1630,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Reason for the logout.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logout_reason = {}
@@ -1676,7 +1676,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logout_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: The code that identifies the reason the order mass cancel was
 -- rejected.
 
@@ -1705,7 +1705,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_reject_reason.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response: Whether the Mass Cancel Request was accepted or rejected.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response = {}
@@ -1738,7 +1738,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Type: Type of Mass Cancellation.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type = {}
@@ -1775,7 +1775,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message from the Message Type field onwards
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length = {}
@@ -1803,7 +1803,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Type of message
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type = {}
@@ -1849,7 +1849,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Version: Message Version that will be used in this session. Always set to one (1).
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version = {}
@@ -1877,7 +1877,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum Fill size. Set to zero if there is no minimum fill size.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty = {}
@@ -1905,7 +1905,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: Minimum Fill size. Set to zero if there is no minimum fill size.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity = {}
@@ -1933,7 +1933,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mtf Common Symbol: MTF Common Symbol of the instrument.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mtf_common_symbol = {}
@@ -1979,7 +1979,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mtf_common_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanosecond portion of the Transact Time
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds = {}
@@ -2007,7 +2007,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password: New Password.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.new_password = {}
@@ -2053,7 +2053,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.new_password.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order assigned by the matching system.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_id = {}
@@ -2099,7 +2099,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Total order quantity.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty = {}
@@ -2127,7 +2127,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Code: Code specifying the reason for the reject. See TQ801.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code = {}
@@ -2155,7 +2155,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: The status of the order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status = {}
@@ -2193,7 +2193,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Sub Type: Used to specify the order sub type.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type = {}
@@ -2229,7 +2229,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type = {}
@@ -2262,7 +2262,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Client Order Id: Participant Order ID of the order being amended.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.original_client_order_id = {}
@@ -2308,7 +2308,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.original_client_order_id.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Cross Id: Cross ID of the BTF being cancelled.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.original_cross_id = {}
@@ -2354,7 +2354,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.original_cross_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Type: Denotes whether the order is Retail, from a Retail Liquidity Provider (LP) or
 -- neither.
 
@@ -2389,7 +2389,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.owner_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Passive Only Order: Whether an order will rest prior to execution, and for a BI whether it
 -- matches with CBIs.
 
@@ -2428,7 +2428,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.passive_only_order.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.password = {}
@@ -2474,7 +2474,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.password.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Expiry Day Count: The number of days before the password will expire.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.password_expiry_day_count = {}
@@ -2520,7 +2520,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.password_expiry_day_count.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Price Type: Pegged Price Type of the Order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type = {}
@@ -2556,7 +2556,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the BTF.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price = {}
@@ -2590,7 +2590,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Order Id: Unique for each replenishment of a particular iceberg order. Base 62 in ASCII.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.public_order_id = {}
@@ -2636,7 +2636,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.public_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Code specifying the reason for the reject.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code = {}
@@ -2664,7 +2664,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: Reject Reason.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_reason = {}
@@ -2710,7 +2710,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Message Type: Message type of the rejected message.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type = {}
@@ -2738,7 +2738,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reputational Score: Reputational Score for a BI Participant at the time of the Turquoise Block
 -- Discovery match.
 
@@ -2767,7 +2767,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reputational_score.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1 = {}
@@ -2795,7 +2795,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10 = {}
@@ -2823,7 +2823,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 21: Reserved for future use.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21 = {}
@@ -2851,7 +2851,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3 = {}
@@ -2879,7 +2879,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4 = {}
@@ -2907,7 +2907,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8 = {}
@@ -2935,7 +2935,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 9: Reserved for future use.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9 = {}
@@ -2963,7 +2963,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1 = {}
@@ -2991,7 +2991,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 4: Reserved for future use.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4 = {}
@@ -3019,7 +3019,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: GTP Order ID.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id = {}
@@ -3047,7 +3047,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds elapsed since midnight 1 January 1970 UTC, not counting leap seconds
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.seconds = {}
@@ -3075,7 +3075,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.seconds.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: The segment for which the orders will be cancelled. Required if MassCancelType = 4 or
 -- 15.
 
@@ -3122,7 +3122,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.segment.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Client Id: Identifier of the client. Short codes 4 - 4294967295.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id = {}
@@ -3156,7 +3156,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Executing Trader: Identifier of the trading member/participant who made the execution
 -- decision.
 
@@ -3189,7 +3189,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_executing_trader.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Investment Decision Maker: Identifier of the trading member/participant who made investment
 -- decision.
 
@@ -3222,7 +3222,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_investment_decision_maker.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Cl Ord Id: Client specified identifier of the sell side.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_cl_ord_id = {}
@@ -3268,7 +3268,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_cl_ord_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Clearing Account: Clearing Account Type.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account = {}
@@ -3301,7 +3301,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Firm Id: Identifier of the Sell Side Firm.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_firm_id = {}
@@ -3347,7 +3347,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_firm_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Order Capacity: Capacity of the sell side.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity = {}
@@ -3381,7 +3381,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Order Quantity: Total quantity of the BTF pre-arranged Trade.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity = {}
@@ -3409,7 +3409,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Original Cl Ord Id: The Sell Side ClOrdID of the BTF pre-arranged Trade to be
 -- cancelled.
 
@@ -3456,7 +3456,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_original_cl_ord_id.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Party Role: Role of the specified Firm.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role = {}
@@ -3489,7 +3489,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence No: Sequence number of the message.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no = {}
@@ -3517,7 +3517,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side = {}
@@ -3550,7 +3550,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Indicates the start of the message; always the binary value 2
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message = {}
@@ -3582,7 +3582,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Book: Indicates the target book for the order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book = {}
@@ -3617,7 +3617,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tif: Time qualifier of the order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif = {}
@@ -3653,7 +3653,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Liquidity Indicator: Whether the order added or removed liquidity. Only considered if Exec
 -- Type is Trade (F) or Trade Cancel (H).
 
@@ -3690,7 +3690,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_liquidity_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Match Id: Contains the trade identifier sent on the GTP market data feed.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id = {}
@@ -3718,7 +3718,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: Optional Trader ID that Participants may submit.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trader_id = {}
@@ -3764,7 +3764,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trader_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Trade: Indicates whether the executed portion of a passive order is visible or hidden.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade = {}
@@ -3798,7 +3798,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Flags: Pre-trade waiver flag. Populated when Execution Type is F or H.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags = {}
@@ -3827,7 +3827,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Flags 2: The pre-trade waiver flag introduced in MiFID II. Populated when ExecType is F
 -- and H.
 
@@ -3863,7 +3863,7 @@ end
 -- Dissect Lseg Turquoise NativeTradingGateway Ntgi 6.1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Composite
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.transact_time = {}
@@ -3926,7 +3926,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.transact_time.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Message: Indicates that an application message could not be processed.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.business_reject_message = {}
@@ -3996,7 +3996,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.business_reject_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Btf Cancel Request Message: Allows the client to cancel a Committed BTF pre-arranged Trade.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_btf_cancel_request_message = {}
@@ -4086,7 +4086,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_btf_cancel_request_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Party Role Qualifiers: Further qualification for the sell side Client ID, Investment
 -- Decision Maker and Executing Trader identifiers
 
@@ -4143,7 +4143,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_party_role_qualifiers.disse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Mi Fid Flags: Sell side flags identifying DEA involvement, Algo and liquidity provision
 -- activity
 
@@ -4206,7 +4206,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_mi_fid_flags.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Party Role Qualifiers: Further qualification for the buy side Client ID, Investment Decision
 -- Maker and Executing Trader identifiers
 
@@ -4263,7 +4263,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_party_role_qualifiers.dissec
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Mi Fid Flags: Buy side flags identifying DEA involvement, Algo and liquidity provision
 -- activity
 
@@ -4326,7 +4326,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_mi_fid_flags.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Cross Btf Message: Allows the client to submit a BTF pre-arranged Trade.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.new_cross_btf_message = {}
@@ -4492,7 +4492,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.new_cross_btf_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Report Message: Indicates a mass order cancel request was accepted or rejected.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_mass_cancel_report_message = {}
@@ -4570,7 +4570,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_mass_cancel_report_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message: Indicates that an Order Cancel Request or Order Cancel/Replace
 -- Request has been rejected.
 
@@ -4641,7 +4641,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_cancel_reject_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message: Indicates order accepted, rejected, executed, expired, cancelled,
 -- cancel/replaced, trade cancel, BI triggered or pending cancel.
 
@@ -4820,7 +4820,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.execution_report_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Request Message: Allows the Participant to mass cancel all live orders, those
 -- for an instrument or those for a segment.
 
@@ -4895,7 +4895,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_mass_cancel_request_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message: Allows the Participant to cancel a live order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_cancel_request_message = {}
@@ -4965,7 +4965,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_cancel_request_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Request Message: Allows the Participant to cancel/replace a live order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_cancel_replace_request_message = {}
@@ -5083,7 +5083,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_cancel_replace_request_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role Qualifiers: Further qualification for the Client ID, Investment Decision Maker and
 -- Executing Trader identifiers
 
@@ -5140,7 +5140,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.party_role_qualifiers.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Flags: Flags identifying DEA involvement, Algo and liquidity provision activity
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags = {}
@@ -5202,7 +5202,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: Allows the Participant to submit a new order.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.new_order_message = {}
@@ -5372,7 +5372,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.new_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Allows the Server to reject a message that does not comply with the Native
 -- Trading Gateway messaging protocol.
 
@@ -5427,7 +5427,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Allows the Participant and server to exercise the communication line during
 -- periods of inactivity and verify that the interfaces at each end are available.
 
@@ -5447,7 +5447,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.heartbeat_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Allows the Participant and server to terminate a session.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logout_message = {}
@@ -5489,7 +5489,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logout_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Reply Message: Allows the server to acknowledge a Participant's Logon.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logon_reply_message = {}
@@ -5535,7 +5535,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logon_reply_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Allows the Participant and server to establish a session.
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logon_message = {}
@@ -5589,7 +5589,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.logon_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.payload = {}
@@ -5623,7 +5623,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Native Trading Gateway Message Header
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_header = {}
@@ -5673,7 +5673,7 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Native Trading Gateway Message
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message = {}
@@ -5754,7 +5754,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Native Trading Gateway Tcp Message Block
 
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.packet = {}

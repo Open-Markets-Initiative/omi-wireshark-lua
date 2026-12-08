@@ -264,7 +264,7 @@ end
 -- Nasdaq Utdf Output Utp 4.1.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Time: Timestamp of when the action occurred
 
 nasdaq_utdf_output_utp_v4_1_a.action_time = {}
@@ -292,7 +292,7 @@ nasdaq_utdf_output_utp_v4_1_a.action_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Type
 
 nasdaq_utdf_output_utp_v4_1_a.administrative_message_type = {}
@@ -320,7 +320,7 @@ nasdaq_utdf_output_utp_v4_1_a.administrative_message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Action: As-Of Action
 
 nasdaq_utdf_output_utp_v4_1_a.as_of_action = {}
@@ -353,7 +353,7 @@ nasdaq_utdf_output_utp_v4_1_a.as_of_action.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity
 
 nasdaq_utdf_output_utp_v4_1_a.authenticity = {}
@@ -388,7 +388,7 @@ nasdaq_utdf_output_utp_v4_1_a.authenticity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Down Price
 
 nasdaq_utdf_output_utp_v4_1_a.collar_down_price = {}
@@ -422,7 +422,7 @@ nasdaq_utdf_output_utp_v4_1_a.collar_down_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Extension Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.collar_extension_indicator = {}
@@ -450,7 +450,7 @@ nasdaq_utdf_output_utp_v4_1_a.collar_extension_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Reference Price: Reference price used to set collar
 
 nasdaq_utdf_output_utp_v4_1_a.collar_reference_price = {}
@@ -484,7 +484,7 @@ nasdaq_utdf_output_utp_v4_1_a.collar_reference_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Up Price
 
 nasdaq_utdf_output_utp_v4_1_a.collar_up_price = {}
@@ -518,7 +518,7 @@ nasdaq_utdf_output_utp_v4_1_a.collar_up_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated High Price
 
 nasdaq_utdf_output_utp_v4_1_a.consolidated_high_price = {}
@@ -552,7 +552,7 @@ nasdaq_utdf_output_utp_v4_1_a.consolidated_high_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Last Price
 
 nasdaq_utdf_output_utp_v4_1_a.consolidated_last_price = {}
@@ -586,7 +586,7 @@ nasdaq_utdf_output_utp_v4_1_a.consolidated_last_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Last Price Originator: Market Center Originator for consolidated last price
 
 nasdaq_utdf_output_utp_v4_1_a.consolidated_last_price_originator = {}
@@ -614,7 +614,7 @@ nasdaq_utdf_output_utp_v4_1_a.consolidated_last_price_originator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Low Price
 
 nasdaq_utdf_output_utp_v4_1_a.consolidated_low_price = {}
@@ -648,7 +648,7 @@ nasdaq_utdf_output_utp_v4_1_a.consolidated_low_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Price Change Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.consolidated_price_change_indicator = {}
@@ -687,7 +687,7 @@ nasdaq_utdf_output_utp_v4_1_a.consolidated_price_change_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Prior Day Close Price: RESERVED Consolidated Prior Day Close Price
 
 nasdaq_utdf_output_utp_v4_1_a.consolidated_prior_day_close_price = {}
@@ -721,7 +721,7 @@ nasdaq_utdf_output_utp_v4_1_a.consolidated_prior_day_close_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Volume: Consolidated Volume, 6 implied decimal places
 
 nasdaq_utdf_output_utp_v4_1_a.consolidated_volume = {}
@@ -755,7 +755,7 @@ nasdaq_utdf_output_utp_v4_1_a.consolidated_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Type
 
 nasdaq_utdf_output_utp_v4_1_a.control_message_type = {}
@@ -783,7 +783,7 @@ nasdaq_utdf_output_utp_v4_1_a.control_message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition
 
 nasdaq_utdf_output_utp_v4_1_a.corrected_sale_condition = {}
@@ -808,7 +808,7 @@ nasdaq_utdf_output_utp_v4_1_a.corrected_sale_condition.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sellers Sale Days: Corrected Seller's Sale Days
 
 nasdaq_utdf_output_utp_v4_1_a.corrected_sellers_sale_days = {}
@@ -836,7 +836,7 @@ nasdaq_utdf_output_utp_v4_1_a.corrected_sellers_sale_days.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Id
 
 nasdaq_utdf_output_utp_v4_1_a.corrected_trade_id = {}
@@ -864,7 +864,7 @@ nasdaq_utdf_output_utp_v4_1_a.corrected_trade_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price
 
 nasdaq_utdf_output_utp_v4_1_a.corrected_trade_price = {}
@@ -898,7 +898,7 @@ nasdaq_utdf_output_utp_v4_1_a.corrected_trade_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Through Exempt Flag
 
 nasdaq_utdf_output_utp_v4_1_a.corrected_trade_through_exempt_flag = {}
@@ -926,7 +926,7 @@ nasdaq_utdf_output_utp_v4_1_a.corrected_trade_through_exempt_flag.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Volume: Corrected Volume, 6 implied decimal places
 
 nasdaq_utdf_output_utp_v4_1_a.corrected_volume = {}
@@ -960,7 +960,7 @@ nasdaq_utdf_output_utp_v4_1_a.corrected_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Consolidated Closing Price
 
 nasdaq_utdf_output_utp_v4_1_a.daily_consolidated_closing_price = {}
@@ -994,7 +994,7 @@ nasdaq_utdf_output_utp_v4_1_a.daily_consolidated_closing_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Consolidated High Price
 
 nasdaq_utdf_output_utp_v4_1_a.daily_consolidated_high_price = {}
@@ -1028,7 +1028,7 @@ nasdaq_utdf_output_utp_v4_1_a.daily_consolidated_high_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Consolidated Low Price
 
 nasdaq_utdf_output_utp_v4_1_a.daily_consolidated_low_price = {}
@@ -1062,7 +1062,7 @@ nasdaq_utdf_output_utp_v4_1_a.daily_consolidated_low_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Traded Product Flag: Exchange Traded Product (ETP) Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.exchange_traded_product_flag = {}
@@ -1100,7 +1100,7 @@ nasdaq_utdf_output_utp_v4_1_a.exchange_traded_product_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.financial_status_indicator = {}
@@ -1140,7 +1140,7 @@ nasdaq_utdf_output_utp_v4_1_a.financial_status_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Name
 
 nasdaq_utdf_output_utp_v4_1_a.issue_name = {}
@@ -1165,7 +1165,7 @@ nasdaq_utdf_output_utp_v4_1_a.issue_name.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Subtype
 
 nasdaq_utdf_output_utp_v4_1_a.issue_subtype = {}
@@ -1251,7 +1251,7 @@ nasdaq_utdf_output_utp_v4_1_a.issue_subtype.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Type
 
 nasdaq_utdf_output_utp_v4_1_a.issue_type = {}
@@ -1298,7 +1298,7 @@ nasdaq_utdf_output_utp_v4_1_a.issue_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Down Price
 
 nasdaq_utdf_output_utp_v4_1_a.limit_down_price = {}
@@ -1332,7 +1332,7 @@ nasdaq_utdf_output_utp_v4_1_a.limit_down_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Up Price
 
 nasdaq_utdf_output_utp_v4_1_a.limit_up_price = {}
@@ -1366,7 +1366,7 @@ nasdaq_utdf_output_utp_v4_1_a.limit_up_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market Official Prior Day Close Price: RESERVED Listing Market Official Prior Day Close
 -- Price
 
@@ -1401,7 +1401,7 @@ nasdaq_utdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Price Band Effective Time
 
 nasdaq_utdf_output_utp_v4_1_a.luld_price_band_effective_time = {}
@@ -1429,7 +1429,7 @@ nasdaq_utdf_output_utp_v4_1_a.luld_price_band_effective_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Price Band Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.luld_price_band_indicator = {}
@@ -1485,7 +1485,7 @@ nasdaq_utdf_output_utp_v4_1_a.luld_price_band_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Close Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.market_center_close_indicator = {}
@@ -1520,7 +1520,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_center_close_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Closing Price
 
 nasdaq_utdf_output_utp_v4_1_a.market_center_closing_price = {}
@@ -1554,7 +1554,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_center_closing_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Identifier
 
 nasdaq_utdf_output_utp_v4_1_a.market_center_identifier = {}
@@ -1582,7 +1582,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_center_identifier.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Originator
 
 nasdaq_utdf_output_utp_v4_1_a.market_center_originator = {}
@@ -1635,7 +1635,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_center_originator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Volume
 
 nasdaq_utdf_output_utp_v4_1_a.market_center_volume = {}
@@ -1669,7 +1669,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_center_volume.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant High Price
 
 nasdaq_utdf_output_utp_v4_1_a.market_participant_high_price = {}
@@ -1703,7 +1703,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_participant_high_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Last Price
 
 nasdaq_utdf_output_utp_v4_1_a.market_participant_last_price = {}
@@ -1737,7 +1737,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_participant_last_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Low Price
 
 nasdaq_utdf_output_utp_v4_1_a.market_participant_low_price = {}
@@ -1771,7 +1771,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_participant_low_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Volume: Market Participant Volume, 6 implied decimal places
 
 nasdaq_utdf_output_utp_v4_1_a.market_participant_volume = {}
@@ -1805,7 +1805,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_participant_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Tier
 
 nasdaq_utdf_output_utp_v4_1_a.market_tier = {}
@@ -1839,7 +1839,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_tier.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category
 
 nasdaq_utdf_output_utp_v4_1_a.message_category = {}
@@ -1867,7 +1867,7 @@ nasdaq_utdf_output_utp_v4_1_a.message_category.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_utdf_output_utp_v4_1_a.message_count = {}
@@ -1895,7 +1895,7 @@ nasdaq_utdf_output_utp_v4_1_a.message_count.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_utdf_output_utp_v4_1_a.message_length = {}
@@ -1923,7 +1923,7 @@ nasdaq_utdf_output_utp_v4_1_a.message_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Price Increment: MPI Tick Rule
 
 nasdaq_utdf_output_utp_v4_1_a.minimum_price_increment = {}
@@ -1962,7 +1962,7 @@ nasdaq_utdf_output_utp_v4_1_a.minimum_price_increment.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level 1: MWCB Level 1 (7% decline) price
 
 nasdaq_utdf_output_utp_v4_1_a.mwcb_level_1 = {}
@@ -1990,7 +1990,7 @@ nasdaq_utdf_output_utp_v4_1_a.mwcb_level_1.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level 2: MWCB Level 2 (13% decline) price
 
 nasdaq_utdf_output_utp_v4_1_a.mwcb_level_2 = {}
@@ -2018,7 +2018,7 @@ nasdaq_utdf_output_utp_v4_1_a.mwcb_level_2.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level 3: MWCB Level 3 (20% decline) price
 
 nasdaq_utdf_output_utp_v4_1_a.mwcb_level_3 = {}
@@ -2046,7 +2046,7 @@ nasdaq_utdf_output_utp_v4_1_a.mwcb_level_3.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Level Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.mwcb_status_level_indicator = {}
@@ -2080,7 +2080,7 @@ nasdaq_utdf_output_utp_v4_1_a.mwcb_status_level_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Issue Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.new_issue_indicator = {}
@@ -2114,7 +2114,7 @@ nasdaq_utdf_output_utp_v4_1_a.new_issue_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Market Center Attachments
 
 nasdaq_utdf_output_utp_v4_1_a.number_of_market_center_attachments = {}
@@ -2142,7 +2142,7 @@ nasdaq_utdf_output_utp_v4_1_a.number_of_market_center_attachments.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Symbol
 
 nasdaq_utdf_output_utp_v4_1_a.old_symbol = {}
@@ -2167,7 +2167,7 @@ nasdaq_utdf_output_utp_v4_1_a.old_symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition
 
 nasdaq_utdf_output_utp_v4_1_a.original_sale_condition = {}
@@ -2192,7 +2192,7 @@ nasdaq_utdf_output_utp_v4_1_a.original_sale_condition.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sellers Sale Days: Original Seller's Sale Days
 
 nasdaq_utdf_output_utp_v4_1_a.original_sellers_sale_days = {}
@@ -2220,7 +2220,7 @@ nasdaq_utdf_output_utp_v4_1_a.original_sellers_sale_days.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Id
 
 nasdaq_utdf_output_utp_v4_1_a.original_trade_id = {}
@@ -2248,7 +2248,7 @@ nasdaq_utdf_output_utp_v4_1_a.original_trade_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price
 
 nasdaq_utdf_output_utp_v4_1_a.original_trade_price = {}
@@ -2282,7 +2282,7 @@ nasdaq_utdf_output_utp_v4_1_a.original_trade_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Through Exempt Flag
 
 nasdaq_utdf_output_utp_v4_1_a.original_trade_through_exempt_flag = {}
@@ -2310,7 +2310,7 @@ nasdaq_utdf_output_utp_v4_1_a.original_trade_through_exempt_flag.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Volume: Original Volume, 6 implied decimal places
 
 nasdaq_utdf_output_utp_v4_1_a.original_volume = {}
@@ -2344,7 +2344,7 @@ nasdaq_utdf_output_utp_v4_1_a.original_volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Price Change Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.participant_price_change_indicator = {}
@@ -2383,7 +2383,7 @@ nasdaq_utdf_output_utp_v4_1_a.participant_price_change_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Token
 
 nasdaq_utdf_output_utp_v4_1_a.participant_token = {}
@@ -2411,7 +2411,7 @@ nasdaq_utdf_output_utp_v4_1_a.participant_token.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason For Halt
 
 nasdaq_utdf_output_utp_v4_1_a.reason_for_halt = {}
@@ -2436,7 +2436,7 @@ nasdaq_utdf_output_utp_v4_1_a.reason_for_halt.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason For The Trading Action
 
 nasdaq_utdf_output_utp_v4_1_a.reason_for_the_trading_action = {}
@@ -2461,7 +2461,7 @@ nasdaq_utdf_output_utp_v4_1_a.reason_for_the_trading_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Reg SHO Action Rule 201
 
 nasdaq_utdf_output_utp_v4_1_a.reg_sho_action = {}
@@ -2495,7 +2495,7 @@ nasdaq_utdf_output_utp_v4_1_a.reg_sho_action.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size
 
 nasdaq_utdf_output_utp_v4_1_a.round_lot_size = {}
@@ -2523,7 +2523,7 @@ nasdaq_utdf_output_utp_v4_1_a.round_lot_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition
 
 nasdaq_utdf_output_utp_v4_1_a.sale_condition = {}
@@ -2584,7 +2584,7 @@ nasdaq_utdf_output_utp_v4_1_a.sale_condition.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sellers Sale Days: Seller's Sale Days
 
 nasdaq_utdf_output_utp_v4_1_a.sellers_sale_days = {}
@@ -2612,7 +2612,7 @@ nasdaq_utdf_output_utp_v4_1_a.sellers_sale_days.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_utdf_output_utp_v4_1_a.sequence_number = {}
@@ -2640,7 +2640,7 @@ nasdaq_utdf_output_utp_v4_1_a.sequence_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_utdf_output_utp_v4_1_a.session = {}
@@ -2681,7 +2681,7 @@ nasdaq_utdf_output_utp_v4_1_a.session.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator
 
 nasdaq_utdf_output_utp_v4_1_a.short_sale_threshold_indicator = {}
@@ -2719,7 +2719,7 @@ nasdaq_utdf_output_utp_v4_1_a.short_sale_threshold_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sip Timestamp
 
 nasdaq_utdf_output_utp_v4_1_a.sip_timestamp = {}
@@ -2747,7 +2747,7 @@ nasdaq_utdf_output_utp_v4_1_a.sip_timestamp.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Market Center Id: Sub-Market Center ID
 
 nasdaq_utdf_output_utp_v4_1_a.sub_market_center_id = {}
@@ -2788,7 +2788,7 @@ nasdaq_utdf_output_utp_v4_1_a.sub_market_center_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Security symbol
 
 nasdaq_utdf_output_utp_v4_1_a.symbol_long = {}
@@ -2813,7 +2813,7 @@ nasdaq_utdf_output_utp_v4_1_a.symbol_long.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Security symbol
 
 nasdaq_utdf_output_utp_v4_1_a.symbol_short = {}
@@ -2838,7 +2838,7 @@ nasdaq_utdf_output_utp_v4_1_a.symbol_short.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Administrative text; variable-length, sized by Text Length
 
 nasdaq_utdf_output_utp_v4_1_a.text = {}
@@ -2859,7 +2859,7 @@ nasdaq_utdf_output_utp_v4_1_a.text.dissect = function(buffer, offset, packet, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Length: Length of the variable Text field
 
 nasdaq_utdf_output_utp_v4_1_a.text_length = {}
@@ -2887,7 +2887,7 @@ nasdaq_utdf_output_utp_v4_1_a.text_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 1: Participant Timestamp
 
 nasdaq_utdf_output_utp_v4_1_a.timestamp_1 = {}
@@ -2922,7 +2922,7 @@ nasdaq_utdf_output_utp_v4_1_a.timestamp_1.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 2: FINRA Timestamp
 
 nasdaq_utdf_output_utp_v4_1_a.timestamp_2 = {}
@@ -2957,7 +2957,7 @@ nasdaq_utdf_output_utp_v4_1_a.timestamp_2.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Of Trade: Timestamp of original trade
 
 nasdaq_utdf_output_utp_v4_1_a.timestamp_of_trade = {}
@@ -2985,7 +2985,7 @@ nasdaq_utdf_output_utp_v4_1_a.timestamp_of_trade.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Consolidated Volume: Total Consolidated Volume, 6 implied decimal places
 
 nasdaq_utdf_output_utp_v4_1_a.total_consolidated_volume = {}
@@ -3019,7 +3019,7 @@ nasdaq_utdf_output_utp_v4_1_a.total_consolidated_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Consolidated Volume Message Type
 
 nasdaq_utdf_output_utp_v4_1_a.total_consolidated_volume_message_type = {}
@@ -3047,7 +3047,7 @@ nasdaq_utdf_output_utp_v4_1_a.total_consolidated_volume_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancellation Type
 
 nasdaq_utdf_output_utp_v4_1_a.trade_cancellation_type = {}
@@ -3080,7 +3080,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_cancellation_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 nasdaq_utdf_output_utp_v4_1_a.trade_id = {}
@@ -3108,7 +3108,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Type
 
 nasdaq_utdf_output_utp_v4_1_a.trade_message_type = {}
@@ -3136,7 +3136,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_message_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Long: Trade Price, 6 implied decimal places
 
 nasdaq_utdf_output_utp_v4_1_a.trade_price_long = {}
@@ -3170,7 +3170,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_price_long.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Short: Trade Price, 2 implied decimal places
 
 nasdaq_utdf_output_utp_v4_1_a.trade_price_short = {}
@@ -3204,7 +3204,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_price_short.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Through Exempt Flag
 
 nasdaq_utdf_output_utp_v4_1_a.trade_through_exempt_flag = {}
@@ -3239,7 +3239,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_through_exempt_flag.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume: Trade Volume, 6 implied decimal places
 
 nasdaq_utdf_output_utp_v4_1_a.trade_volume = {}
@@ -3273,7 +3273,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_volume.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Sequence Number
 
 nasdaq_utdf_output_utp_v4_1_a.trading_action_sequence_number = {}
@@ -3301,7 +3301,7 @@ nasdaq_utdf_output_utp_v4_1_a.trading_action_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action State Indicator: Trading Action Code
 
 nasdaq_utdf_output_utp_v4_1_a.trading_action_state_indicator = {}
@@ -3336,7 +3336,7 @@ nasdaq_utdf_output_utp_v4_1_a.trading_action_state_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Protocol Version. Allows each message format to be updated while still supporting
 -- previous versions during transition
 
@@ -3370,7 +3370,7 @@ end
 -- Dissect Nasdaq Utdf Output Utp 4.1.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Consolidated Last Sale Eligibility Message: Signals the closing of the trade-reporting
 -- window for consolidated last sale calculation eligibility. Generated 10 seconds after the market
 -- close message from the primary market
@@ -3430,7 +3430,7 @@ nasdaq_utdf_output_utp_v4_1_a.end_of_consolidated_last_sale_eligibility_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Trade Reporting Message: Signals that SIP has completed its trade entry eligibility and no
 -- further trade data will be accepted for the market session
 
@@ -3489,7 +3489,7 @@ nasdaq_utdf_output_utp_v4_1_a.end_of_trade_reporting_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmissions Message: Signals that there will be no further transmissions for the day
 
 nasdaq_utdf_output_utp_v4_1_a.end_of_transmissions_message = {}
@@ -3547,7 +3547,7 @@ nasdaq_utdf_output_utp_v4_1_a.end_of_transmissions_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Close Message: Signals the closing of market systems
 
 nasdaq_utdf_output_utp_v4_1_a.market_session_close_message = {}
@@ -3605,7 +3605,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_session_close_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Open Message: Signifies the opening of market systems
 
 nasdaq_utdf_output_utp_v4_1_a.market_session_open_message = {}
@@ -3663,7 +3663,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_session_open_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message: Signals the end of active message dissemination for the UTP SIP operational
 -- cycle
 
@@ -3722,7 +3722,7 @@ nasdaq_utdf_output_utp_v4_1_a.end_of_day_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: Signifies the beginning of each operational cycle for SIP Processing
 
 nasdaq_utdf_output_utp_v4_1_a.start_of_day_message = {}
@@ -3780,7 +3780,7 @@ nasdaq_utdf_output_utp_v4_1_a.start_of_day_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Payload: Branch
 
 nasdaq_utdf_output_utp_v4_1_a.control_message_payload = {}
@@ -3806,7 +3806,7 @@ nasdaq_utdf_output_utp_v4_1_a.control_message_payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: Control Messages
 
 nasdaq_utdf_output_utp_v4_1_a.control_message = {}
@@ -3861,7 +3861,7 @@ nasdaq_utdf_output_utp_v4_1_a.control_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Volume Group: Market Center Volume attachment following the Total Consolidated and
 -- Market Center Volume Message. Repeats Number of Market Center Attachments times.
 
@@ -3914,7 +3914,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_center_volume_group.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Consolidated And Market Center Volume Message: Fractional Total Consolidated and Market
 -- Center Volume Message. Relays intra-day cumulative consolidated share volume and per-market
 -- center volume
@@ -4002,7 +4002,7 @@ nasdaq_utdf_output_utp_v4_1_a.total_consolidated_and_market_center_volume_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Consolidated Volume Message Payload: Branch
 
 nasdaq_utdf_output_utp_v4_1_a.total_consolidated_volume_message_payload = {}
@@ -4022,7 +4022,7 @@ nasdaq_utdf_output_utp_v4_1_a.total_consolidated_volume_message_payload.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Consolidated Volume Message: Total Consolidated And Market Center Volume Messages
 
 nasdaq_utdf_output_utp_v4_1_a.total_consolidated_volume_message = {}
@@ -4077,7 +4077,7 @@ nasdaq_utdf_output_utp_v4_1_a.total_consolidated_volume_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Closing Price And Volume Summary: Market Center Closing Price and Volume Summary
 -- attachment following the Closing Trade Summary Report Message. Repeats Number of Market Center
 -- Attachments times.
@@ -4147,7 +4147,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_center_closing_price_and_volume_summary.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Trade Summary Report Message: Fractional Closing Trade Summary Report Message.
 -- Disseminated three times daily, last at End of Trading Reporting event, with attachments per
 -- market center
@@ -4265,7 +4265,7 @@ nasdaq_utdf_output_utp_v4_1_a.closing_trade_summary_report_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Message
 
 nasdaq_utdf_output_utp_v4_1_a.auction_collar_message = {}
@@ -4347,7 +4347,7 @@ nasdaq_utdf_output_utp_v4_1_a.auction_collar_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Wide Circuit Breaker Status Message: MWCB Status Message
 
 nasdaq_utdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message = {}
@@ -4409,7 +4409,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Wide Circuit Breaker Decline Level Message: MWCB Decline Message
 
 nasdaq_utdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message = {}
@@ -4479,7 +4479,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Up Limit Down Price Band Message: LULD Price Band Message
 
 nasdaq_utdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message = {}
@@ -4557,7 +4557,7 @@ nasdaq_utdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Reg SHO Restriction Indicator Message
 
 nasdaq_utdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message = {}
@@ -4623,7 +4623,7 @@ nasdaq_utdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Symbol Directory Message: Enhanced Symbol Directory Message, sent alongside the Current
 -- Symbol Directory Message, adding ETP, new issue, MPI tick, trading state, halt reason and Reg SHO
 -- fields
@@ -4755,7 +4755,7 @@ nasdaq_utdf_output_utp_v4_1_a.enhanced_symbol_directory_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Symbol Directory Message: Issue Symbol Directory Message providing reference data for
 -- NASDAQ-listed securities
 
@@ -4854,7 +4854,7 @@ nasdaq_utdf_output_utp_v4_1_a.current_symbol_directory_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Trading Action Message: Informs UTP data feed subscribers when a UTP participant
 -- invokes or releases a market center-specific trading halt
 
@@ -4929,7 +4929,7 @@ nasdaq_utdf_output_utp_v4_1_a.market_center_trading_action_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Sro Trading Action Message: Informs subscribers of trading actions across all UTP
 -- participants
 
@@ -5008,7 +5008,7 @@ nasdaq_utdf_output_utp_v4_1_a.cross_sro_trading_action_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Administrative Message: General Administrative Message containing free-form text
 
 nasdaq_utdf_output_utp_v4_1_a.general_administrative_message = {}
@@ -5086,7 +5086,7 @@ nasdaq_utdf_output_utp_v4_1_a.general_administrative_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Payload: Branch
 
 nasdaq_utdf_output_utp_v4_1_a.administrative_message_payload = {}
@@ -5116,7 +5116,7 @@ nasdaq_utdf_output_utp_v4_1_a.administrative_message_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message: Administrative Messages
 
 nasdaq_utdf_output_utp_v4_1_a.administrative_message = {}
@@ -5171,7 +5171,7 @@ nasdaq_utdf_output_utp_v4_1_a.administrative_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day As Of Trade Message: Fractional As-Of Trade Message. Supported since the Fractional
 -- Share Release on February 23, 2026.
 
@@ -5270,7 +5270,7 @@ nasdaq_utdf_output_utp_v4_1_a.prior_day_as_of_trade_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: Fractional Trade Correction Message. Supported since the Fractional
 -- Share Release on February 23, 2026.
 
@@ -5425,7 +5425,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_correction_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error Message: Fractional Trade Cancel/Error Message. Supported since the Fractional
 -- Share Release on February 23, 2026.
 
@@ -5560,7 +5560,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_cancel_error_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message Long Form Message: Fractional Long-format Trade Report Message. Supported
 -- since the Fractional Share Release on February 23, 2026.
 
@@ -5659,7 +5659,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_report_message_long_form_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message Short Form Message: Fractional Short-format Trade Report Message. Supported
 -- since the Fractional Share Release on February 23, 2026.
 
@@ -5754,7 +5754,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_report_message_short_form_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Payload: Branch
 
 nasdaq_utdf_output_utp_v4_1_a.trade_message_payload = {}
@@ -5778,7 +5778,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_message_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Trade Messages Utp Trade Feed Only
 
 nasdaq_utdf_output_utp_v4_1_a.trade_message = {}
@@ -5833,7 +5833,7 @@ nasdaq_utdf_output_utp_v4_1_a.trade_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category Payload: Branch
 
 nasdaq_utdf_output_utp_v4_1_a.category_payload = {}
@@ -5856,7 +5856,7 @@ nasdaq_utdf_output_utp_v4_1_a.category_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Utp Mold Udp 64 Message Header
 
 nasdaq_utdf_output_utp_v4_1_a.message_header = {}
@@ -5906,7 +5906,7 @@ nasdaq_utdf_output_utp_v4_1_a.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_utdf_output_utp_v4_1_a.message = {}
@@ -5975,7 +5975,7 @@ nasdaq_utdf_output_utp_v4_1_a.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_utdf_output_utp_v4_1_a.end_of_session = {}
@@ -5994,7 +5994,7 @@ nasdaq_utdf_output_utp_v4_1_a.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_utdf_output_utp_v4_1_a.heartbeat = {}
@@ -6013,7 +6013,7 @@ nasdaq_utdf_output_utp_v4_1_a.heartbeat.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_utdf_output_utp_v4_1_a.messages = {}
@@ -6039,7 +6039,7 @@ nasdaq_utdf_output_utp_v4_1_a.messages.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Utp Mold Udp 64 Packet Header
 
 nasdaq_utdf_output_utp_v4_1_a.packet_header = {}
@@ -6092,7 +6092,7 @@ nasdaq_utdf_output_utp_v4_1_a.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Utp Mold Udp 64 Packet
 
 nasdaq_utdf_output_utp_v4_1_a.packet = {}

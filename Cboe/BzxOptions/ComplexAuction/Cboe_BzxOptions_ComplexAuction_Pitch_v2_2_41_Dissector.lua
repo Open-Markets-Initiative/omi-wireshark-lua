@@ -213,7 +213,7 @@ end
 -- Cboe BzxOptions ComplexAuction Pitch 2.2.41 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Offset: Nanosecond offset from last timestamp.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_end_offset = {}
@@ -241,7 +241,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_end_offset.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Day specific identifier assigned to this auction.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_id = {}
@@ -269,7 +269,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Auction Type: C = Complex Order Auction (COA) (or Stop Complex Order Auction
 -- (SCOA) effective TBD), S = Complex Solicitation Auction Mechanism, B = Complex AIM, O = COA All
 -- or None.
@@ -306,7 +306,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_notification_auction_type.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Not used for complex series. Will contain zero value.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_only_price = {}
@@ -340,7 +340,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_only_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt
 -- Re-Opening.
 
@@ -375,7 +375,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_summary_auction_type.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Contracts: Cumulative Buy interest at the Indicative Price.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.buy_contracts = {}
@@ -403,7 +403,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.buy_contracts.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: Optional user specified value attributed to this quote.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.client_id = {}
@@ -428,7 +428,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.client_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Id Long: Complex Instrument right padded with spaces.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.complex_instrument_id_long = {}
@@ -453,7 +453,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.complex_instrument_id_long.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Id Short: Complex Instrument Id right padded with spaces.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.complex_instrument_id_short = {}
@@ -478,7 +478,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.complex_instrument_id_short.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Type: 4 character field; each field describes a characteristic. Character 1:
 -- Complex Option Type. O = All legs are options, E = One leg is an equity leg. Characters 2-4:
 -- Reserved.
@@ -505,7 +505,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.complex_instrument_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Underlying: Complex Instrument Underlying right padded with spaces.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.complex_instrument_underlying = {}
@@ -530,7 +530,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.complex_instrument_underlying.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Bid Price: Not used for Complex series. Will contain zero value.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.composite_market_bid_price = {}
@@ -564,7 +564,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.composite_market_bid_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Offer Price: Not used for complex series. Will contain zero value.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.composite_market_offer_price = {}
@@ -598,7 +598,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.composite_market_offer_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator: N = Non-Customer, C = Customer.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.customer_indicator = {}
@@ -631,7 +631,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.customer_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Day specific identifier assigned to this execution.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.execution_id = {}
@@ -659,7 +659,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.execution_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.feed_symbol = {}
@@ -684,7 +684,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.feed_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: SNBBO Collared Volume Maximizing Imbalance Minimizing Price computed on
 -- combined Auction-Only and Continuous Book (if any).
 
@@ -719,7 +719,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.indicative_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Count: The number of legs in the complex instrument. The maximum number of legs is 16.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.leg_count = {}
@@ -747,7 +747,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.leg_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio (positive for buy-side, negative for sell-side). For options this is the
 -- number of contracts, for equities this is the number of shares.
 
@@ -776,7 +776,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.leg_ratio.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type: O = Leg is an Option instrument, E = Leg is an Equity instrument.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.leg_security_type = {}
@@ -809,7 +809,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.leg_security_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Option or Equity Symbol of leg, right padded with spaces.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.leg_symbol = {}
@@ -834,7 +834,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.leg_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -863,7 +863,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.message_count = {}
@@ -891,7 +891,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.message_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.message_length = {}
@@ -919,7 +919,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.message_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.message_type = {}
@@ -975,7 +975,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Condition: Not used for Complex series. Will contain zero value.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.opening_condition = {}
@@ -1003,7 +1003,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.opening_condition.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Auction Update Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H =
 -- Halt Re-Opening.
 
@@ -1038,7 +1038,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.options_auction_update_auction_type
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol: OSI Symbol.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.osi_symbol = {}
@@ -1063,7 +1063,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.osi_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Executing Broker (optional) of firm attributed to this quote.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.participant_id = {}
@@ -1088,7 +1088,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.participant_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Auction price. The price field will be populated for all Auctions on EDGX Options, and for
 -- Complex SAM Auctions on C1. This field will reflect the auction start price for SPX and SPXW
 -- Complex AIMs on C1. For all other Complex AIMs on C1, this field will be set to zero. This field
@@ -1125,7 +1125,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Instrument quantity.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.quantity = {}
@@ -1153,7 +1153,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Not used for complex series. Will contain zero value.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.reference_price = {}
@@ -1187,7 +1187,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.reference_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Contracts: Cumulative Sell interest at the Indicative Price.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.sell_contracts = {}
@@ -1215,7 +1215,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.sell_contracts.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.sequence = {}
@@ -1243,7 +1243,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.sequence.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B = Buy, S = Sell.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.side = {}
@@ -1276,7 +1276,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: N = Normal, C = Closing Only.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.symbol_condition = {}
@@ -1309,7 +1309,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.symbol_condition.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
 -- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.
 
@@ -1348,7 +1348,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.time_offset = {}
@@ -1376,7 +1376,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.time_offset.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces. All spaces if not available or
 -- not applicable.
 
@@ -1412,7 +1412,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.underlying.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.unit = {}
@@ -1440,7 +1440,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.unit.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Time
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_end_time = {}
@@ -1509,7 +1509,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_end_time.dissect = function
   return cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_end_offset.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.timestamp = {}
@@ -1583,7 +1583,7 @@ end
 -- Dissect Cboe BzxOptions ComplexAuction Pitch 2.2.41
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
 -- down. No more auction messages will be delivered for this unit, but heartbeats from the unit may
 -- be received.
@@ -1627,7 +1627,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.end_of_session_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of the
 -- Opening and Re-Opening process of a complex instrument. An Opening or Re-Opening Auction Summary
 -- message for each complex instrument is sent at the conclusion of the Opening or Re-Opening
@@ -1689,7 +1689,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_summary_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Auction Update Message: Options Auction Update messages are used to disseminate price and
 -- size information during the Opening and Re-Opening (halt) process for complex instruments. The
 -- Options Auction Update messages are sent every five seconds during an opening period. Refer to
@@ -1774,7 +1774,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.options_auction_update_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message: Auction Trade messages are used to disseminate executions resulting from a
 -- complex auction.
 
@@ -1833,7 +1833,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_trade_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Cancel Message: Auction Cancel messages are used to disseminate the cancellation of an
 -- earlier Auction Notification message as a result of a user cancellation of the original complex
 -- auction, a user modification request to change the complex auction price or increase the original
@@ -1886,7 +1886,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_cancel_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: Auction Notification messages are used to disseminate order details
 -- of a complex auction. Auctions will be available for a defined period of time known as the
 -- exposure period.
@@ -1970,7 +1970,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.auction_notification_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A Symbol Mapping message is used to map the 6 character simple instrument
 -- multicast feed symbol field to an OSI symbol and Underlying. These messages are not sequenced
 -- (sequence = 0) and are sent continuously through the day at variable rates as bandwidth allows.
@@ -2026,7 +2026,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.symbol_mapping_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Leg: Repeating leg definition group inside the Complex Instrument Definition Expanded
 -- message. Repeats Leg Count times.
 
@@ -2083,7 +2083,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.complex_leg.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Definition Expanded Message: A Complex Instrument Definition Expanded message
 -- represents a complex instrument that is available to place orders. This message is unsequenced
 -- (sequence = 0) and is sent just prior to every Auction Notification message. Complex Instrument
@@ -2165,7 +2165,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.complex_instrument_definition_expan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
 -- given clock second. If there is no PITCH event for a given clock second, then no Time message is
 -- sent for that second. All subsequent time offset fields for the same unit will use the new Time
@@ -2217,7 +2217,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.time_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.payload = {}
@@ -2264,7 +2264,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.message_header = {}
@@ -2310,7 +2310,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.message = {}
@@ -2380,7 +2380,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.heartbeat = {}
@@ -2399,7 +2399,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.heartbeat.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.messages = {}
@@ -2427,7 +2427,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.messages.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.packet_header = {}
@@ -2484,7 +2484,7 @@ cboe_bzxoptions_complexauction_pitch_v2_2_41.packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_bzxoptions_complexauction_pitch_v2_2_41.packet = {}

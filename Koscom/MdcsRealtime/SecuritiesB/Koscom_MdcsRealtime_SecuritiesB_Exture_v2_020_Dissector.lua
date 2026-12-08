@@ -794,7 +794,7 @@ end
 -- Koscom MdcsRealtime SecuritiesB Exture 2.020 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Base Price To Trigger Dynamic Vi: A Base Price to trigger dynamic VI.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.a_base_price_to_trigger_dynamic_vi = {}
@@ -834,7 +834,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.a_base_price_to_trigger_dynamic_vi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Base Price To Trigger Static Vi: A Base Price to trigger Static VI.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.a_base_price_to_trigger_static_vi = {}
@@ -874,7 +874,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.a_base_price_to_trigger_static_vi.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Designated Number For An Issue: A designated number for each issue on a daily basis -
 -- Market(Information Product) : KOSPI(Securities A, Securities C), KOSDAQ(Securities B),
 -- KONEX(Securities B), Derivatives(DRV A), Spot Gold(Commodit.
@@ -916,7 +916,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.a_designated_number_for_an_issue.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Price Change Against The Previous Day
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.a_price_change_against_the_previous_day = {}
@@ -956,7 +956,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.a_price_change_against_the_previou
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Code: Abbreviated Issue Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.abbreviated_issue_code = {}
@@ -981,7 +981,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.abbreviated_issue_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Name: Abbreviated issue Name.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.abbreviated_issue_name = {}
@@ -1006,7 +1006,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.abbreviated_issue_name.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Name In En: Abbreviated issue Name in EN.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.abbreviated_issue_name_in_en = {}
@@ -1031,7 +1031,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.abbreviated_issue_name_in_en.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abnormal Rise: Abnormal Rise.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.abnormal_rise = {}
@@ -1059,7 +1059,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.abnormal_rise.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Ask Trading Value: Accumulated Ask Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_ask_trading_value = {}
@@ -1106,7 +1106,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_ask_trading_value.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Ask Trading Volume: Accumulated Ask Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_ask_trading_volume = {}
@@ -1146,7 +1146,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_ask_trading_volume.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Bid Trading Value: Accumulated Bid Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_bid_trading_value = {}
@@ -1193,7 +1193,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_bid_trading_value.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Bid Trading Volume: Accumulated Bid Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_bid_trading_volume = {}
@@ -1233,7 +1233,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_bid_trading_volume.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Cash: Accumulated cash position (26 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_cash = {}
@@ -1280,7 +1280,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_cash.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Quantity: Accumulated trading quantity of treasury stock.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_trading_quantity = {}
@@ -1320,7 +1320,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_trading_quantity.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Value: Accumulated trading value Trading value=trading amount*trading price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_trading_value = {}
@@ -1367,7 +1367,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_trading_value.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_trading_volume = {}
@@ -1407,7 +1407,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.accumulated_trading_volume.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- After Market Possibility: Y/N to after-market possibility.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.after_market_possibility = {}
@@ -1435,7 +1435,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.after_market_possibility.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Type Code: 1: Bid_Upper Limit 2: Bid_Lower Limit 3: Ask_Upper Limit 4: Ask_Lower
 -- Limit.
 
@@ -1464,7 +1464,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.allocation_type_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amortization Type Code: Amortization Type Code 1: Level Payment of Principal 2: Level Payment of
 -- Principal and Interest 3: Un-level Payment.
 
@@ -1493,7 +1493,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.amortization_type_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ampm Type Code: A: A.M. P: P.M.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ampm_type_code = {}
@@ -1521,7 +1521,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ampm_type_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- An Abbreviated Name Of A Market Participant In Kr: Managing an abbreviated name of a market
 -- participant in KR.
 
@@ -1547,7 +1547,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.an_abbreviated_name_of_a_market_pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- An Issue Of Which Base Price Is Settled With A Todays Single Price: Y/N to an Issue of which base
 -- price is settled with a today's single price.
 
@@ -1576,7 +1576,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.an_issue_of_which_base_price_is_se
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- An Obligatory Time Interval To Place An Order: A time interval that a market maker should obey
 -- between placing an bid/ask order. Unit: Sec.
 
@@ -1617,7 +1617,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.an_obligatory_time_interval_to_pla
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcement Of Estimated Trading Price: Announcement of Estimated Trading Price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.announcement_of_estimated_trading_price = {}
@@ -1645,7 +1645,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.announcement_of_estimated_trading_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appraisal Ratio Of Substitute Price: Appraisal ratio of substitute price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.appraisal_ratio_of_substitute_price = {}
@@ -1692,7 +1692,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.appraisal_ratio_of_substitute_pric
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appraised Price: An appraised price is a base price of an Issue of which base price is settled
 -- with today's single price, and it determines an upper/lower limit price for its opening price.
 
@@ -1733,7 +1733,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.appraised_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrage Ask Principal Trading Value: Arbitrage Ask Principal Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_ask_principal_trading_value = {}
@@ -1780,7 +1780,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_ask_principal_trading_va
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrage Ask Principal Trading Volume: Arbitrage Ask Principal Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_ask_principal_trading_volume = {}
@@ -1820,7 +1820,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_ask_principal_trading_vo
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrage Ask Trust Trading Value: Arbitrage Ask Trust Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_ask_trust_trading_value = {}
@@ -1867,7 +1867,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_ask_trust_trading_value.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrage Ask Trust Trading Volume: Arbitrage Ask Trust Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_ask_trust_trading_volume = {}
@@ -1907,7 +1907,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_ask_trust_trading_volume
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrage Bid Principal Trading Value: Arbitrage Bid Principal Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_bid_principal_trading_value = {}
@@ -1954,7 +1954,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_bid_principal_trading_va
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrage Bid Principal Trading Volume: Arbitrage Bid Principal Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_bid_principal_trading_volume = {}
@@ -1994,7 +1994,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_bid_principal_trading_vo
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrage Bid Trust Trading Value: Arbitrage Bid Trust Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_bid_trust_trading_value = {}
@@ -2041,7 +2041,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_bid_trust_trading_value.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrage Bid Trust Trading Volume: Arbitrage Bid Trust Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_bid_trust_trading_volume = {}
@@ -2081,7 +2081,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.arbitrage_bid_trust_trading_volume
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Bid Type Code: Ask/Bid Type Code 1: ASK 2: BID 3: BID + ASK
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_bid_type_code = {}
@@ -2109,7 +2109,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_bid_type_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Price: The best ask
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_1_price = {}
@@ -2149,7 +2149,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_1_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Volume: The best ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_1_volume = {}
@@ -2189,7 +2189,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_1_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 10 Price: The tenth highest ask price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_10_price = {}
@@ -2229,7 +2229,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_10_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 10 Volume: The tenth highest ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_10_volume = {}
@@ -2269,7 +2269,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_10_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Price: The second highest ask price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_2_price = {}
@@ -2309,7 +2309,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_2_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Volume: The second highest ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_2_volume = {}
@@ -2349,7 +2349,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_2_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Price: The third highest ask price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_3_price = {}
@@ -2389,7 +2389,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_3_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Volume: The third highest ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_3_volume = {}
@@ -2429,7 +2429,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_3_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 4 Price: The fourth highest ask price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_4_price = {}
@@ -2469,7 +2469,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_4_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 4 Volume: The fourth highest ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_4_volume = {}
@@ -2509,7 +2509,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_4_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 5 Price: The fifth highest ask price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_5_price = {}
@@ -2549,7 +2549,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_5_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 5 Volume: The fifth highest ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_5_volume = {}
@@ -2589,7 +2589,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_5_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 6 Price: The sixth highest ask price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_6_price = {}
@@ -2629,7 +2629,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_6_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 6 Volume: The sixth highest ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_6_volume = {}
@@ -2669,7 +2669,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_6_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 7 Price: The seventh highest ask price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_7_price = {}
@@ -2709,7 +2709,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_7_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 7 Volume: The seventh highest ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_7_volume = {}
@@ -2749,7 +2749,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_7_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 8 Price: The eighth highest ask price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_8_price = {}
@@ -2789,7 +2789,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_8_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 8 Volume: The eighth highest ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_8_volume = {}
@@ -2829,7 +2829,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_8_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 9 Price: The ninth highest ask price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_9_price = {}
@@ -2869,7 +2869,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_9_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 9 Volume: The ninth highest ask volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_9_volume = {}
@@ -2909,7 +2909,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_level_9_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Mid Price Total Volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_mid_price_total_volume = {}
@@ -2949,7 +2949,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_mid_price_total_volume.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Total Volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_total_volume = {}
@@ -2989,7 +2989,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_total_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Value 1: Ask-side trading value for the #1 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_1 = {}
@@ -3036,7 +3036,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_1.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Value 2: Ask-side trading value for the #2 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_2 = {}
@@ -3083,7 +3083,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_2.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Value 3: Ask-side trading value for the #3 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_3 = {}
@@ -3130,7 +3130,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_3.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Value 4: Ask-side trading value for the #4 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_4 = {}
@@ -3177,7 +3177,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_4.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Value 5: Ask-side trading value for the #5 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_5 = {}
@@ -3224,7 +3224,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_value_5.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Volume 1: Ask-side trading volume for the #1 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_1 = {}
@@ -3264,7 +3264,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_1.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Volume 2: Ask-side trading volume for the #2 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_2 = {}
@@ -3304,7 +3304,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_2.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Volume 3: Ask-side trading volume for the #3 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_3 = {}
@@ -3344,7 +3344,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_3.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Volume 4: Ask-side trading volume for the #4 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_4 = {}
@@ -3384,7 +3384,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_4.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Volume 5: Ask-side trading volume for the #5 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_5 = {}
@@ -3424,7 +3424,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_trading_volume_5.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Treasury Stock Declaration Id: Ask_Treasury Stock Declaration ID 0: N/A N: Treasury
 -- Stock_direct_general S: Treasury Stock_direct_stock options 1 - 99999 Treasury Stock_Trust(report
 -- sequence number).
@@ -3451,7 +3451,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ask_treasury_stock_declaration_id.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Convexity: Average convexity across the index constituents (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -3499,7 +3499,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_convexity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Coupon Price: Average coupon price (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.average_coupon_price = {}
@@ -3546,7 +3546,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_coupon_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Current Yield: Average current yield (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.average_current_yield = {}
@@ -3593,7 +3593,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_current_yield.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Duration: Average duration across the index constituents (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -3641,7 +3641,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_duration.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Forward Ytm: Average forward yield to maturity (7 ASCII digits with 3 implied decimal
 -- places). Unit: percent.
 
@@ -3689,7 +3689,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_forward_ytm.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Remaining Maturity Price: Average remaining maturity (16 ASCII digits with 6 implied
 -- decimal places). Unit: year.
 
@@ -3737,7 +3737,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_remaining_maturity_price.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Spread: Magnitude of the average spread (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.average_spread = {}
@@ -3784,7 +3784,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_spread.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Spread Sign: Sign of the average spread. '+' ascended, ' ' unchanged, '-' declined.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.average_spread_sign = {}
@@ -3822,7 +3822,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_spread_sign.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Yld: Average yield across the index constituents (16 ASCII digits with 6 implied decimal
 -- places). Unit: percent.
 
@@ -3870,7 +3870,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_yld.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Ytm: Average yield to maturity (7 ASCII digits with 3 implied decimal places). Unit:
 -- percent.
 
@@ -3918,7 +3918,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.average_ytm.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Baby Bonds Type Code: Baby Bonds Type Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.baby_bonds_type_code = {}
@@ -3943,7 +3943,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.baby_bonds_type_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Back Door Listing: Y/N to Back-door Listing.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.back_door_listing = {}
@@ -3971,7 +3971,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.back_door_listing.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Date: Base date for the index calculation in YYYYMMDD format.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.base_date = {}
@@ -4000,7 +4000,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.base_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price: A base price of a day. A base price to calculate a upper/lower price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.base_price = {}
@@ -4040,7 +4040,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.base_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price Change: Y/N to change of base price due to par-value change or increase of capital.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.base_price_change = {}
@@ -4068,7 +4068,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.base_price_change.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price Of Underlying Asset: A price of underlying asset which is a basis for exercise price
 -- and issue price.
 
@@ -4116,7 +4116,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.base_price_of_underlying_asset.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price To Knock Out Elw: Base Price to knock-out ELW.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.base_price_to_knock_out_elw = {}
@@ -4163,7 +4163,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.base_price_to_knock_out_elw.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Time: Base time for the index calculation in HHMMSS format.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.base_time = {}
@@ -4195,7 +4195,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.base_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basis Price: Basis price of the constituent (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.basis_price = {}
@@ -4242,7 +4242,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.basis_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basket Trading In The Pre Opening Market: Basket Trading in the Pre-opening Market.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.basket_trading_in_the_pre_opening_market = {}
@@ -4270,7 +4270,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.basket_trading_in_the_pre_opening_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Favorable Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill
 -- Or Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
 -- (Good Till Date).
@@ -4312,7 +4312,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.best_favorable_order_permission_ty
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ask Spread Unit Code: R: Price Ratio Y: Yield Ratio T: Tick.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_ask_spread_unit_code = {}
@@ -4340,7 +4340,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_ask_spread_unit_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Price: The best bid
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_1_price = {}
@@ -4380,7 +4380,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_1_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Volume: The best bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_1_volume = {}
@@ -4420,7 +4420,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_1_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 10 Price: The tenth lowest bid price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_10_price = {}
@@ -4460,7 +4460,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_10_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 10 Volume: The tenth lowest bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_10_volume = {}
@@ -4500,7 +4500,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_10_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Price: The second lowest bid price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_2_price = {}
@@ -4540,7 +4540,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_2_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Volume: The second lowest bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_2_volume = {}
@@ -4580,7 +4580,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_2_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Price: The third lowest bid price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_3_price = {}
@@ -4620,7 +4620,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_3_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Volume: The third lowest bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_3_volume = {}
@@ -4660,7 +4660,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_3_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 4 Price: The fourth lowest bid price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_4_price = {}
@@ -4700,7 +4700,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_4_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 4 Volume: The fourth lowest bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_4_volume = {}
@@ -4740,7 +4740,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_4_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 5 Price: The fifth lowest bid price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_5_price = {}
@@ -4780,7 +4780,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_5_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 5 Volume: The fifth lowest bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_5_volume = {}
@@ -4820,7 +4820,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_5_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 6 Price: The sixth lowest bid price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_6_price = {}
@@ -4860,7 +4860,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_6_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 6 Volume: The sixth lowest bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_6_volume = {}
@@ -4900,7 +4900,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_6_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 7 Price: The seventh lowest bid price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_7_price = {}
@@ -4940,7 +4940,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_7_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 7 Volume: The seventh lowest bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_7_volume = {}
@@ -4980,7 +4980,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_7_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 8 Price: The eighth lowest bid price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_8_price = {}
@@ -5020,7 +5020,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_8_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 8 Volume: The eighth lowest bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_8_volume = {}
@@ -5060,7 +5060,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_8_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 9 Price: The ninth lowest bid price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_9_price = {}
@@ -5100,7 +5100,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_9_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 9 Volume: The ninth lowest bid volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_9_volume = {}
@@ -5140,7 +5140,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_level_9_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Mid Price Total Volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_mid_price_total_volume = {}
@@ -5180,7 +5180,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_mid_price_total_volume.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Total Volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_total_volume = {}
@@ -5220,7 +5220,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_total_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Value 1: Bid-side trading value for the #1 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_1 = {}
@@ -5267,7 +5267,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_1.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Value 2: Bid-side trading value for the #2 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_2 = {}
@@ -5314,7 +5314,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_2.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Value 3: Bid-side trading value for the #3 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_3 = {}
@@ -5361,7 +5361,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_3.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Value 4: Bid-side trading value for the #4 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_4 = {}
@@ -5408,7 +5408,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_4.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Value 5: Bid-side trading value for the #5 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_5 = {}
@@ -5455,7 +5455,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_value_5.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Volume 1: Bid-side trading volume for the #1 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_1 = {}
@@ -5495,7 +5495,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_1.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Volume 2: Bid-side trading volume for the #2 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_2 = {}
@@ -5535,7 +5535,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_2.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Volume 3: Bid-side trading volume for the #3 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_3 = {}
@@ -5575,7 +5575,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_3.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Volume 4: Bid-side trading volume for the #4 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_4 = {}
@@ -5615,7 +5615,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_4.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Volume 5: Bid-side trading volume for the #5 trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_5 = {}
@@ -5655,7 +5655,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_trading_volume_5.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Treasury Stock Declaration Id: Bid_Treasury Stock Declaration ID 0: N/A N: Treasury
 -- Stock_direct_general S: Treasury Stock_direct_stock options 1 - 99999 Treasury Stock_Trust(report
 -- sequence number).
@@ -5682,7 +5682,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bid_treasury_stock_declaration_id.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Trading In The Pre Opening Market: Block Trading in the Pre-opening Market.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.block_trading_in_the_pre_opening_market = {}
@@ -5710,7 +5710,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.block_trading_in_the_pre_opening_m
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Group Code: Board Event Group Code (Bitwise operation) ▦▦ Code ▦▦ 1: A regular Issue
 -- (Not an issue on the last trading day) 2: An issue on the Last trading day 4: A regular issue
 -- (Not a discrete-time traded issue.
@@ -5752,7 +5752,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.board_event_group_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Id: An ID indicates an event that occurs on a Board in a designated time.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.board_event_id = {}
@@ -5777,7 +5777,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.board_event_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Processing Time: Board Event Processing Time.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.board_event_processing_time = {}
@@ -5802,7 +5802,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.board_event_processing_time.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Id: The Board ID refers to each Board in which an issue is traded under different trading
 -- schedules and rules. Individual issue can be traded on more than two Boards under each Board's
 -- schedule and with d
@@ -5829,7 +5829,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.board_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Category Code: Category code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_category_code = {}
@@ -5854,7 +5854,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_category_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Guaranteed Type Code: Bond_Guaranteed Type Code 1:Guaranteed 2:Partial Guaranteed
 -- 3:Collateral-backed 4:Non-Guaranteed 5:Government Guaranteed 6:Covered Bond.
 
@@ -5893,7 +5893,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_guaranteed_type_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Index Id: Bond index identifier. Examples: BGG01T (KTB Index), BGG03T (KTB 10Y Index).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_index_id = {}
@@ -5918,7 +5918,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_index_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Issuance Rate: Issuance rate of Bond.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_issuance_rate = {}
@@ -5965,7 +5965,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_issuance_rate.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Listing Type Code: Listing type code D:Delisted E: Others I: Pre-Issue N: Not Listed
 -- Y:Listed.
 
@@ -5994,7 +5994,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_listing_type_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bps: Book-value Per Share.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bps = {}
@@ -6041,7 +6041,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bps.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bps Calculation: BPS Calculation.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.bps_calculation = {}
@@ -6069,7 +6069,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bps_calculation.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date: Business Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.business_date = {}
@@ -6098,7 +6098,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.business_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy In Type Code: Buy-in Type Code 1: Regular Buy-in 2: Same day Buy-in.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_in_type_code = {}
@@ -6126,7 +6126,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_in_type_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy In Volume: Buy-in Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_in_volume = {}
@@ -6166,7 +6166,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_in_volume.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Arbitrage Quantity: Buy-side Arbitrage Quantity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_arbitrage_quantity = {}
@@ -6206,7 +6206,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_arbitrage_quantity.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Arbitrage Trading Remaining Quantity: Buy-side Arbitrage Trading Remaining Quantity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_arbitrage_trading_remaining_quantity = {}
@@ -6246,7 +6246,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_arbitrage_trading_remaini
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Arbitrage Value: Buy-side Arbitrage Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_arbitrage_value = {}
@@ -6293,7 +6293,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_arbitrage_value.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Arbitrage Volume: Buy-side Arbitrage Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_arbitrage_volume = {}
@@ -6333,7 +6333,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_arbitrage_volume.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Non Arbitrage Quantity: Buy-side Non-arbitrage Quantity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_non_arbitrage_quantity = {}
@@ -6373,7 +6373,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_non_arbitrage_quantity.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Non Arbitrage Remaining Quantity: Buy-side Non-arbitrage Remaining Quantity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_non_arbitrage_remaining_quantity = {}
@@ -6413,7 +6413,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_non_arbitrage_remaining_q
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Non Arbitrage Value: Buy-side Non-arbitrage Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_non_arbitrage_value = {}
@@ -6460,7 +6460,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_non_arbitrage_value.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Non Arbitrage Volume: Buy-side Non-arbitrage Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_non_arbitrage_volume = {}
@@ -6500,7 +6500,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buy_side_non_arbitrage_volume.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Volume Block Trading In Off Hours Session: An amount of treasury stock that a company
 -- plans to buy during off-hours session.
 
@@ -6541,7 +6541,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buying_volume_block_trading_in_off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Volume Open Single Price Session: An amount of treasury stock that a company plans to buy
 -- during the opening single price session.
 
@@ -6582,7 +6582,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buying_volume_open_single_price_se
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Volume Regular Session: An amount of treasury stock that a company plans to buy during the
 -- regular session.
 
@@ -6623,7 +6623,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.buying_volume_regular_session.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculating Date: Calculation date in YYYYMMDD format.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.calculating_date = {}
@@ -6652,7 +6652,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.calculating_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculating Time: Calculation time in HHMMSS plus two trailing spaces.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.calculating_time = {}
@@ -6681,7 +6681,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.calculating_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Methods Of Appraised Price At Maturity: A method to calculate an appraised price at
 -- maturity.
 
@@ -6707,7 +6707,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.calculation_methods_of_appraised_p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Of Redemption Price End Date: Calculation of Redemption Price_End Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.calculation_of_redemption_price_end_date = {}
@@ -6732,7 +6732,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.calculation_of_redemption_price_en
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Of Redemption Price Start Date: Calculation of Redemption Price_Start Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.calculation_of_redemption_price_start_date = {}
@@ -6757,7 +6757,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.calculation_of_redemption_price_st
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Time: Calculation Time (HHMMSS).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.calculation_time = {}
@@ -6789,7 +6789,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.calculation_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re Investment Index Weight: Weighted call re-investment index value (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -6837,7 +6837,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.call_re_investment_index_weight.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re-Investment Index Krx: Call re-investment index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -6885,7 +6885,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.call_reinvestment_index_krx.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re-Investment Index Ktb: Call re-investment index (11 ASCII digits with 4 implied decimal
 -- places).
 
@@ -6933,7 +6933,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.call_reinvestment_index_ktb.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capital: Capital.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.capital = {}
@@ -6980,7 +6980,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.capital.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capital Increase Type Code: 00:N/A 01: Paid In Capital Increase 02: Free Capital Increase 03:
 -- Paid In Capital & Free Capital Increase 99: Others.
 
@@ -7006,7 +7006,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.capital_increase_type_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Inflow: Cash inflow during the calculation period (26 ASCII digits with 6 implied decimal
 -- places).
 
@@ -7054,7 +7054,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.cash_inflow.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price: Clean price of the constituent (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.clean_price = {}
@@ -7101,7 +7101,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.clean_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Krx: Clean price index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.clean_price_index_krx = {}
@@ -7148,7 +7148,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.clean_price_index_krx.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Ktb: Clean price index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.clean_price_index_ktb = {}
@@ -7195,7 +7195,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.clean_price_index_ktb.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Weight: Weighted clean price index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -7243,7 +7243,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.clean_price_index_weight.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Date: Closing date of a listed company (Dec 31, June 30, Mar 31).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_date = {}
@@ -7268,7 +7268,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Closing price on the day's regular session.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price = {}
@@ -7308,7 +7308,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Base Price Of Buy In: Closing Price_Base Price of Buy-In.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_base_price_of_buy_in = {}
@@ -7348,7 +7348,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_base_price_of_buy_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Lower Limit Of Buy In: Closing Price_Lower Limit of Buy-In.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_lower_limit_of_buy_in = {}
@@ -7388,7 +7388,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_lower_limit_of_buy_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Trading In The Pre Opening Market: Y/N to a Closing Price Trading in the
 -- Pre-opening Market.
 
@@ -7417,7 +7417,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_trading_in_the_pre_o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Trading Possibility In The After Hours: Closing PriceTrading Possibility in the
 -- After Hours.
 
@@ -7446,7 +7446,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_trading_possibility_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Type Code: 1: Closing price 2: Quotation 3: No Trades 4: Quotation of an Issue of
 -- which base price is settled with a today's single price
 
@@ -7485,7 +7485,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_type_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Upper Limit Of Buy In: Closing Price_Upper Limit of Buy-In.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_upper_limit_of_buy_in = {}
@@ -7525,7 +7525,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_upper_limit_of_buy_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Weighted Stock Price Average: - Weighted Average is calculated by adding up an
 -- issue's aggregated market value, which is part of a certain index or markets, and dividing it
 -- with the total shares listed. - Weighted Stock Price Aver.
@@ -7567,7 +7567,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.closing_price_weighted_stock_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conditioned Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
 -- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
 -- (Good Till Date).
@@ -7609,7 +7609,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.conditioned_order_permission_type_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Convexity: Bond index average convexity (7 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.convexity = {}
@@ -7656,7 +7656,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.convexity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Bonds Related To Securities Exercise Price: Equity-linked Bond Exercise Price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.corporate_bonds_related_to_securities_exercise_price = {}
@@ -7696,7 +7696,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.corporate_bonds_related_to_securit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Code: Country Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.country_code = {}
@@ -7721,7 +7721,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.country_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Payment Date Type Code: Coupon Payment Date Type Code 1: Based on the date 2: Based on the
 -- last date.
 
@@ -7760,7 +7760,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.coupon_payment_date_type_code.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Payment Timing Code: 1: Paid in advance 2: Paid afterwards.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.coupon_payment_timing_code = {}
@@ -7798,7 +7798,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.coupon_payment_timing_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Payment Type Code: 11: Fixed Rate_Discount Bond 12: Fixed Rate_Compounding Interest Bond
 -- 13: Fixed Rate_Coupon Bond 14: Fixed Rate_Simple Interest Bond 15: Fixed
 -- Rate_Compound(5yrs)+Simple(2yrs) 19: Fixed Rate_Others 21.
@@ -7830,7 +7830,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.coupon_payment_type_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: A coupon rate=an amount of yearly interest/A bond's face value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.coupon_rate = {}
@@ -7877,7 +7877,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.coupon_rate.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Covered Short Selling Trading Value: Covered Short Selling_Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.covered_short_selling_trading_value = {}
@@ -7924,7 +7924,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.covered_short_selling_trading_valu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Covered Short Selling Trading Volume: Covered Short Selling_Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.covered_short_selling_trading_volume = {}
@@ -7964,7 +7964,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.covered_short_selling_trading_volu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Order Possibillity: Y/N to Credit Order Possibillity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.credit_order_possibillity = {}
@@ -7992,7 +7992,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.credit_order_possibillity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code: ISO 4217 currency code of the index value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.currency_code = {}
@@ -8028,7 +8028,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.currency_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Iso Code: Currency Codes (ISO 4217) AUD: Austrailian Dollar EUR: Euro GBP: Pound
 -- Sterling HKD: Hong Kong Dollar JPY: Japanese Yen KRW: Korean Won SGD: Singapore Dollar USD: US
 -- Dollar CHF: Swiss Franc CAD: Canad.
@@ -8055,7 +8055,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.currency_iso_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Price: The last traded price at the current page
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.current_price = {}
@@ -8095,7 +8095,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.current_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Time: Current time in HHMM format, transmitted at one-minute intervals.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.current_time = {}
@@ -8134,7 +8134,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.current_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date To End Exercising: Date to End Exercising.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.date_to_end_exercising = {}
@@ -8159,7 +8159,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.date_to_end_exercising.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date To Start Exercising: Date to Start Exercising.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.date_to_start_exercising = {}
@@ -8184,7 +8184,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.date_to_start_exercising.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal Point Of Coupon Type Code: 0: No 1: Floor 2: Ceiling 3: Rounding up.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.decimal_point_of_coupon_type_code = {}
@@ -8222,7 +8222,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.decimal_point_of_coupon_type_code.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: Delisting date for Issues (Spot: the next of a last trading date, Derv: the last
 -- payment date).
 
@@ -8248,7 +8248,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.delisting_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designation: Information whether it is a designated issue for administration, liquidation trade,
 -- feverish issue in the short-term and issue with super low liquidity.
 
@@ -8277,7 +8277,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.designation.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Details Of Rights: Details of Options/Warrants Rights.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.details_of_rights = {}
@@ -8302,7 +8302,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.details_of_rights.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosing Data Type Code: A data type code indicating a Batch data change and imposing/lifting
 -- sanctions to/from member firm.
 
@@ -8328,7 +8328,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.disclosing_data_type_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosure Time: The time to disclose market operation information and market measures for trade
 -- such as corrections for the previous day's notice, and today's notice.
 
@@ -8354,7 +8354,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.disclosure_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discrete Time Trading: Y/N to discrete-time trading. (Eligibility for periodic discrete-time
 -- trading execution).
 
@@ -8383,7 +8383,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.discrete_time_trading.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disparate Ratio To Trigger Dynamic Vi: A disparate ratio of a previously traded price to an
 -- expected price to trigger dynamic VI.
 
@@ -8431,7 +8431,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.disparate_ratio_to_trigger_dynamic
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disparate Ratio To Trigger Static Vi: A disparate ratio of a base price to an expected price to
 -- trigger static VI.
 
@@ -8479,7 +8479,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.disparate_ratio_to_trigger_static_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Distribution Type Code: Distribution Type Code 01: Unpaid 02: Paid(indicative value is applied )
 -- 03: Paid(indicative value is not applied) 04: Paid(reinvestment) 05: Paid(others).
 
@@ -8505,7 +8505,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.distribution_type_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Yield: The dividend yield is a ratio that how much dividends an investor would receive
 -- relative to the amounts of investment.
 
@@ -8553,7 +8553,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.dividend_yield.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dps: Dividend per Share.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.dps = {}
@@ -8600,7 +8600,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.dps.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dps Calculation: Y/N to DPS Calculation.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.dps_calculation = {}
@@ -8628,7 +8628,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.dps_calculation.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duration: Bond index average duration (7 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.duration = {}
@@ -8675,7 +8675,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.duration.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Early Redemption Appraisal Date: Early Redemption Appraisal Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.early_redemption_appraisal_date = {}
@@ -8700,7 +8700,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.early_redemption_appraisal_date.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Early Redemption Base Index 1: Early Redemption_Base Index 1.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.early_redemption_base_index_1 = {}
@@ -8747,7 +8747,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.early_redemption_base_index_1.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Early Redemption Base Index 2: Early Redemption_Base Index 2.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.early_redemption_base_index_2 = {}
@@ -8794,7 +8794,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.early_redemption_base_index_2.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Early Redemption Criteria Code: Criteria-Relation Code between Early Redemption Base Index 1 and
 -- Early Redemption Base Index 2 In case of multiple criteria, the constraint is Base Index 1 < Base
 -- Index 2 ▦▦Code Values▦▦ 1:Single Crit.
@@ -8824,7 +8824,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.early_redemption_criteria_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Early Redemption Price: Early Redemption Price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.early_redemption_price = {}
@@ -8871,7 +8871,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.early_redemption_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Early Repemption Payment Date: Early Repemption Payment Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.early_repemption_payment_date = {}
@@ -8896,7 +8896,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.early_repemption_payment_date.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Elw Conversion Rate: A ratio of number of equities between ELW and underlying asset.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_conversion_rate = {}
@@ -8943,7 +8943,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_conversion_rate.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Elw Fixed Payment: An amount of payment due to an execution of ELW rights.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_fixed_payment = {}
@@ -8990,7 +8990,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_fixed_payment.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Elw Guaranteed Rate For Price Decreases: A guaranteed minimum ratio of decrease for underlying
 -- asset. In case of knock-out ELW, the ratio is being used to calculate a minimum payment.
 
@@ -9038,7 +9038,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_guaranteed_rate_for_price_decr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Elw Guaranteed Rate For Price Increases: A guaranteed minimum ratio of increase for underlying
 -- asset.
 
@@ -9086,7 +9086,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_guaranteed_rate_for_price_incr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Elw Lp Holding Quantity: An amount of ELW that LP accounts hold.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_lp_holding_quantity = {}
@@ -9126,7 +9126,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_lp_holding_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Elw Payment Agent: The agent which makes a premium payment on a maturity date. (KB Bank, Yeoui-do
 -- Branch).
 
@@ -9152,7 +9152,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_payment_agent.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Elw Payment Date: The date when a payment is being made due to the execution of ELW rights.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_payment_date = {}
@@ -9177,7 +9177,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_payment_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Elw Rights Type Code: ELW rights type code such as standard and digital. * Digital ELW: An ELW
 -- adopting digital option that makes a payment if a price exceeds certain level rather than a
 -- profit is being made depends on und.
@@ -9207,7 +9207,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.elw_rights_type_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Keyword: End of text sentinel (0xFF).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.end_keyword = {}
@@ -9239,7 +9239,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.end_keyword.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- English Name Of Issuer: English name of issuer such as institutions, exchanges and members.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.english_name_of_issuer = {}
@@ -9264,7 +9264,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.english_name_of_issuer.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eps: EPS.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.eps = {}
@@ -9311,7 +9311,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.eps.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eps Calculation: Y/N to EPS Calculation.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.eps_calculation = {}
@@ -9339,7 +9339,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.eps_calculation.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Trading Price: An estimated trading price before the single price trade session
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.estimated_trading_price = {}
@@ -9379,7 +9379,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.estimated_trading_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Trading Volume: An estimated trading volume before the single price trade session
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.estimated_trading_volume = {}
@@ -9419,7 +9419,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.estimated_trading_volume.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Replication Methods Type Code: ETF's underlying assets replication methods type code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.etf_replication_methods_type_code = {}
@@ -9447,7 +9447,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.etf_replication_methods_type_code.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Tracking Difference: ETF Tracking Difference.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.etf_tracking_difference = {}
@@ -9494,7 +9494,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.etf_tracking_difference.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etn Early Redemption Period: To identify the period of early redemption for loss protection ETN
 -- Available to choose only if ETN Early Redemption Possibility is [Y] ▦▦Code Values▦▦ 01:
 -- Permanent(everyday) 02: Every three months 03.
@@ -9521,7 +9521,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_early_redemption_period.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etn Early Redemption Possibility: Y/N to the possibility of early redemption.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_early_redemption_possibility = {}
@@ -9549,7 +9549,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_early_redemption_possibility.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etn Lp Holding Quantity: An amount of ETN that LP accounts hold.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_lp_holding_quantity = {}
@@ -9589,7 +9589,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_lp_holding_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etn Maximum Redemption Price: A maximum redemption price before subtracting expenses.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_maximum_redemption_price = {}
@@ -9629,7 +9629,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_maximum_redemption_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etn Minimum Redemption Price: A mimimum redemption price before subtracting expenses.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_minimum_redemption_price = {}
@@ -9669,7 +9669,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_minimum_redemption_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etn Payment Date: The date when a payment is being made due to the execution of ETN rights.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_payment_date = {}
@@ -9694,7 +9694,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.etn_payment_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Product Type Code: ETP Product Type Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.etp_product_type_code = {}
@@ -9722,7 +9722,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.etp_product_type_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event End Date: End date of Issue Event.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.event_end_date = {}
@@ -9747,7 +9747,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.event_end_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason Code: When Event Type Code is 01(Trading Halt), 02(Oversight Issues), 05(Backdoor
 -- Listing), please refer to the below for more details. "0000" is N/A. 01: (Designation Alert)
 -- Application for restoration pro.
@@ -9774,7 +9774,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.event_reason_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Start Date: Start date of Issue Event.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.event_start_date = {}
@@ -9799,7 +9799,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.event_start_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type Code: Event Type Code 01: Trading Halt 02: Oversight Issues 03: Unfaithful Disclosure
 -- 04: Liquidation Trade 05: Backdoor Listing 06: Abeyance of Collateralized Security 07: Superior
 -- Corporate Governance 08:.
@@ -9826,7 +9826,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.event_type_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Price Of Elw Or Bw: Exercise Price of ELW or BW.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.exercise_price_of_elw_or_bw = {}
@@ -9873,7 +9873,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.exercise_price_of_elw_or_bw.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Ratio: Exercise Ratio.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.exercise_ratio = {}
@@ -9920,7 +9920,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.exercise_ratio.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercising Period: Exercising Period.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.exercising_period = {}
@@ -9945,7 +9945,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.exercising_period.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Time Of Expanding Price Limit Range: Expected Time of Expanding Price Limit Range.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.expected_time_of_expanding_price_limit_range = {}
@@ -9970,7 +9970,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.expected_time_of_expanding_price_l
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.expiration_date = {}
@@ -9999,7 +9999,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.expiration_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date For Right: Expiration Date for Right.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.expiration_date_for_right = {}
@@ -10024,7 +10024,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.expiration_date_for_right.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_1 = {}
@@ -10052,7 +10052,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_1.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 11: Upper Limit Price on the Single Price Trade in the Off-Hours Session.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_11 = {}
@@ -10080,7 +10080,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_11.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 3: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_3 = {}
@@ -10108,7 +10108,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_3.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_4 = {}
@@ -10136,7 +10136,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_4.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 8: Filler 8.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_8 = {}
@@ -10164,7 +10164,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.filler_8.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Ask Bid Type Code: Ask/Bid Type Code space: order filled with single price 0: N/A 1: ASK 2:
 -- BID
 
@@ -10206,7 +10206,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.final_ask_bid_type_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Best Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
 -- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
 -- (Good Till Date).
@@ -10248,7 +10248,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.first_best_order_permission_type_c
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Basis Price: Futures basis price (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.futures_basis_price = {}
@@ -10295,7 +10295,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.futures_basis_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Code: Bond Prime Index Group Code. JA000 group identifier; check the TR-CODE for the
 -- specific group.
 
@@ -10321,7 +10321,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.group_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Number: Group Number.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.group_number = {}
@@ -10346,7 +10346,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.group_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Order Price: An upper limit price of an issue of which base price is settled with today's
 -- single price.
 
@@ -10387,7 +10387,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.highest_order_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index: Current index value (9 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.index = {}
@@ -10434,7 +10434,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Accumulated Trading Value: Accumulated trading value of the index constituents (12 ASCII
 -- digits). Unit: Million KRW.
 
@@ -10475,7 +10475,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_accumulated_trading_value.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Asset Classification Id 1: *Level 1_classification(2 digits) + Level 2_classification(2
 -- digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each
 -- classification is(are) omitted. However, the valu.
@@ -10502,7 +10502,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_asset_classification_id_1.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Asset Classification Id 2: *Level 1_classification(2 digits) + Level 2_classification(2
 -- digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each
 -- classification is(are) omitted. However, the valu.
@@ -10529,7 +10529,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_asset_classification_id_2.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Calculation Institution Type Code: Index Calculation Institution_Type Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.index_calculation_institution_type_code = {}
@@ -10554,7 +10554,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_calculation_institution_type
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Change Against The Previous Day: Magnitude of the index change against the previous day (9
 -- ASCII digits with 2 implied decimal places).
 
@@ -10602,7 +10602,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_change_against_the_previous_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Change Sign Against The Previous Day: Sign of the index change against the previous day.
 -- '+' ascended, ' ' unchanged, '-' declined.
 
@@ -10641,7 +10641,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_change_sign_against_the_prev
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Classification Level 1: Index Classification_Level 1(Six digits).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.index_classification_level_1 = {}
@@ -10666,7 +10666,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_classification_level_1.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Classification Level 2: Index Classification_Level 2(Six digits).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.index_classification_level_2 = {}
@@ -10691,7 +10691,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_classification_level_2.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Classification Level 3: Index Classification_Level 3(Six digits).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.index_classification_level_3 = {}
@@ -10716,7 +10716,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_classification_level_3.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Constituent: Flag identifying whether the security is included in the index. '0' securities
 -- are included in the ETF but not in the Index; '1' securities are included in the Index.
 
@@ -10750,7 +10750,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_constituent.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Id: Index ID comprising of 6 digits.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.index_id = {}
@@ -10775,7 +10775,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Leverage Inverse Type Code: ## Code Value ## P1: General(1) P2: 2X Leverage(2) P3: 3X
 -- Leverage(3) PA: 0.5X Leverage(0.5) PB: 1.5X Leverage(1.5) PC: 2.5X Leverage(2.5) PD: 1.3X
 -- Leverage(1.3) N1: 1X Inverse(-1) N2: 2X Inverse(-2) .
@@ -10802,7 +10802,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_leverage_inverse_type_code.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market Capitalization: Total market capitalization of the index constituents (20 ASCII
 -- digits). Unit: KRW.
 
@@ -10843,7 +10843,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_market_capitalization.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market Classification Id: *Level 1_classification(2 digits) + Level 2_classification(2
 -- digits) + Level 3 classification(2 digits). - '00' is marked in case the value(s) of each
 -- classification is(are) omitted. However, the valu.
@@ -10870,7 +10870,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_market_classification_id.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Name: Index Name.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.index_name = {}
@@ -10895,7 +10895,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_name.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Name In En: Index Name in EN.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.index_name_in_en = {}
@@ -10920,7 +10920,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_name_in_en.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Number Of Securities: Number of constituent securities included in the index (8 ASCII
 -- digits).
 
@@ -10961,7 +10961,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_number_of_securities.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Sequence Number: Index Sequence Number.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.index_sequence_number = {}
@@ -10986,7 +10986,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.index_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Id: Industry ID.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.industry_id = {}
@@ -11011,7 +11011,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.industry_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Installment Repayment Date: Redemption at maturity date with level/un-leveled payment.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.installment_repayment_date = {}
@@ -11036,7 +11036,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.installment_repayment_date.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Institution Code 1 Appraised Price Calculation: Institutions calculating appraised price for ETN
 -- - Code 1 ▦▦Code Values▦▦ 01:Korea Asset Pricing(KAP) 02:NICE P&I 03:KIS Pricing 04:FnPricing.
 
@@ -11062,7 +11062,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.institution_code_1_appraised_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Institution Code 2 Appraised Price Calculation: Institutions calculating appraised price for ETN
 -- - Code 2 ▦▦Code Values▦▦ 01:Korea Asset Pricing(KAP) 02:NICE P&I 03:KIS Pricing 04:FnPricing.
 
@@ -11088,7 +11088,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.institution_code_2_appraised_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Payment: 1: Issuing date 2: Redemption date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.interest_payment = {}
@@ -11126,7 +11126,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.interest_payment.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Caution Bond Type Code: Investment caution Bond Type Code 0: N/A 1: Designation Alert
 -- 2: Designation.
 
@@ -11155,7 +11155,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.investment_caution_bond_type_code.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Caution Issue: Y/N to whether an issue to be an administrative issue or delisted (only
 -- for KOSDAQ).
 
@@ -11184,7 +11184,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.investment_caution_issue.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Institution Type Code: "0":N/A, "1": stock overhead investment org. "2": derivative
 -- overhead investment org. "3": real-estate overhead investment org. "4": spot goods overhead
 -- investment org. "5": short-term financial overh.
@@ -11214,7 +11214,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.investment_institution_type_code.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Precaution Issue: Investment Precaution Issue.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.investment_precaution_issue = {}
@@ -11242,7 +11242,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.investment_precaution_issue.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Code: Investor category code (e.g. 1000 Financial Investors, 2000 Insurance, 3000 Asset
 -- Management, etc.).
 
@@ -11268,7 +11268,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.investor_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Underwriter Member Number: IPO Underwriter_Member Number.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.ipo_underwriter_member_number = {}
@@ -11293,7 +11293,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.ipo_underwriter_member_number.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.isin = {}
@@ -11318,7 +11318,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.isin.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: ISIN Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.isin_code = {}
@@ -11343,7 +11343,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.isin_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code Of A Common Stock: ISIN code of a Common Stock.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.isin_code_of_a_common_stock = {}
@@ -11368,7 +11368,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.isin_code_of_a_common_stock.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date: Issue Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.issue_date = {}
@@ -11393,7 +11393,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.issue_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue For Administration: Issue for Administration.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.issue_for_administration = {}
@@ -11421,7 +11421,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.issue_for_administration.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Amount: Total issued amount across constituents (20 ASCII digits). Unit: KRW.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.issued_amount = {}
@@ -11461,7 +11461,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.issued_amount.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Amount Weight: Weighted issued amount (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.issued_amount_weight = {}
@@ -11508,7 +11508,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.issued_amount_weight.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuing Amount: Issuing Amount.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.issuing_amount = {}
@@ -11555,7 +11555,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.issuing_amount.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuing Price: Issuing price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.issuing_price = {}
@@ -11595,7 +11595,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.issuing_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Knock Out Elw Calculation Of Appraised Price: A method to calculate an appraised price of an
 -- knock-out ELW issue.
 
@@ -11621,7 +11621,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.knock_out_elw_calculation_of_appra
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Knock Out Elw Rights: Knock-out ELW_Rights.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.knock_out_elw_rights = {}
@@ -11646,7 +11646,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.knock_out_elw_rights.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Knock Out Elw Triggering Time: The time when Knock-out ELW reaches to the designated price
 -- HH(0-23) MM(0-59) SS(0-59).
 
@@ -11672,7 +11672,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.knock_out_elw_triggering_time.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Knock Out Elw Type Code: The status of warrants "Y": Knock-out.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.knock_out_elw_type_code = {}
@@ -11700,7 +11700,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.knock_out_elw_type_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Korea Corporate Governance Stock Price Index Kogi: Y/N to whether an issuer has a good governance
 -- (only for KOSDAQ).
 
@@ -11729,7 +11729,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.korea_corporate_governance_stock_p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Korea Value Up Index: Y/N (whether an issue is a constituent of Korea Value-up Index).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.korea_value_up_index = {}
@@ -11757,7 +11757,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.korea_value_up_index.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kosdaq: Y/N (whether an issue is a constituent of KOSDAQ).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.kosdaq = {}
@@ -11785,7 +11785,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.kosdaq.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kosdaq 150: Y/N (whether an issue is a constituent of KOSDAQ 150).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.kosdaq_150 = {}
@@ -11813,7 +11813,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.kosdaq_150.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kospi: Y/N (whether an issue is a constituent of KOSPI).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.kospi = {}
@@ -11841,7 +11841,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.kospi.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kospi 100: Y/N (whether an issue is a constituent of KOSPI 100).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.kospi_100 = {}
@@ -11869,7 +11869,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.kospi_100.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kospi 200 High Dividend Yield Index: Y/N (whether an issue is a constituent of KOSPI200 High
 -- Dividend Yield Index).
 
@@ -11898,7 +11898,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.kospi_200_high_dividend_yield_inde
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kospi 200 Sector Code 1: KOSPI200 Sector Index Industry Code (ST,MF,RT,SC,IF) 0: N/A 1:
 -- Constructions 2: Heavy Industries 3: Steels & Materials 4: Energy & Chemicals 5: IT 6: Finances
 -- 7: Consumer Staples 8: Consumer Discretio.
@@ -11928,7 +11928,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.kospi_200_sector_code_1.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kospi 200 Sector Code 2: KOSPI200 Sector Index Industry Code (ST,MF,RT,SC,IF) 0: N/A 1:
 -- Constructions 2: Heavy Industries 3: Steels & Materials 4: Energy & Chemicals 5: IT 6: Finances
 -- 7: Consumer Staples 8: Consumer Discretio.
@@ -11958,7 +11958,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.kospi_200_sector_code_2.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kospi 50: Y/N (whether an issue is a constituent of KOSPI 50).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.kospi_50 = {}
@@ -11986,7 +11986,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.kospi_50.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx 100: Y/N (whether an issue is a constituent of KRX100).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_100 = {}
@@ -12014,7 +12014,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_100.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx 300: Y/N (whether an issue is a constituent of KRX 300).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_300 = {}
@@ -12042,7 +12042,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_300.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Bbig Index: Y/N (whether an issue is a constituent of KRX BBIG Index).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_bbig_index = {}
@@ -12070,7 +12070,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_bbig_index.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Bio Top 10 Index: Y/N (whether an issue is a constituent of KRX Bio TOP 10 Index).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_bio_top_10_index = {}
@@ -12098,7 +12098,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_bio_top_10_index.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Secondary Battery Top 10 Index: Y/N (whether an issue is a constituent of KRX Secondary
 -- Battery TOP 10 Index).
 
@@ -12127,7 +12127,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_secondary_battery_top_10_index
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date: Last Trading Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.last_trading_date = {}
@@ -12156,7 +12156,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.last_trading_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or Kill)
 -- 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD (Good
 -- Till Date).
@@ -12198,7 +12198,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.limit_order_permission_type_code.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidation Trade: Liquidation Trade.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.liquidation_trade = {}
@@ -12226,7 +12226,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.liquidation_trade.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listed Amount: Listed Amount.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.listed_amount = {}
@@ -12273,7 +12273,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.listed_amount.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Date: Listing Date of derivatives(CLASS) or issues.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.listing_date = {}
@@ -12298,7 +12298,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.listing_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Loss Category: Y/N to Loss(whether a value of EPS is positive or negative).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.loss_category = {}
@@ -12326,7 +12326,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.loss_category.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Loss Protection Etn Profit Structure Code: An ETN product that its profit is based on differences
 -- of underlying asset and limits loss at certain level to minimizes a sudden increase/decrease of a
 -- price. 01: Call 02: Put 03: Call spread 04: Put.
@@ -12353,7 +12353,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.loss_protection_etn_profit_structu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size After Hours Trading: Lot Size(After-hours Trading).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lot_size_after_hours_trading = {}
@@ -12393,7 +12393,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lot_size_after_hours_trading.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Sizes: A lot size is an unit of a quote for a financial issue traded on an exchange. The
 -- quotes should be submitted with integer multiples.
 
@@ -12434,7 +12434,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lot_sizes.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Liquidity: Low Liquidity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.low_liquidity = {}
@@ -12462,7 +12462,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.low_liquidity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Of Base Price: Lower Price of Base Price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lower_limit_of_base_price = {}
@@ -12502,7 +12502,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lower_limit_of_base_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Price: A price subtracting the price limit from the base price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lower_limit_price = {}
@@ -12542,7 +12542,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lower_limit_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lowest Order Price: An lower limit price of an issue of which base price is settled with today's
 -- single price.
 
@@ -12583,7 +12583,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lowest_order_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 1 Volume: LP_The best ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_1_volume = {}
@@ -12623,7 +12623,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_1_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 10 Volume: LP_The tenth highest ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_10_volume = {}
@@ -12663,7 +12663,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_10_volume.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 2 Volume: LP_The second highest ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_2_volume = {}
@@ -12703,7 +12703,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_2_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 3 Volume: LP_The third highest ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_3_volume = {}
@@ -12743,7 +12743,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_3_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 4 Volume: LP_The fourth highest ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_4_volume = {}
@@ -12783,7 +12783,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_4_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 5 Volume: LP_The fifth highest ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_5_volume = {}
@@ -12823,7 +12823,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_5_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 6 Volume: LP_The sixth highest ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_6_volume = {}
@@ -12863,7 +12863,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_6_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 7 Volume: LP_The seventh highest ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_7_volume = {}
@@ -12903,7 +12903,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_7_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 8 Volume: LP_The eighth highest ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_8_volume = {}
@@ -12943,7 +12943,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_8_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 9 Volume: LP_The ninth highest ask volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_9_volume = {}
@@ -12983,7 +12983,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_ask_level_9_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 1 Volume: LP_The best bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_1_volume = {}
@@ -13023,7 +13023,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_1_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 10 Volume: LP_The tenth lowest bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_10_volume = {}
@@ -13063,7 +13063,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_10_volume.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 2 Volume: LP_The second lowest bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_2_volume = {}
@@ -13103,7 +13103,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_2_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 3 Volume: LP_The third lowest bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_3_volume = {}
@@ -13143,7 +13143,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_3_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 4 Volume: LP_The fourth lowest bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_4_volume = {}
@@ -13183,7 +13183,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_4_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 5 Volume: LP_The fifth lowest bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_5_volume = {}
@@ -13223,7 +13223,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_5_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 6 Volume: LP_The sixth lowest bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_6_volume = {}
@@ -13263,7 +13263,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_6_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 7 Volume: LP_The seventh lowest bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_7_volume = {}
@@ -13303,7 +13303,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_7_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 8 Volume: LP_The eighth lowest bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_8_volume = {}
@@ -13343,7 +13343,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_8_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 9 Volume: LP_The ninth lowest bid volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_9_volume = {}
@@ -13383,7 +13383,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_bid_level_9_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp End Date: End date of Liquidity Provide.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_end_date = {}
@@ -13408,7 +13408,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_end_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Holding Quantity: LP holding quantity per each account.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_holding_quantity = {}
@@ -13448,7 +13448,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_holding_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Order: Y/N to LP Order.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_order = {}
@@ -13476,7 +13476,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_order.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Start Date: Start date of Liquidity Provide.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_start_date = {}
@@ -13501,7 +13501,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.lp_start_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Alert: Market Alert.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.market_alert = {}
@@ -13529,7 +13529,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_alert.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Alert Type Code: Market Alert_Type Code 00: N/A (None of items chosen for those may
 -- notified market warning) 01: Investment Warning 02: Investment Alert 03: Investment Danger.
 
@@ -13555,7 +13555,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_alert_type_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Capitalization Type Code: Market Capitalization Type Code KOSPI(0: N/A, 1: Large, 2:
 -- Medium, 3: Small) KOSDAQ(0: N/A, 1: Large, 2: Medium, 3: Small).
 
@@ -13584,7 +13584,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_capitalization_type_code.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Capitalization Weight: Weighted market capitalization (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -13632,7 +13632,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_capitalization_weight.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Market ID (KOSPI, KOSDAQ, Index Derivatives, Equities Derivatives, Bonds Derivatives
 -- etc.).
 
@@ -13658,7 +13658,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id 1 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
 -- Derivatives, Equities Derivatives and Bond Derivatives).
 
@@ -13684,7 +13684,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_id_1_for_underlying_assets_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id 2 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
 -- Derivatives, Equities Derivatives and Bond Derivatives).
 
@@ -13710,7 +13710,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_id_2_for_underlying_assets_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id 3 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
 -- Derivatives, Equities Derivatives and Bond Derivatives).
 
@@ -13736,7 +13736,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_id_3_for_underlying_assets_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id 4 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
 -- Derivatives, Equities Derivatives and Bond Derivatives).
 
@@ -13762,7 +13762,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_id_4_for_underlying_assets_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id 5 For Underlying Assets Indices: Market ID (KOSPI, KOSDAQ, Stock Market Index
 -- Derivatives, Equities Derivatives and Bond Derivatives).
 
@@ -13788,7 +13788,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_id_5_for_underlying_assets_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Making Lp Type Code: Whether the contract is classified as market making or liquidity
 -- provision M: Market making L: Liquidity provision
 
@@ -13817,7 +13817,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_making_lp_type_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Making Possibility: Market Making Possibility.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.market_making_possibility = {}
@@ -13845,7 +13845,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_making_possibility.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Operation Product Id: The ID refers to a group of products that are traded with the same
 -- trading schedule control.
 
@@ -13871,7 +13871,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_operation_product_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Number: A number given to each market participants. If a participant is a
 -- member of more than two exchanges, different numbers to be given by exchanges.
 
@@ -13897,7 +13897,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_participant_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Krx: Market price index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.market_price_index_krx = {}
@@ -13944,7 +13944,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_price_index_krx.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Ktb: Market price index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.market_price_index_ktb = {}
@@ -13991,7 +13991,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_price_index_ktb.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Weight: Weighted market price index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -14039,7 +14039,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_price_index_weight.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
 -- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
 -- (Good Till Date).
@@ -14081,7 +14081,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_price_order_permission_type
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Value: Market Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.market_value = {}
@@ -14121,7 +14121,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.market_value.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Code: Bond Prime Index Maturity Code. JA000 maturity identifier; check the TR-CODE for
 -- the specific maturity bucket.
 
@@ -14147,7 +14147,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.maturity_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Maturity date of Mutual Fund, REITs, Shipbuilding Company.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.maturity_date = {}
@@ -14172,7 +14172,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.maturity_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Bid Price: LP_Maximum bid price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.maximum_bid_price = {}
@@ -14219,7 +14219,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.maximum_bid_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Order Price: Maximum Order Price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.maximum_order_price = {}
@@ -14266,7 +14266,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.maximum_order_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Volume Of Multiple Order: Maximum number of trading unit for LP/MM placing an order.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.maximum_volume_of_multiple_order = {}
@@ -14306,7 +14306,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.maximum_volume_of_multiple_order.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Me Group Number: Matching Engine Group Number.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.me_group_number = {}
@@ -14331,7 +14331,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.me_group_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Firm Trust Principal Type Code: Allowance or sanctions for member's trading. Bitwise
 -- operation. 1: Ask Trust 2: Ask Principal 4: Bid Trust 8: Bid Principal.
 
@@ -14372,7 +14372,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_firm_trust_principal_type_c
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number = {}
@@ -14397,7 +14397,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 1 For Ask: Member firm identifier for the #1 ask-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_1_for_ask = {}
@@ -14422,7 +14422,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_1_for_ask.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 1 For Bid: Member firm identifier for the #1 bid-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_1_for_bid = {}
@@ -14447,7 +14447,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_1_for_bid.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 2 For Ask: Member firm identifier for the #2 ask-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_2_for_ask = {}
@@ -14472,7 +14472,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_2_for_ask.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 2 For Bid: Member firm identifier for the #2 bid-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_2_for_bid = {}
@@ -14497,7 +14497,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_2_for_bid.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 3 For Ask: Member firm identifier for the #3 ask-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_3_for_ask = {}
@@ -14522,7 +14522,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_3_for_ask.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 3 For Bid: Member firm identifier for the #3 bid-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_3_for_bid = {}
@@ -14547,7 +14547,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_3_for_bid.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 4 For Ask: Member firm identifier for the #4 ask-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_4_for_ask = {}
@@ -14572,7 +14572,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_4_for_ask.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 4 For Bid: Member firm identifier for the #4 bid-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_4_for_bid = {}
@@ -14597,7 +14597,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_4_for_bid.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 5 For Ask: Member firm identifier for the #5 ask-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_5_for_ask = {}
@@ -14622,7 +14622,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_5_for_ask.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number 5 For Bid: Member firm identifier for the #5 bid-side trader.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_5_for_bid = {}
@@ -14647,7 +14647,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.member_number_5_for_bid.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
 -- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
 -- number is given by Information Ca.
@@ -14684,7 +14684,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.message_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Price Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill Or
 -- Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
 -- (Good Till Date).
@@ -14726,7 +14726,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.mid_price_order_permission_type_co
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Midpoint: The mid-point between the quoted Bid Price and Ask Price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.midpoint = {}
@@ -14766,7 +14766,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.midpoint.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Ask Price: LP_Minimum ask price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.minimum_ask_price = {}
@@ -14813,7 +14813,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.minimum_ask_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Order Price: A minimum order price for Block/Basket Trading. (Block: 100 million KRW,
 -- Basket: more than 1 billion KRW).
 
@@ -14861,7 +14861,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.minimum_order_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Order Volume: Minimum number of trading unit for LP/MM placing an order Eg) If the value
 -- is 10 and trading_x000D_ unit is 10 shares, LP/MM Quote should be_x000D_ more than 100 shares
 -- (Contract).
@@ -14903,7 +14903,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.minimum_order_volume.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Monthly Cycle Of Coupon Payment: 0: Irregular 0: Coupon Bond, Compound Interest Bond and others
 -- are not transmitted.
 
@@ -14944,7 +14944,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.monthly_cycle_of_coupon_payment.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name Of A Market Participant In En: Name of a Market Participant in EN.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.name_of_a_market_participant_in_en = {}
@@ -14969,7 +14969,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.name_of_a_market_participant_in_en
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name Of A Market Participant In Kr: Name of a Market Participant in KR.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.name_of_a_market_participant_in_kr = {}
@@ -14994,7 +14994,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.name_of_a_market_participant_in_kr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name Of Issuer: Name of issuer such as institutions, exchanges and members.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.name_of_issuer = {}
@@ -15019,7 +15019,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.name_of_issuer.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Stock: National Stock (only for KOSPI).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.national_stock = {}
@@ -15047,7 +15047,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.national_stock.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Coupon Payment Date: Next Coupon Payment Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.next_coupon_payment_date = {}
@@ -15072,7 +15072,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.next_coupon_payment_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Arbitrage Ask Principal Trading Value: Non-Arbitrage Ask Principal Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_ask_principal_trading_value = {}
@@ -15119,7 +15119,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_ask_principal_tradin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Arbitrage Ask Principal Trading Volume: Non-Arbitrage Ask Principal Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_ask_principal_trading_volume = {}
@@ -15159,7 +15159,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_ask_principal_tradin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Arbitrage Ask Trust Trading Value: Non-Arbitrage Ask Trust Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_ask_trust_trading_value = {}
@@ -15206,7 +15206,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_ask_trust_trading_va
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Arbitrage Ask Trust Trading Volume: Non-Arbitrage Ask Trust Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_ask_trust_trading_volume = {}
@@ -15246,7 +15246,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_ask_trust_trading_vo
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Arbitrage Bid Principal Trading Value: Non-Arbitrage Bid Principal Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_bid_principal_trading_value = {}
@@ -15293,7 +15293,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_bid_principal_tradin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Arbitrage Bid Principal Trading Volume: Non-Arbitrage Bid Principal Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_bid_principal_trading_volume = {}
@@ -15333,7 +15333,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_bid_principal_tradin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Arbitrage Bid Trust Trading Value: Non-Arbitrage Bid Trust Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_bid_trust_trading_value = {}
@@ -15380,7 +15380,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_bid_trust_trading_va
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Arbitrage Bid Trust Trading Volume: Non-Arbitrage Bid Trust Trading Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_bid_trust_trading_volume = {}
@@ -15420,7 +15420,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.non_arbitrage_bid_trust_trading_vo
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Amortization: Number of Amortization.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_amortization = {}
@@ -15460,7 +15460,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_amortization.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues For Movement Calculation
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_for_movement_calculation = {}
@@ -15500,7 +15500,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_for_movement_calc
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues Having Quotes
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_having_quotes = {}
@@ -15540,7 +15540,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_having_quotes.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues Of Going Down
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_going_down = {}
@@ -15580,7 +15580,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_going_down.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues Of Going Up
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_going_up = {}
@@ -15620,7 +15620,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_going_up.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues Of Lower Limit
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_lower_limit = {}
@@ -15660,7 +15660,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_lower_limit.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues Of Steadiness
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_steadiness = {}
@@ -15700,7 +15700,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_steadiness.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues Of Upper Limit
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_upper_limit = {}
@@ -15740,7 +15740,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_upper_limit.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues Of Which Quotes Are Decreasing
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_which_quotes_are_decreasing = {}
@@ -15780,7 +15780,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_which_quotes_a
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues Of Which Quotes Are Increasing
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_which_quotes_are_increasing = {}
@@ -15820,7 +15820,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_issues_of_which_quotes_a
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Listed Shares: Number of listed shares.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_listed_shares = {}
@@ -15860,7 +15860,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_listed_shares.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Months For Grace: Number of Months for Grace.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_months_for_grace = {}
@@ -15900,7 +15900,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_months_for_grace.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Repo Trade Periods: Acutal number of Repo trade periods in Spec.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_repo_trade_periods = {}
@@ -15940,7 +15940,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.number_of_repo_trade_periods.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Numbers Of Issuer: Numbers of issuer such as institutions, exchanges and members.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.numbers_of_issuer = {}
@@ -15965,7 +15965,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.numbers_of_issuer.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- One Sided Auction Application Quantity: One-Sided Auction_Ask Application Quantity
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.one_sided_auction_application_quantity = {}
@@ -16005,7 +16005,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.one_sided_auction_application_quan
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- One Sided Auction Minimum Bidding Price: One-Sided Auction_Minimum Bidding Price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.one_sided_auction_minimum_bidding_price = {}
@@ -16045,7 +16045,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.one_sided_auction_minimum_bidding_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- One Sided Auction Minimum Trading Volume: One-Sided Auction_Minimum Ask Trading Volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.one_sided_auction_minimum_trading_volume = {}
@@ -16085,7 +16085,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.one_sided_auction_minimum_trading_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: The first price that a security traded upon the opening of the regular session
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.opening_price = {}
@@ -16125,7 +16125,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.opening_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Rights Type Code: (Option) Rights_Type Code C: Call P: Put.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.option_rights_type_code = {}
@@ -16153,7 +16153,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.option_rights_type_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Stock Type Code: 0: N/A(Common Stock) 1: Old Preferred Stock 2: New Preferred Stock 9:
 -- Other types of Stocks.
 
@@ -16182,7 +16182,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.other_stock_type_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Par Value: Par Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.par_value = {}
@@ -16229,7 +16229,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.par_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Par Value Type Code: 00: N/A 01: Split at par value 02: Consolidation at par value 03: Stock
 -- split 04: Reverse stock split 99: Others.
 
@@ -16255,7 +16255,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.par_value_type_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payment Methods: Payment methods C: Cash D: Spot A: Cash + Spot O: N/A.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.payment_methods = {}
@@ -16283,7 +16283,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.payment_methods.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pbr: Price-to-book Ratio.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.pbr = {}
@@ -16330,7 +16330,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.pbr.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Per: PER.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.per = {}
@@ -16377,7 +16377,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.per.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Perpetual Bond Maturity Structure Status: Perpetual Bond_Maturity Structure Status Y: Applicable
 -- N: Not Applicable.
 
@@ -16406,7 +16406,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.perpetual_bond_maturity_structure_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Issue Sale Coupon Payment Type Code: A method of paying an interest during the period from
 -- sale date to issue date when pre-sale occurs before issue date. 1: At sales 2: At 1st coupon
 -- payment 3. At maturity 4. At sales (KTB Types).
@@ -16446,7 +16446,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.pre_issue_sale_coupon_payment_type
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Market Possibility: Y/N to pre-market possibility.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.pre_market_possibility = {}
@@ -16474,7 +16474,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.pre_market_possibility.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Preferred Stocks With Lesser Shares: Y/N to possibility of lack of listed shares on a certain
 -- time compared to the standard.
 
@@ -16503,7 +16503,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.preferred_stocks_with_lesser_share
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Change Against Previous Day: 0: Mark Impossible 1:high limit 2:ascended 3:unchanged 4:low
 -- limit 5:declined
 
@@ -16532,7 +16532,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.price_change_against_previous_day.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limit Range Expansion For Base Issue Type Code: A code to expand price limit range for Base
 -- Issue D: descending U: Up X: N/A.
 
@@ -16561,7 +16561,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.price_limit_range_expansion_for_ba
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Coupon Payment Date: Prior Coupon Payment Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.prior_coupon_payment_date = {}
@@ -16586,7 +16586,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.prior_coupon_payment_date.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Processing Time Of Trading System: HHMMSSuuuuuu
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.processing_time_of_trading_system = {}
@@ -16618,7 +16618,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.processing_time_of_trading_system.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Product ID.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.product_id = {}
@@ -16643,7 +16643,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.product_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Random End Trigger Code: In case of trigger and conditional trigger(2) of random end in single
 -- price session, random end will be triggered if price requirements defined in the random end rules
 -- are met. ##Code Values## 0: No t.
@@ -16673,7 +16673,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.random_end_trigger_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Date Of Dividend Payout: Record date of dividend payout 1: Exercise day 2: Last day of
 -- previous year 3: Last day of current year.
 
@@ -16702,7 +16702,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.record_date_of_dividend_payout.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Redemption Date: Redemption Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.redemption_date = {}
@@ -16727,7 +16727,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.redemption_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Redemption Ratio At Maturity: Redemption Ratio at Maturity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.redemption_ratio_at_maturity = {}
@@ -16774,7 +16774,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.redemption_ratio_at_maturity.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reevaluation Reason Code: Re-evaluation Reason Code 00: N/A 01: Split-off 02: Reduction of
 -- capital 03: Long term-Business stop 04: Excessive dividends 05: Large-scale dividends 06:
 -- Split-merger 07: Consolidation or Split-up of.
@@ -16801,7 +16801,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.reevaluation_reason_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Index Leverage Inverse Type Code: Reference Index Leverage/Inverse Type Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.reference_index_leverage_inverse_type_code = {}
@@ -16826,7 +16826,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.reference_index_leverage_inverse_t
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regs: Y/N to REGS.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.regs = {}
@@ -16854,7 +16854,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.regs.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rei Ts Type Code: 1: General REITs 2: CRV REITs.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.rei_ts_type_code = {}
@@ -16882,7 +16882,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.rei_ts_type_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reinvest Call Cash: Reinvested call cash during the calculation period (26 ASCII digits with 6
 -- implied decimal places).
 
@@ -16930,7 +16930,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.reinvest_call_cash.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Classification Code: REPO Classification Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_classification_code = {}
@@ -16955,7 +16955,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_classification_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Classification Name: REPO Classification Name.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_classification_name = {}
@@ -16980,7 +16980,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_classification_name.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 1: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_1 = {}
@@ -17020,7 +17020,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_1.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 10: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_10 = {}
@@ -17060,7 +17060,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_10.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 2: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_2 = {}
@@ -17100,7 +17100,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_2.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 3: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_3 = {}
@@ -17140,7 +17140,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_3.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 4: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_4 = {}
@@ -17180,7 +17180,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_4.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 5: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_5 = {}
@@ -17220,7 +17220,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_5.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 6: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_6 = {}
@@ -17260,7 +17260,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_6.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 7: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_7 = {}
@@ -17300,7 +17300,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_7.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 8: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_8 = {}
@@ -17340,7 +17340,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_8.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 9: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_9 = {}
@@ -17380,7 +17380,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_period_9.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bond Category Name: Retail Bond_Category Name.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.retail_bond_category_name = {}
@@ -17405,7 +17405,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.retail_bond_category_name.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bond Category Name In En: Retail Bond_Category Name in EN.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.retail_bond_category_name_in_en = {}
@@ -17430,7 +17430,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.retail_bond_category_name_in_en.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bond Generated Quotes: Y/N to Generated Quotes.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.retail_bond_generated_quotes = {}
@@ -17458,7 +17458,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.retail_bond_generated_quotes.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bond Type Code: BA: Financial Bonds CA: Corporate Bonds ET: Municipal Bonds EC: Others GA:
 -- KTB MA: MSB.
 
@@ -17484,7 +17484,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.retail_bond_type_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rights Execution Type Code: Rights Execution_Type Code A: American E: European Z: Others.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.rights_execution_type_code = {}
@@ -17512,7 +17512,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.rights_execution_type_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rights Type Code: Rights Type Code (spot) is the same as adjustment code (derivatives) 00: N/A
 -- 01: Ex-rights 02: Ex-dividends 03: Ex-distribution 04: Ex-rights and Ex-dividends 05:
 -- Interim(quarterly) ex-dividend 06: In.
@@ -17544,7 +17544,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.rights_type_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Date: Sale Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.sale_date = {}
@@ -17569,7 +17569,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.sale_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Filler 11: Upper Limit Price on the Single Price Trade in the Off-Hours Session.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.second_filler_11 = {}
@@ -17597,7 +17597,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.second_filler_11.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Section Type Code: 1: KOSDAQ Prime 2: KOSDAQ Venture 3: KOSDAQ Standard 4: KOSDAQ Growth A:
 -- Foreign Company(No Section Type) B: Investment Company(No Section Type) C: SPAC(No Section Type)
 -- D: ETF(No Section Type) E: Adm.
@@ -17627,7 +17627,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.section_type_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group Id: Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options
 -- etc.).
 
@@ -17653,7 +17653,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.security_group_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment Type Code: KOSDAQ Market Segment type code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.segment_type_code = {}
@@ -17681,7 +17681,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.segment_type_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Arbitrage Quantity: Sell-side Arbitrage Quantity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_arbitrage_quantity = {}
@@ -17721,7 +17721,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_arbitrage_quantity.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Arbitrage Trading Remaining Quantity: Sell-side Arbitrage Trading Remaining Quantity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_arbitrage_trading_remaining_quantity = {}
@@ -17761,7 +17761,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_arbitrage_trading_remain
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Arbitrage Value: Sell-side Arbitrage Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_arbitrage_value = {}
@@ -17808,7 +17808,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_arbitrage_value.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Arbitrage Volume: Sell-side Arbitrage Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_arbitrage_volume = {}
@@ -17848,7 +17848,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_arbitrage_volume.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Non Arbitrage Quantity: Sell-side Non-arbitrage Quantity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_non_arbitrage_quantity = {}
@@ -17888,7 +17888,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_non_arbitrage_quantity.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Non Arbitrage Remaining Quantity: Sell-side Non-arbitrage Remaining Quantity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_non_arbitrage_remaining_quantity = {}
@@ -17928,7 +17928,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_non_arbitrage_remaining_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Non Arbitrage Value: Sell-side Non-arbitrage Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_non_arbitrage_value = {}
@@ -17975,7 +17975,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_non_arbitrage_value.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Non Arbitrage Volume: Sell-side Non-arbitrage Volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_non_arbitrage_volume = {}
@@ -18015,7 +18015,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.sell_side_non_arbitrage_volume.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: A Session is a subordinate concept of a Board and each session follows different
 -- trading methods and rules.
 
@@ -18041,7 +18041,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.session_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Start End Code: A code refers to the start/end of session. Board will end when the last
 -- session ends. BS: Board Start BE: Board End SS: Session Start SE: Session End SH: Session Halt
 -- SR: Session Resumption.
@@ -18068,7 +18068,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.session_start_end_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling: Y/N to Short Selling.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.short_selling = {}
@@ -18096,7 +18096,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.short_selling.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Term Overheat Issue Type Code: 0: N/A 1: Designation Alert 2: Designation 3: Extension of
 -- Designation(Delay in lifting).
 
@@ -18125,7 +18125,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.short_term_overheat_issue_type_cod
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Small Medium Sized Business: Small & Medium Sized Business (only for KOSDAQ).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.small_medium_sized_business = {}
@@ -18153,7 +18153,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.small_medium_sized_business.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spac: Y/N to SPAC (Special Purpose Acquisition Company).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.spac = {}
@@ -18181,7 +18181,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.spac.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spac Merger: Y/N.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.spac_merger = {}
@@ -18209,7 +18209,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.spac_merger.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Multiple For Market Holidays: In case the underlying assets for Derivatives, ELW, ETF are
 -- indices or issues of foreign market, when the present value of tracking assets is unable to be
 -- judged because of the holiday, pre-hours sess.
@@ -18251,7 +18251,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.spread_multiple_for_market_holiday
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start End Of Allocation: 1: Start of Allocation 2: End of Allocation.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.start_end_of_allocation = {}
@@ -18279,7 +18279,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.start_end_of_allocation.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time Of A Board Event: The time when a Board Event occurs.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.start_time_of_a_board_event = {}
@@ -18304,7 +18304,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.start_time_of_a_board_event.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Step Applied: Managing steps to be applied.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.step_applied = {}
@@ -18344,7 +18344,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.step_applied.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Limit Price Order Permission Type Code: Bitwise opration 1: FAS (Fill And Stay) 2: FOK (Fill
 -- Or Kill) 4: FAK (Fill And Kill) 8: GTS (Good for the Session) 16: GTC (Good Till Cancel) 32: GTD
 -- (Good Till Date).
@@ -18386,7 +18386,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.stop_limit_price_order_permission_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Bond Type Code: Strip Bond Type Code 1: General bond 2: Separation of Principal 3:
 -- Separation of Interest.
 
@@ -18425,7 +18425,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.strip_bond_type_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Substitute Price Of Securities: Substitute price of securities as a consignment guarantee money.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.substitute_price_of_securities = {}
@@ -18465,7 +18465,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.substitute_price_of_securities.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Stock Isin Code: Target Stock_ISIN Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.target_stock_isin_code = {}
@@ -18490,7 +18490,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.target_stock_isin_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tax Type Code: Dividend Income Tax, Securities Transaction Tax, etc.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.tax_type_code = {}
@@ -18518,7 +18518,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.tax_type_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Best Ask: The lowest offer price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.the_best_ask = {}
@@ -18558,7 +18558,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.the_best_ask.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Best Bid: The highest quoted bid.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.the_best_bid = {}
@@ -18598,7 +18598,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.the_best_bid.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Date Knock Out Occurred: The Date Knock-out occurred.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.the_date_knock_out_occurred = {}
@@ -18623,7 +18623,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.the_date_knock_out_occurred.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Establishment Date: The establishment date of an investment company, REITs, the ship
 -- investment corporation.
 
@@ -18649,7 +18649,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.the_establishment_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Time Ending Vi: The time ending VI.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.the_time_ending_vi = {}
@@ -18674,7 +18674,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.the_time_ending_vi.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time When Allocation Ended: Time when Allocation ended.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.time_when_allocation_ended = {}
@@ -18699,7 +18699,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.time_when_allocation_ended.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays High: The highest price at which an issue traded during the course of the trading day.
 -- Also, the record high of a year refers to the highest price of a year.
 
@@ -18740,7 +18740,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.todays_high.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays Low: The lowest price or index at which an issue traded during the course of a day, week,
 -- month or year.
 
@@ -18781,7 +18781,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.todays_low.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Ask Volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.total_ask_volume = {}
@@ -18821,7 +18821,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.total_ask_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Volume
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.total_bid_volume = {}
@@ -18861,7 +18861,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.total_bid_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Earnings Index: Total earnings index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.total_earnings_index = {}
@@ -18908,7 +18908,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.total_earnings_index.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Earnings Index Weight: Weighted total earnings index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -18956,7 +18956,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.total_earnings_index_weight.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Instruments Of The Contract: - Total number of instruments per each Information
 -- Category.
 
@@ -18997,7 +18997,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.total_number_of_instruments_of_the
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Issues: A number of issues subjec to calculation of movement
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.total_number_of_issues = {}
@@ -19037,7 +19037,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.total_number_of_issues.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Profit Index: Total profit index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.total_profit_index = {}
@@ -19084,7 +19084,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.total_profit_index.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tr Code: Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by
 -- concatenating a 2-character Data Category (message family, e.g. "IA" Krx Index, "B6" Quote, "C4"
 -- Negotiated Trade, "A7" Market Operation TS) with a 3-character Information Category
@@ -19411,7 +19411,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.tr_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Index Leverage Inverse Type Code: Tracking Index Leverage/Inverse Type Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.tracking_index_leverage_inverse_type_code = {}
@@ -19436,7 +19436,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.tracking_index_leverage_inverse_ty
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date Of Underlying Asset: Trading Date of Underlying Asset.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_date_of_underlying_asset = {}
@@ -19461,7 +19461,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_date_of_underlying_asset.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt: Y/N to Trading Halt.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_halt = {}
@@ -19489,7 +19489,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_halt.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Reason Code: Trading Halt Reason Code 1XX~301: KOSPI 6XX: KOSDAQ + KONEX 7XX: KONEX
 -- BXX: Bond RXX: REPO.
 
@@ -19515,7 +19515,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_halt_reason_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Type Code: 1: Treasury Stock 2: Warrant 3: Right 4: Underlying Asset ELW 5: Issue
 -- ELW 6: Listed Company 7: Underlying Asset Applied Market 8: Index(not using) 9: Issue ETN D:
 -- Issue (New securities).
@@ -19545,7 +19545,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_halt_type_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Price: The price at which a security is currently selling in the market.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_price = {}
@@ -19585,7 +19585,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume: Trading volume.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_volume = {}
@@ -19625,7 +19625,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.trading_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Date: Transmission Date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.transmission_date = {}
@@ -19650,7 +19650,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.transmission_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Time: Transmission time in HHMMSSMM format (8 ASCII digits).
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.transmission_time = {}
@@ -19682,7 +19682,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.transmission_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trearsury Stock Trading Method Type Code: Trading Method Type Code 0: N/A 1: Treasury Stocks in
 -- General 2: Treasury Stocks including Bank of Korea 3.Treasury Stocks including Government *2,3:
 -- The trade is only available with block trading in .
@@ -19712,7 +19712,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.trearsury_stock_trading_method_typ
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Stock Application Date: A date to submit a bid price for treasury stock.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.treasury_stock_application_date = {}
@@ -19737,7 +19737,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.treasury_stock_application_date.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Stock Ask Bid Type Code: Ask/Bid_Type Code 1. Ask 2. Bid 3. Ask + Bid.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.treasury_stock_ask_bid_type_code = {}
@@ -19765,7 +19765,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.treasury_stock_ask_bid_type_code.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Stock Report Id: 0: N/A N: Treasury Stock_direct_general S: Treasury Stock_direct_stock
 -- options 1 - 99999 Treasury Stock_Trust(report sequence number).
 
@@ -19791,7 +19791,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.treasury_stock_report_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Stock Trading End Date: End date of buying treasury stock.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.treasury_stock_trading_end_date = {}
@@ -19816,7 +19816,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.treasury_stock_trading_end_date.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Stock Trading Start Date: Start date of buying treasury stock.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.treasury_stock_trading_start_date = {}
@@ -19841,7 +19841,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.treasury_stock_trading_start_date.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Code For An Issue Of Which Base Price Is Settled With A Todays Single Price: When a company
 -- implements a right/bonus issue or an issue is suspended in the long-term, such issue will use an
 -- opening price as a base price instead of closing price. Y/N refers to yes/no to this dec.
@@ -19871,7 +19871,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.type_code_for_an_issue_of_which_ba
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Composition Ratio 1: Underlying Asset Composition Ratio 1.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio_1 = {}
@@ -19918,7 +19918,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Composition Ratio 2: Underlying Asset Composition Ratio 2.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio_2 = {}
@@ -19965,7 +19965,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Composition Ratio 3: Underlying Asset Composition Ratio 3.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio_3 = {}
@@ -20012,7 +20012,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Composition Ratio 4: Underlying Asset Composition Ratio 4.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio_4 = {}
@@ -20059,7 +20059,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Composition Ratio 5: Underlying Asset Composition Ratio 5.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio_5 = {}
@@ -20106,7 +20106,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_composition_ratio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Type Code 1: Underlying Asset Type Code 1.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_1 = {}
@@ -20131,7 +20131,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_1.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Type Code 2: Underlying Asset Type Code 2.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_2 = {}
@@ -20156,7 +20156,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_2.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Type Code 3: Underlying Asset Type Code 3.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_3 = {}
@@ -20181,7 +20181,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_3.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Type Code 4: Underlying Asset Type Code 4.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_4 = {}
@@ -20206,7 +20206,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_4.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Type Code 5: Underlying Asset Type Code 5.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_5 = {}
@@ -20231,7 +20231,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_asset_type_code_5.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying ISIN Code: ISIN Code.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_isin_code = {}
@@ -20256,7 +20256,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_isin_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Today's High: The highest price at which an issue traded during the course of the
 -- trading day. Also, the record high of a year refers to the highest price of a year.
 
@@ -20304,7 +20304,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_todays_high.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Today's Low: The lowest price or index at which an issue traded during the course of a
 -- day, week, month or year.
 
@@ -20352,7 +20352,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.underlying_todays_low.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unfaithful Disclosure: Y/N to Unfaithful Disclosure.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.unfaithful_disclosure = {}
@@ -20380,7 +20380,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.unfaithful_disclosure.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Volume In Main Board: Unit of Volume in Main Board.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.unit_of_volume_in_main_board = {}
@@ -20420,7 +20420,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.unit_of_volume_in_main_board.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Of Base Price: Upper Price of Base Price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.upper_limit_of_base_price = {}
@@ -20460,7 +20460,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.upper_limit_of_base_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Of Bid Ask Spread: Upper limit of bid-ask spread. A trade can be made within a fixed
 -- upper limit of bid-ask spread.
 
@@ -20508,7 +20508,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.upper_limit_of_bid_ask_spread.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Price: A price adding up the price limit to the base price
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.upper_limit_price = {}
@@ -20548,7 +20548,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.upper_limit_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Quantity: Upper Limit Quantity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.upper_limit_quantity = {}
@@ -20595,7 +20595,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.upper_limit_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uptick Rule Applied Covered Short Selling Trading Value: Uptick Rule Applied Covered Short
 -- Selling Trading Value.
 
@@ -20643,7 +20643,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.uptick_rule_applied_covered_short_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uptick Rule Applied Covered Short Selling Trading Volume: Uptick Rule Applied Covered Short
 -- Selling Trading Volume.
 
@@ -20684,7 +20684,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.uptick_rule_applied_covered_short_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uptick Rule Unapplied Covered Short Selling Trading Value: Uptick Rule Unapplied Covered Short
 -- Selling Trading Value.
 
@@ -20732,7 +20732,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.uptick_rule_unapplied_covered_shor
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uptick Rule Unapplied Covered Short Selling Trading Volume: Uptick Rule Unapplied Covered Short
 -- Selling Trading Volume.
 
@@ -20773,7 +20773,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.uptick_rule_unapplied_covered_shor
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vi Status Code: A code to show triggering or removal of VI 1: VI triggered 2: VI removed.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.vi_status_code = {}
@@ -20801,7 +20801,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.vi_status_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vi Triggering Price: A price to tigger VI.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.vi_triggering_price = {}
@@ -20841,7 +20841,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.vi_triggering_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vi Type Code: A code to distinguish static VI or dynamic VI 1: Static VI 2: Dynamic VI 3:
 -- Static/Dynamic VI.
 
@@ -20870,7 +20870,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.vi_type_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Call Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
 -- the call re-investment index value (16 ASCII digits with 6 implied decimal places).
 
@@ -20918,7 +20918,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.weight_of_call_re_investment_index
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Clean Index Value For Integrity Index Weight: Integrity-index weight for the clean
 -- index value (16 ASCII digits with 6 implied decimal places).
 
@@ -20966,7 +20966,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.weight_of_clean_index_value_for_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Sum Index Value For Integrity Index Weight: Integrity-index weight for the sum index
 -- value (16 ASCII digits with 6 implied decimal places).
 
@@ -21014,7 +21014,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.weight_of_sum_index_value_for_inte
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Zero Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
 -- the zero re-investment index value (16 ASCII digits with 6 implied decimal places).
 
@@ -21062,7 +21062,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.weight_of_zero_re_investment_index
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Accumulated Trading Amount: Yesterday's Accumulated Trading Amount.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.yesterdays_accumulated_trading_amount = {}
@@ -21102,7 +21102,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.yesterdays_accumulated_trading_amo
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Accumulated Trading Value: Yesterday's Accumulated Trading Value.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.yesterdays_accumulated_trading_value = {}
@@ -21149,7 +21149,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.yesterdays_accumulated_trading_val
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Closing Price: Yesterday's Closing Price.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.yesterdays_closing_price = {}
@@ -21189,7 +21189,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.yesterdays_closing_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Closing Price Type Code: 1: Regular closing price 2: Quotation 3: No Trades 4:
 -- Quotation of an Issue of which base price is settled with a today's single price.
 
@@ -21218,7 +21218,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.yesterdays_closing_price_type_code
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield To Maturity: Yield to Maturity.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.yield_to_maturity = {}
@@ -21265,7 +21265,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.yield_to_maturity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re Investment Index Weight: Weighted zero re-investment index value (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -21313,7 +21313,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.zero_re_investment_index_weight.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re-Investment Index Krx: Zero re-investment index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -21361,7 +21361,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.zero_reinvestment_index_krx.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re-Investment Index Ktb: Zero re-investment index (11 ASCII digits with 4 implied decimal
 -- places).
 
@@ -21414,7 +21414,7 @@ end
 -- Dissect Koscom MdcsRealtime SecuritiesB Exture 2.020
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bonds Type Code Message: Retail Bonds Type Code reference (IFMSBTD0018) — Bonds A BND
 -- variant.
 
@@ -21477,7 +21477,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.retail_bonds_type_code_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Availability Per Term Message: REPO Trade Availability per Term.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_availability_per_term_message = {}
@@ -21571,7 +21571,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_trade_availability_per_term_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Classification Data Message: REPO Classification Data.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_classification_data_message = {}
@@ -21629,7 +21629,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_classification_data_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regular Bonds Installment Repayment Date Message: Regular Bonds installment repayment date.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.regular_bonds_installment_repayment_date_message = {}
@@ -21683,7 +21683,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.regular_bonds_installment_repaymen
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Bonds Reference Message: Corporate Bonds related to Securities and Baby Bonds Issue
 -- reference data.
 
@@ -21826,7 +21826,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.corporate_bonds_reference_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Event Message: Issue Event. Per-issue lifecycle event log.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.issue_event_message = {}
@@ -21892,7 +21892,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.issue_event_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Batch Data Message: REPO Batch Data. Per-issue reference data dumped at start-of-day for
 -- REPO instruments.
 
@@ -21967,7 +21967,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.repo_batch_data_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bonds Batch Data Message: Bonds Batch Data. Per-issue reference data dumped at start-of-day for
 -- General Bonds, KTB, and Baby Bonds.
 
@@ -22166,7 +22166,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bonds_batch_data_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Snapshot Mm Lp Excluded Konex Message: Equities Snapshot (MM/LP Quotes Excluded)
 -- (IFMSRPD0021) — Securities B KONEX. 10-level depth of book snapshot excluding
 -- market-maker/liquidity-provider quotes.
@@ -22466,7 +22466,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_snapshot_mm_lp_excluded
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities One Sided Auction Message: One-Sided Auction (IFMSBTD0015) — Securities B KONEX.
 -- Auction application quantity, minimum trading volume/price.
 
@@ -22537,7 +22537,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_one_sided_auction_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities A Blox Trade Quotes Message: A-Blox trade Quotes (IFMSRPD0066) — Securities A KOSPI
 -- variant.
 
@@ -22604,7 +22604,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_a_blox_trade_quotes_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Closing Price Trade Remaining Quantity On Quotes Message: Equities Closing Price Trade
 -- — Remaining Quantity on Quotes (IFMSRPD0063) — Securities A KOSPI variant.
 
@@ -22679,7 +22679,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_closing_price_trade_rem
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Current Movement Message: Current Movement (IFMSSTD0007) — Securities A KOSPI variant.
 -- Aggregate counts of issues by movement/trading state.
 
@@ -22766,7 +22766,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_current_movement_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Top Five Traders Activities Message: Top Five Traders' Activities for KOSPI
 -- (Securities A). Top Five Traders' Activities (IFMSSTD0006). Ask/bid member number, traded volume
 -- and value for the top five member firms per issue.
@@ -22938,7 +22938,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_top_five_traders_activi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Program Trading Information Of Total Aggregated Message: Program Trading Information
 -- of Total Aggregated Information (IFMSSTD0010). Market-wide arbitrage / non-arbitrage remaining
 -- and traded quantities, plus ask/bid trust and principal trading volumes and values.
@@ -23078,7 +23078,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_program_trading_informa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Program Trading Information Per Issue Aggregated Message: Program Trading Information
 -- per Issue Aggregated Information (IFMSSTD0009). Per-issue arbitrage / non-arbitrage remaining and
 -- traded quantities, plus ask/bid trust and principal trading volumes and values.
@@ -23226,7 +23226,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_program_trading_informa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Program Trading Activity Per Investor Message: Program Trading Activity per Investor
 -- (IFMSSTD0008). Aggregated arbitrage / non-arbitrage bid/ask volumes and values per investor
 -- category.
@@ -23310,7 +23310,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_program_trading_activit
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Knock Out Underlying Message: High/Low Price of Underlying Asset for Knock-out ELW.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_knock_out_underlying_message = {}
@@ -23400,7 +23400,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_knock_out_underlying_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Knock Out Elw Message: Knock-out ELW reference.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_knock_out_elw_message = {}
@@ -23462,7 +23462,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_knock_out_elw_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Etp Constituents Message: ETP Constituents reference (IFMSBTD0013) — Securities C STK
 -- variant.
 
@@ -23553,7 +23553,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_etp_constituents_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Etn Early Redemption Message: ETN Early Redemption Criteria reference.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_etn_early_redemption_message = {}
@@ -23631,7 +23631,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_etn_early_redemption_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Etn Batch Data Message: ETN Batch Data. Per-issue reference data for Exchange Traded
 -- Notes.
 
@@ -23742,7 +23742,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_etn_batch_data_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Elw Batch Data Message: ELW Batch Data. Per-issue reference data for Equity Linked
 -- Warrants.
 
@@ -23941,7 +23941,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_elw_batch_data_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Buy In Volume Message: Buy-in Volume reference.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_buy_in_volume_message = {}
@@ -24007,7 +24007,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_buy_in_volume_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Treasury Stocks Traded Message: Treasury Stocks Traded Information. Real-time
 -- treasury-stock trade dissemination per issue.
 
@@ -24078,7 +24078,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_treasury_stocks_traded_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Short Selling Message: Short Selling activity per issue.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_short_selling_message = {}
@@ -24148,7 +24148,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_short_selling_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Investor Activities Per Commodities Message: Investor Activities per Commodities.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_investor_activities_per_commodities_message = {}
@@ -24214,7 +24214,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_investor_activities_per
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Investor Activities Per Issue Eod Message: Investor Activities per Issue EOD.
 -- Aggregated bid/ask volumes and values per investor category and ISIN at end-of-day.
 
@@ -24285,7 +24285,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_investor_activities_per
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Investor Activities Per Industry Message: Investor Activities per Industry. Aggregated
 -- bid/ask volumes and values per investor category and industry.
 
@@ -24368,7 +24368,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_investor_activities_per
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Dividend Yield Per Industry Message: Dividend Yield per Industry reference
 -- (IFMSBTD0003) — KOSPI variant.
 
@@ -24431,7 +24431,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_dividend_yield_per_indu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Equity Index Indicator Message: Equity Index Indicator. Real-time index value
 -- indicators for equity-derivatives underlying.
 
@@ -24618,7 +24618,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_equity_index_indicator_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Treasury Stocks Batch Message: Treasury Stocks Batch reference data.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_treasury_stocks_batch_message = {}
@@ -24716,7 +24716,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_treasury_stocks_batch_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Member Information Message: Member firm information reference data (IFMSBTD0012) —
 -- Securities C STK variant.
 
@@ -24783,7 +24783,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_member_information_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Mm Lp Information Message: MM/LP Information. Market maker and liquidity provider
 -- assignments per issue.
 
@@ -24894,7 +24894,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_mm_lp_information_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Closing Date Message: Closing Date reference. Per-issue closing date assignments.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_closing_date_message = {}
@@ -24948,7 +24948,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_closing_date_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Equities Batch Data Message: Equities Batch Data. Comprehensive per-issue reference
 -- data dumped at start-of-day for KOSPI/KOSDAQ/KONEX equities.
 
@@ -25419,7 +25419,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_equities_batch_data_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Group Order Acceptance Halt Message: Group Order Acceptance Halt/Release. Matching
 -- engine group-order halt and release events.
 
@@ -25486,7 +25486,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_group_order_acceptance_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Equities Changes Of Batch Data Message: Equities Changes of Batch data. Mid-day
 -- updates to issue-level batch reference fields.
 
@@ -25597,7 +25597,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_equities_changes_of_bat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Member Firm Sanctions Message: Securities Member Firm Imposing/Lifting of Sanctions.
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_member_firm_sanctions_message = {}
@@ -25663,7 +25663,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_member_firm_sanctions_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Quantity Allocation Message: Quantity Allocation. Reports the quantity allocated to
 -- each price level at a single price trade match.
 
@@ -25734,7 +25734,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_quantity_allocation_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Triggering Vi Message: Triggering/Removing VI (Volatility Interruption). Per-issue VI
 -- trigger or release event.
 
@@ -25829,7 +25829,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_triggering_vi_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Random End Message: Random End. Reports random extension of the call auction window
 -- when conditional random-end is triggered.
 
@@ -25892,7 +25892,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_random_end_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Market Operation Schedule Message: Securities Market Operation Schedule. Session-level
 -- schedule and configuration changes.
 
@@ -25995,7 +25995,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_market_operation_schedu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Issue Closing Message: Securities Issue Closing. Per-issue closing event for
 -- KOSPI/KOSDAQ/KONEX.
 
@@ -26094,7 +26094,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_issue_closing_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Determination Of Base Price Message: Determination of Base Price. Per-issue base price
 -- assignment events.
 
@@ -26165,7 +26165,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_determination_of_base_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Market Operation Ts Message: Securities Market Operation TS. Per-issue session-state
 -- events (halts, resumes, expirations) for KOSPI/KOSDAQ/KONEX.
 
@@ -26248,7 +26248,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_market_operation_ts_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Negotiated Trade Message: Securities Negotiated Trade Data. Off-book negotiated trades
 -- for KOSPI/KOSDAQ/KONEX equities.
 
@@ -26311,7 +26311,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_negotiated_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Order Filled Message: Securities Order Filled. Real-time trade prints with running
 -- totals for KOSPI/KOSDAQ/KONEX equities.
 
@@ -26430,7 +26430,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_order_filled_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Snapshot Mm Lp Included Message: Equities Snapshot (MM/LP Quotes Included). Periodic
 -- full state snapshot including MM/LP quotes for Securities C.
 
@@ -26817,7 +26817,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_snapshot_mm_lp_included
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Snapshot Mm Lp Excluded Message: Equities Snapshot (MM/LP Quotes Excluded). Periodic
 -- full state snapshot for KOSPI/KOSDAQ/KONEX equities.
 
@@ -27116,7 +27116,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_snapshot_mm_lp_excluded
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Quote Mm Lp Included Message: Securities Quote (MM/LP Quotes Included). Multi-level
 -- bid/ask quotes including market maker and liquidity provider quotes.
 
@@ -27451,7 +27451,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_quote_mm_lp_included_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Quote Mm Lp Excluded Message: Securities Quote (MM/LP Quotes Excluded). Multi-level
 -- bid/ask quotes and remaining quantities for KOSPI/KOSDAQ/KONEX equities.
 
@@ -27706,7 +27706,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.securities_quote_mm_lp_excluded_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Index Krx Message: KRX Aggregate Bond Index (AA- or higher) end-of-day index data. Reports
 -- clean-price, total-earnings, market-price, and re-investment indices, their weighted variants,
 -- integrity-index weights, average duration, convexity, yield, coupon, remaining maturity, spread,
@@ -27883,7 +27883,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_index_krx_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Ktb Index Term Structure Message: Bond KTB Index TermStructure. One record per ISIN
 -- constituent of a KTB Index showing its basis price, clean price, YTM, and the Index Constituent
 -- flag.
@@ -27959,7 +27959,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_ktb_index_term_structure_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Ktb Index Message: Bond KTB Index intraday calculation. Reports total profit, clean price,
 -- market price, call and zero re-investment indices, futures basis price, duration, convexity, and
 -- YTM for one KTB-based Bond Index ID.
@@ -28055,7 +28055,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_ktb_index_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Prime Index Message: Bond Prime Index intraday calculation. Reports clean and total-earnings
 -- index values plus their weighted variants and average duration / convexity / yield for one Group
 -- Code and Maturity Code pair.
@@ -28155,7 +28155,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.bond_prime_index_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Index Message: Global Index real-time message. Reports the current value of a foreign
 -- index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native
 -- currency.
@@ -28239,7 +28239,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.global_index_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Estimated Index Message: Krx Estimated Index real-time message. Reports the estimated index
 -- value during the pre-opening simultaneous-trading window or during regular session estimation.
 -- Identical field layout to the Krx Index Message.
@@ -28323,7 +28323,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_estimated_index_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Index Message: Krx Index real-time message. Reports current index value, change against
 -- previous day, accumulated trading volume, and accumulated trading value for one index. The Index
 -- ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity
@@ -28408,7 +28408,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.krx_index_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Polling Data Message: Polling data transmitted at one-minute intervals on every market data feed.
 -- Carries Current Time as a heartbeat.
 
@@ -28455,7 +28455,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.polling_data_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.payload = {}
@@ -28769,7 +28769,7 @@ koscom_mdcsrealtime_securitiesb_exture_v2_020.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Koscom MDCS Exture Udp Packet
 
 koscom_mdcsrealtime_securitiesb_exture_v2_020.packet = {}

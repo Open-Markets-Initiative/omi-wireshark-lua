@@ -306,7 +306,7 @@ end
 -- Cboe CedxDerivatives MulticastDepthOfBook Pitch 1.11 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Indicator: MMT Level 3.9
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator = {}
@@ -334,7 +334,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Trade: MMT Level 3.9
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade = {}
@@ -367,7 +367,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Offset: Nanosecond offset from last timestamp
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset = {}
@@ -395,7 +395,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Day specific identifier assigned to this auction
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id = {}
@@ -423,7 +423,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Uncollared VMIM price
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price = {}
@@ -457,7 +457,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Opening Type
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type = {}
@@ -485,7 +485,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: O = Regular Opening
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type = {}
@@ -519,7 +519,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Reference Price Indicator: MMT Levels 3.5
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator = {}
@@ -553,7 +553,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Volume: Total number of block contracts traded
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume = {}
@@ -581,7 +581,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Contracts: Cumulative buy contracts at the Reference Price and above
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts = {}
@@ -609,7 +609,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put: Call/Put
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put = {}
@@ -642,7 +642,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Contracts Long: Number of contracts cancelled
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long = {}
@@ -670,7 +670,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Contracts Short: Number of contracts cancelled
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short = {}
@@ -698,7 +698,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe Trade Flags
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags = {}
@@ -733,7 +733,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Price: For futures represents a calculated price based upon VWAP, last traded or mid-point
 -- price. For options represents a price provided by an external vendor
 
@@ -768,7 +768,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Id
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_id = {}
@@ -793,7 +793,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_id.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Bid Price: Bid Price of the prevailing Composite Market
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price = {}
@@ -827,7 +827,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Offer Price: Offer Price of the prevailing Composite Market
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price = {}
@@ -861,7 +861,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_pri
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Contract size of Instrument
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size = {}
@@ -889,7 +889,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts Extended: Number of contracts executed
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended = {}
@@ -917,7 +917,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts Long: Number of contracts associated with this order after this modify
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long = {}
@@ -945,7 +945,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts Short: Number of contracts associated with this order after this modify
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short = {}
@@ -973,7 +973,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crossing Trade: MMT Level 3.3
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade = {}
@@ -1006,7 +1006,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Traded currency.
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.currency = {}
@@ -1031,7 +1031,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.currency.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator = {}
@@ -1064,7 +1064,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Or Enrichment Type: MMT Level 4.2
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type = {}
@@ -1107,7 +1107,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_typ
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duplicative Indicator: MMT Level 5
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator = {}
@@ -1140,7 +1140,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ecrp Volume: Unused in CEDX
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume = {}
@@ -1168,7 +1168,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Cum Dividend: MMT Level 3.6
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend = {}
@@ -1201,7 +1201,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares/contracts executed
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity = {}
@@ -1229,7 +1229,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the Trade Break message
 
@@ -1258,7 +1258,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Venue: Always CEDX.
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_venue = {}
@@ -1283,7 +1283,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_venue.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration Date of Instrument
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date = {}
@@ -1314,7 +1314,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest trade price or best bid for the day.
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price = {}
@@ -1348,7 +1348,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Equal to Reference Price
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price = {}
@@ -1382,7 +1382,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Fast: LPP obligations
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast = {}
@@ -1415,7 +1415,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue: S = Initial Settlement R = Re-issued Settlement
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue = {}
@@ -1448,7 +1448,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Count: The number of legs in the complex instrument
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count = {}
@@ -1476,7 +1476,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio = {}
@@ -1504,7 +1504,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Option, Future or Equity Symbol of leg
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_symbol = {}
@@ -1529,7 +1529,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -1558,7 +1558,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing State
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state = {}
@@ -1592,7 +1592,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest trade price or best offer for the day.
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price = {}
@@ -1626,7 +1626,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Mechanism: MMT Level level 1
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism = {}
@@ -1664,7 +1664,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count = {}
@@ -1692,7 +1692,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length = {}
@@ -1720,7 +1720,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type = {}
@@ -1845,7 +1845,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Indicator: MMT Level 3.4
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator = {}
@@ -1879,7 +1879,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier: Width Multiplier
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier = {}
@@ -1913,7 +1913,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiated Trade: MMT Levels 3.2
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade = {}
@@ -1952,7 +1952,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Automated Indicator: MMT Level 3.7
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator = {}
@@ -1986,7 +1986,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Unused in CEDX
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest = {}
@@ -2014,7 +2014,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: If Total Volume greater than 0, represents the first trade of the day
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price = {}
@@ -2048,7 +2048,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Condition: O = Would open Q = Need quote to open B = Need more buyers S = Need more
 -- sellers C = Crossed Composite Market
 
@@ -2085,7 +2085,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id = {}
@@ -2113,7 +2113,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Executing Broker (optional) of firm attributed to this quote
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.participant_id = {}
@@ -2138,7 +2138,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.participant_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The limit order price
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price = {}
@@ -2172,7 +2172,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Formation Discovery Process: MMT Level 3.8
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process = {}
@@ -2207,7 +2207,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Increment: Minimum Price Increment
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment = {}
@@ -2241,7 +2241,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level = {}
@@ -2275,7 +2275,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level Count: Number of price levels present in this auction
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count = {}
@@ -2303,7 +2303,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The limit order price
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short = {}
@@ -2337,7 +2337,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code Long: Cboe Symbol for underlying Product
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_long = {}
@@ -2362,7 +2362,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_long.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code Short: Product
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_short = {}
@@ -2387,7 +2387,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.product_code_short.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Mode Deferral Reason: MMT Level 4.1
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason = {}
@@ -2425,7 +2425,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Instrument quantity added to the complex book (may be less than the number entered).
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity = {}
@@ -2453,7 +2453,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Instrument quantity being added to the complex book (may be less than the number
 -- entered).
 
@@ -2482,7 +2482,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Collared VMIM price
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price = {}
@@ -2516,7 +2516,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares/contracts remaining after the execution
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity = {}
@@ -2544,7 +2544,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3 = {}
@@ -2572,7 +2572,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Contracts: Cumulative sell contracts at the Reference Price and below
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts = {}
@@ -2600,7 +2600,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence = {}
@@ -2628,7 +2628,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price = {}
@@ -2662,7 +2662,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side = {}
@@ -2690,7 +2690,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Order Side
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator = {}
@@ -2723,7 +2723,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Dividend: MMT Level 3.6
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend = {}
@@ -2751,7 +2751,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Trading Status
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status = {}
@@ -2788,7 +2788,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price of Instrument
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price = {}
@@ -2822,7 +2822,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol = {}
@@ -2847,7 +2847,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Symbol
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_long = {}
@@ -2872,7 +2872,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_long.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Symbol
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_short = {}
@@ -2897,7 +2897,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.symbol_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds from midnight Eastern Time
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time = {}
@@ -2935,7 +2935,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset = {}
@@ -2963,7 +2963,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total number of contracts traded
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume = {}
@@ -2991,7 +2991,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Trade Date for the settlement
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date = {}
@@ -3022,7 +3022,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Cboe generated identifier of this trade. This identifier is guaranteed to be unique for
 -- at least 7 calendar days.
 
@@ -3051,7 +3051,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Timestamp: Date/Time on which the trade occurred, encoded as the number of nanoseconds
 -- since the January 1st 1970 UTC (also known as the Unix epoch).
 
@@ -3080,7 +3080,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_timestamp.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mode: MMT Level level 2
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode = {}
@@ -3122,7 +3122,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category: MMT Levels 3.1
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category = {}
@@ -3158,7 +3158,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit = {}
@@ -3186,7 +3186,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Total volume of responses at this Price Level
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume = {}
@@ -3214,7 +3214,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Type: R = Regular
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type = {}
@@ -3246,7 +3246,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Time
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_time = {}
@@ -3315,7 +3315,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_time.dissect =
   return cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.timestamp = {}
@@ -3389,7 +3389,7 @@ end
 -- Dissect Cboe CedxDerivatives MulticastDepthOfBook Pitch 1.11
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Summary Flags
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags = {}
@@ -3457,7 +3457,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Summary Message: The End of Day Summary is sent out right after trading ends for a
 -- symbol and contains a summary of trading activity for that symbol for the day
 
@@ -3544,7 +3544,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_day_summary_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Message: Settlement messages are normally sent once per day per instrument after
 -- settlement prices have been calculated for all applicable instruments on a given business date
 
@@ -3603,7 +3603,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution is broken
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_break_message = {}
@@ -3649,7 +3649,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_break_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Group: Leg
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_group = {}
@@ -3701,7 +3701,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_group.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Definition Message: A Complex Instrument Definition message represents a
 -- complex instrument that is available to place orders
 
@@ -3773,7 +3773,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.complex_instrument_definit
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Instrument Definition Message: Options Instrument Definition
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.options_instrument_definition_message = {}
@@ -3847,7 +3847,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.options_instrument_definit
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Instrument Definition Message: Futures Instrument Definition
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.futures_instrument_definition_message = {}
@@ -3913,7 +3913,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.futures_instrument_definit
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Update Message: The Width Update message is used to communicate the opening quote width
 -- multiplier
 
@@ -3968,7 +3968,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_update_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level Group: Price Level
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_group = {}
@@ -4020,7 +4020,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_group.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Liquidity Message: An Auction Liquidity Message is sent out for all AIM Auctions to give
 -- an indication of the level of response to a given Auction
 
@@ -4087,7 +4087,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_liquidity_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Flags
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_flags = {}
@@ -4141,7 +4141,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_flags.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message: Auction Trade messages are used to disseminate executions resulting from
 -- an options auction
 
@@ -4204,7 +4204,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_trade_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Cancel Message: Auction Cancel messages are used to disseminate the cancellation of an
 -- earlier Auction Notification message as a result of a user cancellation of the original order, a
 -- user modification request to change the price or increase the original order quantity, or a
@@ -4253,7 +4253,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_cancel_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: Auction Notification messages are used to disseminate order details
 -- of an auction
 
@@ -4332,7 +4332,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_notification_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Auction Update Message: Opening Auction Update messages are used to disseminate price and
 -- size information during the Opening and Re-Opening (halt) auctions
 
@@ -4415,7 +4415,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_auction_update_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
 -- auction in a Cboe auction eligible security
 
@@ -4474,7 +4474,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_summary_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fast Status Message: The Fast Status Message is used to indicate that Cboe Europe now consider
 -- the given product to be in a Fast Market
 
@@ -4525,7 +4525,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fast_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a complex instrument.
 
@@ -4584,7 +4584,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_status_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction End Message: The Transaction End message indicates that a transaction indicated by a
 -- previous Transaction Begin message has completed
 
@@ -4627,7 +4627,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_end_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Begin Message: The Transaction Begin message indicates any subsequent messages, up to
 -- the accompanying Transaction End message, are all part of the same transaction block
 
@@ -4670,7 +4670,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_begin_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The End of Session message is sent for each unit when the unit shuts down
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_session = {}
@@ -4712,7 +4712,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.end_of_session.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Trade Flags
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.extended_trade_flags = {}
@@ -4806,7 +4806,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.extended_trade_flags.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Extended Message: The Trade message provides information about executions of complex order
 -- auctions on the Cboe complex book.
 
@@ -4885,7 +4885,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_extended_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_flags = {}
@@ -4943,7 +4943,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_flags.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Short Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers.
 
@@ -5014,7 +5014,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_short_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Long Message: The Trade message provides information about executions of complex order
 -- auctions on the Cboe complex book.
 
@@ -5085,7 +5085,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_long_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: The Delete Order message is sent whenever an open order is completely
 -- canceled. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -5132,7 +5132,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.delete_order_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -5187,7 +5187,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_short_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Long Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -5242,7 +5242,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modify_order_long_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Short Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced
 
@@ -5293,7 +5293,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Long Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced.
 
@@ -5344,7 +5344,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed At Price Size Message: Order Executed at Price/Size messages are sent when a
 -- visible order on the Cboe book is executed in whole or in part at a different price than the
 -- limit price on the original Add Order message or the limit order price in the latest Modify Order
@@ -5413,7 +5413,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_at_price_si
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed messages are sent when a visible order on the Cboe book is
 -- executed in whole or in part
 
@@ -5472,7 +5472,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_executed_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book.
 
@@ -5535,7 +5535,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_short_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book
 
@@ -5598,7 +5598,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.add_order_long_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
 -- Cboe book in the unit specified in the Sequenced Unit Header
 
@@ -5641,7 +5641,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit_clear_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
 -- given clock second
 
@@ -5691,7 +5691,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.payload = {}
@@ -5830,7 +5830,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_header = {}
@@ -5876,7 +5876,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message = {}
@@ -5946,7 +5946,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.heartbeat = {}
@@ -5965,7 +5965,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.messages = {}
@@ -5993,7 +5993,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.messages.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_header = {}
@@ -6050,7 +6050,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.packet = {}

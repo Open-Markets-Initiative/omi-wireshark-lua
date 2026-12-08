@@ -222,7 +222,7 @@ end
 -- Iex IexOptions MarketData Sbe 1.03 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Sequence Number
 
 iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number = {}
@@ -250,7 +250,7 @@ iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Size
 
 iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size = {}
@@ -278,7 +278,7 @@ iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price
 
 iex_iexoptions_marketdata_sbe_v1_03.ask_price = {}
@@ -312,7 +312,7 @@ iex_iexoptions_marketdata_sbe_v1_03.ask_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size
 
 iex_iexoptions_marketdata_sbe_v1_03.ask_size = {}
@@ -340,7 +340,7 @@ iex_iexoptions_marketdata_sbe_v1_03.ask_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Type
 
 iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type = {}
@@ -373,7 +373,7 @@ iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Sequence
 
 iex_iexoptions_marketdata_sbe_v1_03.begin_sequence = {}
@@ -401,7 +401,7 @@ iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Size
 
 iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size = {}
@@ -429,7 +429,7 @@ iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 iex_iexoptions_marketdata_sbe_v1_03.bid_price = {}
@@ -463,7 +463,7 @@ iex_iexoptions_marketdata_sbe_v1_03.bid_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 iex_iexoptions_marketdata_sbe_v1_03.bid_size = {}
@@ -491,7 +491,7 @@ iex_iexoptions_marketdata_sbe_v1_03.bid_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the message root before repeating groups or variable-length fields
 
 iex_iexoptions_marketdata_sbe_v1_03.block_length = {}
@@ -519,7 +519,7 @@ iex_iexoptions_marketdata_sbe_v1_03.block_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length Short: blockLength
 
 iex_iexoptions_marketdata_sbe_v1_03.block_length_short = {}
@@ -547,7 +547,7 @@ iex_iexoptions_marketdata_sbe_v1_03.block_length_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity
 
 iex_iexoptions_marketdata_sbe_v1_03.capacity = {}
@@ -585,7 +585,7 @@ iex_iexoptions_marketdata_sbe_v1_03.capacity.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id
 
 iex_iexoptions_marketdata_sbe_v1_03.channel_id = {}
@@ -613,7 +613,7 @@ iex_iexoptions_marketdata_sbe_v1_03.channel_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Indicator
 
 iex_iexoptions_marketdata_sbe_v1_03.close_indicator = {}
@@ -646,7 +646,7 @@ iex_iexoptions_marketdata_sbe_v1_03.close_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only Series
 
 iex_iexoptions_marketdata_sbe_v1_03.closing_only_series = {}
@@ -679,7 +679,7 @@ iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts
 
 iex_iexoptions_marketdata_sbe_v1_03.contracts = {}
@@ -707,7 +707,7 @@ iex_iexoptions_marketdata_sbe_v1_03.contracts.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Packet Number
 
 iex_iexoptions_marketdata_sbe_v1_03.current_packet_number = {}
@@ -735,7 +735,7 @@ iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator
 
 iex_iexoptions_marketdata_sbe_v1_03.customer_indicator = {}
@@ -768,7 +768,7 @@ iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence
 
 iex_iexoptions_marketdata_sbe_v1_03.end_sequence = {}
@@ -796,7 +796,7 @@ iex_iexoptions_marketdata_sbe_v1_03.end_sequence.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event End Offset
 
 iex_iexoptions_marketdata_sbe_v1_03.event_end_offset = {}
@@ -824,7 +824,7 @@ iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id
 
 iex_iexoptions_marketdata_sbe_v1_03.event_id = {}
@@ -852,7 +852,7 @@ iex_iexoptions_marketdata_sbe_v1_03.event_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code
 
 iex_iexoptions_marketdata_sbe_v1_03.exchange_code = {}
@@ -890,7 +890,7 @@ iex_iexoptions_marketdata_sbe_v1_03.exchange_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Contracts
 
 iex_iexoptions_marketdata_sbe_v1_03.executed_contracts = {}
@@ -918,7 +918,7 @@ iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed
 
 iex_iexoptions_marketdata_sbe_v1_03.feed = {}
@@ -951,7 +951,7 @@ iex_iexoptions_marketdata_sbe_v1_03.feed.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id
 
 iex_iexoptions_marketdata_sbe_v1_03.instrument_id = {}
@@ -979,7 +979,7 @@ iex_iexoptions_marketdata_sbe_v1_03.instrument_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Event Type
 
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type = {}
@@ -1011,7 +1011,7 @@ iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Id
 
 iex_iexoptions_marketdata_sbe_v1_03.logon_id = {}
@@ -1052,7 +1052,7 @@ iex_iexoptions_marketdata_sbe_v1_03.logon_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 iex_iexoptions_marketdata_sbe_v1_03.maturity_date = {}
@@ -1092,7 +1092,7 @@ iex_iexoptions_marketdata_sbe_v1_03.maturity_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data
 
 iex_iexoptions_marketdata_sbe_v1_03.message_data = {}
@@ -1113,7 +1113,7 @@ iex_iexoptions_marketdata_sbe_v1_03.message_data.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length
 
 iex_iexoptions_marketdata_sbe_v1_03.message_length = {}
@@ -1141,7 +1141,7 @@ iex_iexoptions_marketdata_sbe_v1_03.message_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mod Flag
 
 iex_iexoptions_marketdata_sbe_v1_03.mod_flag = {}
@@ -1174,7 +1174,7 @@ iex_iexoptions_marketdata_sbe_v1_03.mod_flag.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Group
 
 iex_iexoptions_marketdata_sbe_v1_03.mpv_group = {}
@@ -1208,7 +1208,7 @@ iex_iexoptions_marketdata_sbe_v1_03.mpv_group.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 iex_iexoptions_marketdata_sbe_v1_03.num_in_group = {}
@@ -1236,7 +1236,7 @@ iex_iexoptions_marketdata_sbe_v1_03.num_in_group.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 iex_iexoptions_marketdata_sbe_v1_03.option_type = {}
@@ -1269,7 +1269,7 @@ iex_iexoptions_marketdata_sbe_v1_03.option_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 iex_iexoptions_marketdata_sbe_v1_03.order_id = {}
@@ -1297,7 +1297,7 @@ iex_iexoptions_marketdata_sbe_v1_03.order_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Id
 
 iex_iexoptions_marketdata_sbe_v1_03.original_trade_id = {}
@@ -1325,7 +1325,7 @@ iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orp Enablement
 
 iex_iexoptions_marketdata_sbe_v1_03.orp_enablement = {}
@@ -1358,7 +1358,7 @@ iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol
 
 iex_iexoptions_marketdata_sbe_v1_03.osi_symbol = {}
@@ -1399,7 +1399,7 @@ iex_iexoptions_marketdata_sbe_v1_03.osi_symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Total packet length in bytes including this field
 
 iex_iexoptions_marketdata_sbe_v1_03.packet_length = {}
@@ -1427,7 +1427,7 @@ iex_iexoptions_marketdata_sbe_v1_03.packet_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id
 
 iex_iexoptions_marketdata_sbe_v1_03.participant_id = {}
@@ -1468,7 +1468,7 @@ iex_iexoptions_marketdata_sbe_v1_03.participant_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 iex_iexoptions_marketdata_sbe_v1_03.price = {}
@@ -1502,7 +1502,7 @@ iex_iexoptions_marketdata_sbe_v1_03.price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Relief Multiplier
 
 iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier = {}
@@ -1530,7 +1530,7 @@ iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Contracts
 
 iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts = {}
@@ -1558,7 +1558,7 @@ iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id
 
 iex_iexoptions_marketdata_sbe_v1_03.request_id = {}
@@ -1586,7 +1586,7 @@ iex_iexoptions_marketdata_sbe_v1_03.request_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message (10000 market data, 20000 session,
 -- 20001 order entry business)
 
@@ -1619,7 +1619,7 @@ iex_iexoptions_marketdata_sbe_v1_03.schema_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number
 
 iex_iexoptions_marketdata_sbe_v1_03.sequence_number = {}
@@ -1647,7 +1647,7 @@ iex_iexoptions_marketdata_sbe_v1_03.sequence_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 iex_iexoptions_marketdata_sbe_v1_03.side = {}
@@ -1680,7 +1680,7 @@ iex_iexoptions_marketdata_sbe_v1_03.side.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Id
 
 iex_iexoptions_marketdata_sbe_v1_03.snapshot_id = {}
@@ -1708,7 +1708,7 @@ iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Retransmission Status Type: status
 
 iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type = {}
@@ -1752,7 +1752,7 @@ iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Status Type: status
 
 iex_iexoptions_marketdata_sbe_v1_03.status_status_type = {}
@@ -1785,7 +1785,7 @@ iex_iexoptions_marketdata_sbe_v1_03.status_status_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 iex_iexoptions_marketdata_sbe_v1_03.strike_price = {}
@@ -1819,7 +1819,7 @@ iex_iexoptions_marketdata_sbe_v1_03.strike_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 iex_iexoptions_marketdata_sbe_v1_03.template_id = {}
@@ -1878,7 +1878,7 @@ iex_iexoptions_marketdata_sbe_v1_03.template_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time
 
 iex_iexoptions_marketdata_sbe_v1_03.time = {}
@@ -1906,7 +1906,7 @@ iex_iexoptions_marketdata_sbe_v1_03.time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Packet Count
 
 iex_iexoptions_marketdata_sbe_v1_03.total_packet_count = {}
@@ -1934,7 +1934,7 @@ iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition
 
 iex_iexoptions_marketdata_sbe_v1_03.trade_condition = {}
@@ -1972,7 +1972,7 @@ iex_iexoptions_marketdata_sbe_v1_03.trade_condition.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 iex_iexoptions_marketdata_sbe_v1_03.trade_id = {}
@@ -2000,7 +2000,7 @@ iex_iexoptions_marketdata_sbe_v1_03.trade_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Ring
 
 iex_iexoptions_marketdata_sbe_v1_03.trading_ring = {}
@@ -2028,7 +2028,7 @@ iex_iexoptions_marketdata_sbe_v1_03.trading_ring.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 iex_iexoptions_marketdata_sbe_v1_03.trading_status = {}
@@ -2066,7 +2066,7 @@ iex_iexoptions_marketdata_sbe_v1_03.trading_status.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Id
 
 iex_iexoptions_marketdata_sbe_v1_03.underlying_id = {}
@@ -2094,7 +2094,7 @@ iex_iexoptions_marketdata_sbe_v1_03.underlying_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol
 
 iex_iexoptions_marketdata_sbe_v1_03.underlying_symbol = {}
@@ -2135,7 +2135,7 @@ iex_iexoptions_marketdata_sbe_v1_03.underlying_symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 iex_iexoptions_marketdata_sbe_v1_03.version = {}
@@ -2172,7 +2172,7 @@ end
 -- Dissect Iex IexOptions MarketData Sbe 1.03
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Header Message
 
 iex_iexoptions_marketdata_sbe_v1_03.snapshot_header_message = {}
@@ -2226,7 +2226,7 @@ iex_iexoptions_marketdata_sbe_v1_03.snapshot_header_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Response Message
 
 iex_iexoptions_marketdata_sbe_v1_03.retransmission_response_message = {}
@@ -2284,7 +2284,7 @@ iex_iexoptions_marketdata_sbe_v1_03.retransmission_response_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message
 
 iex_iexoptions_marketdata_sbe_v1_03.retransmission_request_message = {}
@@ -2346,7 +2346,7 @@ iex_iexoptions_marketdata_sbe_v1_03.retransmission_request_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Message
 
 iex_iexoptions_marketdata_sbe_v1_03.client_heartbeat_message = {}
@@ -2365,7 +2365,7 @@ iex_iexoptions_marketdata_sbe_v1_03.client_heartbeat_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Message
 
 iex_iexoptions_marketdata_sbe_v1_03.server_heartbeat_message = {}
@@ -2384,7 +2384,7 @@ iex_iexoptions_marketdata_sbe_v1_03.server_heartbeat_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown Message
 
 iex_iexoptions_marketdata_sbe_v1_03.session_shutdown_message = {}
@@ -2430,7 +2430,7 @@ iex_iexoptions_marketdata_sbe_v1_03.session_shutdown_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: message data struct
 
 iex_iexoptions_marketdata_sbe_v1_03.message = {}
@@ -2496,7 +2496,7 @@ iex_iexoptions_marketdata_sbe_v1_03.message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Packet Message Messages Group: messages
 
 iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group = {}
@@ -2549,7 +2549,7 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_group.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message List Group Encoding
 
 iex_iexoptions_marketdata_sbe_v1_03.message_list_group_encoding = {}
@@ -2595,7 +2595,7 @@ iex_iexoptions_marketdata_sbe_v1_03.message_list_group_encoding.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Packet Message Messages Groups: messages Block
 
 iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups = {}
@@ -2655,7 +2655,7 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message_messages_groups.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Packet Message
 
 iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message = {}
@@ -2712,7 +2712,7 @@ iex_iexoptions_marketdata_sbe_v1_03.sequenced_packet_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 iex_iexoptions_marketdata_sbe_v1_03.heartbeat_message = {}
@@ -2758,7 +2758,7 @@ iex_iexoptions_marketdata_sbe_v1_03.heartbeat_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tops Trade Break Message
 
 iex_iexoptions_marketdata_sbe_v1_03.tops_trade_break_message = {}
@@ -2812,7 +2812,7 @@ iex_iexoptions_marketdata_sbe_v1_03.tops_trade_break_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message
 
 iex_iexoptions_marketdata_sbe_v1_03.trade_correction_message = {}
@@ -2878,7 +2878,7 @@ iex_iexoptions_marketdata_sbe_v1_03.trade_correction_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message
 
 iex_iexoptions_marketdata_sbe_v1_03.trade_message = {}
@@ -2940,7 +2940,7 @@ iex_iexoptions_marketdata_sbe_v1_03.trade_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Customer Interest Message
 
 iex_iexoptions_marketdata_sbe_v1_03.quote_update_customer_interest_message = {}
@@ -3014,7 +3014,7 @@ iex_iexoptions_marketdata_sbe_v1_03.quote_update_customer_interest_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update No Customer Interest Message
 
 iex_iexoptions_marketdata_sbe_v1_03.quote_update_no_customer_interest_message = {}
@@ -3080,7 +3080,7 @@ iex_iexoptions_marketdata_sbe_v1_03.quote_update_no_customer_interest_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deep Trade Break Message
 
 iex_iexoptions_marketdata_sbe_v1_03.deep_trade_break_message = {}
@@ -3130,7 +3130,7 @@ iex_iexoptions_marketdata_sbe_v1_03.deep_trade_break_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message
 
 iex_iexoptions_marketdata_sbe_v1_03.order_execution_message = {}
@@ -3200,7 +3200,7 @@ iex_iexoptions_marketdata_sbe_v1_03.order_execution_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message
 
 iex_iexoptions_marketdata_sbe_v1_03.delete_order_message = {}
@@ -3250,7 +3250,7 @@ iex_iexoptions_marketdata_sbe_v1_03.delete_order_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message
 
 iex_iexoptions_marketdata_sbe_v1_03.modify_order_message = {}
@@ -3312,7 +3312,7 @@ iex_iexoptions_marketdata_sbe_v1_03.modify_order_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Customer Message
 
 iex_iexoptions_marketdata_sbe_v1_03.add_order_customer_message = {}
@@ -3378,7 +3378,7 @@ iex_iexoptions_marketdata_sbe_v1_03.add_order_customer_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Non Customer Message
 
 iex_iexoptions_marketdata_sbe_v1_03.add_order_non_customer_message = {}
@@ -3440,7 +3440,7 @@ iex_iexoptions_marketdata_sbe_v1_03.add_order_non_customer_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Event Cancel Message
 
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_cancel_message = {}
@@ -3490,7 +3490,7 @@ iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_cancel_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Event Execution Message
 
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_execution_message = {}
@@ -3552,7 +3552,7 @@ iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_execution_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Event Notification Message
 
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_notification_message = {}
@@ -3630,7 +3630,7 @@ iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_notification_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Auction Width Update Message
 
 iex_iexoptions_marketdata_sbe_v1_03.options_auction_width_update_message = {}
@@ -3680,7 +3680,7 @@ iex_iexoptions_marketdata_sbe_v1_03.options_auction_width_update_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Auction Summary Message
 
 iex_iexoptions_marketdata_sbe_v1_03.options_auction_summary_message = {}
@@ -3738,7 +3738,7 @@ iex_iexoptions_marketdata_sbe_v1_03.options_auction_summary_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message
 
 iex_iexoptions_marketdata_sbe_v1_03.trading_status_message = {}
@@ -3788,7 +3788,7 @@ iex_iexoptions_marketdata_sbe_v1_03.trading_status_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Clear Message
 
 iex_iexoptions_marketdata_sbe_v1_03.instrument_clear_message = {}
@@ -3834,7 +3834,7 @@ iex_iexoptions_marketdata_sbe_v1_03.instrument_clear_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message
 
 iex_iexoptions_marketdata_sbe_v1_03.symbol_mapping_message = {}
@@ -3912,7 +3912,7 @@ iex_iexoptions_marketdata_sbe_v1_03.symbol_mapping_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Ref Data Message
 
 iex_iexoptions_marketdata_sbe_v1_03.underlying_ref_data_message = {}
@@ -3974,7 +3974,7 @@ iex_iexoptions_marketdata_sbe_v1_03.underlying_ref_data_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 iex_iexoptions_marketdata_sbe_v1_03.payload = {}
@@ -4021,7 +4021,7 @@ iex_iexoptions_marketdata_sbe_v1_03.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Iex Options Sbe message header — message identifiers and length of message root
 
 iex_iexoptions_marketdata_sbe_v1_03.message_header = {}
@@ -4075,7 +4075,7 @@ iex_iexoptions_marketdata_sbe_v1_03.message_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message: Iex Options length-framed Sbe Message
 
 iex_iexoptions_marketdata_sbe_v1_03.sbe_message = {}
@@ -4138,7 +4138,7 @@ iex_iexoptions_marketdata_sbe_v1_03.sbe_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Iex Options Market Data Udp Packet
 
 iex_iexoptions_marketdata_sbe_v1_03.packet = {}

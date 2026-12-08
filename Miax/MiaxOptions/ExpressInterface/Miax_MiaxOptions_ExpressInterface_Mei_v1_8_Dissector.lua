@@ -279,7 +279,7 @@ end
 -- Miax MiaxOptions ExpressInterface Mei 1.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action
 
 miax_miaxoptions_expressinterface_mei_v1_8.action = {}
@@ -312,7 +312,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.action.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active On Miax: Indicates if this symbol is tradable on MIAX in the current session
 
 miax_miaxoptions_expressinterface_mei_v1_8.active_on_miax = {}
@@ -345,7 +345,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.active_on_miax.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowable Engagement Percentage: Percentage of quote size at which the Market Maker wants MIAX to
 -- trigger ARM protection for this underlying. Please refer to the rules for details of ARM. Minimum
 -- value is 100 (100%). Maximum is 65,535 (65,535%).
@@ -375,7 +375,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.allowable_engagement_percentage.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_miaxoptions_expressinterface_mei_v1_8.application_protocol = {}
@@ -400,7 +400,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.application_protocol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Counting Period: Counting Period in milliseconds in which the number of unique ARM triggers
 -- cannot exceed the configured ARM Threshold Count specified for ARM2 protection.
 
@@ -429,7 +429,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_2_counting_period.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Settings Update Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.arm_settings_update_status = {}
@@ -488,7 +488,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_settings_update_status.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Threshold Count: Number of unique ARM triggers for the Counting Period that will trigger ARM2
 -- Firm Level protection.
 
@@ -517,7 +517,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_threshold_count.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Index: Bulk Quote Index assigned by MIAX to each quote in bulk quote (quote position
 -- in the bulk quote); 0 if status is not for a bulk quote
 
@@ -546,7 +546,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.bulk_quote_index.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.bulk_quote_status = {}
@@ -584,7 +584,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.bulk_quote_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type
 
 miax_miaxoptions_expressinterface_mei_v1_8.call_or_put = {}
@@ -617,7 +617,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.call_or_put.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason
 
 miax_miaxoptions_expressinterface_mei_v1_8.cancel_reason = {}
@@ -651,7 +651,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.cancel_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Id: Unique message ID assigned by the firm
 
 miax_miaxoptions_expressinterface_mei_v1_8.client_message_id = {}
@@ -679,7 +679,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.client_message_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
 
 miax_miaxoptions_expressinterface_mei_v1_8.closing_time = {}
@@ -704,7 +704,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.closing_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: ID issued by MIAX during initial setup
 
 miax_miaxoptions_expressinterface_mei_v1_8.computer_id = {}
@@ -729,7 +729,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.computer_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counting Period: Duration (in number of milliseconds) in which Engagement percentage is
 -- calculated in order to determine if the MPID should be put on ARM protection for this underlying.
 -- Allowable Range: 100 to 15,000 milliseconds Must be a multiple of 100 milliseconds.
@@ -759,7 +759,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.counting_period.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- E Quote Action
 
 miax_miaxoptions_expressinterface_mei_v1_8.e_quote_action = {}
@@ -793,7 +793,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.e_quote_action.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- E Quote Id: MIAX assigned ID for eQuote if accepted; Zero if eQuote was rejected. Replaced eQuote
 -- will have the same eQuote ID as original.
 
@@ -822,7 +822,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.e_quote_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- E Quote Request Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.e_quote_request_status = {}
@@ -914,7 +914,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.e_quote_request_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- E Quote Type: Type of eQuote
 
 miax_miaxoptions_expressinterface_mei_v1_8.e_quote_type = {}
@@ -950,7 +950,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.e_quote_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_miaxoptions_expressinterface_mei_v1_8.end_sequence_number = {}
@@ -978,7 +978,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.end_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Engine Sequence Number: MIAX Engine sequence number of this cancel
 
 miax_miaxoptions_expressinterface_mei_v1_8.engine_sequence_number = {}
@@ -1006,7 +1006,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.engine_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id: When eQuote Type = “O”: - Event ID must be zero. Otherwise, eQuote will be rejected.
 -- When eQuote Type = “A”: - For Opening event, Event ID must be zero. Otherwise, eQuote will be
 -- rejected. - For other Auction/Timer events, Event ID must match the Event ID of the event in
@@ -1039,7 +1039,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.event_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason
 
 miax_miaxoptions_expressinterface_mei_v1_8.event_reason = {}
@@ -1072,7 +1072,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.event_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: MIAX execution ID
 
 miax_miaxoptions_expressinterface_mei_v1_8.execution_id = {}
@@ -1100,7 +1100,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.execution_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time: Expected time of start of the event as specified below: When trading
 -- status=”H”, this will be 0 (zero). When trading status =”C”, this will be the time at which
 -- Closing rotation will start for this Product When trading status = “R”, this will be the time at
@@ -1162,7 +1162,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.expected_event_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_miaxoptions_expressinterface_mei_v1_8.expiration_date = {}
@@ -1191,7 +1191,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.expiration_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Reason: Reason
 
 miax_miaxoptions_expressinterface_mei_v1_8.goodbye_reason = {}
@@ -1225,7 +1225,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.goodbye_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_miaxoptions_expressinterface_mei_v1_8.highest_sequence_number = {}
@@ -1253,7 +1253,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.highest_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Invalid Quote Count: Number of quotes that were rejected (quotes with status other than “ “)
 
 miax_miaxoptions_expressinterface_mei_v1_8.invalid_quote_count = {}
@@ -1281,7 +1281,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.invalid_quote_count.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Price of this execution
 
 miax_miaxoptions_expressinterface_mei_v1_8.last_price = {}
@@ -1315,7 +1315,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.last_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Size: Number of contracts executed (not cumulative)
 
 miax_miaxoptions_expressinterface_mei_v1_8.last_size = {}
@@ -1343,7 +1343,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.last_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Type
 
 miax_miaxoptions_expressinterface_mei_v1_8.liquidity_type = {}
@@ -1376,7 +1376,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.liquidity_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.login_status = {}
@@ -1426,7 +1426,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.login_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Reason
 
 miax_miaxoptions_expressinterface_mei_v1_8.logout_reason = {}
@@ -1467,7 +1467,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.logout_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
 -- above
 
@@ -1489,7 +1489,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.logout_text.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option
 
 miax_miaxoptions_expressinterface_mei_v1_8.long_term_option = {}
@@ -1522,7 +1522,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.long_term_option.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option Multiplier: Multiplier of the maximum quote width (specified in the previous
 -- field) for this range applicable for Long Term Options.
 
@@ -1557,7 +1557,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.long_term_option_multiplier.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low End Of Applicable Range: Low end of the price range for which this valid width is applicable.
 -- The high end of the price range is up to, but not including the low end of next row or infinity
 -- for last row.
@@ -1593,7 +1593,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.low_end_of_applicable_range.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Cancel Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.mass_quote_cancel_status = {}
@@ -1652,7 +1652,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.mass_quote_cancel_status.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Quote Width: Quote width applicable for this range for Options that are not Long Term
 -- Options.
 
@@ -1687,7 +1687,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.maximum_quote_width.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mei Version: Eg:MEIX.X (where is ‘X’ is MEI version i.e.1.1 or 1.6)
 
 miax_miaxoptions_expressinterface_mei_v1_8.mei_version = {}
@@ -1712,7 +1712,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.mei_version.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Miax Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by MIAX
 
@@ -1747,7 +1747,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.miax_bbo_posting_increment_indicator.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: MIAX assigned ID of the Market Maker
 
 miax_miaxoptions_expressinterface_mei_v1_8.mpid = {}
@@ -1772,7 +1772,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.mpid.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Class: This valid width record is applicable for Options in this MPV class
 
 miax_miaxoptions_expressinterface_mei_v1_8.mpv_class = {}
@@ -1806,7 +1806,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.mpv_class.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Time: Time at which this was generated by MIAX system.
 
 miax_miaxoptions_expressinterface_mei_v1_8.notification_time = {}
@@ -1865,7 +1865,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.notification_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Type
 
 miax_miaxoptions_expressinterface_mei_v1_8.notification_type = {}
@@ -1899,7 +1899,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.notification_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
 
 miax_miaxoptions_expressinterface_mei_v1_8.opening_time = {}
@@ -1924,7 +1924,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.opening_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
 -- quote/trade from this Underlying market
 
@@ -1973,7 +1973,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.opening_underlying_market_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price up to which the Market Maker is willing to match. Max Price: Defined in Technical
 -- Circular This can be changed in a replacement eQuote. This is ignored for eQuote cancels.
 
@@ -2008,7 +2008,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Quote Width: Maximum allowable width for a quote for this Option during regular trading
 -- in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.
 
@@ -2043,7 +2043,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.priority_quote_width.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Add Update Time: Time at which this product is added/updated on MIAX system today.
 
 miax_miaxoptions_expressinterface_mei_v1_8.product_add_update_time = {}
@@ -2102,7 +2102,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.product_add_update_time.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: MIAX Product ID mapped to a given option. It is assigned per trading session and is
 -- valid for that session.
 
@@ -2131,7 +2131,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.product_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Acceptance Increment Indicator: This is the Minimum Price Variation for Quote acceptance as
 -- per MIAX rules
 
@@ -2166,7 +2166,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quote_acceptance_increment_indicator.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Time: Time at which MIAX engine generated this response.
 
 miax_miaxoptions_expressinterface_mei_v1_8.quote_ack_time = {}
@@ -2225,7 +2225,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quote_ack_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Count: Number of quotes in this bulk quote message.
 
 miax_miaxoptions_expressinterface_mei_v1_8.quote_count = {}
@@ -2253,7 +2253,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quote_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Protection Reset Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.quote_protection_reset_status = {}
@@ -2318,7 +2318,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quote_protection_reset_status.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.quote_status = {}
@@ -2386,7 +2386,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quote_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotee Quote Side: This is the side of the liquidity that is being canceled
 
 miax_miaxoptions_expressinterface_mei_v1_8.quotee_quote_side = {}
@@ -2419,7 +2419,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quotee_quote_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Relief Multiplier: Relief is the multiplier times the regular acceptable quote width. Eg: For a
 -- series with quote width of $0.25, a relief multiplier of 2 implies that the acceptable quote
 -- width is $0.50.
@@ -2455,7 +2455,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.relief_multiplier.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
 -- client wants to receive upon connection, or 0 to start receiving only new messages without any
 -- replay of old messages
@@ -2485,7 +2485,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.requested_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or zero to log into
 -- the currently active session
 
@@ -2514,7 +2514,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.requested_session.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: * Reserved for future use *
 
 miax_miaxoptions_expressinterface_mei_v1_8.reserved_1 = {}
@@ -2542,7 +2542,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_miaxoptions_expressinterface_mei_v1_8.reserved_16 = {}
@@ -2570,7 +2570,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.reserved_16.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: ** Reserved for future use **
 
 miax_miaxoptions_expressinterface_mei_v1_8.reserved_8 = {}
@@ -2598,7 +2598,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.reserved_8.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restricted Option
 
 miax_miaxoptions_expressinterface_mei_v1_8.restricted_option = {}
@@ -2631,7 +2631,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.restricted_option.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_miaxoptions_expressinterface_mei_v1_8.security_symbol = {}
@@ -2656,7 +2656,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.security_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this sequenced data packet
 
 miax_miaxoptions_expressinterface_mei_v1_8.sequence_number = {}
@@ -2684,7 +2684,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_miaxoptions_expressinterface_mei_v1_8.sequenced_message_type = {}
@@ -2728,7 +2728,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.sequenced_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_miaxoptions_expressinterface_mei_v1_8.sesm_packet_length = {}
@@ -2756,7 +2756,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.sesm_packet_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_miaxoptions_expressinterface_mei_v1_8.sesm_packet_type = {}
@@ -2799,7 +2799,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.sesm_packet_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: 1.1 (right padded with spaces)
 
 miax_miaxoptions_expressinterface_mei_v1_8.sesm_version = {}
@@ -2824,7 +2824,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.sesm_version.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: MIAX assigned ID for the current trading session
 
 miax_miaxoptions_expressinterface_mei_v1_8.session_id = {}
@@ -2852,7 +2852,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.session_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of this eQuote
 
 miax_miaxoptions_expressinterface_mei_v1_8.side = {}
@@ -2886,7 +2886,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of contracts. Max Size: 999,999 This can be changed in a replacement eQuote. Not
 -- applicable for eQuote cancel because eQuote cancel request will result in entire remaining size
 -- to be canceled.
@@ -2916,7 +2916,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source
 
 miax_miaxoptions_expressinterface_mei_v1_8.source = {}
@@ -2949,7 +2949,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.source.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_miaxoptions_expressinterface_mei_v1_8.start_sequence_number = {}
@@ -2977,7 +2977,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.start_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
 
 miax_miaxoptions_expressinterface_mei_v1_8.strike_price = {}
@@ -3011,7 +3011,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.strike_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.system_status = {}
@@ -3049,7 +3049,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.system_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Message Id: Zero if this is a new request. Otherwise, Client Message ID of the pending
 -- eQuote that is being replaced.
 
@@ -3078,7 +3078,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.target_message_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_miaxoptions_expressinterface_mei_v1_8.test_text = {}
@@ -3099,7 +3099,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.test_text.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: MIAX Trade ID
 
 miax_miaxoptions_expressinterface_mei_v1_8.trade_id = {}
@@ -3127,7 +3127,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.trade_status = {}
@@ -3159,7 +3159,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.trade_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 miax_miaxoptions_expressinterface_mei_v1_8.trading_status = {}
@@ -3194,7 +3194,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.trading_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Reason
 
 miax_miaxoptions_expressinterface_mei_v1_8.trigger_reason = {}
@@ -3232,7 +3232,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.trigger_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option.
 
 miax_miaxoptions_expressinterface_mei_v1_8.underlying_symbol = {}
@@ -3257,7 +3257,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.underlying_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Message type of the application message the unsequenced data packet
 -- carries
 
@@ -3302,7 +3302,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.unsequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username issued by MIAX during initial setup
 
 miax_miaxoptions_expressinterface_mei_v1_8.username = {}
@@ -3332,7 +3332,7 @@ end
 -- Dissect Miax MiaxOptions ExpressInterface Mei 1.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
 -- packets are intended to provide human readable text that may aid in debugging problems
 
@@ -3388,7 +3388,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.test_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -3408,7 +3408,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.client_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -3428,7 +3428,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.server_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The server will send an End of Session packet to denote that the current session
 -- is finished
 
@@ -3448,7 +3448,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -3509,7 +3509,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.goodbye_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -3570,7 +3570,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.logout_request.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
 -- range of packets
 
@@ -3617,7 +3617,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.retransmission_request.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The server sends a Synchronization complete packet when it is done
 -- replaying all the old packets and is ready to start sending new packets
 
@@ -3637,7 +3637,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.synchronization_complete.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response to a Login request
 -- packet from the client
 
@@ -3688,7 +3688,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.login_response.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client uses this packet to allow the server to authenticate the client
 -- and to convey to the server the last sequenced packet that the client received
 
@@ -3751,7 +3751,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.login_request.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Notification: This is the message format that will be used to notify firms about system
 -- generated or firm requested quote and eQuote cancels.
 
@@ -3830,7 +3830,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.cancel_notification.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Protection Trigger Notification: This message format will be used to notify firms when an
 -- MPID is placed under quote protection. Quote protection can be triggered due to any one of the
 -- reasons listed in the message below.
@@ -3886,7 +3886,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quote_protection_trigger_notification
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Protection Reset Response: This message format is used to inform the firms of the status of
 -- their Quote Protection Reset request.
 
@@ -3937,7 +3937,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quote_protection_reset_response.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Protection Reset Request: Following a quote protection being engaged for a given MPID and
 -- underlying, firms must use this message format to reset their Quote Protection in order to start
 -- quoting for any option of the specified underlying.
@@ -3989,7 +3989,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quote_protection_reset_request.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Cancel Response: This message format will be used to inform the firm about the status
 -- of their previous mass quote cancel request.
 
@@ -4040,7 +4040,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.mass_quote_cancel_response.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Cancel Request: Firms can use this message format to request the cancelation of all
 -- quotes and eQuotes for an MPID, or all quotes and eQuotes for an MPID for all series for an
 -- underlying
@@ -4092,7 +4092,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.mass_quote_cancel_request.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Quote E Quote Message: This is the format for an eQuote message that can be sent either
 -- to match with orders and quotes on the MIAX book or when responding to a liquidity seeking event.
 
@@ -4171,7 +4171,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.enhanced_quote_e_quote_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Quote Response: 1 to 50 single-side quote responses
 
 miax_miaxoptions_expressinterface_mei_v1_8.single_side_quote_response = {}
@@ -4223,7 +4223,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.single_side_quote_response.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Response: This message format will be used to inform the firm of the status of quotes
 -- sent in the bulk quote request.
 
@@ -4305,7 +4305,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.bulk_quote_response.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Quote: 1 to 50 single-side quotes
 
 miax_miaxoptions_expressinterface_mei_v1_8.single_side_quote = {}
@@ -4365,7 +4365,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.single_side_quote.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Message: Firms can use this message format to send up to 50 single sided quotes.
 -- Single sided quotes enables the firms to prioritize the update of more important quotes and sides
 -- ahead of other quotes.
@@ -4433,7 +4433,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.bulk_quote_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Settings Update Response: MIAX uses this format to respond to
 -- the firm with a status of their ARM2 Underlying level protection Settings Update Request.
 
@@ -4488,7 +4488,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_2_underlying_level_protection_set
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Settings Update Request: Firms can use this message format to
 -- set up their ARM2 Underlying Level protection settings for each session. Changes to these
 -- settings can be made throughout the day.
@@ -4552,7 +4552,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_2_underlying_level_protection_set
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Settings Update Response: MIAX uses this format to respond to the firm with a status of their
 -- ARM protection settings request.
 
@@ -4607,7 +4607,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_settings_update_response.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Settings Update Request: Firms can use this message format to set up their ARM protection
 -- settings for each session. Changes to these settings can be made throughout the day.
 
@@ -4670,7 +4670,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_settings_update_request.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_miaxoptions_expressinterface_mei_v1_8.unsequenced_message = {}
@@ -4702,7 +4702,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.unsequenced_message.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-level protocol
 
@@ -4758,7 +4758,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.unsequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Notification: This message format will be used to notify the firms of executions of
 -- their quotes and eQuotes.
 
@@ -4857,7 +4857,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.execution_notification.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Firm Level Protection Notification: This message format will be used to notify firms about
 -- ARM2 Firm Level protection events.
 
@@ -4920,7 +4920,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_2_firm_level_protection_notificat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Notification: This message format will be used to notify firms
 -- about ARM2 Underlying Level protection events.
 
@@ -4991,7 +4991,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_2_underlying_level_protection_not
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Settings Notification: This message format will be used to
 -- notify firms of their ARM2 Underlying Level protection settings.
 
@@ -5062,7 +5062,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_2_underlying_level_protection_set
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Protection Settings Notification: This message format will be used to notify firms of their
 -- ARM settings. All the ARM settings will be published upon system initialization and each
 -- subsequent change will also be published.
@@ -5130,7 +5130,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.arm_protection_settings_notification.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Width Relief Notification: This message format will be used to notify the firms if and when
 -- MIAX grants relief to the valid quote width parameters for Opening as specified in the rules and
 -- regulatory circulars of MIAX Options market.
@@ -5182,7 +5182,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.quote_width_relief_notification.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Trading Status Notification: This message format will be used to notify the firms of
 -- changes to the trading status of all the options of an underlying.
 
@@ -5241,7 +5241,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.underlying_trading_status_notificatio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Trading Status Notification: This message format will be used to notify the firms of
 -- changes to the trading status of an option.
 
@@ -5296,7 +5296,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.product_trading_status_notification.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Notification: This message format is used to notify the firms of the state changes
 -- of the system. This is an exchange-wide notification and not a symbol or member based
 -- notification.
@@ -5352,7 +5352,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.system_state_notification.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Quote E Quote Response: This message indicates if the eQuote was accepted or rejected.
 -- Note that this message does not report executions. For executions, please refer to the Execution
 -- notification. For the unexecuted part that gets canceled, please refer to the Cancel
@@ -5409,7 +5409,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.enhanced_quote_e_quote_response.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valid Quote Width For Opening: This message format will be used to convey to the firms the Valid
 -- Quote Width settings applicable to the Opening process of MIAX Options market. Each message
 -- describes a row of the Valid Quote Width table with a low end of the applicable price range and
@@ -5472,7 +5472,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.valid_quote_width_for_opening.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Update: This is the message format that will be used to disseminate all Option series
 -- traded on MIAX for the current session on the cloud associated for this connection.
 
@@ -5583,7 +5583,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.series_update.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 miax_miaxoptions_expressinterface_mei_v1_8.sequenced_message = {}
@@ -5615,7 +5615,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.sequenced_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
 -- all messages that must be recoverable by the client in case of a connection loss
 
@@ -5674,7 +5674,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.sequenced_data_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_miaxoptions_expressinterface_mei_v1_8.sesm_payload = {}
@@ -5705,7 +5705,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.sesm_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_miaxoptions_expressinterface_mei_v1_8.sesm_packet_header = {}
@@ -5751,7 +5751,7 @@ miax_miaxoptions_expressinterface_mei_v1_8.sesm_packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_miaxoptions_expressinterface_mei_v1_8.sesm_tcp_packet = {}
@@ -5832,7 +5832,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: SesM Packet
 
 miax_miaxoptions_expressinterface_mei_v1_8.packet = {}

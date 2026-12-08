@@ -232,7 +232,7 @@ end
 -- Bmv BmvMarketData Product40 Intra 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amount Placed
 
 bmv_bmvmarketdata_product40_intra_v1_1.amount_placed = {}
@@ -260,7 +260,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.amount_placed.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid: Multiple bid price
 
 bmv_bmvmarketdata_product40_intra_v1_1.bid = {}
@@ -294,7 +294,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.bid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blocks Amount: Minimum amount for block trade
 
 bmv_bmvmarketdata_product40_intra_v1_1.blocks_amount = {}
@@ -328,7 +328,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.blocks_amount.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Line: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_product40_intra_v1_1.business_line = {}
@@ -356,7 +356,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.business_line.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Component: Cash component by unit
 
 bmv_bmvmarketdata_product40_intra_v1_1.cash_component = {}
@@ -390,7 +390,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.cash_component.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code
 
 bmv_bmvmarketdata_product40_intra_v1_1.cfi_code = {}
@@ -415,7 +415,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.cfi_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class: Class name
 
 bmv_bmvmarketdata_product40_intra_v1_1.class = {}
@@ -440,7 +440,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.class.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Close price of the day
 
 bmv_bmvmarketdata_product40_intra_v1_1.closing_price = {}
@@ -474,7 +474,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.closing_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Number of securities covered by an operated contract
 
 bmv_bmvmarketdata_product40_intra_v1_1.contract_size = {}
@@ -502,7 +502,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.contract_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Coupon: Current coupon number
 
 bmv_bmvmarketdata_product40_intra_v1_1.current_coupon = {}
@@ -530,7 +530,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.current_coupon.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Nominal Value
 
 bmv_bmvmarketdata_product40_intra_v1_1.current_nominal_value = {}
@@ -564,7 +564,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.current_nominal_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Maturity: 1-For daily maturity 0 - Not daily maturity
 
 bmv_bmvmarketdata_product40_intra_v1_1.daily_maturity = {}
@@ -597,7 +597,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.daily_maturity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime: Date and time the packet is created
 
 bmv_bmvmarketdata_product40_intra_v1_1.datetime = {}
@@ -625,7 +625,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.datetime.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange: Exchange where the issuer was listed M-BMV I- BIVA
 
 bmv_bmvmarketdata_product40_intra_v1_1.exchange = {}
@@ -658,7 +658,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.exchange.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Excluded Securities: Number of excluded underlying value securities
 
 bmv_bmvmarketdata_product40_intra_v1_1.excluded_securities = {}
@@ -692,7 +692,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.excluded_securities.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Excluded Value: Estimated value of excluded assets by unit
 
 bmv_bmvmarketdata_product40_intra_v1_1.excluded_value = {}
@@ -726,7 +726,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.excluded_value.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Price: Warrant exercise price
 
 bmv_bmvmarketdata_product40_intra_v1_1.exercise_price = {}
@@ -760,7 +760,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.exercise_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler
 
 bmv_bmvmarketdata_product40_intra_v1_1.filler = {}
@@ -788,7 +788,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.filler.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frequency: Applicable only for forward chains
 
 bmv_bmvmarketdata_product40_intra_v1_1.frequency = {}
@@ -816,7 +816,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.frequency.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Number: Unique code during instruments life
 
 bmv_bmvmarketdata_product40_intra_v1_1.instrument_number = {}
@@ -844,7 +844,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.instrument_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN instrument code
 
 bmv_bmvmarketdata_product40_intra_v1_1.isin = {}
@@ -869,7 +869,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.isin.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue: Issue code
 
 bmv_bmvmarketdata_product40_intra_v1_1.issue = {}
@@ -894,7 +894,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.issue.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date: Placement and issue date
 
 bmv_bmvmarketdata_product40_intra_v1_1.issue_date = {}
@@ -922,7 +922,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.issue_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer: Issuer code
 
 bmv_bmvmarketdata_product40_intra_v1_1.issuer = {}
@@ -947,7 +947,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.issuer.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Key Exercise Price
 
 bmv_bmvmarketdata_product40_intra_v1_1.key_exercise_price = {}
@@ -972,7 +972,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.key_exercise_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Date Operation: Last operation date
 
 bmv_bmvmarketdata_product40_intra_v1_1.last_date_operation = {}
@@ -1000,7 +1000,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.last_date_operation.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Day Of Operation: Date of last operation
 
 bmv_bmvmarketdata_product40_intra_v1_1.last_day_of_operation = {}
@@ -1028,7 +1028,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.last_day_of_operation.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Last reference price
 
 bmv_bmvmarketdata_product40_intra_v1_1.last_price = {}
@@ -1062,7 +1062,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.last_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Packet length, including header and all attached messages
 
 bmv_bmvmarketdata_product40_intra_v1_1.length = {}
@@ -1090,7 +1090,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Leg Instruments Id: Applicable only in rollovers and forwards
 
 bmv_bmvmarketdata_product40_intra_v1_1.long_leg_instruments_id = {}
@@ -1118,7 +1118,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.long_leg_instruments_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: See Markets Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product40_intra_v1_1.market = {}
@@ -1189,7 +1189,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.market.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: See Market Data Groups Catalog
 
 bmv_bmvmarketdata_product40_intra_v1_1.market_data_group = {}
@@ -1256,7 +1256,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.market_data_group.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marketability: See Marketability Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product40_intra_v1_1.marketability = {}
@@ -1290,7 +1290,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.marketability.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity: Maturity code. Blank space for swaps.
 
 bmv_bmvmarketdata_product40_intra_v1_1.maturity = {}
@@ -1325,7 +1325,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.maturity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 bmv_bmvmarketdata_product40_intra_v1_1.maturity_date = {}
@@ -1353,7 +1353,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.maturity_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Indicates message length contained in this message block
 
 bmv_bmvmarketdata_product40_intra_v1_1.message_length = {}
@@ -1381,7 +1381,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.message_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the message
 
 bmv_bmvmarketdata_product40_intra_v1_1.message_type = {}
@@ -1434,7 +1434,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Certificates: Number of Certificates by unit
 
 bmv_bmvmarketdata_product40_intra_v1_1.number_of_certificates = {}
@@ -1462,7 +1462,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.number_of_certificates.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Maturities: Applicable only for forward chains
 
 bmv_bmvmarketdata_product40_intra_v1_1.number_of_maturities = {}
@@ -1490,7 +1490,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.number_of_maturities.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Registered Values: Registered value numbers code
 
 bmv_bmvmarketdata_product40_intra_v1_1.number_of_registered_values = {}
@@ -1518,7 +1518,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.number_of_registered_values.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Numeric Marketability: View BMV Marketability Index Methodology on the Connections and Appendix
 -- document
 
@@ -1553,7 +1553,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.numeric_marketability.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Contracts: Number of open contracts at prior closing day
 
 bmv_bmvmarketdata_product40_intra_v1_1.open_contracts = {}
@@ -1581,7 +1581,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.open_contracts.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operate Price Rate: T - Rate P - Price " " - Default
 
 bmv_bmvmarketdata_product40_intra_v1_1.operate_price_rate = {}
@@ -1619,7 +1619,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.operate_price_rate.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operating Company: Mutual fund operating company code
 
 bmv_bmvmarketdata_product40_intra_v1_1.operating_company = {}
@@ -1644,7 +1644,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.operating_company.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Option type: "C" - Call "P" - Put
 
 bmv_bmvmarketdata_product40_intra_v1_1.option_type = {}
@@ -1677,7 +1677,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.option_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Nominal Value
 
 bmv_bmvmarketdata_product40_intra_v1_1.original_nominal_value = {}
@@ -1711,7 +1711,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.original_nominal_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outstanding Shares
 
 bmv_bmvmarketdata_product40_intra_v1_1.outstanding_shares = {}
@@ -1739,7 +1739,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.outstanding_shares.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Underlying value price
 
 bmv_bmvmarketdata_product40_intra_v1_1.price = {}
@@ -1773,7 +1773,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Settlement Price: Previous settlement price
 
 bmv_bmvmarketdata_product40_intra_v1_1.prior_day_settlement_price = {}
@@ -1807,7 +1807,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.prior_day_settlement_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: CME Identification (Chicago Mercantile Exchange)
 
 bmv_bmvmarketdata_product40_intra_v1_1.product_code = {}
@@ -1832,7 +1832,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.product_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rating
 
 bmv_bmvmarketdata_product40_intra_v1_1.rating = {}
@@ -1857,7 +1857,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.rating.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference: See Reference Catalog
 
 bmv_bmvmarketdata_product40_intra_v1_1.reference = {}
@@ -1895,7 +1895,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.reference.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Date: Last reference date
 
 bmv_bmvmarketdata_product40_intra_v1_1.reference_date = {}
@@ -1923,7 +1923,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.reference_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Last reference price
 
 bmv_bmvmarketdata_product40_intra_v1_1.reference_price = {}
@@ -1957,7 +1957,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.reference_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Pricerate: Last reference price or rate
 
 bmv_bmvmarketdata_product40_intra_v1_1.reference_pricerate = {}
@@ -1991,7 +1991,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.reference_pricerate.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_product40_intra_v1_1.sector = {}
@@ -2019,7 +2019,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.sector.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities: Number of underlying value certificates
 
 bmv_bmvmarketdata_product40_intra_v1_1.securities = {}
@@ -2053,7 +2053,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.securities.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message attached to header
 
 bmv_bmvmarketdata_product40_intra_v1_1.sequence_number = {}
@@ -2081,7 +2081,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series: Series code
 
 bmv_bmvmarketdata_product40_intra_v1_1.series = {}
@@ -2106,7 +2106,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.series.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Current session identifier
 
 bmv_bmvmarketdata_product40_intra_v1_1.session = {}
@@ -2134,7 +2134,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.session.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Outstanding
 
 bmv_bmvmarketdata_product40_intra_v1_1.shares_outstanding = {}
@@ -2162,7 +2162,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.shares_outstanding.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Leg Instrument Identifier: Applicable only in rollovers and forwards
 
 bmv_bmvmarketdata_product40_intra_v1_1.short_leg_instrument_identifier = {}
@@ -2190,7 +2190,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.short_leg_instrument_identifier.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Line: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_product40_intra_v1_1.sub_line = {}
@@ -2218,7 +2218,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.sub_line.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsector: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_product40_intra_v1_1.subsector = {}
@@ -2246,7 +2246,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.subsector.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Term Days: Term days issue
 
 bmv_bmvmarketdata_product40_intra_v1_1.term_days = {}
@@ -2274,7 +2274,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.term_days.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Price: Theoretical Price by certificate
 
 bmv_bmvmarketdata_product40_intra_v1_1.theoretical_price = {}
@@ -2308,7 +2308,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.theoretical_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Messages: Number of messages after the header
 
 bmv_bmvmarketdata_product40_intra_v1_1.total_messages = {}
@@ -2336,7 +2336,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.total_messages.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trac Name: Identifies trac name
 
 bmv_bmvmarketdata_product40_intra_v1_1.trac_name = {}
@@ -2361,7 +2361,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.trac_name.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trac Number: Unique code during instruments life
 
 bmv_bmvmarketdata_product40_intra_v1_1.trac_number = {}
@@ -2389,7 +2389,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.trac_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Strategy: R-Rollover E-Engrapado(Chain of forwards) F-Forward(Foreign currency strategy)
 
 bmv_bmvmarketdata_product40_intra_v1_1.type_of_strategy = {}
@@ -2423,7 +2423,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.type_of_strategy.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Issuer: Underlying value issuer code
 
 bmv_bmvmarketdata_product40_intra_v1_1.underlying_issuer = {}
@@ -2448,7 +2448,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.underlying_issuer.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Series: Underlying value series code
 
 bmv_bmvmarketdata_product40_intra_v1_1.underlying_series = {}
@@ -2473,7 +2473,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.underlying_series.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Value Type: Underlying value type code
 
 bmv_bmvmarketdata_product40_intra_v1_1.underlying_value_type = {}
@@ -2498,7 +2498,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.underlying_value_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Type: Value type code
 
 bmv_bmvmarketdata_product40_intra_v1_1.value_type = {}
@@ -2523,7 +2523,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.value_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wap: Weighted Average Price (WAP)
 
 bmv_bmvmarketdata_product40_intra_v1_1.wap = {}
@@ -2557,7 +2557,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.wap.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Type: Warrant type: "C"-Buy "V"-Sell “Null”-For BIVA’s instruments
 
 bmv_bmvmarketdata_product40_intra_v1_1.warrant_type = {}
@@ -2595,7 +2595,7 @@ end
 -- Dissect Bmv BmvMarketData Product40 Intra 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Value On Warrants Catalog Message: Underlying value on warrants catalog
 
 bmv_bmvmarketdata_product40_intra_v1_1.underlying_value_on_warrants_catalog_message = {}
@@ -2677,7 +2677,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.underlying_value_on_warrants_catalog_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog Sent For Instruments Belonging To The Strategy Derivative Market Message: Catalog sent
 -- for instruments belonging to the strategy derivative market
 
@@ -2772,7 +2772,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.catalog_sent_for_instruments_belonging_to
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog Sent For Instruments Belonging To Mutual Funds Message: Catalog sent for instruments
 -- belonging to mutual funds
 
@@ -2875,7 +2875,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.catalog_sent_for_instruments_belonging_to
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog Sent For Instruments Belonging To Capital Tracs Message: Catalog sent for instruments
 -- belonging to capital TRACS
 
@@ -2966,7 +2966,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.catalog_sent_for_instruments_belonging_to
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Futures And Swaps Derivatives Market Instruments Catalog Message: Options, futures and
 -- swaps derivatives market instruments catalog
 
@@ -3077,7 +3077,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.options_futures_and_swaps_derivatives_mar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog For Instruments Belonging To The Capital Warrants Market Message: Catalog for instruments
 -- belonging to the capital warrants market
 
@@ -3172,7 +3172,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.catalog_for_instruments_belonging_to_the_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog Of Instruments That Belong To The Debt Metals And Money Market Message: Catalog of
 -- instruments that belong to the Debt, Metals and Money market
 
@@ -3295,7 +3295,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.catalog_of_instruments_that_belong_to_the
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog For Instruments Belonging To The Local And Global Stock Market Message: It disseminates
 -- information on the local and global stock market.
 
@@ -3410,7 +3410,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.catalog_for_instruments_belonging_to_the_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bmv_bmvmarketdata_product40_intra_v1_1.payload = {}
@@ -3453,7 +3453,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message length and message type
 
 bmv_bmvmarketdata_product40_intra_v1_1.message_header = {}
@@ -3499,7 +3499,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: BMV INTRA Multicast message block
 
 bmv_bmvmarketdata_product40_intra_v1_1.message_block = {}
@@ -3565,7 +3565,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.message_block.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- INTRA Multicast Header: BMV INTRA Multicast Header
 
 bmv_bmvmarketdata_product40_intra_v1_1.intra_multicast_header = {}
@@ -3627,7 +3627,7 @@ bmv_bmvmarketdata_product40_intra_v1_1.intra_multicast_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bmv INTRA Multicast Udp Packet
 
 bmv_bmvmarketdata_product40_intra_v1_1.packet = {}

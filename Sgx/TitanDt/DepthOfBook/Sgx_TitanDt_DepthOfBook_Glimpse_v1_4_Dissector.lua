@@ -298,7 +298,7 @@ end
 -- Sgx TitanDt DepthOfBook Glimpse 1.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -339,7 +339,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.accepted_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 sgx_titandt_depthofbook_glimpse_v1_4.accepted_session = {}
@@ -364,7 +364,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.accepted_session.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 sgx_titandt_depthofbook_glimpse_v1_4.client_packet_type = {}
@@ -400,7 +400,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.client_packet_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 sgx_titandt_depthofbook_glimpse_v1_4.debug_text = {}
@@ -421,7 +421,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.debug_text.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Financial product of the Order Book
 
 sgx_titandt_depthofbook_glimpse_v1_4.financial_product = {}
@@ -467,7 +467,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.financial_product.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Itch Sequence Number: Itch SoupBinTcp sequence number when the snapshot was taken
 
 sgx_titandt_depthofbook_glimpse_v1_4.itch_sequence_number = {}
@@ -492,7 +492,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.itch_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Ratio: Leg ratio
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_1_ratio = {}
@@ -520,7 +520,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_1_ratio.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Side: Leg side
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_1_side = {}
@@ -553,7 +553,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_1_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Symbol: Leg Symbol
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_1_symbol = {}
@@ -578,7 +578,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_1_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Ratio: Leg ratio
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_2_ratio = {}
@@ -606,7 +606,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_2_ratio.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Side: Leg side
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_2_side = {}
@@ -639,7 +639,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_2_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Symbol: Leg Symbol
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_2_symbol = {}
@@ -664,7 +664,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_2_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Ratio: Leg ratio
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_3_ratio = {}
@@ -692,7 +692,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_3_ratio.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Side: Leg side
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_3_side = {}
@@ -725,7 +725,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_3_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Symbol: Leg Symbol
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_3_symbol = {}
@@ -750,7 +750,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_3_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Ratio: Leg ratio
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_4_ratio = {}
@@ -778,7 +778,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_4_ratio.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Side: Leg side
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_4_side = {}
@@ -811,7 +811,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_4_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Symbol: Leg Symbol
 
 sgx_titandt_depthofbook_glimpse_v1_4.leg_4_symbol = {}
@@ -836,7 +836,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.leg_4_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human readable long name of Instrument series
 
 sgx_titandt_depthofbook_glimpse_v1_4.long_name = {}
@@ -861,7 +861,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.long_name.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type
 
 sgx_titandt_depthofbook_glimpse_v1_4.lot_type = {}
@@ -893,7 +893,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.lot_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp
 
 sgx_titandt_depthofbook_glimpse_v1_4.nanoseconds = {}
@@ -921,7 +921,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.nanoseconds.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value
 
 sgx_titandt_depthofbook_glimpse_v1_4.nominal_value = {}
@@ -949,7 +949,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.nominal_value.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value
 
 sgx_titandt_depthofbook_glimpse_v1_4.number_of_decimals_in_nominal_value = {}
@@ -977,7 +977,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.number_of_decimals_in_nominal_value.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: Number of decimals used in price for this Order Book
 
 sgx_titandt_depthofbook_glimpse_v1_4.number_of_decimals_in_price = {}
@@ -1005,7 +1005,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.number_of_decimals_in_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Primary identifier of an Order Book
 
 sgx_titandt_depthofbook_glimpse_v1_4.order_book_id = {}
@@ -1033,7 +1033,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.order_book_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Rank within the Order Book
 
 sgx_titandt_depthofbook_glimpse_v1_4.order_book_position = {}
@@ -1061,7 +1061,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.order_book_position.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The identifier assigned to the new order
 
 sgx_titandt_depthofbook_glimpse_v1_4.order_id = {}
@@ -1089,7 +1089,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.order_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 sgx_titandt_depthofbook_glimpse_v1_4.packet_length = {}
@@ -1117,7 +1117,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.packet_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 sgx_titandt_depthofbook_glimpse_v1_4.password = {}
@@ -1142,7 +1142,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.password.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order
 
 sgx_titandt_depthofbook_glimpse_v1_4.price = {}
@@ -1175,7 +1175,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry
 
 sgx_titandt_depthofbook_glimpse_v1_4.price_from = {}
@@ -1208,7 +1208,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.price_from.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry
 
 sgx_titandt_depthofbook_glimpse_v1_4.price_to = {}
@@ -1241,7 +1241,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.price_to.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The visible quantity of the order
 
 sgx_titandt_depthofbook_glimpse_v1_4.quantity = {}
@@ -1269,7 +1269,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.quantity.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 sgx_titandt_depthofbook_glimpse_v1_4.reject_reason_code = {}
@@ -1302,7 +1302,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.reject_reason_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1343,7 +1343,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.requested_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1369,7 +1369,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.requested_session.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved
 
 sgx_titandt_depthofbook_glimpse_v1_4.reserved_12 = {}
@@ -1397,7 +1397,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.reserved_12.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 A: Reserved
 
 sgx_titandt_depthofbook_glimpse_v1_4.reserved_4_a = {}
@@ -1425,7 +1425,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.reserved_4_a.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 B: Reserved
 
 sgx_titandt_depthofbook_glimpse_v1_4.reserved_4_b = {}
@@ -1453,7 +1453,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.reserved_4_b.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 C: Reserved
 
 sgx_titandt_depthofbook_glimpse_v1_4.reserved_4_c = {}
@@ -1481,7 +1481,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.reserved_4_c.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time
 
 sgx_titandt_depthofbook_glimpse_v1_4.second = {}
@@ -1521,7 +1521,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.second.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 sgx_titandt_depthofbook_glimpse_v1_4.sequenced_message_type = {}
@@ -1559,7 +1559,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.sequenced_message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 sgx_titandt_depthofbook_glimpse_v1_4.server_packet_type = {}
@@ -1596,7 +1596,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.server_packet_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The type of order being added
 
 sgx_titandt_depthofbook_glimpse_v1_4.side = {}
@@ -1629,7 +1629,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.side.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of Order Book State
 
 sgx_titandt_depthofbook_glimpse_v1_4.state_name = {}
@@ -1654,7 +1654,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.state_name.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument short name
 
 sgx_titandt_depthofbook_glimpse_v1_4.symbol = {}
@@ -1679,7 +1679,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the given price range
 
 sgx_titandt_depthofbook_glimpse_v1_4.tick_size = {}
@@ -1707,7 +1707,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.tick_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 sgx_titandt_depthofbook_glimpse_v1_4.trading_currency = {}
@@ -1732,7 +1732,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.trading_currency.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1754,7 +1754,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.unsequenced_message.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 sgx_titandt_depthofbook_glimpse_v1_4.unsequenced_message_type = {}
@@ -1782,7 +1782,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.unsequenced_message_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 sgx_titandt_depthofbook_glimpse_v1_4.username = {}
@@ -1807,7 +1807,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.username.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 sgx_titandt_depthofbook_glimpse_v1_4.timestamp = {}
@@ -1862,7 +1862,7 @@ end
 -- Dissect Sgx TitanDt DepthOfBook Glimpse 1.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1882,7 +1882,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.end_of_session.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1902,7 +1902,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.server_heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: Returns the Itch sequence number to be used when connecting to the Itch
 -- feed
 
@@ -1945,7 +1945,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.end_of_snapshot_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Attributes: Additional order attributes
 
 sgx_titandt_depthofbook_glimpse_v1_4.order_attributes = {}
@@ -1996,7 +1996,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.order_attributes.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: A new order has been accepted and added to the displayable book
 
 sgx_titandt_depthofbook_glimpse_v1_4.add_order_message = {}
@@ -2070,7 +2070,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.add_order_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: Relays information on state changes
 
 sgx_titandt_depthofbook_glimpse_v1_4.order_book_state_message = {}
@@ -2120,7 +2120,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.order_book_state_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry Message: Contains information on a tick size for a price range
 
 sgx_titandt_depthofbook_glimpse_v1_4.tick_size_table_entry_message = {}
@@ -2178,7 +2178,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.tick_size_table_entry_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Directory Message: Specialized directory message used when Combination
 -- Order Books are traded
 
@@ -2333,7 +2333,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.combination_order_book_directory_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory Message: Disseminated at the start of each trading day for all active
 -- instruments
 
@@ -2440,7 +2440,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.order_book_directory_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Sent every second for which at least one Itch message is generated
 
 sgx_titandt_depthofbook_glimpse_v1_4.seconds_message = {}
@@ -2489,7 +2489,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.seconds_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2516,7 +2516,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.sequenced_message.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2610,7 +2610,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.sequenced_data_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2653,7 +2653,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.login_rejected_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2707,7 +2707,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.login_accepted_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2763,7 +2763,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.debug_packet.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 sgx_titandt_depthofbook_glimpse_v1_4.server_payload = {}
@@ -2788,7 +2788,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.server_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 sgx_titandt_depthofbook_glimpse_v1_4.server_packet_header = {}
@@ -2834,7 +2834,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.server_packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 sgx_titandt_depthofbook_glimpse_v1_4.server_soup_bin_tcp_packet = {}
@@ -2915,7 +2915,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 sgx_titandt_depthofbook_glimpse_v1_4.server_packet = {}
@@ -2971,7 +2971,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.server_packet.dissect = function(buffer, pa
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2991,7 +2991,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.logout_request.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3011,7 +3011,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.client_heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3073,7 +3073,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.unsequenced_data_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3128,7 +3128,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.login_request_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 sgx_titandt_depthofbook_glimpse_v1_4.client_payload = {}
@@ -3152,7 +3152,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.client_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 sgx_titandt_depthofbook_glimpse_v1_4.client_packet_header = {}
@@ -3198,7 +3198,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.client_packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 sgx_titandt_depthofbook_glimpse_v1_4.client_soup_bin_tcp_packet = {}
@@ -3279,7 +3279,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 sgx_titandt_depthofbook_glimpse_v1_4.client_packet = {}

@@ -333,7 +333,7 @@ end
 -- Jpx OseDerivatives GeniumInet Glimpse 2.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -374,7 +374,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.accepted_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.accepted_session = {}
@@ -399,7 +399,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.accepted_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Ask Quantity At Equilibrium Price: Total ask order quantity at the EP is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.available_ask_quantity_at_equilibrium_price = {}
@@ -427,7 +427,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.available_ask_quantity_at_equilibrium
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Bid Quantity At Equilibrium Price: Total bid order quantity at the EP is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.available_bid_quantity_at_equilibrium_price = {}
@@ -455,7 +455,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.available_bid_quantity_at_equilibrium
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Fixed at 0
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.block_lot_size = {}
@@ -483,7 +483,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.block_lot_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_type = {}
@@ -519,7 +519,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Id: A series ID of Combination trading instrument is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.combination_order_book_id = {}
@@ -547,7 +547,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.combination_order_book_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Group Id: In the case of a combination series execution a combo group ID is set, otherwise
 -- 0 is set
 
@@ -576,7 +576,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.combo_group_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.debug_text = {}
@@ -597,7 +597,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.debug_text.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price: The EP is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price = {}
@@ -630,7 +630,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: An event code is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.event_code = {}
@@ -663,7 +663,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.event_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: An executed quantity is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.executed_quantity = {}
@@ -691,7 +691,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.executed_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date = {}
@@ -722,7 +722,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: A product type is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.financial_product = {}
@@ -756,7 +756,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.financial_product.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Order Book Id: Series ID of the leg is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.leg_order_book_id = {}
@@ -784,7 +784,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.leg_order_book_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Ratio of leg is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.leg_ratio = {}
@@ -812,7 +812,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.leg_ratio.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The buy or sell side of Leg is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.leg_side = {}
@@ -845,7 +845,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.leg_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: A 9-digit code is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.long_name = {}
@@ -870,7 +870,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.long_name.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type: Fixed at 2
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.lot_type = {}
@@ -898,7 +898,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.lot_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: An ExecutionEventNumber is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.match_id = {}
@@ -926,7 +926,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.match_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: A timestamp is set in nanoseconds
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds = {}
@@ -954,7 +954,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value: Fixed at 0
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value = {}
@@ -982,7 +982,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value: Fixed at 0
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value = {}
@@ -1023,7 +1023,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: The decimal value for a trading instrument is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_price = {}
@@ -1051,7 +1051,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Strike Price: Number of decimals in strike price is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price = {}
@@ -1092,7 +1092,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: 0 is set for Normal Series; number of legs is set for combination series
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_legs = {}
@@ -1120,7 +1120,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_legs.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occurred At Cross: Identification flag for auction
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.occurred_at_cross = {}
@@ -1153,7 +1153,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.occurred_at_cross.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size: Fixed at 0
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.odd_lot_size = {}
@@ -1181,7 +1181,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.odd_lot_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Attributes: Item not used
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_attributes = {}
@@ -1209,7 +1209,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_attributes.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: A series ID is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id = {}
@@ -1274,7 +1274,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Order priority is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_position = {}
@@ -1302,7 +1302,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_position.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: An order number is set, unique for each order book and sell/buy side
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_id = {}
@@ -1330,7 +1330,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.packet_length = {}
@@ -1358,7 +1358,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.packet_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.password = {}
@@ -1383,7 +1383,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: A new order price is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.price = {}
@@ -1416,7 +1416,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: The smallest value within the price range to which the applicable order price applies
 -- is set
 
@@ -1450,7 +1450,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: The largest value within the price range to which the applicable order price applies is
 -- set
 
@@ -1484,7 +1484,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Item not used
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.printable = {}
@@ -1512,7 +1512,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.printable.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Distinction of Put or Call is set; if the case is futures or combination series, 0
 -- is set
 
@@ -1547,7 +1547,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.put_or_call.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: A new order quantity is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.quantity = {}
@@ -1575,7 +1575,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.reject_reason_code = {}
@@ -1608,7 +1608,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reject_reason_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1649,7 +1649,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.requested_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1675,7 +1675,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.requested_session.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved item
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_12 = {}
@@ -1703,7 +1703,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_12.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 A: Reserved item, if any value is set ignore it
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_a = {}
@@ -1731,7 +1731,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_a.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 B: Reserved item, if any value is set ignore it
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_b = {}
@@ -1759,7 +1759,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_4_b.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7 A: Reserved item, fixed to space
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_a = {}
@@ -1787,7 +1787,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_a.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7 B: Reserved item, fixed to space
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_b = {}
@@ -1815,7 +1815,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_7_b.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8 A: Reserved item, if any value is set ignore it
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_a = {}
@@ -1843,7 +1843,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_a.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8 B: Reserved item, if any value is set ignore it
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_b = {}
@@ -1871,7 +1871,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.reserved_8_b.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Fixed at 1
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.round_lot_size = {}
@@ -1899,7 +1899,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.round_lot_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: UNIX time, the time elapsed since January 1 1970 00:00:00 GMT
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.second = {}
@@ -1939,7 +1939,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.second.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: The sequence number of the multicast data to be received just after snapshot data is
 -- received
 
@@ -1965,7 +1965,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequence.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_message_type = {}
@@ -2008,7 +2008,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_type = {}
@@ -2045,7 +2045,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Sell or Buy is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.side = {}
@@ -2078,7 +2078,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Status data is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.state_name = {}
@@ -2103,7 +2103,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.state_name.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price is set; if the case is futures, 0 is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price = {}
@@ -2136,7 +2136,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: A series name is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.symbol = {}
@@ -2161,7 +2161,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: A tick size that is between the values in Price From and Price to is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size = {}
@@ -2189,7 +2189,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: An execution price is set
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price = {}
@@ -2222,7 +2222,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency: A trading currency is set, fixed at JPY
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.trading_currency = {}
@@ -2247,7 +2247,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.trading_currency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Order Book Id: The underlying code is set; 0 is set for combination series
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.underlying_order_book_id = {}
@@ -2275,7 +2275,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.underlying_order_book_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2297,7 +2297,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message_type = {}
@@ -2325,7 +2325,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.username = {}
@@ -2350,7 +2350,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.username.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Equilibrium Price
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price = {}
@@ -2400,7 +2400,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.dissect = fu
   return jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp = {}
@@ -2450,7 +2450,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp.dissect = function(buffer, 
   return jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Nominal Value
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value = {}
@@ -2519,7 +2519,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price = {}
@@ -2569,7 +2569,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.dissect = function(buffe
   return jpx_osederivatives_geniuminet_glimpse_v2_2.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price From
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from = {}
@@ -2619,7 +2619,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.dissect = function(
   return jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price To
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to = {}
@@ -2669,7 +2669,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.dissect = function(bu
   return jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price = {}
@@ -2746,7 +2746,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Trade Price
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price = {}
@@ -2801,7 +2801,7 @@ end
 -- Dissect Jpx OseDerivatives GeniumInet Glimpse 2.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2821,7 +2821,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2841,7 +2841,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Completion Message: Sent after completing the transmission of snapshot data.
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.snapshot_completion_message = {}
@@ -2883,7 +2883,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.snapshot_completion_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ep Message: Provides the equilibrium price for the order reception hours.
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.ep_message = {}
@@ -2973,7 +2973,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.ep_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deleted Order Message: Provided when an order is deleted and does not exist in the order book.
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.deleted_order_message = {}
@@ -3027,7 +3027,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.deleted_order_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Notice With Trade Information Message: Provides an execution notice with trade
 -- information.
 
@@ -3122,7 +3122,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_with_trade_informati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Notice Message: Provides an execution notice. The Order ID of the order which is
 -- already in the order book is set.
 
@@ -3205,7 +3205,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: Provides quote data related to a new order.
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.new_order_message = {}
@@ -3279,7 +3279,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.new_order_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Data Message: Provides the trading status data of a trading instrument.
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.trading_status_data_message = {}
@@ -3329,7 +3329,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.trading_status_data_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Data Message: Provides system event update data.
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.system_event_data_message = {}
@@ -3375,7 +3375,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.system_event_data_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Data Message: Provides the tick size of a trading instrument.
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size_data_message = {}
@@ -3433,7 +3433,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size_data_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Information Basic Combination Message: Provides detailed data about the legs of
 -- combination trading instruments that can be traded on a given trading day.
 
@@ -3492,7 +3492,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_combination_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Information Basic Message: Provides detailed data about the series that can be traded on a
 -- given business day.
 
@@ -3621,7 +3621,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Provides data on the seconds when each message is disseminated.
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.seconds_message = {}
@@ -3670,7 +3670,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.seconds_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -3702,7 +3702,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -3796,7 +3796,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.sequenced_data_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -3839,7 +3839,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.login_rejected_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -3893,7 +3893,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.login_accepted_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3949,7 +3949,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.debug_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_payload = {}
@@ -3974,7 +3974,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_header = {}
@@ -4020,7 +4020,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_soup_bin_tcp_packet = {}
@@ -4101,7 +4101,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet = {}
@@ -4157,7 +4157,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.server_packet.dissect = function(buff
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -4177,7 +4177,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.logout_request.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4197,7 +4197,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.client_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -4259,7 +4259,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.unsequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -4314,7 +4314,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.login_request_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_payload = {}
@@ -4338,7 +4338,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.client_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_header = {}
@@ -4384,7 +4384,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_soup_bin_tcp_packet = {}
@@ -4465,7 +4465,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 jpx_osederivatives_geniuminet_glimpse_v2_2.client_packet = {}

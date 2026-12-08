@@ -288,7 +288,7 @@ end
 -- Asx AsxSecurities Trade Ouch 2.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -329,7 +329,7 @@ asx_asxsecurities_trade_ouch_v2_0.accepted_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 asx_asxsecurities_trade_ouch_v2_0.accepted_session = {}
@@ -354,7 +354,7 @@ asx_asxsecurities_trade_ouch_v2_0.accepted_session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity Of Participant: Capacity of the participant.
 
 asx_asxsecurities_trade_ouch_v2_0.capacity_of_participant = {}
@@ -388,7 +388,7 @@ asx_asxsecurities_trade_ouch_v2_0.capacity_of_participant.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Participant: Clearing participant identifier.
 
 asx_asxsecurities_trade_ouch_v2_0.clearing_participant = {}
@@ -416,7 +416,7 @@ asx_asxsecurities_trade_ouch_v2_0.clearing_participant.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Account: Client – a free text field typically used by the customer to indicate the
 -- ultimate client making the order.
 
@@ -442,7 +442,7 @@ asx_asxsecurities_trade_ouch_v2_0.client_account.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 asx_asxsecurities_trade_ouch_v2_0.client_packet_type = {}
@@ -478,7 +478,7 @@ asx_asxsecurities_trade_ouch_v2_0.client_packet_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crossing Key: Crossing key for Unintentional Crossing Prevention. When two orders from the same
 -- customer with the same crossing key trade out, the resulting trade is treated like a booked
 -- transaction and not published to the market as a trade. 0 (zero) means no Unintentional Crossing
@@ -509,7 +509,7 @@ asx_asxsecurities_trade_ouch_v2_0.crossing_key.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Info: Customer information – a free text field typically used by the customer to
 -- indicate the own order identifier.
 
@@ -535,7 +535,7 @@ asx_asxsecurities_trade_ouch_v2_0.customer_info.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Source: The deal source is a numeric code that gives information about how the execution
 -- took place. The code matches the deal_source_c variable disseminated in the ASX Trade Open
 -- Interface. Applicable values for OUCH: 1 = Single series to single series auto-matched during
@@ -588,7 +588,7 @@ asx_asxsecurities_trade_ouch_v2_0.deal_source.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 asx_asxsecurities_trade_ouch_v2_0.debug_text = {}
@@ -609,7 +609,7 @@ asx_asxsecurities_trade_ouch_v2_0.debug_text.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Directed Wholesale: Directed wholesale indicator for agency orders and transactions.
 
 asx_asxsecurities_trade_ouch_v2_0.directed_wholesale = {}
@@ -642,7 +642,7 @@ asx_asxsecurities_trade_ouch_v2_0.directed_wholesale.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Info: A free text field used at the customer's discretion.
 
 asx_asxsecurities_trade_ouch_v2_0.exchange_info = {}
@@ -667,7 +667,7 @@ asx_asxsecurities_trade_ouch_v2_0.exchange_info.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Venue: Execution venue.
 
 asx_asxsecurities_trade_ouch_v2_0.execution_venue = {}
@@ -702,7 +702,7 @@ asx_asxsecurities_trade_ouch_v2_0.execution_venue.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Order Token: The original order token used when the order was entered, not from any
 -- prior amendments.
 
@@ -728,7 +728,7 @@ asx_asxsecurities_trade_ouch_v2_0.existing_order_token.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Ignore, not currently used.
 
 asx_asxsecurities_trade_ouch_v2_0.filler = {}
@@ -753,7 +753,7 @@ asx_asxsecurities_trade_ouch_v2_0.filler.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intermediary Id: Intermediary identifier for agency orders and transactions.
 
 asx_asxsecurities_trade_ouch_v2_0.intermediary_id = {}
@@ -778,7 +778,7 @@ asx_asxsecurities_trade_ouch_v2_0.intermediary_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Assigned by ASX Trade to each match executed.
 
 asx_asxsecurities_trade_ouch_v2_0.match_id = {}
@@ -806,7 +806,7 @@ asx_asxsecurities_trade_ouch_v2_0.match_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Acceptable Quantity: MAQ of Centre Point Block order, Any Price Block order or Limit
 -- Sweep order when executing in Centre Point. Specifies the minimum quantity that must be traded in
 -- each execution cycle.
@@ -836,7 +836,7 @@ asx_asxsecurities_trade_ouch_v2_0.minimum_acceptable_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Not used by ASX. Set to zero.
 
 asx_asxsecurities_trade_ouch_v2_0.open_close = {}
@@ -864,7 +864,7 @@ asx_asxsecurities_trade_ouch_v2_0.open_close.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Order book identifier (i.e. the instrument identifier).
 
 asx_asxsecurities_trade_ouch_v2_0.order_book_id = {}
@@ -892,7 +892,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_book_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The order identifier assigned to the order by ASX Trade.
 
 asx_asxsecurities_trade_ouch_v2_0.order_id = {}
@@ -920,7 +920,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Origin: Origin or order information for agency orders and transactions.
 
 asx_asxsecurities_trade_ouch_v2_0.order_origin = {}
@@ -945,7 +945,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_origin.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State: Current state of the order.
 
 asx_asxsecurities_trade_ouch_v2_0.order_state = {}
@@ -979,7 +979,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_state.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Token: Client-generated order identifier
 
 asx_asxsecurities_trade_ouch_v2_0.order_token = {}
@@ -1014,7 +1014,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_token.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ouch Order Type
 
 asx_asxsecurities_trade_ouch_v2_0.ouch_order_type = {}
@@ -1055,7 +1055,7 @@ asx_asxsecurities_trade_ouch_v2_0.ouch_order_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 asx_asxsecurities_trade_ouch_v2_0.packet_length = {}
@@ -1083,7 +1083,7 @@ asx_asxsecurities_trade_ouch_v2_0.packet_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 asx_asxsecurities_trade_ouch_v2_0.password = {}
@@ -1108,7 +1108,7 @@ asx_asxsecurities_trade_ouch_v2_0.password.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Order Token: The original order token used when the order was entered, not from any
 -- prior amendments.
 
@@ -1134,7 +1134,7 @@ asx_asxsecurities_trade_ouch_v2_0.previous_order_token.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order (signed integer)
 
 asx_asxsecurities_trade_ouch_v2_0.price = {}
@@ -1168,7 +1168,7 @@ asx_asxsecurities_trade_ouch_v2_0.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Order quantity
 
 asx_asxsecurities_trade_ouch_v2_0.quantity = {}
@@ -1196,7 +1196,7 @@ asx_asxsecurities_trade_ouch_v2_0.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: The reason for the cancellation.
 
 asx_asxsecurities_trade_ouch_v2_0.reason = {}
@@ -1234,7 +1234,7 @@ asx_asxsecurities_trade_ouch_v2_0.reason.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: ASX Trade error code.
 
 asx_asxsecurities_trade_ouch_v2_0.reject_code = {}
@@ -1262,7 +1262,7 @@ asx_asxsecurities_trade_ouch_v2_0.reject_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 asx_asxsecurities_trade_ouch_v2_0.reject_reason_code = {}
@@ -1295,7 +1295,7 @@ asx_asxsecurities_trade_ouch_v2_0.reject_reason_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replacement Order Token: The original order token used when the order was entered, or the
 -- replacement order token from any prior amendments.
 
@@ -1321,7 +1321,7 @@ asx_asxsecurities_trade_ouch_v2_0.replacement_order_token.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1362,7 +1362,7 @@ asx_asxsecurities_trade_ouch_v2_0.requested_sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1388,7 +1388,7 @@ asx_asxsecurities_trade_ouch_v2_0.requested_session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 asx_asxsecurities_trade_ouch_v2_0.sequenced_message_type = {}
@@ -1424,7 +1424,7 @@ asx_asxsecurities_trade_ouch_v2_0.sequenced_message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 asx_asxsecurities_trade_ouch_v2_0.server_packet_type = {}
@@ -1461,7 +1461,7 @@ asx_asxsecurities_trade_ouch_v2_0.server_packet_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Quantity: For short sell orders, the portion of the quantity that is short.
 
 asx_asxsecurities_trade_ouch_v2_0.short_sell_quantity = {}
@@ -1489,7 +1489,7 @@ asx_asxsecurities_trade_ouch_v2_0.short_sell_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The type of order being entered.
 
 asx_asxsecurities_trade_ouch_v2_0.side = {}
@@ -1524,7 +1524,7 @@ asx_asxsecurities_trade_ouch_v2_0.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: The time validity of the order.
 
 asx_asxsecurities_trade_ouch_v2_0.time_in_force = {}
@@ -1558,7 +1558,7 @@ asx_asxsecurities_trade_ouch_v2_0.time_in_force.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Nanoseconds: UNIX time (number of nanoseconds since 1970-01-01 00:00:00 UTC).
 
 asx_asxsecurities_trade_ouch_v2_0.timestamp_nanoseconds = {}
@@ -1586,7 +1586,7 @@ asx_asxsecurities_trade_ouch_v2_0.timestamp_nanoseconds.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price that the order traded at (signed integer). Note: Number of decimals is
 -- specified in the ITCH Order Book Directory message: ASX Trade ITCH and Glimpse Specification. The
 -- number of decimal places for prices in ASX Trade OUCH is universally set to two decimal places,
@@ -1623,7 +1623,7 @@ asx_asxsecurities_trade_ouch_v2_0.trade_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity: Quantity that traded.
 
 asx_asxsecurities_trade_ouch_v2_0.traded_quantity = {}
@@ -1651,7 +1651,7 @@ asx_asxsecurities_trade_ouch_v2_0.traded_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 asx_asxsecurities_trade_ouch_v2_0.unsequenced_message_type = {}
@@ -1686,7 +1686,7 @@ asx_asxsecurities_trade_ouch_v2_0.unsequenced_message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 asx_asxsecurities_trade_ouch_v2_0.username = {}
@@ -1716,7 +1716,7 @@ end
 -- Dissect Asx AsxSecurities Trade Ouch 2.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1736,7 +1736,7 @@ asx_asxsecurities_trade_ouch_v2_0.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1756,7 +1756,7 @@ asx_asxsecurities_trade_ouch_v2_0.server_heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Attributes: Match attributes of the executed order
 
 asx_asxsecurities_trade_ouch_v2_0.match_attributes = {}
@@ -1807,7 +1807,7 @@ asx_asxsecurities_trade_ouch_v2_0.match_attributes.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: The Order Executed message is returned when an order partially or fully
 -- trades.
 
@@ -1878,7 +1878,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_executed_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Message: The Order Cancelled message informs the ASX Trade OUCH user that an
 -- order has been cancelled. This could be to acknowledge a Cancel Order or Cancel By Order Id
 -- message, or it could be as a result of system cancellation of an order.
@@ -1942,7 +1942,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_cancelled_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: The Order Replaced message acknowledges the receipt and acceptance of a
 -- valid Replace Order message.
 
@@ -2081,7 +2081,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_replaced_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Message: This message is returned when an Enter Order, Replace Order, Cancel Order
 -- or Cancel By Order ID message is rejected
 
@@ -2132,7 +2132,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_rejected_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Message: The Order Accepted message acknowledges the receipt and acceptance of a
 -- valid Enter Order message. The data fields from the Enter Order message are echoed back in the
 -- Order Accepted message, but some of the accepted values may differ from the entered values for
@@ -2270,7 +2270,7 @@ asx_asxsecurities_trade_ouch_v2_0.order_accepted_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2295,7 +2295,7 @@ asx_asxsecurities_trade_ouch_v2_0.sequenced_message.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2389,7 +2389,7 @@ asx_asxsecurities_trade_ouch_v2_0.sequenced_data_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2432,7 +2432,7 @@ asx_asxsecurities_trade_ouch_v2_0.login_rejected_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2486,7 +2486,7 @@ asx_asxsecurities_trade_ouch_v2_0.login_accepted_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2542,7 +2542,7 @@ asx_asxsecurities_trade_ouch_v2_0.debug_packet.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 asx_asxsecurities_trade_ouch_v2_0.server_payload = {}
@@ -2567,7 +2567,7 @@ asx_asxsecurities_trade_ouch_v2_0.server_payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 asx_asxsecurities_trade_ouch_v2_0.server_packet_header = {}
@@ -2613,7 +2613,7 @@ asx_asxsecurities_trade_ouch_v2_0.server_packet_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 asx_asxsecurities_trade_ouch_v2_0.server_soup_bin_tcp_packet = {}
@@ -2694,7 +2694,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 asx_asxsecurities_trade_ouch_v2_0.server_packet = {}
@@ -2748,7 +2748,7 @@ asx_asxsecurities_trade_ouch_v2_0.server_packet.dissect = function(buffer, packe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2768,7 +2768,7 @@ asx_asxsecurities_trade_ouch_v2_0.logout_request.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2788,7 +2788,7 @@ asx_asxsecurities_trade_ouch_v2_0.client_heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel By Order Id Message: The Cancel By Order ID message is used to cancel an existing own
 -- customer order that was entered with ASX Trade OUCH or another protocol (for example the OMNet
 -- API), using the order ID to identify the order being cancelled. The response to a successful
@@ -2842,7 +2842,7 @@ asx_asxsecurities_trade_ouch_v2_0.cancel_by_order_id_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: The Cancel Order message is used to cancel an existing order that was
 -- entered with ASX Trade OUCH, using the order token to identify the order being cancelled. The
 -- response to a successful Cancel Order message is an Order Cancelled message. If the cancellation
@@ -2887,7 +2887,7 @@ asx_asxsecurities_trade_ouch_v2_0.cancel_order_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: The Replace Order message is used to amend an existing order that was
 -- entered with ASX Trade OUCH. The response to a successful Replace Order message is an Order
 -- Replaced message. If the amendment is rejected, the Order Rejected message will be returned.
@@ -2991,7 +2991,7 @@ asx_asxsecurities_trade_ouch_v2_0.replace_order_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message: The Enter Order message is used to enter a new order into the market. The
 -- response to a successful Enter Order message is an Order Accepted message. If the order is
 -- rejected, the Order Rejected message will be returned.
@@ -3115,7 +3115,7 @@ asx_asxsecurities_trade_ouch_v2_0.enter_order_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -3139,7 +3139,7 @@ asx_asxsecurities_trade_ouch_v2_0.unsequenced_message.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3195,7 +3195,7 @@ asx_asxsecurities_trade_ouch_v2_0.unsequenced_data_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3250,7 +3250,7 @@ asx_asxsecurities_trade_ouch_v2_0.login_request_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 asx_asxsecurities_trade_ouch_v2_0.client_payload = {}
@@ -3274,7 +3274,7 @@ asx_asxsecurities_trade_ouch_v2_0.client_payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 asx_asxsecurities_trade_ouch_v2_0.client_packet_header = {}
@@ -3320,7 +3320,7 @@ asx_asxsecurities_trade_ouch_v2_0.client_packet_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 asx_asxsecurities_trade_ouch_v2_0.client_soup_bin_tcp_packet = {}
@@ -3401,7 +3401,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 asx_asxsecurities_trade_ouch_v2_0.client_packet = {}

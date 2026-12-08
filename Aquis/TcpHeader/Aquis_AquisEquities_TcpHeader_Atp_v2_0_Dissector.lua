@@ -91,7 +91,7 @@ end
 -- Aquis AquisEquities TcpHeader Atp 2.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of message including this header
 
 aquis_aquisequities_tcpheader_atp_v2_0.msg_length = {}
@@ -119,7 +119,7 @@ aquis_aquisequities_tcpheader_atp_v2_0.msg_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq No: Message sequence number, from the user or Aquis
 
 aquis_aquisequities_tcpheader_atp_v2_0.msg_seq_no = {}
@@ -147,7 +147,7 @@ aquis_aquisequities_tcpheader_atp_v2_0.msg_seq_no.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Atp Message type
 
 aquis_aquisequities_tcpheader_atp_v2_0.msg_type = {}
@@ -175,7 +175,7 @@ aquis_aquisequities_tcpheader_atp_v2_0.msg_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload
 
 aquis_aquisequities_tcpheader_atp_v2_0.payload = {}
@@ -208,7 +208,7 @@ end
 -- Dissect Aquis AquisEquities TcpHeader Atp 2.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Aquis Atp message header
 
 aquis_aquisequities_tcpheader_atp_v2_0.message_header = {}
@@ -258,7 +258,7 @@ aquis_aquisequities_tcpheader_atp_v2_0.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Aquis Atp Message
 
 aquis_aquisequities_tcpheader_atp_v2_0.message = {}
@@ -336,7 +336,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aquis Atp Tcp Message Block
 
 aquis_aquisequities_tcpheader_atp_v2_0.packet = {}

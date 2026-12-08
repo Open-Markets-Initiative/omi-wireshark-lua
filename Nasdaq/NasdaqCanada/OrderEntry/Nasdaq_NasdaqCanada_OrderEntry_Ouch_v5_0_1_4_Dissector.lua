@@ -359,7 +359,7 @@ end
 -- Nasdaq NasdaqCanada OrderEntry Ouch 5.0.1.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -400,7 +400,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.accepted_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.accepted_session = {}
@@ -425,7 +425,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.accepted_session.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account = {}
@@ -450,7 +450,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Request Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field = {}
@@ -482,7 +482,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_fiel
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field = {}
@@ -514,7 +514,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_fie
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithm Id: Unique identifier for the end-client (orders automatically generated on a
 -- predetermined basis)
 
@@ -540,7 +540,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.algorithm_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allow Conditional: N = No; Y = Yes. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional = {}
@@ -573,7 +573,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anonymous: N = No; Y = Yes. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous = {}
@@ -606,7 +606,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appendage Length: The length of the remaining Optional Appendage Field. Required. If no optional
 -- appendage, length=0
 
@@ -635,7 +635,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basket Trade: N = No; Y = Yes. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade = {}
@@ -668,7 +668,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Lei: Non-PO IIROC Dealer Member (Correspondent Broker)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_lei = {}
@@ -693,7 +693,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_lei.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Pref: Y = Yes; N = No. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref = {}
@@ -726,7 +726,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bypass: Order marker that indicates the order should only trade with displayed quantity. N = No;
 -- Y = Yes. Default N (No)
 
@@ -760,7 +760,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Request Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field = {}
@@ -792,7 +792,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Reasons the order was reduced or canceled. See Appendix C for the available
 -- reasons (printed as Reason)
 
@@ -861,7 +861,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field = {}
@@ -893,7 +893,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type = {}
@@ -929,7 +929,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conditional Order: C = Conditional Order (CXD only); X = eXtended Firm-up Time (XFT) conditional
 -- order (CXD only)
 
@@ -963,7 +963,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: TSX Broker Number on the opposite side of the trade. Will be set to 0 if the
 -- contra order is anonymous
 
@@ -992,7 +992,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field = {}
@@ -1024,7 +1024,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Rate: The current cumulative streaming rate the order is achieving. Includes multiple
 -- streams, if applicable.
 
@@ -1053,7 +1053,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Account: Account number for clients not eligible to obtain an LEI
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.customer_account = {}
@@ -1078,7 +1078,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.customer_account.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Lei: LEI for clients eligible to obtain an LEI including LEI of the foreign dealer
 -- equivalent (Encryption Required)
 
@@ -1104,7 +1104,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.customer_lei.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxd Connect: Y = Yes; N = No. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect = {}
@@ -1137,7 +1137,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_text = {}
@@ -1158,7 +1158,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_text.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decrement Shares: Total quantity of the order cancelled due to STP
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares = {}
@@ -1186,7 +1186,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Range: Quantity assigned to max floor orders indicating the range in which the displayed
 -- quantity will randomly increase or decrease.
 
@@ -1215,7 +1215,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field = {}
@@ -1283,7 +1283,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: S = Start of Day; E = End of Day
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code = {}
@@ -1316,7 +1316,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Destination: Indicates how the order should be routed: C = CXC; 2 = CX2; D = CXD; S = Smart
 -- Order Router (requires RoutingStrategy)
 
@@ -1352,7 +1352,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Broker: See Appendix F
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker = {}
@@ -1429,7 +1429,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execute Match: Y = Yes; N = No. Indicates that the trade was matched and suppressed due to no
 -- self-trade. Default N (No)
 
@@ -1463,7 +1463,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: Seconds to live. Must be less than 86400 (number of seconds in a day). Default 0
 -- (zero), no expire time
 
@@ -1492,7 +1492,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Up Id: Unique firm up ID for a Conditional match
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id = {}
@@ -1520,7 +1520,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gef Eligible: N = No; Y = Yes. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible = {}
@@ -1553,7 +1553,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Handl Inst: f = DAO; 1 = OPR Reprice; 5 = OPR Cancel. Default 1
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst = {}
@@ -1587,7 +1587,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Jitney: To mark an order as being executed on behalf of another broker: TSX Broker Number, 3
 -- digit numbers
 
@@ -1613,7 +1613,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.jitney.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Flag: Liquidity flag the order received. See Appendix E
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag = {}
@@ -1660,7 +1660,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Assigned by the exchange to identify the trade. Both the buy and sell executions
 -- participating in the trade will have the same match number
 
@@ -1689,7 +1689,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor: Represents the portion of the order to be displayed (0=Hidden). Default Max
 -- Floor=OrderQty
 
@@ -1718,7 +1718,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Rate: Required maximum rate for CXD PureStream Custom Reference Rate Range orders. Specified
 -- in percent as integer. Should be between 1% and 500%.
 
@@ -1747,7 +1747,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Works in conjunction with MinQtyType. Order will be rejected if Bypass=Y is combined
 -- with MinQty. Requires MaxFloor=0 (Hidden). Default 0 (zero), no minimum quantity
 
@@ -1776,7 +1776,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty Type: N = MAQ; m = MAQ at touch (CXD only); t = MQ at touch (CXD only); z = Minimum
 -- Quantity (MQ). Default N
 
@@ -1812,7 +1812,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Rate: Minimum rate for CXD PureStream Customer Reference Rate Range. Specified in percent as
 -- integer. Default 1 (1%)
 
@@ -1841,7 +1841,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nbbo Setter: Y = Order is NBBO Setter
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter = {}
@@ -1873,7 +1873,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next User Ref Num: The next available UserRefNum
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num = {}
@@ -1901,7 +1901,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Trade Feat: Defines the behavior of self-trade prevention when using NoTradeKey. If option E
 -- is selected, resulting trades are suppressed on public market data, and ExecuteMatch appendage
 -- will be returned to entry firm. Default N (Cancel Newest)
@@ -1938,7 +1938,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Trade Key: Participant-generated key prevents the order from trading against orders with the
 -- same key value
 
@@ -1964,7 +1964,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_key.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optional Field Length: Appendage Length Type
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length = {}
@@ -1992,7 +1992,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field = {}
@@ -2062,7 +2062,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field = {}
@@ -2094,7 +2094,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field = {}
@@ -2132,7 +2132,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Origination: Broker/Dealer needs to report, as specified by the customer
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination = {}
@@ -2166,7 +2166,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Total number of shares
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty = {}
@@ -2194,7 +2194,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The day-unique Order Reference Number assigned by Nasdaq Canada to this
 -- order
 
@@ -2223,7 +2223,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field = {}
@@ -2279,7 +2279,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field = {}
@@ -2312,7 +2312,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State: L = Order Live; D = Order Dead
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state = {}
@@ -2345,7 +2345,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig User Ref Num: This must be filled out with the Order UserRefNum sent on the Enter Order
 -- Message or last Replace Order Message
 
@@ -2374,7 +2374,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length = {}
@@ -2402,7 +2402,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.password = {}
@@ -2427,7 +2427,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.password.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset: Offset amount for the pegged value. Default 0 (zero), no peg offset
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset = {}
@@ -2461,7 +2461,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Type: M = Midpoint Peg; R = Primary Peg; x = Minimum Price Improvement; S = Seek Price
 -- Improvement; L = M-ELO (CXC Only); o = Odd Lot Liquidity Providing (OLP) (CXD Only)
 
@@ -2499,7 +2499,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Po Comment: A free-form pass-through field for use by the participants
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.po_comment = {}
@@ -2524,7 +2524,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.po_comment.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Maximum 999,999. A price of 0 will be treated as a market order. Implied 8 decimal places
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price = {}
@@ -2558,7 +2558,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Trade: N = No; Y = Yes. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade = {}
@@ -2591,7 +2591,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Program Trade: N = No; Y = Yes. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade = {}
@@ -2624,7 +2624,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pure Stream Connect: Y = Yes; N = No. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect = {}
@@ -2657,7 +2657,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The incremental number of shares just executed
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity = {}
@@ -2685,7 +2685,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Prevented From Trading: Shares that would have executed if the trade would have
 -- occurred. Depending on the STP type and the sizes of orders in question, the value for this field
 -- could differ from that in the Decrement Shares field.
@@ -2715,7 +2715,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: The reason the order was rejected. See Appendix D (printed as Reason)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason = {}
@@ -2880,7 +2880,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code = {}
@@ -2913,7 +2913,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field = {}
@@ -2945,7 +2945,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Request Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field = {}
@@ -2999,7 +2999,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_fiel
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Reason: Populated with a reason code if the order is repriced
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason = {}
@@ -3034,7 +3034,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -3075,7 +3075,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.requested_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -3101,7 +3101,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.requested_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restate Reason: The reason for this order being restated (printed as Reason)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason = {}
@@ -3135,7 +3135,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routing Arrangement Indicator: 0 = No routing arrangement in place; 1 = Routing arrangement in
 -- place
 
@@ -3169,7 +3169,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routing Strategy: Routing Strategy provided by Nasdaq Canada
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_strategy = {}
@@ -3194,7 +3194,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_strategy.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: When present, Nasdaq Canada order number as reported in the market data feed.
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id = {}
@@ -3222,7 +3222,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type = {}
@@ -3264,7 +3264,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type = {}
@@ -3301,7 +3301,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Marking Exempt: 0 = SME
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt = {}
@@ -3333,7 +3333,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: 1 = Buy; 2 = Sell; 5 = Sell Short
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side = {}
@@ -3367,7 +3367,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Canceled Optional Field: Appendage Id
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field = {}
@@ -3399,7 +3399,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Local/exchange symbol only
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.symbol = {}
@@ -3424,7 +3424,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Strategy: 1000 = Liquidity Rate 5-15%; 1001 = Liquidity Rate 5-30%; 1002 = Mach Two 10 -
 -- 200%; 1003 = Custom Liquidity Rate
 
@@ -3460,7 +3460,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: 0 = Day; 3 = Immediate or Cancel; 6 = Good Till Date (GTD), must be used with
 -- ExpireTime; 8 = Stream Or Kill (SOK), CXD PureStream only; P = Post-Only Order
 
@@ -3497,7 +3497,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Expressed as nanoseconds since midnight
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp = {}
@@ -3556,7 +3556,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tsxncib: Identifies Normal-Course Issuer Bid (NCIB) orders. N = No; Y = Yes. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib = {}
@@ -3589,7 +3589,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Umir Account Type: Required for Canadian regulatory reporting
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_account_type = {}
@@ -3625,7 +3625,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_account_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Umir Regulation Id: IA = Insider Account; SS = Significant Shareholder
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_regulation_id = {}
@@ -3655,7 +3655,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_regulation_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Umir User Id: Required for Canadian regulatory reporting, and represents the trading system's
 -- user ID for the trader
 
@@ -3681,7 +3681,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.umir_user_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type = {}
@@ -3716,7 +3716,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Ref Idx: User Reference Index - identifies the channel within the given port
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx = {}
@@ -3744,7 +3744,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Ref Num: As described above in Data Types. UserRefNum must be day-unique and strictly
 -- increasing for each OUCH account
 
@@ -3773,7 +3773,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.username = {}
@@ -3798,7 +3798,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.username.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wash Trade: Y = Yes; N = No. Default N (No)
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade = {}
@@ -3836,7 +3836,7 @@ end
 -- Dissect Nasdaq NasdaqCanada OrderEntry Ouch 5.0.1.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -3856,7 +3856,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.end_of_session.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3876,7 +3876,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_value = {}
@@ -3896,7 +3896,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_val
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_appendage = {}
@@ -3956,7 +3956,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_appendage.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Message: The Account Query Response message is sent in response to an
 -- Account Query Request to indicate the next available UserRefNum that can be used to identify new
 -- transactions. It only carries the Appendage Length and Optional Appendage fields if the Appendage
@@ -4046,7 +4046,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_value = {}
@@ -4067,7 +4067,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_value.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_appendage = {}
@@ -4127,7 +4127,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_appendage.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Message: The Order Restated Message is sent to indicate that the system has
 -- modified an order as part of its order management.
 
@@ -4212,7 +4212,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_value = {}
@@ -4232,7 +4232,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_value.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_appendage = {}
@@ -4292,7 +4292,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_appendage.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Message
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_message = {}
@@ -4376,7 +4376,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_value = {}
@@ -4396,7 +4396,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_value.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_appendage = {}
@@ -4456,7 +4456,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_appendage.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Message
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_message = {}
@@ -4540,7 +4540,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_value = {}
@@ -4560,7 +4560,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_value.diss
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_appendage = {}
@@ -4620,7 +4620,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_appendage.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Message: A Corrected Trade Message informs you that an execution has been
 -- corrected. The corrected trade details are provided in the message. You will always get an
 -- Executed Order Message prior to getting a Corrected Trade Message for a given execution. If no
@@ -4713,7 +4713,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_value = {}
@@ -4739,7 +4739,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_value.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_appendage = {}
@@ -4799,7 +4799,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_appendage.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An Executed Order Message informs you that all or part of an order has
 -- been executed.
 
@@ -4899,7 +4899,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Canceled Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_value = {}
@@ -4919,7 +4919,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_value.dissect
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Canceled Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_appendage = {}
@@ -4979,7 +4979,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_appendage.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Canceled Message
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_message = {}
@@ -5075,7 +5075,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_value = {}
@@ -5095,7 +5095,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_value.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_appendage = {}
@@ -5155,7 +5155,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_appendage.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Message: A Canceled Message informs you that an order has been reduced or
 -- canceled. This could be acknowledging a Cancel Order Message, or it could be the result of the
 -- order timing out or being canceled automatically.
@@ -5244,7 +5244,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_value = {}
@@ -5288,7 +5288,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_value.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_appendage = {}
@@ -5348,7 +5348,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_appendage.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: This message acknowledges the receipt and acceptance of a valid Replace
 -- Order Message. The data fields from the Replace Order Message are echoed back in this message.
 -- The OrderQty indicates how many shares were left exposed when the replacement completed.
@@ -5452,7 +5452,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_value = {}
@@ -5510,7 +5510,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_value.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_appendage = {}
@@ -5570,7 +5570,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_appendage.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Message: This message acknowledges the receipt and acceptance of a valid Enter
 -- Order Message. The data fields from the Enter Order Message are echoed back in this message. When
 -- the Order State is Order Dead (D) the order was accepted and automatically canceled and no
@@ -5684,7 +5684,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages signal events that affect the entire Nasdaq Canada
 -- system.
 
@@ -5731,7 +5731,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.system_event_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -5762,7 +5762,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -5856,7 +5856,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -5899,7 +5899,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_rejected_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -5953,7 +5953,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_accepted_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -6009,7 +6009,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.debug_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_payload = {}
@@ -6034,7 +6034,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_header = {}
@@ -6080,7 +6080,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_soup_bin_tcp_packet = {}
@@ -6161,7 +6161,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet = {}
@@ -6215,7 +6215,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet.dissect = function(bu
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -6235,7 +6235,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.logout_request.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -6255,7 +6255,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Request Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_value = {}
@@ -6275,7 +6275,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_valu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Request Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_appendage = {}
@@ -6335,7 +6335,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_appendage.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Request Message: The Account Query Request message can be used when recovering
 -- state to request the next available UserRefNum that can be used for identifying new transactions.
 
@@ -6411,7 +6411,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Request Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_value = {}
@@ -6431,7 +6431,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_value
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Request Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_appendage = {}
@@ -6491,7 +6491,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_appendage.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Request Message: The Cancel Order Message is used to request that an order be
 -- canceled or reduced. You must specify the new intended order size, the maximum number of shares
 -- that can be executed in total after the cancel is applied.
@@ -6574,7 +6574,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Request Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_value = {}
@@ -6616,7 +6616,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_valu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Request Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_appendage = {}
@@ -6676,7 +6676,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_appendage.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Request Message: The Replace Order Message allows you to alter most of the
 -- attributes of an order in a single message. This is more efficient than canceling an existing
 -- order and immediately succeeding it with a new order.
@@ -6771,7 +6771,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Optional Value: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_value = {}
@@ -6827,7 +6827,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_value.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Appendage
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_appendage = {}
@@ -6887,7 +6887,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_appendage.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_message = {}
@@ -6989,7 +6989,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -7013,7 +7013,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -7069,7 +7069,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -7124,7 +7124,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.login_request_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_payload = {}
@@ -7148,7 +7148,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_header = {}
@@ -7194,7 +7194,7 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_soup_bin_tcp_packet = {}
@@ -7275,7 +7275,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet = {}

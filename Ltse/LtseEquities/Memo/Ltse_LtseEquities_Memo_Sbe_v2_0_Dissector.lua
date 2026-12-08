@@ -264,7 +264,7 @@ local tree = {
 -- Ltse LtseEquities Memo Sbe 2.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id
 
 ltse_ltseequities_memo_sbe_v2_0.auction_id = {}
@@ -297,7 +297,7 @@ ltse_ltseequities_memo_sbe_v2_0.auction_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type
 
 ltse_ltseequities_memo_sbe_v2_0.auction_type = {}
@@ -359,7 +359,7 @@ ltse_ltseequities_memo_sbe_v2_0.auction_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Block length
 
 ltse_ltseequities_memo_sbe_v2_0.block_length = {}
@@ -387,7 +387,7 @@ ltse_ltseequities_memo_sbe_v2_0.block_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length Short: blockLength
 
 ltse_ltseequities_memo_sbe_v2_0.block_length_short = {}
@@ -415,7 +415,7 @@ ltse_ltseequities_memo_sbe_v2_0.block_length_short.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Group Id
 
 ltse_ltseequities_memo_sbe_v2_0.cancel_group_id = {}
@@ -448,7 +448,7 @@ ltse_ltseequities_memo_sbe_v2_0.cancel_group_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason
 
 ltse_ltseequities_memo_sbe_v2_0.cancel_reason = {}
@@ -552,7 +552,7 @@ ltse_ltseequities_memo_sbe_v2_0.cancel_reason.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ClOrdId
 
 ltse_ltseequities_memo_sbe_v2_0.clordid = {}
@@ -593,7 +593,7 @@ ltse_ltseequities_memo_sbe_v2_0.clordid.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Total number of messages to include in the replay
 
 ltse_ltseequities_memo_sbe_v2_0.count = {}
@@ -621,7 +621,7 @@ ltse_ltseequities_memo_sbe_v2_0.count.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty
 
 ltse_ltseequities_memo_sbe_v2_0.cum_qty = {}
@@ -649,7 +649,7 @@ ltse_ltseequities_memo_sbe_v2_0.cum_qty.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Capacity
 
 ltse_ltseequities_memo_sbe_v2_0.cust_order_capacity = {}
@@ -690,7 +690,7 @@ ltse_ltseequities_memo_sbe_v2_0.cust_order_capacity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Reason
 
 ltse_ltseequities_memo_sbe_v2_0.cxl_rej_reason = {}
@@ -761,7 +761,7 @@ ltse_ltseequities_memo_sbe_v2_0.cxl_rej_reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Response To
 
 ltse_ltseequities_memo_sbe_v2_0.cxl_rej_response_to = {}
@@ -806,7 +806,7 @@ ltse_ltseequities_memo_sbe_v2_0.cxl_rej_response_to.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Method
 
 ltse_ltseequities_memo_sbe_v2_0.display_method = {}
@@ -862,7 +862,7 @@ ltse_ltseequities_memo_sbe_v2_0.display_method.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Min Incr
 
 ltse_ltseequities_memo_sbe_v2_0.display_min_incr = {}
@@ -895,7 +895,7 @@ ltse_ltseequities_memo_sbe_v2_0.display_min_incr.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty
 
 ltse_ltseequities_memo_sbe_v2_0.display_qty = {}
@@ -928,7 +928,7 @@ ltse_ltseequities_memo_sbe_v2_0.display_qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id
 
 ltse_ltseequities_memo_sbe_v2_0.exec_id = {}
@@ -956,7 +956,7 @@ ltse_ltseequities_memo_sbe_v2_0.exec_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id
 
 ltse_ltseequities_memo_sbe_v2_0.exec_ref_id = {}
@@ -984,7 +984,7 @@ ltse_ltseequities_memo_sbe_v2_0.exec_ref_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason
 
 ltse_ltseequities_memo_sbe_v2_0.exec_restatement_reason = {}
@@ -1019,7 +1019,7 @@ ltse_ltseequities_memo_sbe_v2_0.exec_restatement_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time
 
 ltse_ltseequities_memo_sbe_v2_0.expire_time = {}
@@ -1054,7 +1054,7 @@ ltse_ltseequities_memo_sbe_v2_0.expire_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Restatement Reason
 
 ltse_ltseequities_memo_sbe_v2_0.extended_restatement_reason = {}
@@ -1113,7 +1113,7 @@ ltse_ltseequities_memo_sbe_v2_0.extended_restatement_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Higher Than Price
 
 ltse_ltseequities_memo_sbe_v2_0.higher_than_price = {}
@@ -1157,7 +1157,7 @@ ltse_ltseequities_memo_sbe_v2_0.higher_than_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Liquidity Ind
 
 ltse_ltseequities_memo_sbe_v2_0.last_liquidity_ind = {}
@@ -1193,7 +1193,7 @@ ltse_ltseequities_memo_sbe_v2_0.last_liquidity_ind.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Mkt
 
 ltse_ltseequities_memo_sbe_v2_0.last_mkt = {}
@@ -1234,7 +1234,7 @@ ltse_ltseequities_memo_sbe_v2_0.last_mkt.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 ltse_ltseequities_memo_sbe_v2_0.last_px = {}
@@ -1268,7 +1268,7 @@ ltse_ltseequities_memo_sbe_v2_0.last_px.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px Optional: LastPx
 
 ltse_ltseequities_memo_sbe_v2_0.last_px_optional = {}
@@ -1312,7 +1312,7 @@ ltse_ltseequities_memo_sbe_v2_0.last_px_optional.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty
 
 ltse_ltseequities_memo_sbe_v2_0.last_qty = {}
@@ -1340,7 +1340,7 @@ ltse_ltseequities_memo_sbe_v2_0.last_qty.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty Optional: LastQty
 
 ltse_ltseequities_memo_sbe_v2_0.last_qty_optional = {}
@@ -1373,7 +1373,7 @@ ltse_ltseequities_memo_sbe_v2_0.last_qty_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 ltse_ltseequities_memo_sbe_v2_0.leaves_qty = {}
@@ -1401,7 +1401,7 @@ ltse_ltseequities_memo_sbe_v2_0.leaves_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Id Optional: LnkId
 
 ltse_ltseequities_memo_sbe_v2_0.link_id_optional = {}
@@ -1447,7 +1447,7 @@ ltse_ltseequities_memo_sbe_v2_0.link_id_optional.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Broker Optional: LocateBroker
 
 ltse_ltseequities_memo_sbe_v2_0.locate_broker_optional = {}
@@ -1493,7 +1493,7 @@ ltse_ltseequities_memo_sbe_v2_0.locate_broker_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Reqd
 
 ltse_ltseequities_memo_sbe_v2_0.locate_reqd = {}
@@ -1536,7 +1536,7 @@ ltse_ltseequities_memo_sbe_v2_0.locate_reqd.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Code: The code for the rejection type
 
 ltse_ltseequities_memo_sbe_v2_0.login_reject_code = {}
@@ -1571,7 +1571,7 @@ ltse_ltseequities_memo_sbe_v2_0.login_reject_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Than Price
 
 ltse_ltseequities_memo_sbe_v2_0.lower_than_price = {}
@@ -1615,7 +1615,7 @@ ltse_ltseequities_memo_sbe_v2_0.lower_than_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: RejectReason
 
 ltse_ltseequities_memo_sbe_v2_0.mass_cancel_reject_reason = {}
@@ -1659,7 +1659,7 @@ ltse_ltseequities_memo_sbe_v2_0.mass_cancel_reject_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Sequence Number: The maximum sequence number currently published on this stream
 
 ltse_ltseequities_memo_sbe_v2_0.max_sequence_number = {}
@@ -1687,7 +1687,7 @@ ltse_ltseequities_memo_sbe_v2_0.max_sequence_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages which were sent in the replay
 
 ltse_ltseequities_memo_sbe_v2_0.message_count = {}
@@ -1715,7 +1715,7 @@ ltse_ltseequities_memo_sbe_v2_0.message_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total bytes following the header (does not include this header)
 
 ltse_ltseequities_memo_sbe_v2_0.message_length = {}
@@ -1743,7 +1743,7 @@ ltse_ltseequities_memo_sbe_v2_0.message_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 ltse_ltseequities_memo_sbe_v2_0.message_type = {}
@@ -1791,7 +1791,7 @@ ltse_ltseequities_memo_sbe_v2_0.message_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty
 
 ltse_ltseequities_memo_sbe_v2_0.min_qty = {}
@@ -1824,7 +1824,7 @@ ltse_ltseequities_memo_sbe_v2_0.min_qty.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: The first requested sequence number
 
 ltse_ltseequities_memo_sbe_v2_0.next_sequence_number = {}
@@ -1852,7 +1852,7 @@ ltse_ltseequities_memo_sbe_v2_0.next_sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Groups: A count of repeating groups at the root level of the message
 
 ltse_ltseequities_memo_sbe_v2_0.num_groups = {}
@@ -1880,7 +1880,7 @@ ltse_ltseequities_memo_sbe_v2_0.num_groups.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 ltse_ltseequities_memo_sbe_v2_0.num_in_group = {}
@@ -1908,7 +1908,7 @@ ltse_ltseequities_memo_sbe_v2_0.num_in_group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status
 
 ltse_ltseequities_memo_sbe_v2_0.ord_status = {}
@@ -1971,7 +1971,7 @@ ltse_ltseequities_memo_sbe_v2_0.ord_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 ltse_ltseequities_memo_sbe_v2_0.ord_type = {}
@@ -2019,7 +2019,7 @@ ltse_ltseequities_memo_sbe_v2_0.ord_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 ltse_ltseequities_memo_sbe_v2_0.order_capacity = {}
@@ -2067,7 +2067,7 @@ ltse_ltseequities_memo_sbe_v2_0.order_capacity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 ltse_ltseequities_memo_sbe_v2_0.order_id = {}
@@ -2095,7 +2095,7 @@ ltse_ltseequities_memo_sbe_v2_0.order_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Optional: OrderID
 
 ltse_ltseequities_memo_sbe_v2_0.order_id_optional = {}
@@ -2128,7 +2128,7 @@ ltse_ltseequities_memo_sbe_v2_0.order_id_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 ltse_ltseequities_memo_sbe_v2_0.order_qty = {}
@@ -2156,7 +2156,7 @@ ltse_ltseequities_memo_sbe_v2_0.order_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: RejectReason
 
 ltse_ltseequities_memo_sbe_v2_0.order_reject_reason = {}
@@ -2284,7 +2284,7 @@ ltse_ltseequities_memo_sbe_v2_0.order_reject_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId
 
 ltse_ltseequities_memo_sbe_v2_0.origclordid = {}
@@ -2325,7 +2325,7 @@ ltse_ltseequities_memo_sbe_v2_0.origclordid.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId Optional: OrigClOrdID
 
 ltse_ltseequities_memo_sbe_v2_0.origclordid_optional = {}
@@ -2371,7 +2371,7 @@ ltse_ltseequities_memo_sbe_v2_0.origclordid_optional.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id
 
 ltse_ltseequities_memo_sbe_v2_0.party_id = {}
@@ -2412,7 +2412,7 @@ ltse_ltseequities_memo_sbe_v2_0.party_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Source
 
 ltse_ltseequities_memo_sbe_v2_0.party_id_source = {}
@@ -2450,7 +2450,7 @@ ltse_ltseequities_memo_sbe_v2_0.party_id_source.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role
 
 ltse_ltseequities_memo_sbe_v2_0.party_role = {}
@@ -2483,7 +2483,7 @@ ltse_ltseequities_memo_sbe_v2_0.party_role.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset Value
 
 ltse_ltseequities_memo_sbe_v2_0.peg_offset_value = {}
@@ -2527,7 +2527,7 @@ ltse_ltseequities_memo_sbe_v2_0.peg_offset_value.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Price Type
 
 ltse_ltseequities_memo_sbe_v2_0.peg_price_type = {}
@@ -2568,7 +2568,7 @@ ltse_ltseequities_memo_sbe_v2_0.peg_price_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Message Count: The number of messages to be delivered in this replay
 
 ltse_ltseequities_memo_sbe_v2_0.pending_message_count = {}
@@ -2596,7 +2596,7 @@ ltse_ltseequities_memo_sbe_v2_0.pending_message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 ltse_ltseequities_memo_sbe_v2_0.price = {}
@@ -2640,7 +2640,7 @@ ltse_ltseequities_memo_sbe_v2_0.price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Reject Code: The code for the rejection type
 
 ltse_ltseequities_memo_sbe_v2_0.replay_reject_code = {}
@@ -2675,7 +2675,7 @@ ltse_ltseequities_memo_sbe_v2_0.replay_reject_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Behavior
 
 ltse_ltseequities_memo_sbe_v2_0.reprice_behavior = {}
@@ -2716,7 +2716,7 @@ ltse_ltseequities_memo_sbe_v2_0.reprice_behavior.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Frequency
 
 ltse_ltseequities_memo_sbe_v2_0.reprice_frequency = {}
@@ -2760,7 +2760,7 @@ ltse_ltseequities_memo_sbe_v2_0.reprice_frequency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserve Replenish Timing
 
 ltse_ltseequities_memo_sbe_v2_0.reserve_replenish_timing = {}
@@ -2801,7 +2801,7 @@ ltse_ltseequities_memo_sbe_v2_0.reserve_replenish_timing.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Group Id
 
 ltse_ltseequities_memo_sbe_v2_0.risk_group_id = {}
@@ -2834,7 +2834,7 @@ ltse_ltseequities_memo_sbe_v2_0.risk_group_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 ltse_ltseequities_memo_sbe_v2_0.schema_id = {}
@@ -2866,7 +2866,7 @@ ltse_ltseequities_memo_sbe_v2_0.schema_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group
 
 ltse_ltseequities_memo_sbe_v2_0.security_group = {}
@@ -2904,7 +2904,7 @@ ltse_ltseequities_memo_sbe_v2_0.security_group.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Prevention
 
 ltse_ltseequities_memo_sbe_v2_0.self_trade_prevention = {}
@@ -2954,7 +2954,7 @@ ltse_ltseequities_memo_sbe_v2_0.self_trade_prevention.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 ltse_ltseequities_memo_sbe_v2_0.sending_time = {}
@@ -2982,7 +2982,7 @@ ltse_ltseequities_memo_sbe_v2_0.sending_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The identifier for the session for which data is desired
 
 ltse_ltseequities_memo_sbe_v2_0.session_id = {}
@@ -3010,7 +3010,7 @@ ltse_ltseequities_memo_sbe_v2_0.session_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 ltse_ltseequities_memo_sbe_v2_0.side = {}
@@ -3061,7 +3061,7 @@ ltse_ltseequities_memo_sbe_v2_0.side.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: Side
 
 ltse_ltseequities_memo_sbe_v2_0.side_optional = {}
@@ -3120,7 +3120,7 @@ ltse_ltseequities_memo_sbe_v2_0.side_optional.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Group Id
 
 ltse_ltseequities_memo_sbe_v2_0.stp_group_id = {}
@@ -3153,7 +3153,7 @@ ltse_ltseequities_memo_sbe_v2_0.stp_group_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Reject Code: The code for the rejection type
 
 ltse_ltseequities_memo_sbe_v2_0.stream_reject_code = {}
@@ -3187,7 +3187,7 @@ ltse_ltseequities_memo_sbe_v2_0.stream_reject_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supported Request Mode: The request mode that this connection supports
 
 ltse_ltseequities_memo_sbe_v2_0.supported_request_mode = {}
@@ -3221,7 +3221,7 @@ ltse_ltseequities_memo_sbe_v2_0.supported_request_mode.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 ltse_ltseequities_memo_sbe_v2_0.symbol = {}
@@ -3262,7 +3262,7 @@ ltse_ltseequities_memo_sbe_v2_0.symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx
 
 ltse_ltseequities_memo_sbe_v2_0.symbol_sfx = {}
@@ -3308,7 +3308,7 @@ ltse_ltseequities_memo_sbe_v2_0.symbol_sfx.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 ltse_ltseequities_memo_sbe_v2_0.template_id = {}
@@ -3357,7 +3357,7 @@ ltse_ltseequities_memo_sbe_v2_0.template_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 ltse_ltseequities_memo_sbe_v2_0.time_in_force = {}
@@ -3417,7 +3417,7 @@ ltse_ltseequities_memo_sbe_v2_0.time_in_force.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Login Token
 
 ltse_ltseequities_memo_sbe_v2_0.token = {}
@@ -3445,7 +3445,7 @@ ltse_ltseequities_memo_sbe_v2_0.token.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Type: Login Token type
 
 ltse_ltseequities_memo_sbe_v2_0.token_type = {}
@@ -3473,7 +3473,7 @@ ltse_ltseequities_memo_sbe_v2_0.token_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sequence Count: The count of messages that were sent on this stream
 
 ltse_ltseequities_memo_sbe_v2_0.total_sequence_count = {}
@@ -3501,7 +3501,7 @@ ltse_ltseequities_memo_sbe_v2_0.total_sequence_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 ltse_ltseequities_memo_sbe_v2_0.transact_time = {}
@@ -3529,7 +3529,7 @@ ltse_ltseequities_memo_sbe_v2_0.transact_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id
 
 ltse_ltseequities_memo_sbe_v2_0.trd_match_id = {}
@@ -3557,7 +3557,7 @@ ltse_ltseequities_memo_sbe_v2_0.trd_match_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Matching Id
 
 ltse_ltseequities_memo_sbe_v2_0.trd_matching_id = {}
@@ -3585,7 +3585,7 @@ ltse_ltseequities_memo_sbe_v2_0.trd_matching_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 ltse_ltseequities_memo_sbe_v2_0.version = {}
@@ -3622,7 +3622,7 @@ end
 -- Dissect Ltse LtseEquities Memo Sbe 2.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Message
 
 ltse_ltseequities_memo_sbe_v2_0.mass_cancel_reject_message = {}
@@ -3696,7 +3696,7 @@ ltse_ltseequities_memo_sbe_v2_0.mass_cancel_reject_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message
 
 ltse_ltseequities_memo_sbe_v2_0.order_cancel_reject_message = {}
@@ -3754,7 +3754,7 @@ ltse_ltseequities_memo_sbe_v2_0.order_cancel_reject_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parties Group: Parties
 
 ltse_ltseequities_memo_sbe_v2_0.parties_group = {}
@@ -3810,7 +3810,7 @@ ltse_ltseequities_memo_sbe_v2_0.parties_group.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repeating Group Dimensions
 
 ltse_ltseequities_memo_sbe_v2_0.repeating_group_dimensions = {}
@@ -3856,7 +3856,7 @@ ltse_ltseequities_memo_sbe_v2_0.repeating_group_dimensions.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parties Groups: Parties Block
 
 ltse_ltseequities_memo_sbe_v2_0.parties_groups = {}
@@ -3915,7 +3915,7 @@ ltse_ltseequities_memo_sbe_v2_0.parties_groups.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Restatement Message: ExecutionReport_RestatementMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_restatement_message = {}
@@ -4027,7 +4027,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_restatement_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Details: ExecutionDetailsType bit set
 
 ltse_ltseequities_memo_sbe_v2_0.execution_details = {}
@@ -4152,7 +4152,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_details.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Break Message: ExecutionReport_TradeBreakMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_trade_break_message = {}
@@ -4269,7 +4269,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_trade_break_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Correction Message: ExecutionReport_TradeCorrectionMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_trade_correction_message = {}
@@ -4396,7 +4396,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_trade_correction_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Replaced Message: ExecutionReport_ReplacedMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_replaced_message = {}
@@ -4538,7 +4538,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_replaced_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Replace Message: ExecutionReport_PendingReplaceMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_pending_replace_message = {}
@@ -4675,7 +4675,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_pending_replace_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Done Message
 
 ltse_ltseequities_memo_sbe_v2_0.mass_cancel_done_message = {}
@@ -4721,7 +4721,7 @@ ltse_ltseequities_memo_sbe_v2_0.mass_cancel_done_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Canceled Message: ExecutionReport_CanceledMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_canceled_message = {}
@@ -4823,7 +4823,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_canceled_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Mass Cancel Message
 
 ltse_ltseequities_memo_sbe_v2_0.pending_mass_cancel_message = {}
@@ -4893,7 +4893,7 @@ ltse_ltseequities_memo_sbe_v2_0.pending_mass_cancel_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Cancel Message: ExecutionReport_PendingCancelMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_pending_cancel_message = {}
@@ -4995,7 +4995,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_pending_cancel_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Message: ExecutionReport_TradeMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_trade_message = {}
@@ -5132,7 +5132,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_trade_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Rejected Message: ExecutionReport_RejectedMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_rejected_message = {}
@@ -5229,7 +5229,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_rejected_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Exec Inst: ExtendedExecInstType bit set
 
 ltse_ltseequities_memo_sbe_v2_0.extended_exec_inst = {}
@@ -5284,7 +5284,7 @@ ltse_ltseequities_memo_sbe_v2_0.extended_exec_inst.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst: ExecInstType bit set
 
 ltse_ltseequities_memo_sbe_v2_0.exec_inst = {}
@@ -5346,7 +5346,7 @@ ltse_ltseequities_memo_sbe_v2_0.exec_inst.dissect = function(buffer, offset, pac
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report New Message: ExecutionReport_NewMessage
 
 ltse_ltseequities_memo_sbe_v2_0.execution_report_new_message = {}
@@ -5573,7 +5573,7 @@ ltse_ltseequities_memo_sbe_v2_0.execution_report_new_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Memo message body sent by Ltse to the firm
 
 ltse_ltseequities_memo_sbe_v2_0.server_payload = {}
@@ -5606,7 +5606,7 @@ ltse_ltseequities_memo_sbe_v2_0.server_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 ltse_ltseequities_memo_sbe_v2_0.sbe_header = {}
@@ -5664,7 +5664,7 @@ ltse_ltseequities_memo_sbe_v2_0.sbe_header.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sbe Message: Sbe message sent by Ltse to the firm
 
 ltse_ltseequities_memo_sbe_v2_0.server_sbe_message = {}
@@ -5722,7 +5722,7 @@ ltse_ltseequities_memo_sbe_v2_0.server_sbe_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Ltse Tcp sequenced message
 
 ltse_ltseequities_memo_sbe_v2_0.sequenced_message = {}
@@ -5769,7 +5769,7 @@ ltse_ltseequities_memo_sbe_v2_0.sequenced_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Complete Message: Ltse Tcp Stream Complete Message
 
 ltse_ltseequities_memo_sbe_v2_0.stream_complete_message = {}
@@ -5811,7 +5811,7 @@ ltse_ltseequities_memo_sbe_v2_0.stream_complete_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Rejected Message: Ltse Tcp Stream Rejected Message
 
 ltse_ltseequities_memo_sbe_v2_0.stream_rejected_message = {}
@@ -5853,7 +5853,7 @@ ltse_ltseequities_memo_sbe_v2_0.stream_rejected_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Begin Message: Ltse Tcp Stream Begin Message
 
 ltse_ltseequities_memo_sbe_v2_0.stream_begin_message = {}
@@ -5899,7 +5899,7 @@ ltse_ltseequities_memo_sbe_v2_0.stream_begin_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: Ltse Tcp Replay Complete Message
 
 ltse_ltseequities_memo_sbe_v2_0.replay_complete_message = {}
@@ -5941,7 +5941,7 @@ ltse_ltseequities_memo_sbe_v2_0.replay_complete_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Rejected Message: Ltse Tcp Replay Rejected Message
 
 ltse_ltseequities_memo_sbe_v2_0.replay_rejected_message = {}
@@ -5983,7 +5983,7 @@ ltse_ltseequities_memo_sbe_v2_0.replay_rejected_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Begin Message: Ltse Tcp Replay Begin Message
 
 ltse_ltseequities_memo_sbe_v2_0.replay_begin_message = {}
@@ -6029,7 +6029,7 @@ ltse_ltseequities_memo_sbe_v2_0.replay_begin_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session Message: Ltse Tcp Start of Session Message
 
 ltse_ltseequities_memo_sbe_v2_0.start_of_session_message = {}
@@ -6071,7 +6071,7 @@ ltse_ltseequities_memo_sbe_v2_0.start_of_session_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: Ltse Tcp Login Rejected Message
 
 ltse_ltseequities_memo_sbe_v2_0.login_rejected_message = {}
@@ -6113,7 +6113,7 @@ ltse_ltseequities_memo_sbe_v2_0.login_rejected_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: Ltse Tcp Login Accepted Message
 
 ltse_ltseequities_memo_sbe_v2_0.login_accepted_message = {}
@@ -6155,7 +6155,7 @@ ltse_ltseequities_memo_sbe_v2_0.login_accepted_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by Ltse to the firm, dispatched on the message type
 
 ltse_ltseequities_memo_sbe_v2_0.server_data = {}
@@ -6184,7 +6184,7 @@ ltse_ltseequities_memo_sbe_v2_0.server_data.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Tcp Common Header
 
 ltse_ltseequities_memo_sbe_v2_0.common_header = {}
@@ -6230,7 +6230,7 @@ ltse_ltseequities_memo_sbe_v2_0.common_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Ltse Tcp packet sent by Ltse to the firm
 
 ltse_ltseequities_memo_sbe_v2_0.server_packet = {}
@@ -6256,7 +6256,7 @@ ltse_ltseequities_memo_sbe_v2_0.server_packet.dissect = function(buffer, packet,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Message
 
 ltse_ltseequities_memo_sbe_v2_0.mass_cancel_request_message = {}
@@ -6322,7 +6322,7 @@ ltse_ltseequities_memo_sbe_v2_0.mass_cancel_request_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message
 
 ltse_ltseequities_memo_sbe_v2_0.order_cancel_request_message = {}
@@ -6380,7 +6380,7 @@ ltse_ltseequities_memo_sbe_v2_0.order_cancel_request_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Request Message
 
 ltse_ltseequities_memo_sbe_v2_0.order_cancel_replace_request_message = {}
@@ -6466,7 +6466,7 @@ ltse_ltseequities_memo_sbe_v2_0.order_cancel_replace_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Message
 
 ltse_ltseequities_memo_sbe_v2_0.new_order_single_message = {}
@@ -6658,7 +6658,7 @@ ltse_ltseequities_memo_sbe_v2_0.new_order_single_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Memo message body sent by the firm to Ltse
 
 ltse_ltseequities_memo_sbe_v2_0.client_payload = {}
@@ -6681,7 +6681,7 @@ ltse_ltseequities_memo_sbe_v2_0.client_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sbe Message: Sbe message sent by the firm to Ltse
 
 ltse_ltseequities_memo_sbe_v2_0.client_sbe_message = {}
@@ -6739,7 +6739,7 @@ ltse_ltseequities_memo_sbe_v2_0.client_sbe_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Ltse Tcp unsequenced message
 
 ltse_ltseequities_memo_sbe_v2_0.unsequenced_message = {}
@@ -6786,7 +6786,7 @@ ltse_ltseequities_memo_sbe_v2_0.unsequenced_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Request Message: Ltse Tcp Stream Request message
 
 ltse_ltseequities_memo_sbe_v2_0.stream_request_message = {}
@@ -6832,7 +6832,7 @@ ltse_ltseequities_memo_sbe_v2_0.stream_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay All Request Message: Ltse Tcp Replay All Request message
 
 ltse_ltseequities_memo_sbe_v2_0.replay_all_request_message = {}
@@ -6874,7 +6874,7 @@ ltse_ltseequities_memo_sbe_v2_0.replay_all_request_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Ltse Tcp Replay Request message
 
 ltse_ltseequities_memo_sbe_v2_0.replay_request_message = {}
@@ -6924,7 +6924,7 @@ ltse_ltseequities_memo_sbe_v2_0.replay_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Ltse Tcp Login message
 
 ltse_ltseequities_memo_sbe_v2_0.login_request_message = {}
@@ -6970,7 +6970,7 @@ ltse_ltseequities_memo_sbe_v2_0.login_request_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data: Session message body sent by the firm to Ltse, dispatched on the message type
 
 ltse_ltseequities_memo_sbe_v2_0.client_data = {}
@@ -6994,7 +6994,7 @@ ltse_ltseequities_memo_sbe_v2_0.client_data.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Ltse Tcp packet sent by the firm to Ltse
 
 ltse_ltseequities_memo_sbe_v2_0.client_packet = {}

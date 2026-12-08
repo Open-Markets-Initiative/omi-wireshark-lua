@@ -912,7 +912,7 @@ end
 -- Tmx Mx SolaTcpRetransmission Hsvf 1.13.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_fraction_indicator = {}
@@ -1013,7 +1013,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_fraction_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric: Ask Price for the future contract For Implied, it represents the
 -- best (1st limit) indicative implied ask price
 
@@ -1054,7 +1054,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Opening: Ask Price for the future contract For Implied, it represents the
 -- best (1st limit) indicative implied ask price
 
@@ -1083,7 +1083,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_opening.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric: Ask price for the strategy instrument For Implied, it represents the
 -- best (1st limit) indicative implied ask price
 
@@ -1124,7 +1124,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Opening: Ask price for the strategy instrument For Implied, it represents the
 -- best (1st limit) indicative implied ask price
 
@@ -1153,7 +1153,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_opening.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Sign: For Ask Price field
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_sign = {}
@@ -1186,7 +1186,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_sign.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary: Closing or most recent ask price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary = {}
@@ -1226,7 +1226,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Number of option contracts represented by the Ask Price. If size is greater than 99999,
 -- the 5th character becomes an exponent
 
@@ -1272,7 +1272,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_fraction_indicator = {}
@@ -1373,7 +1373,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_fraction_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric: Bid price for the strategy instrument For Implied, it represents the
 -- best (1st limit) indicative implied bid price
 
@@ -1414,7 +1414,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Opening: Bid price for the strategy instrument For Implied, it represents the
 -- best (1st limit) indicative implied bid price
 
@@ -1443,7 +1443,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_opening.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Sign: For Bid Price field
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_sign = {}
@@ -1476,7 +1476,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_sign.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary: Closing or most recent bid price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary = {}
@@ -1516,7 +1516,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Number of option contracts represented by the Bid Price. If size is greater than 99999,
 -- the 5th character becomes an exponent
 
@@ -1562,7 +1562,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletin Type
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bulletin_type = {}
@@ -1595,7 +1595,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bulletin_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date: Current Business date, YYYYMMDD
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.business_date = {}
@@ -1629,7 +1629,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.business_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put Code: Call or Put
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.call_put_code = {}
@@ -1662,7 +1662,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.call_put_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Type: Identifies the type of message being sent
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.client_message_type = {}
@@ -1693,7 +1693,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.client_message_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continue Marker
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.continue_marker = {}
@@ -1738,7 +1738,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.continue_marker.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Defines the quantity of an underlying per contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.contract_size = {}
@@ -1778,7 +1778,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.contract_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor = {}
@@ -1818,7 +1818,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_fraction_indicator = {}
@@ -1919,7 +1919,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_fraction_indicator.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon: Bond Coupon rate
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon = {}
@@ -1959,7 +1959,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Fraction Indicator: Coupon rate decimal indicator
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_fraction_indicator = {}
@@ -2060,7 +2060,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_fraction_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Defines the currency of an underlying
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.currency = {}
@@ -2095,7 +2095,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.currency.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Type: Indicates the delivery type of the instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.delivery_type = {}
@@ -2128,7 +2128,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.delivery_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End: Ending message number
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.end_ = {}
@@ -2168,7 +2168,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.end_.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.error_code = {}
@@ -2223,7 +2223,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.error_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Msg: Error Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.error_msg = {}
@@ -2251,7 +2251,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.error_msg.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Id: Exchange on which the trade occurred
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.exchange_id = {}
@@ -2283,7 +2283,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.exchange_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Expiry Date, YYMMDD
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_date = {}
@@ -2320,7 +2320,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Day: Expiry day of the option
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_day = {}
@@ -2360,7 +2360,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_day.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Month: Option expiry month code
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_month = {}
@@ -2415,7 +2415,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_month.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Month Strategy: Contract expiry month from the first expiring leg
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_month_strategy = {}
@@ -2443,7 +2443,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_month_strategy.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Year: Last two digits of the option expiry year
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_year = {}
@@ -2483,7 +2483,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_year.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source: Last price obtained from an external pricing source
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source = {}
@@ -2523,7 +2523,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price Fraction Indicator: Fraction indicator for last price obtained from external
 -- pricing source
 
@@ -2625,7 +2625,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_fraction_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Instrument: group of the instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.group_instrument = {}
@@ -2653,7 +2653,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.group_instrument.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Status: Group status of the trading instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.group_status = {}
@@ -2709,7 +2709,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.group_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest trade price of the day or current high price if sent after a cancellation
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price = {}
@@ -2749,7 +2749,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_fraction_indicator = {}
@@ -2850,7 +2850,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_fraction_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Sign: For the High Price field
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_sign = {}
@@ -2883,7 +2883,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_sign.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument = {}
@@ -2911,7 +2911,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument External Code: External identifier used by traders when entering an order
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_external_code = {}
@@ -2936,7 +2936,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_external_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Marker: Indicates instrument status
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_status_marker = {}
@@ -2998,7 +2998,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_status_marker.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Closing or most recent trade price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price = {}
@@ -3038,7 +3038,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_fraction_indicator = {}
@@ -3139,7 +3139,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_fraction_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Sign: For the Last Price field
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_sign = {}
@@ -3172,7 +3172,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_sign.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Datetime: Indicates when the instrument stops trading
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_trading_datetime = {}
@@ -3221,7 +3221,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_trading_datetime.dissect = functi
   return offset + length, text
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Group Instrument: Group of the Leg Instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_group_instrument = {}
@@ -3249,7 +3249,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_group_instrument.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_instrument = {}
@@ -3277,7 +3277,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_instrument.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price: Significant if the leg is a fixed leg of a covered strategy
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price = {}
@@ -3317,7 +3317,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_fraction_indicator = {}
@@ -3418,7 +3418,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_fraction_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta: Quantity (bought or sold) on underlying in the strategy
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta = {}
@@ -3458,7 +3458,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_fraction_indicator = {}
@@ -3559,7 +3559,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_fraction_indicator.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Of Market Depth: Level of market depth. 1 to 5 and A (Implied)
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.level_of_market_depth = {}
@@ -3596,7 +3596,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.level_of_market_depth.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line: Specific address and port on which market is disseminated based on a list of CPUs and
 -- Market Depth Setting. Refer to Line Definitions
 
@@ -3632,7 +3632,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.line.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Timestamp: Time submitted
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.login_timestamp = {}
@@ -3672,7 +3672,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.login_timestamp.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest trade price of the day or current low price if sent after a cancellation
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price = {}
@@ -3712,7 +3712,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_fraction_indicator = {}
@@ -3813,7 +3813,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_fraction_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Sign: For the Low Price field
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_sign = {}
@@ -3846,7 +3846,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_sign.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Flow Indicator: Defines the type of instruments
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.market_flow_indicator = {}
@@ -3874,7 +3874,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.market_flow_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Bond expiration
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maturity_date = {}
@@ -3899,7 +3899,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maturity_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Number Of Contracts Per Order: Maximum authorized number of contract per order
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_number_of_contracts_per_order = {}
@@ -3944,7 +3944,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_number_of_contracts_per_order.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Fraction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -4046,7 +4046,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_fraction_indic
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures: Maximum threshold price authorized for an option contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures = {}
@@ -4086,7 +4086,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options: Maximum threshold price authorized for an option contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options = {}
@@ -4126,7 +4126,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Timestamp: System timestamp, YYYYMMDDHHMMSSmmmuuu.
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.message_timestamp = {}
@@ -4177,7 +4177,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.message_timestamp.dissect = function(b
   return offset + length, text
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Identifies the type of message being sent
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.message_type = {}
@@ -4257,7 +4257,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price: Starting price for this tick entry
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price = {}
@@ -4297,7 +4297,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_fraction_indicator = {}
@@ -4398,7 +4398,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_fraction_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Number Of Contracts Per Order: Minimum authorized number of contract per order
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_number_of_contracts_per_order = {}
@@ -4443,7 +4443,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_number_of_contracts_per_order.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Fraction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -4545,7 +4545,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_fraction_indic
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures: Minimum threshold price authorized for an option contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures = {}
@@ -4585,7 +4585,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options: Minimum threshold price authorized for an option contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options = {}
@@ -4625,7 +4625,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change: Net change = last trade price – previous settlement price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change = {}
@@ -4665,7 +4665,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Fraction Indicator: Fraction indicator for the net change
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_fraction_indicator = {}
@@ -4766,7 +4766,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_fraction_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Sign: For the net change field
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_sign = {}
@@ -4799,7 +4799,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_sign.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Ask Orders: Number of Ask Orders, present at a given moment, in the order book. For
 -- Implied, it represents the indicative number of implied ask orders making up the implied ask size
 -- at that implied ask price. If greater than 99, the 2nd character becomes an exponent
@@ -4846,7 +4846,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_ask_orders.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Bid Orders: Number of bid orders, present at a given moment, in the order book. For
 -- Implied, it represents the indicative number of implied bid orders making up the implied bid size
 -- at that implied bid price. If greater than 99-> the 2nd character becomes an exponent.
@@ -4893,7 +4893,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_bid_orders.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Bonds: Total number of contracts traded
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_bonds = {}
@@ -4933,7 +4933,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_bonds.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Entries: Indicates the number of entries in the table (from 1 to 30)
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_entries = {}
@@ -4973,7 +4973,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_entries.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the strategy
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_legs = {}
@@ -5013,7 +5013,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_legs.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Levels: Number of level for the trading instrument. 1 to 5
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_levels = {}
@@ -5053,7 +5053,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.number_of_levels.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Previous day’s outstanding number of contracts in the series Refer to Indicator
 -- Code
 
@@ -5099,7 +5099,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_interest.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Date
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_interest_date = {}
@@ -5136,7 +5136,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_interest_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: Price of the first trade of the day
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price = {}
@@ -5176,7 +5176,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_fraction_indicator = {}
@@ -5277,7 +5277,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_fraction_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Sign: For the Open Price field
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_sign = {}
@@ -5310,7 +5310,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_sign.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: Opening price of the option series for the day
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price = {}
@@ -5350,7 +5350,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_fraction_indicator = {}
@@ -5451,7 +5451,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_fraction_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Marker: Refer to Options Markers
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_marker = {}
@@ -5489,7 +5489,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_marker.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Type of option
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_type = {}
@@ -5522,7 +5522,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outstanding Bond Value: Outstanding amount
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.outstanding_bond_value = {}
@@ -5562,7 +5562,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.outstanding_bond_value.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement: Settlement Price for the previous day
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement = {}
@@ -5602,7 +5602,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Fraction Indicator: Fraction indicator for the previous Settlement Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_fraction_indicator = {}
@@ -5703,7 +5703,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_fraction_indicator
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price = {}
@@ -5743,7 +5743,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Fraction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -5845,7 +5845,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_fraction_ind
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price at which the transaction took place
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price = {}
@@ -5885,7 +5885,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_fraction_indicator = {}
@@ -5986,7 +5986,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_fraction_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Indicator Marker: Identifies the type of transaction
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_indicator_marker = {}
@@ -6084,7 +6084,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_indicator_marker.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol: Refer to Protocol Version
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.protocol = {}
@@ -6116,7 +6116,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.protocol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pwd: Participant password. For future use
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.pwd = {}
@@ -6144,7 +6144,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.pwd.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Futures Depth Numeric: Ask Price for the future contract For Implied, it represents
 -- the best (1st limit) indicative implied ask price
 
@@ -6185,7 +6185,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_futures_depth_numeric.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Quote Numeric: Ask price for the option series
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_quote_numeric = {}
@@ -6225,7 +6225,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_quote_numeric.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Quote Numeric Ask Price Quote Future Options Market Depth Trading Instrument
 -- Numeric Pair: Ask price for the series For Implied, it represents the best (1st limit) indicative
 -- implied ask price
@@ -6267,7 +6267,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_quote_numeric_ask_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair: Ask Price for the
 -- future contract
 
@@ -6308,7 +6308,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_quote_numeric_ask_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Quote Numeric Ask Price Quote Option Market Depth Level Numeric Pair: Ask price for
 -- the option series For Implied, it represents the best (1st limit) indicative implied ask price
 
@@ -6349,7 +6349,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_quote_numeric_ask_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Quote Numeric Ask Price Quote Strategy Market Depth Trading Instrument Numeric
 -- Pair: Ask price for the strategy instrument For Implied, it represents the best (1st limit)
 -- indicative implied ask price
@@ -6391,7 +6391,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_quote_numeric_ask_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair: Ask price for
 -- the future contract
 
@@ -6432,7 +6432,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_quote_numeric_ask_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Summary: Closing or most recent ask price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_summary = {}
@@ -6472,7 +6472,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_ask_price_summary.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric: Bid price for the option series
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_quote_numeric = {}
@@ -6512,7 +6512,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_quote_numeric.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric Bid Price Quote Future Options Market Depth Trading Instrument
 -- Numeric Pair: Bid Price for the series. For Implied, it represents the best (1st limit)
 -- indicative implied bid price
@@ -6554,7 +6554,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_quote_numeric_bid_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair:
 -- Bid price for the future contract For Implied, it represents the best (1st limit) indicative
 -- implied bid price
@@ -6596,7 +6596,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_quote_numeric_bid_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair: Bid price for the
 -- future contract
 
@@ -6637,7 +6637,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_quote_numeric_bid_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric Bid Price Quote Option Market Depth Level Numeric Pair: Bid price for
 -- the option series For Implied, it represents the best (1st limit) indicative implied bid price
 
@@ -6678,7 +6678,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_quote_numeric_bid_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric Bid Price Quote Strategy Market Depth Trading Instrument Numeric
 -- Pair: Bid price for the strategy instrument For Implied, it represents the best (1st limit)
 -- indicative implied bid price
@@ -6720,7 +6720,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_quote_numeric_bid_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair: Bid Price for
 -- the future contract
 
@@ -6761,7 +6761,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_quote_numeric_bid_price_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Summary: Closing or most recent bid price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_summary = {}
@@ -6801,7 +6801,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_bid_price_summary.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Conversion Factor: Conversion Factor
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_conversion_factor = {}
@@ -6841,7 +6841,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_conversion_factor.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Coupon: Bond Coupon rate
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_coupon = {}
@@ -6881,7 +6881,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_coupon.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw External Price At Source: Last price obtained from an external pricing source
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_external_price_at_source = {}
@@ -6921,7 +6921,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_external_price_at_source.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw High Price: Highest trade price of the day or current high price if sent after a cancellation
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_high_price = {}
@@ -6961,7 +6961,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_high_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Last Price: Closing or most recent trade price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_last_price = {}
@@ -7001,7 +7001,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_last_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Leg Price: Significant if the leg is a fixed leg of a covered strategy
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_leg_price = {}
@@ -7041,7 +7041,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_leg_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Leg Ratio Or Delta: Quantity (bought or sold) on underlying in the strategy
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_leg_ratio_or_delta = {}
@@ -7081,7 +7081,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_leg_ratio_or_delta.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Low Price: Lowest trade price of the day or current low price if sent after a cancellation
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_low_price = {}
@@ -7121,7 +7121,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_low_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Maximum Threshold Price Futures: Maximum threshold price authorized for an option contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_maximum_threshold_price_futures = {}
@@ -7161,7 +7161,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_maximum_threshold_price_futures.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Maximum Threshold Price Options: Maximum threshold price authorized for an option contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_maximum_threshold_price_options = {}
@@ -7201,7 +7201,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_maximum_threshold_price_options.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Min Price: Starting price for this tick entry
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_min_price = {}
@@ -7241,7 +7241,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_min_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Minimum Threshold Price Futures: Minimum threshold price authorized for an option contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_minimum_threshold_price_futures = {}
@@ -7281,7 +7281,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_minimum_threshold_price_futures.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Minimum Threshold Price Options: Minimum threshold price authorized for an option contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_minimum_threshold_price_options = {}
@@ -7321,7 +7321,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_minimum_threshold_price_options.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change: Net change = last trade price - previous close
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change = {}
@@ -7361,7 +7361,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Future Options Summary Message: Net change = last trade price – previous
 -- settlement price If no previous settlement price (new series) then net change is zero
 
@@ -7402,7 +7402,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change_future_options_summary_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Future Options Trade Message: Net change = last trade price - previous settlement
 -- price
 
@@ -7443,7 +7443,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change_future_options_trade_me
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Futures Summary Message: Net change = last Trade Price – previous Settlement Price
 -- If no previous settlement price (new series) then net change is zero
 
@@ -7484,7 +7484,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change_futures_summary_message
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Futures Trade Correction Message: Net change = last trade price – previous
 -- settlement price
 
@@ -7525,7 +7525,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change_futures_trade_correctio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Futures Trade Message: Net change = last trade price - previous settlement price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change_futures_trade_message = {}
@@ -7565,7 +7565,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change_futures_trade_message.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Option Summary Message: Net change = last trade price – previous settlement price
 -- Net change will be zero if the option did not trade on the last business day or did not trade
 -- today
@@ -7607,7 +7607,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change_option_summary_message.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Strategy Summary Message: Net change = last trade price – previous close If no
 -- previous settlement price (new series) then net change is zero
 
@@ -7648,7 +7648,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_net_change_strategy_summary_messag
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Open Price: Price of the first trade of the day
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_open_price = {}
@@ -7688,7 +7688,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_open_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Opening Price: Opening price of the option series for the day
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_opening_price = {}
@@ -7728,7 +7728,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_opening_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Previous Settlement: Settlement Price for the previous day
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_previous_settlement = {}
@@ -7768,7 +7768,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_previous_settlement.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Previous Settlement Price: Previous Settlement Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_previous_settlement_price = {}
@@ -7808,7 +7808,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_previous_settlement_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Price: Price at which the transaction took place
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_price = {}
@@ -7848,7 +7848,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Settlement Price: Settlement Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_settlement_price = {}
@@ -7888,7 +7888,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_settlement_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Settlement Price Future Options Summary Message: Settlement Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_settlement_price_future_options_summary_message = {}
@@ -7928,7 +7928,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_settlement_price_future_options_su
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Strike Price: Strike price of the option in full
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_strike_price = {}
@@ -7968,7 +7968,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_strike_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Strike Price Schedule Notice: Strike price of the option in full
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_strike_price_schedule_notice = {}
@@ -8008,7 +8008,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_strike_price_schedule_notice.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Tick Increment Numeric: Contains the Tick Table Short Name if available. If so, field starts
 -- with TT=. Otherwise, indicates precision with which the price of an order limit can be expressed
 
@@ -8049,7 +8049,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_tick_increment_numeric.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Tick Price: Used for this instrument if the price is higher than Min Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_tick_price = {}
@@ -8089,7 +8089,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_tick_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Tick Value: Exchange premium multiplier for derivatives with a contract size equal to 1. All
 -- derivatives with a contract size > 1 will have a tick value defaulted to 1.
 
@@ -8130,7 +8130,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_tick_value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Trade Price: Price at which the transaction took place
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_trade_price = {}
@@ -8170,7 +8170,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.raw_trade_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Indicates the reason of the summary message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.reason = {}
@@ -8205,7 +8205,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.reason.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regular Bulletin Contents: Bulletin in textual form
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.regular_bulletin_contents = {}
@@ -8230,7 +8230,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.regular_bulletin_contents.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Market Side: Requested quote side
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.requested_market_side = {}
@@ -8264,7 +8264,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.requested_market_side.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Size: Size of the market requested
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.requested_size = {}
@@ -8309,7 +8309,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.requested_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved for future use
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.reserved = {}
@@ -8337,7 +8337,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.reserved.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Symbol: Future base symbol
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.root_symbol = {}
@@ -8362,7 +8362,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.root_symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Symbol Group: Root of the instrument group
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.root_symbol_group = {}
@@ -8390,7 +8390,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.root_symbol_group.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Status Change Time: Time at which the status change is scheduled. HHMMSS
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scheduled_status_change_time = {}
@@ -8427,7 +8427,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scheduled_status_change_time.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence numbers will range from 0000000001 to 9999999999 (decimal, ASCII).
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.sequence_number = {}
@@ -8467,7 +8467,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Status: Series status of the trading instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.series_status = {}
@@ -8529,7 +8529,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.series_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price = {}
@@ -8569,7 +8569,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_fraction_indicator = {}
@@ -8670,7 +8670,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_fraction_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sola Message End: End of Hsvf message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.sola_message_end = {}
@@ -8702,7 +8702,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.sola_message_end.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sola Message Start: Start of Hsvf message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.sola_message_start = {}
@@ -8734,7 +8734,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.sola_message_start.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Bulletin Contents: Bulletin in textual form
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.special_bulletin_contents = {}
@@ -8759,7 +8759,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.special_bulletin_contents.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start: Starting message number
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.start = {}
@@ -8799,7 +8799,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.start.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Allow Implied: Indicates if the Strategy supports Implied Pricing
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_allow_implied = {}
@@ -8832,7 +8832,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_allow_implied.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Code: Defines the code of the strategy
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_code = {}
@@ -8860,7 +8860,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Symbol: Identifies the strategy The legs are defined in message type JS Alphanumeric
 -- with “.”,”+”,”-“
 
@@ -8886,7 +8886,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type: Defines the type of the strategy
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_type = {}
@@ -8921,7 +8921,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price of the option in full
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price = {}
@@ -8961,7 +8961,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Currency: Currency used for the option Strike Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_currency = {}
@@ -8996,7 +8996,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_currency.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_fraction_indicator = {}
@@ -9097,7 +9097,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_fraction_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice: Strike price of the option in full
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice = {}
@@ -9137,7 +9137,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Identifies the strategy. The legs (underlying) are defined in message type NS.
 -- Alphanumeric with ".", "+", "-"
 
@@ -9163,7 +9163,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Month: Option symbol month code
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.symbol_month = {}
@@ -9206,7 +9206,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.symbol_month.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Year: Last two digits of the option symbol year
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.symbol_year = {}
@@ -9246,7 +9246,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.symbol_year.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick: Determined by the difference between last price and the previous different trade price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick = {}
@@ -9279,7 +9279,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Fraction Indicator: If Tick Increment starts with TT= (Table Name available),
 -- Fraction Indicator is blank. Otherwise, defines number of decimal places or fraction positions
 
@@ -9381,7 +9381,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_fraction_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric: Contains the Tick Table Short Name if available. If so, field starts with
 -- TT=. Otherwise, indicates precision with which the price of an order limit can be expressed
 
@@ -9422,7 +9422,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Raw: Contains the Tick Table Short Name if available. If so, field starts with
 -- TT=. Otherwise, indicates precision with which the price of an order limit can be expressed
 
@@ -9451,7 +9451,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_raw.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price: Used for this instrument if the price is higher than Min Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price = {}
@@ -9491,7 +9491,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_fraction_indicator = {}
@@ -9592,7 +9592,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_fraction_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Name
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_table_name = {}
@@ -9620,7 +9620,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_table_name.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Short Name
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_table_short_name = {}
@@ -9648,7 +9648,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_table_short_name.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value: Exchange premium multiplier for derivatives with a contract size equal to 1. All
 -- derivatives with a contract size > 1 will have a tick value defaulted to 1.
 
@@ -9689,7 +9689,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_fraction_indicator = {}
@@ -9790,7 +9790,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_fraction_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Time at which the message is transmitted. HHMMSS
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.time = {}
@@ -9827,7 +9827,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Unique Trade Number for this instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_number = {}
@@ -9855,7 +9855,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price at which the transaction took place
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price = {}
@@ -9895,7 +9895,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_fraction_indicator = {}
@@ -9996,7 +9996,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_fraction_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Sign: For Trade Price field (sign)
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_sign = {}
@@ -10029,7 +10029,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_sign.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Root Symbol: Root symbol of the underlying future
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_root_symbol = {}
@@ -10054,7 +10054,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_root_symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Symbol root for the underlying security
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_symbol = {}
@@ -10082,7 +10082,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_symbol.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Month: Symbol month of the underlying futures contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_symbol_month = {}
@@ -10125,7 +10125,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_symbol_month.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Root: Symbol root for the underlying security
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_symbol_root = {}
@@ -10153,7 +10153,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_symbol_root.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Year: Last 2digits of the symbol yearof the underlying futures contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_symbol_year = {}
@@ -10193,7 +10193,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_symbol_year.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User: Participant logging in. For future use
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.user = {}
@@ -10221,7 +10221,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.user.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Number of contracts for the trade
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.volume = {}
@@ -10266,7 +10266,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.volume.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Ask Price Futures Depth
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_ask_price_futures_depth = {}
@@ -10375,7 +10375,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_ask_price_futures_depth.dissect
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Ask Price Quote
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_ask_price_quote = {}
@@ -10484,7 +10484,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_ask_price_quote.dissect = funct
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Ask Price Summary
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_ask_price_summary = {}
@@ -10593,7 +10593,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_ask_price_summary.dissect = fun
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Bid Price Quote
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_bid_price_quote = {}
@@ -10702,7 +10702,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_bid_price_quote.dissect = funct
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Bid Price Summary
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_bid_price_summary = {}
@@ -10811,7 +10811,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_bid_price_summary.dissect = fun
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Conversion Factor
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_conversion_factor = {}
@@ -10920,7 +10920,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_conversion_factor.dissect = fun
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Coupon
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_coupon = {}
@@ -11029,7 +11029,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_coupon.dissect = function(buffe
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled External Price At Source
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_external_price_at_source = {}
@@ -11138,7 +11138,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_external_price_at_source.dissec
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled High Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_high_price = {}
@@ -11247,7 +11247,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_high_price.dissect = function(b
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Last Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_last_price = {}
@@ -11356,7 +11356,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_last_price.dissect = function(b
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Leg Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_leg_price = {}
@@ -11465,7 +11465,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_leg_price.dissect = function(bu
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Leg Ratio Or Delta
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_leg_ratio_or_delta = {}
@@ -11574,7 +11574,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_leg_ratio_or_delta.dissect = fu
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Low Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_low_price = {}
@@ -11683,7 +11683,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_low_price.dissect = function(bu
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Maximum Threshold Price Futures
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_maximum_threshold_price_futures = {}
@@ -11792,7 +11792,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_maximum_threshold_price_futures
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Maximum Threshold Price Options
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_maximum_threshold_price_options = {}
@@ -11901,7 +11901,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_maximum_threshold_price_options
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Min Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_min_price = {}
@@ -12010,7 +12010,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_min_price.dissect = function(bu
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Minimum Threshold Price Futures
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_minimum_threshold_price_futures = {}
@@ -12119,7 +12119,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_minimum_threshold_price_futures
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Minimum Threshold Price Options
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_minimum_threshold_price_options = {}
@@ -12228,7 +12228,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_minimum_threshold_price_options
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Net Change
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_net_change = {}
@@ -12337,7 +12337,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_net_change.dissect = function(b
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Open Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_open_price = {}
@@ -12446,7 +12446,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_open_price.dissect = function(b
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Opening Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_opening_price = {}
@@ -12555,7 +12555,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_opening_price.dissect = functio
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Previous Settlement
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_previous_settlement = {}
@@ -12664,7 +12664,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_previous_settlement.dissect = f
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Previous Settlement Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_previous_settlement_price = {}
@@ -12773,7 +12773,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_previous_settlement_price.disse
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_price = {}
@@ -12882,7 +12882,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_price.dissect = function(buffer
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Settlement Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_settlement_price = {}
@@ -12991,7 +12991,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_settlement_price.dissect = func
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_strike_price = {}
@@ -13100,7 +13100,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_strike_price.dissect = function
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price Schedule Notice
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_strike_price_schedule_notice = {}
@@ -13209,7 +13209,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_strike_price_schedule_notice.di
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Increment
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_tick_increment = {}
@@ -13318,7 +13318,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_tick_increment.dissect = functi
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_tick_price = {}
@@ -13427,7 +13427,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_tick_price.dissect = function(b
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Value
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_tick_value = {}
@@ -13536,7 +13536,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_tick_value.dissect = function(b
   return offset + length + tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Trade Price
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.scaled_trade_price = {}
@@ -13650,7 +13650,7 @@ end
 -- Dissect Tmx Mx SolaTcpRetransmission Hsvf 1.13.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: This message is sent at the beginning of the day to provide the Business
 -- Date.
 
@@ -13697,7 +13697,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.start_of_day_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Circuit Assurance Message: This message is sent out if no messages are sent by SAM for more than
 -- one minute after the broadcast has started (i.e., at the termination of the Test Loop message).
 -- This will be an assurance that the line is up. This message will continue to be sent until the U:
@@ -13744,7 +13744,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.circuit_assurance_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmission Message: This message will be sent daily to indicate that the day’s
 -- transmission is complete. No HSVF messages will be transmitted afterwards. Transmission will
 -- resume the following day.
@@ -13792,7 +13792,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.end_of_transmission_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_numeric_pair = {}
@@ -13837,7 +13837,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_numeric_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_million_pair = {}
@@ -13883,7 +13883,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_million_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_hundred_thousand_pair = {}
@@ -13929,7 +13929,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_hundred_thousand_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_ten_thousand_pair = {}
@@ -13975,7 +13975,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_ten_thousand_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_thousand_pair = {}
@@ -14021,7 +14021,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_thousand_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_hundred_pair = {}
@@ -14067,7 +14067,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_hundred_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_ten_pair = {}
@@ -14113,7 +14113,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_ten_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_whole_pair = {}
@@ -14159,7 +14159,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_negative_whole_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_fraction_pair = {}
@@ -14190,7 +14190,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_numeric_pair = {}
@@ -14235,7 +14235,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_numeric_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_million_pair = {}
@@ -14281,7 +14281,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_million_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_hundred_thousand_pair = {}
@@ -14327,7 +14327,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_hundred_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_ten_thousand_pair = {}
@@ -14373,7 +14373,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_ten_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_thousand_pair = {}
@@ -14419,7 +14419,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_thousand_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_hundred_pair = {}
@@ -14465,7 +14465,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_hundred_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_ten_pair = {}
@@ -14511,7 +14511,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_ten_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_whole_pair = {}
@@ -14557,7 +14557,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_negative_whole_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_fraction_pair = {}
@@ -14588,7 +14588,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_fraction_pair.dissect = func
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.min_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Entry
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_entry = {}
@@ -14640,7 +14640,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_entry.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Message: The TT: Tick Table message is used to send the Tick Table information via
 -- HSVF.
 
@@ -14712,7 +14712,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_table_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Sales Message: The S: End of Sales message is sent when there is no more trading activity
 -- to be transmitted. This occurs after the closing of the market.
 
@@ -14763,7 +14763,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.end_of_sales_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Text Bulletin: This bulletin type will be used for bulletins relating to a specific
 -- trading instrument.
 
@@ -14814,7 +14814,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.special_text_bulletin.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regular Text Bulletin
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.regular_text_bulletin = {}
@@ -14860,7 +14860,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.regular_text_bulletin.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletin: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bulletin = {}
@@ -14881,7 +14881,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bulletin.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletins Message: Bulletins will be sent throughout the trading day. More than one message will
 -- be used if the bulletin is longer than 79 characters. The continuation character ‘0’ indicates
 -- that the bulletin continues to the next record. When a Trading instrument has been halted by the
@@ -14952,7 +14952,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bulletins_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_numeric_pair = {}
@@ -14997,7 +14997,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_numeric_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_million_pair = {}
@@ -15043,7 +15043,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_million_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_hundred_thousand_pair = {}
@@ -15089,7 +15089,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_hundred_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_ten_thousand_pair = {}
@@ -15135,7 +15135,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_ten_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_thousand_pair = {}
@@ -15181,7 +15181,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_hundred_pair = {}
@@ -15227,7 +15227,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_hundred_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_ten_pair = {}
@@ -15273,7 +15273,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_ten_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_whole_pair = {}
@@ -15319,7 +15319,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_negative_whole_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Factor Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_fraction_pair = {}
@@ -15350,7 +15350,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_fraction_pair.dissec
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.conversion_factor_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_numeric_pair = {}
@@ -15395,7 +15395,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_numeric_pair.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_million_pair = {}
@@ -15441,7 +15441,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_million_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_hundred_thousand_pair = {}
@@ -15487,7 +15487,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_hundred_thousand_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_ten_thousand_pair = {}
@@ -15533,7 +15533,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_ten_thousand_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_thousand_pair = {}
@@ -15579,7 +15579,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_thousand_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_hundred_pair = {}
@@ -15625,7 +15625,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_hundred_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_ten_pair = {}
@@ -15671,7 +15671,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_ten_pair.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_whole_pair = {}
@@ -15717,7 +15717,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_negative_whole_pair.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_fraction_pair = {}
@@ -15748,7 +15748,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_fraction_pair.dissect = functio
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.coupon_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Definition
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bond_definition = {}
@@ -15808,7 +15808,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bond_definition.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Product: Future product symbology
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_product = {}
@@ -15862,7 +15862,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_product.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Deliverables Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_deliverables_message = {}
@@ -15928,7 +15928,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_deliverables_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Status Strategies Message: This message will be sent when a strategy group of trading
 -- instruments enters a new status. All strategies have a predetermined group that can be found in
 -- the JS: Strategy Instrument Keys message.
@@ -15980,7 +15980,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.group_status_strategies_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Status Message: This message will be sent when a group of trading instruments enters a new
 -- status.
 
@@ -16031,7 +16031,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.group_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Correction Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_numeric_pair = {}
@@ -16076,7 +16076,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Correction Message Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_negative_million_pair = {}
@@ -16122,7 +16122,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Correction Message Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_negative_hundred_thousand_pair = {}
@@ -16168,7 +16168,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Correction Message Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_negative_ten_thousand_pair = {}
@@ -16214,7 +16214,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Correction Message Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_negative_thousand_pair = {}
@@ -16260,7 +16260,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Correction Message Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_negative_hundred_pair = {}
@@ -16306,7 +16306,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Correction Message Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_negative_ten_pair = {}
@@ -16352,7 +16352,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Correction Message Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_negative_whole_pair = {}
@@ -16398,7 +16398,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Correction Message Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_fraction_pair = {}
@@ -16429,7 +16429,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_me
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_correction_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_numeric_pair = {}
@@ -16474,7 +16474,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_numeric_pair.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_million_pair = {}
@@ -16520,7 +16520,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_million_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_hundred_thousand_pair = {}
@@ -16566,7 +16566,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_hundred_thousand_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_ten_thousand_pair = {}
@@ -16612,7 +16612,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_ten_thousand_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_thousand_pair = {}
@@ -16658,7 +16658,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_thousand_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_hundred_pair = {}
@@ -16704,7 +16704,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_hundred_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_ten_pair = {}
@@ -16750,7 +16750,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_ten_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_whole_pair = {}
@@ -16796,7 +16796,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_negative_whole_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_fraction_pair = {}
@@ -16827,7 +16827,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_fraction_pair.dissect = fu
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.trade_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Trade Correction Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_trade_correction_message = {}
@@ -16897,7 +16897,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_trade_correction_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Strategy Summary Message: This message indicates that the beginning or the end of
 -- day NS: Strategy Summary messages are to follow. Other messages can be interspersed with the
 -- summaries.
@@ -16941,7 +16941,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.beginning_of_strategy_summary_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Futures Summary Message: This message indicates that the beginning or end-of-day NF:
 -- Future Summary messages are to follow. Other messages can be interspersed with the summaries.
 
@@ -16984,7 +16984,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.beginning_of_futures_summary_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Future Options Summary Message: This message indicates that the beginning and the
 -- end of day NB: Future Options Summary messages are to follow. Other messages (such as bulletins)
 -- can be interspersed with the summaries.
@@ -17028,7 +17028,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.beginning_of_future_options_summary_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Options Summary Message: This message indicates that the beginning and the end of
 -- day N: Option Summary messages are to follow. Other messages (such as bulletins) can be
 -- interspersed with the summaries.
@@ -17072,7 +17072,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.beginning_of_options_summary_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_numeric_pair = {}
@@ -17117,7 +17117,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_nu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_negative_million_pair = {}
@@ -17163,7 +17163,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_ne
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_negative_hundred_thousand_pair = {}
@@ -17209,7 +17209,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_ne
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_negative_ten_thousand_pair = {}
@@ -17255,7 +17255,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_ne
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_negative_thousand_pair = {}
@@ -17301,7 +17301,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_ne
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_negative_hundred_pair = {}
@@ -17347,7 +17347,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_ne
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_negative_ten_pair = {}
@@ -17393,7 +17393,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_ne
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_negative_whole_pair = {}
@@ -17439,7 +17439,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_ne
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_fraction_pair = {}
@@ -17470,7 +17470,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_fr
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_strategy_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_numeric_pair = {}
@@ -17515,7 +17515,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_numeric_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_million_pair = {}
@@ -17561,7 +17561,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_million_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_hundred_thousand_pair = {}
@@ -17607,7 +17607,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_hundred_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_ten_thousand_pair = {}
@@ -17653,7 +17653,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_ten_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_thousand_pair = {}
@@ -17699,7 +17699,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_thousand_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_hundred_pair = {}
@@ -17745,7 +17745,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_hundred_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_ten_pair = {}
@@ -17791,7 +17791,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_ten_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_whole_pair = {}
@@ -17837,7 +17837,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_negative_whole_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_fraction_pair = {}
@@ -17868,7 +17868,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_fraction_pair.dissect = func
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.low_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_numeric_pair = {}
@@ -17913,7 +17913,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_numeric_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_million_pair = {}
@@ -17959,7 +17959,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_million_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_hundred_thousand_pair = {}
@@ -18005,7 +18005,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_hundred_thousand_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_ten_thousand_pair = {}
@@ -18051,7 +18051,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_ten_thousand_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_thousand_pair = {}
@@ -18097,7 +18097,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_thousand_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_hundred_pair = {}
@@ -18143,7 +18143,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_hundred_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_ten_pair = {}
@@ -18189,7 +18189,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_ten_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_whole_pair = {}
@@ -18235,7 +18235,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_negative_whole_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_fraction_pair = {}
@@ -18266,7 +18266,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.high_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_numeric_pair = {}
@@ -18311,7 +18311,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_numeric_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_million_pair = {}
@@ -18357,7 +18357,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_million_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_hundred_thousand_pair = {}
@@ -18403,7 +18403,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_hundred_thousand_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_ten_thousand_pair = {}
@@ -18449,7 +18449,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_ten_thousand_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_thousand_pair = {}
@@ -18495,7 +18495,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_thousand_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_hundred_pair = {}
@@ -18541,7 +18541,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_hundred_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_ten_pair = {}
@@ -18587,7 +18587,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_ten_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_whole_pair = {}
@@ -18633,7 +18633,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_negative_whole_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_fraction_pair = {}
@@ -18664,7 +18664,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.open_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_numeric_pair = {}
@@ -18709,7 +18709,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_numeric_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_million_pair = {}
@@ -18755,7 +18755,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_million_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_hundred_thousand_pair = {}
@@ -18801,7 +18801,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_hundred_thousand_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_ten_thousand_pair = {}
@@ -18847,7 +18847,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_ten_thousand_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_thousand_pair = {}
@@ -18893,7 +18893,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_thousand_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_hundred_pair = {}
@@ -18939,7 +18939,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_hundred_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_ten_pair = {}
@@ -18985,7 +18985,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_ten_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_whole_pair = {}
@@ -19031,7 +19031,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_negative_whole_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_fraction_pair = {}
@@ -19062,7 +19062,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.last_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_numeric_pair = {}
@@ -19107,7 +19107,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_numeric_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_million_pair = {}
@@ -19153,7 +19153,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_million_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_hundred_thousand_pair = {}
@@ -19199,7 +19199,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_hundred_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_ten_thousand_pair = {}
@@ -19245,7 +19245,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_ten_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_thousand_pair = {}
@@ -19291,7 +19291,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_hundred_pair = {}
@@ -19337,7 +19337,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_hundred_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_ten_pair = {}
@@ -19383,7 +19383,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_ten_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_whole_pair = {}
@@ -19429,7 +19429,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_negative_whole_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_fraction_pair = {}
@@ -19460,7 +19460,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_fraction_pair.dissec
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_summary_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_numeric_pair = {}
@@ -19505,7 +19505,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_numeric_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_million_pair = {}
@@ -19551,7 +19551,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_million_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_hundred_thousand_pair = {}
@@ -19597,7 +19597,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_hundred_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_ten_thousand_pair = {}
@@ -19643,7 +19643,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_ten_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_thousand_pair = {}
@@ -19689,7 +19689,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_hundred_pair = {}
@@ -19735,7 +19735,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_hundred_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_ten_pair = {}
@@ -19781,7 +19781,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_ten_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_whole_pair = {}
@@ -19827,7 +19827,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_negative_whole_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_fraction_pair = {}
@@ -19858,7 +19858,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_fraction_pair.dissec
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_summary_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Summary Message: A Strategy Summary is sent following a Strategy Trade Cancellation. A
 -- Strategy Summary is also sent each day at the start of the day in order to provide a list of
 -- Strategies which will be trading each day. At that point, all price fields will contain zero
@@ -19981,7 +19981,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_summary_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_numeric_pair = {}
@@ -20026,7 +20026,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_numeric_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_million_pair = {}
@@ -20072,7 +20072,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_mill
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_hundred_thousand_pair = {}
@@ -20118,7 +20118,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_hund
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_ten_thousand_pair = {}
@@ -20164,7 +20164,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_ten_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_thousand_pair = {}
@@ -20210,7 +20210,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_thou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_hundred_pair = {}
@@ -20256,7 +20256,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_hund
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_ten_pair = {}
@@ -20302,7 +20302,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_ten_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_whole_pair = {}
@@ -20348,7 +20348,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_negative_whol
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_fraction_pair = {}
@@ -20379,7 +20379,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_fraction_pair
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.external_price_at_source_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_numeric_pair = {}
@@ -20424,7 +20424,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_numeric_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_million_pair = {}
@@ -20470,7 +20470,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_million_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_hundred_thousand_pair = {}
@@ -20516,7 +20516,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_hundred_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_ten_thousand_pair = {}
@@ -20562,7 +20562,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_ten_thous
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_thousand_pair = {}
@@ -20608,7 +20608,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_thousand_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_hundred_pair = {}
@@ -20654,7 +20654,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_hundred_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_ten_pair = {}
@@ -20700,7 +20700,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_ten_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_whole_pair = {}
@@ -20746,7 +20746,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_negative_whole_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_fraction_pair = {}
@@ -20777,7 +20777,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_fraction_pair.diss
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_numeric_pair = {}
@@ -20822,7 +20822,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_num
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_negative_million_pair = {}
@@ -20868,7 +20868,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_neg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_negative_hundred_thousand_pair = {}
@@ -20914,7 +20914,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_neg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_negative_ten_thousand_pair = {}
@@ -20960,7 +20960,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_neg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_negative_thousand_pair = {}
@@ -21006,7 +21006,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_neg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_negative_hundred_pair = {}
@@ -21052,7 +21052,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_neg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_negative_ten_pair = {}
@@ -21098,7 +21098,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_neg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_negative_whole_pair = {}
@@ -21144,7 +21144,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_neg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_fraction_pair = {}
@@ -21175,7 +21175,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_fra
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_numeric_pair = {}
@@ -21220,7 +21220,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_negative_million_pair = {}
@@ -21266,7 +21266,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_negative_hundred_thousand_pair = {}
@@ -21312,7 +21312,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_negative_ten_thousand_pair = {}
@@ -21358,7 +21358,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_negative_thousand_pair = {}
@@ -21404,7 +21404,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_negative_hundred_pair = {}
@@ -21450,7 +21450,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_negative_ten_pair = {}
@@ -21496,7 +21496,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_negative_whole_pair = {}
@@ -21542,7 +21542,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_fraction_pair = {}
@@ -21573,7 +21573,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summar
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_future_options_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Summary Message: A Futures Summary is sent following a Futures trade cancellation. A
 -- Futures summary is also sent each day at the start of the day in order to provide a list of
 -- Futures which will be trading each day. At that point, all price fields with the exception of
@@ -21692,7 +21692,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_summary_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_numeric_pair = {}
@@ -21737,7 +21737,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_numeric_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_million_pair = {}
@@ -21783,7 +21783,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_mil
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_hundred_thousand_pair = {}
@@ -21829,7 +21829,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_hun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_ten_thousand_pair = {}
@@ -21875,7 +21875,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_ten
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_thousand_pair = {}
@@ -21921,7 +21921,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_hundred_pair = {}
@@ -21967,7 +21967,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_hun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_ten_pair = {}
@@ -22013,7 +22013,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_ten
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_whole_pair = {}
@@ -22059,7 +22059,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_negative_who
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_fraction_pair = {}
@@ -22090,7 +22090,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_fraction_pai
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.previous_settlement_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_numeric_pair = {}
@@ -22135,7 +22135,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_numeric_pair.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_million_pair = {}
@@ -22181,7 +22181,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_million_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_hundred_thousand_pair = {}
@@ -22227,7 +22227,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_hundred_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_ten_thousand_pair = {}
@@ -22273,7 +22273,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_ten_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_thousand_pair = {}
@@ -22319,7 +22319,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_hundred_pair = {}
@@ -22365,7 +22365,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_hundred_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_ten_pair = {}
@@ -22411,7 +22411,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_ten_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_whole_pair = {}
@@ -22457,7 +22457,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_negative_whole_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_fraction_pair = {}
@@ -22488,7 +22488,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_fraction_pair.dissect = 
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.opening_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_numeric_pair = {}
@@ -22533,7 +22533,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_negative_million_pair = {}
@@ -22579,7 +22579,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_negative_hundred_thousand_pair = {}
@@ -22625,7 +22625,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_negative_ten_thousand_pair = {}
@@ -22671,7 +22671,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_negative_thousand_pair = {}
@@ -22717,7 +22717,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_negative_hundred_pair = {}
@@ -22763,7 +22763,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_negative_ten_pair = {}
@@ -22809,7 +22809,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_negative_whole_pair = {}
@@ -22855,7 +22855,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_fraction_pair = {}
@@ -22886,7 +22886,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_mess
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_numeric_pair = {}
@@ -22931,7 +22931,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_numeric_pair.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_million_pair = {}
@@ -22977,7 +22977,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_million_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_hundred_thousand_pair = {}
@@ -23023,7 +23023,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_hundred_thousand
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_ten_thousand_pair = {}
@@ -23069,7 +23069,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_ten_thousand_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_thousand_pair = {}
@@ -23115,7 +23115,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_thousand_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_hundred_pair = {}
@@ -23161,7 +23161,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_hundred_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_ten_pair = {}
@@ -23207,7 +23207,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_ten_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_whole_pair = {}
@@ -23253,7 +23253,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_negative_whole_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_fraction_pair = {}
@@ -23284,7 +23284,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_fraction_pair.dissect = f
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Option Symbol: Option on future symbology
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_option_symbol = {}
@@ -23346,7 +23346,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_option_symbol.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Summary Message: A Future Options Summary is sent following a future option trade
 -- cancellation. A Future options summary is also sent each day at the start of the day in order to
 -- provide a list of Future options which will be trading each day. At that point, all price fields
@@ -23466,7 +23466,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_summary_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_numeric_pair = {}
@@ -23511,7 +23511,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_numeric_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_million_pair = {}
@@ -23557,7 +23557,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_million_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_hundred_thousand_pair = {}
@@ -23603,7 +23603,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_hundred_thou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_ten_thousand_pair = {}
@@ -23649,7 +23649,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_ten_thousand
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_thousand_pair = {}
@@ -23695,7 +23695,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_thousand_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_hundred_pair = {}
@@ -23741,7 +23741,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_hundred_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_ten_pair = {}
@@ -23787,7 +23787,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_ten_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_whole_pair = {}
@@ -23833,7 +23833,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_negative_whole_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_fraction_pair = {}
@@ -23864,7 +23864,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_fraction_pair.dissect
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.settlement_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Option Summary Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_numeric_pair = {}
@@ -23909,7 +23909,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_nume
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Option Summary Message Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_negative_million_pair = {}
@@ -23955,7 +23955,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_nega
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Option Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_negative_hundred_thousand_pair = {}
@@ -24001,7 +24001,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_nega
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Option Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_negative_ten_thousand_pair = {}
@@ -24047,7 +24047,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_nega
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Option Summary Message Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_negative_thousand_pair = {}
@@ -24093,7 +24093,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_nega
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Option Summary Message Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_negative_hundred_pair = {}
@@ -24139,7 +24139,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_nega
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Option Summary Message Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_negative_ten_pair = {}
@@ -24185,7 +24185,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_nega
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Option Summary Message Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_negative_whole_pair = {}
@@ -24231,7 +24231,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_nega
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Option Summary Message Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_fraction_pair = {}
@@ -24262,7 +24262,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_frac
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_option_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Symbol: Option symbology
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_symbol = {}
@@ -24320,7 +24320,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_symbol.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Summary Message: An option summary message is sent following an option trade cancellation.
 -- An option summary message is also sent each day at the start of the day in order to provide a
 -- list of options which will be trading each day. At that point, all price fields with the
@@ -24444,7 +24444,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_summary_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_numeric_pair = {}
@@ -24489,7 +24489,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_numeric_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_million_pair = {}
@@ -24535,7 +24535,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_million_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_hundred_thousand_pair = {}
@@ -24581,7 +24581,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_hundred_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_ten_thousand_pair = {}
@@ -24627,7 +24627,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_ten_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_thousand_pair = {}
@@ -24673,7 +24673,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_thousand_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_hundred_pair = {}
@@ -24719,7 +24719,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_hundred_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_ten_pair = {}
@@ -24765,7 +24765,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_ten_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_whole_pair = {}
@@ -24811,7 +24811,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_negative_whole_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_fraction_pair = {}
@@ -24842,7 +24842,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_fraction_pair.dissect = func
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_numeric_pair = {}
@@ -24887,7 +24887,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_numeric_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_million_pair = {}
@@ -24933,7 +24933,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_million_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_hundred_thousand_pair = {}
@@ -24979,7 +24979,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_hundred_th
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_ten_thousand_pair = {}
@@ -25025,7 +25025,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_ten_thousa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_thousand_pair = {}
@@ -25071,7 +25071,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_thousand_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_hundred_pair = {}
@@ -25117,7 +25117,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_hundred_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_ten_pair = {}
@@ -25163,7 +25163,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_ten_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_whole_pair = {}
@@ -25209,7 +25209,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_negative_whole_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Or Delta Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_fraction_pair = {}
@@ -25240,7 +25240,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_fraction_pair.disse
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.leg_ratio_or_delta_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Instrument Leg
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_instrument_leg = {}
@@ -25300,7 +25300,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_instrument_leg.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Raw Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_raw_pair = {}
@@ -25346,7 +25346,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_raw_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_million_pair = {}
@@ -25392,7 +25392,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_millio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_hundred_thousand_pair = {}
@@ -25438,7 +25438,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_hundre
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_ten_thousand_pair = {}
@@ -25484,7 +25484,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_ten_th
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_thousand_pair = {}
@@ -25530,7 +25530,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_thousa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_hundred_pair = {}
@@ -25576,7 +25576,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_hundre
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_ten_pair = {}
@@ -25622,7 +25622,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_ten_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_whole_pair = {}
@@ -25668,7 +25668,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_negative_whole_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_pair = {}
@@ -25713,7 +25713,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_numeric_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment: Contains the Tick Table Short Name if available. If so, field starts with TT=.
 -- Otherwise, indicates precision with which the price of an order limit can be expressed
 
@@ -25761,7 +25761,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment.dissect = function(buff
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_increment_raw_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_numeric_pair = {}
@@ -25806,7 +25806,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_numeri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negative_million_pair = {}
@@ -25852,7 +25852,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negative_hundred_thousand_pair = {}
@@ -25898,7 +25898,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negative_ten_thousand_pair = {}
@@ -25944,7 +25944,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negative_thousand_pair = {}
@@ -25990,7 +25990,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negative_hundred_pair = {}
@@ -26036,7 +26036,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negative_ten_pair = {}
@@ -26082,7 +26082,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negative_whole_pair = {}
@@ -26128,7 +26128,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_fraction_pair = {}
@@ -26159,7 +26159,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_fracti
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_options_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_numeric_pair = {}
@@ -26204,7 +26204,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_numeri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negative_million_pair = {}
@@ -26250,7 +26250,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negative_hundred_thousand_pair = {}
@@ -26296,7 +26296,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negative_ten_thousand_pair = {}
@@ -26342,7 +26342,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negative_thousand_pair = {}
@@ -26388,7 +26388,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negative_hundred_pair = {}
@@ -26434,7 +26434,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negative_ten_pair = {}
@@ -26480,7 +26480,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negative_whole_pair = {}
@@ -26526,7 +26526,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_fraction_pair = {}
@@ -26557,7 +26557,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_fracti
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_options_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Instrument Keys Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_instrument_keys_message = {}
@@ -26703,7 +26703,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_instrument_keys_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Associated Product: Associated future product symbology
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.associated_product = {}
@@ -26757,7 +26757,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.associated_product.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_numeric_pair = {}
@@ -26802,7 +26802,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_numeric_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_million_pair = {}
@@ -26848,7 +26848,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_million_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_hundred_thousand_pair = {}
@@ -26894,7 +26894,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_hundred_thousand_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_ten_thousand_pair = {}
@@ -26940,7 +26940,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_ten_thousand_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_thousand_pair = {}
@@ -26986,7 +26986,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_thousand_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_hundred_pair = {}
@@ -27032,7 +27032,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_hundred_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_ten_pair = {}
@@ -27078,7 +27078,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_ten_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_whole_pair = {}
@@ -27124,7 +27124,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_negative_whole_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_fraction_pair = {}
@@ -27155,7 +27155,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.tick_value_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_numeric_pair = {}
@@ -27200,7 +27200,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_numeri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negative_million_pair = {}
@@ -27246,7 +27246,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negative_hundred_thousand_pair = {}
@@ -27292,7 +27292,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negative_ten_thousand_pair = {}
@@ -27338,7 +27338,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negative_thousand_pair = {}
@@ -27384,7 +27384,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negative_hundred_pair = {}
@@ -27430,7 +27430,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negative_ten_pair = {}
@@ -27476,7 +27476,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negative_whole_pair = {}
@@ -27522,7 +27522,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_fraction_pair = {}
@@ -27553,7 +27553,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_fracti
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.minimum_threshold_price_futures_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_numeric_pair = {}
@@ -27598,7 +27598,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_numeri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negative_million_pair = {}
@@ -27644,7 +27644,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negative_hundred_thousand_pair = {}
@@ -27690,7 +27690,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negative_ten_thousand_pair = {}
@@ -27736,7 +27736,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negative_thousand_pair = {}
@@ -27782,7 +27782,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negative_hundred_pair = {}
@@ -27828,7 +27828,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negative_ten_pair = {}
@@ -27874,7 +27874,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negative_whole_pair = {}
@@ -27920,7 +27920,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_fraction_pair = {}
@@ -27951,7 +27951,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_fracti
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.maximum_threshold_price_futures_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Instrument Keys Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_instrument_keys_message = {}
@@ -28065,7 +28065,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_instrument_keys_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Instrument Keys Message: The 'Underlying Instrument Keys' message will be the first
 -- messages sent during the day. There is no 'Underlying Summary' message attached to the
 -- 'Instrument Keys' messages
@@ -28121,7 +28121,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.underlying_instrument_keys_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Instrument Keys Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_instrument_keys_message = {}
@@ -28243,7 +28243,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_instrument_keys_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Instrument Keys Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_instrument_keys_message = {}
@@ -28361,7 +28361,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_instrument_keys_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trade Cancellation Message: A cancellation will reduce the total volume, value and
 -- transactions by the amount of the cancelled trade. A cancellation message is followed by a NS:
 -- Strategy Summary message which will reflect the corrected market.
@@ -28425,7 +28425,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_trade_cancellation_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Trade Cancellation Message: A cancellation will reduce the total volume, value and
 -- transactions by the amount of the cancelled trade. A cancellation message is followed by a NF:
 -- Future Summary message which will reflect the corrected market.
@@ -28489,7 +28489,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_trade_cancellation_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_numeric_pair = {}
@@ -28534,7 +28534,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_numeric_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_million_pair = {}
@@ -28580,7 +28580,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_million_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_hundred_thousand_pair = {}
@@ -28626,7 +28626,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_hundred_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_ten_thousand_pair = {}
@@ -28672,7 +28672,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_ten_thousand_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_thousand_pair = {}
@@ -28718,7 +28718,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_thousand_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_hundred_pair = {}
@@ -28764,7 +28764,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_hundred_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_ten_pair = {}
@@ -28810,7 +28810,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_ten_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_whole_pair = {}
@@ -28856,7 +28856,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_negative_whole_pair.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_fraction_pair = {}
@@ -28887,7 +28887,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_fraction_pair.dissect = function
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Trade Cancellation Message: A cancellation will reduce the total volume, value and
 -- transactions by the amount of the cancelled trade. A cancellation message is followed by a NB:
 -- Future Options Summary message which will reflect the corrected market.
@@ -28951,7 +28951,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_trade_cancellation_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Trade Cancellation Message: A cancellation will reduce the total volume, value and
 -- transactions by the amount of the cancelled trade. A cancellation message is followed by a N:
 -- Option Summary which will reflect the corrected market.
@@ -29015,7 +29015,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_trade_cancellation_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_market_depth_trading_instrument_numeric_pair = {}
@@ -29060,7 +29060,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_market_depth_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Million Pair
 
@@ -29107,7 +29107,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Hundred Thousand Pair
 
@@ -29154,7 +29154,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Ten Thousand Pair
 
@@ -29201,7 +29201,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Thousand Pair
 
@@ -29248,7 +29248,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Hundred Pair
 
@@ -29295,7 +29295,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Ten Pair
 
@@ -29342,7 +29342,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Whole Pair
 
@@ -29389,7 +29389,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Strategy Market Depth Trading Instrument Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_market_depth_trading_instrument_opening_pair = {}
@@ -29435,7 +29435,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_market_depth_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Strategy Market Depth Trading Instrument: Ask price for the strategy instrument
 -- For Implied, it represents the best (1st limit) indicative implied ask price
 
@@ -29485,7 +29485,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_market_depth_
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_market_depth_trading_instrument_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_market_depth_trading_instrument_numeric_pair = {}
@@ -29530,7 +29530,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_market_depth_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Million Pair
 
@@ -29577,7 +29577,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Hundred Thousand Pair
 
@@ -29624,7 +29624,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Ten Thousand Pair
 
@@ -29671,7 +29671,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Thousand Pair
 
@@ -29718,7 +29718,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Hundred Pair
 
@@ -29765,7 +29765,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Ten Pair
 
@@ -29812,7 +29812,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Market Depth Trading Instrument Numeric Pair
 -- Negative Whole Pair
 
@@ -29859,7 +29859,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Strategy Market Depth Trading Instrument Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_market_depth_trading_instrument_opening_pair = {}
@@ -29905,7 +29905,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_market_depth_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Strategy Market Depth Trading Instrument: Bid price for the strategy instrument
 -- For Implied, it represents the best (1st limit) indicative implied bid price
 
@@ -29955,7 +29955,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_market_depth_
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_market_depth_trading_instrument_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Market Depth Trading Instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_market_depth_trading_instrument = {}
@@ -30035,7 +30035,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_market_depth_trading_instrume
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Market Depth Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_market_depth_message = {}
@@ -30106,7 +30106,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_market_depth_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Futures Market Depth Trading Instrument Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_futures_market_depth_trading_instrument_numeric_pair = {}
@@ -30151,7 +30151,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_futures_market
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negative_million_pair = {}
@@ -30197,7 +30197,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negative_hundred_thousand_pair = {}
@@ -30243,7 +30243,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negative_ten_thousand_pair = {}
@@ -30289,7 +30289,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negative_thousand_pair = {}
@@ -30335,7 +30335,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negative_hundred_pair = {}
@@ -30381,7 +30381,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negative_ten_pair = {}
@@ -30427,7 +30427,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negative_whole_pair = {}
@@ -30473,7 +30473,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_numeric_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Futures Market Depth Trading Instrument Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_futures_market_depth_trading_instrument_opening_pair = {}
@@ -30519,7 +30519,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_futures_market
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Futures Market Depth Trading Instrument: Ask Price for the future
 -- contract For Implied, it represents the best (1st limit) indicative implied ask price
 
@@ -30569,7 +30569,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_futures_market
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_futures_depth_futures_market_depth_trading_instrument_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_market_depth_trading_instrument_numeric_pair = {}
@@ -30614,7 +30614,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_market_depth_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Million Pair
 
@@ -30661,7 +30661,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Hundred Thousand Pair
 
@@ -30708,7 +30708,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Ten Thousand Pair
 
@@ -30755,7 +30755,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Thousand Pair
 
@@ -30802,7 +30802,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Hundred Pair
 
@@ -30849,7 +30849,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Ten Pair
 
@@ -30896,7 +30896,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Whole Pair
 
@@ -30943,7 +30943,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Market Depth Trading Instrument Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_market_depth_trading_instrument_opening_pair = {}
@@ -30989,7 +30989,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_market_depth_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Market Depth Trading Instrument: Bid price for the future contract For
 -- Implied, it represents the best (1st limit) indicative implied bid price
 
@@ -31039,7 +31039,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_market_depth_t
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_market_depth_trading_instrument_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Market Depth Trading Instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_market_depth_trading_instrument = {}
@@ -31111,7 +31111,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_market_depth_trading_instrumen
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Market Depth Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_market_depth_message = {}
@@ -31182,7 +31182,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_market_depth_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Future Options Market Depth Trading Instrument Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_future_options_market_depth_trading_instrument_numeric_pair = {}
@@ -31227,7 +31227,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_future_options_market_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Million Pair
 
@@ -31274,7 +31274,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Hundred Thousand Pair
 
@@ -31321,7 +31321,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Ten Thousand Pair
 
@@ -31368,7 +31368,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Thousand Pair
 
@@ -31415,7 +31415,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Hundred Pair
 
@@ -31462,7 +31462,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Ten Pair
 
@@ -31509,7 +31509,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Whole Pair
 
@@ -31556,7 +31556,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Future Options Market Depth Trading Instrument Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_future_options_market_depth_trading_instrument_opening_pair = {}
@@ -31602,7 +31602,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_future_options_market_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Future Options Market Depth Trading Instrument: Ask price for the series For
 -- Implied, it represents the best (1st limit) indicative implied ask price
 
@@ -31652,7 +31652,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_future_options_market_
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_future_options_market_depth_trading_instrument_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Future Options Market Depth Trading Instrument Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_future_options_market_depth_trading_instrument_numeric_pair = {}
@@ -31697,7 +31697,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_future_options_market_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Million Pair
 
@@ -31744,7 +31744,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Hundred Thousand Pair
 
@@ -31791,7 +31791,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Ten Thousand Pair
 
@@ -31838,7 +31838,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Thousand Pair
 
@@ -31885,7 +31885,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Hundred Pair
 
@@ -31932,7 +31932,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Ten Pair
 
@@ -31979,7 +31979,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Future Options Market Depth Trading Instrument Numeric
 -- Pair Negative Whole Pair
 
@@ -32026,7 +32026,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Future Options Market Depth Trading Instrument Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_future_options_market_depth_trading_instrument_opening_pair = {}
@@ -32072,7 +32072,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_future_options_market_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Future Options Market Depth Trading Instrument: Bid Price for the series. For
 -- Implied, it represents the best (1st limit) indicative implied bid price
 
@@ -32122,7 +32122,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_future_options_market_
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_future_options_market_depth_trading_instrument_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Market Depth Trading Instrument
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_market_depth_trading_instrument = {}
@@ -32194,7 +32194,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_market_depth_trading_in
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Market Depth Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_market_depth_message = {}
@@ -32265,7 +32265,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_market_depth_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Option Market Depth Level Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_option_market_depth_level_numeric_pair = {}
@@ -32310,7 +32310,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_option_market_depth_le
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Option Market Depth Level Numeric Pair Negative Million
 -- Pair
 
@@ -32357,7 +32357,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Option Market Depth Level Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -32404,7 +32404,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Option Market Depth Level Numeric Pair Negative Ten
 -- Thousand Pair
 
@@ -32451,7 +32451,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Option Market Depth Level Numeric Pair Negative Thousand
 -- Pair
 
@@ -32498,7 +32498,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Option Market Depth Level Numeric Pair Negative Hundred
 -- Pair
 
@@ -32545,7 +32545,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Option Market Depth Level Numeric Pair Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_option_market_depth_level_numeric_pair_negative_ten_pair = {}
@@ -32591,7 +32591,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Option Market Depth Level Numeric Pair Negative Whole
 -- Pair
 
@@ -32638,7 +32638,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Option Market Depth Level Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_option_market_depth_level_opening_pair = {}
@@ -32684,7 +32684,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_option_market_depth_le
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Option Market Depth Level: Ask price for the option series For Implied, it
 -- represents the best (1st limit) indicative implied ask price
 
@@ -32734,7 +32734,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_option_market_depth_le
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_option_market_depth_level_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Option Market Depth Level Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_option_market_depth_level_numeric_pair = {}
@@ -32779,7 +32779,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_option_market_depth_le
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Option Market Depth Level Numeric Pair Negative Million
 -- Pair
 
@@ -32826,7 +32826,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Option Market Depth Level Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -32873,7 +32873,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Option Market Depth Level Numeric Pair Negative Ten
 -- Thousand Pair
 
@@ -32920,7 +32920,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Option Market Depth Level Numeric Pair Negative Thousand
 -- Pair
 
@@ -32967,7 +32967,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Option Market Depth Level Numeric Pair Negative Hundred
 -- Pair
 
@@ -33014,7 +33014,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Option Market Depth Level Numeric Pair Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_option_market_depth_level_numeric_pair_negative_ten_pair = {}
@@ -33060,7 +33060,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Option Market Depth Level Numeric Pair Negative Whole
 -- Pair
 
@@ -33107,7 +33107,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Option Market Depth Level Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_option_market_depth_level_opening_pair = {}
@@ -33153,7 +33153,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_option_market_depth_le
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Option Market Depth Level: Bid price for the option series For Implied, it
 -- represents the best (1st limit) indicative implied bid price
 
@@ -33203,7 +33203,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_option_market_depth_le
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_option_market_depth_level_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Market Depth Level: Option Market Depth
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_market_depth_level = {}
@@ -33275,7 +33275,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_market_depth_level.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Market Depth Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_market_depth_message = {}
@@ -33346,7 +33346,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_market_depth_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Strategy Quote Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_quote_message_numeric_pair = {}
@@ -33391,7 +33391,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_quote_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_strategy_quote_message_numeric_pair_negative_million_pair = {}
@@ -33437,7 +33437,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -33484,7 +33484,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Ten Thousand
 -- Pair
 
@@ -33531,7 +33531,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Thousand
 -- Pair
 
@@ -33578,7 +33578,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_strategy_quote_message_numeric_pair_negative_hundred_pair = {}
@@ -33624,7 +33624,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_strategy_quote_message_numeric_pair_negative_ten_pair = {}
@@ -33670,7 +33670,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_strategy_quote_message_numeric_pair_negative_whole_pair = {}
@@ -33716,7 +33716,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Strategy Quote Message Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_quote_message_opening_pair = {}
@@ -33762,7 +33762,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_quote_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Strategy Quote Message: Ask price for the future contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_quote_message = {}
@@ -33811,7 +33811,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_quote_message
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_strategy_quote_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Strategy Quote Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_quote_message_numeric_pair = {}
@@ -33856,7 +33856,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_quote_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_strategy_quote_message_numeric_pair_negative_million_pair = {}
@@ -33902,7 +33902,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -33949,7 +33949,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Ten Thousand
 -- Pair
 
@@ -33996,7 +33996,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Thousand
 -- Pair
 
@@ -34043,7 +34043,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_strategy_quote_message_numeric_pair_negative_hundred_pair = {}
@@ -34089,7 +34089,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_strategy_quote_message_numeric_pair_negative_ten_pair = {}
@@ -34135,7 +34135,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_strategy_quote_message_numeric_pair_negative_whole_pair = {}
@@ -34181,7 +34181,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Strategy Quote Message Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_quote_message_opening_pair = {}
@@ -34227,7 +34227,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_quote_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Strategy Quote Message: Bid Price for the future contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_quote_message = {}
@@ -34276,7 +34276,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_quote_message
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_strategy_quote_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Quote Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_quote_message = {}
@@ -34350,7 +34350,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_quote_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Futures Quote Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_futures_quote_message_numeric_pair = {}
@@ -34395,7 +34395,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_futures_quote_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_million_pair = {}
@@ -34441,7 +34441,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -34488,7 +34488,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Ten Thousand
 -- Pair
 
@@ -34535,7 +34535,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_thousand_pair = {}
@@ -34581,7 +34581,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_hundred_pair = {}
@@ -34627,7 +34627,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_ten_pair = {}
@@ -34673,7 +34673,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_whole_pair = {}
@@ -34719,7 +34719,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_ask_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Futures Quote Message Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_futures_quote_message_opening_pair = {}
@@ -34765,7 +34765,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_futures_quote_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Futures Quote Message: Ask Price for the future contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_futures_quote_message = {}
@@ -34814,7 +34814,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_futures_quote_message.
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_futures_quote_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Quote Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_quote_message_numeric_pair = {}
@@ -34859,7 +34859,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_quote_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_million_pair = {}
@@ -34905,7 +34905,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -34952,7 +34952,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Ten Thousand
 -- Pair
 
@@ -34999,7 +34999,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_thousand_pair = {}
@@ -35045,7 +35045,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_hundred_pair = {}
@@ -35091,7 +35091,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_ten_pair = {}
@@ -35137,7 +35137,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_whole_pair = {}
@@ -35183,7 +35183,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_bid_price_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Quote Message Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_quote_message_opening_pair = {}
@@ -35229,7 +35229,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_quote_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Quote Message: Bid price for the future contract
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_quote_message = {}
@@ -35278,7 +35278,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_quote_message.
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_futures_quote_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Quote Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_quote_message = {}
@@ -35344,7 +35344,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_quote_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_pair = {}
@@ -35389,7 +35389,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_million_pair = {}
@@ -35435,7 +35435,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_milli
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_hundred_thousand_pair = {}
@@ -35481,7 +35481,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_hundr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_ten_thousand_pair = {}
@@ -35527,7 +35527,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_ten_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_thousand_pair = {}
@@ -35573,7 +35573,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_thous
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_hundred_pair = {}
@@ -35619,7 +35619,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_hundr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_ten_pair = {}
@@ -35665,7 +35665,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_ten_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_whole_pair = {}
@@ -35711,7 +35711,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_negative_whole
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_opening_pair = {}
@@ -35757,7 +35757,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_opening_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote: Ask price for the option series
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote = {}
@@ -35806,7 +35806,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote.dissect = function(buf
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.ask_price_quote_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_pair = {}
@@ -35851,7 +35851,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_million_pair = {}
@@ -35897,7 +35897,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_milli
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_hundred_thousand_pair = {}
@@ -35943,7 +35943,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_hundr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_ten_thousand_pair = {}
@@ -35989,7 +35989,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_ten_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_thousand_pair = {}
@@ -36035,7 +36035,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_thous
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_hundred_pair = {}
@@ -36081,7 +36081,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_hundr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_ten_pair = {}
@@ -36127,7 +36127,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_ten_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_whole_pair = {}
@@ -36173,7 +36173,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_negative_whole
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Opening Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_opening_pair = {}
@@ -36219,7 +36219,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_opening_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote: Bid price for the option series
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote = {}
@@ -36268,7 +36268,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote.dissect = function(buf
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.bid_price_quote_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Quote Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_quote_message = {}
@@ -36334,7 +36334,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_quote_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Quote Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_quote_message = {}
@@ -36400,7 +36400,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_quote_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Schedule Notice Strategy Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_schedule_notice_strategy_message = {}
@@ -36454,7 +36454,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_schedule_notice_strategy_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Schedule Notice Future Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_schedule_notice_future_message = {}
@@ -36508,7 +36508,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_schedule_notice_future_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Schedule Notice Futures Option Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_schedule_notice_futures_option_message = {}
@@ -36562,7 +36562,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_schedule_notice_futures_opt
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_numeric_pair = {}
@@ -36607,7 +36607,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_numeric_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_million_pair = {}
@@ -36653,7 +36653,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_hundred_thousand_pair = {}
@@ -36699,7 +36699,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_ten_thousand_pair = {}
@@ -36745,7 +36745,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_thousand_pair = {}
@@ -36791,7 +36791,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_hundred_pair = {}
@@ -36837,7 +36837,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_ten_pair = {}
@@ -36883,7 +36883,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_whole_pair = {}
@@ -36929,7 +36929,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_fraction_pair = {}
@@ -36960,7 +36960,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_fraction_
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.strike_price_schedule_notice_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Symbol Schedule Notice: Option symbology
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_symbol_schedule_notice = {}
@@ -37018,7 +37018,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_symbol_schedule_notice.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Schedule Notice Option Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_schedule_notice_option_message = {}
@@ -37072,7 +37072,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.instrument_schedule_notice_option_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Request For Quote Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_request_for_quote_message = {}
@@ -37126,7 +37126,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_request_for_quote_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Request For Quote Message: Futures Request for Quote message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_request_for_quote_message = {}
@@ -37180,7 +37180,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_request_for_quote_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Request For Quote Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_request_for_quote_message = {}
@@ -37234,7 +37234,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_request_for_quote_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Request For Quote Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_request_for_quote_message = {}
@@ -37288,7 +37288,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_request_for_quote_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_numeric_pair = {}
@@ -37333,7 +37333,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_numeric_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_million_pair = {}
@@ -37379,7 +37379,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_million_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_hundred_thousand_pair = {}
@@ -37425,7 +37425,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_hundred_thousand_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_ten_thousand_pair = {}
@@ -37471,7 +37471,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_ten_thousand_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_thousand_pair = {}
@@ -37517,7 +37517,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_thousand_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_hundred_pair = {}
@@ -37563,7 +37563,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_hundred_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_ten_pair = {}
@@ -37609,7 +37609,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_ten_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_whole_pair = {}
@@ -37655,7 +37655,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_negative_whole_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_fraction_pair = {}
@@ -37686,7 +37686,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_fraction_pair.dissect = fun
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trade Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_trade_message = {}
@@ -37760,7 +37760,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.strategy_trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_numeric_pair = {}
@@ -37805,7 +37805,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_numer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negative_million_pair = {}
@@ -37851,7 +37851,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negative_hundred_thousand_pair = {}
@@ -37897,7 +37897,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negative_ten_thousand_pair = {}
@@ -37943,7 +37943,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negative_thousand_pair = {}
@@ -37989,7 +37989,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negative_hundred_pair = {}
@@ -38035,7 +38035,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negative_ten_pair = {}
@@ -38081,7 +38081,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negative_whole_pair = {}
@@ -38127,7 +38127,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_negat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_fraction_pair = {}
@@ -38158,7 +38158,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_fract
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_futures_trade_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Trade Message: Before the closing settlement prices are determined and transmitted for
 -- all CGB (10-Year Canadian Government Bond Futures) and BAX (3-Month Canadian Bankers' Acceptance
 -- Futures) products, most fields for each series will be blank/zero filled except for the Price
@@ -38231,7 +38231,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.futures_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Numeric Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_numeric_pair = {}
@@ -38276,7 +38276,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Million Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_negative_million_pair = {}
@@ -38322,7 +38322,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Hundred Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_negative_hundred_thousand_pair = {}
@@ -38368,7 +38368,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Ten Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_negative_ten_thousand_pair = {}
@@ -38414,7 +38414,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Thousand Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_negative_thousand_pair = {}
@@ -38460,7 +38460,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Hundred Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_negative_hundred_pair = {}
@@ -38506,7 +38506,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Ten Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_negative_ten_pair = {}
@@ -38552,7 +38552,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Whole Pair
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_negative_whole_pair = {}
@@ -38598,7 +38598,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Fraction Pair: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_fraction_pair = {}
@@ -38629,7 +38629,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_messag
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.net_change_future_options_trade_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Trade Message: Before the closing settlement prices are determined and transmitted
 -- for all OGB (Options on the 10-Year Canadian Government Bond Futures) and OBX (Options on the
 -- 3-Month Canadian Bankers' Acceptance Futures), most fields for each series will be blank/zero
@@ -38702,7 +38702,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_options_trade_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Trade Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_trade_message = {}
@@ -38772,7 +38772,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.option_trade_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.message_body = {}
@@ -38838,7 +38838,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.message_body.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmitted Message: Retransmitted market data with its original message layout
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.retransmitted_message = {}
@@ -38896,7 +38896,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.retransmitted_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Message
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.error_message = {}
@@ -38942,7 +38942,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.error_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission End Message: Retransmission End
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.retransmission_end_message = {}
@@ -38961,7 +38961,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.retransmission_end_message.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Begin Message: Retransmission Begin
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.retransmission_begin_message = {}
@@ -38980,7 +38980,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.retransmission_begin_message.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Acknowledgement Message: Logout Acknowledgement
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.logout_acknowledgement_message = {}
@@ -38999,7 +38999,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.logout_acknowledgement_message.dissect
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Acknowledgement Message: Login Acknowledgement
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.login_acknowledgement_message = {}
@@ -39018,7 +39018,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.login_acknowledgement_message.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.server_message = {}
@@ -39043,7 +39043,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.server_message.dissect = function(buff
   return tmx_mx_solatcpretransmission_hsvf_v1_13_3.retransmitted_message.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Standard Hsvf message header
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.message_header = {}
@@ -39089,7 +39089,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sola Frame: One Hsvf record, from STX through ETX
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.server_sola_frame = {}
@@ -39186,7 +39186,7 @@ local server_sola_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Hsvf Tcp stream sent by the exchange
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.server_packet = {}
@@ -39226,7 +39226,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.server_packet.dissect = function(buffe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Retransmission Request
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.retransmission_request_message = {}
@@ -39276,7 +39276,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.retransmission_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Logout
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.logout_message = {}
@@ -39295,7 +39295,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.logout_message.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: Login
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.login_message = {}
@@ -39349,7 +39349,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.login_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Body: Branch
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.client_message_body = {}
@@ -39371,7 +39371,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.client_message_body.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Header: Standard Hsvf message header
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.client_message_header = {}
@@ -39417,7 +39417,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.client_message_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sola Frame: One Hsvf record, from STX through ETX
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.client_sola_frame = {}
@@ -39514,7 +39514,7 @@ local client_sola_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Hsvf Tcp stream sent by the participant
 
 tmx_mx_solatcpretransmission_hsvf_v1_13_3.client_packet = {}

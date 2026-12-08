@@ -197,7 +197,7 @@ end
 -- Nasdaq PsxEquities LastSale Itch 2.1.2018 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in Nasdaq systems in a
 -- live/production, test, or demo state. Please note that firms should only show live issues and
 -- quoting participants on public quotation displays.
@@ -232,7 +232,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.authenticity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.breached_level = {}
@@ -266,7 +266,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.breached_level.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Nav Premium Discount Amount: Indicates the corrected NAV premium or discount originally
 -- applied to the Proxy Price.
 
@@ -301,7 +301,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.corrected_nav_premium_discount_amount
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition Modifier: Denotes the sale condition modifiers associated with the
 -- corrected trade transaction.
 
@@ -327,7 +327,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.corrected_sale_condition_modifier.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Control Number: Indicates the PSX internal control number associated with the
 -- adjusted trade transaction.
 
@@ -353,7 +353,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.corrected_trade_control_number.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: Indicates the price for the corrected trade transaction.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.corrected_trade_price = {}
@@ -387,7 +387,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.corrected_trade_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Size: Indicates the number of shares for the corrected trade transaction.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.corrected_trade_size = {}
@@ -415,7 +415,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.corrected_trade_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the issue.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.current_trading_state = {}
@@ -449,7 +449,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.current_trading_state.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product (ETP)
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.etp_flag = {}
@@ -487,7 +487,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.etp_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.etp_leverage_factor = {}
@@ -515,7 +515,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.etp_leverage_factor.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System Event Codes
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.event_code = {}
@@ -552,7 +552,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.event_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For Nasdaq-listed issues, this field indicates when a firm is not in
 -- compliance with Nasdaq continued listing requirements.
 
@@ -615,7 +615,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.financial_status_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.inverse_indicator = {}
@@ -648,7 +648,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.inverse_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release. This field is intended to
 -- help Nasdaq market participant firms comply with FINRA Rule 5131(b).
 
@@ -687,7 +687,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.ipo_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.issue_classification = {}
@@ -734,7 +734,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.issue_classification.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.issue_sub_type = {}
@@ -820,7 +820,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.issue_sub_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol: Denotes the security symbol for the issue of the security for which the trade
 -- report is being generated.
 
@@ -846,7 +846,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.issue_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.level_1 = {}
@@ -880,7 +880,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.level_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.level_2 = {}
@@ -914,7 +914,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.level_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.level_3 = {}
@@ -948,7 +948,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.level_3.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -987,7 +987,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.luld_reference_price_tier.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.market_category = {}
@@ -1043,7 +1043,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.market_category.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Identifier: Denotes the PSX market system that generated the trade report message.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.market_center_identifier = {}
@@ -1075,7 +1075,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.market_center_identifier.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.market_code = {}
@@ -1109,7 +1109,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.market_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.message_count = {}
@@ -1137,7 +1137,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.message_length = {}
@@ -1165,7 +1165,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.message_type = {}
@@ -1209,7 +1209,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nav Premium Discount Amount: The NAV premium or discount that should be applied to the Proxy
 -- Price.
 
@@ -1244,7 +1244,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.nav_premium_discount_amount.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Shares Symbol: Denotes the symbol of the NextShares for which the trade report is being
 -- generated.
 
@@ -1270,7 +1270,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.next_shares_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Indicates the price of the Upper Auction Collar Threshold
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.operational_halt_action = {}
@@ -1303,7 +1303,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.operational_halt_action.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Nav Premium Discount Amount: Original NAV premium or discount originally applied to the
 -- Proxy Price.
 
@@ -1338,7 +1338,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.original_nav_premium_discount_amount.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition Modifier: Defines the sale condition modifiers as reported on the
 -- original trade transaction.
 
@@ -1364,7 +1364,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.original_sale_condition_modifier.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Control Number: Indicates the PSX system internal control number associated with
 -- the given trade transaction.
 
@@ -1390,7 +1390,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.original_trade_control_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: Reported price for the transaction.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.original_trade_price = {}
@@ -1424,7 +1424,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.original_trade_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Size: Reported number of shares for transaction.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.original_trade_size = {}
@@ -1452,7 +1452,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.original_trade_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Proxy Price: Denotes the proxy price on the NextShares trade transaction
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.proxy_price = {}
@@ -1486,7 +1486,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.proxy_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -1521,7 +1521,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.reg_sho_action.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.round_lot_size = {}
@@ -1549,7 +1549,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.round_lot_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.round_lots_only = {}
@@ -1582,7 +1582,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.round_lots_only.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier Level 1: Sale Condition Modifier Level 1 value
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.sale_condition_modifier_level_1 = {}
@@ -1618,7 +1618,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.sale_condition_modifier_level_1.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier Level 2: Sale Condition Modifier Level 2 value
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.sale_condition_modifier_level_2 = {}
@@ -1665,7 +1665,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.sale_condition_modifier_level_2.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier Level 3: Sale Condition Modifier Level 3 value
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.sale_condition_modifier_level_3 = {}
@@ -1709,7 +1709,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.sale_condition_modifier_level_3.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier Level 4: Sale Condition Modifier Level 4 value
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.sale_condition_modifier_level_4 = {}
@@ -1777,7 +1777,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.sale_condition_modifier_level_4.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Class: Indicates the primary listing market for the issue.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.security_class = {}
@@ -1814,7 +1814,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.security_class.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.sequence_number = {}
@@ -1842,7 +1842,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.session = {}
@@ -1883,7 +1883,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -1922,7 +1922,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.short_sale_threshold_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in Nasdaq execution system
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.stock = {}
@@ -1947,7 +1947,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.stock.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Number of nanoseconds past midnight
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.timestamp = {}
@@ -2006,7 +2006,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Internal tracking number
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.tracking_number = {}
@@ -2034,7 +2034,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.tracking_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Control Number: Indicates the PSX system internal control number associated with the given
 -- trade transaction.
 
@@ -2060,7 +2060,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_control_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Denotes the report price on the trade transaction.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_price = {}
@@ -2094,7 +2094,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Indicates the reported number of shares on the trade transaction.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_size = {}
@@ -2122,7 +2122,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Reason: Reflects the Market Ops or Market Watch code for the trading state change.
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.trading_action_reason = {}
@@ -2255,7 +2255,7 @@ end
 -- Dissect Nasdaq PsxEquities LastSale Itch 2.1.2018
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: Nasdaq uses this administrative message to indicate the current trading
 -- status of the three market centers operated by Nasdaq.
 
@@ -2306,7 +2306,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.operational_halt_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Breach Message: Informs data recipients when a MWCB has breached one of the established
 -- levels
 
@@ -2349,7 +2349,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.mwcb_breach_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -2400,7 +2400,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.mwcb_decline_level_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, PSX disseminates stock directory
 -- messages for all active symbols in the PSX system
 
@@ -2495,7 +2495,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.stock_directory_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: For Nasdaq-listed issues, Nasdaq
 -- supports a full pre-opening spin of Reg SHO Short Sale Price Test Restricted Indicator messages
 -- indicating the Rule 201 status for all active issues. Nasdaq also sends the Reg SHO Short Sale
@@ -2546,7 +2546,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.reg_sho_short_sale_price_test_restric
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: PSX uses this administrative message to indicate the current trading
 -- status of a security to the trading community.
 
@@ -2601,7 +2601,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.trading_action_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction For Next Shares Message: The following message is used in the event that a TRF
 -- trade transaction for a NextShares is corrected on the same business day that it is reported.
 
@@ -2692,7 +2692,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_correction_for_next_shares_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: The following message is used in the event that a TRF trade transaction
 -- is corrected on the same business day that it is reported.
 
@@ -2775,7 +2775,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_correction_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error For Next Shares Message: The following message is used in the event that a
 -- Nasdaq or TRF trade transaction for an NextShares is cancelled on the same business day that it
 -- is reported.
@@ -2847,7 +2847,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_cancel_error_for_next_shares_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error Message: The following message is used in the event that a PSX trade
 -- transaction is cancelled on the same business day that it is reported
 
@@ -2914,7 +2914,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_cancel_error_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Shares Trade Report Message: The following message is used to relay PSX execution system and
 -- TRF trade transactions for Exchange Traded Managed Funds (NextShares) that are reported for the
 -- current business day.
@@ -2998,7 +2998,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.next_shares_trade_report_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: The following message is used to relay PSX execution system transactions
 -- that are reported for the current business day. Please note that PSX only reports one-side of a
 -- trade execution on the PSX Last Sale (PLS) feed and other data feed products.
@@ -3078,7 +3078,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.trade_report_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages is used to signal key market or data feed control
 -- events.
 
@@ -3121,7 +3121,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.system_event_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.payload = {}
@@ -3153,7 +3153,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.message_header = {}
@@ -3207,7 +3207,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Itch Message
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.message = {}
@@ -3277,7 +3277,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.end_of_session = {}
@@ -3296,7 +3296,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.heartbeat = {}
@@ -3315,7 +3315,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.messages = {}
@@ -3347,7 +3347,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.messages.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.packet_header = {}
@@ -3400,7 +3400,7 @@ nasdaq_psxequities_lastsale_itch_v2_1_2018.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_psxequities_lastsale_itch_v2_1_2018.packet = {}

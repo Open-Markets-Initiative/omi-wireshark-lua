@@ -236,7 +236,7 @@ end
 -- Sse SseSecurities Mdgw Is120 0.63 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ApplBegSeqNum: Retransmission start message record number. The value is greater than 0.
 
 sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum = {}
@@ -264,7 +264,7 @@ sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ApplEndSeqNum: Retransmission end message record number. When the value is 0, the exchange sets
 -- this field to the largest message record number published on this channel; in a reply, the value
 -- is the largest message record number actually transmitted.
@@ -294,7 +294,7 @@ sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ApplLastSeqNum: Largest message record number published on this channel
 
 sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum = {}
@@ -322,7 +322,7 @@ sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ApplSeqNum: Message record number, counted from 1
 
 sse_ssesecurities_mdgw_is120_v0_63.applseqnum = {}
@@ -350,7 +350,7 @@ sse_ssesecurities_mdgw_is120_v0_63.applseqnum.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ApplVerID: Protocol version, in the format mm.nn, where mm is the major version number and nn is
 -- the minor version number, for example 0.30, 12.22
 
@@ -376,7 +376,7 @@ sse_ssesecurities_mdgw_is120_v0_63.applverid.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- BasketID: Basket information. Positions from the left stand for basket 1 to basket N. For
 -- example, to specify baskets 1, 2 and 5, fill in "1100100000000000".
 
@@ -402,7 +402,7 @@ sse_ssesecurities_mdgw_is120_v0_63.basketid.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- BidApplSeqNum: Buyer order number (QuoteID). Blank when there is no corresponding order.
 
 sse_ssesecurities_mdgw_is120_v0_63.bidapplseqnum = {}
@@ -427,7 +427,7 @@ sse_ssesecurities_mdgw_is120_v0_63.bidapplseqnum.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- BidExecInstType: Competitive bidding declaration method
 
 sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype = {}
@@ -461,7 +461,7 @@ sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- BidTransType: Competitive bidding declaration category
 
 sse_ssesecurities_mdgw_is120_v0_63.bidtranstype = {}
@@ -495,7 +495,7 @@ sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- BodyLength: Message body length
 
 sse_ssesecurities_mdgw_is120_v0_63.bodylength = {}
@@ -523,7 +523,7 @@ sse_ssesecurities_mdgw_is120_v0_63.bodylength.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Heartbeat ChannelNO: Channel number
 
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno = {}
@@ -555,7 +555,7 @@ sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Heartbeat SecurityType: Security type
 
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype = {}
@@ -587,7 +587,7 @@ sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CheckSum
 
 sse_ssesecurities_mdgw_is120_v0_63.checksum = {}
@@ -615,7 +615,7 @@ sse_ssesecurities_mdgw_is120_v0_63.checksum.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ContractMultiplier: Conversion ratio (%); 0 if the initiator did not fill in this field
 
 sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier = {}
@@ -649,7 +649,7 @@ sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- EndOfChannel: Channel end flag
 
 sse_ssesecurities_mdgw_is120_v0_63.endofchannel = {}
@@ -682,7 +682,7 @@ sse_ssesecurities_mdgw_is120_v0_63.endofchannel.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ExecType: Type
 
 sse_ssesecurities_mdgw_is120_v0_63.exectype = {}
@@ -716,7 +716,7 @@ sse_ssesecurities_mdgw_is120_v0_63.exectype.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ExpirationDays: Term (days); 0 if the initiator did not fill in this field
 
 sse_ssesecurities_mdgw_is120_v0_63.expirationdays = {}
@@ -744,7 +744,7 @@ sse_ssesecurities_mdgw_is120_v0_63.expirationdays.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ExpireDate: Competitive bidding date: YYYYMMDD
 
 sse_ssesecurities_mdgw_is120_v0_63.expiredate = {}
@@ -775,7 +775,7 @@ sse_ssesecurities_mdgw_is120_v0_63.expiredate.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- FullAmountTrade: Whether the trade is for the full amount
 
 sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade = {}
@@ -808,7 +808,7 @@ sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- HeartBtInt: Heartbeat interval, in seconds
 
 sse_ssesecurities_mdgw_is120_v0_63.heartbtint = {}
@@ -836,7 +836,7 @@ sse_ssesecurities_mdgw_is120_v0_63.heartbtint.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market Data Snapshot Entries MDEntryPx: Index value
 
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx = {}
@@ -870,7 +870,7 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market Data Snapshot Entries MDEntryType: Market data entry type
 
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrytype = {}
@@ -903,7 +903,7 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrytyp
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- InvestorName
 
 sse_ssesecurities_mdgw_is120_v0_63.investorname = {}
@@ -928,7 +928,7 @@ sse_ssesecurities_mdgw_is120_v0_63.investorname.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- LastUpdateTime: Last update time HHMMSSsss
 
 sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime = {}
@@ -961,7 +961,7 @@ sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MarginPrice: Marginal price. Applies only to competitive bidding trades with multiple entities.
 
 sse_ssesecurities_mdgw_is120_v0_63.marginprice = {}
@@ -995,7 +995,7 @@ sse_ssesecurities_mdgw_is120_v0_63.marginprice.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Entries MDEntryPx: Price
 
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx = {}
@@ -1029,7 +1029,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Entries MDEntryType: Market data entry type
 
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrytype = {}
@@ -1072,7 +1072,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrytype.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Message SecurityType: Security type
 
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype = {}
@@ -1109,7 +1109,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Message TotalValueTraded: Trade value
 
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded = {}
@@ -1143,7 +1143,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Message SecurityType: Security type
 
 sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype = {}
@@ -1180,7 +1180,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MDEntryPositionNo: Bid or ask level number, giving the level of the five levels of bid and ask
 -- prices and quantities
 
@@ -1209,7 +1209,7 @@ sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MDEntrySize: Quantity
 
 sse_ssesecurities_mdgw_is120_v0_63.mdentrysize = {}
@@ -1237,7 +1237,7 @@ sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MDStreamID: Market data category
 
 sse_ssesecurities_mdgw_is120_v0_63.mdstreamid = {}
@@ -1282,7 +1282,7 @@ sse_ssesecurities_mdgw_is120_v0_63.mdstreamid.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MemberID: Institution code of the quoting party's trading participant. Blank if the initiator
 -- chooses to be anonymous.
 
@@ -1308,7 +1308,7 @@ sse_ssesecurities_mdgw_is120_v0_63.memberid.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MinQty: Minimum trade quantity, reserved
 
 sse_ssesecurities_mdgw_is120_v0_63.minqty = {}
@@ -1336,7 +1336,7 @@ sse_ssesecurities_mdgw_is120_v0_63.minqty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MsgSeqNum: Message sequence number
 
 sse_ssesecurities_mdgw_is120_v0_63.msgseqnum = {}
@@ -1364,7 +1364,7 @@ sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MsgType: Message type
 
 sse_ssesecurities_mdgw_is120_v0_63.msgtype = {}
@@ -1400,7 +1400,7 @@ sse_ssesecurities_mdgw_is120_v0_63.msgtype.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- NoMDEntries: Number of market data entries
 
 sse_ssesecurities_mdgw_is120_v0_63.nomdentries = {}
@@ -1428,7 +1428,7 @@ sse_ssesecurities_mdgw_is120_v0_63.nomdentries.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- NumTrades: Number of trades
 
 sse_ssesecurities_mdgw_is120_v0_63.numtrades = {}
@@ -1456,7 +1456,7 @@ sse_ssesecurities_mdgw_is120_v0_63.numtrades.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OfferApplSeqNum: Seller order number (QuoteID). Blank when there is no corresponding order.
 
 sse_ssesecurities_mdgw_is120_v0_63.offerapplseqnum = {}
@@ -1481,7 +1481,7 @@ sse_ssesecurities_mdgw_is120_v0_63.offerapplseqnum.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrderQty: For a tick-by-tick order, the order quantity; it is 0 when an intention declaration
 -- does not fill in a quantity or when an order is deleted. For a tick-by-tick trade, the trade
 -- quantity.
@@ -1517,7 +1517,7 @@ sse_ssesecurities_mdgw_is120_v0_63.orderqty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- PreClosePx: Previous close
 
 sse_ssesecurities_mdgw_is120_v0_63.preclosepx = {}
@@ -1551,7 +1551,7 @@ sse_ssesecurities_mdgw_is120_v0_63.preclosepx.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: For a tick-by-tick order, the order price; it is 0 when an intention declaration does not
 -- fill in a price or when an order is deleted. For a tick-by-tick trade, the trade price.
 
@@ -1586,7 +1586,7 @@ sse_ssesecurities_mdgw_is120_v0_63.price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- QuoteID: Order number; for an order deletion, the order number of the deleted order
 
 sse_ssesecurities_mdgw_is120_v0_63.quoteid = {}
@@ -1611,7 +1611,7 @@ sse_ssesecurities_mdgw_is120_v0_63.quoteid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- RejectText: Valid only in retransmission reply messages. Gives the reason the retransmission was
 -- rejected (if any).
 
@@ -1637,7 +1637,7 @@ sse_ssesecurities_mdgw_is120_v0_63.rejecttext.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ResendStatus: Valid only in retransmission reply messages.
 
 sse_ssesecurities_mdgw_is120_v0_63.resendstatus = {}
@@ -1674,7 +1674,7 @@ sse_ssesecurities_mdgw_is120_v0_63.resendstatus.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ResendType: Retransmission category
 
 sse_ssesecurities_mdgw_is120_v0_63.resendtype = {}
@@ -1706,7 +1706,7 @@ sse_ssesecurities_mdgw_is120_v0_63.resendtype.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Message ChannelNO: Channel number
 
 sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno = {}
@@ -1738,7 +1738,7 @@ sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SecondaryOrderID: Order number that the response price declaration corresponds to (that is, the
 -- competitive bidding declaration number)
 
@@ -1764,7 +1764,7 @@ sse_ssesecurities_mdgw_is120_v0_63.secondaryorderid.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SecurityID: Product code
 
 sse_ssesecurities_mdgw_is120_v0_63.securityid = {}
@@ -1789,7 +1789,7 @@ sse_ssesecurities_mdgw_is120_v0_63.securityid.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SenderCompID: Sender code
 
 sse_ssesecurities_mdgw_is120_v0_63.sendercompid = {}
@@ -1814,7 +1814,7 @@ sse_ssesecurities_mdgw_is120_v0_63.sendercompid.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SendingTime: Sending time, format: YYYYMMDDHHmmSSsss
 
 sse_ssesecurities_mdgw_is120_v0_63.sendingtime = {}
@@ -1865,7 +1865,7 @@ sse_ssesecurities_mdgw_is120_v0_63.sendingtime.dissect = function(buffer, offset
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SessionStatus: Session status at logout. 1–999 = Logout in general circumstances, reconnecting
 -- can recover; 1000–9999 = Logout in serious circumstances, switching servers is recommended.
 
@@ -1898,7 +1898,7 @@ sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SettlType: Settlement method
 
 sse_ssesecurities_mdgw_is120_v0_63.settltype = {}
@@ -1931,7 +1931,7 @@ sse_ssesecurities_mdgw_is120_v0_63.settltype.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 sse_ssesecurities_mdgw_is120_v0_63.side = {}
@@ -1964,7 +1964,7 @@ sse_ssesecurities_mdgw_is120_v0_63.side.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Product short name
 
 sse_ssesecurities_mdgw_is120_v0_63.symbol = {}
@@ -1989,7 +1989,7 @@ sse_ssesecurities_mdgw_is120_v0_63.symbol.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TargetCompID: Receiver code
 
 sse_ssesecurities_mdgw_is120_v0_63.targetcompid = {}
@@ -2014,7 +2014,7 @@ sse_ssesecurities_mdgw_is120_v0_63.targetcompid.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text
 
 sse_ssesecurities_mdgw_is120_v0_63.text = {}
@@ -2039,7 +2039,7 @@ sse_ssesecurities_mdgw_is120_v0_63.text.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick-by-Tick Market Data Message ChannelNO: Channel number
 
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno = {}
@@ -2067,7 +2067,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick-by-Tick Market Data Message SecurityType: Security type
 
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype = {}
@@ -2099,7 +2099,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick-by-Tick Order Market Data Extension Fields TotalValueTraded: Trade value; 0 if the initiator
 -- did not fill in this field
 
@@ -2134,7 +2134,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick-by-Tick Trade Market Data Extension Fields TotalValueTraded: Trade value
 
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded = {}
@@ -2168,7 +2168,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TotalVolumeTraded: Trade volume
 
 sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded = {}
@@ -2196,7 +2196,7 @@ sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TotNoRelatedSym: Maximum number of products (including indices)
 
 sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym = {}
@@ -2224,7 +2224,7 @@ sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TradeDate: Trade date YYYYMMDD
 
 sse_ssesecurities_mdgw_is120_v0_63.tradedate = {}
@@ -2255,7 +2255,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tradedate.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TradeMethod
 
 sse_ssesecurities_mdgw_is120_v0_63.trademethod = {}
@@ -2294,7 +2294,7 @@ sse_ssesecurities_mdgw_is120_v0_63.trademethod.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TraderCode: Quoting trader's Yizhaitong account. Blank if the initiator chooses to be anonymous.
 
 sse_ssesecurities_mdgw_is120_v0_63.tradercode = {}
@@ -2319,7 +2319,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tradercode.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TradingPhaseCode: Real-time phase and flags
 
 sse_ssesecurities_mdgw_is120_v0_63.tradingphasecode = {}
@@ -2344,7 +2344,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tradingphasecode.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TradingSessionID: Market data status: this field is an 8-character string; each position, counted
 -- from the left, has a specific meaning; a position with no definition is filled with a space.
 
@@ -2370,7 +2370,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tradingsessionid.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TradSesMode: Trading session mode
 
 sse_ssesecurities_mdgw_is120_v0_63.tradsesmode = {}
@@ -2404,7 +2404,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TransactTime: Time the order or trade market data was generated: HHMMSSsss
 
 sse_ssesecurities_mdgw_is120_v0_63.transacttime = {}
@@ -2442,7 +2442,7 @@ end
 -- Dissect Sse SseSecurities Mdgw Is120 0.63
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Standard Trailer: The checksum is calculated from the start of the message header (header
 -- included) to the end of the message body. See Appendix 1 "Calculating the checksum" for sample
 -- code.
@@ -2486,7 +2486,7 @@ sse_ssesecurities_mdgw_is120_v0_63.standard_trailer.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick-by-Tick Trade Market Data Extension Fields
 
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields = {}
@@ -2544,7 +2544,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick-by-Tick Order Market Data Extension Fields
 
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields = {}
@@ -2646,7 +2646,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick-by-Tick Market Data Message ExtendFields: Branch
 
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_extendfields = {}
@@ -2672,7 +2672,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_extendfields.d
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick-by-Tick Market Data Message: Tick-by-tick market data includes tick-by-tick orders and
 -- tick-by-tick trades, sent in one data stream in the order they occur. Tick-by-tick order and
 -- tick-by-tick trade messages in the same channel share one continuous numbering of the message
@@ -2771,7 +2771,7 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Entries
 
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries = {}
@@ -2831,7 +2831,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Extension Fields
 
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_extension_fields = {}
@@ -2887,7 +2887,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_extension_fields.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market Data Snapshot Entries
 
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries = {}
@@ -2939,7 +2939,7 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market Data Snapshot Extension Fields
 
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_extension_fields = {}
@@ -2995,7 +2995,7 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_extension_fields.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Message ExtendFields: Branch
 
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_extendfields = {}
@@ -3024,7 +3024,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_extendfields.dis
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Message: The market data snapshot message publishes market data for
 -- securities. The exchange publishes full snapshot messages periodically and sends incremental
 -- snapshot messages when market data changes. Snapshot messages have no data dependency on one
@@ -3138,7 +3138,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Message: The market status message is used by the exchange to publish information
 -- such as the market status and the number of products. It is published periodically and when the
 -- market status changes.
@@ -3194,7 +3194,7 @@ sse_ssesecurities_mdgw_is120_v0_63.market_status_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Message: The retransmission message is used to request market data on a channel
 -- that supports retransmission. For application messages that can be retransmitted (all types of
 -- tick-by-tick market data messages), if application messages are missing, the user can send a
@@ -3273,7 +3273,7 @@ sse_ssesecurities_mdgw_is120_v0_63.retransmission_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Heartbeat: Tick-by-tick market data supports sending a heartbeat every 3 seconds during
 -- idle periods of data sending. If data sending stays busy, the channel heartbeat interval can
 -- exceed 3s.
@@ -3329,7 +3329,7 @@ sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: The heartbeat message is used to monitor the state of the communication
 -- connection. When either side of the connection has not received or sent any data within the
 -- heartbeat interval (given by the HeartBtInt field), it must generate a heartbeat message and send
@@ -3352,7 +3352,7 @@ sse_ssesecurities_mdgw_is120_v0_63.heartbeat_message.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: The logout message starts or confirms the end of a market data session. A
 -- disconnection without an exchange of logout messages is treated as an abnormal disconnection.
 -- After sending a logout message, neither side of the connection should send any further message.
@@ -3400,7 +3400,7 @@ sse_ssesecurities_mdgw_is120_v0_63.logout_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: The client must send this message first when starting a market data session.
 
 sse_ssesecurities_mdgw_is120_v0_63.logon_message = {}
@@ -3454,7 +3454,7 @@ sse_ssesecurities_mdgw_is120_v0_63.logon_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 sse_ssesecurities_mdgw_is120_v0_63.message_body = {}
@@ -3481,7 +3481,7 @@ sse_ssesecurities_mdgw_is120_v0_63.message_body.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Standard Header
 
 sse_ssesecurities_mdgw_is120_v0_63.standard_header = {}
@@ -3535,7 +3535,7 @@ sse_ssesecurities_mdgw_is120_v0_63.standard_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Message
 
 sse_ssesecurities_mdgw_is120_v0_63.binary_message = {}
@@ -3619,7 +3619,7 @@ local binary_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: BINARY messages
 
 sse_ssesecurities_mdgw_is120_v0_63.packet = {}

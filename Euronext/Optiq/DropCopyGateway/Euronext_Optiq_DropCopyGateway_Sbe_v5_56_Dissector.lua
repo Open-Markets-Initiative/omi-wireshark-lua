@@ -547,7 +547,7 @@ end
 -- Euronext Optiq DropCopyGateway Sbe 5.56 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Access Flag
 
 euronext_optiq_dropcopygateway_sbe_v5_56.access_flag = {}
@@ -580,7 +580,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.access_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Number
 
 euronext_optiq_dropcopygateway_sbe_v5_56.account_number = {}
@@ -626,7 +626,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.account_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.account_type = {}
@@ -666,7 +666,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.account_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type Cross
 
 euronext_optiq_dropcopygateway_sbe_v5_56.account_type_cross = {}
@@ -740,7 +740,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.account_type_cross.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type Internal
 
 euronext_optiq_dropcopygateway_sbe_v5_56.account_type_internal = {}
@@ -786,7 +786,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.account_type_internal.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type Internal Optional: accountTypeInternal
 
 euronext_optiq_dropcopygateway_sbe_v5_56.account_type_internal_optional = {}
@@ -863,7 +863,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.account_type_internal_optional.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type Optional: accountType
 
 euronext_optiq_dropcopygateway_sbe_v5_56.account_type_optional = {}
@@ -922,7 +922,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.account_type_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Phase
 
 euronext_optiq_dropcopygateway_sbe_v5_56.ack_phase = {}
@@ -978,7 +978,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.ack_phase.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.ack_type = {}
@@ -1085,7 +1085,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.ack_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Afq Indicator
 
 euronext_optiq_dropcopygateway_sbe_v5_56.afq_indicator = {}
@@ -1113,7 +1113,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.afq_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Afq Reason
 
 euronext_optiq_dropcopygateway_sbe_v5_56.afq_reason = {}
@@ -1160,7 +1160,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.afq_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Error Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.bid_error_code = {}
@@ -1193,7 +1193,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.bid_error_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Leaves Quantity
 
 euronext_optiq_dropcopygateway_sbe_v5_56.bid_leaves_quantity = {}
@@ -1226,7 +1226,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.bid_leaves_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Oe Session Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.bid_oe_session_id = {}
@@ -1259,7 +1259,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.bid_oe_session_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Order Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.bid_order_id = {}
@@ -1292,7 +1292,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.bid_order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Previous Px
 
 euronext_optiq_dropcopygateway_sbe_v5_56.bid_previous_px = {}
@@ -1325,7 +1325,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.bid_previous_px.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Previous Size
 
 euronext_optiq_dropcopygateway_sbe_v5_56.bid_previous_size = {}
@@ -1358,7 +1358,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.bid_previous_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px
 
 euronext_optiq_dropcopygateway_sbe_v5_56.bid_px = {}
@@ -1391,7 +1391,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.bid_px.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quote Priority
 
 euronext_optiq_dropcopygateway_sbe_v5_56.bid_quote_priority = {}
@@ -1424,7 +1424,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.bid_quote_priority.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 euronext_optiq_dropcopygateway_sbe_v5_56.bid_size = {}
@@ -1457,7 +1457,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.bid_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the root of the message contained before repeating groups or
 -- variable-length fields
 
@@ -1486,7 +1486,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.block_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length Short: blockLength
 
 euronext_optiq_dropcopygateway_sbe_v5_56.block_length_short = {}
@@ -1514,7 +1514,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.block_length_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book In
 
 euronext_optiq_dropcopygateway_sbe_v5_56.book_in = {}
@@ -1542,7 +1542,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_in.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book In Optional: bookIn
 
 euronext_optiq_dropcopygateway_sbe_v5_56.book_in_optional = {}
@@ -1577,7 +1577,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_in_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book In Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.book_in_time = {}
@@ -1605,7 +1605,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_in_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Out Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time = {}
@@ -1633,7 +1633,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Out Time Optional: bookOUTTime
 
 euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time_optional = {}
@@ -1668,7 +1668,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time_optional.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book State
 
 euronext_optiq_dropcopygateway_sbe_v5_56.book_state = {}
@@ -1709,7 +1709,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Collar Price
 
 euronext_optiq_dropcopygateway_sbe_v5_56.breached_collar_price = {}
@@ -1742,7 +1742,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.breached_collar_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Revision Flag
 
 euronext_optiq_dropcopygateway_sbe_v5_56.buy_revision_flag = {}
@@ -1783,7 +1783,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.buy_revision_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.change_type = {}
@@ -1817,7 +1817,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.change_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clear Book Origin
 
 euronext_optiq_dropcopygateway_sbe_v5_56.clear_book_origin = {}
@@ -1855,7 +1855,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.clear_book_origin.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account
 
 euronext_optiq_dropcopygateway_sbe_v5_56.clearing_account = {}
@@ -1901,7 +1901,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.clearing_account.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.clearing_firm_id = {}
@@ -1942,7 +1942,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.clearing_firm_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm Id Optional: clearingFirmID
 
 euronext_optiq_dropcopygateway_sbe_v5_56.clearing_firm_id_optional = {}
@@ -1988,7 +1988,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.clearing_firm_id_optional.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Instruction
 
 euronext_optiq_dropcopygateway_sbe_v5_56.clearing_instruction = {}
@@ -2026,7 +2026,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.clearing_instruction.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Instruction Optional: clearingInstruction
 
 euronext_optiq_dropcopygateway_sbe_v5_56.clearing_instruction_optional = {}
@@ -2079,7 +2079,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.clearing_instruction_optional.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.client_id = {}
@@ -2125,7 +2125,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.client_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.client_order_id = {}
@@ -2153,7 +2153,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.client_order_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id Optional: clientOrderID
 
 euronext_optiq_dropcopygateway_sbe_v5_56.client_order_id_optional = {}
@@ -2186,7 +2186,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.client_order_id_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Rej Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.collar_rej_type = {}
@@ -2224,7 +2224,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.collar_rej_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consume Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.consume_time = {}
@@ -2252,7 +2252,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.consume_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Symbol Index
 
 euronext_optiq_dropcopygateway_sbe_v5_56.contract_symbol_index = {}
@@ -2285,7 +2285,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.contract_symbol_index.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterpart Firm Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.counterpart_firm_id = {}
@@ -2331,7 +2331,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.counterpart_firm_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Reason Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.counterparty_reason_type = {}
@@ -2384,7 +2384,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.counterparty_reason_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Order Indicator
 
 euronext_optiq_dropcopygateway_sbe_v5_56.cross_order_indicator = {}
@@ -2412,7 +2412,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.cross_order_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Order Indicator Optional: crossOrderIndicator
 
 euronext_optiq_dropcopygateway_sbe_v5_56.cross_order_indicator_optional = {}
@@ -2445,7 +2445,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.cross_order_indicator_optional.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Event Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.declaration_event_type = {}
@@ -2486,7 +2486,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.declaration_event_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.declaration_id = {}
@@ -2514,7 +2514,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.declaration_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Kill Reason
 
 euronext_optiq_dropcopygateway_sbe_v5_56.declaration_kill_reason = {}
@@ -2551,7 +2551,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.declaration_kill_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Status
 
 euronext_optiq_dropcopygateway_sbe_v5_56.declaration_status = {}
@@ -2595,7 +2595,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.declaration_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Desk Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.desk_id = {}
@@ -2641,7 +2641,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.desk_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Qty
 
 euronext_optiq_dropcopygateway_sbe_v5_56.disclosed_qty = {}
@@ -2674,7 +2674,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.disclosed_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Displayed Qty
 
 euronext_optiq_dropcopygateway_sbe_v5_56.displayed_qty = {}
@@ -2707,7 +2707,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.displayed_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emm
 
 euronext_optiq_dropcopygateway_sbe_v5_56.emm = {}
@@ -2750,7 +2750,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.emm.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Client
 
 euronext_optiq_dropcopygateway_sbe_v5_56.end_client = {}
@@ -2796,7 +2796,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.end_client.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entering Counterparty
 
 euronext_optiq_dropcopygateway_sbe_v5_56.entering_counterparty = {}
@@ -2842,7 +2842,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.entering_counterparty.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.error_code = {}
@@ -2870,7 +2870,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.error_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code Optional: errorCode
 
 euronext_optiq_dropcopygateway_sbe_v5_56.error_code_optional = {}
@@ -2903,7 +2903,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.error_code_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Escb Membership
 
 euronext_optiq_dropcopygateway_sbe_v5_56.escb_membership = {}
@@ -2936,7 +2936,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.escb_membership.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Evaluated Price
 
 euronext_optiq_dropcopygateway_sbe_v5_56.evaluated_price = {}
@@ -2969,7 +2969,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.evaluated_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Client Id Short Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.event_client_id_short_code = {}
@@ -3002,7 +3002,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.event_client_id_short_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Exec W Firm Short Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.event_exec_w_firm_short_code = {}
@@ -3035,7 +3035,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.event_exec_w_firm_short_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.event_id = {}
@@ -3063,7 +3063,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.event_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Investor Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.event_investor_id = {}
@@ -3109,7 +3109,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.event_investor_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Short Code Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.event_short_code_type = {}
@@ -3147,7 +3147,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.event_short_code_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.event_time = {}
@@ -3175,7 +3175,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.event_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Phase
 
 euronext_optiq_dropcopygateway_sbe_v5_56.exec_phase = {}
@@ -3222,7 +3222,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.exec_phase.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.execution_id = {}
@@ -3250,7 +3250,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.execution_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id Optional: executionID
 
 euronext_optiq_dropcopygateway_sbe_v5_56.execution_id_optional = {}
@@ -3283,7 +3283,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.execution_id_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Phase
 
 euronext_optiq_dropcopygateway_sbe_v5_56.execution_phase = {}
@@ -3319,7 +3319,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.execution_phase.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Phase Optional: executionPhase
 
 euronext_optiq_dropcopygateway_sbe_v5_56.execution_phase_optional = {}
@@ -3366,7 +3366,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.execution_phase_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Delay
 
 euronext_optiq_dropcopygateway_sbe_v5_56.expiration_delay = {}
@@ -3399,7 +3399,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.expiration_delay.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Execution Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.final_execution_id = {}
@@ -3432,7 +3432,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.final_execution_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Symbol Index
 
 euronext_optiq_dropcopygateway_sbe_v5_56.final_symbol_index = {}
@@ -3465,7 +3465,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.final_symbol_index.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.firm_id = {}
@@ -3506,7 +3506,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.firm_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id Publication
 
 euronext_optiq_dropcopygateway_sbe_v5_56.firm_id_publication = {}
@@ -3534,7 +3534,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.firm_id_publication.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Total bytes of packet including this header
 
 euronext_optiq_dropcopygateway_sbe_v5_56.frame = {}
@@ -3562,7 +3562,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.frame.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Text
 
 euronext_optiq_dropcopygateway_sbe_v5_56.free_text = {}
@@ -3608,7 +3608,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.free_text.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Guarantee Flag
 
 euronext_optiq_dropcopygateway_sbe_v5_56.guarantee_flag = {}
@@ -3641,7 +3641,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.guarantee_flag.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Guarantee Flag Optional: guaranteeFlag
 
 euronext_optiq_dropcopygateway_sbe_v5_56.guarantee_flag_optional = {}
@@ -3679,7 +3679,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.guarantee_flag_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Qty
 
 euronext_optiq_dropcopygateway_sbe_v5_56.imbalance_qty = {}
@@ -3712,7 +3712,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.imbalance_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Qty Side
 
 euronext_optiq_dropcopygateway_sbe_v5_56.imbalance_qty_side = {}
@@ -3753,7 +3753,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.imbalance_qty_side.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Auction Price
 
 euronext_optiq_dropcopygateway_sbe_v5_56.indicative_auction_price = {}
@@ -3786,7 +3786,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.indicative_auction_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Auction Volume
 
 euronext_optiq_dropcopygateway_sbe_v5_56.indicative_auction_volume = {}
@@ -3819,7 +3819,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.indicative_auction_volume.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Order Entry Qualifier
 
 euronext_optiq_dropcopygateway_sbe_v5_56.instrument_order_entry_qualifier = {}
@@ -3863,7 +3863,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.instrument_order_entry_qualifier.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State
 
 euronext_optiq_dropcopygateway_sbe_v5_56.instrument_state = {}
@@ -3917,7 +3917,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.instrument_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.investor_id = {}
@@ -3963,7 +3963,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.investor_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kill Reason
 
 euronext_optiq_dropcopygateway_sbe_v5_56.kill_reason = {}
@@ -4118,7 +4118,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.kill_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares
 
 euronext_optiq_dropcopygateway_sbe_v5_56.last_shares = {}
@@ -4146,7 +4146,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.last_shares.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares Optional: lastShares
 
 euronext_optiq_dropcopygateway_sbe_v5_56.last_shares_optional = {}
@@ -4179,7 +4179,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.last_shares_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Px
 
 euronext_optiq_dropcopygateway_sbe_v5_56.last_traded_px = {}
@@ -4207,7 +4207,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.last_traded_px.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Px Optional: lastTradedPx
 
 euronext_optiq_dropcopygateway_sbe_v5_56.last_traded_px_optional = {}
@@ -4240,7 +4240,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.last_traded_px_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 euronext_optiq_dropcopygateway_sbe_v5_56.leaves_qty = {}
@@ -4268,7 +4268,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.leaves_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.leg_instrument_id = {}
@@ -4301,7 +4301,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.leg_instrument_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Last Px
 
 euronext_optiq_dropcopygateway_sbe_v5_56.leg_last_px = {}
@@ -4334,7 +4334,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.leg_last_px.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Last Qty
 
 euronext_optiq_dropcopygateway_sbe_v5_56.leg_last_qty = {}
@@ -4367,7 +4367,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.leg_last_qty.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 euronext_optiq_dropcopygateway_sbe_v5_56.leg_side = {}
@@ -4405,7 +4405,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.leg_side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Matching Price
 
 euronext_optiq_dropcopygateway_sbe_v5_56.limit_matching_price = {}
@@ -4438,7 +4438,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.limit_matching_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lis Transaction Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.lis_transaction_id = {}
@@ -4471,7 +4471,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.lis_transaction_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logical Access Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.logical_access_id = {}
@@ -4499,7 +4499,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.logical_access_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logical Access Id Optional: logicalAccessID
 
 euronext_optiq_dropcopygateway_sbe_v5_56.logical_access_id_optional = {}
@@ -4532,7 +4532,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.logical_access_id_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Client Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_client_id = {}
@@ -4578,7 +4578,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_client_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Role
 
 euronext_optiq_dropcopygateway_sbe_v5_56.lp_role = {}
@@ -4612,7 +4612,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.lp_role.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Role Optional: lPRole
 
 euronext_optiq_dropcopygateway_sbe_v5_56.lp_role_optional = {}
@@ -4653,7 +4653,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.lp_role_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Margin Trading Flag
 
 euronext_optiq_dropcopygateway_sbe_v5_56.margin_trading_flag = {}
@@ -4691,7 +4691,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.margin_trading_flag.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Phase Flag
 
 euronext_optiq_dropcopygateway_sbe_v5_56.market_phase_flag = {}
@@ -4732,7 +4732,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.market_phase_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Price Notation
 
 euronext_optiq_dropcopygateway_sbe_v5_56.message_price_notation = {}
@@ -4773,7 +4773,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.message_price_notation.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sending Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.message_sending_time = {}
@@ -4801,7 +4801,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.message_sending_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Order Qty
 
 euronext_optiq_dropcopygateway_sbe_v5_56.min_order_qty = {}
@@ -4834,7 +4834,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.min_order_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Number Of L Ps
 
 euronext_optiq_dropcopygateway_sbe_v5_56.minimum_number_of_l_ps = {}
@@ -4867,7 +4867,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.minimum_number_of_l_ps.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Order Quantity
 
 euronext_optiq_dropcopygateway_sbe_v5_56.minimum_order_quantity = {}
@@ -4900,7 +4900,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.minimum_order_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 euronext_optiq_dropcopygateway_sbe_v5_56.msg_seq_num = {}
@@ -4928,7 +4928,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.msg_seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 euronext_optiq_dropcopygateway_sbe_v5_56.num_in_group = {}
@@ -4956,7 +4956,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.num_in_group.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oe Partition Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.oe_partition_id = {}
@@ -4984,7 +4984,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oe_partition_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oe Partition Id Optional: oEPartitionID
 
 euronext_optiq_dropcopygateway_sbe_v5_56.oe_partition_id_optional = {}
@@ -5017,7 +5017,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oe_partition_id_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oe Session Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.oe_session_id = {}
@@ -5045,7 +5045,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oe_session_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oe Session Id Optional: oESessionID
 
 euronext_optiq_dropcopygateway_sbe_v5_56.oe_session_id_optional = {}
@@ -5078,7 +5078,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oe_session_id_optional.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oegin From Member
 
 euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member = {}
@@ -5106,7 +5106,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oegin From Member Optional: oEGINFromMember
 
 euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member_optional = {}
@@ -5141,7 +5141,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oegout Time To Me
 
 euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me = {}
@@ -5169,7 +5169,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oegout Time To Me Optional: oEGOUTTimeToME
 
 euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me_optional = {}
@@ -5204,7 +5204,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Error Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.offer_error_code = {}
@@ -5237,7 +5237,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.offer_error_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Leaves Quantity
 
 euronext_optiq_dropcopygateway_sbe_v5_56.offer_leaves_quantity = {}
@@ -5270,7 +5270,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.offer_leaves_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Oe Session Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.offer_oe_session_id = {}
@@ -5303,7 +5303,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.offer_oe_session_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Order Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.offer_order_id = {}
@@ -5336,7 +5336,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.offer_order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Previous Px
 
 euronext_optiq_dropcopygateway_sbe_v5_56.offer_previous_px = {}
@@ -5369,7 +5369,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.offer_previous_px.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Previous Size
 
 euronext_optiq_dropcopygateway_sbe_v5_56.offer_previous_size = {}
@@ -5402,7 +5402,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.offer_previous_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px
 
 euronext_optiq_dropcopygateway_sbe_v5_56.offer_px = {}
@@ -5435,7 +5435,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.offer_px.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Quote Priority
 
 euronext_optiq_dropcopygateway_sbe_v5_56.offer_quote_priority = {}
@@ -5468,7 +5468,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.offer_quote_priority.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size
 
 euronext_optiq_dropcopygateway_sbe_v5_56.offer_size = {}
@@ -5501,7 +5501,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.offer_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operation Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.operation_type = {}
@@ -5537,7 +5537,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.operation_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Qualifier
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_entry_qualifier = {}
@@ -5581,7 +5581,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_entry_qualifier.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Event Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_event_type = {}
@@ -5634,7 +5634,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_event_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Expiration Date
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_expiration_date = {}
@@ -5667,7 +5667,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_expiration_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Expiration Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_expiration_time = {}
@@ -5700,7 +5700,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_expiration_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_id = {}
@@ -5728,7 +5728,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_priority = {}
@@ -5761,7 +5761,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_priority.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Px
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_px = {}
@@ -5794,7 +5794,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_px.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_qty = {}
@@ -5822,7 +5822,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_side = {}
@@ -5856,7 +5856,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side Optional: orderSide
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_side_optional = {}
@@ -5897,7 +5897,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_side_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Sweep Reason
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_sweep_reason = {}
@@ -5938,7 +5938,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_sweep_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Tolerable Price
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_tolerable_price = {}
@@ -5971,7 +5971,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_tolerable_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.order_type = {}
@@ -6014,7 +6014,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.order_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Client Order Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.orig_client_order_id = {}
@@ -6042,7 +6042,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.orig_client_order_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Client Id Short Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.original_client_id_short_code = {}
@@ -6075,7 +6075,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.original_client_id_short_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Exec W Firm Short Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.original_exec_w_firm_short_code = {}
@@ -6108,7 +6108,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.original_exec_w_firm_short_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Invest Decis W Firm Short Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.original_invest_decis_w_firm_short_code = {}
@@ -6141,7 +6141,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.original_invest_decis_w_firm_short_code
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Investor Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.original_investor_id = {}
@@ -6187,7 +6187,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.original_investor_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Non Exec Broker Short Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.original_non_exec_broker_short_code = {}
@@ -6220,7 +6220,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.original_non_exec_broker_short_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Short Code Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.original_short_code_type = {}
@@ -6264,7 +6264,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.original_short_code_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parent Exec Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.parent_exec_id = {}
@@ -6297,7 +6297,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.parent_exec_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parent Symbol Index
 
 euronext_optiq_dropcopygateway_sbe_v5_56.parent_symbol_index = {}
@@ -6330,7 +6330,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.parent_symbol_index.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parent Trade Unique Identifier
 
 euronext_optiq_dropcopygateway_sbe_v5_56.parent_trade_unique_identifier = {}
@@ -6376,7 +6376,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.parent_trade_unique_identifier.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset
 
 euronext_optiq_dropcopygateway_sbe_v5_56.peg_offset = {}
@@ -6409,7 +6409,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.peg_offset.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Phase Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.phase_id = {}
@@ -6446,7 +6446,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.phase_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Phase Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.phase_time = {}
@@ -6484,7 +6484,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.phase_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 euronext_optiq_dropcopygateway_sbe_v5_56.price = {}
@@ -6512,7 +6512,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limit Style
 
 euronext_optiq_dropcopygateway_sbe_v5_56.price_limit_style = {}
@@ -6556,7 +6556,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.price_limit_style.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limits
 
 euronext_optiq_dropcopygateway_sbe_v5_56.price_limits = {}
@@ -6600,7 +6600,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.price_limits.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Optional: price
 
 euronext_optiq_dropcopygateway_sbe_v5_56.price_optional = {}
@@ -6633,7 +6633,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.price_optional.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.price_type = {}
@@ -6693,7 +6693,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.price_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Code
 
 euronext_optiq_dropcopygateway_sbe_v5_56.principal_code = {}
@@ -6739,7 +6739,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.principal_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Produce Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.produce_time = {}
@@ -6767,7 +6767,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.produce_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.publication_time = {}
@@ -6800,7 +6800,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.publication_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 euronext_optiq_dropcopygateway_sbe_v5_56.quantity = {}
@@ -6828,7 +6828,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Optional: quantity
 
 euronext_optiq_dropcopygateway_sbe_v5_56.quantity_optional = {}
@@ -6861,7 +6861,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.quantity_optional.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Indicator
 
 euronext_optiq_dropcopygateway_sbe_v5_56.quote_indicator = {}
@@ -6889,7 +6889,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.quote_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Spread Multiplier
 
 euronext_optiq_dropcopygateway_sbe_v5_56.quote_spread_multiplier = {}
@@ -6930,7 +6930,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.quote_spread_multiplier.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.rejected_message = {}
@@ -6963,7 +6963,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.rejected_message.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Message Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.rejected_message_id = {}
@@ -6991,7 +6991,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.rejected_message_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfe Answer
 
 euronext_optiq_dropcopygateway_sbe_v5_56.rfe_answer = {}
@@ -7019,7 +7019,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.rfe_answer.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfe Answer Optional: rFEAnswer
 
 euronext_optiq_dropcopygateway_sbe_v5_56.rfe_answer_optional = {}
@@ -7052,7 +7052,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.rfe_answer_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Status
 
 euronext_optiq_dropcopygateway_sbe_v5_56.rfq_status = {}
@@ -7088,7 +7088,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.rfq_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.rfq_type = {}
@@ -7126,7 +7126,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.rfq_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Event
 
 euronext_optiq_dropcopygateway_sbe_v5_56.scheduled_event = {}
@@ -7218,7 +7218,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.scheduled_event.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Event Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.scheduled_event_time = {}
@@ -7253,7 +7253,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.scheduled_event_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.schema_id = {}
@@ -7285,7 +7285,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.schema_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Revision Flag
 
 euronext_optiq_dropcopygateway_sbe_v5_56.sell_revision_flag = {}
@@ -7326,7 +7326,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.sell_revision_flag.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Location Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.sender_location_id = {}
@@ -7372,7 +7372,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.sender_location_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.sequence_time = {}
@@ -7405,7 +7405,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.sequence_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session
 
 euronext_optiq_dropcopygateway_sbe_v5_56.session = {}
@@ -7446,7 +7446,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.session.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Optional: session
 
 euronext_optiq_dropcopygateway_sbe_v5_56.session_optional = {}
@@ -7508,7 +7508,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.session_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Flag
 
 euronext_optiq_dropcopygateway_sbe_v5_56.settlement_flag = {}
@@ -7536,7 +7536,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.settlement_flag.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Flag Optional: settlementFlag
 
 euronext_optiq_dropcopygateway_sbe_v5_56.settlement_flag_optional = {}
@@ -7569,7 +7569,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.settlement_flag_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Period
 
 euronext_optiq_dropcopygateway_sbe_v5_56.settlement_period = {}
@@ -7597,7 +7597,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.settlement_period.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Period Optional: settlementPeriod
 
 euronext_optiq_dropcopygateway_sbe_v5_56.settlement_period_optional = {}
@@ -7630,7 +7630,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.settlement_period_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Code Role
 
 euronext_optiq_dropcopygateway_sbe_v5_56.short_code_role = {}
@@ -7680,7 +7680,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.short_code_role.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Code Role Qualifier
 
 euronext_optiq_dropcopygateway_sbe_v5_56.short_code_role_qualifier = {}
@@ -7721,7 +7721,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.short_code_role_qualifier.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 euronext_optiq_dropcopygateway_sbe_v5_56.side = {}
@@ -7755,7 +7755,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.side.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Reason
 
 euronext_optiq_dropcopygateway_sbe_v5_56.status_reason = {}
@@ -7801,7 +7801,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.status_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px
 
 euronext_optiq_dropcopygateway_sbe_v5_56.stop_px = {}
@@ -7834,7 +7834,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.stop_px.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Queue Priority
 
 euronext_optiq_dropcopygateway_sbe_v5_56.stop_queue_priority = {}
@@ -7867,7 +7867,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.stop_queue_priority.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Triggered Time In Force
 
 euronext_optiq_dropcopygateway_sbe_v5_56.stop_triggered_time_in_force = {}
@@ -7914,7 +7914,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.stop_triggered_time_in_force.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stpid
 
 euronext_optiq_dropcopygateway_sbe_v5_56.stpid = {}
@@ -7947,7 +7947,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.stpid.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index
 
 euronext_optiq_dropcopygateway_sbe_v5_56.symbol_index = {}
@@ -7975,7 +7975,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.symbol_index.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Origin
 
 euronext_optiq_dropcopygateway_sbe_v5_56.technical_origin = {}
@@ -8022,7 +8022,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.technical_origin.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.template_id = {}
@@ -8072,7 +8072,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.template_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 euronext_optiq_dropcopygateway_sbe_v5_56.time_in_force = {}
@@ -8113,7 +8113,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.time_in_force.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force Optional: timeInForce
 
 euronext_optiq_dropcopygateway_sbe_v5_56.time_in_force_optional = {}
@@ -8175,7 +8175,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.time_in_force_optional.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_time = {}
@@ -8210,7 +8210,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_type = {}
@@ -8392,7 +8392,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Unique Identifier
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_unique_identifier = {}
@@ -8438,7 +8438,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_unique_identifier.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trader_id = {}
@@ -8484,7 +8484,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trader_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Capacity
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trading_capacity = {}
@@ -8518,7 +8518,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trading_capacity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Capacity Optional: tradingCapacity
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trading_capacity_optional = {}
@@ -8559,7 +8559,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trading_capacity_optional.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Group Order Entry Qualifier
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trading_group_order_entry_qualifier = {}
@@ -8603,7 +8603,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trading_group_order_entry_qualifier.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Group State
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trading_group_state = {}
@@ -8636,7 +8636,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trading_group_state.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Period
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trading_period = {}
@@ -8677,7 +8677,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trading_period.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Side
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trading_side = {}
@@ -8721,7 +8721,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trading_side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Price Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.transaction_price_type = {}
@@ -8765,7 +8765,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.transaction_price_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transparency Indicator
 
 euronext_optiq_dropcopygateway_sbe_v5_56.transparency_indicator = {}
@@ -8806,7 +8806,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.transparency_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Undisclosed Iceberg Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.undisclosed_iceberg_type = {}
@@ -8850,7 +8850,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.undisclosed_iceberg_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Undisclosed Price
 
 euronext_optiq_dropcopygateway_sbe_v5_56.undisclosed_price = {}
@@ -8883,7 +8883,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.undisclosed_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.update_type = {}
@@ -9012,7 +9012,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.update_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 euronext_optiq_dropcopygateway_sbe_v5_56.version = {}
@@ -9044,7 +9044,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.version.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Trade Type
 
 euronext_optiq_dropcopygateway_sbe_v5_56.wholesale_trade_type = {}
@@ -9090,7 +9090,7 @@ end
 -- Dissect Euronext Optiq DropCopyGateway Sbe 5.56
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Clear Book Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_clear_book_message = {}
@@ -9156,7 +9156,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_clear_book_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Request Message Rf Q Optional Fields Group: RFQOptionalFields
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_rf_q_optional_fields_group = {}
@@ -9212,7 +9212,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_rf_q_optional
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding
 
 euronext_optiq_dropcopygateway_sbe_v5_56.group_size_encoding = {}
@@ -9258,7 +9258,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.group_size_encoding.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Request Message Rf Q Optional Fields Groups: RFQOptionalFields Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_rf_q_optional_fields_groups = {}
@@ -9317,7 +9317,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_rf_q_optional
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Request Message Short Codes Details Non Modifiable Group:
 -- ShortCodesDetailsNonModifiable
 
@@ -9374,7 +9374,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_short_codes_d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Request Message Short Codes Details Non Modifiable Groups:
 -- ShortCodesDetailsNonModifiable Block
 
@@ -9434,7 +9434,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_short_codes_d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Request Message Non Modifiable Short Codes Group: NonModifiableShortCodes
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_non_modifiable_short_codes_group = {}
@@ -9494,7 +9494,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_non_modifiabl
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Request Message Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_non_modifiable_short_codes_groups = {}
@@ -9553,7 +9553,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_request_message_non_modifiabl
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dark Execution Instruction: DarkExecutionInstruction_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dark_execution_instruction = {}
@@ -9636,7 +9636,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dark_execution_instruction.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Quote Request Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_quote_request_message = {}
@@ -9808,7 +9808,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_quote_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Short Declaration Fill Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_declaration_fill_message = {}
@@ -9994,7 +9994,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_declaration_fill_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Trade Message Matched Declarations Group: MatchedDeclarations
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_trade_message_matched_declarations_group = {}
@@ -10102,7 +10102,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_trade_message_matched_declarations_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Trade Message Matched Declarations Groups: MatchedDeclarations Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_trade_message_matched_declarations_groups = {}
@@ -10161,7 +10161,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_trade_message_matched_declarations_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier Optional: TradeQualifier_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_qualifier_optional = {}
@@ -10255,7 +10255,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_qualifier_optional.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: OpenClose_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.open_close = {}
@@ -10366,7 +10366,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.open_close.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Trade Message Matched Orders Group: MatchedOrders
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_trade_message_matched_orders_group = {}
@@ -10502,7 +10502,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_trade_message_matched_orders_group.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Trade Message Matched Orders Groups: MatchedOrders Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_trade_message_matched_orders_groups = {}
@@ -10561,7 +10561,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_trade_message_matched_orders_groups
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: TradeQualifier_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_qualifier = {}
@@ -10655,7 +10655,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_qualifier.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Trade Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_trade_message = {}
@@ -10807,7 +10807,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Trade Bust Declaration Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_trade_bust_declaration_message = {}
@@ -10957,7 +10957,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_trade_bust_declaration_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Short Trade Declaration Cancellation Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_trade_declaration_cancellation_message = {}
@@ -11035,7 +11035,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_trade_declaration_cancellation
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Short Trade Declaration Message Short Trade Declarations Group: ShortTradeDeclarations
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_trade_declaration_message_short_trade_declarations_group = {}
@@ -11147,7 +11147,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_trade_declaration_message_sho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Short Trade Declaration Message Short Trade Declarations Groups: ShortTradeDeclarations Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_trade_declaration_message_short_trade_declarations_groups = {}
@@ -11206,7 +11206,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_trade_declaration_message_sho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Short Trade Declaration Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_trade_declaration_message = {}
@@ -11328,7 +11328,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_trade_declaration_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Short Declaration Cancel Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_declaration_cancel_message = {}
@@ -11434,7 +11434,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_declaration_cancel_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Short Declaration Reject Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_declaration_reject_message = {}
@@ -11540,7 +11540,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_declaration_reject_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Declaration New Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_declaration_new_message = {}
@@ -11714,7 +11714,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_declaration_new_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dcafqrfe Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dcafqrfe_message = {}
@@ -11796,7 +11796,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dcafqrfe_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Modifiable Short Codes Group: ModifiableShortCodes
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_modifiable_short_codes_group = {}
@@ -11848,7 +11848,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_modifiable_short_code
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Modifiable Short Codes Groups: ModifiableShortCodes Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_modifiable_short_codes_groups = {}
@@ -11907,7 +11907,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_modifiable_short_code
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Non Modifiable Short Codes Group: NonModifiableShortCodes
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_non_modifiable_short_codes_group = {}
@@ -11967,7 +11967,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_non_modifiable_short_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_non_modifiable_short_codes_groups = {}
@@ -12026,7 +12026,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_non_modifiable_short_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Clearing Dataset Group: ClearingDataset
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_clearing_dataset_group = {}
@@ -12098,7 +12098,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_clearing_dataset_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Clearing Dataset Groups: ClearingDataset Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_clearing_dataset_groups = {}
@@ -12157,7 +12157,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_clearing_dataset_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Offer Quoterep Group: OfferQuoterep
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_offer_quoterep_group = {}
@@ -12245,7 +12245,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_offer_quoterep_group.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Offer Quoterep Groups: OfferQuoterep Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_offer_quoterep_groups = {}
@@ -12304,7 +12304,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_offer_quoterep_groups
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Bid Quoterep Group: BidQuoterep
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_bid_quoterep_group = {}
@@ -12392,7 +12392,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_bid_quoterep_group.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Quote Message Bid Quoterep Groups: BidQuoterep Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_bid_quoterep_groups = {}
@@ -12451,7 +12451,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_quote_message_bid_quoterep_groups.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Instruction Optional: ExecutionInstruction_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.execution_instruction_optional = {}
@@ -12545,7 +12545,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.execution_instruction_optional.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Indicators: MiFIDIndicators_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.mi_fid_indicators = {}
@@ -12628,7 +12628,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.mi_fid_indicators.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Quote Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_quote_message = {}
@@ -12780,7 +12780,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_quote_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Notification Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_bust_notification_short_codes_details_modifiable_group = {}
@@ -12836,7 +12836,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_bust_notification_short_codes_det
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Notification Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_bust_notification_short_codes_details_modifiable_groups = {}
@@ -12895,7 +12895,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_bust_notification_short_codes_det
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Notification Short Codes Details Non Modifiable Group: ShortCodesDetailsNonModifiable
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_bust_notification_short_codes_details_non_modifiable_group = {}
@@ -12951,7 +12951,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_bust_notification_short_codes_det
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Notification Short Codes Details Non Modifiable Groups: ShortCodesDetailsNonModifiable
 -- Block
 
@@ -13011,7 +13011,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_bust_notification_short_codes_det
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Notification Message: DCTradeBustNotificationMessage
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_bust_notification_message = {}
@@ -13273,7 +13273,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_bust_notification_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Static Collars Message Static Collarsrep Group: StaticCollarsrep
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_static_collars_message_static_collarsrep_group = {}
@@ -13325,7 +13325,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_static_collars_message_static_colla
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Static Collars Message Static Collarsrep Groups: StaticCollarsrep Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_static_collars_message_static_collarsrep_groups = {}
@@ -13384,7 +13384,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_static_collars_message_static_colla
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Static Collars Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_static_collars_message = {}
@@ -13456,7 +13456,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_static_collars_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Short Trade Cancellation Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_trade_cancellation_message = {}
@@ -13538,7 +13538,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_trade_cancellation_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Short Order Reject Message Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_order_reject_message_short_codes_details_modifiable_group = {}
@@ -13594,7 +13594,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_order_reject_message_short_co
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Short Order Reject Message Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable
 -- Block
 
@@ -13654,7 +13654,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_order_reject_message_short_co
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Short Order Reject Message Modifiable Short Codes Group: ModifiableShortCodes
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_order_reject_message_modifiable_short_codes_group = {}
@@ -13706,7 +13706,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_order_reject_message_modifiab
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- D C Short Order Reject Message Modifiable Short Codes Groups: ModifiableShortCodes Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_order_reject_message_modifiable_short_codes_groups = {}
@@ -13765,7 +13765,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.d_c_short_order_reject_message_modifiab
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Indicators Optional: MiFIDIndicators_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.mi_fid_indicators_optional = {}
@@ -13848,7 +13848,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.mi_fid_indicators_optional.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Short Order Reject Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_order_reject_message = {}
@@ -14010,7 +14010,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_short_order_reject_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Short Codes Details Modifiable Group: ShortCodesDetailsModifiable
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_short_codes_details_modifiable_group = {}
@@ -14066,7 +14066,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_short_codes_details_modifiab
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Short Codes Details Modifiable Groups: ShortCodesDetailsModifiable Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_short_codes_details_modifiable_groups = {}
@@ -14125,7 +14125,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_short_codes_details_modifiab
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Short Codes Details Non Modifiable Group: ShortCodesDetailsNonModifiable
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_short_codes_details_non_modifiable_group = {}
@@ -14181,7 +14181,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_short_codes_details_non_modi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Short Codes Details Non Modifiable Groups: ShortCodesDetailsNonModifiable Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_short_codes_details_non_modifiable_groups = {}
@@ -14240,7 +14240,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_short_codes_details_non_modi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Additional Infos Group: AdditionalInfos
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_additional_infos_group = {}
@@ -14288,7 +14288,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_additional_infos_group.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Additional Infos Groups: AdditionalInfos Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_additional_infos_groups = {}
@@ -14347,7 +14347,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_additional_infos_groups.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Optional Fields Derivatives Group: OptionalFieldsDerivatives
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_optional_fields_derivatives_group = {}
@@ -14407,7 +14407,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_optional_fields_derivatives_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Optional Fields Derivatives Groups: OptionalFieldsDerivatives Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_optional_fields_derivatives_groups = {}
@@ -14466,7 +14466,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_optional_fields_derivatives_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Strategy Fields Group: StrategyFields
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_strategy_fields_group = {}
@@ -14534,7 +14534,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_strategy_fields_group.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Strategy Fields Groups: StrategyFields Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_strategy_fields_groups = {}
@@ -14593,7 +14593,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_strategy_fields_groups.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Extended Clearing Account Group: ExtendedClearingAccount
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_extended_clearing_account_group = {}
@@ -14641,7 +14641,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_extended_clearing_account_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Extended Clearing Account Groups: ExtendedClearingAccount Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_extended_clearing_account_groups = {}
@@ -14700,7 +14700,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_extended_clearing_account_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Non Modifiable Commercial Investor Field Group: NonModifiableCommercialInvestorField
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_commercial_investor_field_group = {}
@@ -14748,7 +14748,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_commercial_in
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Non Modifiable Commercial Investor Field Groups: NonModifiableCommercialInvestorField
 -- Block
 
@@ -14808,7 +14808,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_commercial_in
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Modifiable Commercial Investor Field Group: ModifiableCommercialInvestorField
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_modifiable_commercial_investor_field_group = {}
@@ -14856,7 +14856,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_modifiable_commercial_invest
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Modifiable Commercial Investor Field Groups: ModifiableCommercialInvestorField Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_modifiable_commercial_investor_field_groups = {}
@@ -14915,7 +14915,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_modifiable_commercial_invest
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Commercial Fields Group: CommercialFields
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_commercial_fields_group = {}
@@ -14983,7 +14983,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_commercial_fields_group.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Commercial Fields Groups: CommercialFields Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_commercial_fields_groups = {}
@@ -15042,7 +15042,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_commercial_fields_groups.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Modifiable Short Codes Group: ModifiableShortCodes
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_modifiable_short_codes_group = {}
@@ -15094,7 +15094,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_modifiable_short_codes_group
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Modifiable Short Codes Groups: ModifiableShortCodes Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_modifiable_short_codes_groups = {}
@@ -15153,7 +15153,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_modifiable_short_codes_group
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Non Modifiable Short Codes Group: NonModifiableShortCodes
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_short_codes_group = {}
@@ -15213,7 +15213,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_short_codes_g
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Non Modifiable Short Codes Groups: NonModifiableShortCodes Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_short_codes_groups = {}
@@ -15272,7 +15272,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_short_codes_g
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Non Modifiable Opt Fields Group: NonModifiableOptFields
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_opt_fields_group = {}
@@ -15328,7 +15328,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_opt_fields_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Non Modifiable Opt Fields Groups: NonModifiableOptFields Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_opt_fields_groups = {}
@@ -15387,7 +15387,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_non_modifiable_opt_fields_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Clearing Fields Group: ClearingFields
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_clearing_fields_group = {}
@@ -15455,7 +15455,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_clearing_fields_group.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Clearing Fields Groups: ClearingFields Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_clearing_fields_groups = {}
@@ -15514,7 +15514,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_clearing_fields_groups.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session: TradingSessionValidity_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.trading_session = {}
@@ -15586,7 +15586,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trading_session.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Optional Fields Group: OptionalFields
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_optional_fields_group = {}
@@ -15666,7 +15666,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_optional_fields_group.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Optional Fields Groups: OptionalFields Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_optional_fields_groups = {}
@@ -15725,7 +15725,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_optional_fields_groups.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Free Text Section Group: FreeTextSection
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_free_text_section_group = {}
@@ -15773,7 +15773,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_free_text_section_group.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Free Text Section Groups: FreeTextSection Block
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_free_text_section_groups = {}
@@ -15832,7 +15832,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_free_text_section_groups.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Instruction: ExecutionInstruction_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.execution_instruction = {}
@@ -15926,7 +15926,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.execution_instruction.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Qualifiers: AckQualifiers_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.ack_qualifiers = {}
@@ -16020,7 +16020,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.ack_qualifiers.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Message: DCLongOrderMessage
 
 euronext_optiq_dropcopygateway_sbe_v5_56.long_order_message = {}
@@ -16427,7 +16427,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.long_order_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Price Update Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_price_update_message = {}
@@ -16513,7 +16513,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_price_update_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Phase Qualifier: PhaseQualifier_set bit set
 
 euronext_optiq_dropcopygateway_sbe_v5_56.phase_qualifier = {}
@@ -16631,7 +16631,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.phase_qualifier.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Market Status Change Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.dc_market_status_change_message = {}
@@ -16777,7 +16777,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.dc_market_status_change_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 euronext_optiq_dropcopygateway_sbe_v5_56.payload = {}
@@ -16815,7 +16815,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Optiq Sbe message header — message identifiers and length of message root
 
 euronext_optiq_dropcopygateway_sbe_v5_56.message_header = {}
@@ -16869,7 +16869,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.message_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame Header: Optiq length prefix, read before the message it frames
 
 euronext_optiq_dropcopygateway_sbe_v5_56.frame_header = {}
@@ -16911,7 +16911,7 @@ euronext_optiq_dropcopygateway_sbe_v5_56.frame_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Optiq Tcp Message
 
 euronext_optiq_dropcopygateway_sbe_v5_56.message = {}
@@ -16995,7 +16995,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Optiq Tcp Packet
 
 euronext_optiq_dropcopygateway_sbe_v5_56.packet = {}

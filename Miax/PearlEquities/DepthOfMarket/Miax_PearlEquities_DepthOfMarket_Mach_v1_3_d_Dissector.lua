@@ -274,7 +274,7 @@ end
 -- Miax PearlEquities DepthOfMarket Mach 1.3.d Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.application_protocol = {}
@@ -299,7 +299,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.application_protocol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attributable Id: MPID of the firm if attributed; "RTAL" if attributed as such; space-filled if no
 -- attribution specified.
 
@@ -335,7 +335,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.attributable_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. Eg: 20:00:00.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.closing_time = {}
@@ -360,7 +360,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.closing_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: ID issued by MIAX during initial setup
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.computer_id = {}
@@ -385,7 +385,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.computer_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number. Set to zero for new trades. Increments by 1 for each
 -- subsequent correction.
 
@@ -414,7 +414,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.correction_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Do M Version: Eg: DoM1.0.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.do_m_version = {}
@@ -439,7 +439,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.do_m_version.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.end_sequence_number = {}
@@ -467,7 +467,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.end_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Packet Length: The length of rest of the packet
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_packet_length = {}
@@ -495,7 +495,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_packet_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Packet Type: ESesM protocol packet type
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_packet_type = {}
@@ -538,7 +538,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_packet_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Version: Protocol version
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_version = {}
@@ -563,7 +563,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_version.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Reason: GoodBye Packet Reason
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.goodbye_reason = {}
@@ -597,7 +597,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.goodbye_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: The highest sequence number the server currently has for the client from
 -- the Matching Engine
 
@@ -626,7 +626,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.highest_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.login_status = {}
@@ -682,7 +682,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.login_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.logout_reason = {}
@@ -723,7 +723,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.logout_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.logout_text = {}
@@ -744,7 +744,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.logout_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round Lot size in shares.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.lot_size = {}
@@ -772,7 +772,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.lot_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Length: Length of the packet
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.mach_packet_length = {}
@@ -800,7 +800,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.mach_packet_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Type
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.mach_packet_type = {}
@@ -835,7 +835,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.mach_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: Current market state.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.market_state = {}
@@ -870,7 +870,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.market_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Id: Matching Engine that originated the packet
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.matching_engine_id = {}
@@ -898,7 +898,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.matching_engine_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.message_type = {}
@@ -940,7 +940,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanosecond part of Matching Engine time.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.nanoseconds = {}
@@ -968,7 +968,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.nanoseconds.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Matching Engines: Count of all Matching Engines for the exchange
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.number_of_matching_engines = {}
@@ -996,7 +996,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.number_of_matching_engines.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. Eg: 04:00:00.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.opening_time = {}
@@ -1021,7 +1021,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.opening_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Matching engine assigned Order ID.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.order_id = {}
@@ -1049,7 +1049,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side: Side of order. B - Buy, S - Sell.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.order_side = {}
@@ -1082,7 +1082,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.order_side.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Displayed price.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.price = {}
@@ -1116,7 +1116,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Market Code: Primary listing exchange code for the security.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.primary_market_code = {}
@@ -1167,7 +1167,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.primary_market_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.refresh_message_type = {}
@@ -1202,7 +1202,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.refresh_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number for the Matching Engine
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.requested_sequence_number = {}
@@ -1230,7 +1230,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.requested_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Trading Session Id: Specifies the Matching Engine trading session the client would like
 -- to log into, or zero to log into the currently active trading session
 
@@ -1259,7 +1259,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.requested_trading_session_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.reserved_1 = {}
@@ -1287,7 +1287,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.reserved_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.second_reserved_1 = {}
@@ -1315,7 +1315,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.second_reserved_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
 -- message gets sent again.
 
@@ -1356,7 +1356,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.seconds.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: For Symbol Update/Trading Status/System State refreshes this is the original
 -- sequence number from the live feed; for Order Book refresh this is the last sequence number on
 -- the live feed at the time of the refresh request.
@@ -1386,7 +1386,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Market-data application message type carried over the ESesM sequenced
 -- channel (matches the MACH UDP Message Type byte)
 
@@ -1415,7 +1415,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.sequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Current trading session identifier.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.session_id = {}
@@ -1443,7 +1443,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.session_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.session_number = {}
@@ -1471,7 +1471,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.session_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction: Current state of short sale restriction.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.short_sale_restriction = {}
@@ -1504,7 +1504,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.short_sale_restriction.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of displayed shares of the order.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.size = {}
@@ -1532,7 +1532,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.start_sequence_number = {}
@@ -1560,7 +1560,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.start_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol ID mapped to a given symbol. It is assigned per trading session and is valid
 -- for that session.
 
@@ -1589,7 +1589,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.symbol_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current state of the system.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.system_status = {}
@@ -1624,7 +1624,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.system_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Security Indicator: Y - Yes, N - No.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.test_security_indicator = {}
@@ -1657,7 +1657,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.test_security_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.test_text = {}
@@ -1678,7 +1678,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.test_text.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ticker Symbol: Ticker symbol for the security in NASDAQ Integrated Platform format.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.ticker_symbol = {}
@@ -1703,7 +1703,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.ticker_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique ID assigned by the Matching Engine.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.trade_id = {}
@@ -1731,7 +1731,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.trade_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: The current trading session ID of the corresponding Matching Engine
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.trading_session_id = {}
@@ -1759,7 +1759,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.trading_session_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current trading status of the security.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.trading_status = {}
@@ -1795,7 +1795,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.trading_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
 -- ESesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
 
@@ -1830,7 +1830,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.unsequenced_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX during initial setup
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.username = {}
@@ -1855,7 +1855,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.username.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.timestamp = {}
@@ -1910,7 +1910,7 @@ end
 -- Dissect Miax PearlEquities DepthOfMarket Mach 1.3.d
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -1966,7 +1966,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.test_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The ESesM client sends a Client Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -1986,7 +1986,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.client_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The ESesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2006,7 +2006,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.server_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Update: The ESesM server sends a Trading Session Update packet to inform the
 -- client that a new trading session is starting on the specified Matching Engine
 
@@ -2053,7 +2053,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.trading_session_update.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -2114,7 +2114,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.goodbye_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -2175,7 +2175,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.logout_request.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The ESesM client uses this packet to request a retransmission server to
 -- retransmit a range of packets
 
@@ -2222,7 +2222,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.retransmission_request.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The ESesM server sends a Synchronization complete packet when it is
 -- done replaying all the old packets and is ready to start sending new packets from the Matching
 -- Engine
@@ -2266,7 +2266,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.synchronization_complete.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Matching Engine: The login status, trading session and highest sequence number of one
 -- matching engine, repeated once for each the login response counts
 
@@ -2323,7 +2323,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.login_matching_engine.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The ESesM server sends a Login response packet in response to a Login request
 -- packet from the client
 
@@ -2380,7 +2380,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.login_response.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Matching Engine: The trading session and sequence number the client asks of one
 -- matching engine, repeated once for each the login request counts
 
@@ -2433,7 +2433,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.requested_matching_engine.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The ESesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -2510,7 +2510,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.login_request.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Refresh Notification Message: Sent by MIAX Pearl Equities over the DoM Retransmission
 -- Interface (ESeSM Unsequenced Data Packet) when the refresh response is complete.
 
@@ -2553,7 +2553,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.end_of_refresh_notification_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Pearl Equities over the DoM Retransmission Interface
 -- (ESeSM Unsequenced Data Packet) carrying one Application Message that satisfies a previous
 -- Refresh Request.
@@ -2597,7 +2597,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.refresh_response_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Sent by the firm over the DoM Retransmission Interface (ESeSM
 -- Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by
 -- Refresh Message Type.
@@ -2641,7 +2641,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.refresh_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.unsequenced_message = {}
@@ -2663,7 +2663,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.unsequenced_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-lever protocol
 
@@ -2719,7 +2719,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.unsequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The ESesM server uses Sequenced data packets to send all messages that
 -- must be recoverable by the client in case of a connection loss
 
@@ -2781,7 +2781,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.sequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Payload: Branch
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_payload = {}
@@ -2812,7 +2812,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Packet Header
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_packet_header = {}
@@ -2858,7 +2858,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Tcp Packet
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.esesm_tcp_packet = {}
@@ -2939,7 +2939,7 @@ local esesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: ESesM Packet
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.tcp_packet = {}
@@ -2985,7 +2985,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.tcp_packet.dissect = function(buffe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: This message format is used to publish cancellation of a trade which was
 -- previously published via an Order Execution Message or a Trade Message.
 
@@ -3048,7 +3048,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.trade_cancel_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Trade flags. Bit 0 indicates SIP reportability; bit 1 indicates Retail Trade
 -- participation; bits 2-7 are reserved.
 
@@ -3104,7 +3104,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.trade_flags.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: This message format is used to publish trade executions for orders not displayed
 -- on the book. Executions for orders routed and executed in another trading center and trade
 -- corrections are also published using this message.
@@ -3172,7 +3172,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Flags: Order Execution flags. Bit 0 indicates SIP reportability; bit 1 indicates
 -- Traded Against Retail; bits 2-7 are reserved.
 
@@ -3228,7 +3228,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.order_execution_flags.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message: This message format is used when a displayed order on the book executes
 -- in whole or in part. The execution is identified by a unique Trade ID that is unique across the
 -- exchange for the trading day. Subsequent partial executions of the order would be published with
@@ -3297,7 +3297,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.order_execution_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: This message format is used to indicate that a displayed order has been
 -- removed from the MIAX Pearl Equities book.
 
@@ -3348,7 +3348,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.delete_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Flags: Modify Order flags. Bit 0 indicates Order Position; bits 1-7 are undefined.
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.modify_order_flags = {}
@@ -3396,7 +3396,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.modify_order_flags.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: This message format is used to publish price/size changes for an existing
 -- displayed order on MIAX Pearl Equities book.
 
@@ -3459,7 +3459,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.modify_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: This is the message format that will be used when a displayed order is
 -- received and added to MIAX Pearl Equities book. It includes an Order ID that is unique to the
 -- order across the exchange and across trading days.
@@ -3527,7 +3527,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.add_order_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: This message format is used to indicate that the MIAX Pearl Equities book
 -- for a symbol has been cleared of all orders.
 
@@ -3574,7 +3574,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.symbol_clear_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Notification Message: This message is used to notify firms of changes to
 -- the trading status of a particular security.
 
@@ -3633,7 +3633,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.security_trading_status_notificatio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: This is the message format that will be used to notify firms of the state
 -- changes of the system. This is a notification that applies to all symbols on the feed.
 
@@ -3688,7 +3688,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.system_state_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Update Message: This is the message format that will be used to disseminate all security
 -- symbols traded on MIAX Pearl Equities for the current trading session. The Symbol ID sent in this
 -- message will be disseminated in Depth of Market messages.
@@ -3776,7 +3776,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.symbol_update_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Time Message: This message is used to disseminate the "seconds" part of the timestamp that
 -- is applicable to all messages that are sent in the current second.
 
@@ -3826,7 +3826,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.system_time_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.data = {}
@@ -3856,7 +3856,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.data.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.application_message = {}
@@ -3911,7 +3911,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.application_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.end_of_session = {}
@@ -3930,7 +3930,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.end_of_session.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach Start of session
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.start_of_session = {}
@@ -3949,7 +3949,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.start_of_session.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.heartbeat = {}
@@ -3968,7 +3968,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.heartbeat.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.payload = {}
@@ -3991,7 +3991,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.mach_packet_header = {}
@@ -4045,7 +4045,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.mach_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.mach_message = {}
@@ -4105,7 +4105,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_d.mach_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet
 
 miax_pearlequities_depthofmarket_mach_v1_3_d.udp_packet = {}

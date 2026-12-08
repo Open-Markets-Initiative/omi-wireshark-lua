@@ -294,7 +294,7 @@ end
 -- Miax PearlEquities ExpressOrders Meo 2.2.b Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Optional customer ID provided by the Firm
 
 miax_pearlequities_expressorders_meo_v2_2_b.account = {}
@@ -335,7 +335,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.account.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: ‘B’ – Block only The system will reject all new
 
 miax_pearlequities_expressorders_meo_v2_2_b.action = {}
@@ -370,7 +370,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.action.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_pearlequities_expressorders_meo_v2_2_b.application_protocol = {}
@@ -395,7 +395,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.application_protocol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason
 
 miax_pearlequities_expressorders_meo_v2_2_b.cancel_reason = {}
@@ -452,7 +452,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.cancel_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Status
 
 miax_pearlequities_expressorders_meo_v2_2_b.cancel_status = {}
@@ -529,7 +529,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.cancel_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity
 
 miax_pearlequities_expressorders_meo_v2_2_b.capacity = {}
@@ -563,7 +563,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.capacity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account: Optional supplemental order identifier
 
 miax_pearlequities_expressorders_meo_v2_2_b.clearing_account = {}
@@ -604,7 +604,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.clearing_account.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Firm specified unique order Id
 
 miax_pearlequities_expressorders_meo_v2_2_b.client_order_id = {}
@@ -645,7 +645,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.client_order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format Eg:
 
 miax_pearlequities_expressorders_meo_v2_2_b.closing_time = {}
@@ -670,7 +670,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.closing_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: ID issued by MIAX during initial setup
 
 miax_pearlequities_expressorders_meo_v2_2_b.computer_id = {}
@@ -695,7 +695,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.computer_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number
 
 miax_pearlequities_expressorders_meo_v2_2_b.correction_number = {}
@@ -723,7 +723,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.correction_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Display size of the Reserve order after replenishment
 
 miax_pearlequities_expressorders_meo_v2_2_b.display_qty = {}
@@ -751,7 +751,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.display_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Range Qty: Used for random replenishment of Reserve orders
 
 miax_pearlequities_expressorders_meo_v2_2_b.display_range_qty = {}
@@ -779,7 +779,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.display_range_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_pearlequities_expressorders_meo_v2_2_b.end_sequence_number = {}
@@ -807,7 +807,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.end_sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Packet Length: The length of rest of the packet
 
 miax_pearlequities_expressorders_meo_v2_2_b.esesm_packet_length = {}
@@ -835,7 +835,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.esesm_packet_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Packet Type: ESesM protocol packet type
 
 miax_pearlequities_expressorders_meo_v2_2_b.esesm_packet_type = {}
@@ -878,7 +878,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.esesm_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Version: Protocol version
 
 miax_pearlequities_expressorders_meo_v2_2_b.esesm_version = {}
@@ -903,7 +903,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.esesm_version.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Exchange: Exchange at which trade was executed
 
 miax_pearlequities_expressorders_meo_v2_2_b.executing_exchange = {}
@@ -951,7 +951,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.executing_exchange.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Exchange assigned unique Execution ID See notes
 
 miax_pearlequities_expressorders_meo_v2_2_b.execution_id = {}
@@ -979,7 +979,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.execution_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Reason: GoodBye Packet Reason
 
 miax_pearlequities_expressorders_meo_v2_2_b.goodbye_reason = {}
@@ -1013,7 +1013,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.goodbye_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: The highest sequence number the server currently has for the client from
 -- the Matching Engine
 
@@ -1042,7 +1042,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.highest_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Match price if the order had not been prevented
 
 miax_pearlequities_expressorders_meo_v2_2_b.last_price = {}
@@ -1076,7 +1076,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.last_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Size: Number of shares that would have matched if the
 
 miax_pearlequities_expressorders_meo_v2_2_b.last_size = {}
@@ -1104,7 +1104,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.last_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Size of the order that is still open, includes size on
 
 miax_pearlequities_expressorders_meo_v2_2_b.leaves_qty = {}
@@ -1132,7 +1132,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.leaves_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Please refer to MIAX Pearl Equities Liquidity Indicator
 
 miax_pearlequities_expressorders_meo_v2_2_b.liquidity_indicator = {}
@@ -1173,7 +1173,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.liquidity_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Account: Optional information provided by Firm for Sell
 
 miax_pearlequities_expressorders_meo_v2_2_b.locate_account = {}
@@ -1214,7 +1214,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.locate_account.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_pearlequities_expressorders_meo_v2_2_b.login_status = {}
@@ -1270,7 +1270,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.login_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_pearlequities_expressorders_meo_v2_2_b.logout_reason = {}
@@ -1311,7 +1311,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.logout_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_pearlequities_expressorders_meo_v2_2_b.logout_text = {}
@@ -1332,7 +1332,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.logout_text.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round Lot size in shares
 
 miax_pearlequities_expressorders_meo_v2_2_b.lot_size = {}
@@ -1360,7 +1360,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.lot_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Id: Matching Engine that originated the packet
 
 miax_pearlequities_expressorders_meo_v2_2_b.matching_engine_id = {}
@@ -1388,7 +1388,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.matching_engine_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Status: Status response for the Mass Cancel Request from the Matching Engine
 
 miax_pearlequities_expressorders_meo_v2_2_b.matching_engine_status = {}
@@ -1453,7 +1453,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.matching_engine_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Time: Time at which this message was generated by the Matching Engine
 
 miax_pearlequities_expressorders_meo_v2_2_b.matching_engine_time = {}
@@ -1481,7 +1481,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.matching_engine_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor Qty: Number of shares of the order to display
 
 miax_pearlequities_expressorders_meo_v2_2_b.max_floor_qty = {}
@@ -1509,7 +1509,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.max_floor_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Meo Version: MEO interface version Eg: MEO1 0
 
 miax_pearlequities_expressorders_meo_v2_2_b.meo_version = {}
@@ -1534,7 +1534,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.meo_version.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum fill quantity
 
 miax_pearlequities_expressorders_meo_v2_2_b.min_qty = {}
@@ -1562,7 +1562,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.min_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Status
 
 miax_pearlequities_expressorders_meo_v2_2_b.modify_status = {}
@@ -1711,7 +1711,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.modify_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Four character NSCC MPID of the Firm
 
 miax_pearlequities_expressorders_meo_v2_2_b.mpid = {}
@@ -1736,7 +1736,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.mpid.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Time: Time at which this message was generated by the MEO interface
 
 miax_pearlequities_expressorders_meo_v2_2_b.notification_time = {}
@@ -1764,7 +1764,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.notification_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Matching Engines: 24 This is the number of Matching Engines in
 
 miax_pearlequities_expressorders_meo_v2_2_b.number_of_matching_engines = {}
@@ -1792,7 +1792,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.number_of_matching_engines.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format Eg:
 
 miax_pearlequities_expressorders_meo_v2_2_b.opening_time = {}
@@ -1817,7 +1817,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.opening_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Exchanged assigned unique order ID when order is accepted
 
 miax_pearlequities_expressorders_meo_v2_2_b.order_id = {}
@@ -1845,7 +1845,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.order_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status
 
 miax_pearlequities_expressorders_meo_v2_2_b.order_status = {}
@@ -2060,7 +2060,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.order_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 miax_pearlequities_expressorders_meo_v2_2_b.order_type = {}
@@ -2097,7 +2097,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.order_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Client Order Id: Target Client Order ID that is being modified
 
 miax_pearlequities_expressorders_meo_v2_2_b.original_client_order_id = {}
@@ -2138,7 +2138,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.original_client_order_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Capacity: As specified in the New Order Request
 
 miax_pearlequities_expressorders_meo_v2_2_b.original_order_capacity = {}
@@ -2172,7 +2172,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.original_order_capacity.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset: Signed dollar value up to four decimal places for a pegged order
 
 miax_pearlequities_expressorders_meo_v2_2_b.peg_offset = {}
@@ -2206,7 +2206,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.peg_offset.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Cancel Status: Status for Pending Cancel Request
 
 miax_pearlequities_expressorders_meo_v2_2_b.pending_cancel_status = {}
@@ -2244,7 +2244,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.pending_cancel_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Modify Status: Modification request status
 
 miax_pearlequities_expressorders_meo_v2_2_b.pending_modify_status = {}
@@ -2282,7 +2282,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.pending_modify_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Reject Reason: Pending replace reject reason
 
 miax_pearlequities_expressorders_meo_v2_2_b.pending_reject_reason = {}
@@ -2317,7 +2317,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.pending_reject_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order
 
 miax_pearlequities_expressorders_meo_v2_2_b.price = {}
@@ -2351,7 +2351,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Sliding And Reprice Frequency
 
 miax_pearlequities_expressorders_meo_v2_2_b.price_sliding_and_reprice_frequency = {}
@@ -2387,7 +2387,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.price_sliding_and_reprice_frequency.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Market Code
 
 miax_pearlequities_expressorders_meo_v2_2_b.primary_market_code = {}
@@ -2435,7 +2435,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.primary_market_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Group: Customer specified purge group
 
 miax_pearlequities_expressorders_meo_v2_2_b.purge_group = {}
@@ -2478,7 +2478,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.purge_group.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number for the Matching Engine
 
 miax_pearlequities_expressorders_meo_v2_2_b.requested_sequence_number = {}
@@ -2506,7 +2506,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.requested_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Trading Session Id: Specifies the Matching Engine trading session the client would like
 -- to log into, or zero to log into the currently active trading session
 
@@ -2535,7 +2535,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.requested_trading_session_id.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_1 = {}
@@ -2563,7 +2563,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_1.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_10 = {}
@@ -2591,7 +2591,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_10.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_12 = {}
@@ -2619,7 +2619,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_12.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 18: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_18 = {}
@@ -2647,7 +2647,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_18.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 19: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_19 = {}
@@ -2675,7 +2675,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_19.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 26: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_26 = {}
@@ -2703,7 +2703,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_26.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 28: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_28 = {}
@@ -2731,7 +2731,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_28.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_4 = {}
@@ -2759,7 +2759,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_4.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_8 = {}
@@ -2787,7 +2787,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_8.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 9: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.reserved_9 = {}
@@ -2815,7 +2815,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserved_9.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope
 
 miax_pearlequities_expressorders_meo_v2_2_b.scope = {}
@@ -2847,7 +2847,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.scope.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use
 
 miax_pearlequities_expressorders_meo_v2_2_b.second_reserved_1 = {}
@@ -2875,7 +2875,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.second_reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: Secondary Order ID used to publish the display
 
 miax_pearlequities_expressorders_meo_v2_2_b.secondary_order_id = {}
@@ -2903,7 +2903,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.secondary_order_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Protection Group: Customer specified protection group
 
 miax_pearlequities_expressorders_meo_v2_2_b.self_trade_protection_group = {}
@@ -2946,7 +2946,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.self_trade_protection_group.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this sequenced data packet
 
 miax_pearlequities_expressorders_meo_v2_2_b.sequence_number = {}
@@ -2974,7 +2974,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: ESesM sequenced message type
 
 miax_pearlequities_expressorders_meo_v2_2_b.sequenced_message_type = {}
@@ -3016,7 +3016,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.sequenced_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: MIAX Pearl Equities assigned ID for the current
 
 miax_pearlequities_expressorders_meo_v2_2_b.session_id = {}
@@ -3044,7 +3044,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.session_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of shares to buy/sell
 
 miax_pearlequities_expressorders_meo_v2_2_b.size = {}
@@ -3072,7 +3072,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_pearlequities_expressorders_meo_v2_2_b.start_sequence_number = {}
@@ -3100,7 +3100,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.start_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol ID mapped to a given symbol
 
 miax_pearlequities_expressorders_meo_v2_2_b.symbol_id = {}
@@ -3128,7 +3128,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.symbol_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status
 
 miax_pearlequities_expressorders_meo_v2_2_b.system_status = {}
@@ -3163,7 +3163,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.system_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Security Indicator
 
 miax_pearlequities_expressorders_meo_v2_2_b.test_security_indicator = {}
@@ -3196,7 +3196,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.test_security_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_pearlequities_expressorders_meo_v2_2_b.test_text = {}
@@ -3217,7 +3217,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.test_text.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ticker Symbol: Ticker symbol for the security in NASDAQ
 
 miax_pearlequities_expressorders_meo_v2_2_b.ticker_symbol = {}
@@ -3242,7 +3242,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.ticker_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 miax_pearlequities_expressorders_meo_v2_2_b.time_in_force = {}
@@ -3275,7 +3275,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.time_in_force.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Exchange assigned unique Trade ID See notes
 
 miax_pearlequities_expressorders_meo_v2_2_b.trade_id = {}
@@ -3303,7 +3303,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.trade_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Status: Possible values:
 
 miax_pearlequities_expressorders_meo_v2_2_b.trade_status = {}
@@ -3337,7 +3337,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.trade_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Collar Dollar Value: Market Order Custom Dollar Value Trading Collar Protection
 
 miax_pearlequities_expressorders_meo_v2_2_b.trading_collar_dollar_value = {}
@@ -3371,7 +3371,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.trading_collar_dollar_value.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: The current trading session ID of the corresponding Matching Engine
 
 miax_pearlequities_expressorders_meo_v2_2_b.trading_session_id = {}
@@ -3399,7 +3399,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.trading_session_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: ESesM unsequenced message type
 
 miax_pearlequities_expressorders_meo_v2_2_b.unsequenced_message_type = {}
@@ -3440,7 +3440,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.unsequenced_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX during initial setup
 
 miax_pearlequities_expressorders_meo_v2_2_b.username = {}
@@ -3465,7 +3465,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.username.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price: Current Working Price of the order
 
 miax_pearlequities_expressorders_meo_v2_2_b.working_price = {}
@@ -3504,7 +3504,7 @@ end
 -- Dissect Miax PearlEquities ExpressOrders Meo 2.2.b
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3560,7 +3560,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.test_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The ESesM client sends a Client Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -3580,7 +3580,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.client_heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The ESesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -3600,7 +3600,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.server_heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Update: The ESesM server sends a Trading Session Update packet to inform the
 -- client that a new trading session is starting on the specified Matching Engine
 
@@ -3647,7 +3647,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.trading_session_update.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -3708,7 +3708,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.goodbye_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -3769,7 +3769,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.logout_request.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The ESesM client uses this packet to request a retransmission server to
 -- retransmit a range of packets
 
@@ -3816,7 +3816,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.retransmission_request.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The ESesM server sends a Synchronization complete packet when it is
 -- done replaying all the old packets and is ready to start sending new packets from the Matching
 -- Engine
@@ -3860,7 +3860,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.synchronization_complete.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Matching Engine: The login status, trading session and highest sequence number of one
 -- matching engine, repeated once for each the login response counts
 
@@ -3917,7 +3917,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.login_matching_engine.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The ESesM server sends a Login response packet in response to a Login request
 -- packet from the client
 
@@ -3974,7 +3974,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.login_response.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Matching Engine: The trading session and sequence number the client asks of one
 -- matching engine, repeated once for each the login request counts
 
@@ -4027,7 +4027,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.requested_matching_engine.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The ESesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -4104,7 +4104,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.login_request.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Instructions: Order Exucution Instructions
 
 miax_pearlequities_expressorders_meo_v2_2_b.order_execution_instructions = {}
@@ -4152,7 +4152,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.order_execution_instructions.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Notification: This message format will be used to notify the firms of their order
 -- executions, trade corrections and cancellations
 
@@ -4271,7 +4271,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.execution_notification.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserve Order Replenishment Notification: This is the message format that will be used to notify
 -- firms of their Reserve order replenishment events
 
@@ -4338,7 +4338,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.reserve_order_replenishment_notifica
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine: Status response for the Mass Cancel Request from each Matching Engine, in
 -- sequential order
 
@@ -4387,7 +4387,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.matching_engine.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response: This message format will be used to inform the Firm about the status of
 -- their previous Mass Cancel Request
 
@@ -4468,7 +4468,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.mass_cancel_response.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request: Firms can use this message format to request the cancellation of all orders
 -- for an MPID
 
@@ -4543,7 +4543,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.mass_cancel_request.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Response: This message format provides response to an Order Cancel Request
 
 miax_pearlequities_expressorders_meo_v2_2_b.cancel_order_response = {}
@@ -4621,7 +4621,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.cancel_order_response.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Request: Firms can use this format to send a cancel request for a resting order
 
 miax_pearlequities_expressorders_meo_v2_2_b.cancel_order_request = {}
@@ -4691,7 +4691,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.cancel_order_request.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Response: This message format provides acknowledgement for a Modify Order Request
 -- accepted by MIAX Pearl Equities
 
@@ -4774,7 +4774,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.modify_order_response.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Instructions
 
 miax_pearlequities_expressorders_meo_v2_2_b.modify_order_instructions = {}
@@ -4825,7 +4825,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.modify_order_instructions.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Request Message: Firms can use this format to send a request to modify a resting
 -- order
 
@@ -4920,7 +4920,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.modify_order_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Response Message: provides an acknowledgement for a New Order Request accepted by MIAX
 -- Pearl Equities
 
@@ -4999,7 +4999,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.new_order_response_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routing: Routing Flags
 
 miax_pearlequities_expressorders_meo_v2_2_b.routing = {}
@@ -5047,7 +5047,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.routing.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Protection
 
 miax_pearlequities_expressorders_meo_v2_2_b.self_trade_protection = {}
@@ -5098,7 +5098,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.self_trade_protection.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Instructions
 
 miax_pearlequities_expressorders_meo_v2_2_b.new_order_instructions = {}
@@ -5190,7 +5190,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.new_order_instructions.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Request Message: Firms can use this format to send a single New Order Request
 
 miax_pearlequities_expressorders_meo_v2_2_b.new_order_request_message = {}
@@ -5332,7 +5332,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.new_order_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_pearlequities_expressorders_meo_v2_2_b.unsequenced_message = {}
@@ -5361,7 +5361,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.unsequenced_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-lever protocol
 
@@ -5417,7 +5417,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.unsequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price Update Notification: This is the message format that will be used to notify firms
 -- about order reprices
 
@@ -5480,7 +5480,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.order_price_update_notification.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reduce Size Order Notification: This is the message format that will be used when Cancel
 -- Order Request is accepted by MIAX Pearl Equities or when unsolicited order cancels or order size
 -- reductions are to be notified to firms
@@ -5572,7 +5572,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.cancel_reduce_size_order_notificatio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Notification: This message is published whenever a Modify Order Request is accepted
 -- by MIAX Pearl Equities
 
@@ -5679,7 +5679,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.modify_order_notification.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Notification: This message is published whenever New Order Request is accepted by MIAX
 -- Pearl Equities exchange
 
@@ -5826,7 +5826,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.new_order_notification.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Notification: This message is published whenever system state events take place
 
 miax_pearlequities_expressorders_meo_v2_2_b.system_state_notification = {}
@@ -5888,7 +5888,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.system_state_notification.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Update Message: used to disseminate all security symbols traded on MIAX Pearl Equities for
 -- the current session
 
@@ -5983,7 +5983,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.symbol_update_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 miax_pearlequities_expressorders_meo_v2_2_b.sequenced_message = {}
@@ -6013,7 +6013,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.sequenced_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The ESesM server uses Sequenced data packets to send all messages that
 -- must be recoverable by the client in case of a connection loss
 
@@ -6075,7 +6075,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.sequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Payload: Branch
 
 miax_pearlequities_expressorders_meo_v2_2_b.esesm_payload = {}
@@ -6106,7 +6106,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.esesm_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Packet Header
 
 miax_pearlequities_expressorders_meo_v2_2_b.esesm_packet_header = {}
@@ -6152,7 +6152,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.esesm_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esesm Tcp Packet
 
 miax_pearlequities_expressorders_meo_v2_2_b.esesm_tcp_packet = {}
@@ -6233,7 +6233,7 @@ local esesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: ESesM Packet
 
 miax_pearlequities_expressorders_meo_v2_2_b.packet = {}

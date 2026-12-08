@@ -242,7 +242,7 @@ end
 -- Cnsx Cse2 Multicast Mmd 1.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anonymous Setting: "Y" for Anonymous enabled, "N" for Anonymous disabled.
 
 cnsx_cse2_multicast_mmd_v1_6.anonymous_setting = {}
@@ -275,7 +275,7 @@ cnsx_cse2_multicast_mmd_v1_6.anonymous_setting.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid: Best buy price.
 
 cnsx_cse2_multicast_mmd_v1_6.best_bid = {}
@@ -309,7 +309,7 @@ cnsx_cse2_multicast_mmd_v1_6.best_bid.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Total quantity at the best buy price.
 
 cnsx_cse2_multicast_mmd_v1_6.best_bid_size = {}
@@ -337,7 +337,7 @@ cnsx_cse2_multicast_mmd_v1_6.best_bid_size.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer: Best sell price.
 
 cnsx_cse2_multicast_mmd_v1_6.best_offer = {}
@@ -371,7 +371,7 @@ cnsx_cse2_multicast_mmd_v1_6.best_offer.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Total quantity at the best sell price.
 
 cnsx_cse2_multicast_mmd_v1_6.best_offer_size = {}
@@ -399,7 +399,7 @@ cnsx_cse2_multicast_mmd_v1_6.best_offer_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of entire block of messages including this header
 
 cnsx_cse2_multicast_mmd_v1_6.block_length = {}
@@ -427,7 +427,7 @@ cnsx_cse2_multicast_mmd_v1_6.block_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Number Of Messages: Number of messages to follow this header
 
 cnsx_cse2_multicast_mmd_v1_6.block_number_of_messages = {}
@@ -455,7 +455,7 @@ cnsx_cse2_multicast_mmd_v1_6.block_number_of_messages.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Start Sequence: Sequence of first message to follow this header
 
 cnsx_cse2_multicast_mmd_v1_6.block_start_sequence = {}
@@ -483,7 +483,7 @@ cnsx_cse2_multicast_mmd_v1_6.block_start_sequence.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccp Session Trade: "Y" = CCP Session Trade, "N" = Not CCP Session Trade.
 
 cnsx_cse2_multicast_mmd_v1_6.ccp_session_trade = {}
@@ -516,7 +516,7 @@ cnsx_cse2_multicast_mmd_v1_6.ccp_session_trade.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Firm Id: 3 digit integer FirmId. "001" means anonymous.
 
 cnsx_cse2_multicast_mmd_v1_6.contra_firm_id = {}
@@ -541,7 +541,7 @@ cnsx_cse2_multicast_mmd_v1_6.contra_firm_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Type of cross the trade resulted from.
 
 cnsx_cse2_multicast_mmd_v1_6.cross_type = {}
@@ -597,7 +597,7 @@ cnsx_cse2_multicast_mmd_v1_6.cross_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency.
 
 cnsx_cse2_multicast_mmd_v1_6.currency = {}
@@ -622,7 +622,7 @@ cnsx_cse2_multicast_mmd_v1_6.currency.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cusip: CUSIP code.
 
 cnsx_cse2_multicast_mmd_v1_6.cusip = {}
@@ -647,7 +647,7 @@ cnsx_cse2_multicast_mmd_v1_6.cusip.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Event Code (see System Event Codes).
 
 cnsx_cse2_multicast_mmd_v1_6.event_code = {}
@@ -686,7 +686,7 @@ cnsx_cse2_multicast_mmd_v1_6.event_code.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Timestamp: Official exchange time. Milliseconds since EPOCH (Jan 1, 0:0:0, 1970).
 
 cnsx_cse2_multicast_mmd_v1_6.exchange_timestamp = {}
@@ -714,7 +714,7 @@ cnsx_cse2_multicast_mmd_v1_6.exchange_timestamp.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares executed.
 
 cnsx_cse2_multicast_mmd_v1_6.executed_quantity = {}
@@ -742,7 +742,7 @@ cnsx_cse2_multicast_mmd_v1_6.executed_quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: Price at which the execution occurred.
 
 cnsx_cse2_multicast_mmd_v1_6.execution_price = {}
@@ -776,7 +776,7 @@ cnsx_cse2_multicast_mmd_v1_6.execution_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry: YYYYMMDD. 0 represents no expiry date.
 
 cnsx_cse2_multicast_mmd_v1_6.expiry = {}
@@ -813,7 +813,7 @@ cnsx_cse2_multicast_mmd_v1_6.expiry.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: 3 digit integer FirmId. "001" means anonymous.
 
 cnsx_cse2_multicast_mmd_v1_6.firm_id = {}
@@ -838,7 +838,7 @@ cnsx_cse2_multicast_mmd_v1_6.firm_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Sec Name: Long security name.
 
 cnsx_cse2_multicast_mmd_v1_6.full_sec_name = {}
@@ -863,7 +863,7 @@ cnsx_cse2_multicast_mmd_v1_6.full_sec_name.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gmf Setting: "Y" for GMF enabled, "N" for GMF disabled.
 
 cnsx_cse2_multicast_mmd_v1_6.gmf_setting = {}
@@ -896,7 +896,7 @@ cnsx_cse2_multicast_mmd_v1_6.gmf_setting.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gmf Volume: Volume of GMF order.
 
 cnsx_cse2_multicast_mmd_v1_6.gmf_volume = {}
@@ -924,7 +924,7 @@ cnsx_cse2_multicast_mmd_v1_6.gmf_volume.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: ID for symbol grouping. 0: System Level event.
 
 cnsx_cse2_multicast_mmd_v1_6.group = {}
@@ -952,7 +952,7 @@ cnsx_cse2_multicast_mmd_v1_6.group.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing: YYYYMMDD. 0 represents no listing date.
 
 cnsx_cse2_multicast_mmd_v1_6.listing = {}
@@ -989,7 +989,7 @@ cnsx_cse2_multicast_mmd_v1_6.listing.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: Listing market of the security.
 
 cnsx_cse2_multicast_mmd_v1_6.listing_market = {}
@@ -1025,7 +1025,7 @@ cnsx_cse2_multicast_mmd_v1_6.listing_market.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Tier: Listing tier of the security.
 
 cnsx_cse2_multicast_mmd_v1_6.listing_tier = {}
@@ -1059,7 +1059,7 @@ cnsx_cse2_multicast_mmd_v1_6.listing_tier.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Lot size for the Symbol. Based on Reference price, lot size will be calculated at Start
 -- of Day.
 
@@ -1088,7 +1088,7 @@ cnsx_cse2_multicast_mmd_v1_6.lot_size.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Name: Market Maker name.
 
 cnsx_cse2_multicast_mmd_v1_6.market_maker_name = {}
@@ -1113,7 +1113,7 @@ cnsx_cse2_multicast_mmd_v1_6.market_maker_name.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Phone Number: Market Maker phone number.
 
 cnsx_cse2_multicast_mmd_v1_6.market_maker_phone_number = {}
@@ -1138,7 +1138,7 @@ cnsx_cse2_multicast_mmd_v1_6.market_maker_phone_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Unique match identifier.
 
 cnsx_cse2_multicast_mmd_v1_6.match_number = {}
@@ -1163,7 +1163,7 @@ cnsx_cse2_multicast_mmd_v1_6.match_number.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Text: Message Text.
 
 cnsx_cse2_multicast_mmd_v1_6.message_text = {}
@@ -1188,7 +1188,7 @@ cnsx_cse2_multicast_mmd_v1_6.message_text.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type
 
 cnsx_cse2_multicast_mmd_v1_6.message_type = {}
@@ -1234,7 +1234,7 @@ cnsx_cse2_multicast_mmd_v1_6.message_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Millisecond: Millisecond portion of the time when this time message was generated.
 
 cnsx_cse2_multicast_mmd_v1_6.millisecond = {}
@@ -1262,7 +1262,7 @@ cnsx_cse2_multicast_mmd_v1_6.millisecond.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Eligible: "N" = Not MOC Eligible.
 
 cnsx_cse2_multicast_mmd_v1_6.moc_eligible = {}
@@ -1294,7 +1294,7 @@ cnsx_cse2_multicast_mmd_v1_6.moc_eligible.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Trade Marker: To indicate which trades are MOC or LOC trades. "Y" = MOC or LOC trade, "N" =
 -- Not MOC or LOC trade.
 
@@ -1328,7 +1328,7 @@ cnsx_cse2_multicast_mmd_v1_6.moc_trade_marker.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Flag: "Y" = Odd lot order, "N" = Not an odd lot.
 
 cnsx_cse2_multicast_mmd_v1_6.odd_lot_flag = {}
@@ -1361,7 +1361,7 @@ cnsx_cse2_multicast_mmd_v1_6.odd_lot_flag.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Trade: "Y" = Opening Trade, "N" = Not Opening Trade.
 
 cnsx_cse2_multicast_mmd_v1_6.opening_trade = {}
@@ -1394,7 +1394,7 @@ cnsx_cse2_multicast_mmd_v1_6.opening_trade.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Unique reference number assigned to the new order.
 
 cnsx_cse2_multicast_mmd_v1_6.order_number = {}
@@ -1419,7 +1419,7 @@ cnsx_cse2_multicast_mmd_v1_6.order_number.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Verb: "B" Buy, "S" Sell.
 
 cnsx_cse2_multicast_mmd_v1_6.order_verb = {}
@@ -1452,7 +1452,7 @@ cnsx_cse2_multicast_mmd_v1_6.order_verb.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Closing Price: Adjusted previous closing price.
 
 cnsx_cse2_multicast_mmd_v1_6.previous_closing_price = {}
@@ -1486,7 +1486,7 @@ cnsx_cse2_multicast_mmd_v1_6.previous_closing_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the new order.
 
 cnsx_cse2_multicast_mmd_v1_6.price = {}
@@ -1520,7 +1520,7 @@ cnsx_cse2_multicast_mmd_v1_6.price.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Timestamp: Priority timestamp. Milliseconds since EPOCH (Jan 1, 0:0:0, 1970).
 
 cnsx_cse2_multicast_mmd_v1_6.priority_timestamp = {}
@@ -1548,7 +1548,7 @@ cnsx_cse2_multicast_mmd_v1_6.priority_timestamp.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total quantity of the order being added to the book.
 
 cnsx_cse2_multicast_mmd_v1_6.quantity = {}
@@ -1576,7 +1576,7 @@ cnsx_cse2_multicast_mmd_v1_6.quantity.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason the trade was broken (see Broken Trade Reasons).
 
 cnsx_cse2_multicast_mmd_v1_6.reason = {}
@@ -1609,7 +1609,7 @@ cnsx_cse2_multicast_mmd_v1_6.reason.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Name: Short security name.
 
 cnsx_cse2_multicast_mmd_v1_6.sec_name = {}
@@ -1634,7 +1634,7 @@ cnsx_cse2_multicast_mmd_v1_6.sec_name.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight (Eastern Time) of the first day of the system cycle.
 
 cnsx_cse2_multicast_mmd_v1_6.second = {}
@@ -1672,7 +1672,7 @@ cnsx_cse2_multicast_mmd_v1_6.second.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sets The Last Price: "Y" = Last sale, "N" = Not last sale.
 
 cnsx_cse2_multicast_mmd_v1_6.sets_the_last_price = {}
@@ -1705,7 +1705,7 @@ cnsx_cse2_multicast_mmd_v1_6.sets_the_last_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Term: Override Settlement Term. "T" = Cash Today (T+0), "N" = Non-Net, "R" =
 -- Non-Resident, or a Special Settlement Date in YYYYMMDD format. Left blank " " if default
 -- settlement.
@@ -1732,7 +1732,7 @@ cnsx_cse2_multicast_mmd_v1_6.settlement_term.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Group: Stock Group.
 
 cnsx_cse2_multicast_mmd_v1_6.stock_group = {}
@@ -1765,7 +1765,7 @@ cnsx_cse2_multicast_mmd_v1_6.stock_group.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Length: Message length including this field. The exchange may append fields to a message, so
 -- this and not a table total bounds it
 
@@ -1794,7 +1794,7 @@ cnsx_cse2_multicast_mmd_v1_6.sub_length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol.
 
 cnsx_cse2_multicast_mmd_v1_6.symbol = {}
@@ -1819,7 +1819,7 @@ cnsx_cse2_multicast_mmd_v1_6.symbol.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanoseconds since last Timestamp-Seconds message.
 
 cnsx_cse2_multicast_mmd_v1_6.time_offset = {}
@@ -1847,7 +1847,7 @@ cnsx_cse2_multicast_mmd_v1_6.time_offset.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Attribute: "B" for ByPass order, " " default.
 
 cnsx_cse2_multicast_mmd_v1_6.trade_attribute = {}
@@ -1882,7 +1882,7 @@ cnsx_cse2_multicast_mmd_v1_6.trade_attribute.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state for symbol (see Trading Action).
 
 cnsx_cse2_multicast_mmd_v1_6.trading_state = {}
@@ -1916,7 +1916,7 @@ cnsx_cse2_multicast_mmd_v1_6.trading_state.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cnsx_cse2_multicast_mmd_v1_6.timestamp = {}
@@ -1990,7 +1990,7 @@ end
 -- Dissect Cnsx Cse2 Multicast Mmd 1.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Message: Free text bulletin from the exchange.
 
 cnsx_cse2_multicast_mmd_v1_6.general_message = {}
@@ -2036,7 +2036,7 @@ cnsx_cse2_multicast_mmd_v1_6.general_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Message: The closing price for a symbol.
 
 cnsx_cse2_multicast_mmd_v1_6.closing_price_message = {}
@@ -2086,7 +2086,7 @@ cnsx_cse2_multicast_mmd_v1_6.closing_price_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Offer Message: The best bid and offer for a symbol with the quantity at each. During an
 -- auction with an indicative price set, the indicative price overwrites both sides.
 
@@ -2153,7 +2153,7 @@ cnsx_cse2_multicast_mmd_v1_6.best_bid_offer_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: An order on the book replaced with a new quantity and price, keeping its
 -- order number.
 
@@ -2212,7 +2212,7 @@ cnsx_cse2_multicast_mmd_v1_6.order_replace_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: An order cancelled and removed from the displayed book.
 
 cnsx_cse2_multicast_mmd_v1_6.order_delete_message = {}
@@ -2262,7 +2262,7 @@ cnsx_cse2_multicast_mmd_v1_6.order_delete_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: A previously transmitted execution that has been broken, naming the match
 -- number it cancels.
 
@@ -2317,7 +2317,7 @@ cnsx_cse2_multicast_mmd_v1_6.broken_trade_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: A trade that does not change the displayed book, carrying the full attribution and
 -- classification of the execution.
 
@@ -2420,7 +2420,7 @@ cnsx_cse2_multicast_mmd_v1_6.trade_message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: An order on the book executed in whole or in part at a price
 -- other than the one it was displayed at.
 
@@ -2483,7 +2483,7 @@ cnsx_cse2_multicast_mmd_v1_6.order_executed_with_price_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An order on the book executed in whole or in part at the price it was
 -- displayed at.
 
@@ -2542,7 +2542,7 @@ cnsx_cse2_multicast_mmd_v1_6.order_executed_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: A new order added to the displayed book.
 
 cnsx_cse2_multicast_mmd_v1_6.add_order_message = {}
@@ -2624,7 +2624,7 @@ cnsx_cse2_multicast_mmd_v1_6.add_order_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: Current trading state for a symbol. A symbol suspended intra-day with "V"
 -- is unsuspended with "N".
 
@@ -2679,7 +2679,7 @@ cnsx_cse2_multicast_mmd_v1_6.trading_action_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Dynamics Message: Values and rules for a symbol that can be updated intra-day. Sent for
 -- every symbol in the morning, and again during the day if a symbol changes.
 
@@ -2746,7 +2746,7 @@ cnsx_cse2_multicast_mmd_v1_6.symbol_dynamics_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Directory Message: Static properties of a symbol. Sent for every symbol in the morning,
 -- and again during the day if a symbol changes.
 
@@ -2849,7 +2849,7 @@ cnsx_cse2_multicast_mmd_v1_6.symbol_directory_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signals a market or data feed handler event, either for the system as a
 -- whole or for one symbol group.
 
@@ -2904,7 +2904,7 @@ cnsx_cse2_multicast_mmd_v1_6.system_event_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: Anchors the feed clock. Every following message states its own time as nanoseconds
 -- elapsed since this message.
 
@@ -2958,7 +2958,7 @@ cnsx_cse2_multicast_mmd_v1_6.time_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cnsx_cse2_multicast_mmd_v1_6.payload = {}
@@ -2992,7 +2992,7 @@ cnsx_cse2_multicast_mmd_v1_6.payload.dissect = function(buffer, offset, packet, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Two byte sub header prefixing every message, carrying its length and its type
 
 cnsx_cse2_multicast_mmd_v1_6.message_header = {}
@@ -3038,7 +3038,7 @@ cnsx_cse2_multicast_mmd_v1_6.message_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Cnsx Mmd sub message: a two byte sub header and a payload the message type selects
 
 cnsx_cse2_multicast_mmd_v1_6.message = {}
@@ -3110,7 +3110,7 @@ cnsx_cse2_multicast_mmd_v1_6.message.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Header: Prefix of a block of messages, carrying the unique information to identify and
 -- route them
 
@@ -3164,7 +3164,7 @@ cnsx_cse2_multicast_mmd_v1_6.block_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Cnsx Mmd Udp Packet: a block header followed by Number of Messages message(s)
 
 cnsx_cse2_multicast_mmd_v1_6.packet = {}

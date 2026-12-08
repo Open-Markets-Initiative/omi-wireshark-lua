@@ -192,7 +192,7 @@ end
 -- Nyse NyseBonds Trades Abp 1.07.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arca Edge Subscription: Reserved for future use
 
 nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription = {}
@@ -220,7 +220,7 @@ nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Subscription: Whether the session subscribes to bond trades. Y is yes, N is no
 
 nyse_nysebonds_trades_abp_v1_07_a.bond_subscription = {}
@@ -248,7 +248,7 @@ nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Type: Alpha character indicating the type of message the client is sending
 
 nyse_nysebonds_trades_abp_v1_07_a.client_message_type = {}
@@ -276,7 +276,7 @@ nyse_nysebonds_trades_abp_v1_07_a.client_message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Padding: Reserved for future use
 
 nyse_nysebonds_trades_abp_v1_07_a.client_padding = {}
@@ -304,7 +304,7 @@ nyse_nysebonds_trades_abp_v1_07_a.client_padding.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: The closing price.
 
 nyse_nysebonds_trades_abp_v1_07_a.closing_price = {}
@@ -332,7 +332,7 @@ nyse_nysebonds_trades_abp_v1_07_a.closing_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Time the closing price was set, in milliseconds since midnight.
 
 nyse_nysebonds_trades_abp_v1_07_a.closing_time = {}
@@ -384,7 +384,7 @@ nyse_nysebonds_trades_abp_v1_07_a.closing_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cusip Isin: Cusip or Isin for the bond. Null unless the client requested the data and holds a
 -- licence.
 
@@ -431,7 +431,7 @@ nyse_nysebonds_trades_abp_v1_07_a.cusip_isin.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Subscription: Reserved for future use
 
 nyse_nysebonds_trades_abp_v1_07_a.etf_subscription = {}
@@ -459,7 +459,7 @@ nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etx: Message terminating character, 0x03
 
 nyse_nysebonds_trades_abp_v1_07_a.etx = {}
@@ -487,7 +487,7 @@ nyse_nysebonds_trades_abp_v1_07_a.etx.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Whether the trade was busted or corrected.
 
 nyse_nysebonds_trades_abp_v1_07_a.event_code = {}
@@ -532,7 +532,7 @@ nyse_nysebonds_trades_abp_v1_07_a.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: Whether this is a Nyse listed bond.
 
 nyse_nysebonds_trades_abp_v1_07_a.exchange_code = {}
@@ -574,7 +574,7 @@ nyse_nysebonds_trades_abp_v1_07_a.exchange_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Time: Time the trade occurred, in milliseconds since midnight.
 
 nyse_nysebonds_trades_abp_v1_07_a.last_sale_time = {}
@@ -626,7 +626,7 @@ nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listed Subscription: Reserved for future use
 
 nyse_nysebonds_trades_abp_v1_07_a.listed_subscription = {}
@@ -654,7 +654,7 @@ nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Sequence Number: Recovery sequence number, or 0 to receive current updates. 0 to
 -- 2147483647. Written as text, not binary
 
@@ -683,7 +683,7 @@ nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body Length: The size of the message body in bytes, excluding this four byte header
 
 nyse_nysebonds_trades_abp_v1_07_a.message_body_length = {}
@@ -711,7 +711,7 @@ nyse_nysebonds_trades_abp_v1_07_a.message_body_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Alpha character indicating the type of message
 
 nyse_nysebonds_trades_abp_v1_07_a.message_type = {}
@@ -749,7 +749,7 @@ nyse_nysebonds_trades_abp_v1_07_a.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nyse Bond Symbol: A Nyse Arca specific identity for this bond.
 
 nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_symbol = {}
@@ -790,7 +790,7 @@ nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Subscription: Reserved for future use
 
 nyse_nysebonds_trades_abp_v1_07_a.options_subscription = {}
@@ -818,7 +818,7 @@ nyse_nysebonds_trades_abp_v1_07_a.options_subscription.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Subscription: Reserved for future use
 
 nyse_nysebonds_trades_abp_v1_07_a.otc_subscription = {}
@@ -846,7 +846,7 @@ nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding: Not used
 
 nyse_nysebonds_trades_abp_v1_07_a.padding = {}
@@ -874,7 +874,7 @@ nyse_nysebonds_trades_abp_v1_07_a.padding.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding Ascii 1: Not used.
 
 nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_1 = {}
@@ -912,7 +912,7 @@ nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding Ascii 2: Not used.
 
 nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_2 = {}
@@ -953,7 +953,7 @@ nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding Ascii 3: Not used.
 
 nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_3 = {}
@@ -994,7 +994,7 @@ nyse_nysebonds_trades_abp_v1_07_a.padding_ascii_3.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password authenticating the session
 
 nyse_nysebonds_trades_abp_v1_07_a.password = {}
@@ -1022,7 +1022,7 @@ nyse_nysebonds_trades_abp_v1_07_a.password.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Trade price. Divide by the denominator the Price Scale Code names.
 
 nyse_nysebonds_trades_abp_v1_07_a.price = {}
@@ -1050,7 +1050,7 @@ nyse_nysebonds_trades_abp_v1_07_a.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: The power of ten dividing the price fields in this message.
 
 nyse_nysebonds_trades_abp_v1_07_a.price_scale_code = {}
@@ -1110,7 +1110,7 @@ nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of bonds traded.
 
 nyse_nysebonds_trades_abp_v1_07_a.quantity = {}
@@ -1138,7 +1138,7 @@ nyse_nysebonds_trades_abp_v1_07_a.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: The reason the login was rejected.
 
 nyse_nysebonds_trades_abp_v1_07_a.reject_code = {}
@@ -1192,7 +1192,7 @@ nyse_nysebonds_trades_abp_v1_07_a.reject_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: The type of bond. Additional types will be supported in future releases.
 
 nyse_nysebonds_trades_abp_v1_07_a.security_type = {}
@@ -1224,7 +1224,7 @@ nyse_nysebonds_trades_abp_v1_07_a.security_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Message sequence number, 1 to 2147483647.
 
 nyse_nysebonds_trades_abp_v1_07_a.sequence_number = {}
@@ -1252,7 +1252,7 @@ nyse_nysebonds_trades_abp_v1_07_a.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Code: The trading platform that produced this trade.
 
 nyse_nysebonds_trades_abp_v1_07_a.system_code = {}
@@ -1294,7 +1294,7 @@ nyse_nysebonds_trades_abp_v1_07_a.system_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Message: Text sent in the Test Request message.
 
 nyse_nysebonds_trades_abp_v1_07_a.test_message = {}
@@ -1335,7 +1335,7 @@ nyse_nysebonds_trades_abp_v1_07_a.test_message.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Text: Optional text for the exchange to echo back
 
 nyse_nysebonds_trades_abp_v1_07_a.test_request_text = {}
@@ -1363,7 +1363,7 @@ nyse_nysebonds_trades_abp_v1_07_a.test_request_text.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Reserved for future use.
 
 nyse_nysebonds_trades_abp_v1_07_a.trade_condition = {}
@@ -1391,7 +1391,7 @@ nyse_nysebonds_trades_abp_v1_07_a.trade_condition.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Reference Number: The unique reference number per trading platform (system code) assigned
 -- to this trade.
 
@@ -1420,7 +1420,7 @@ nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username authenticating the session
 
 nyse_nysebonds_trades_abp_v1_07_a.username = {}
@@ -1448,7 +1448,7 @@ nyse_nysebonds_trades_abp_v1_07_a.username.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version Id: Version of the ArcaTrade protocol, formatted vv.vv.
 
 nyse_nysebonds_trades_abp_v1_07_a.version_id = {}
@@ -1489,7 +1489,7 @@ nyse_nysebonds_trades_abp_v1_07_a.version_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Closing Price
 
 nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price = {}
@@ -1550,7 +1550,7 @@ nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.dissect = function(buffer
   return offset + length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 nyse_nysebonds_trades_abp_v1_07_a.scaled_price = {}
@@ -1616,7 +1616,7 @@ end
 -- Dissect Nyse NyseBonds Trades Abp 1.07.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Message: Signals or tests that the Tcp connection is open. Any text given is echoed
 -- back in a Test Response
 
@@ -1663,7 +1663,7 @@ nyse_nysebonds_trades_abp_v1_07_a.test_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Answers a Heartbeat Request. The exchange closes the connection if no
 -- response arrives within 60 seconds. Table 9 of the specification labels the second field
 -- "Username", which is a copy and paste slip - its own description reads "Message Terminating
@@ -1708,7 +1708,7 @@ nyse_nysebonds_trades_abp_v1_07_a.heartbeat_response_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logoff Message: Closes the session. Carries only its type code and the terminator
 
 nyse_nysebonds_trades_abp_v1_07_a.logoff_message = {}
@@ -1750,7 +1750,7 @@ nyse_nysebonds_trades_abp_v1_07_a.logoff_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: Authenticates the subscriber and names which trade data the session subscribes to.
 -- A starting sequence number of 0 requests current data; a greater number than the exchange holds
 -- is treated as 0, and a negative one is rejected
@@ -1834,7 +1834,7 @@ nyse_nysebonds_trades_abp_v1_07_a.login_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data: Session message body sent by the client, dispatched on the message type
 
 nyse_nysebonds_trades_abp_v1_07_a.client_data = {}
@@ -1857,7 +1857,7 @@ nyse_nysebonds_trades_abp_v1_07_a.client_data.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Header: The single Ascii type code that opens every client message
 
 nyse_nysebonds_trades_abp_v1_07_a.client_message_header = {}
@@ -1899,7 +1899,7 @@ nyse_nysebonds_trades_abp_v1_07_a.client_message_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Nyse Abp Tcp packet sent by the client to the exchange
 
 nyse_nysebonds_trades_abp_v1_07_a.client_packet = {}
@@ -1925,7 +1925,7 @@ nyse_nysebonds_trades_abp_v1_07_a.client_packet.dissect = function(buffer, packe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nyse Bond Closing Price Message: Sent during day end processing with the final closing price and
 -- volume for a bond. The specification notes this message is not supported at the time of writing
 -- and will be implemented in a future release.
@@ -2016,7 +2016,7 @@ nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_closing_price_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Or Correction Message: Sent when trades are busted or corrected. The Event Code field
 -- says which.
 
@@ -2110,7 +2110,7 @@ nyse_nysebonds_trades_abp_v1_07_a.trade_bust_or_correction_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Message: Sent when an order partially trades or completely trades.
 
 nyse_nysebonds_trades_abp_v1_07_a.last_sale_message = {}
@@ -2199,7 +2199,7 @@ nyse_nysebonds_trades_abp_v1_07_a.last_sale_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Response Message: Sent in response to a Test Request, echoing back any text the request
 -- carried.
 
@@ -2242,7 +2242,7 @@ nyse_nysebonds_trades_abp_v1_07_a.test_response_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Sent every 60 seconds during periods of client inactivity, so that firewalls
 -- do not time the connection out. The client must answer with a Heartbeat Response. There is no
 -- message body, and the header length is always zero.
@@ -2263,7 +2263,7 @@ nyse_nysebonds_trades_abp_v1_07_a.heartbeat_message.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: Sent when login fails authentication, the client does not log in within
 -- 30 seconds, no trade data feed was subscribed to, the sequence number was invalid, or no
 -- connections are available. The socket is closed afterwards.
@@ -2311,7 +2311,7 @@ nyse_nysebonds_trades_abp_v1_07_a.login_rejected_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: Sent to indicate a successful login. Carries the current version of
 -- ArcaTrade.
 
@@ -2358,7 +2358,7 @@ nyse_nysebonds_trades_abp_v1_07_a.login_accepted_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nysebonds_trades_abp_v1_07_a.payload = {}
@@ -2384,7 +2384,7 @@ nyse_nysebonds_trades_abp_v1_07_a.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Nyse Arca Binary Protocol message header
 
 nyse_nysebonds_trades_abp_v1_07_a.message_header = {}
@@ -2434,7 +2434,7 @@ nyse_nysebonds_trades_abp_v1_07_a.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Nyse Abp message sent by the exchange
 
 nyse_nysebonds_trades_abp_v1_07_a.message = {}
@@ -2515,7 +2515,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Nyse Abp Tcp packet sent by the exchange to the client
 
 nyse_nysebonds_trades_abp_v1_07_a.server_packet = {}

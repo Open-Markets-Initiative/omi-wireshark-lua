@@ -316,7 +316,7 @@ end
 -- Finra Trace Atds Dfi 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Describes what event is happening on the specific security
 
 finra_trace_atds_dfi_v2_1.action = {}
@@ -349,7 +349,7 @@ finra_trace_atds_dfi_v2_1.action.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Type
 
 finra_trace_atds_dfi_v2_1.administrative_message_type = {}
@@ -388,7 +388,7 @@ finra_trace_atds_dfi_v2_1.administrative_message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Advances All Securities: The total number of issues where the closing price for the day is higher
 -- than the prior closing price
 
@@ -429,7 +429,7 @@ finra_trace_atds_dfi_v2_1.advances_all_securities.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Advances Fannie Mae: The total number of issues where the closing price for the day is higher
 -- than the prior closing price
 
@@ -470,7 +470,7 @@ finra_trace_atds_dfi_v2_1.advances_fannie_mae.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Advances Fhlb: The total number of issues where the closing price for the day is higher than the
 -- prior closing price
 
@@ -511,7 +511,7 @@ finra_trace_atds_dfi_v2_1.advances_fhlb.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Advances Freddie Mac: The total number of issues where the closing price for the day is higher
 -- than the prior closing price
 
@@ -552,7 +552,7 @@ finra_trace_atds_dfi_v2_1.advances_freddie_mac.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Indicator: Populated if the transaction being reported is an As/Of trade, Reversal, Cancel
 -- or Correction from a prior business day
 
@@ -591,7 +591,7 @@ finra_trace_atds_dfi_v2_1.as_of_indicator.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ats Indicator: Populated if the transaction being reported is an Ats execution
 
 finra_trace_atds_dfi_v2_1.ats_indicator = {}
@@ -626,7 +626,7 @@ finra_trace_atds_dfi_v2_1.ats_indicator.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bsym: The Bloomberg identifier for the specific agency bond
 
 finra_trace_atds_dfi_v2_1.bsym = {}
@@ -651,7 +651,7 @@ finra_trace_atds_dfi_v2_1.bsym.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Indicator: Describes the price change(s) that the transaction caused for the issue traded
 
 finra_trace_atds_dfi_v2_1.change_indicator = {}
@@ -702,7 +702,7 @@ finra_trace_atds_dfi_v2_1.change_indicator.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Yield Direction: Indicates the yield direction for the Daily Close Yield field
 
 finra_trace_atds_dfi_v2_1.close_yield_direction = {}
@@ -737,7 +737,7 @@ finra_trace_atds_dfi_v2_1.close_yield_direction.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Party Type: Identifies the type of contra party which the reported trade was executed
 -- against
 
@@ -773,7 +773,7 @@ finra_trace_atds_dfi_v2_1.contra_party_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Type
 
 finra_trace_atds_dfi_v2_1.control_message_type = {}
@@ -810,7 +810,7 @@ finra_trace_atds_dfi_v2_1.control_message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages to follow this header
 
 finra_trace_atds_dfi_v2_1.count = {}
@@ -838,7 +838,7 @@ finra_trace_atds_dfi_v2_1.count.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cusip: The universal identifier for the specific agency bond as assigned by the Cusip Service
 -- Bureau
 
@@ -864,7 +864,7 @@ finra_trace_atds_dfi_v2_1.cusip.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Close Price: The closing price reported for the specific bond for the day
 
 finra_trace_atds_dfi_v2_1.daily_close_price = {}
@@ -911,7 +911,7 @@ finra_trace_atds_dfi_v2_1.daily_close_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Close Yield: The closing yield associated with the Daily Close Price
 
 finra_trace_atds_dfi_v2_1.daily_close_yield = {}
@@ -958,7 +958,7 @@ finra_trace_atds_dfi_v2_1.daily_close_yield.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily High Price: The high price reported for the specific bond for the day
 
 finra_trace_atds_dfi_v2_1.daily_high_price = {}
@@ -1005,7 +1005,7 @@ finra_trace_atds_dfi_v2_1.daily_high_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily High Yield: The high yield associated with the Daily High Price
 
 finra_trace_atds_dfi_v2_1.daily_high_yield = {}
@@ -1052,7 +1052,7 @@ finra_trace_atds_dfi_v2_1.daily_high_yield.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Low Price: The low price reported for the specific bond for the day
 
 finra_trace_atds_dfi_v2_1.daily_low_price = {}
@@ -1099,7 +1099,7 @@ finra_trace_atds_dfi_v2_1.daily_low_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Low Yield: The low yield associated with the Daily Low Price
 
 finra_trace_atds_dfi_v2_1.daily_low_yield = {}
@@ -1146,7 +1146,7 @@ finra_trace_atds_dfi_v2_1.daily_low_yield.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: The day of the month the transaction occurred
 
 finra_trace_atds_dfi_v2_1.day = {}
@@ -1186,7 +1186,7 @@ finra_trace_atds_dfi_v2_1.day.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declines All Securities: The total number of issues where the closing price for the day is lower
 -- than the prior closing price
 
@@ -1227,7 +1227,7 @@ finra_trace_atds_dfi_v2_1.declines_all_securities.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declines Fannie Mae: The total number of issues where the closing price for the day is lower than
 -- the prior closing price
 
@@ -1268,7 +1268,7 @@ finra_trace_atds_dfi_v2_1.declines_fannie_mae.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declines Fhlb: The total number of issues where the closing price for the day is lower than the
 -- prior closing price
 
@@ -1309,7 +1309,7 @@ finra_trace_atds_dfi_v2_1.declines_fhlb.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declines Freddie Mac: The total number of issues where the closing price for the day is lower
 -- than the prior closing price
 
@@ -1350,7 +1350,7 @@ finra_trace_atds_dfi_v2_1.declines_freddie_mac.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week High All Securities: The total number of issues where the closing price for the
 -- day is higher than a prior closing price within the past 52 business weeks
 
@@ -1391,7 +1391,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_all_securities.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week High Fannie Mae: The total number of issues where the closing price for the day is
 -- higher than a prior closing price within the past 52 business weeks
 
@@ -1432,7 +1432,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_fannie_mae.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week High Fhlb: The total number of issues where the closing price for the day is
 -- higher than a prior closing price within the past 52 business weeks
 
@@ -1473,7 +1473,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_fhlb.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week High Freddie Mac: The total number of issues where the closing price for the day
 -- is higher than a prior closing price within the past 52 business weeks
 
@@ -1514,7 +1514,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_freddie_mac.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Low All Securities: The total number of issues where the closing price for the day
 -- is lower than a prior closing price within the past 52 business weeks
 
@@ -1555,7 +1555,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_all_securities.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Low Fannie Mae: The total number of issues where the closing price for the day is
 -- lower than a prior closing price within the past 52 business weeks
 
@@ -1596,7 +1596,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_fannie_mae.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Low Fhlb: The total number of issues where the closing price for the day is lower
 -- than a prior closing price within the past 52 business weeks
 
@@ -1637,7 +1637,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_fhlb.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Low Freddie Mac: The total number of issues where the closing price for the day is
 -- lower than a prior closing price within the past 52 business weeks
 
@@ -1678,7 +1678,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_freddie_mac.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Use: Reserved for future use
 
 finra_trace_atds_dfi_v2_1.future_use = {}
@@ -1703,7 +1703,7 @@ finra_trace_atds_dfi_v2_1.future_use.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason: Describes the specific reason for a halt being placed on a bond issue
 
 finra_trace_atds_dfi_v2_1.halt_reason = {}
@@ -1737,7 +1737,7 @@ finra_trace_atds_dfi_v2_1.halt_reason.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The current highest price for which the specified bond issue was traded for the
 -- current day
 
@@ -1785,7 +1785,7 @@ finra_trace_atds_dfi_v2_1.high_price.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Yield: The yield associated with the high price of the day
 
 finra_trace_atds_dfi_v2_1.high_yield = {}
@@ -1832,7 +1832,7 @@ finra_trace_atds_dfi_v2_1.high_yield.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Yield Direction: Indicates the yield direction for the High Price Yield field
 
 finra_trace_atds_dfi_v2_1.high_yield_direction = {}
@@ -1867,7 +1867,7 @@ finra_trace_atds_dfi_v2_1.high_yield_direction.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hour: The hour of the day the transaction occurred in military time
 
 finra_trace_atds_dfi_v2_1.hour = {}
@@ -1907,7 +1907,7 @@ finra_trace_atds_dfi_v2_1.hour.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer: The name of the Agency or Government-sponsored enterprise that issued the security
 
 finra_trace_atds_dfi_v2_1.issuer = {}
@@ -1932,7 +1932,7 @@ finra_trace_atds_dfi_v2_1.issuer.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Price: The last sale price reported for the specific bond for the day
 
 finra_trace_atds_dfi_v2_1.last_sale_price = {}
@@ -1979,7 +1979,7 @@ finra_trace_atds_dfi_v2_1.last_sale_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Yield: The yield associated with the last price of the day
 
 finra_trace_atds_dfi_v2_1.last_sale_yield = {}
@@ -2026,7 +2026,7 @@ finra_trace_atds_dfi_v2_1.last_sale_yield.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Yield Direction: Indicates the yield direction for the Last Sale Yield field
 
 finra_trace_atds_dfi_v2_1.last_sale_yield_direction = {}
@@ -2061,7 +2061,7 @@ finra_trace_atds_dfi_v2_1.last_sale_yield_direction.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of data message not including this field
 
 finra_trace_atds_dfi_v2_1.length = {}
@@ -2089,7 +2089,7 @@ finra_trace_atds_dfi_v2_1.length.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The current low price for which the specified bond issue was traded for the day
 
 finra_trace_atds_dfi_v2_1.low_price = {}
@@ -2136,7 +2136,7 @@ finra_trace_atds_dfi_v2_1.low_price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Yield: The yield associated with the low price of the day
 
 finra_trace_atds_dfi_v2_1.low_yield = {}
@@ -2183,7 +2183,7 @@ finra_trace_atds_dfi_v2_1.low_yield.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Yield Direction: Indicates the yield direction for the Low Price field
 
 finra_trace_atds_dfi_v2_1.low_yield_direction = {}
@@ -2218,7 +2218,7 @@ finra_trace_atds_dfi_v2_1.low_yield_direction.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Originator Id: Indicates the market center or exchange that originated the message
 
 finra_trace_atds_dfi_v2_1.market_center_originator_id = {}
@@ -2250,7 +2250,7 @@ finra_trace_atds_dfi_v2_1.market_center_originator_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category
 
 finra_trace_atds_dfi_v2_1.message_category = {}
@@ -2284,7 +2284,7 @@ finra_trace_atds_dfi_v2_1.message_category.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minute: The minute of the hour the transaction occurred
 
 finra_trace_atds_dfi_v2_1.minute = {}
@@ -2324,7 +2324,7 @@ finra_trace_atds_dfi_v2_1.minute.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: The month the transaction occurred
 
 finra_trace_atds_dfi_v2_1.month = {}
@@ -2364,7 +2364,7 @@ finra_trace_atds_dfi_v2_1.month.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Identifier: Indicates the id of the original outbound message for the transaction
 -- being reversed
 
@@ -2405,7 +2405,7 @@ finra_trace_atds_dfi_v2_1.original_trade_identifier.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The bond price inclusive of any commission, mark-ups, and/or mark-downs reported by the
 -- sell-side firm
 
@@ -2453,7 +2453,7 @@ finra_trace_atds_dfi_v2_1.price.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The par value volume of the transaction
 
 finra_trace_atds_dfi_v2_1.quantity = {}
@@ -2478,7 +2478,7 @@ finra_trace_atds_dfi_v2_1.quantity.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Indicator: Indicates if the quantity reported is actual or estimated
 
 finra_trace_atds_dfi_v2_1.quantity_indicator = {}
@@ -2511,7 +2511,7 @@ finra_trace_atds_dfi_v2_1.quantity_indicator.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remuneration: Identifies if the reported trade price includes remuneration
 
 finra_trace_atds_dfi_v2_1.remuneration = {}
@@ -2552,7 +2552,7 @@ finra_trace_atds_dfi_v2_1.remuneration.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Function: Indicates if the transaction being disseminated is being taken out
 
 finra_trace_atds_dfi_v2_1.report_function = {}
@@ -2586,7 +2586,7 @@ finra_trace_atds_dfi_v2_1.report_function.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reporting Party Type: Identifies the type of entity that reported the trade
 
 finra_trace_atds_dfi_v2_1.reporting_party_type = {}
@@ -2619,7 +2619,7 @@ finra_trace_atds_dfi_v2_1.reporting_party_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 3: Indicates if there are any special conditions or modifiers applicable to the
 -- trade transaction
 
@@ -2661,7 +2661,7 @@ finra_trace_atds_dfi_v2_1.sale_condition_3.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 4: Describes a second sale condition that is applicable to the trade
 
 finra_trace_atds_dfi_v2_1.sale_condition_4 = {}
@@ -2699,7 +2699,7 @@ finra_trace_atds_dfi_v2_1.sale_condition_4.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: The second of the minute the transaction occurred
 
 finra_trace_atds_dfi_v2_1.second = {}
@@ -2739,7 +2739,7 @@ finra_trace_atds_dfi_v2_1.second.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 finra_trace_atds_dfi_v2_1.sequence = {}
@@ -2767,7 +2767,7 @@ finra_trace_atds_dfi_v2_1.sequence.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session the payload relates to
 
 finra_trace_atds_dfi_v2_1.session = {}
@@ -2795,7 +2795,7 @@ finra_trace_atds_dfi_v2_1.session.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Identifies the side from the reporting party's perspective
 
 finra_trace_atds_dfi_v2_1.side = {}
@@ -2828,7 +2828,7 @@ finra_trace_atds_dfi_v2_1.side.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Price Indicator: Indicates the existence of a special trade condition that impacted the
 -- execution price
 
@@ -2864,7 +2864,7 @@ finra_trace_atds_dfi_v2_1.special_price_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Product Type: Identifies the type of debt security traded
 
 finra_trace_atds_dfi_v2_1.sub_product_type = {}
@@ -2893,7 +2893,7 @@ finra_trace_atds_dfi_v2_1.sub_product_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: The agency bond issue symbol as assigned by Finra for Trace trade reporting purposes
 
 finra_trace_atds_dfi_v2_1.symbol = {}
@@ -2918,7 +2918,7 @@ finra_trace_atds_dfi_v2_1.symbol.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text
 
 finra_trace_atds_dfi_v2_1.text = {}
@@ -2939,7 +2939,7 @@ finra_trace_atds_dfi_v2_1.text.dissect = function(buffer, offset, packet, parent
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Transactions Affiliate Buy: The total number of valid trades reported on the day
 
 finra_trace_atds_dfi_v2_1.total_number_of_transactions_affiliate_buy = {}
@@ -2979,7 +2979,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_affiliate_buy.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Transactions Affiliate Sell: The total number of valid trades reported on the day
 
 finra_trace_atds_dfi_v2_1.total_number_of_transactions_affiliate_sell = {}
@@ -3019,7 +3019,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_affiliate_sell.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Transactions All Securities: The total number of valid trades reported on the day
 
 finra_trace_atds_dfi_v2_1.total_number_of_transactions_all_securities = {}
@@ -3059,7 +3059,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_all_securities.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Transactions Customer Buy: The total number of valid trades reported on the day
 
 finra_trace_atds_dfi_v2_1.total_number_of_transactions_customer_buy = {}
@@ -3099,7 +3099,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_customer_buy.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Transactions Customer Sell: The total number of valid trades reported on the day
 
 finra_trace_atds_dfi_v2_1.total_number_of_transactions_customer_sell = {}
@@ -3139,7 +3139,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_customer_sell.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Transactions Inter Dealer: The total number of valid trades reported on the day
 
 finra_trace_atds_dfi_v2_1.total_number_of_transactions_inter_dealer = {}
@@ -3179,7 +3179,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_inter_dealer.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Securities Traded Affiliate Buy: The total number of issues traded on the day
 
 finra_trace_atds_dfi_v2_1.total_securities_traded_affiliate_buy = {}
@@ -3219,7 +3219,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_affiliate_buy.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Securities Traded Affiliate Sell: The total number of issues traded on the day
 
 finra_trace_atds_dfi_v2_1.total_securities_traded_affiliate_sell = {}
@@ -3259,7 +3259,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_affiliate_sell.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Securities Traded All Securities: The total number of issues traded on the day
 
 finra_trace_atds_dfi_v2_1.total_securities_traded_all_securities = {}
@@ -3299,7 +3299,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_all_securities.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Securities Traded Customer Buy: The total number of issues traded on the day
 
 finra_trace_atds_dfi_v2_1.total_securities_traded_customer_buy = {}
@@ -3339,7 +3339,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_customer_buy.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Securities Traded Customer Sell: The total number of issues traded on the day
 
 finra_trace_atds_dfi_v2_1.total_securities_traded_customer_sell = {}
@@ -3379,7 +3379,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_customer_sell.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Securities Traded Fannie Mae: The total number of issues traded on the day
 
 finra_trace_atds_dfi_v2_1.total_securities_traded_fannie_mae = {}
@@ -3419,7 +3419,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_fannie_mae.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Securities Traded Fhlb: The total number of issues traded on the day
 
 finra_trace_atds_dfi_v2_1.total_securities_traded_fhlb = {}
@@ -3459,7 +3459,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_fhlb.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Securities Traded Freddie Mac: The total number of issues traded on the day
 
 finra_trace_atds_dfi_v2_1.total_securities_traded_freddie_mac = {}
@@ -3499,7 +3499,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_freddie_mac.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Securities Traded Inter Dealer: The total number of issues traded on the day
 
 finra_trace_atds_dfi_v2_1.total_securities_traded_inter_dealer = {}
@@ -3539,7 +3539,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_inter_dealer.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Affiliate Buy: The current day's total traded par value in millions
 
 finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy = {}
@@ -3579,7 +3579,7 @@ finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Affiliate Sell: The current day's total traded par value in millions
 
 finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell = {}
@@ -3619,7 +3619,7 @@ finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume All Securities: The current day's total traded par value in millions
 
 finra_trace_atds_dfi_v2_1.total_volume_all_securities = {}
@@ -3659,7 +3659,7 @@ finra_trace_atds_dfi_v2_1.total_volume_all_securities.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Customer Buy: The current day's total traded par value in millions
 
 finra_trace_atds_dfi_v2_1.total_volume_customer_buy = {}
@@ -3699,7 +3699,7 @@ finra_trace_atds_dfi_v2_1.total_volume_customer_buy.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Customer Sell: The current day's total traded par value in millions
 
 finra_trace_atds_dfi_v2_1.total_volume_customer_sell = {}
@@ -3739,7 +3739,7 @@ finra_trace_atds_dfi_v2_1.total_volume_customer_sell.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Fannie Mae: The current day's total traded par value in millions
 
 finra_trace_atds_dfi_v2_1.total_volume_fannie_mae = {}
@@ -3779,7 +3779,7 @@ finra_trace_atds_dfi_v2_1.total_volume_fannie_mae.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Fhlb: The current day's total traded par value in millions
 
 finra_trace_atds_dfi_v2_1.total_volume_fhlb = {}
@@ -3819,7 +3819,7 @@ finra_trace_atds_dfi_v2_1.total_volume_fhlb.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Freddie Mac: The current day's total traded par value in millions
 
 finra_trace_atds_dfi_v2_1.total_volume_freddie_mac = {}
@@ -3859,7 +3859,7 @@ finra_trace_atds_dfi_v2_1.total_volume_freddie_mac.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Inter Dealer: The current day's total traded par value in millions
 
 finra_trace_atds_dfi_v2_1.total_volume_inter_dealer = {}
@@ -3899,7 +3899,7 @@ finra_trace_atds_dfi_v2_1.total_volume_inter_dealer.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Identifier: An identifier for tracking trades
 
 finra_trace_atds_dfi_v2_1.trade_identifier = {}
@@ -3939,7 +3939,7 @@ finra_trace_atds_dfi_v2_1.trade_identifier.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Type
 
 finra_trace_atds_dfi_v2_1.trade_message_type = {}
@@ -3973,7 +3973,7 @@ finra_trace_atds_dfi_v2_1.trade_message_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unchanged All Securities: The total number of issues where the closing price for the day remains
 -- the same as the prior closing price
 
@@ -4014,7 +4014,7 @@ finra_trace_atds_dfi_v2_1.unchanged_all_securities.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unchanged Fannie Mae: The total number of issues where the closing price for the day remains the
 -- same as the prior closing price
 
@@ -4055,7 +4055,7 @@ finra_trace_atds_dfi_v2_1.unchanged_fannie_mae.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unchanged Fhlb: The total number of issues where the closing price for the day remains the same
 -- as the prior closing price
 
@@ -4096,7 +4096,7 @@ finra_trace_atds_dfi_v2_1.unchanged_fhlb.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unchanged Freddie Mac: The total number of issues where the closing price for the day remains the
 -- same as the prior closing price
 
@@ -4137,7 +4137,7 @@ finra_trace_atds_dfi_v2_1.unchanged_freddie_mac.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- When Issued Indicator: Indicates if the issue is trading on a when issued basis
 
 finra_trace_atds_dfi_v2_1.when_issued_indicator = {}
@@ -4172,7 +4172,7 @@ finra_trace_atds_dfi_v2_1.when_issued_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: The year the transaction occurred
 
 finra_trace_atds_dfi_v2_1.year = {}
@@ -4212,7 +4212,7 @@ finra_trace_atds_dfi_v2_1.year.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield: Indicates the effective rate of return earned on a security
 
 finra_trace_atds_dfi_v2_1.yield = {}
@@ -4259,7 +4259,7 @@ finra_trace_atds_dfi_v2_1.yield.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield Direction: Indicates the yield direction for the subsequent Yield field
 
 finra_trace_atds_dfi_v2_1.yield_direction = {}
@@ -4299,7 +4299,7 @@ end
 -- Dissect Finra Trace Atds Dfi 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime
 
 finra_trace_atds_dfi_v2_1.datetime = {}
@@ -4361,7 +4361,7 @@ finra_trace_atds_dfi_v2_1.datetime.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 finra_trace_atds_dfi_v2_1.message_header = {}
@@ -4411,7 +4411,7 @@ finra_trace_atds_dfi_v2_1.message_header.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmissions Message: Signifies that no further transmissions will be sent for the day
 
 finra_trace_atds_dfi_v2_1.end_of_transmissions_message = {}
@@ -4453,7 +4453,7 @@ finra_trace_atds_dfi_v2_1.end_of_transmissions_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Trade Reporting Message: Signifies the end of the trade reporting session
 
 finra_trace_atds_dfi_v2_1.end_of_trade_reporting_message = {}
@@ -4495,7 +4495,7 @@ finra_trace_atds_dfi_v2_1.end_of_trade_reporting_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Close Message: Signifies the closing of the market session
 
 finra_trace_atds_dfi_v2_1.market_session_close_message = {}
@@ -4537,7 +4537,7 @@ finra_trace_atds_dfi_v2_1.market_session_close_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Open Message: Signifies the opening of the market session
 
 finra_trace_atds_dfi_v2_1.market_session_open_message = {}
@@ -4579,7 +4579,7 @@ finra_trace_atds_dfi_v2_1.market_session_open_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message: Signifies the end of each operational cycle
 
 finra_trace_atds_dfi_v2_1.end_of_day_message = {}
@@ -4621,7 +4621,7 @@ finra_trace_atds_dfi_v2_1.end_of_day_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: Signifies the beginning of each operational cycle
 
 finra_trace_atds_dfi_v2_1.start_of_day_message = {}
@@ -4663,7 +4663,7 @@ finra_trace_atds_dfi_v2_1.start_of_day_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Payload: Branch
 
 finra_trace_atds_dfi_v2_1.control_message_payload = {}
@@ -4688,7 +4688,7 @@ finra_trace_atds_dfi_v2_1.control_message_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: Control Messages Header
 
 finra_trace_atds_dfi_v2_1.control_message = {}
@@ -4743,7 +4743,7 @@ finra_trace_atds_dfi_v2_1.control_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Sentiment Information
 
 finra_trace_atds_dfi_v2_1.market_sentiment_information = {}
@@ -4853,7 +4853,7 @@ finra_trace_atds_dfi_v2_1.market_sentiment_information.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Sentiment Freddie Mac Message: End of day market sentiment aggregate data for Freddie Mac
 -- issues
 
@@ -4900,7 +4900,7 @@ finra_trace_atds_dfi_v2_1.market_sentiment_freddie_mac_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Sentiment Fhlb Message: End of day market sentiment aggregate data for Federal Home Loan
 -- Bank issues
 
@@ -4947,7 +4947,7 @@ finra_trace_atds_dfi_v2_1.market_sentiment_fhlb_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Sentiment Fannie Mae Message: End of day market sentiment aggregate data for Fannie Mae
 -- issues
 
@@ -4994,7 +4994,7 @@ finra_trace_atds_dfi_v2_1.market_sentiment_fannie_mae_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Sentiment All Securities Message: End of day market sentiment aggregate data for all
 -- securities
 
@@ -5041,7 +5041,7 @@ finra_trace_atds_dfi_v2_1.market_sentiment_all_securities_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Breadth Information
 
 finra_trace_atds_dfi_v2_1.market_breadth_information = {}
@@ -5191,7 +5191,7 @@ finra_trace_atds_dfi_v2_1.market_breadth_information.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Breadth Message: End of day market breadth aggregate data for Trace eligible publicly
 -- traded securities
 
@@ -5238,7 +5238,7 @@ finra_trace_atds_dfi_v2_1.market_breadth_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Administrative Message: Free-form text message format to relay general administrative
 -- information
 
@@ -5299,7 +5299,7 @@ finra_trace_atds_dfi_v2_1.general_administrative_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Datetime
 
 finra_trace_atds_dfi_v2_1.action_datetime = {}
@@ -5361,7 +5361,7 @@ finra_trace_atds_dfi_v2_1.action_datetime.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Label
 
 finra_trace_atds_dfi_v2_1.label = {}
@@ -5415,7 +5415,7 @@ finra_trace_atds_dfi_v2_1.label.dissect = function(buffer, offset, packet, paren
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Message: Disseminated when a trading halt is instituted or removed for an agency
 -- debt security
 
@@ -5478,7 +5478,7 @@ finra_trace_atds_dfi_v2_1.trading_halt_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Trade Summary Message: Price summary message disseminated for each agency debt security
 -- that traded during the day during the normal trading hours
 
@@ -5565,7 +5565,7 @@ finra_trace_atds_dfi_v2_1.daily_trade_summary_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Payload: Branch
 
 finra_trace_atds_dfi_v2_1.administrative_message_payload = {}
@@ -5592,7 +5592,7 @@ finra_trace_atds_dfi_v2_1.administrative_message_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message: Administrative Messages Header
 
 finra_trace_atds_dfi_v2_1.administrative_message = {}
@@ -5647,7 +5647,7 @@ finra_trace_atds_dfi_v2_1.administrative_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Summary Information
 
 finra_trace_atds_dfi_v2_1.trade_summary_information = {}
@@ -5725,7 +5725,7 @@ finra_trace_atds_dfi_v2_1.trade_summary_information.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date
 
 finra_trace_atds_dfi_v2_1.settlement_date = {}
@@ -5775,7 +5775,7 @@ finra_trace_atds_dfi_v2_1.settlement_date.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Datetime
 
 finra_trace_atds_dfi_v2_1.execution_datetime = {}
@@ -5837,7 +5837,7 @@ finra_trace_atds_dfi_v2_1.execution_datetime.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Trade Information
 
 finra_trace_atds_dfi_v2_1.correction_trade_information = {}
@@ -5947,7 +5947,7 @@ finra_trace_atds_dfi_v2_1.correction_trade_information.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Information
 
 finra_trace_atds_dfi_v2_1.original_trade_information = {}
@@ -6057,7 +6057,7 @@ finra_trace_atds_dfi_v2_1.original_trade_information.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Dissemination Date
 
 finra_trace_atds_dfi_v2_1.original_dissemination_date = {}
@@ -6107,7 +6107,7 @@ finra_trace_atds_dfi_v2_1.original_dissemination_date.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: Used to transmit trade correction data from a transaction that was
 -- entered either earlier in the day or within the past 19 business days
 
@@ -6178,7 +6178,7 @@ finra_trace_atds_dfi_v2_1.trade_correction_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: Used to notify subscribers that a trade report entered during the current
 -- business day, or up to the past 19 business days, has been cancelled
 
@@ -6245,7 +6245,7 @@ finra_trace_atds_dfi_v2_1.trade_cancel_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Information
 
 finra_trace_atds_dfi_v2_1.trade_information = {}
@@ -6355,7 +6355,7 @@ finra_trace_atds_dfi_v2_1.trade_information.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: Used to transmit agency debt trade transaction information to subscribers
 
 finra_trace_atds_dfi_v2_1.trade_report_message = {}
@@ -6413,7 +6413,7 @@ finra_trace_atds_dfi_v2_1.trade_report_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Payload: Branch
 
 finra_trace_atds_dfi_v2_1.trade_message_payload = {}
@@ -6435,7 +6435,7 @@ finra_trace_atds_dfi_v2_1.trade_message_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Trade Messages Header
 
 finra_trace_atds_dfi_v2_1.trade_message = {}
@@ -6490,7 +6490,7 @@ finra_trace_atds_dfi_v2_1.trade_message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 finra_trace_atds_dfi_v2_1.payload = {}
@@ -6512,7 +6512,7 @@ finra_trace_atds_dfi_v2_1.payload.dissect = function(buffer, offset, packet, par
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mold Udp64: Mold Udp64 Dfi Message Header
 
 finra_trace_atds_dfi_v2_1.mold_udp64 = {}
@@ -6558,7 +6558,7 @@ finra_trace_atds_dfi_v2_1.mold_udp64.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 finra_trace_atds_dfi_v2_1.message = {}
@@ -6624,7 +6624,7 @@ finra_trace_atds_dfi_v2_1.message.dissect = function(buffer, offset, packet, par
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 finra_trace_atds_dfi_v2_1.packet_header = {}
@@ -6674,7 +6674,7 @@ finra_trace_atds_dfi_v2_1.packet_header.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Mold Udp64 Dfi Packet
 
 finra_trace_atds_dfi_v2_1.packet = {}

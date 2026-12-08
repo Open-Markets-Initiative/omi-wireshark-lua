@@ -158,7 +158,7 @@ end
 -- Moex Asts InstrumentDefinitions Simba 1.13 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Swap Px
 
 moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px = {}
@@ -202,7 +202,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 moex_asts_instrumentdefinitions_simba_v1_13.block_length = {}
@@ -230,7 +230,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.block_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board
 
 moex_asts_instrumentdefinitions_simba_v1_13.board = {}
@@ -265,7 +265,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.board.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency
 
 moex_asts_instrumentdefinitions_simba_v1_13.currency = {}
@@ -300,7 +300,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.currency.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day
 
 moex_asts_instrumentdefinitions_simba_v1_13.day = {}
@@ -333,7 +333,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.day.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoded Security Desc Data
 
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_data = {}
@@ -354,7 +354,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_data.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoded Security Desc Length
 
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length = {}
@@ -382,7 +382,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoded Short Security Desc Data
 
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_data = {}
@@ -403,7 +403,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_data.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoded Short Security Desc Length
 
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length = {}
@@ -431,7 +431,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Face Value
 
 moex_asts_instrumentdefinitions_simba_v1_13.face_value = {}
@@ -475,7 +475,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.face_value.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Px
 
 moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px = {}
@@ -519,7 +519,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Divider
 
 moex_asts_instrumentdefinitions_simba_v1_13.lot_divider = {}
@@ -547,7 +547,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Px
 
 moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px = {}
@@ -591,7 +591,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id
 
 moex_asts_instrumentdefinitions_simba_v1_13.market_segment_id = {}
@@ -629,7 +629,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.market_segment_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment
 
 moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment = {}
@@ -673,7 +673,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month
 
 moex_asts_instrumentdefinitions_simba_v1_13.month = {}
@@ -706,7 +706,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.month.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num = {}
@@ -734,7 +734,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size
 
 moex_asts_instrumentdefinitions_simba_v1_13.msg_size = {}
@@ -762,7 +762,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Precision
 
 moex_asts_instrumentdefinitions_simba_v1_13.price_precision = {}
@@ -790,7 +790,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.price_precision.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot
 
 moex_asts_instrumentdefinitions_simba_v1_13.round_lot = {}
@@ -818,7 +818,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.round_lot.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Message schema identifier
 
 moex_asts_instrumentdefinitions_simba_v1_13.schema_id = {}
@@ -850,7 +850,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.schema_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Status
 
 moex_asts_instrumentdefinitions_simba_v1_13.sec_status = {}
@@ -888,7 +888,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.sec_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc Data
 
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc_data = {}
@@ -909,7 +909,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_desc_data.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc Length
 
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length = {}
@@ -937,7 +937,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 moex_asts_instrumentdefinitions_simba_v1_13.security_type = {}
@@ -972,7 +972,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 moex_asts_instrumentdefinitions_simba_v1_13.sending_time = {}
@@ -1007,7 +1007,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.sending_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Currency
 
 moex_asts_instrumentdefinitions_simba_v1_13.settl_currency = {}
@@ -1042,7 +1042,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_currency.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Type
 
 moex_asts_instrumentdefinitions_simba_v1_13.settl_type = {}
@@ -1077,7 +1077,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 moex_asts_instrumentdefinitions_simba_v1_13.symbol = {}
@@ -1112,7 +1112,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Message template identifier
 
 moex_asts_instrumentdefinitions_simba_v1_13.template_id = {}
@@ -1158,7 +1158,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.template_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Reports
 
 moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports = {}
@@ -1186,7 +1186,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 moex_asts_instrumentdefinitions_simba_v1_13.trading_session_id = {}
@@ -1270,7 +1270,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.trading_session_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id
 
 moex_asts_instrumentdefinitions_simba_v1_13.trading_session_sub_id = {}
@@ -1354,7 +1354,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.trading_session_sub_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Message schema version
 
 moex_asts_instrumentdefinitions_simba_v1_13.version = {}
@@ -1386,7 +1386,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.version.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year
 
 moex_asts_instrumentdefinitions_simba_v1_13.year = {}
@@ -1424,7 +1424,7 @@ end
 -- Dissect Moex Asts InstrumentDefinitions Simba 1.13
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoded Short Security Desc: EncodedShortSecurityDesc data struct
 
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc = {}
@@ -1497,7 +1497,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc: SecurityDesc data struct
 
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc = {}
@@ -1570,7 +1570,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_desc.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoded Security Desc: EncodedSecurityDesc data struct
 
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc = {}
@@ -1643,7 +1643,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Date 2: SecurityDefinitionMessage
 
 moex_asts_instrumentdefinitions_simba_v1_13.settl_date_2 = {}
@@ -1693,7 +1693,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_date_2.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Date 1: SecurityDefinitionMessage
 
 moex_asts_instrumentdefinitions_simba_v1_13.settl_date_1 = {}
@@ -1743,7 +1743,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_date_1.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message
 
 moex_asts_instrumentdefinitions_simba_v1_13.security_definition_message = {}
@@ -1905,7 +1905,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_definition_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 moex_asts_instrumentdefinitions_simba_v1_13.heartbeat_message = {}
@@ -1924,7 +1924,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.heartbeat_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 moex_asts_instrumentdefinitions_simba_v1_13.payload = {}
@@ -1945,7 +1945,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Root block length, message template id, message schema id and schema version
 
 moex_asts_instrumentdefinitions_simba_v1_13.sbe_header = {}
@@ -1999,7 +1999,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.sbe_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Moex Asts Simba Market Data Message
 
 moex_asts_instrumentdefinitions_simba_v1_13.message = {}
@@ -2057,7 +2057,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Flags: MsgFlagsSet bit set
 
 moex_asts_instrumentdefinitions_simba_v1_13.msg_flags = {}
@@ -2126,7 +2126,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: MarketDataDummyMessage
 
 moex_asts_instrumentdefinitions_simba_v1_13.market_data_packet_header = {}
@@ -2180,7 +2180,7 @@ moex_asts_instrumentdefinitions_simba_v1_13.market_data_packet_header.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Moex Asts Simba Snapshot Packet
 
 moex_asts_instrumentdefinitions_simba_v1_13.udp_packet = {}

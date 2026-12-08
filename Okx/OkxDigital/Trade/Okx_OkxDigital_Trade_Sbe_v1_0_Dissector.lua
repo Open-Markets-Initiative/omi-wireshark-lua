@@ -172,7 +172,7 @@ local tree = {
 -- Okx OkxDigital Trade Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 okx_okxdigital_trade_sbe_v1_0.block_length = {}
@@ -200,7 +200,7 @@ okx_okxdigital_trade_sbe_v1_0.block_length.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id
 
 okx_okxdigital_trade_sbe_v1_0.cl_ord_id = {}
@@ -233,7 +233,7 @@ okx_okxdigital_trade_sbe_v1_0.cl_ord_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Code
 
 okx_okxdigital_trade_sbe_v1_0.code = {}
@@ -261,7 +261,7 @@ okx_okxdigital_trade_sbe_v1_0.code.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Code Optional: code
 
 okx_okxdigital_trade_sbe_v1_0.code_optional = {}
@@ -294,7 +294,7 @@ okx_okxdigital_trade_sbe_v1_0.code_optional.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exp Time
 
 okx_okxdigital_trade_sbe_v1_0.exp_time = {}
@@ -329,7 +329,7 @@ okx_okxdigital_trade_sbe_v1_0.exp_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id
 
 okx_okxdigital_trade_sbe_v1_0.id = {}
@@ -357,7 +357,7 @@ okx_okxdigital_trade_sbe_v1_0.id.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- In Time
 
 okx_okxdigital_trade_sbe_v1_0.in_time = {}
@@ -385,7 +385,7 @@ okx_okxdigital_trade_sbe_v1_0.in_time.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Id Code
 
 okx_okxdigital_trade_sbe_v1_0.inst_id_code = {}
@@ -413,7 +413,7 @@ okx_okxdigital_trade_sbe_v1_0.inst_id_code.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Px Exponent
 
 okx_okxdigital_trade_sbe_v1_0.new_px_exponent = {}
@@ -446,7 +446,7 @@ okx_okxdigital_trade_sbe_v1_0.new_px_exponent.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Px Mantissa
 
 okx_okxdigital_trade_sbe_v1_0.new_px_mantissa = {}
@@ -479,7 +479,7 @@ okx_okxdigital_trade_sbe_v1_0.new_px_mantissa.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Sz Exponent
 
 okx_okxdigital_trade_sbe_v1_0.new_sz_exponent = {}
@@ -512,7 +512,7 @@ okx_okxdigital_trade_sbe_v1_0.new_sz_exponent.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Sz Mantissa
 
 okx_okxdigital_trade_sbe_v1_0.new_sz_mantissa = {}
@@ -545,7 +545,7 @@ okx_okxdigital_trade_sbe_v1_0.new_sz_mantissa.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 okx_okxdigital_trade_sbe_v1_0.num_in_group = {}
@@ -573,7 +573,7 @@ okx_okxdigital_trade_sbe_v1_0.num_in_group.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Id
 
 okx_okxdigital_trade_sbe_v1_0.ord_id = {}
@@ -606,7 +606,7 @@ okx_okxdigital_trade_sbe_v1_0.ord_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 okx_okxdigital_trade_sbe_v1_0.ord_type = {}
@@ -642,7 +642,7 @@ okx_okxdigital_trade_sbe_v1_0.ord_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Out Time
 
 okx_okxdigital_trade_sbe_v1_0.out_time = {}
@@ -670,7 +670,7 @@ okx_okxdigital_trade_sbe_v1_0.out_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Px Exponent
 
 okx_okxdigital_trade_sbe_v1_0.px_exponent = {}
@@ -698,7 +698,7 @@ okx_okxdigital_trade_sbe_v1_0.px_exponent.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Px Mantissa
 
 okx_okxdigital_trade_sbe_v1_0.px_mantissa = {}
@@ -726,7 +726,7 @@ okx_okxdigital_trade_sbe_v1_0.px_mantissa.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Req Id
 
 okx_okxdigital_trade_sbe_v1_0.req_id = {}
@@ -759,7 +759,7 @@ okx_okxdigital_trade_sbe_v1_0.req_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpi Taker Access
 
 okx_okxdigital_trade_sbe_v1_0.rpi_taker_access = {}
@@ -797,7 +797,7 @@ okx_okxdigital_trade_sbe_v1_0.rpi_taker_access.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- S Code: Order-level status code.
 
 okx_okxdigital_trade_sbe_v1_0.s_code = {}
@@ -825,7 +825,7 @@ okx_okxdigital_trade_sbe_v1_0.s_code.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema the message belongs to
 
 okx_okxdigital_trade_sbe_v1_0.schema_id = {}
@@ -857,7 +857,7 @@ okx_okxdigital_trade_sbe_v1_0.schema_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 okx_okxdigital_trade_sbe_v1_0.side = {}
@@ -890,7 +890,7 @@ okx_okxdigital_trade_sbe_v1_0.side.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Code
 
 okx_okxdigital_trade_sbe_v1_0.sub_code = {}
@@ -923,7 +923,7 @@ okx_okxdigital_trade_sbe_v1_0.sub_code.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sz Exponent
 
 okx_okxdigital_trade_sbe_v1_0.sz_exponent = {}
@@ -951,7 +951,7 @@ okx_okxdigital_trade_sbe_v1_0.sz_exponent.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sz Mantissa
 
 okx_okxdigital_trade_sbe_v1_0.sz_mantissa = {}
@@ -979,7 +979,7 @@ okx_okxdigital_trade_sbe_v1_0.sz_mantissa.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tag
 
 okx_okxdigital_trade_sbe_v1_0.tag = {}
@@ -1012,7 +1012,7 @@ okx_okxdigital_trade_sbe_v1_0.tag.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Td Mode
 
 okx_okxdigital_trade_sbe_v1_0.td_mode = {}
@@ -1045,7 +1045,7 @@ okx_okxdigital_trade_sbe_v1_0.td_mode.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template id of the message
 
 okx_okxdigital_trade_sbe_v1_0.template_id = {}
@@ -1088,7 +1088,7 @@ okx_okxdigital_trade_sbe_v1_0.template_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts: Amendment time in epoch microseconds.
 
 okx_okxdigital_trade_sbe_v1_0.ts = {}
@@ -1116,7 +1116,7 @@ okx_okxdigital_trade_sbe_v1_0.ts.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts Optional: ts
 
 okx_okxdigital_trade_sbe_v1_0.ts_optional = {}
@@ -1151,7 +1151,7 @@ okx_okxdigital_trade_sbe_v1_0.ts_optional.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 okx_okxdigital_trade_sbe_v1_0.version = {}
@@ -1188,7 +1188,7 @@ end
 -- Dissect Okx OkxDigital Trade Sbe 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orders Response Message Data Group: data
 
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group = {}
@@ -1256,7 +1256,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_group.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding
 
 okx_okxdigital_trade_sbe_v1_0.group_size_encoding = {}
@@ -1302,7 +1302,7 @@ okx_okxdigital_trade_sbe_v1_0.group_size_encoding.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orders Response Message Data Groups: data Block
 
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups = {}
@@ -1361,7 +1361,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message_data_groups.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orders Response Message
 
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message = {}
@@ -1418,7 +1418,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_response_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orders Message Orders Group: orders
 
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group = {}
@@ -1474,7 +1474,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_group.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orders Message Orders Groups: orders Block
 
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups = {}
@@ -1533,7 +1533,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message_orders_groups.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orders Message
 
 okx_okxdigital_trade_sbe_v1_0.cancel_orders_message = {}
@@ -1585,7 +1585,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_orders_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Response Message
 
 okx_okxdigital_trade_sbe_v1_0.cancel_order_response_message = {}
@@ -1651,7 +1651,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_order_response_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message
 
 okx_okxdigital_trade_sbe_v1_0.cancel_order_message = {}
@@ -1705,7 +1705,7 @@ okx_okxdigital_trade_sbe_v1_0.cancel_order_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Orders Response Message Data Group: data
 
 okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group = {}
@@ -1781,7 +1781,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Orders Response Message Data Groups: data Block
 
 okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups = {}
@@ -1840,7 +1840,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message_data_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Orders Response Message
 
 okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message = {}
@@ -1897,7 +1897,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_response_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Orders Message Orders Group: orders
 
 okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group = {}
@@ -1977,7 +1977,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_group.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Orders Message Orders Groups: orders Block
 
 okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups = {}
@@ -2036,7 +2036,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message_orders_groups.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Orders Message
 
 okx_okxdigital_trade_sbe_v1_0.amend_orders_message = {}
@@ -2093,7 +2093,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_orders_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Order Response Message
 
 okx_okxdigital_trade_sbe_v1_0.amend_order_response_message = {}
@@ -2167,7 +2167,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_order_response_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Order Message
 
 okx_okxdigital_trade_sbe_v1_0.amend_order_message = {}
@@ -2249,7 +2249,7 @@ okx_okxdigital_trade_sbe_v1_0.amend_order_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Place Orders Response Message Data Group: data
 
 okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group = {}
@@ -2329,7 +2329,7 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Place Orders Response Message Data Groups: data Block
 
 okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups = {}
@@ -2388,7 +2388,7 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message_data_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Place Orders Response Message
 
 okx_okxdigital_trade_sbe_v1_0.place_orders_response_message = {}
@@ -2445,7 +2445,7 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_response_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Place Orders Message Orders Group: orders
 
 okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group = {}
@@ -2533,7 +2533,7 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_group.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Place Orders Message Orders Groups: orders Block
 
 okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups = {}
@@ -2592,7 +2592,7 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message_orders_groups.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Place Orders Message
 
 okx_okxdigital_trade_sbe_v1_0.place_orders_message = {}
@@ -2649,7 +2649,7 @@ okx_okxdigital_trade_sbe_v1_0.place_orders_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Place Order Response Message
 
 okx_okxdigital_trade_sbe_v1_0.place_order_response_message = {}
@@ -2727,7 +2727,7 @@ okx_okxdigital_trade_sbe_v1_0.place_order_response_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Place Order Message
 
 okx_okxdigital_trade_sbe_v1_0.place_order_message = {}
@@ -2817,7 +2817,7 @@ okx_okxdigital_trade_sbe_v1_0.place_order_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 okx_okxdigital_trade_sbe_v1_0.payload = {}
@@ -2848,7 +2848,7 @@ okx_okxdigital_trade_sbe_v1_0.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Okx Sbe message header — block length, template id, schema id and version of the
 -- message root
 
@@ -2903,7 +2903,7 @@ okx_okxdigital_trade_sbe_v1_0.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message: Okx Sbe message
 
 okx_okxdigital_trade_sbe_v1_0.sbe_message = {}
@@ -2961,7 +2961,7 @@ okx_okxdigital_trade_sbe_v1_0.sbe_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Okx WebSocket binary frame payload: one Sbe message
 
 okx_okxdigital_trade_sbe_v1_0.frame = {}

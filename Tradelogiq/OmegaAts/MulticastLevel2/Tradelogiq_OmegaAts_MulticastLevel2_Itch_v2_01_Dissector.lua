@@ -216,7 +216,7 @@ end
 -- Tradelogiq OmegaAts MulticastLevel2 Itch 2.01 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Size: Indicates a board lot size
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.board_lot_size = {}
@@ -244,7 +244,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.board_lot_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker Id: Buy broker number or '1' for anonymous
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.buy_broker_id = {}
@@ -272,7 +272,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.buy_broker_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of order
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.buy_sell_indicator = {}
@@ -305,7 +305,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.buy_sell_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bypass: Whether the cross bypassed the order book
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.bypass = {}
@@ -338,7 +338,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.bypass.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Shares: The number of shares to be removed from the display size of the order as the
 -- result of a cancellation
 
@@ -367,7 +367,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.cancelled_shares.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker Id: Broker number for contra side or '1' for anonymous
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.contra_broker_id = {}
@@ -395,7 +395,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.contra_broker_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: Price associated with the trade correction reported
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.corrected_trade_price = {}
@@ -429,7 +429,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.corrected_trade_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Size: Number of shares with the trade correction
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.corrected_trade_size = {}
@@ -457,7 +457,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.corrected_trade_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The kind of cross being reported
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.cross_type = {}
@@ -492,7 +492,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.cross_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Indicates currency for the symbol
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.currency = {}
@@ -522,7 +522,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.currency.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Description of Security
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.description = {}
@@ -547,7 +547,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.description.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Indicator: Dividend frequency of the security
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.dividend_indicator = {}
@@ -582,7 +582,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.dividend_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes below
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.event_code = {}
@@ -621,7 +621,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.event_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Broker Id: Firm number or '1' for anonymous orders
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.exec_broker_id = {}
@@ -649,7 +649,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.exec_broker_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: The number of shares executed
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.executed_shares = {}
@@ -677,7 +677,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.executed_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The display price of this execution if different from the original.
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.execution_price = {}
@@ -711,7 +711,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.execution_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Date of expiry in the format YYYYMMDD
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.expiry_date = {}
@@ -740,7 +740,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.expiry_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frequency: Dividend frequency of the security
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.frequency = {}
@@ -775,7 +775,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.frequency.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Internal instrument identifier for Omega ATS and Lynx ATS
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.instrument_id = {}
@@ -803,7 +803,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.instrument_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker: Used to denote specialty markers
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.marker = {}
@@ -831,7 +831,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.marker.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: Indicates the listing market of security
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.market = {}
@@ -868,7 +868,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.market.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Day unique Match Number for this execution.
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.match_number = {}
@@ -896,7 +896,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.match_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The count of messages contained in this packet
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.message_count = {}
@@ -924,7 +924,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.message_count.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: The length in bytes of the message contained in this message block
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.message_length = {}
@@ -952,7 +952,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.message_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.message_type = {}
@@ -997,7 +997,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Midpoint Book Trade: Yes represents Midpoint Book trade on Lynx ATS
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.midpoint_book_trade = {}
@@ -1030,7 +1030,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.midpoint_book_trade.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Reference Number: The order reference number for this order at time of replacement
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.new_order_reference_number = {}
@@ -1058,7 +1058,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.new_order_reference_number.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: Unique reference number assigned to the new order.
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.order_reference_number = {}
@@ -1086,7 +1086,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.order_reference_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number: The original reference number of the order being replaced
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.original_order_reference_number = {}
@@ -1114,7 +1114,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.original_order_reference_number.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Id: Original internal number of the given trade transaction
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.original_trade_id = {}
@@ -1142,7 +1142,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.original_trade_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: Original price associated with the trade transaction
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.original_trade_price = {}
@@ -1176,7 +1176,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.original_trade_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Size: Trade Size reported on the original trade transaction
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.original_trade_size = {}
@@ -1204,7 +1204,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.original_trade_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order.
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.price = {}
@@ -1238,7 +1238,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason the security is halted. Note: Field may be blank
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.reason = {}
@@ -1268,7 +1268,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Sequence Number: First requested sequence number
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.request_sequence_number = {}
@@ -1296,7 +1296,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.request_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Session: Indicates the session to which this belongs
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.request_session = {}
@@ -1321,7 +1321,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.request_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Message Count: The number of messages requested for retransmission
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.requested_message_count = {}
@@ -1349,7 +1349,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.requested_message_count.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.reserved_1 = {}
@@ -1377,7 +1377,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.reserved_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.reserved_2 = {}
@@ -1405,7 +1405,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.reserved_2.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.reserved_3 = {}
@@ -1433,7 +1433,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.reserved_3.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 9: Reserved for future use
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.reserved_9 = {}
@@ -1461,7 +1461,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.reserved_9.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Instrument class of the security
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.security_type = {}
@@ -1497,7 +1497,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.security_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker Id: Sell broker number or '1' for anonymous
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.sell_broker_id = {}
@@ -1525,7 +1525,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.sell_broker_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message in the packet
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.sequence_number = {}
@@ -1553,7 +1553,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Indicates the session to which the packet belongs
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.session = {}
@@ -1578,7 +1578,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.session.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement terms of the cross
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.settlement_type = {}
@@ -1613,7 +1613,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.settlement_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Total number of shares associated with the order being added to the book
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.shares = {}
@@ -1641,7 +1641,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.shares.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shortable: Indicates the short status of a security
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.shortable = {}
@@ -1675,7 +1675,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.shortable.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of execution. Note: side will always be 'B'
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.side = {}
@@ -1708,7 +1708,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol on Omega ATS and Lynx ATS
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.stock = {}
@@ -1733,7 +1733,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.stock.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.timestamp = {}
@@ -1785,7 +1785,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: The current trading state for the issue
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.trading_state = {}
@@ -1823,7 +1823,7 @@ end
 -- Dissect Tradelogiq OmegaAts MulticastLevel2 Itch 2.01
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Packet: Sent to a Re-request server to request the retransmission of a particular message
 -- or group of messages
 
@@ -1850,7 +1850,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.request_packet.dissect = function
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Amend Message: The Trade Amend/Correction message is sent whenever an execution on Omega
 -- ATS or Lynx ATS is amended.
 
@@ -1925,7 +1925,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.trade_amend_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message: The Trade Bust message is sent whenever an execution on Omega ATS or Lynx ATS
 -- is cancelled.
 
@@ -1984,7 +1984,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.trade_bust_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Trade Message: Cross trades are only accepted on Omega ATS.
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.cross_trade_message = {}
@@ -2070,7 +2070,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.cross_trade_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: The Trade Message is designed to provide execution details for normal match events
 -- involving non-displayed order types.
 
@@ -2145,7 +2145,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of a partial cancellation.
 
@@ -2208,7 +2208,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.order_cancel_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: This message is sent whenever an order on the book has been cancelled and
 -- replaced.
 
@@ -2279,7 +2279,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.order_replace_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: This message is sent whenever an order on the book is being cancelled.
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.order_delete_message = {}
@@ -2337,7 +2337,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.order_delete_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: This message is sent whenever an order on the book is executed
 -- at a display price different from the original.
 
@@ -2416,7 +2416,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.order_executed_with_price_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever an order on the book is executed in whole
 -- or in part.
 
@@ -2491,7 +2491,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.order_executed_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An Add Order Message indicates that a new order has been accepted by Omega ATS
 -- or Lynx ATS and was added to the visible order book.
 
@@ -2566,7 +2566,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.add_order_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Tradelogiq uses this administrative message to indicate the current
 -- trading status of a security.
 
@@ -2621,7 +2621,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.stock_trading_action_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Stock Directory Message: Extended Stock Directory messages carry the additional
 -- reference data of bonds, debentures, rights, notes and warrants.
 
@@ -2720,7 +2720,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.extended_stock_directory_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Tradelogiq disseminates stock
 -- directory messages for all supported securities.
 
@@ -2799,7 +2799,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.stock_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2854,7 +2854,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.system_event_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.payload = {}
@@ -2887,7 +2887,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Tradelogiq Qtp Message Block Header
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.message_header = {}
@@ -2933,7 +2933,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.message_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Tradelogiq Qtp Message Block
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.message = {}
@@ -3003,7 +3003,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Sent periodically so receivers can sense packet loss during times of low traffic,
 -- carrying the next expected sequence number
 
@@ -3023,7 +3023,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.messages = {}
@@ -3054,7 +3054,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.messages.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Tradelogiq Qtp Downstream Packet Header
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.packet_header = {}
@@ -3107,7 +3107,7 @@ tradelogiq_omegaats_multicastlevel2_itch_v2_01.packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Tradelogiq Qtp Downstream Packet
 
 tradelogiq_omegaats_multicastlevel2_itch_v2_01.packet = {}

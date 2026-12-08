@@ -240,7 +240,7 @@ end
 -- Sgx TitanDt DepthOfBook Itch 1.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Ask Quantity At Equilibrium Price: Quantity at equilibrium price on the ask side
 
 sgx_titandt_depthofbook_itch_v1_4.available_ask_quantity_at_equilibrium_price = {}
@@ -268,7 +268,7 @@ sgx_titandt_depthofbook_itch_v1_4.available_ask_quantity_at_equilibrium_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Bid Quantity At Equilibrium Price: Quantity at equilibrium price on the bid side
 
 sgx_titandt_depthofbook_itch_v1_4.available_bid_quantity_at_equilibrium_price = {}
@@ -296,7 +296,7 @@ sgx_titandt_depthofbook_itch_v1_4.available_bid_quantity_at_equilibrium_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Price
 
 sgx_titandt_depthofbook_itch_v1_4.best_ask_price = {}
@@ -329,7 +329,7 @@ sgx_titandt_depthofbook_itch_v1_4.best_ask_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Quantity
 
 sgx_titandt_depthofbook_itch_v1_4.best_ask_quantity = {}
@@ -357,7 +357,7 @@ sgx_titandt_depthofbook_itch_v1_4.best_ask_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price
 
 sgx_titandt_depthofbook_itch_v1_4.best_bid_price = {}
@@ -390,7 +390,7 @@ sgx_titandt_depthofbook_itch_v1_4.best_bid_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Quantity
 
 sgx_titandt_depthofbook_itch_v1_4.best_bid_quantity = {}
@@ -418,7 +418,7 @@ sgx_titandt_depthofbook_itch_v1_4.best_bid_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Group Id: Groups Combination Order Book executions with constituent trades
 
 sgx_titandt_depthofbook_itch_v1_4.combo_group_id = {}
@@ -446,7 +446,7 @@ sgx_titandt_depthofbook_itch_v1_4.combo_group_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price
 
 sgx_titandt_depthofbook_itch_v1_4.equilibrium_price = {}
@@ -479,7 +479,7 @@ sgx_titandt_depthofbook_itch_v1_4.equilibrium_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System event code
 
 sgx_titandt_depthofbook_itch_v1_4.event_code = {}
@@ -512,7 +512,7 @@ sgx_titandt_depthofbook_itch_v1_4.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The quantity being executed
 
 sgx_titandt_depthofbook_itch_v1_4.executed_quantity = {}
@@ -540,7 +540,7 @@ sgx_titandt_depthofbook_itch_v1_4.executed_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Financial product of the Order Book
 
 sgx_titandt_depthofbook_itch_v1_4.financial_product = {}
@@ -586,7 +586,7 @@ sgx_titandt_depthofbook_itch_v1_4.financial_product.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Ratio: Leg ratio
 
 sgx_titandt_depthofbook_itch_v1_4.leg_1_ratio = {}
@@ -614,7 +614,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_1_ratio.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Side: Leg side
 
 sgx_titandt_depthofbook_itch_v1_4.leg_1_side = {}
@@ -647,7 +647,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_1_side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Symbol: Leg Symbol
 
 sgx_titandt_depthofbook_itch_v1_4.leg_1_symbol = {}
@@ -672,7 +672,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_1_symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Ratio: Leg ratio
 
 sgx_titandt_depthofbook_itch_v1_4.leg_2_ratio = {}
@@ -700,7 +700,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_2_ratio.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Side: Leg side
 
 sgx_titandt_depthofbook_itch_v1_4.leg_2_side = {}
@@ -733,7 +733,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_2_side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Symbol: Leg Symbol
 
 sgx_titandt_depthofbook_itch_v1_4.leg_2_symbol = {}
@@ -758,7 +758,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_2_symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Ratio: Leg ratio
 
 sgx_titandt_depthofbook_itch_v1_4.leg_3_ratio = {}
@@ -786,7 +786,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_3_ratio.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Side: Leg side
 
 sgx_titandt_depthofbook_itch_v1_4.leg_3_side = {}
@@ -819,7 +819,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_3_side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Symbol: Leg Symbol
 
 sgx_titandt_depthofbook_itch_v1_4.leg_3_symbol = {}
@@ -844,7 +844,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_3_symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Ratio: Leg ratio
 
 sgx_titandt_depthofbook_itch_v1_4.leg_4_ratio = {}
@@ -872,7 +872,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_4_ratio.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Side: Leg side
 
 sgx_titandt_depthofbook_itch_v1_4.leg_4_side = {}
@@ -905,7 +905,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_4_side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Symbol: Leg Symbol
 
 sgx_titandt_depthofbook_itch_v1_4.leg_4_symbol = {}
@@ -930,7 +930,7 @@ sgx_titandt_depthofbook_itch_v1_4.leg_4_symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human readable long name of Instrument series
 
 sgx_titandt_depthofbook_itch_v1_4.long_name = {}
@@ -955,7 +955,7 @@ sgx_titandt_depthofbook_itch_v1_4.long_name.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type
 
 sgx_titandt_depthofbook_itch_v1_4.lot_type = {}
@@ -987,7 +987,7 @@ sgx_titandt_depthofbook_itch_v1_4.lot_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Assigned by the system to each match executed
 
 sgx_titandt_depthofbook_itch_v1_4.match_id = {}
@@ -1015,7 +1015,7 @@ sgx_titandt_depthofbook_itch_v1_4.match_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 sgx_titandt_depthofbook_itch_v1_4.message_count = {}
@@ -1043,7 +1043,7 @@ sgx_titandt_depthofbook_itch_v1_4.message_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 sgx_titandt_depthofbook_itch_v1_4.message_length = {}
@@ -1071,7 +1071,7 @@ sgx_titandt_depthofbook_itch_v1_4.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 sgx_titandt_depthofbook_itch_v1_4.message_type = {}
@@ -1115,7 +1115,7 @@ sgx_titandt_depthofbook_itch_v1_4.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp
 
 sgx_titandt_depthofbook_itch_v1_4.nanoseconds = {}
@@ -1143,7 +1143,7 @@ sgx_titandt_depthofbook_itch_v1_4.nanoseconds.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Book Position: New Rank within Order Book
 
 sgx_titandt_depthofbook_itch_v1_4.new_order_book_position = {}
@@ -1171,7 +1171,7 @@ sgx_titandt_depthofbook_itch_v1_4.new_order_book_position.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value
 
 sgx_titandt_depthofbook_itch_v1_4.nominal_value = {}
@@ -1199,7 +1199,7 @@ sgx_titandt_depthofbook_itch_v1_4.nominal_value.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value
 
 sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_nominal_value = {}
@@ -1227,7 +1227,7 @@ sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_nominal_value.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: Number of decimals used in price for this Order Book
 
 sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_price = {}
@@ -1255,7 +1255,7 @@ sgx_titandt_depthofbook_itch_v1_4.number_of_decimals_in_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occurred At Cross: Whether the trade occurred at the cross
 
 sgx_titandt_depthofbook_itch_v1_4.occurred_at_cross = {}
@@ -1288,7 +1288,7 @@ sgx_titandt_depthofbook_itch_v1_4.occurred_at_cross.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Primary identifier of an Order Book
 
 sgx_titandt_depthofbook_itch_v1_4.order_book_id = {}
@@ -1316,7 +1316,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_book_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Rank within the Order Book
 
 sgx_titandt_depthofbook_itch_v1_4.order_book_position = {}
@@ -1344,7 +1344,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_book_position.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The identifier assigned to the new order
 
 sgx_titandt_depthofbook_itch_v1_4.order_id = {}
@@ -1372,7 +1372,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order
 
 sgx_titandt_depthofbook_itch_v1_4.price = {}
@@ -1405,7 +1405,7 @@ sgx_titandt_depthofbook_itch_v1_4.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry
 
 sgx_titandt_depthofbook_itch_v1_4.price_from = {}
@@ -1438,7 +1438,7 @@ sgx_titandt_depthofbook_itch_v1_4.price_from.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry
 
 sgx_titandt_depthofbook_itch_v1_4.price_to = {}
@@ -1471,7 +1471,7 @@ sgx_titandt_depthofbook_itch_v1_4.price_to.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Whether the trade should be included in trade tickers
 
 sgx_titandt_depthofbook_itch_v1_4.printable = {}
@@ -1504,7 +1504,7 @@ sgx_titandt_depthofbook_itch_v1_4.printable.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The visible quantity of the order
 
 sgx_titandt_depthofbook_itch_v1_4.quantity = {}
@@ -1532,7 +1532,7 @@ sgx_titandt_depthofbook_itch_v1_4.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved
 
 sgx_titandt_depthofbook_itch_v1_4.reserved_12 = {}
@@ -1560,7 +1560,7 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_12.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 A: Reserved
 
 sgx_titandt_depthofbook_itch_v1_4.reserved_4_a = {}
@@ -1588,7 +1588,7 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_4_a.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 B: Reserved
 
 sgx_titandt_depthofbook_itch_v1_4.reserved_4_b = {}
@@ -1616,7 +1616,7 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_4_b.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 C: Reserved
 
 sgx_titandt_depthofbook_itch_v1_4.reserved_4_c = {}
@@ -1644,7 +1644,7 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_4_c.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7 A: Reserved
 
 sgx_titandt_depthofbook_itch_v1_4.reserved_7_a = {}
@@ -1672,7 +1672,7 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_7_a.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7 B: Reserved
 
 sgx_titandt_depthofbook_itch_v1_4.reserved_7_b = {}
@@ -1700,7 +1700,7 @@ sgx_titandt_depthofbook_itch_v1_4.reserved_7_b.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time
 
 sgx_titandt_depthofbook_itch_v1_4.second = {}
@@ -1740,7 +1740,7 @@ sgx_titandt_depthofbook_itch_v1_4.second.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 sgx_titandt_depthofbook_itch_v1_4.sequence_number = {}
@@ -1768,7 +1768,7 @@ sgx_titandt_depthofbook_itch_v1_4.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 sgx_titandt_depthofbook_itch_v1_4.session = {}
@@ -1809,7 +1809,7 @@ sgx_titandt_depthofbook_itch_v1_4.session.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The type of order being added
 
 sgx_titandt_depthofbook_itch_v1_4.side = {}
@@ -1842,7 +1842,7 @@ sgx_titandt_depthofbook_itch_v1_4.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of Order Book State
 
 sgx_titandt_depthofbook_itch_v1_4.state_name = {}
@@ -1867,7 +1867,7 @@ sgx_titandt_depthofbook_itch_v1_4.state_name.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument short name
 
 sgx_titandt_depthofbook_itch_v1_4.symbol = {}
@@ -1892,7 +1892,7 @@ sgx_titandt_depthofbook_itch_v1_4.symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the given price range
 
 sgx_titandt_depthofbook_itch_v1_4.tick_size = {}
@@ -1920,7 +1920,7 @@ sgx_titandt_depthofbook_itch_v1_4.tick_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price
 
 sgx_titandt_depthofbook_itch_v1_4.trade_price = {}
@@ -1953,7 +1953,7 @@ sgx_titandt_depthofbook_itch_v1_4.trade_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 sgx_titandt_depthofbook_itch_v1_4.trading_currency = {}
@@ -1978,7 +1978,7 @@ sgx_titandt_depthofbook_itch_v1_4.trading_currency.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 sgx_titandt_depthofbook_itch_v1_4.timestamp = {}
@@ -2033,7 +2033,7 @@ end
 -- Dissect Sgx TitanDt DepthOfBook Itch 1.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price Update Message: Provides the changes in equilibrium price during auctions
 
 sgx_titandt_depthofbook_itch_v1_4.equilibrium_price_update_message = {}
@@ -2107,7 +2107,7 @@ sgx_titandt_depthofbook_itch_v1_4.equilibrium_price_update_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Provides execution details for match events involving non displayable order types
 
 sgx_titandt_depthofbook_itch_v1_4.trade_message = {}
@@ -2197,7 +2197,7 @@ sgx_titandt_depthofbook_itch_v1_4.trade_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Sent whenever an order on the book is being deleted
 
 sgx_titandt_depthofbook_itch_v1_4.order_delete_message = {}
@@ -2251,7 +2251,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_delete_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Attributes: Additional order attributes
 
 sgx_titandt_depthofbook_itch_v1_4.order_attributes = {}
@@ -2302,7 +2302,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_attributes.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: Sent whenever an order on the book has been replaced
 
 sgx_titandt_depthofbook_itch_v1_4.order_replace_message = {}
@@ -2372,7 +2372,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_replace_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: Sent when an order executes at a price different than the
 -- initial display price
 
@@ -2467,7 +2467,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_executed_with_price_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent whenever an order on the book is executed in whole or in part
 
 sgx_titandt_depthofbook_itch_v1_4.order_executed_message = {}
@@ -2549,7 +2549,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_executed_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: A new order has been accepted and added to the displayable book
 
 sgx_titandt_depthofbook_itch_v1_4.add_order_message = {}
@@ -2623,7 +2623,7 @@ sgx_titandt_depthofbook_itch_v1_4.add_order_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: Relays information on state changes
 
 sgx_titandt_depthofbook_itch_v1_4.order_book_state_message = {}
@@ -2673,7 +2673,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_book_state_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signals a market or data feed handler event
 
 sgx_titandt_depthofbook_itch_v1_4.system_event_message = {}
@@ -2719,7 +2719,7 @@ sgx_titandt_depthofbook_itch_v1_4.system_event_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry Message: Contains information on a tick size for a price range
 
 sgx_titandt_depthofbook_itch_v1_4.tick_size_table_entry_message = {}
@@ -2777,7 +2777,7 @@ sgx_titandt_depthofbook_itch_v1_4.tick_size_table_entry_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Directory Message: Specialized directory message used when Combination
 -- Order Books are traded
 
@@ -2932,7 +2932,7 @@ sgx_titandt_depthofbook_itch_v1_4.combination_order_book_directory_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory Message: Disseminated at the start of each trading day for all active
 -- instruments
 
@@ -3039,7 +3039,7 @@ sgx_titandt_depthofbook_itch_v1_4.order_book_directory_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Sent every second for which at least one Itch message is generated
 
 sgx_titandt_depthofbook_itch_v1_4.seconds_message = {}
@@ -3088,7 +3088,7 @@ sgx_titandt_depthofbook_itch_v1_4.seconds_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 sgx_titandt_depthofbook_itch_v1_4.payload = {}
@@ -3120,7 +3120,7 @@ sgx_titandt_depthofbook_itch_v1_4.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 sgx_titandt_depthofbook_itch_v1_4.message_header = {}
@@ -3166,7 +3166,7 @@ sgx_titandt_depthofbook_itch_v1_4.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 sgx_titandt_depthofbook_itch_v1_4.message = {}
@@ -3236,7 +3236,7 @@ sgx_titandt_depthofbook_itch_v1_4.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 sgx_titandt_depthofbook_itch_v1_4.end_of_session = {}
@@ -3255,7 +3255,7 @@ sgx_titandt_depthofbook_itch_v1_4.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 sgx_titandt_depthofbook_itch_v1_4.heartbeat = {}
@@ -3274,7 +3274,7 @@ sgx_titandt_depthofbook_itch_v1_4.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 sgx_titandt_depthofbook_itch_v1_4.messages = {}
@@ -3306,7 +3306,7 @@ sgx_titandt_depthofbook_itch_v1_4.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 sgx_titandt_depthofbook_itch_v1_4.packet_header = {}
@@ -3359,7 +3359,7 @@ sgx_titandt_depthofbook_itch_v1_4.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 sgx_titandt_depthofbook_itch_v1_4.packet = {}

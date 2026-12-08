@@ -105,7 +105,7 @@ end
 -- AsiaNext AsiaNextDerivatives Replay Amd 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq No: Stream seqNo of first message requested, 0 for the earliest available
 
 asianext_asianextderivatives_replay_amd_v1_3.begin_seq_no = {}
@@ -133,7 +133,7 @@ asianext_asianextderivatives_replay_amd_v1_3.begin_seq_no.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq No: Stream seqNo of last message requested, 0 for the last available
 
 asianext_asianextderivatives_replay_amd_v1_3.end_seq_no = {}
@@ -161,7 +161,7 @@ asianext_asianextderivatives_replay_amd_v1_3.end_seq_no.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 asianext_asianextderivatives_replay_amd_v1_3.msg_length = {}
@@ -189,7 +189,7 @@ asianext_asianextderivatives_replay_amd_v1_3.msg_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 asianext_asianextderivatives_replay_amd_v1_3.msg_type = {}
@@ -223,7 +223,7 @@ asianext_asianextderivatives_replay_amd_v1_3.msg_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: As assigned by AsiaNext for the recipient
 
 asianext_asianextderivatives_replay_amd_v1_3.password = {}
@@ -264,7 +264,7 @@ asianext_asianextderivatives_replay_amd_v1_3.password.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Code: Replay response code
 
 asianext_asianextderivatives_replay_amd_v1_3.response_code = {}
@@ -299,7 +299,7 @@ asianext_asianextderivatives_replay_amd_v1_3.response_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 asianext_asianextderivatives_replay_amd_v1_3.seq_no = {}
@@ -327,7 +327,7 @@ asianext_asianextderivatives_replay_amd_v1_3.seq_no.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: As assigned by AsiaNext for the recipient
 
 asianext_asianextderivatives_replay_amd_v1_3.username = {}
@@ -373,7 +373,7 @@ end
 -- Dissect AsiaNext AsiaNextDerivatives Replay Amd 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Response Message: AsiaNext will send a Replay Response message to the recipient to
 -- acknowledge a successful Login or to report problems with a Resend Request.
 
@@ -416,7 +416,7 @@ asianext_asianextderivatives_replay_amd_v1_3.replay_response_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: The recipient sends a Replay Request message to request a particular
 -- message or range of messages from the replay server.
 
@@ -463,7 +463,7 @@ asianext_asianextderivatives_replay_amd_v1_3.replay_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: If a recipient wishes to use the message replay service, they must first be
 -- authenticated by sending a Login message to the relevant replay server.
 
@@ -510,7 +510,7 @@ asianext_asianextderivatives_replay_amd_v1_3.login_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 asianext_asianextderivatives_replay_amd_v1_3.payload = {}
@@ -532,7 +532,7 @@ asianext_asianextderivatives_replay_amd_v1_3.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Aquis market data message header
 
 asianext_asianextderivatives_replay_amd_v1_3.message_header = {}
@@ -582,7 +582,7 @@ asianext_asianextderivatives_replay_amd_v1_3.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Aquis Amd Message
 
 asianext_asianextderivatives_replay_amd_v1_3.message = {}
@@ -663,7 +663,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aquis Tcp Packet
 
 asianext_asianextderivatives_replay_amd_v1_3.packet = {}

@@ -174,7 +174,7 @@ end
 -- Lme LmeSelect ReferencePrices LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask: A reference ask price, in implicit six decimal place format. Represents the average ask
 -- price for a reference price categorised as such.
 
@@ -209,7 +209,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.ask.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Atm: Identifies the ATM strike, one, or delta point, zero.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.atm = {}
@@ -242,7 +242,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.atm.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Currency Code: The currency code according to ISO 4217.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.base_currency_code = {}
@@ -267,7 +267,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.base_currency_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid: A reference bid price, in implicit six decimal place format. Represents the average bid
 -- price for a reference price categorised as such.
 
@@ -302,7 +302,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.bid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date: The business date on which the price was established, as YYYYMMDD.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.business_date = {}
@@ -333,7 +333,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.business_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Premium: Call premium, in implicit six decimal place format.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.call_premium = {}
@@ -367,7 +367,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.call_premium.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Volatility: Call volatility, in implicit six decimal place format.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.call_volatility = {}
@@ -401,7 +401,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.call_volatility.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Code: Contract code of the Option or TAPO.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.contract_code = {}
@@ -426,7 +426,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.contract_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Rate: The conversion rate between base and target currencies, in implicit six decimal
 -- place format.
 
@@ -461,7 +461,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.conversion_rate.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code: The currency code according to ISO 4217.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.currency_code = {}
@@ -486,7 +486,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.currency_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta: Option delta for the volatility point, in implicit six decimal place format.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.delta = {}
@@ -520,7 +520,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.delta.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Option expiry date, as YYYYMMDD.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.expiry_date = {}
@@ -556,7 +556,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.expiry_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Filler aligning the sequence number to a four byte boundary
 
 lme_lmeselect_referenceprices_lmesource_v4_18.filler = {}
@@ -584,7 +584,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.filler.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fx Rate Category: FX rate category. The specification names this field Category; it is qualified
 -- here because the Reference Price message gives a Category of its own carrying a different set of
 -- values.
@@ -619,7 +619,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.fx_rate_category.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fx Rate Type: FX rate type. The specification names this field Type; it is qualified here because
 -- the Open Interest and Warrant Band messages give a Type of their own carrying different sets of
 -- values.
@@ -652,7 +652,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.fx_rate_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Unique Instrument Identifier. Null for PriceType Index.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.instrument_id = {}
@@ -685,7 +685,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.instrument_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: The business date to which the rate applies, as YYYYMMDD.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.maturity_date = {}
@@ -716,7 +716,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.maturity_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 lme_lmeselect_referenceprices_lmesource_v4_18.msg_count = {}
@@ -744,7 +744,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.msg_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Message length, including this field
 
 lme_lmeselect_referenceprices_lmesource_v4_18.msg_size = {}
@@ -772,7 +772,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.msg_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of message, selecting the payload that follows the message header
 
 lme_lmeselect_referenceprices_lmesource_v4_18.msg_type = {}
@@ -808,7 +808,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.msg_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.new_seq_no = {}
@@ -836,7 +836,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.new_seq_no.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet, including this field
 
 lme_lmeselect_referenceprices_lmesource_v4_18.pkt_size = {}
@@ -864,7 +864,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.pkt_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: A reference price, in implicit six decimal place format. For an Average represents the
 -- mean of bid ask averages.
 
@@ -909,7 +909,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Status: The status of reference price.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.price_status = {}
@@ -941,7 +941,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.price_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: The product code. This identifies the metal for the instrument.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.product_code = {}
@@ -966,7 +966,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.product_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prompt Date 1: The date to which the price relates, as YYYYMMDD. For a spread this is the first
 -- leg.
 
@@ -998,7 +998,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.prompt_date_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prompt Date 2: The date to which the price relates, as YYYYMMDD. For a spread this is the second
 -- leg. Null if not applicable.
 
@@ -1035,7 +1035,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.prompt_date_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prompt Date Label 1: The label representing date1. Not applicable for all dates.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.prompt_date_label_1 = {}
@@ -1060,7 +1060,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.prompt_date_label_1.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prompt Date Label 2: The label representing date2. For a spread the date label associated with
 -- the second leg, if there is one. Not applicable for all dates.
 
@@ -1096,7 +1096,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.prompt_date_label_2.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Premium: Put premium, in implicit six decimal place format.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.put_premium = {}
@@ -1130,7 +1130,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.put_premium.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Volatility: Put volatility, in implicit six decimal place format.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.put_volatility = {}
@@ -1164,7 +1164,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.put_volatility.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Count: The number of reference prices in this message.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.record_count = {}
@@ -1192,7 +1192,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.record_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Category: Category of the reference price. The specification names this field
 -- Category; it is qualified here because the Reference FX Rate message gives a Category of its own
 -- carrying a different set of values.
@@ -1227,7 +1227,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.reference_price_category.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Type: Reference price type. The specification names this field PriceType; it is
 -- qualified here because the Contract Definition message gives a PriceType of its own carrying a
 -- different set of values.
@@ -1261,7 +1261,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.reference_price_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Records: Number of remaining prices to be published for a product. When the value of
 -- RemainingRecords equals RecordCount this is the last message for the product.
 
@@ -1290,7 +1290,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.remaining_records.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
 -- to the nearest microsecond
 
@@ -1319,7 +1319,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.send_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 lme_lmeselect_referenceprices_lmesource_v4_18.seq_num = {}
@@ -1347,7 +1347,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price for the volatility point, in implicit six decimal place format.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.strike_price = {}
@@ -1391,7 +1391,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.strike_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Surface Domain: Indicates whether the reference volatility was created in Delta or Strike space.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.surface_domain = {}
@@ -1424,7 +1424,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.surface_domain.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Currency Code: The currency code according to ISO 4217.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.target_currency_code = {}
@@ -1449,7 +1449,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.target_currency_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Event: The time at which the price was established.
 
 lme_lmeselect_referenceprices_lmesource_v4_18.time_of_event = {}
@@ -1482,7 +1482,7 @@ end
 -- Dissect Lme LmeSelect ReferencePrices LmeSource 4.18
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility Points: One point of the reference volatility curve. The specification's length
 -- formula names the repeat NumVolatilityRecords, a field no table of this message declares;
 -- RecordCount is the count it gives, as the number of reference volatility points in this message
@@ -1560,7 +1560,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.volatility_points.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Volatility Price Message: Provides raw strikes. LME volatilities are quoted in Delta
 -- space, and the strikes for which LME provide volatilities correspond to plus or minus 5, 10 and
 -- 25, the 50 delta, the at the money strike and the tradable strikes for the instrument. The
@@ -1645,7 +1645,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.reference_volatility_price_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Fx Rate Message: Exchange FX rates are published for the Cash prompt. Daily and Monthly
 -- Moving Average Exchange FX rates are published each day, with the Monthly Average Exchange FX
 -- rate published on the last business day of the month. MonthlyMovingAverage and MonthlyAverage are
@@ -1714,7 +1714,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.reference_fx_rate_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Curve Prices: One forward curve reference price and the prompt date or dates it relates to. The
 -- specification's length formula names the repeat NumPrices, a field no table of this message
 -- declares; RecordCount is the count it gives, as the number of reference prices in this message
@@ -1780,7 +1780,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.curve_prices.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Forward Curve Price Message: Indicative and closing prices for Carries and indicative
 -- prices for the Aluminium Premiums.
 
@@ -1867,7 +1867,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.reference_forward_curve_price_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Message: Reference prices are published for instruments with an InstrumentID for
 -- the Official, Settlement, Closing and Index price types. Instruments are published in the
 -- Instrument Definition message.
@@ -1951,7 +1951,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.reference_price_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
 -- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
 -- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
@@ -1996,7 +1996,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.sequence_reset_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lme_lmeselect_referenceprices_lmesource_v4_18.payload = {}
@@ -2020,7 +2020,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: LMEsource message header, giving the size of the message and its type
 
 lme_lmeselect_referenceprices_lmesource_v4_18.message_header = {}
@@ -2066,7 +2066,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.message_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: LMEsource application messages carried by this packet; a message is never fragmented
 -- across packets
 
@@ -2130,7 +2130,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
 -- carries, the sequence number of the first of them and the time the packet was sent
 
@@ -2189,7 +2189,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.packet_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
 
 lme_lmeselect_referenceprices_lmesource_v4_18.packet = {}

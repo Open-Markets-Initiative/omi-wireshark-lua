@@ -218,7 +218,7 @@ end
 -- Iex IexEquities Tops Snap 1.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Poc Price: Corporate action adjusted previous official closing price
 
 iex_iexequities_tops_snap_v1_6.adjusted_poc_price = {}
@@ -252,7 +252,7 @@ iex_iexequities_tops_snap_v1_6.adjusted_poc_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Best quoted ask price
 
 iex_iexequities_tops_snap_v1_6.ask_price = {}
@@ -286,7 +286,7 @@ iex_iexequities_tops_snap_v1_6.ask_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Aggregate quoted best ask size
 
 iex_iexequities_tops_snap_v1_6.ask_size = {}
@@ -314,7 +314,7 @@ iex_iexequities_tops_snap_v1_6.ask_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Book Clearing Price: Clearing price using orders on the Auction Book
 
 iex_iexequities_tops_snap_v1_6.auction_book_clearing_price = {}
@@ -348,7 +348,7 @@ iex_iexequities_tops_snap_v1_6.auction_book_clearing_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type identifier
 
 iex_iexequities_tops_snap_v1_6.auction_type = {}
@@ -384,7 +384,7 @@ iex_iexequities_tops_snap_v1_6.auction_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authentication Token: Token supplied by Iex Market Ops, left justified and space padded on the
 -- right
 
@@ -410,7 +410,7 @@ iex_iexequities_tops_snap_v1_6.authentication_token.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Best quoted bid price
 
 iex_iexequities_tops_snap_v1_6.bid_price = {}
@@ -444,7 +444,7 @@ iex_iexequities_tops_snap_v1_6.bid_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Aggregate quoted best bid size
 
 iex_iexequities_tops_snap_v1_6.bid_size = {}
@@ -472,7 +472,7 @@ iex_iexequities_tops_snap_v1_6.bid_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Channel identifier from the Tops feed IexTp header
 
 iex_iexequities_tops_snap_v1_6.channel_id = {}
@@ -500,7 +500,7 @@ iex_iexequities_tops_snap_v1_6.channel_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Reference Price: Reference priced used for the auction collar, if any
 
 iex_iexequities_tops_snap_v1_6.collar_reference_price = {}
@@ -534,7 +534,7 @@ iex_iexequities_tops_snap_v1_6.collar_reference_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Detail: Detail of the Reg. SHO short sale price test restriction status
 
 iex_iexequities_tops_snap_v1_6.detail = {}
@@ -578,7 +578,7 @@ iex_iexequities_tops_snap_v1_6.detail.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extension Number: Number of extensions an auction received
 
 iex_iexequities_tops_snap_v1_6.extension_number = {}
@@ -606,7 +606,7 @@ iex_iexequities_tops_snap_v1_6.extension_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Message Sequence Number: Sequence of the first message in the segment
 
 iex_iexequities_tops_snap_v1_6.first_message_sequence_number = {}
@@ -634,7 +634,7 @@ iex_iexequities_tops_snap_v1_6.first_message_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iex Tp Message Block Length: Length in bytes of the IexTp message block that follows this field:
 -- the IexTp Message Length field and the message
 
@@ -663,7 +663,7 @@ iex_iexequities_tops_snap_v1_6.iex_tp_message_block_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iex Tp Message Length: Length of the wrapped Tops message in bytes not including this field
 
 iex_iexequities_tops_snap_v1_6.iex_tp_message_length = {}
@@ -691,7 +691,7 @@ iex_iexequities_tops_snap_v1_6.iex_tp_message_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iex Tp Message Type: Code identifying the wrapped Tops message type
 
 iex_iexequities_tops_snap_v1_6.iex_tp_message_type = {}
@@ -733,7 +733,7 @@ iex_iexequities_tops_snap_v1_6.iex_tp_message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Shares: Number of unpaired shares at the Reference Price using orders on the Auction
 -- Book
 
@@ -762,7 +762,7 @@ iex_iexequities_tops_snap_v1_6.imbalance_shares.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: Side of the unpaired shares at the Reference Price using orders on the Auction
 -- Book
 
@@ -797,7 +797,7 @@ iex_iexequities_tops_snap_v1_6.imbalance_side.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Clearing Price: Clearing price using Eligible Auction Orders
 
 iex_iexequities_tops_snap_v1_6.indicative_clearing_price = {}
@@ -831,7 +831,7 @@ iex_iexequities_tops_snap_v1_6.indicative_clearing_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Auction Collar: Lower threshold price of the auction collar, if any
 
 iex_iexequities_tops_snap_v1_6.lower_auction_collar = {}
@@ -865,7 +865,7 @@ iex_iexequities_tops_snap_v1_6.lower_auction_collar.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Tier: Indicates which Limit Up-Limit Down price band calculation parameter is to be used
 
 iex_iexequities_tops_snap_v1_6.luld_tier = {}
@@ -899,7 +899,7 @@ iex_iexequities_tops_snap_v1_6.luld_tier.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in the payload
 
 iex_iexequities_tops_snap_v1_6.message_count = {}
@@ -927,7 +927,7 @@ iex_iexequities_tops_snap_v1_6.message_count.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message in bytes not including this field
 
 iex_iexequities_tops_snap_v1_6.message_length = {}
@@ -955,7 +955,7 @@ iex_iexequities_tops_snap_v1_6.message_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Protocol Id: Unique identifier of the higher layer protocol
 
 iex_iexequities_tops_snap_v1_6.message_protocol_id = {}
@@ -983,7 +983,7 @@ iex_iexequities_tops_snap_v1_6.message_protocol_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 iex_iexequities_tops_snap_v1_6.message_type = {}
@@ -1019,7 +1019,7 @@ iex_iexequities_tops_snap_v1_6.message_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Sequence Number: Minimum sequence number useable by the client, zero returns the latest
 -- snapshot available
 
@@ -1048,7 +1048,7 @@ iex_iexequities_tops_snap_v1_6.minimum_sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Price: Official opening or closing price, as specified
 
 iex_iexequities_tops_snap_v1_6.official_price = {}
@@ -1082,7 +1082,7 @@ iex_iexequities_tops_snap_v1_6.official_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Status: Operational halt status identifier
 
 iex_iexequities_tops_snap_v1_6.operational_halt_status = {}
@@ -1115,7 +1115,7 @@ iex_iexequities_tops_snap_v1_6.operational_halt_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Shares: Number of shares paired at the Reference Price using orders on the Auction Book
 
 iex_iexequities_tops_snap_v1_6.paired_shares = {}
@@ -1143,7 +1143,7 @@ iex_iexequities_tops_snap_v1_6.paired_shares.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload Length: Byte length of the payload
 
 iex_iexequities_tops_snap_v1_6.payload_length = {}
@@ -1171,7 +1171,7 @@ iex_iexequities_tops_snap_v1_6.payload_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Trade price
 
 iex_iexequities_tops_snap_v1_6.price = {}
@@ -1205,7 +1205,7 @@ iex_iexequities_tops_snap_v1_6.price.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Price type identifier
 
 iex_iexequities_tops_snap_v1_6.price_type = {}
@@ -1238,7 +1238,7 @@ iex_iexequities_tops_snap_v1_6.price_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for the trading status change
 
 iex_iexequities_tops_snap_v1_6.reason = {}
@@ -1263,7 +1263,7 @@ iex_iexequities_tops_snap_v1_6.reason.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Clearing price at or within the Reference Price Range using orders on the
 -- Auction Book
 
@@ -1298,7 +1298,7 @@ iex_iexequities_tops_snap_v1_6.reference_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Reason the Snapshot Request was rejected
 
 iex_iexequities_tops_snap_v1_6.reject_reason_code = {}
@@ -1336,7 +1336,7 @@ iex_iexequities_tops_snap_v1_6.reject_reason_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved byte
 
 iex_iexequities_tops_snap_v1_6.reserved = {}
@@ -1364,7 +1364,7 @@ iex_iexequities_tops_snap_v1_6.reserved.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Liquidity Indicator: Retail Liquidity Indicator identifier
 
 iex_iexequities_tops_snap_v1_6.retail_liquidity_indicator = {}
@@ -1405,7 +1405,7 @@ iex_iexequities_tops_snap_v1_6.retail_liquidity_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares that represent a round lot
 
 iex_iexequities_tops_snap_v1_6.round_lot_size = {}
@@ -1433,7 +1433,7 @@ iex_iexequities_tops_snap_v1_6.round_lot_size.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Auction Time: Projected time of the auction match
 
 iex_iexequities_tops_snap_v1_6.scheduled_auction_time = {}
@@ -1461,7 +1461,7 @@ iex_iexequities_tops_snap_v1_6.scheduled_auction_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time of segment
 
 iex_iexequities_tops_snap_v1_6.send_time = {}
@@ -1489,7 +1489,7 @@ iex_iexequities_tops_snap_v1_6.send_time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Session identifier from the Tops feed IexTp header
 
 iex_iexequities_tops_snap_v1_6.session_id = {}
@@ -1517,7 +1517,7 @@ iex_iexequities_tops_snap_v1_6.session_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Price Test Status: Reg. SHO short sale price test restriction status
 
 iex_iexequities_tops_snap_v1_6.short_sale_price_test_status = {}
@@ -1550,7 +1550,7 @@ iex_iexequities_tops_snap_v1_6.short_sale_price_test_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Trade volume
 
 iex_iexequities_tops_snap_v1_6.size = {}
@@ -1578,7 +1578,7 @@ iex_iexequities_tops_snap_v1_6.size.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Length: Length in bytes of the complete Snapshot Response including the Snapshot Start
 -- message, all Snapshot Data messages, and the Snapshot End message
 
@@ -1607,7 +1607,7 @@ iex_iexequities_tops_snap_v1_6.snapshot_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Sequence Number: Sequence at which the snapshot was created
 
 iex_iexequities_tops_snap_v1_6.snapshot_sequence_number = {}
@@ -1635,7 +1635,7 @@ iex_iexequities_tops_snap_v1_6.snapshot_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Offset: Byte offset of the data stream
 
 iex_iexequities_tops_snap_v1_6.stream_offset = {}
@@ -1663,7 +1663,7 @@ iex_iexequities_tops_snap_v1_6.stream_offset.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security identifier
 
 iex_iexequities_tops_snap_v1_6.symbol = {}
@@ -1688,7 +1688,7 @@ iex_iexequities_tops_snap_v1_6.symbol.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: System event identifier
 
 iex_iexequities_tops_snap_v1_6.system_event = {}
@@ -1725,7 +1725,7 @@ iex_iexequities_tops_snap_v1_6.system_event.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time stamp of the system event
 
 iex_iexequities_tops_snap_v1_6.timestamp = {}
@@ -1753,7 +1753,7 @@ iex_iexequities_tops_snap_v1_6.timestamp.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: IEX Generated Identifier
 
 iex_iexequities_tops_snap_v1_6.trade_id = {}
@@ -1781,7 +1781,7 @@ iex_iexequities_tops_snap_v1_6.trade_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status identifier
 
 iex_iexequities_tops_snap_v1_6.trading_status = {}
@@ -1816,7 +1816,7 @@ iex_iexequities_tops_snap_v1_6.trading_status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Auction Collar: Upper threshold price of the auction collar, if any
 
 iex_iexequities_tops_snap_v1_6.upper_auction_collar = {}
@@ -1850,7 +1850,7 @@ iex_iexequities_tops_snap_v1_6.upper_auction_collar.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of transport specification
 
 iex_iexequities_tops_snap_v1_6.version = {}
@@ -1883,7 +1883,7 @@ end
 -- Dissect Iex IexEquities Tops Snap 1.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot End Message: Final message of a Snapshot Response, carries the sequence number at which
 -- the snapshot was created
 
@@ -1926,7 +1926,7 @@ iex_iexequities_tops_snap_v1_6.snapshot_end_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Information Message: Broadcasts an Auction Information Message every one second between
 -- the Lock-in Time and the auction match for Opening and Closing Auctions, and during the Display
 -- Only Period for IPO, Halt, and Volatility Auctions.
@@ -2022,7 +2022,7 @@ iex_iexequities_tops_snap_v1_6.auction_information_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Flags
 
 iex_iexequities_tops_snap_v1_6.sale_condition_flags = {}
@@ -2098,7 +2098,7 @@ iex_iexequities_tops_snap_v1_6.sale_condition_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: Trade Break Messages are sent when an execution on IEX is broken on that
 -- same trading day
 
@@ -2161,7 +2161,7 @@ iex_iexequities_tops_snap_v1_6.trade_break_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Price Message: Official Price Messages are sent for each IEX-listed security to indicate
 -- the IEX Official Opening Price and IEX Official Closing Price.
 
@@ -2216,7 +2216,7 @@ iex_iexequities_tops_snap_v1_6.official_price_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: Trade Report Messages are sent when an order on the IEX Order Book is
 -- executed in whole or in part
 
@@ -2279,7 +2279,7 @@ iex_iexequities_tops_snap_v1_6.trade_report_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Flags
 
 iex_iexequities_tops_snap_v1_6.quote_update_flags = {}
@@ -2334,7 +2334,7 @@ iex_iexequities_tops_snap_v1_6.quote_update_flags.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Message: Tops broadcasts a real-time Quote Update Message each time IEX's best bid
 -- or offer quotation is updated during the trading day
 
@@ -2401,7 +2401,7 @@ iex_iexequities_tops_snap_v1_6.quote_update_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Price Test Status Message: The Short Sale Price Test Message is used to indicate when
 -- a short sale price test restriction is in effect for a security.
 
@@ -2456,7 +2456,7 @@ iex_iexequities_tops_snap_v1_6.short_sale_price_test_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Status Message: The Exchange may suspend trading of one or more securities on
 -- IEX for operational reasons and indicates such operational halt using the Operational Halt Status
 -- Message.
@@ -2508,7 +2508,7 @@ iex_iexequities_tops_snap_v1_6.operational_halt_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Liquidity Indicator Message: broadcasts a real-time Retail Liquidity Indicator Message
 -- each time there is an update to IEX's eligible retail liquidity interest during the trading day
 
@@ -2559,7 +2559,7 @@ iex_iexequities_tops_snap_v1_6.retail_liquidity_indicator_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status Message is used to indicate the current trading status
 -- of a security.
 
@@ -2614,7 +2614,7 @@ iex_iexequities_tops_snap_v1_6.trading_status_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Directory Flags
 
 iex_iexequities_tops_snap_v1_6.security_directory_flags = {}
@@ -2676,7 +2676,7 @@ iex_iexequities_tops_snap_v1_6.security_directory_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Directory Message: The System Event Message is used to indicate events that apply to the
 -- market or the data feed.
 
@@ -2739,7 +2739,7 @@ iex_iexequities_tops_snap_v1_6.security_directory_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The System Event Message is used to indicate events that apply to the
 -- market or the data feed
 
@@ -2786,7 +2786,7 @@ iex_iexequities_tops_snap_v1_6.system_event_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iex Tp Message Data: One complete Iex Tops formatted message, may be any Tops message type, see
 -- the Iex Transport specification
 
@@ -2817,7 +2817,7 @@ iex_iexequities_tops_snap_v1_6.iex_tp_message_data.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iextp Header: IexTp header of the wrapped feed message
 
 iex_iexequities_tops_snap_v1_6.iextp_header = {}
@@ -2899,7 +2899,7 @@ iex_iexequities_tops_snap_v1_6.iextp_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Data Message: Carries one complete Tops feed message wrapped with an IexTp header
 -- providing Tops feed sequencing and timing information
 
@@ -2964,7 +2964,7 @@ iex_iexequities_tops_snap_v1_6.snapshot_data_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Start Message: First message of a Snapshot Response sent from the Tops Snap server when
 -- a Snapshot Request is successful
 
@@ -3007,7 +3007,7 @@ iex_iexequities_tops_snap_v1_6.snapshot_start_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Response Message: Sent by the Tops Snap server to the client when a Snapshot Request is
 -- rejected
 
@@ -3050,7 +3050,7 @@ iex_iexequities_tops_snap_v1_6.error_response_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Request Message: The Snapshot Request message is sent from the client to the Tops Snap
 -- server to authenticate and request a Snapshot Response
 
@@ -3105,7 +3105,7 @@ iex_iexequities_tops_snap_v1_6.snapshot_request_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Branch
 
 iex_iexequities_tops_snap_v1_6.message_data = {}
@@ -3129,7 +3129,7 @@ iex_iexequities_tops_snap_v1_6.message_data.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Snap message header
 
 iex_iexequities_tops_snap_v1_6.message_header = {}
@@ -3175,7 +3175,7 @@ iex_iexequities_tops_snap_v1_6.message_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Snap message
 
 iex_iexequities_tops_snap_v1_6.message = {}
@@ -3256,7 +3256,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Snap Tcp Packet
 
 iex_iexequities_tops_snap_v1_6.packet = {}

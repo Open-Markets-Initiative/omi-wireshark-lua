@@ -214,7 +214,7 @@ end
 -- Cboe C1Options OpeningProcess Pitch 1.0.30 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Uncollared VMIM price computed on the queuing book only.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.auction_only_price = {}
@@ -248,7 +248,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.auction_only_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type indicator
 
 cboe_c1options_openingprocess_pitch_v1_0_30.auction_type = {}
@@ -283,7 +283,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.auction_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Contracts: Cumulative Buy contracts at the Reference Price and above.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.buy_contracts = {}
@@ -311,7 +311,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.buy_contracts.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Bid Price: Bid Price of the prevailing Composite Market
 
 cboe_c1options_openingprocess_pitch_v1_0_30.composite_market_bid_price = {}
@@ -345,7 +345,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.composite_market_bid_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Offer Price: Offer Price of the prevailing Composite Market.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.composite_market_offer_price = {}
@@ -379,7 +379,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.composite_market_offer_price.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Epoch Time: Number of whole seconds since the Epoch (midnight January 1, 1970 UTC).
 
 cboe_c1options_openingprocess_pitch_v1_0_30.epoch_time = {}
@@ -407,7 +407,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.epoch_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces
 
 cboe_c1options_openingprocess_pitch_v1_0_30.feed_symbol = {}
@@ -432,7 +432,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.feed_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Collared VMIM price computed on the combined queuing book and the continuous
 -- book. Equal to Reference Price for options that do not have a GTH trading session.
 
@@ -467,7 +467,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.indicative_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -496,7 +496,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Strike Price: SOQ lower strike price
 
 cboe_c1options_openingprocess_pitch_v1_0_30.lower_strike_price = {}
@@ -530,7 +530,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.lower_strike_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_c1options_openingprocess_pitch_v1_0_30.message_count = {}
@@ -558,7 +558,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_c1options_openingprocess_pitch_v1_0_30.message_length = {}
@@ -586,7 +586,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.message_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_c1options_openingprocess_pitch_v1_0_30.message_type = {}
@@ -642,7 +642,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Midnight Reference: Midnight Eastern Time reference time for subsequent Time messages, expressed
 -- as number of whole seconds since the Epoch (midnight January 1, 1970 UTC).
 
@@ -691,7 +691,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.midnight_reference.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier: Width multiplier.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.multiplier = {}
@@ -725,7 +725,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.multiplier.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Condition: Opening condition indicator
 
 cboe_c1options_openingprocess_pitch_v1_0_30.opening_condition = {}
@@ -761,7 +761,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.opening_condition.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol
 
 cboe_c1options_openingprocess_pitch_v1_0_30.osi_symbol = {}
@@ -786,7 +786,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.osi_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Auction price.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.price = {}
@@ -820,7 +820,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Cumulative number of contracts executed during the auction.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.quantity = {}
@@ -848,7 +848,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Collared VMIM price computed on the queuing book only.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.reference_price = {}
@@ -882,7 +882,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.reference_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Contracts: Cumulative Sell contracts at the Reference Price and below.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.sell_contracts = {}
@@ -910,7 +910,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.sell_contracts.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_c1options_openingprocess_pitch_v1_0_30.sequence = {}
@@ -938,7 +938,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.sequence.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soq Identifier: Dissemination symbol of the final SOQ right padded with spaces.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.soq_identifier = {}
@@ -963,7 +963,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.soq_identifier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.symbol = {}
@@ -988,7 +988,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: Symbol condition indicator
 
 cboe_c1options_openingprocess_pitch_v1_0_30.symbol_condition = {}
@@ -1021,7 +1021,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.symbol_condition.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.time = {}
@@ -1059,7 +1059,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.time_offset = {}
@@ -1087,7 +1087,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.time_offset.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Current Trade Date
 
 cboe_c1options_openingprocess_pitch_v1_0_30.trade_date = {}
@@ -1118,7 +1118,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.trade_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Underlying right padded with spaces.
 
 cboe_c1options_openingprocess_pitch_v1_0_30.underlying = {}
@@ -1143,7 +1143,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.underlying.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_c1options_openingprocess_pitch_v1_0_30.unit = {}
@@ -1171,7 +1171,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.unit.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Strike Price: SOQ upper strike price
 
 cboe_c1options_openingprocess_pitch_v1_0_30.upper_strike_price = {}
@@ -1205,7 +1205,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.upper_strike_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Type: Width type indicator
 
 cboe_c1options_openingprocess_pitch_v1_0_30.width_type = {}
@@ -1238,7 +1238,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.width_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_c1options_openingprocess_pitch_v1_0_30.timestamp = {}
@@ -1292,7 +1292,7 @@ end
 -- Dissect Cboe C1Options OpeningProcess Pitch 1.0.30
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Constituent Symbol Mapping Message: The Constituent Symbol Mapping message is only available on
 -- the C1 Exchange. This message is used to communicate which options series (if any) are
 -- Constituent Series in a Volatility Settlement Special Opening Quote (SOQ).
@@ -1352,7 +1352,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.constituent_symbol_mapping_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soq Strike Range Update Message: The SOQ Strike Range Update message is only available on the C1
 -- Exchange. This message disseminates the minimum and maximum strike prices of the price range used
 -- to calculate the Special Opening Quote (SOQ) on a Volatility Settlement date.
@@ -1408,7 +1408,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.soq_strike_range_update_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The End of Session message is sent for the feed when all the units have
 -- shut down.
 
@@ -1451,7 +1451,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.end_of_session_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A Symbol Mapping message is used to map the 6 character multicast feed
 -- symbol field to an OSI symbol.
 
@@ -1506,7 +1506,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.symbol_mapping_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Update Message: The Width Update message is used to communicate the opening quote width
 -- multiplier.
 
@@ -1561,7 +1561,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.width_update_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
 -- auction. An Opening or Re-Opening Auction Summary message for each symbol is sent at the
 -- conclusion of its Opening or Re-Opening auction and represents the Cboe Opening Price.
@@ -1621,7 +1621,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.auction_summary_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Auction Update Message: Options Auction Update messages are used to disseminate price and
 -- size information and Composite Market bid and offer prices during Opening and Re-Opening (halt)
 -- auctions on the Cboe Options Exchange.
@@ -1705,7 +1705,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.options_auction_update_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is sent whenever the source time for a unit passes over a second
 -- boundary.
 
@@ -1759,7 +1759,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.time_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Reference Message: The Time Reference message is used to provide a midnight reference point
 -- for recipients of the feed.
 
@@ -1828,7 +1828,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.time_reference_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c1options_openingprocess_pitch_v1_0_30.payload = {}
@@ -1875,7 +1875,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_c1options_openingprocess_pitch_v1_0_30.message_header = {}
@@ -1921,7 +1921,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_c1options_openingprocess_pitch_v1_0_30.message = {}
@@ -1991,7 +1991,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_c1options_openingprocess_pitch_v1_0_30.heartbeat = {}
@@ -2010,7 +2010,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_c1options_openingprocess_pitch_v1_0_30.messages = {}
@@ -2038,7 +2038,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.messages.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_c1options_openingprocess_pitch_v1_0_30.packet_header = {}
@@ -2095,7 +2095,7 @@ cboe_c1options_openingprocess_pitch_v1_0_30.packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_c1options_openingprocess_pitch_v1_0_30.packet = {}

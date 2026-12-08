@@ -105,7 +105,7 @@ end
 -- Aquis AquisStockExchange Replay Amd 1.2.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq No: Stream seqNo of first message requested
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.begin_seq_no = {}
@@ -133,7 +133,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.begin_seq_no.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq No: Stream seqNo of last message requested
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.end_seq_no = {}
@@ -161,7 +161,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.end_seq_no.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.msg_length = {}
@@ -189,7 +189,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.msg_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.msg_type = {}
@@ -223,7 +223,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.msg_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: As assigned by AQSE for the recipient
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.password = {}
@@ -264,7 +264,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Code: Replay response code
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.response_code = {}
@@ -298,7 +298,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.response_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.seq_no = {}
@@ -326,7 +326,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.seq_no.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: As assigned by AQSE for the recipient
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.username = {}
@@ -372,7 +372,7 @@ end
 -- Dissect Aquis AquisStockExchange Replay Amd 1.2.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Response Message: AQSE will send a Replay Response message to the recipient to acknowledge
 -- a successful Login or to report problems with a Resend Request.
 
@@ -415,7 +415,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.replay_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: The recipient sends a Replay Request message to request a particular
 -- message or range of messages from the replay server.
 
@@ -462,7 +462,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.replay_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: If a recipient wishes to use the message replay service, they must first be
 -- authenticated by sending a Login message to the relevant replay server.
 
@@ -509,7 +509,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.login_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.payload = {}
@@ -531,7 +531,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Aquis market data message header
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.message_header = {}
@@ -581,7 +581,7 @@ aquis_aquisstockexchange_replay_amd_v1_2_3.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Aquis Amd Message
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.message = {}
@@ -662,7 +662,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aquis Tcp Packet
 
 aquis_aquisstockexchange_replay_amd_v1_2_3.packet = {}

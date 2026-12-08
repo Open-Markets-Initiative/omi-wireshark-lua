@@ -151,7 +151,7 @@ end
 -- BruceAts BruceEquities LastSale Itch 3.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Flags whether the issue is treated by the Bruce ATS as a live/production symbol or
 -- a test symbol
 
@@ -185,7 +185,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.authenticity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the type of event for which the message is being generated.
 
 bruceats_bruceequities_lastsale_itch_v3_3.event_code = {}
@@ -222,7 +222,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.event_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market for the issue
 
 bruceats_bruceequities_lastsale_itch_v3_3.market_category = {}
@@ -272,7 +272,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.market_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Unique identifier for the trade
 
 bruceats_bruceequities_lastsale_itch_v3_3.match_id = {}
@@ -300,7 +300,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.match_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 bruceats_bruceequities_lastsale_itch_v3_3.message_count = {}
@@ -328,7 +328,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 bruceats_bruceequities_lastsale_itch_v3_3.message_length = {}
@@ -356,7 +356,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 bruceats_bruceequities_lastsale_itch_v3_3.message_type = {}
@@ -393,7 +393,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Trade price
 
 bruceats_bruceequities_lastsale_itch_v3_3.price = {}
@@ -427,7 +427,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -462,7 +462,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.reg_sho_action.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the number of shares that represent a round lot for the issue
 
 bruceats_bruceequities_lastsale_itch_v3_3.round_lot_size = {}
@@ -490,7 +490,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.round_lot_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 bruceats_bruceequities_lastsale_itch_v3_3.sequence_number = {}
@@ -518,7 +518,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 bruceats_bruceequities_lastsale_itch_v3_3.session = {}
@@ -559,7 +559,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Trade size
 
 bruceats_bruceequities_lastsale_itch_v3_3.size = {}
@@ -587,7 +587,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: The security symbol for the issue, in Nasdaq symbology.
 
 bruceats_bruceequities_lastsale_itch_v3_3.stock = {}
@@ -612,7 +612,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.stock.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Locate: Always 0
 
 bruceats_bruceequities_lastsale_itch_v3_3.stock_locate = {}
@@ -640,7 +640,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.stock_locate.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 bruceats_bruceequities_lastsale_itch_v3_3.timestamp = {}
@@ -668,7 +668,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.timestamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: The current trading state for the issue.
 
 bruceats_bruceequities_lastsale_itch_v3_3.trading_state = {}
@@ -706,7 +706,7 @@ end
 -- Dissect BruceAts BruceEquities LastSale Itch 3.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: BLS will broadcast a real-time update every time that the system cancels a
 -- trade during the trading day.
 
@@ -769,7 +769,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.trade_cancel_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: BLS will broadcast a real-time update every time that the system produces a
 -- trade during the trading day.
 
@@ -832,7 +832,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.trade_report_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: For all exchange-listed issues, Bruce
 -- ATS relays the Reg SHO Short Sale Price Test Restricted Indicator message when it receives an
 -- update from the primary listing exchange.
@@ -888,7 +888,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.reg_sho_short_sale_price_test_restrict
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Bruce ATS uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -943,7 +943,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.stock_trading_action_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading session, Bruce ATS disseminates stock
 -- directory messages for all active symbols in its trading system.
 
@@ -1006,7 +1006,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.stock_directory_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The System Event message is used to communicate key market or data feed
 -- control events.
 
@@ -1057,7 +1057,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.system_event_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bruceats_bruceequities_lastsale_itch_v3_3.payload = {}
@@ -1082,7 +1082,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 bruceats_bruceequities_lastsale_itch_v3_3.message_header = {}
@@ -1128,7 +1128,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 bruceats_bruceequities_lastsale_itch_v3_3.message = {}
@@ -1198,7 +1198,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 bruceats_bruceequities_lastsale_itch_v3_3.end_of_session = {}
@@ -1217,7 +1217,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 bruceats_bruceequities_lastsale_itch_v3_3.heartbeat = {}
@@ -1236,7 +1236,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 bruceats_bruceequities_lastsale_itch_v3_3.messages = {}
@@ -1268,7 +1268,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.messages.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 bruceats_bruceequities_lastsale_itch_v3_3.packet_header = {}
@@ -1321,7 +1321,7 @@ bruceats_bruceequities_lastsale_itch_v3_3.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 bruceats_bruceequities_lastsale_itch_v3_3.packet = {}

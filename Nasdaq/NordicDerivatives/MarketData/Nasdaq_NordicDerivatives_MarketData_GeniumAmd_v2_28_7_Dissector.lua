@@ -269,7 +269,7 @@ end
 -- Nasdaq NordicDerivatives MarketData GeniumAmd 2.28.7 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.ask_price = {}
@@ -297,7 +297,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.ask_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Volume: Total volume of orders in the market on ask bid
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_ask_volume = {}
@@ -325,7 +325,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_ask_volume.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Volume: Total volume of orders in the market on best bid
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_bid_volume = {}
@@ -353,7 +353,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.best_bid_volume.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.bid_price = {}
@@ -381,7 +381,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.bid_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Indicates the number of securities that represent a block lot for the order book.
 -- NOTE: A value of 0 indicates that this lot type is undefined for the order book. The document
 -- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
@@ -412,7 +412,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.block_lot_size.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.closing_price = {}
@@ -440,7 +440,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.closing_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order
 -- book IDs may be reused for new instruments.
 
@@ -469,7 +469,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_id.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Group Id: Used to group combination order book executions and the trades in the constituent
 -- order books to- gether.
 
@@ -498,7 +498,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combo_group_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Id: Country Code
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.country_id = {}
@@ -526,7 +526,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.country_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Type: Valid values: B = Buy S = Sell
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.entry_type = {}
@@ -559,7 +559,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.entry_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: The system supports the following event codes on a daily basis: “O” = Start of
 -- Messages. Outside of time stamp messages, the start of day message is the first message sent in
 -- any trading day. “C” = End of Messages. This is always the last mes- sage sent in any trading
@@ -595,7 +595,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Date of expiration. NOTE: Only applicable for derivative instruments.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.expiration_date = {}
@@ -626,7 +626,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.expiration_date.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Values: 0 = Not applicable 1 = Option 2 = Forward 3 = Future 4 = FRA 5 = Cash
 -- 6 = Payment 7 = Exchange Rate 8 = Interest Rate Swap 9 = REPO 10 = Synthetic Box Leg/Reference 11
 -- = Standard Combination 12 = Guarantee 13 = OTC General 14 = Equity Warrant 15 = Security Lending
@@ -678,7 +678,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.financial_product.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trading Date And Time: First Trading Date and Time.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.first_trading_date_and_time = {}
@@ -729,7 +729,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.first_trading_date_and_tim
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.high_price = {}
@@ -757,7 +757,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.high_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code identifying security.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.isin = {}
@@ -782,7 +782,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.isin.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Message: Indicates if the message is the final message in a Market by Level update 0 = Not
 -- Last Message 1 = Last Message Where Last Message = 0, there will be more mes- sages to follow to
 -- complete the Market by Level update. When Last Message = 1, the full Market by Level update will
@@ -818,7 +818,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_message.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_price = {}
@@ -846,7 +846,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date And Time: Last Trading Date and Time.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_trading_date_and_time = {}
@@ -897,7 +897,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_trading_date_and_time
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Order Book Id: Order book ID of Leg instrument
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_order_book_id = {}
@@ -925,7 +925,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_order_book_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_ratio = {}
@@ -953,7 +953,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_ratio.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Values: B = As Defined C = Opposite
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_side = {}
@@ -986,7 +986,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.leg_side.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Update: Integer to convey the price level of the bid or offer. 1 is the highest level.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update = {}
@@ -1014,7 +1014,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Update Action: Type of market update action. 0 = New 1 = Change 2 = Delete 3 = Max Depth
 -- Where Level Update Action = 3 (Max Depth), the following fields will have a zero (0) value: •
 -- Level Update • Entry Type • Price • Quantity.
@@ -1051,7 +1051,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.level_update_action.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human-readable long name of security.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.long_name = {}
@@ -1076,7 +1076,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.long_name.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.low_price = {}
@@ -1104,7 +1104,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.low_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market by Level Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_price = {}
@@ -1132,7 +1132,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_price.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Market Code.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_id = {}
@@ -1160,7 +1160,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Name
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_name = {}
@@ -1185,7 +1185,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_name.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.match_id = {}
@@ -1213,7 +1213,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.match_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Depth: Maximum number of available price levels.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.max_depth = {}
@@ -1241,7 +1241,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.max_depth.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_count = {}
@@ -1269,7 +1269,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_count.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_length = {}
@@ -1297,7 +1297,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_length.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_type = {}
@@ -1325,7 +1325,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value: Nominal value.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.nominal_value = {}
@@ -1353,7 +1353,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.nominal_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notation Date: Notation Date.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.notation_date = {}
@@ -1384,7 +1384,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.notation_date.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value: This value defines the number of decimals in Nom- inal
 -- Value.
 
@@ -1413,7 +1413,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_nomi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: This value defines the number of decimals used in price for this
 -- order book. NOTE: A value of 256 means that the instrument is traded in fractions (each fraction
 -- is 1/256).
@@ -1443,7 +1443,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_pric
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Strike Price: This value defines the number of decimals used in Strike
 -- Price for this order book. NOTE: Only applicable for derivative instruments.
 
@@ -1472,7 +1472,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_decimals_in_stri
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs. NOTE: Only applicable for combination instruments.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_legs = {}
@@ -1500,7 +1500,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.number_of_legs.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size: Indicates the number of securities that represent an odd lot for the order book.
 -- NOTE: A value of 0 indicates that this lot type is undefined for the order book. The document
 -- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
@@ -1531,7 +1531,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.odd_lot_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Open interest.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest = {}
@@ -1559,7 +1559,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.opening_price = {}
@@ -1587,7 +1587,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.opening_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Style: Defines the style of option. 0 = Not applicable 1 = American 2 = European 3 = Asian
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.option_style = {}
@@ -1622,7 +1622,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.option_style.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may
 -- be reused for new instruments.
 
@@ -1696,7 +1696,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Physical Delivery: Defines if the order book is physically delivered. 0 = Not applicable 1 = Yes
 -- 2 = No
 
@@ -1731,7 +1731,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.physical_delivery.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Trading Date: Previous trading date (T-1).
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.previous_trading_date = {}
@@ -1762,7 +1762,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.previous_trading_date.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_from = {}
@@ -1790,7 +1790,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_from.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Price 4: If set to MIN_INT (decimal -2147483648), it means that no price is available.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_price_4 = {}
@@ -1818,7 +1818,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_price_4.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Source: “E” = Exchange “T” = Theoretical
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source = {}
@@ -1851,7 +1851,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry. Zero (0) means infinity.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_to = {}
@@ -1879,7 +1879,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_to.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Type of price published. Valid values: “S” = Settlement Price “I” = Indicative “M” =
 -- Margin Price
 
@@ -1914,7 +1914,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Option type. Values: 1 = Call 2 = Put NOTE: A value of 0 indicates that Put or Call
 -- is un- defined for the order book.
 
@@ -1948,7 +1948,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.put_or_call.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Requested Quote quantity. Zero means any quanti- ty.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quantity = {}
@@ -1976,7 +1976,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Alpha 1
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_1 = {}
@@ -2004,7 +2004,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_1.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Alpha 5
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_5 = {}
@@ -2029,7 +2029,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_5.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Alpha 7
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_7 = {}
@@ -2054,7 +2054,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reserved_alpha_7.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the quantity that represent a round lot for the issue The document
 -- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
 -- Itch specification, which types Round Lot Size as Integer.
@@ -2084,7 +2084,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.round_lot_size.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second = {}
@@ -2112,7 +2112,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second_reserved = {}
@@ -2137,7 +2137,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second_reserved.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.sequence_number = {}
@@ -2165,7 +2165,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.session = {}
@@ -2206,7 +2206,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.session.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side of quote being requested. Values: “B” = buy quote requested. “S” = sell quote
 -- requested. “C” = request for cross “ ” (Space) = Double-sided quote requested
 
@@ -2248,7 +2248,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.side.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: NOTE: Only applicable for derivative instruments.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.strike_price = {}
@@ -2276,7 +2276,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.strike_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security short name.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.symbol = {}
@@ -2301,7 +2301,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the give price range
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size = {}
@@ -2329,7 +2329,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Trade Agreement
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_agreement = {}
@@ -2380,7 +2380,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_agreement.di
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Trade Dissemination
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_dissemination = {}
@@ -2431,7 +2431,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_disseminatio
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Trade Execution
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_execution = {}
@@ -2482,7 +2482,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_execution.di
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Nanoseconds: Nanoseconds portion of the timestamp.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_nanoseconds = {}
@@ -2510,7 +2510,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_nanoseconds.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_price = {}
@@ -2538,7 +2538,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Values: Trade Types as configured for the exchange.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_type = {}
@@ -2566,7 +2566,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trade_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.traded_quantity = {}
@@ -2594,7 +2594,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.traded_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency: Trading currency.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trading_currency = {}
@@ -2619,7 +2619,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.trading_currency.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: The number of traded contracts
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.turnover = {}
@@ -2647,7 +2647,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.turnover.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Order Book Id: Order book ID of underlying instrument. NOTE: Only applicable for
 -- underlying instruments.
 
@@ -2676,7 +2676,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_order_book_id.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price From
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_from = {}
@@ -2733,7 +2733,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_from.dissect 
   return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_from.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price = {}
@@ -2790,7 +2790,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price.dissect = fun
   return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_price_4.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price To
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_to = {}
@@ -2847,7 +2847,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_price_to.dissect = 
   return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_to.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Size
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_tick_size = {}
@@ -2904,7 +2904,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_tick_size.dissect =
   return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Trade Price
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.scaled_trade_price = {}
@@ -2966,7 +2966,7 @@ end
 -- Dissect Nasdaq NordicDerivatives MarketData GeniumAmd 2.28.7
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Price Message
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_price_message = {}
@@ -3052,7 +3052,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.underlying_price_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market By Level Message
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_message = {}
@@ -3126,7 +3126,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_by_level_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Message
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_message = {}
@@ -3184,7 +3184,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Messsage: o - Open Interest Message.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest_messsage = {}
@@ -3238,7 +3238,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.open_interest_messsage.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Message
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quote_request_message = {}
@@ -3304,7 +3304,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.quote_request_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.broken_trade_message = {}
@@ -3350,7 +3350,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.broken_trade_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reported Trade
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reported_trade = {}
@@ -3436,7 +3436,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.reported_trade.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.system_event_message = {}
@@ -3482,7 +3482,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.system_event_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry: L - Tick Size Message.
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size_table_entry = {}
@@ -3540,7 +3540,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.tick_size_table_entry.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Leg Directory: Combination Order book Directory Message
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_leg_directory = {}
@@ -3598,7 +3598,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.combination_order_book_leg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Directory
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_directory = {}
@@ -3652,7 +3652,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.market_directory.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_directory = {}
@@ -3806,7 +3806,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.order_book_directory.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.seconds_message = {}
@@ -3848,7 +3848,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.seconds_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.payload = {}
@@ -3880,7 +3880,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_header = {}
@@ -3926,7 +3926,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message = {}
@@ -3996,7 +3996,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.end_of_session = {}
@@ -4015,7 +4015,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.end_of_session.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.heartbeat = {}
@@ -4034,7 +4034,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.messages = {}
@@ -4066,7 +4066,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.messages.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_header = {}
@@ -4119,7 +4119,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.packet = {}

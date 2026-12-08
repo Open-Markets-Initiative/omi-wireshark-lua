@@ -201,7 +201,7 @@ end
 -- Cboe C1Options AuctionFeed Pitch 1.1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Offset: Nanosecond offset from last timestamp
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.auction_end_offset = {}
@@ -229,7 +229,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_end_offset.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Day specific identifier assigned to this auction.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.auction_id = {}
@@ -257,7 +257,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Collared Volume Maximizing Imbalance Minimizing Price computed on combined
 -- Auction-Only and Continuous Book.
 
@@ -292,7 +292,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_only_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.auction_type = {}
@@ -327,7 +327,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Contracts: Cumulative Buy interest at the Reference Price.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.buy_contracts = {}
@@ -355,7 +355,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.buy_contracts.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: Optional user specified value attributed to this quote.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.client_id = {}
@@ -380,7 +380,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.client_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts: Number of contracts available in the auction.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.contracts = {}
@@ -408,7 +408,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.contracts.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.customer_indicator = {}
@@ -441,7 +441,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.customer_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Day specific identifier assigned to this execution
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.execution_id = {}
@@ -469,7 +469,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.execution_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.feed_symbol = {}
@@ -494,7 +494,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.feed_symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Opening price computed on merged continuous and Auction Only book. This is the
 -- Opening Price if the series were to open instantaneously, and as such, may be a collared price.
 
@@ -529,7 +529,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.indicative_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -558,7 +558,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.message_count = {}
@@ -586,7 +586,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.message_length = {}
@@ -614,7 +614,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.message_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.message_type = {}
@@ -673,7 +673,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier: Width multiplier.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.multiplier = {}
@@ -707,7 +707,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.multiplier.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Condition
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.opening_condition = {}
@@ -735,7 +735,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.opening_condition.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Type: Auction Type
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.opening_type = {}
@@ -770,7 +770,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.opening_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.osi_symbol = {}
@@ -795,7 +795,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.osi_symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Executing Broker (optional) of firm attributed to this quote
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.participant_id = {}
@@ -820,7 +820,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.participant_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: This will reflect the NBBO price of the opposite side of the auction at the time of entry.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.price = {}
@@ -854,7 +854,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Cumulative number of contracts executed during the auction.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.quantity = {}
@@ -882,7 +882,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Collared Auction-Only Price.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.reference_price = {}
@@ -916,7 +916,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.reference_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Contracts: Cumulative Sell interest at the Reference Price.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.sell_contracts = {}
@@ -944,7 +944,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.sell_contracts.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.sequence = {}
@@ -972,7 +972,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.sequence.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.side = {}
@@ -1005,7 +1005,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.symbol = {}
@@ -1030,7 +1030,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.symbol_condition = {}
@@ -1063,7 +1063,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.symbol_condition.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Extended: Symbol right padded with spaces.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.symbol_extended = {}
@@ -1088,7 +1088,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.symbol_extended.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds from midnight Eastern Time
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.time = {}
@@ -1126,7 +1126,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.time_offset = {}
@@ -1154,7 +1154,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.time_offset.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Underlying right padded with spaces.
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.underlying = {}
@@ -1179,7 +1179,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.underlying.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.unit = {}
@@ -1207,7 +1207,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.unit.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Type
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.width_type = {}
@@ -1240,7 +1240,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.width_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Time
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.auction_end_time = {}
@@ -1309,7 +1309,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_end_time.dissect = function(buff
   return cboe_c1options_auctionfeed_pitch_v1_1_1.auction_end_offset.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.timestamp = {}
@@ -1383,7 +1383,7 @@ end
 -- Dissect Cboe C1Options AuctionFeed Pitch 1.1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The Width Update message is used to communicate opening quote width
 -- multiplier. This message will be sent at the beginning of the day for all underlyings and in the
 -- event that the exchange decides to change the quote width multiplier on a per underlying basis.
@@ -1427,7 +1427,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.end_of_session_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A symbol mapping message is used to map the 6 character multicast feed
 -- symbol field to an OSI symbol.
 
@@ -1482,7 +1482,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.symbol_mapping_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Update Message: The Width Update message is used to communicate opening quote width
 -- multiplier. This message will be sent at the beginning of the day for all underlyings and in the
 -- event that the exchange decides to change the quote width multiplier on a per underlying basis.
@@ -1538,7 +1538,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.width_update_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of the
 -- Opening and Re-Opening process. An Opening or Re-Opening Auction Summary message for each symbol
 -- is sent at the conclusion of the Opening or Re-Opening process and represents the Cboe opening
@@ -1599,7 +1599,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_summary_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update Message: Options Auction Update messages are used to disseminate price and size
 -- information during the Opening and Re-Opening (halt) process. The Options Auction Update messages
 -- are sent every five seconds during an opening period.
@@ -1675,7 +1675,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_update_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message: Auction Cancel messages are used to disseminate the cancellation of an
 -- earlier Auction Notification message as a result of a user cancelation of the original order, a
 -- user modification request to change the price or increase the original order quantity, or a
@@ -1736,7 +1736,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_trade_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Cancel Message: Auction Cancel messages are used to disseminate the cancellation of an
 -- earlier Auction Notification message as a result of a user cancelation of the original order, a
 -- user modification request to change the price or increase the original order quantity, or a
@@ -1785,7 +1785,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_cancel_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: Auction Notification messages are used to disseminate order details
 -- of an auction. Auctions will be available for a defined period of time known as the exposure
 -- period.
@@ -1869,7 +1869,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.auction_notification_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
 -- Cboe book in the unit specified in the Sequenced Unit Header. This message will be sent at
 -- startup each day.
@@ -1913,7 +1913,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.unit_clear_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is sent whenever the source time for a unit passes over a second
 -- boundary.
 
@@ -1963,7 +1963,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.time_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.payload = {}
@@ -2014,7 +2014,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.message_header = {}
@@ -2060,7 +2060,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.message = {}
@@ -2130,7 +2130,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.heartbeat = {}
@@ -2149,7 +2149,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.messages = {}
@@ -2177,7 +2177,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.messages.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.packet_header = {}
@@ -2234,7 +2234,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_1.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_c1options_auctionfeed_pitch_v1_1_1.packet = {}

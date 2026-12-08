@@ -248,7 +248,7 @@ end
 -- Nyse NyseEquities OpenBook.Aggregated Xdp 2.1.d Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.begin_seq_num = {}
@@ -276,7 +276,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.begin_seq_num.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel for which the request was made.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.channel_id = {}
@@ -304,7 +304,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.channel_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.current_refresh_pkt = {}
@@ -332,7 +332,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.current_refresh_pkt.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message.
 
@@ -375,7 +375,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.delivery_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.end_seq_num = {}
@@ -403,7 +403,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.end_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.exchange_code = {}
@@ -463,7 +463,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.exchange_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: The halt or other condition associated with the security status change.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.halt_condition = {}
@@ -553,7 +553,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.halt_condition.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.id = {}
@@ -581,7 +581,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -610,7 +610,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.last_seq_num.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state of this symbol as of this symbol sequence number.
 
@@ -639,7 +639,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.last_symbol_seq_num.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.lot_size = {}
@@ -667,7 +667,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.lot_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.market_id = {}
@@ -706,7 +706,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.market_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -761,7 +761,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.market_state.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in this packet
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message_count = {}
@@ -789,7 +789,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message_count.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message_size = {}
@@ -817,7 +817,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message_type = {}
@@ -862,7 +862,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: This field contains the minimum price variation
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.mpv = {}
@@ -890,7 +890,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.mpv.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.nanoseconds = {}
@@ -918,7 +918,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.nanoseconds.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.next_source_seq_num = {}
@@ -946,7 +946,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.next_source_seq_num.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Orders: This field contains the number of orders at the current price point
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.num_orders = {}
@@ -974,7 +974,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.num_orders.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.packet_size = {}
@@ -1002,7 +1002,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.packet_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day's closing price for this security.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.prev_close_price = {}
@@ -1030,7 +1030,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.prev_close_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day's closing volume for the security.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.prev_close_volume = {}
@@ -1058,7 +1058,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.prev_close_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: This field contains the price point. Use the Price scale from the symbol mapping index.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.price = {}
@@ -1086,7 +1086,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
 -- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
 -- the Indication Low Price.
@@ -1116,7 +1116,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.price_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
 -- Price.
 
@@ -1145,7 +1145,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.price_2.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.price_resolution = {}
@@ -1179,7 +1179,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.price_resolution.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Price scale for price conversion of the symbol.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.price_scale_code = {}
@@ -1207,7 +1207,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.price_scale_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID of the feed for which the request was made (listed in the feed's client
 -- specification).
 
@@ -1240,7 +1240,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.product_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Count: Number of updates remaining in the event.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.remaining_count = {}
@@ -1268,7 +1268,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.remaining_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client. This can be used
 -- by the client to couple this response with the original request message.
 
@@ -1297,7 +1297,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.request_seq_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field is reserved for future use.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.reserved_1 = {}
@@ -1325,7 +1325,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.reserved_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use. Disregard any content.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.reserved_2 = {}
@@ -1353,7 +1353,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.reserved_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.reserved_4 = {}
@@ -1381,7 +1381,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.reserved_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information. Valid
 -- values: 0 - deliver via UDP.
 
@@ -1414,7 +1414,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.retransmit_method.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted: Y - Yes, N - No.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.round_lot = {}
@@ -1459,7 +1459,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.round_lot.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
 -- 1, 1970 00:00:00 UTC.
 
@@ -1488,7 +1488,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.seconds.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.security_status = {}
@@ -1569,7 +1569,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.security_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Pillar-powered markets.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.security_type = {}
@@ -1656,7 +1656,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.security_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The message sequence number of the first message in this packet
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.sequence_number = {}
@@ -1684,7 +1684,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.session_state = {}
@@ -1727,7 +1727,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.session_state.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: This field indicates the side of the order
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.side = {}
@@ -1772,7 +1772,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client making the request. This field is up to 9 characters, null
 -- terminated.
 
@@ -1814,7 +1814,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.source_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: This field specifies the time when the msg was generated in the order book. The
 -- number represents the number of seconds in UTC time (EPOCH)
 
@@ -1855,7 +1855,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.source_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: This field represents the nanosecond portion within the second in UTC time
 -- (EPOCH)
 
@@ -1884,7 +1884,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.source_time_ns.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code.
 
@@ -1930,7 +1930,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.ssr_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2033,7 +2033,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.ssr_triggering_exchange_id.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
 -- and this security is listed on this exchange.
 
@@ -2062,7 +2062,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.ssr_triggering_volume.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.status = {}
@@ -2131,7 +2131,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: This field contains the full symbol in NYSE Symbology. A sequence of characters
 -- representing the symbol, padded with NULLs.
 
@@ -2173,7 +2173,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: This field identifies the numerical representation of the symbol.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.symbol_index = {}
@@ -2201,7 +2201,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.symbol_index.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: Reserved for future use. Ignore any content.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.symbol_seq_num = {}
@@ -2229,7 +2229,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.symbol_seq_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.system_id = {}
@@ -2257,7 +2257,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.system_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
 -- security is listed on this exchange, then this field is the SSR Trigger Time.
 
@@ -2296,7 +2296,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.total_refresh_pkts = {}
@@ -2324,7 +2324,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.total_refresh_pkts.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: This field indicates the market condition of the security.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.trading_status = {}
@@ -2387,7 +2387,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.trading_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ultra Last Seq Num: To ease recovery of OpenBook Ultra customers, This field contains the last
 -- sequence number of the last message sent out of the OpenBook Ultra feed.
 
@@ -2416,7 +2416,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.ultra_last_seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100.
 
@@ -2445,7 +2445,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.unit_of_trade.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Count: Number of updates. Indicates number of times the following group of fields (Price,
 -- Volume, Side, NumOrders) will be repeated in the message. Default value is 1
 
@@ -2474,7 +2474,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.update_count.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: This field contains the total interest quantity in shares at a price point
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.volume = {}
@@ -2502,7 +2502,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.timestamp = {}
@@ -2557,7 +2557,7 @@ end
 -- Dissect Nyse NyseEquities OpenBook.Aggregated Xdp 2.1.d
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Price Point: Delta Message Price Point
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.delta_price_point = {}
@@ -2617,7 +2617,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.delta_price_point.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Delta Update Message: A Delta Update message provides information about price updates
 -- for symbol.
 
@@ -2711,7 +2711,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.orderbook_delta_update_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Price Point: Snapshot Message Price Point
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.snapshot_price_point = {}
@@ -2771,7 +2771,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.snapshot_price_point.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Snapshot Message: A Snapshot Update message provides the full depth of book for the
 -- symbol.
 
@@ -2880,7 +2880,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.orderbook_snapshot_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -2924,7 +2924,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.heartbeat_response_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: Request Response messages from the Aggregated Request Server differ in
 -- format from that shown in the Common Client Specification.
 
@@ -2983,7 +2983,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.request_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.full_refresh_header = {}
@@ -3029,7 +3029,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.full_refresh_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels is of this type.
 
@@ -3098,7 +3098,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.refresh_header_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
 -- to inform clients of unavailability of a range of messages (or part of a range) for which they
 -- may have requested a retransmission.
@@ -3154,7 +3154,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message_unavailable_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Refresh Request message via TCP to the
 -- Request Controller.
@@ -3210,7 +3210,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.refresh_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -3269,7 +3269,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_request_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller.
@@ -3329,7 +3329,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.retransmission_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -3439,7 +3439,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.security_status_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an Pillar
 -- Publisher, the publisher may send a full state refresh for every symbol affected. This
 -- unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of
@@ -3504,7 +3504,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.symbol_clear_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
 -- Publisher failover. It provides referential data for a single specified symbol.
@@ -3616,7 +3616,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.symbol_index_mapping_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: For high-volume feeds, this message is sent at the start of every
 -- second during periods of active data publication. The client can concatenate the SourceTime field
 -- with the SourceTimeNS field in subsequent market data messages to get full 8-byte Matching Engine
@@ -3676,7 +3676,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.source_time_reference_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -3738,7 +3738,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.sequence_number_reset_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.payload = {}
@@ -3771,7 +3771,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message_header = {}
@@ -3817,7 +3817,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message = {}
@@ -3883,7 +3883,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.send_time = {}
@@ -3946,7 +3946,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.send_time.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.packet_header = {}
@@ -4004,7 +4004,7 @@ nyse_nyseequities_openbookaggregated_xdp_v2_1_d.packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Xdp Udp Packet
 
 nyse_nyseequities_openbookaggregated_xdp_v2_1_d.packet = {}

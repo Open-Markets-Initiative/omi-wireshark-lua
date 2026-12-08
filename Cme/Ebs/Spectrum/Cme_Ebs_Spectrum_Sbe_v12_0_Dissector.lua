@@ -184,7 +184,7 @@ end
 -- Cme Ebs Spectrum Sbe 12.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side: Indicates which side is aggressor of the trade
 
 cme_ebs_spectrum_sbe_v12_0.aggressor_side = {}
@@ -222,7 +222,7 @@ cme_ebs_spectrum_sbe_v12_0.aggressor_side.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 cme_ebs_spectrum_sbe_v12_0.block_length = {}
@@ -250,7 +250,7 @@ cme_ebs_spectrum_sbe_v12_0.block_length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type
 
 cme_ebs_spectrum_sbe_v12_0.encoding_type = {}
@@ -282,7 +282,7 @@ cme_ebs_spectrum_sbe_v12_0.encoding_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Instrument Full Name: Financial instrument long name
 
 cme_ebs_spectrum_sbe_v12_0.financial_instrument_full_name = {}
@@ -323,7 +323,7 @@ cme_ebs_spectrum_sbe_v12_0.financial_instrument_full_name.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Guid: External unique instrument ID
 
 cme_ebs_spectrum_sbe_v12_0.instrument_guid = {}
@@ -351,7 +351,7 @@ cme_ebs_spectrum_sbe_v12_0.instrument_guid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px: Market Data entry price
 
 cme_ebs_spectrum_sbe_v12_0.md_entry_px = {}
@@ -395,7 +395,7 @@ cme_ebs_spectrum_sbe_v12_0.md_entry_px.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size: Market Data entry size
 
 cme_ebs_spectrum_sbe_v12_0.md_entry_size = {}
@@ -428,7 +428,7 @@ cme_ebs_spectrum_sbe_v12_0.md_entry_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Time: Time of the last market event that contributed to element calculation or
 -- publication
 
@@ -457,7 +457,7 @@ cme_ebs_spectrum_sbe_v12_0.md_entry_time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: Packet Sequence Number
 
 cme_ebs_spectrum_sbe_v12_0.message_sequence_number = {}
@@ -485,7 +485,7 @@ cme_ebs_spectrum_sbe_v12_0.message_sequence_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size
 
 cme_ebs_spectrum_sbe_v12_0.message_size = {}
@@ -513,7 +513,7 @@ cme_ebs_spectrum_sbe_v12_0.message_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 cme_ebs_spectrum_sbe_v12_0.num_in_group = {}
@@ -541,7 +541,7 @@ cme_ebs_spectrum_sbe_v12_0.num_in_group.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Settl Flag: Previous day elements, Global or Regional, will contain the value 4 -
 -- entry from previous business date
 
@@ -575,7 +575,7 @@ cme_ebs_spectrum_sbe_v12_0.open_close_settl_flag.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number
 
 cme_ebs_spectrum_sbe_v12_0.packet_sequence_number = {}
@@ -603,7 +603,7 @@ cme_ebs_spectrum_sbe_v12_0.packet_sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id
 
 cme_ebs_spectrum_sbe_v12_0.schema_id = {}
@@ -635,7 +635,7 @@ cme_ebs_spectrum_sbe_v12_0.schema_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: SecurityID as referenced in MDP3 and Ilink3 protocols
 
 cme_ebs_spectrum_sbe_v12_0.security_id = {}
@@ -663,7 +663,7 @@ cme_ebs_spectrum_sbe_v12_0.security_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Event: Signals the start of the next Global day or a Global day roll
 
 cme_ebs_spectrum_sbe_v12_0.security_trading_event = {}
@@ -695,7 +695,7 @@ cme_ebs_spectrum_sbe_v12_0.security_trading_event.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Packet Sending Time
 
 cme_ebs_spectrum_sbe_v12_0.sending_time = {}
@@ -723,7 +723,7 @@ cme_ebs_spectrum_sbe_v12_0.sending_time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spectrum Md Entry Type: Market Data entry type, identifies the element
 
 cme_ebs_spectrum_sbe_v12_0.spectrum_md_entry_type = {}
@@ -768,7 +768,7 @@ cme_ebs_spectrum_sbe_v12_0.spectrum_md_entry_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Unique instrument symbol
 
 cme_ebs_spectrum_sbe_v12_0.symbol = {}
@@ -809,7 +809,7 @@ cme_ebs_spectrum_sbe_v12_0.symbol.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Sending Time: Packet Sending Time
 
 cme_ebs_spectrum_sbe_v12_0.tcp_sending_time = {}
@@ -837,7 +837,7 @@ cme_ebs_spectrum_sbe_v12_0.tcp_sending_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 cme_ebs_spectrum_sbe_v12_0.template_id = {}
@@ -874,7 +874,7 @@ cme_ebs_spectrum_sbe_v12_0.template_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ticker Md Entry Type: Market Data entry type, identifies the element
 
 cme_ebs_spectrum_sbe_v12_0.ticker_md_entry_type = {}
@@ -949,7 +949,7 @@ cme_ebs_spectrum_sbe_v12_0.ticker_md_entry_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: The associated region market hours considered for the calculation of the
 -- element. The element is calculated from market events occurring during the region's open-close
 -- hours
@@ -1001,7 +1001,7 @@ cme_ebs_spectrum_sbe_v12_0.trading_session_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Publication event time, sent in number of nanoseconds since Unix epoch
 
 cme_ebs_spectrum_sbe_v12_0.transact_time = {}
@@ -1029,7 +1029,7 @@ cme_ebs_spectrum_sbe_v12_0.transact_time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version
 
 cme_ebs_spectrum_sbe_v12_0.version = {}
@@ -1066,7 +1066,7 @@ end
 -- Dissect Cme Ebs Spectrum Sbe 12.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Day Roll
 
 cme_ebs_spectrum_sbe_v12_0.global_day_roll = {}
@@ -1112,7 +1112,7 @@ cme_ebs_spectrum_sbe_v12_0.global_day_roll.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Refresh Ticker Group: Number of entries in Market Data message
 
 cme_ebs_spectrum_sbe_v12_0.snapshot_refresh_ticker_group = {}
@@ -1184,7 +1184,7 @@ cme_ebs_spectrum_sbe_v12_0.snapshot_refresh_ticker_group.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size: Repeating group dimensions
 
 cme_ebs_spectrum_sbe_v12_0.group_size = {}
@@ -1230,7 +1230,7 @@ cme_ebs_spectrum_sbe_v12_0.group_size.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Refresh Ticker Groups: NoMDEntries Block
 
 cme_ebs_spectrum_sbe_v12_0.snapshot_refresh_ticker_groups = {}
@@ -1289,7 +1289,7 @@ cme_ebs_spectrum_sbe_v12_0.snapshot_refresh_ticker_groups.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Event Indicator: EventIndicator bit set
 
 cme_ebs_spectrum_sbe_v12_0.match_event_indicator = {}
@@ -1344,7 +1344,7 @@ cme_ebs_spectrum_sbe_v12_0.match_event_indicator.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Snapshot Refresh Ticker
 
 cme_ebs_spectrum_sbe_v12_0.md_snapshot_refresh_ticker = {}
@@ -1421,7 +1421,7 @@ cme_ebs_spectrum_sbe_v12_0.md_snapshot_refresh_ticker.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Refresh Spectrum Group: Number of entries in Market Data message
 
 cme_ebs_spectrum_sbe_v12_0.snapshot_refresh_spectrum_group = {}
@@ -1481,7 +1481,7 @@ cme_ebs_spectrum_sbe_v12_0.snapshot_refresh_spectrum_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Refresh Spectrum Groups: NoMDEntries Block
 
 cme_ebs_spectrum_sbe_v12_0.snapshot_refresh_spectrum_groups = {}
@@ -1540,7 +1540,7 @@ cme_ebs_spectrum_sbe_v12_0.snapshot_refresh_spectrum_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Snapshot Refresh Spectrum
 
 cme_ebs_spectrum_sbe_v12_0.md_snapshot_refresh_spectrum = {}
@@ -1617,7 +1617,7 @@ cme_ebs_spectrum_sbe_v12_0.md_snapshot_refresh_spectrum.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Ticker Group: Number of entries in Market Data message
 
 cme_ebs_spectrum_sbe_v12_0.incremental_refresh_ticker_group = {}
@@ -1705,7 +1705,7 @@ cme_ebs_spectrum_sbe_v12_0.incremental_refresh_ticker_group.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Ticker Groups: NoMDEntries Block
 
 cme_ebs_spectrum_sbe_v12_0.incremental_refresh_ticker_groups = {}
@@ -1764,7 +1764,7 @@ cme_ebs_spectrum_sbe_v12_0.incremental_refresh_ticker_groups.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Ticker
 
 cme_ebs_spectrum_sbe_v12_0.md_incremental_refresh_ticker = {}
@@ -1821,7 +1821,7 @@ cme_ebs_spectrum_sbe_v12_0.md_incremental_refresh_ticker.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Spectrum Group: Number of entries in Market Data message
 
 cme_ebs_spectrum_sbe_v12_0.incremental_refresh_spectrum_group = {}
@@ -1897,7 +1897,7 @@ cme_ebs_spectrum_sbe_v12_0.incremental_refresh_spectrum_group.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Spectrum Groups: NoMDEntries Block
 
 cme_ebs_spectrum_sbe_v12_0.incremental_refresh_spectrum_groups = {}
@@ -1956,7 +1956,7 @@ cme_ebs_spectrum_sbe_v12_0.incremental_refresh_spectrum_groups.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Spectrum
 
 cme_ebs_spectrum_sbe_v12_0.md_incremental_refresh_spectrum = {}
@@ -2013,7 +2013,7 @@ cme_ebs_spectrum_sbe_v12_0.md_incremental_refresh_spectrum.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Heartbeat
 
 cme_ebs_spectrum_sbe_v12_0.admin_heartbeat = {}
@@ -2032,7 +2032,7 @@ cme_ebs_spectrum_sbe_v12_0.admin_heartbeat.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cme_ebs_spectrum_sbe_v12_0.payload = {}
@@ -2057,7 +2057,7 @@ cme_ebs_spectrum_sbe_v12_0.payload.dissect = function(buffer, offset, packet, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Binary Header: Template ID and length of message root
 
 cme_ebs_spectrum_sbe_v12_0.simple_binary_header = {}
@@ -2111,7 +2111,7 @@ cme_ebs_spectrum_sbe_v12_0.simple_binary_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message Size followed by the Simple Binary Header
 
 cme_ebs_spectrum_sbe_v12_0.message_header = {}
@@ -2157,7 +2157,7 @@ cme_ebs_spectrum_sbe_v12_0.message_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Message: Cme Market Data Message
 
 cme_ebs_spectrum_sbe_v12_0.tcp_message = {}
@@ -2215,7 +2215,7 @@ cme_ebs_spectrum_sbe_v12_0.tcp_message.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Header: Cme Technical Header
 
 cme_ebs_spectrum_sbe_v12_0.technical_header = {}
@@ -2265,7 +2265,7 @@ cme_ebs_spectrum_sbe_v12_0.technical_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Frame: One technical header framed Cme Sbe message
 
 cme_ebs_spectrum_sbe_v12_0.tcp_frame = {}
@@ -2343,7 +2343,7 @@ local tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: Cme Sbe Tcp Packet
 
 cme_ebs_spectrum_sbe_v12_0.tcp_packet = {}
@@ -2389,7 +2389,7 @@ cme_ebs_spectrum_sbe_v12_0.tcp_packet.dissect = function(buffer, packet, parent)
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mdp3 Message: Cme Market Data Message
 
 cme_ebs_spectrum_sbe_v12_0.mdp3_message = {}
@@ -2449,7 +2449,7 @@ cme_ebs_spectrum_sbe_v12_0.mdp3_message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Packet Header: Cme Mdp Packet Header
 
 cme_ebs_spectrum_sbe_v12_0.binary_packet_header = {}
@@ -2495,7 +2495,7 @@ cme_ebs_spectrum_sbe_v12_0.binary_packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Cme Mdp Packet
 
 cme_ebs_spectrum_sbe_v12_0.udp_packet = {}

@@ -187,7 +187,7 @@ end
 -- Gpw Wse OrderBook Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Type: This field identifies the type of operation on order book
 
 gpw_wse_orderbook_xdp_v6_8.action_type = {}
@@ -223,7 +223,7 @@ gpw_wse_orderbook_xdp_v6_8.action_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregated Volume: Total quantity of orders at the given price level BondSpot: Not applicable
 
 gpw_wse_orderbook_xdp_v6_8.aggregated_volume = {}
@@ -251,7 +251,7 @@ gpw_wse_orderbook_xdp_v6_8.aggregated_volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Id: Code identifying the application where the orderbooks are retransmitted
 
 gpw_wse_orderbook_xdp_v6_8.application_id = {}
@@ -280,7 +280,7 @@ gpw_wse_orderbook_xdp_v6_8.application_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
 -- is ZliB compressed
 
@@ -317,7 +317,7 @@ gpw_wse_orderbook_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instance Num: Indicates the number of trading units for which the orderbooks are rebroadcast
 
 gpw_wse_orderbook_xdp_v6_8.instance_num = {}
@@ -345,7 +345,7 @@ gpw_wse_orderbook_xdp_v6_8.instance_num.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Id: Not used
 
 gpw_wse_orderbook_xdp_v6_8.link_id = {}
@@ -373,7 +373,7 @@ gpw_wse_orderbook_xdp_v6_8.link_id.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Length of the message body, excluding the 2 byte MsgSize field
 
 gpw_wse_orderbook_xdp_v6_8.message_size = {}
@@ -401,7 +401,7 @@ gpw_wse_orderbook_xdp_v6_8.message_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 gpw_wse_orderbook_xdp_v6_8.message_type = {}
@@ -434,7 +434,7 @@ gpw_wse_orderbook_xdp_v6_8.message_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msg Entries: The number of messages that are contained within the packet
 
 gpw_wse_orderbook_xdp_v6_8.number_msg_entries = {}
@@ -462,7 +462,7 @@ gpw_wse_orderbook_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Orders: Number of orders in the Book at the price of the current order BondSpot: Not
 -- applicable
 
@@ -491,7 +491,7 @@ gpw_wse_orderbook_xdp_v6_8.number_orders.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Date: Date of order (YYYYMMDD)
 
 gpw_wse_orderbook_xdp_v6_8.order_date = {}
@@ -522,7 +522,7 @@ gpw_wse_orderbook_xdp_v6_8.order_date.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Identifies the uniqueness of the order, when combined with OrderDate
 
 gpw_wse_orderbook_xdp_v6_8.order_id = {}
@@ -550,7 +550,7 @@ gpw_wse_orderbook_xdp_v6_8.order_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Origin: Not used
 
 gpw_wse_orderbook_xdp_v6_8.order_origin = {}
@@ -578,7 +578,7 @@ gpw_wse_orderbook_xdp_v6_8.order_origin.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Date: Date giving the priority of the order (YYYYMMDD)
 
 gpw_wse_orderbook_xdp_v6_8.order_priority_date = {}
@@ -609,7 +609,7 @@ gpw_wse_orderbook_xdp_v6_8.order_priority_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Micro Secs: Number of micro seconds in the current millisecond BondSpot: Set to
 -- zero
 
@@ -638,7 +638,7 @@ gpw_wse_orderbook_xdp_v6_8.order_priority_micro_secs.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Time: Time giving the priority of the order (HHMMSSsss)
 
 gpw_wse_orderbook_xdp_v6_8.order_priority_time = {}
@@ -671,7 +671,7 @@ gpw_wse_orderbook_xdp_v6_8.order_priority_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of Order
 
 gpw_wse_orderbook_xdp_v6_8.order_type = {}
@@ -725,7 +725,7 @@ gpw_wse_orderbook_xdp_v6_8.order_type.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet including the 16 byte packet header
 
 gpw_wse_orderbook_xdp_v6_8.packet_length = {}
@@ -753,7 +753,7 @@ gpw_wse_orderbook_xdp_v6_8.packet_length.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
 -- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
 -- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
@@ -784,7 +784,7 @@ gpw_wse_orderbook_xdp_v6_8.packet_sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
 -- value, 501 for Market Data messages, for every feed the document specifies
 
@@ -817,7 +817,7 @@ gpw_wse_orderbook_xdp_v6_8.packet_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price (Tto be calculated with the PriceScaleCode
 
 gpw_wse_orderbook_xdp_v6_8.price = {}
@@ -845,7 +845,7 @@ gpw_wse_orderbook_xdp_v6_8.price.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Applicable to all prices in the message
 
 gpw_wse_orderbook_xdp_v6_8.price_scale_code = {}
@@ -873,7 +873,7 @@ gpw_wse_orderbook_xdp_v6_8.price_scale_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: For future use
 
 gpw_wse_orderbook_xdp_v6_8.reserved_1 = {}
@@ -901,7 +901,7 @@ gpw_wse_orderbook_xdp_v6_8.reserved_1.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Indicator: Indicates the status of the retransmission for the instance of the
 -- trading engine
 
@@ -935,7 +935,7 @@ gpw_wse_orderbook_xdp_v6_8.retransmission_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
 -- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
 -- trait represents, so the field carries no epoch and a reader resolves the absolute time against
@@ -966,7 +966,7 @@ gpw_wse_orderbook_xdp_v6_8.send_time.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
 -- values are described in the XDP CDE Configuration document, a companion this specification does
 -- not reproduce, so no value set is declared here
@@ -996,7 +996,7 @@ gpw_wse_orderbook_xdp_v6_8.service_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the order
 
 gpw_wse_orderbook_xdp_v6_8.side = {}
@@ -1040,7 +1040,7 @@ gpw_wse_orderbook_xdp_v6_8.side.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Seq Num: This field specifies the sequence number assigned by the source system to this
 -- message
 
@@ -1069,7 +1069,7 @@ gpw_wse_orderbook_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: This field specifies the time when the Order Update is generated
 
 gpw_wse_orderbook_xdp_v6_8.source_time = {}
@@ -1121,7 +1121,7 @@ gpw_wse_orderbook_xdp_v6_8.source_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Micro Secs: Number of micro seconds
 
 gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs = {}
@@ -1149,7 +1149,7 @@ gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: UTP-MD proprietary identification of the instrument
 
 gpw_wse_orderbook_xdp_v6_8.symbol_index = {}
@@ -1177,7 +1177,7 @@ gpw_wse_orderbook_xdp_v6_8.symbol_index.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: The ID of the originating Exchange/System of the message
 
 gpw_wse_orderbook_xdp_v6_8.system_id = {}
@@ -1211,7 +1211,7 @@ gpw_wse_orderbook_xdp_v6_8.system_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Displayed quantity of the order
 
 gpw_wse_orderbook_xdp_v6_8.volume = {}
@@ -1244,7 +1244,7 @@ end
 -- Dissect Gpw Wse OrderBook Xdp 6.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Retransmission Delimiter Message: The Orderbook retransmission delimiter message is
 -- set to clean then update the market sheet with the orders from previous days still remaining in
 -- the order book
@@ -1304,7 +1304,7 @@ gpw_wse_orderbook_xdp_v6_8.order_book_retransmission_delimiter_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Update Market Sheet Message: The Order update message generated by the trading engine UTP
 -- indicates the creation or modification of a line in the "market sheet" (a.k.a
 
@@ -1431,7 +1431,7 @@ gpw_wse_orderbook_xdp_v6_8.order_update_market_sheet_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 gpw_wse_orderbook_xdp_v6_8.payload = {}
@@ -1452,7 +1452,7 @@ gpw_wse_orderbook_xdp_v6_8.payload.dissect = function(buffer, offset, packet, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 gpw_wse_orderbook_xdp_v6_8.message_header = {}
@@ -1498,7 +1498,7 @@ gpw_wse_orderbook_xdp_v6_8.message_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 gpw_wse_orderbook_xdp_v6_8.message = {}
@@ -1564,7 +1564,7 @@ gpw_wse_orderbook_xdp_v6_8.message.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
 
 gpw_wse_orderbook_xdp_v6_8.message_buffer = {}
@@ -1645,7 +1645,7 @@ gpw_wse_orderbook_xdp_v6_8.message_buffer.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: All messages are preceded by a common packet header format, which section 1.1
 -- states for every Market Information message
 
@@ -1712,7 +1712,7 @@ gpw_wse_orderbook_xdp_v6_8.packet_header.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gpw Xdp Udp Packet
 
 gpw_wse_orderbook_xdp_v6_8.packet = {}

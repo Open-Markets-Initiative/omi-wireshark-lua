@@ -244,7 +244,7 @@ local tree = {
 -- BlueOceanAts BlueEquities Memo Sbe 1.14 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Blue Ocean Udp Block length
 
 blueoceanats_blueequities_memo_sbe_v1_14.block_length = {}
@@ -272,7 +272,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.block_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length Short: The total space reserved for a single repeating group entry
 
 blueoceanats_blueequities_memo_sbe_v1_14.block_length_short = {}
@@ -300,7 +300,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.block_length_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Group Id: Unique identifier of a custom cancel group
 
 blueoceanats_blueequities_memo_sbe_v1_14.cancel_group_id = {}
@@ -333,7 +333,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.cancel_group_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Reason code for the order cancellation
 
 blueoceanats_blueequities_memo_sbe_v1_14.cancel_reason = {}
@@ -425,7 +425,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.cancel_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ClOrdId: Unique identifier of the order as assigned by the client, unique within a single trading
 -- day
 
@@ -467,7 +467,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.clordid.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Total number of messages to include in the replay
 
 blueoceanats_blueequities_memo_sbe_v1_14.count = {}
@@ -495,7 +495,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Total quantity filled
 
 blueoceanats_blueequities_memo_sbe_v1_14.cum_qty = {}
@@ -523,7 +523,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.cum_qty.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Capacity: Capacity of the customer placing the order; defaults to
 -- MemberTradingOnTheirOwnAccount when unspecified
 
@@ -558,7 +558,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.cust_order_capacity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Reason: Code identifying the reason a cancel request was rejected
 
 blueoceanats_blueequities_memo_sbe_v1_14.cxl_rej_reason = {}
@@ -628,7 +628,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.cxl_rej_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Response To: Identifies the request type the cancel reject was issued for
 
 blueoceanats_blueequities_memo_sbe_v1_14.cxl_rej_response_to = {}
@@ -673,7 +673,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.cxl_rej_response_to.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Method: The method used when refreshing displayed quantity of a reserve order; null for a
 -- fully displayed order
 
@@ -730,7 +730,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.display_method.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Min Incr: The minimum increment used when calculating a random refresh of the display
 -- quantity
 
@@ -764,7 +764,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.display_min_incr.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Quantity of the order to be displayed
 
 blueoceanats_blueequities_memo_sbe_v1_14.display_qty = {}
@@ -797,7 +797,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.display_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Unique identifier of the execution message as assigned by the exchange, unique within a
 -- single trading day
 
@@ -826,7 +826,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.exec_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id: The Exec Id of the execution being corrected or broken
 
 blueoceanats_blueequities_memo_sbe_v1_14.exec_ref_id = {}
@@ -854,7 +854,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.exec_ref_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason: Defines the reason for a restatement
 
 blueoceanats_blueequities_memo_sbe_v1_14.exec_restatement_reason = {}
@@ -889,7 +889,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.exec_restatement_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: Expiration time of a GoodForTime order, at least one millisecond in the future;
 -- defaults to the end of the post market session, nanoseconds since the unix epoch
 
@@ -923,7 +923,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.expire_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Restatement Reason: Defines the extended reason for a restatement
 
 blueoceanats_blueequities_memo_sbe_v1_14.extended_restatement_reason = {}
@@ -982,7 +982,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.extended_restatement_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Higher Than Price: Mass cancel filter including any order with a higher or equal limit price;
 -- usable only with a specific symbol
 
@@ -1027,7 +1027,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.higher_than_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Liquidity Ind: Indicator denoting whether the referenced order removed liquidity from or
 -- added liquidity to the book
 
@@ -1083,7 +1083,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.last_liquidity_ind.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Mkt: Market of execution for the last fill, or the market an order was routed to, as an Iso
 -- 10383 Mic
 
@@ -1125,7 +1125,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.last_mkt.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of this last fill, a signed mantissa scaled by a constant exponent of -6
 
 blueoceanats_blueequities_memo_sbe_v1_14.last_px = {}
@@ -1159,7 +1159,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.last_px.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px Optional: Price of this last fill, a signed mantissa scaled by a constant exponent of -6
 
 blueoceanats_blueequities_memo_sbe_v1_14.last_px_optional = {}
@@ -1203,7 +1203,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.last_px_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Quantity bought or sold on this last fill
 
 blueoceanats_blueequities_memo_sbe_v1_14.last_qty = {}
@@ -1231,7 +1231,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.last_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty Optional: Quantity bought or sold on this last fill
 
 blueoceanats_blueequities_memo_sbe_v1_14.last_qty_optional = {}
@@ -1264,7 +1264,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.last_qty_optional.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares: Quantity bought or sold on this last fill
 
 blueoceanats_blueequities_memo_sbe_v1_14.last_shares = {}
@@ -1297,7 +1297,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.last_shares.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity open for further execution
 
 blueoceanats_blueequities_memo_sbe_v1_14.leaves_qty = {}
@@ -1325,7 +1325,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.leaves_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Id Optional: A link identifier clients assign for their own order tracking
 
 blueoceanats_blueequities_memo_sbe_v1_14.link_id_optional = {}
@@ -1371,7 +1371,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.link_id_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Broker Optional: For a short sell order, the broker Mpid the member borrows shares from; a
 -- port may be configured to require it
 
@@ -1418,7 +1418,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.locate_broker_optional.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Reqd: Required on Short Sell and Short Sell Exempt orders; the only acceptable value N
 -- indicates the member has secured the required locate
 
@@ -1462,7 +1462,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.locate_reqd.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Code: The code for the rejection type
 
 blueoceanats_blueequities_memo_sbe_v1_14.login_reject_code = {}
@@ -1497,7 +1497,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.login_reject_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Than Price: Mass cancel filter including any order with a lower or equal limit price;
 -- usable only with a specific symbol
 
@@ -1542,7 +1542,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.lower_than_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: Code identifying the reason a mass cancellation request was rejected
 
 blueoceanats_blueequities_memo_sbe_v1_14.mass_cancel_reject_reason = {}
@@ -1586,7 +1586,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.mass_cancel_reject_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Sequence Number: The maximum sequence number currently published on this stream
 
 blueoceanats_blueequities_memo_sbe_v1_14.max_sequence_number = {}
@@ -1614,7 +1614,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.max_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages which were sent in the replay
 
 blueoceanats_blueequities_memo_sbe_v1_14.message_count = {}
@@ -1642,7 +1642,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.message_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total bytes following the header (does not include this header)
 
 blueoceanats_blueequities_memo_sbe_v1_14.message_length = {}
@@ -1670,7 +1670,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.message_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 blueoceanats_blueequities_memo_sbe_v1_14.message_type = {}
@@ -1718,7 +1718,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum quantity of an order to be executed
 
 blueoceanats_blueequities_memo_sbe_v1_14.min_qty = {}
@@ -1751,7 +1751,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.min_qty.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: The first requested sequence number
 
 blueoceanats_blueequities_memo_sbe_v1_14.next_sequence_number = {}
@@ -1779,7 +1779,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.next_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Groups: A count of repeating groups at the root level of the message
 
 blueoceanats_blueequities_memo_sbe_v1_14.num_groups = {}
@@ -1807,7 +1807,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.num_groups.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group: A counter representing the number of entries in the repeating group
 
 blueoceanats_blueequities_memo_sbe_v1_14.num_in_group = {}
@@ -1835,7 +1835,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.num_in_group.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status: The status of the order
 
 blueoceanats_blueequities_memo_sbe_v1_14.ord_status = {}
@@ -1901,7 +1901,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.ord_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Type of the order
 
 blueoceanats_blueequities_memo_sbe_v1_14.ord_type = {}
@@ -1949,7 +1949,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.ord_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Designates the capacity of the firm placing the order
 
 blueoceanats_blueequities_memo_sbe_v1_14.order_capacity = {}
@@ -1997,7 +1997,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.order_capacity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Order Id as assigned by the exchange
 
 blueoceanats_blueequities_memo_sbe_v1_14.order_id = {}
@@ -2025,7 +2025,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.order_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Optional: Order Id as assigned by the exchange
 
 blueoceanats_blueequities_memo_sbe_v1_14.order_id_optional = {}
@@ -2058,7 +2058,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.order_id_optional.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Quantity ordered, the number of shares; may not exceed 1MM shares or 30MM notional
 
 blueoceanats_blueequities_memo_sbe_v1_14.order_qty = {}
@@ -2086,7 +2086,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.order_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: Code identifying the reason an order was rejected
 
 blueoceanats_blueequities_memo_sbe_v1_14.order_reject_reason = {}
@@ -2212,7 +2212,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.order_reject_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId: The ClOrdID of the previous order, not the initial order of the day
 
 blueoceanats_blueequities_memo_sbe_v1_14.origclordid = {}
@@ -2253,7 +2253,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.origclordid.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId Optional: The ClOrdID of the previous order, not the initial order of the day
 
 blueoceanats_blueequities_memo_sbe_v1_14.origclordid_optional = {}
@@ -2299,7 +2299,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.origclordid_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id New Order Single Party Id: The Mpid as stated in the order, or the default Mpid for the
 -- account when the order did not specify one
 
@@ -2341,7 +2341,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.party_id_new_order_single_party_id.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Source: Identifies the class or source of the Party Id; the exchange currently accepts C
 -- for a generally accepted Mpid
 
@@ -2380,7 +2380,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.party_id_source.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role: Identifies the type or role of the Party Id specified
 
 blueoceanats_blueequities_memo_sbe_v1_14.party_role = {}
@@ -2412,7 +2412,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.party_role.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset Value: Signed amount added to the peg for a pegged order
 
 blueoceanats_blueequities_memo_sbe_v1_14.peg_offset_value = {}
@@ -2456,7 +2456,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.peg_offset_value.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Price Type: Defines the type of peg used in a peg order
 
 blueoceanats_blueequities_memo_sbe_v1_14.peg_price_type = {}
@@ -2497,7 +2497,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.peg_price_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Message Count: The number of messages to be delivered in this replay
 
 blueoceanats_blueequities_memo_sbe_v1_14.pending_message_count = {}
@@ -2525,7 +2525,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.pending_message_count.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price per unit of quantity, per share, a signed mantissa scaled by a constant exponent of
 -- -6
 
@@ -2570,7 +2570,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Reject Code: The code for the rejection type
 
 blueoceanats_blueequities_memo_sbe_v1_14.replay_reject_code = {}
@@ -2605,7 +2605,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.replay_reject_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Behavior: Defines the reprice behavior when the market is locked or crossed
 
 blueoceanats_blueequities_memo_sbe_v1_14.reprice_behavior = {}
@@ -2646,7 +2646,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.reprice_behavior.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Frequency: Defines the frequency of a reprice; an order is not repriced when this is
 -- absent
 
@@ -2691,7 +2691,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.reprice_frequency.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserve Replenish Timing: Defines the replenishment timing behavior for a reserve order
 
 blueoceanats_blueequities_memo_sbe_v1_14.reserve_replenish_timing = {}
@@ -2732,7 +2732,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.reserve_replenish_timing.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Group Id: Unique identifier of a custom risk control set applied to this order; the null
 -- value disables custom risk controls
 
@@ -2766,7 +2766,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.risk_group_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 blueoceanats_blueequities_memo_sbe_v1_14.schema_id = {}
@@ -2798,7 +2798,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.schema_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group: Security listing tape indicator, A, B or C
 
 blueoceanats_blueequities_memo_sbe_v1_14.security_group = {}
@@ -2836,7 +2836,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.security_group.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Prevention: The desired behavior in the event of a wash; the null value disables self
 -- trade prevention
 
@@ -2887,7 +2887,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.self_trade_prevention.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: The time the message was sent, nanoseconds since the unix epoch
 
 blueoceanats_blueequities_memo_sbe_v1_14.sending_time = {}
@@ -2915,7 +2915,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.sending_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The identifier for the session for which data is desired
 
 blueoceanats_blueequities_memo_sbe_v1_14.session_id = {}
@@ -2943,7 +2943,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.session_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of order
 
 blueoceanats_blueequities_memo_sbe_v1_14.side = {}
@@ -2994,7 +2994,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.side.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: Side of order; null when side is not used as a cancel filter
 
 blueoceanats_blueequities_memo_sbe_v1_14.side_optional = {}
@@ -3053,7 +3053,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.side_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Group Id: Unique identifier of a custom self trade prevention group
 
 blueoceanats_blueequities_memo_sbe_v1_14.stp_group_id = {}
@@ -3086,7 +3086,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.stp_group_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Reject Code: The code for the rejection type
 
 blueoceanats_blueequities_memo_sbe_v1_14.stream_reject_code = {}
@@ -3120,7 +3120,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.stream_reject_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supported Request Mode: The request mode that this connection supports
 
 blueoceanats_blueequities_memo_sbe_v1_14.supported_request_mode = {}
@@ -3154,7 +3154,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.supported_request_mode.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Cms symbol tradable instrument
 
 blueoceanats_blueequities_memo_sbe_v1_14.symbol = {}
@@ -3195,7 +3195,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx: Cms symbol suffix, additional information about the security such as preferred or
 -- warrants
 
@@ -3242,7 +3242,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.symbol_sfx.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 blueoceanats_blueequities_memo_sbe_v1_14.template_id = {}
@@ -3292,7 +3292,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.template_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Defines the time during which an order is eligible for execution
 
 blueoceanats_blueequities_memo_sbe_v1_14.time_in_force = {}
@@ -3346,7 +3346,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.time_in_force.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Login Token
 
 blueoceanats_blueequities_memo_sbe_v1_14.token = {}
@@ -3374,7 +3374,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.token.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Type: Login Token type
 
 blueoceanats_blueequities_memo_sbe_v1_14.token_type = {}
@@ -3402,7 +3402,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.token_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sequence Count: The count of messages that were sent on this stream
 
 blueoceanats_blueequities_memo_sbe_v1_14.total_sequence_count = {}
@@ -3430,7 +3430,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.total_sequence_count.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: The time at which the transaction occurred, nanoseconds since the unix epoch
 
 blueoceanats_blueequities_memo_sbe_v1_14.transact_time = {}
@@ -3458,7 +3458,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.transact_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id: Identifier assigned to the trade by the matching system; filled on a best effort
 -- basis for executions routed to another exchange
 
@@ -3487,7 +3487,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.trd_match_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Matching Id: Identifier assigned to the trade by the matching system; filled on a best effort
 -- basis for executions routed to another exchange
 
@@ -3516,7 +3516,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.trd_matching_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 blueoceanats_blueequities_memo_sbe_v1_14.version = {}
@@ -3553,7 +3553,7 @@ end
 -- Dissect BlueOceanAts BlueEquities Memo Sbe 1.14
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Message: A mass cancel request cannot be honored as sent
 
 blueoceanats_blueequities_memo_sbe_v1_14.mass_cancel_reject_message = {}
@@ -3627,7 +3627,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.mass_cancel_reject_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message: A cancel request or cancel replace request cannot be honored; Fix
 -- message type 9
 
@@ -3686,7 +3686,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.order_cancel_reject_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parties Group: One party identifier associated with the order
 
 blueoceanats_blueequities_memo_sbe_v1_14.parties_group = {}
@@ -3742,7 +3742,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.parties_group.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repeating Group Dimensions: Block preceding each repeating group, the space reserved for a single
 -- entry and the number of entries
 
@@ -3789,7 +3789,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.repeating_group_dimensions.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parties Groups: The parties associated with the order, a repeating group of party identifiers
 
 blueoceanats_blueequities_memo_sbe_v1_14.parties_groups = {}
@@ -3848,7 +3848,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.parties_groups.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Restatement Message: Unsolicited event notifying that an open order was updated
 -- by the exchange, through automatic repricing or a self trade prevention reduction; never sent for
 -- pegged orders
@@ -3962,7 +3962,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_restatement_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Break Message: Unsolicited event notifying of the cancellation of a
 -- previously reported trade
 
@@ -4065,7 +4065,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_trade_break_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Correction Message: Unsolicited event notifying of a change to the price
 -- or quantity of a previously reported trade
 
@@ -4178,7 +4178,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_trade_correction_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Replaced Message: Unsolicited event on an order successfully replaced; the
 -- original order is fully cancelled and replaced by the stated replacement on receipt
 
@@ -4321,7 +4321,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_replaced_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Replace Message: Response to Order Cancel Replace Request saying the
 -- request reached the exchange and is being handled
 
@@ -4459,7 +4459,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_pending_replace_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Done Message: Every order named by the Mass Cancel Request has been processed
 
 blueoceanats_blueequities_memo_sbe_v1_14.mass_cancel_done_message = {}
@@ -4505,7 +4505,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.mass_cancel_done_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Canceled Message: Unsolicited event on an order cancelled by a cancel or mass
 -- cancel request; an order cancelled by its time in force reports Expired rather than Canceled
 
@@ -4608,7 +4608,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_canceled_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Mass Cancel Message: Response to Mass Cancel Request saying the request reached the
 -- exchange and is being handled
 
@@ -4679,7 +4679,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.pending_mass_cancel_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Cancel Message: Response to Order Cancel Request saying the request
 -- reached the exchange and is being handled
 
@@ -4782,7 +4782,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_pending_cancel_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Message: Unsolicited report of a trade, carrying all the data describing
 -- it
 
@@ -4905,7 +4905,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_trade_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Rejected Message: Response to New Order Single saying the order was rejected,
 -- echoing the request fields with the reject reason
 
@@ -5003,7 +5003,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_rejected_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst: Instructions for order handling on exchange; a bit set where setting a bit enables its
 -- instruction and bit 0 is the least significant
 
@@ -5066,7 +5066,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.exec_inst.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report New Message: Response to New Order Single saying the order was accepted, echoing
 -- the request fields with the state of the order
 
@@ -5289,7 +5289,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_new_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending New Message: Response to New Order Single saying the request reached the
 -- exchange and is being handled; sent by default and disabled on request
 
@@ -5507,7 +5507,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.execution_report_pending_new_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Memo message body sent by BlueOceanAts to the firm
 
 blueoceanats_blueequities_memo_sbe_v1_14.server_payload = {}
@@ -5541,7 +5541,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.server_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 blueoceanats_blueequities_memo_sbe_v1_14.sbe_header = {}
@@ -5599,7 +5599,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.sbe_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sbe Message: Sbe message sent by BlueOceanAts to the firm
 
 blueoceanats_blueequities_memo_sbe_v1_14.server_sbe_message = {}
@@ -5657,7 +5657,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.server_sbe_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: BlueOceanAts Tcp sequenced message
 
 blueoceanats_blueequities_memo_sbe_v1_14.sequenced_message = {}
@@ -5704,7 +5704,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.sequenced_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Complete Message: BlueOceanAts Tcp Stream Complete Message
 
 blueoceanats_blueequities_memo_sbe_v1_14.stream_complete_message = {}
@@ -5746,7 +5746,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.stream_complete_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Rejected Message: BlueOceanAts Tcp Stream Rejected Message
 
 blueoceanats_blueequities_memo_sbe_v1_14.stream_rejected_message = {}
@@ -5788,7 +5788,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.stream_rejected_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Begin Message: BlueOceanAts Tcp Stream Begin Message
 
 blueoceanats_blueequities_memo_sbe_v1_14.stream_begin_message = {}
@@ -5834,7 +5834,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.stream_begin_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: BlueOceanAts Tcp Replay Complete Message
 
 blueoceanats_blueequities_memo_sbe_v1_14.replay_complete_message = {}
@@ -5876,7 +5876,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.replay_complete_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Rejected Message: BlueOceanAts Tcp Replay Rejected Message
 
 blueoceanats_blueequities_memo_sbe_v1_14.replay_rejected_message = {}
@@ -5918,7 +5918,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.replay_rejected_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Begin Message: BlueOceanAts Tcp Replay Begin Message
 
 blueoceanats_blueequities_memo_sbe_v1_14.replay_begin_message = {}
@@ -5964,7 +5964,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.replay_begin_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session Message: BlueOceanAts Tcp Start of Session Message
 
 blueoceanats_blueequities_memo_sbe_v1_14.start_of_session_message = {}
@@ -6006,7 +6006,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.start_of_session_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: BlueOceanAts Tcp Login Rejected Message
 
 blueoceanats_blueequities_memo_sbe_v1_14.login_rejected_message = {}
@@ -6048,7 +6048,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.login_rejected_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: BlueOceanAts Tcp Login Accepted Message
 
 blueoceanats_blueequities_memo_sbe_v1_14.login_accepted_message = {}
@@ -6090,7 +6090,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.login_accepted_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by BlueOceanAts to the firm, dispatched on the message
 -- type
 
@@ -6120,7 +6120,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.server_data.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Tcp Common Header
 
 blueoceanats_blueequities_memo_sbe_v1_14.common_header = {}
@@ -6166,7 +6166,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.common_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: BlueOceanAts Tcp packet sent by BlueOceanAts to the firm
 
 blueoceanats_blueequities_memo_sbe_v1_14.server_packet = {}
@@ -6192,7 +6192,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.server_packet.dissect = function(buffer
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Message: Cancels all remaining size on every existing order matching the
 -- given criteria, across accounts and across the Memo and Memo Fix protocols
 
@@ -6259,7 +6259,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.mass_cancel_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message: Cancels all remaining size on an order; naming the exchange Order
 -- Id cancels an order entered on another account or through the Memo Fix ports; Fix message type F
 
@@ -6318,7 +6318,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.order_cancel_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Request Message: Changes the parameters of an existing order; Fix message
 -- type G
 
@@ -6405,7 +6405,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.order_cancel_replace_request_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Message: Submits a securities order to the exchange for execution; Fix message
 -- type D
 
@@ -6593,7 +6593,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.new_order_single_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Memo message body sent by the firm to BlueOceanAts
 
 blueoceanats_blueequities_memo_sbe_v1_14.client_payload = {}
@@ -6616,7 +6616,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.client_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sbe Message: Sbe message sent by the firm to BlueOceanAts
 
 blueoceanats_blueequities_memo_sbe_v1_14.client_sbe_message = {}
@@ -6674,7 +6674,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.client_sbe_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: BlueOceanAts Tcp unsequenced message
 
 blueoceanats_blueequities_memo_sbe_v1_14.unsequenced_message = {}
@@ -6721,7 +6721,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.unsequenced_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Request Message: BlueOceanAts Tcp Stream Request message
 
 blueoceanats_blueequities_memo_sbe_v1_14.stream_request_message = {}
@@ -6767,7 +6767,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.stream_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay All Request Message: BlueOceanAts Tcp Replay All Request message
 
 blueoceanats_blueequities_memo_sbe_v1_14.replay_all_request_message = {}
@@ -6809,7 +6809,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.replay_all_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: BlueOceanAts Tcp Replay Request message
 
 blueoceanats_blueequities_memo_sbe_v1_14.replay_request_message = {}
@@ -6859,7 +6859,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.replay_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: BlueOceanAts Tcp Login message
 
 blueoceanats_blueequities_memo_sbe_v1_14.login_request_message = {}
@@ -6905,7 +6905,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.login_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data: Session message body sent by the firm to BlueOceanAts, dispatched on the message
 -- type
 
@@ -6930,7 +6930,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.client_data.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: BlueOceanAts Tcp packet sent by the firm to BlueOceanAts
 
 blueoceanats_blueequities_memo_sbe_v1_14.client_packet = {}

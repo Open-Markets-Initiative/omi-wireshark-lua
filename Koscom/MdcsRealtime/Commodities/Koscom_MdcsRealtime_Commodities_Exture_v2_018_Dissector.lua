@@ -416,7 +416,7 @@ end
 -- Koscom MdcsRealtime Commodities Exture 2.018 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Designated Number For An Issue: A designated number for each issue on a daily basis -
 -- Market(Information Product) : KOSPI(Securities A, Securities C), KOSDAQ(Securities B),
 -- KONEX(Securities B), Derivatives(DRV A), Spot Gold(Commodit.
@@ -458,7 +458,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.a_designated_number_for_an_issue.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Representative Issue To Calculate Base Price: A Representative Issue to Calculate Base Price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.a_representative_issue_to_calculate_base_price = {}
@@ -483,7 +483,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.a_representative_issue_to_calculat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Code: Abbreviated Issue Code.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.abbreviated_issue_code = {}
@@ -508,7 +508,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.abbreviated_issue_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Name: Abbreviated issue Name.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.abbreviated_issue_name = {}
@@ -533,7 +533,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.abbreviated_issue_name.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Name In En: Abbreviated issue Name in EN.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.abbreviated_issue_name_in_en = {}
@@ -558,7 +558,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.abbreviated_issue_name_in_en.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Cash: Accumulated cash position (26 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.accumulated_cash = {}
@@ -605,7 +605,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.accumulated_cash.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Value Long: Accumulated trading value Trading value=trading amount*trading
 -- price.
 
@@ -653,7 +653,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.accumulated_trading_value_long.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Value Short: Accumulated trading value of the index constituents (12 ASCII
 -- digits). Unit: Million KRW.
 
@@ -694,7 +694,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.accumulated_trading_value_short.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Volume: Accumulated Trading Volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.accumulated_trading_volume = {}
@@ -734,7 +734,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.accumulated_trading_volume.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- An Issue Of Which Base Price Is Settled With A Todays Single Price: Y/N to an Issue of which base
 -- price is settled with a today's single price.
 
@@ -763,7 +763,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.an_issue_of_which_base_price_is_se
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appraisal Ratio Of Substitute Price: Appraisal ratio of substitute price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.appraisal_ratio_of_substitute_price = {}
@@ -810,7 +810,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.appraisal_ratio_of_substitute_pric
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Price: The best ask.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_1_price = {}
@@ -850,7 +850,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_1_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Volume: The best ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_1_volume = {}
@@ -890,7 +890,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_1_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 10 Price: The tenth highest ask price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_10_price = {}
@@ -930,7 +930,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_10_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 10 Volume: The tenth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_10_volume = {}
@@ -970,7 +970,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_10_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Price: The second highest ask price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_2_price = {}
@@ -1010,7 +1010,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_2_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Volume: The second highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_2_volume = {}
@@ -1050,7 +1050,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_2_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Price: The third highest ask price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_3_price = {}
@@ -1090,7 +1090,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_3_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Volume: The third highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_3_volume = {}
@@ -1130,7 +1130,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_3_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 4 Price: The fourth highest ask price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_4_price = {}
@@ -1170,7 +1170,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_4_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 4 Volume: The fourth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_4_volume = {}
@@ -1210,7 +1210,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_4_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 5 Price: The fifth highest ask price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_5_price = {}
@@ -1250,7 +1250,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_5_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 5 Volume: The fifth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_5_volume = {}
@@ -1290,7 +1290,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_5_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 6 Price: The sixth highest ask price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_6_price = {}
@@ -1330,7 +1330,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_6_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 6 Volume: The sixth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_6_volume = {}
@@ -1370,7 +1370,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_6_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 7 Price: The seventh highest ask price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_7_price = {}
@@ -1410,7 +1410,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_7_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 7 Volume: The seventh highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_7_volume = {}
@@ -1450,7 +1450,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_7_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 8 Price: The eighth highest ask price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_8_price = {}
@@ -1490,7 +1490,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_8_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 8 Volume: The eighth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_8_volume = {}
@@ -1530,7 +1530,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_8_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 9 Price: The ninth highest ask price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_9_price = {}
@@ -1570,7 +1570,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_9_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 9 Volume: The ninth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_9_volume = {}
@@ -1610,7 +1610,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_9_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quote: 999999V999 ex) : " 1209855".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.ask_quote = {}
@@ -1635,7 +1635,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_quote.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Bid Volume: Auction_Bid Volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.auction_bid_volume = {}
@@ -1675,7 +1675,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.auction_bid_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Price: Auction Price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.auction_price = {}
@@ -1715,7 +1715,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.auction_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Volume: Auction Volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.auction_volume = {}
@@ -1755,7 +1755,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.auction_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Convexity: Average convexity across the index constituents (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -1803,7 +1803,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_convexity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Coupon Price: Average coupon price (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.average_coupon_price = {}
@@ -1850,7 +1850,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_coupon_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Current Yield: Average current yield (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.average_current_yield = {}
@@ -1897,7 +1897,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_current_yield.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Duration: Average duration across the index constituents (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -1945,7 +1945,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_duration.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Forward Ytm: Average forward yield to maturity (7 ASCII digits with 3 implied decimal
 -- places). Unit: percent.
 
@@ -1993,7 +1993,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_forward_ytm.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Remaining Maturity Price: Average remaining maturity (16 ASCII digits with 6 implied
 -- decimal places). Unit: year.
 
@@ -2041,7 +2041,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_remaining_maturity_price.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Spread: Magnitude of the average spread (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.average_spread = {}
@@ -2088,7 +2088,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_spread.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Spread Sign: Sign of the average spread. '+' ascended, ' ' unchanged, '-' declined.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.average_spread_sign = {}
@@ -2126,7 +2126,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_spread_sign.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Yld: Average yield across the index constituents (16 ASCII digits with 6 implied decimal
 -- places). Unit: percent.
 
@@ -2174,7 +2174,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_yld.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Ytm: Average yield to maturity (7 ASCII digits with 3 implied decimal places). Unit:
 -- percent.
 
@@ -2222,7 +2222,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.average_ytm.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Date: Base date for the index calculation in YYYYMMDD format.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.base_date = {}
@@ -2251,7 +2251,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.base_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price: A base price of a day. A base price to calculate a upper/lower price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.base_price = {}
@@ -2291,7 +2291,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.base_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Time: Base time for the index calculation in HHMMSS format.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.base_time = {}
@@ -2323,7 +2323,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.base_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basis Price: Basis price of the constituent (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.basis_price = {}
@@ -2370,7 +2370,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.basis_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Price: The best bid.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_1_price = {}
@@ -2410,7 +2410,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_1_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Volume: The best bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_1_volume = {}
@@ -2450,7 +2450,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_1_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 10 Price: The tenth lowest bid price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_10_price = {}
@@ -2490,7 +2490,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_10_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 10 Volume: The tenth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_10_volume = {}
@@ -2530,7 +2530,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_10_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Price: The second lowest bid price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_2_price = {}
@@ -2570,7 +2570,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_2_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Volume: The second lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_2_volume = {}
@@ -2610,7 +2610,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_2_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Price: The third lowest bid price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_3_price = {}
@@ -2650,7 +2650,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_3_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Volume: The third lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_3_volume = {}
@@ -2690,7 +2690,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_3_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 4 Price: The fourth lowest bid price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_4_price = {}
@@ -2730,7 +2730,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_4_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 4 Volume: The fourth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_4_volume = {}
@@ -2770,7 +2770,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_4_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 5 Price: The fifth lowest bid price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_5_price = {}
@@ -2810,7 +2810,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_5_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 5 Volume: The fifth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_5_volume = {}
@@ -2850,7 +2850,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_5_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 6 Price: The sixth lowest bid price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_6_price = {}
@@ -2890,7 +2890,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_6_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 6 Volume: The sixth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_6_volume = {}
@@ -2930,7 +2930,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_6_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 7 Price: The seventh lowest bid price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_7_price = {}
@@ -2970,7 +2970,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_7_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 7 Volume: The seventh lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_7_volume = {}
@@ -3010,7 +3010,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_7_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 8 Price: The eighth lowest bid price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_8_price = {}
@@ -3050,7 +3050,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_8_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 8 Volume: The eighth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_8_volume = {}
@@ -3090,7 +3090,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_8_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 9 Price: The ninth lowest bid price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_9_price = {}
@@ -3130,7 +3130,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_9_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 9 Volume: The ninth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_9_volume = {}
@@ -3170,7 +3170,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_9_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quote: 999999V999 ex) : " 1209855".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_quote = {}
@@ -3195,7 +3195,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_quote.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid To Cover Ratio: Bid-to-cover Ratio.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bid_to_cover_ratio = {}
@@ -3242,7 +3242,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_to_cover_ratio.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Trading Lower Limit Price: Lower Limit Price of Block Trading After hours.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.block_trading_lower_limit_price = {}
@@ -3282,7 +3282,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.block_trading_lower_limit_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Trading Upper Limit Price: Upper Limit Price of Block Trading After hours.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.block_trading_upper_limit_price = {}
@@ -3322,7 +3322,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.block_trading_upper_limit_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Group Code: Board Event Group Code (Bitwise operation) ▦▦ Code ▦▦ 1: A regular Issue
 -- (Not an issue on the last trading day) 2: An issue on the Last trading day 4: A regular issue
 -- (Not a discrete-time traded issue.
@@ -3364,7 +3364,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.board_event_group_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Id: An ID indicates an event that occurs on a Board in a designated time.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.board_event_id = {}
@@ -3389,7 +3389,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.board_event_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Id: The Board ID refers to each Board in which an issue is traded under different trading
 -- schedules and rules. Individual issue can be traded on more than two Boards under each Board's
 -- schedule and with d.
@@ -3416,7 +3416,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.board_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Index Id: Bond index identifier. Examples: BGG01T (KTB Index), BGG03T (KTB 10Y Index).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.bond_index_id = {}
@@ -3441,7 +3441,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bond_index_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date: Business Date.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.business_date = {}
@@ -3470,7 +3470,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.business_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculating Date: Calculation date in YYYYMMDD format.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.calculating_date = {}
@@ -3499,7 +3499,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.calculating_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculating Time: Calculation time in HHMMSS plus two trailing spaces.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.calculating_time = {}
@@ -3528,7 +3528,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.calculating_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Time: Index calculation time. During market hours: HHMMSS (time:min:sec). End of the
 -- regular session: final calculation timestamp.
 
@@ -3561,7 +3561,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.calculation_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re Investment Index Weight: Weighted call re-investment index value (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -3609,7 +3609,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.call_re_investment_index_weight.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re-Investment Index Krx: Call re-investment index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -3657,7 +3657,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.call_reinvestment_index_krx.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re-Investment Index Ktb: Call re-investment index (11 ASCII digits with 4 implied decimal
 -- places).
 
@@ -3705,7 +3705,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.call_reinvestment_index_ktb.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Inflow: Cash inflow during the calculation period (26 ASCII digits with 6 implied decimal
 -- places).
 
@@ -3753,7 +3753,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.cash_inflow.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change From Previous Day: 999999V99 ex) : " 1471".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.change_from_previous_day = {}
@@ -3778,7 +3778,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.change_from_previous_day.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change From Previous Day Sign: +' : up ' ' : steady '-' : down.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.change_from_previous_day_sign = {}
@@ -3806,7 +3806,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.change_from_previous_day_sign.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price: Clean price of the constituent (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.clean_price = {}
@@ -3853,7 +3853,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.clean_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Krx: Clean price index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.clean_price_index_krx = {}
@@ -3900,7 +3900,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.clean_price_index_krx.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Ktb: Clean price index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.clean_price_index_ktb = {}
@@ -3947,7 +3947,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.clean_price_index_ktb.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Weight: Weighted clean price index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -3995,7 +3995,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.clean_price_index_weight.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Base Price Of Buy In: Closing Price_Base Price of Buy-In.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_base_price_of_buy_in = {}
@@ -4035,7 +4035,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_base_price_of_buy_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Long: Closing price on the day's regular session.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_long = {}
@@ -4075,7 +4075,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Lower Limit Of Buy In: Closing Price_Lower Limit of Buy-In.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_lower_limit_of_buy_in = {}
@@ -4115,7 +4115,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_lower_limit_of_buy_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Short: Average Price of Bid/Ask Quote 999999V999 ex) : " 1209855".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_short = {}
@@ -4140,7 +4140,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Type Code: 1: Closing price 2: Quotation 3: No Trades 4: Quotation of an Issue of
 -- which base price is settled with a today's single price.
 
@@ -4179,7 +4179,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_type_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Upper Limit Of Buy In: Closing Price_Upper Limit of Buy-In.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_upper_limit_of_buy_in = {}
@@ -4219,7 +4219,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_upper_limit_of_buy_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Weighted Stock Price Average: - Weighted Average is calculated by adding up an
 -- issue's aggregated market value, which is part of a certain index or markets, and dividing it
 -- with the total shares listed. - Weighted Stock Price Aver.
@@ -4261,7 +4261,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.closing_price_weighted_stock_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Basic Exchange Rate: Provided only in case of "USDKRW" - GOLDKRWGR ex) : " 1209855".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.conversion_basic_exchange_rate = {}
@@ -4286,7 +4286,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.conversion_basic_exchange_rate.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Convexity: Bond index average convexity (7 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.convexity = {}
@@ -4333,7 +4333,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.convexity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code Long: Provided only in case of "USDKRW" - GOLDKRWGR.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.currency_code_long = {}
@@ -4358,7 +4358,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.currency_code_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code Short: ISO 4217 currency code of the index value.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.currency_code_short = {}
@@ -4394,7 +4394,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.currency_code_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Price: The last traded price at the current page.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.current_price = {}
@@ -4434,7 +4434,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.current_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Time: Current time in HHMM format, transmitted at one-minute intervals.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.current_time = {}
@@ -4473,7 +4473,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.current_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Type: 1 : Real-Time 2 : Closing price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.data_type = {}
@@ -4501,7 +4501,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.data_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: Delisting date for Issues (Spot: the next of a last trading date, Derv: the last
 -- payment date).
 
@@ -4527,7 +4527,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.delisting_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duration: Bond index average duration (7 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.duration = {}
@@ -4574,7 +4574,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.duration.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Keyword: End of text sentinel (0xFF).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.end_keyword = {}
@@ -4606,7 +4606,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.end_keyword.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- English Issue Name: English Issue Name.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.english_issue_name = {}
@@ -4631,7 +4631,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.english_issue_name.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Trading Price: An estimated trading price before the single price trade session.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.estimated_trading_price = {}
@@ -4671,7 +4671,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.estimated_trading_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Trading Volume: An estimated trading volume before the single price trade session.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.estimated_trading_volume = {}
@@ -4711,7 +4711,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.estimated_trading_volume.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Time Of Expanding Price Limit Range: Expected Time of Expanding Price Limit Range.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.expected_time_of_expanding_price_limit_range = {}
@@ -4736,7 +4736,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.expected_time_of_expanding_price_l
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 11: Upper Limit Price on the Single Price Trade in the Off-Hours Session.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.filler_11 = {}
@@ -4764,7 +4764,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.filler_11.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Reserved filler. Always 4 ASCII space characters.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.filler_4 = {}
@@ -4792,7 +4792,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.filler_4.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Ask Bid Type Code: Ask/Bid Type Code space: order filled with single price 0: N/A 1: ASK 2:
 -- BID.
 
@@ -4834,7 +4834,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.final_ask_bid_type_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fluctuating Rate: +999999V99 ex1) +1% = " +100" ex2) : -1% = " -100" ex3) : 0% = " 0".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.fluctuating_rate = {}
@@ -4859,7 +4859,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.fluctuating_rate.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Basis Price: Futures basis price (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.futures_basis_price = {}
@@ -4906,7 +4906,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.futures_basis_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Code: Bond Prime Index Group Code. JA000 group identifier; check the TR-CODE for the
 -- specific group.
 
@@ -4932,7 +4932,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.group_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: 999999V999 ex) : " 1209855".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.high_price = {}
@@ -4957,7 +4957,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.high_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index: Current index value (9 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.index = {}
@@ -5004,7 +5004,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.index.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Change Against The Previous Day: Magnitude of the index change against the previous day (9
 -- ASCII digits with 2 implied decimal places).
 
@@ -5052,7 +5052,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.index_change_against_the_previous_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Change Sign Against The Previous Day: Sign of the index change against the previous day.
 -- '+' ascended, ' ' unchanged, '-' declined.
 
@@ -5091,7 +5091,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.index_change_sign_against_the_prev
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Constituent: Flag identifying whether the security is included in the index. '0' securities
 -- are included in the ETF but not in the Index; '1' securities are included in the Index.
 
@@ -5125,7 +5125,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.index_constituent.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Id: Index identifier. Refer to Code Table sheet "Index List by Contracts (Real-Time)".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.index_id = {}
@@ -5150,7 +5150,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.index_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market Capitalization: Total market capitalization of the index constituents (20 ASCII
 -- digits). Unit: KRW.
 
@@ -5191,7 +5191,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.index_market_capitalization.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Number Of Securities: Number of constituent securities included in the index (8 ASCII
 -- digits).
 
@@ -5232,7 +5232,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.index_number_of_securities.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: ISIN Code.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.isin_code = {}
@@ -5257,7 +5257,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.isin_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code Of A Common Stock: ISIN code of a Common Stock.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.isin_code_of_a_common_stock = {}
@@ -5282,7 +5282,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.isin_code_of_a_common_stock.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Name: Issue Name.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.issue_name = {}
@@ -5307,7 +5307,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.issue_name.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Amount: Total issued amount across constituents (20 ASCII digits). Unit: KRW.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.issued_amount = {}
@@ -5347,7 +5347,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.issued_amount.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Amount Weight: Weighted issued amount (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.issued_amount_weight = {}
@@ -5394,7 +5394,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.issued_amount_weight.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Job Code Symbol: "GOLDUSDOZ " or "GOLDKRWGR ".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.job_code_symbol = {}
@@ -5419,7 +5419,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.job_code_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Date: Listing Date of derivatives(CLASS) or issues.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.listing_date = {}
@@ -5444,7 +5444,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.listing_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: 999999V999 ex) : " 1209855".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.low_price = {}
@@ -5469,7 +5469,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.low_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Of Base Price: Lower Price of Base Price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lower_limit_of_base_price = {}
@@ -5509,7 +5509,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lower_limit_of_base_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Price: A price subtracting the price limit from the base price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lower_limit_price = {}
@@ -5549,7 +5549,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lower_limit_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 1 Volume: LP_The best ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_1_volume = {}
@@ -5589,7 +5589,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_1_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 10 Volume: LP_The tenth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_10_volume = {}
@@ -5629,7 +5629,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_10_volume.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 2 Volume: LP_The second highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_2_volume = {}
@@ -5669,7 +5669,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_2_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 3 Volume: LP_The third highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_3_volume = {}
@@ -5709,7 +5709,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_3_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 4 Volume: LP_The fourth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_4_volume = {}
@@ -5749,7 +5749,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_4_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 5 Volume: LP_The fifth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_5_volume = {}
@@ -5789,7 +5789,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_5_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 6 Volume: LP_The sixth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_6_volume = {}
@@ -5829,7 +5829,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_6_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 7 Volume: LP_The seventh highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_7_volume = {}
@@ -5869,7 +5869,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_7_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 8 Volume: LP_The eighth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_8_volume = {}
@@ -5909,7 +5909,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_8_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 9 Volume: LP_The ninth highest ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_9_volume = {}
@@ -5949,7 +5949,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_9_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 1 Volume: LP_The best bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_1_volume = {}
@@ -5989,7 +5989,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_1_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 10 Volume: LP_The tenth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_10_volume = {}
@@ -6029,7 +6029,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_10_volume.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 2 Volume: LP_The second lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_2_volume = {}
@@ -6069,7 +6069,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_2_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 3 Volume: LP_The third lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_3_volume = {}
@@ -6109,7 +6109,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_3_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 4 Volume: LP_The fourth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_4_volume = {}
@@ -6149,7 +6149,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_4_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 5 Volume: LP_The fifth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_5_volume = {}
@@ -6189,7 +6189,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_5_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 6 Volume: LP_The sixth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_6_volume = {}
@@ -6229,7 +6229,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_6_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 7 Volume: LP_The seventh lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_7_volume = {}
@@ -6269,7 +6269,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_7_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 8 Volume: LP_The eighth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_8_volume = {}
@@ -6309,7 +6309,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_8_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 9 Volume: LP_The ninth lowest bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_9_volume = {}
@@ -6349,7 +6349,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_9_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Holding Quantity: LP holding quantity per each account.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.lp_holding_quantity = {}
@@ -6389,7 +6389,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_holding_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Capitalization Weight: Weighted market capitalization (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -6437,7 +6437,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.market_capitalization_weight.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Market ID (KOSPI, KOSDAQ, Index Derivatives, Equities Derivatives, Bonds Derivatives
 -- etc.).
 
@@ -6463,7 +6463,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.market_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Operation Product Id: The ID refers to a group of products that are traded with the same
 -- trading schedule control.
 
@@ -6489,7 +6489,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.market_operation_product_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Krx: Market price index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.market_price_index_krx = {}
@@ -6536,7 +6536,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.market_price_index_krx.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Ktb: Market price index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.market_price_index_ktb = {}
@@ -6583,7 +6583,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.market_price_index_ktb.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Weight: Weighted market price index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -6631,7 +6631,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.market_price_index_weight.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Code: Bond Prime Index Maturity Code. JA000 maturity identifier; check the TR-CODE for
 -- the specific maturity bucket.
 
@@ -6657,7 +6657,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.maturity_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
 -- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
 -- number is given by Information Ca.
@@ -6694,7 +6694,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.message_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiated Block Trade Trading Value: Negotiated Block Trade_Trading Value.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_block_trade_trading_value = {}
@@ -6741,7 +6741,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_block_trade_trading_val
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiated Block Trade Trading Volume: Negotiated Block Trade_Trading Volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_block_trade_trading_volume = {}
@@ -6781,7 +6781,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_block_trade_trading_vol
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiated Trade Accumulated Trading Value: Negotiated Trade_Accumulated Trading value.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_trade_accumulated_trading_value = {}
@@ -6828,7 +6828,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_trade_accumulated_tradi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiated Trade Accumulated Trading Volume: Negotiated Trade_Accumulated Trading volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_trade_accumulated_trading_volume = {}
@@ -6868,7 +6868,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_trade_accumulated_tradi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Bidders: Number of Bidders.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.number_of_bidders = {}
@@ -6908,7 +6908,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.number_of_bidders.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Long: The first price that a security traded upon the opening of the regular
 -- session.
 
@@ -6949,7 +6949,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.opening_price_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Short: 999999V999 ex) : " 1209855".
 
 koscom_mdcsrealtime_commodities_exture_v2_018.opening_price_short = {}
@@ -6974,7 +6974,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.opening_price_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Price: A trading price made right before the final trading price as of now but with a
 -- differenct value. E.g.) 10 am: 90 KRW, 10:10 a.m: 100 KRW, 10:20 a.m (now): 100 -> the previous
 -- price is 90 KRW.
@@ -7016,7 +7016,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.previous_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limit Range Expansion For Base Issue Type Code: A code to expand price limit range for Base
 -- Issue D: descending U: Up X: N/A.
 
@@ -7045,7 +7045,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.price_limit_range_expansion_for_ba
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Processing Time Of Trading System: HHMMSSuuuuuu.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.processing_time_of_trading_system = {}
@@ -7077,7 +7077,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.processing_time_of_trading_system.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Product ID.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.product_id = {}
@@ -7102,7 +7102,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.product_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Random End Trigger Code: 1: Trigger of Random End in the opening single price session 2: Removal
 -- of Random End in the opening single price session 3: Trigger of Random End in the closing single
 -- price session 4: Removal of Ran.
@@ -7132,7 +7132,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.random_end_trigger_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reinvest Call Cash: Reinvested call cash during the calculation period (26 ASCII digits with 6
 -- implied decimal places).
 
@@ -7180,7 +7180,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.reinvest_call_cash.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Filler 11: Upper Limit Price on the Single Price Trade in the Off-Hours Session.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.second_filler_11 = {}
@@ -7208,7 +7208,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.second_filler_11.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group Id: Security Group ID (Equities, Investment firms, ETF, ELW, Futures, Options
 -- etc.).
 
@@ -7234,7 +7234,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.security_group_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: A Session is a subordinate concept of a Board and each session follows different
 -- trading methods and rules.
 
@@ -7260,7 +7260,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.session_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Start End Code: A code refers to the start/end of session. Board will end when the last
 -- session ends. BS: Board Start BE: Board End SS: Session Start SE: Session End SH: Session Halt
 -- SR: Session Resumption.
@@ -7287,7 +7287,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.session_start_end_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time Of A Board Event: The time when a Board Event occurs.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.start_time_of_a_board_event = {}
@@ -7312,7 +7312,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.start_time_of_a_board_event.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Step Applied: Managing steps to be applied.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.step_applied = {}
@@ -7352,7 +7352,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.step_applied.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Substitute Price Of Securities: Substitute price of securities as a consignment guarantee money.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.substitute_price_of_securities = {}
@@ -7392,7 +7392,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.substitute_price_of_securities.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays High: The highest price at which an issue traded during the course of the trading day.
 -- Also, the record high of a year refers to the highest price of a year.
 
@@ -7433,7 +7433,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.todays_high.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays Low: The lowest price or index at which an issue traded during the course of a day, week,
 -- month or year.
 
@@ -7474,7 +7474,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.todays_low.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Accumulated Trading Value: Total Accumulated Trading Value.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.total_accumulated_trading_value = {}
@@ -7521,7 +7521,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_accumulated_trading_value.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Accumulated Trading Volume: Total Accumulated Trading volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.total_accumulated_trading_volume = {}
@@ -7561,7 +7561,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_accumulated_trading_volume.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Ask Volume: Total ask volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.total_ask_volume = {}
@@ -7601,7 +7601,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_ask_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Volume: Total bid volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.total_bid_volume = {}
@@ -7641,7 +7641,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_bid_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Earnings Index: Total earnings index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.total_earnings_index = {}
@@ -7688,7 +7688,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_earnings_index.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Earnings Index Weight: Weighted total earnings index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -7736,7 +7736,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_earnings_index_weight.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Instruments Of The Contract: - Total number of instruments per each Information
 -- Category.
 
@@ -7777,7 +7777,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_number_of_instruments_of_the
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Profit Index: Total profit index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.total_profit_index = {}
@@ -7824,7 +7824,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_profit_index.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tr Code: Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by
 -- concatenating a 2-character Data Category (message family, e.g. "IA" Krx Index, "B6" Quote, "C4"
 -- Negotiated Trade, "A7" Market Operation TS) with a 3-character Information Category
@@ -7889,7 +7889,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.tr_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date: YYYYMMDD.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.trading_date = {}
@@ -7918,7 +7918,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.trading_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt: Y/N to Trading Halt.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.trading_halt = {}
@@ -7946,7 +7946,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.trading_halt.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Reason Code: Trading Halt Reason Code 1XX~301: KOSPI 6XX: KOSDAQ + KONEX 7XX: KONEX
 -- BXX: Bond RXX: REPO.
 
@@ -7972,7 +7972,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.trading_halt_reason_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Type Code: 1: Treasury Stock 2: Warrant 3: Right 4: Underlying Asset ELW 5: Issue
 -- ELW 6: Listed Company 7: Underlying Asset Applied Market 8: Index(not using) 9: Issue ETN D:
 -- Issue (New securities).
@@ -8002,7 +8002,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.trading_halt_type_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Price: The price at which a security is currently selling in the market.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.trading_price = {}
@@ -8042,7 +8042,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.trading_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Time: HHMMSS.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.trading_time = {}
@@ -8074,7 +8074,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.trading_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume: Trading volume.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.trading_volume = {}
@@ -8114,7 +8114,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.trading_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Time: Transmission time in HHMMSSMM format (8 ASCII digits).
 
 koscom_mdcsrealtime_commodities_exture_v2_018.transmission_time = {}
@@ -8146,7 +8146,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.transmission_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Volume In Main Board: Unit of Volume in Main Board.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.unit_of_volume_in_main_board = {}
@@ -8186,7 +8186,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.unit_of_volume_in_main_board.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Of Base Price: Upper Price of Base Price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.upper_limit_of_base_price = {}
@@ -8226,7 +8226,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.upper_limit_of_base_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Price: A price adding up the price limit to the base price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.upper_limit_price = {}
@@ -8266,7 +8266,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.upper_limit_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume In The Bid Invitation: Volume in the Bid Invitation.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.volume_in_the_bid_invitation = {}
@@ -8306,7 +8306,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.volume_in_the_bid_invitation.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Call Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
 -- the call re-investment index value (16 ASCII digits with 6 implied decimal places).
 
@@ -8354,7 +8354,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.weight_of_call_re_investment_index
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Clean Index Value For Integrity Index Weight: Integrity-index weight for the clean
 -- index value (16 ASCII digits with 6 implied decimal places).
 
@@ -8402,7 +8402,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.weight_of_clean_index_value_for_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Sum Index Value For Integrity Index Weight: Integrity-index weight for the sum index
 -- value (16 ASCII digits with 6 implied decimal places).
 
@@ -8450,7 +8450,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.weight_of_sum_index_value_for_inte
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Zero Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
 -- the zero re-investment index value (16 ASCII digits with 6 implied decimal places).
 
@@ -8498,7 +8498,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.weight_of_zero_re_investment_index
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Closing Price: Yesterday's Closing Price.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.yesterdays_closing_price = {}
@@ -8538,7 +8538,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.yesterdays_closing_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yesterdays Closing Price Type Code: 1: Regular closing price 2: Quotation 3: No Trades 4:
 -- Quotation of an Issue of which base price is settled with a today's single price.
 
@@ -8567,7 +8567,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.yesterdays_closing_price_type_code
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re Investment Index Weight: Weighted zero re-investment index value (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -8615,7 +8615,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.zero_re_investment_index_weight.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re-Investment Index Krx: Zero re-investment index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -8663,7 +8663,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.zero_reinvestment_index_krx.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re-Investment Index Ktb: Zero re-investment index (11 ASCII digits with 4 implied decimal
 -- places).
 
@@ -8716,7 +8716,7 @@ end
 -- Dissect Koscom MdcsRealtime Commodities Exture 2.018
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Random End Message: Spot Gold Random End. Reports random extension of the call auction
 -- window when conditional random-end is triggered.
 
@@ -8779,7 +8779,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_random_end_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Market Operation Schedule Message: Emissions Market Operation Schedule.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.emissions_market_operation_schedule_message = {}
@@ -8881,7 +8881,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_market_operation_schedul
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Issue Closing Message: Emissions Issue Closing.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.emissions_issue_closing_message = {}
@@ -8979,7 +8979,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_issue_closing_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Market Operation Ts Message: Emissions Market Operation TS.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.emissions_market_operation_ts_message = {}
@@ -9061,7 +9061,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_market_operation_ts_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Market Operation Schedule Message: Spot Gold Market Operation Schedule.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_market_operation_schedule_message = {}
@@ -9163,7 +9163,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_market_operation_schedul
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Issue Closing Message: Spot Gold Issue Closing.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_issue_closing_message = {}
@@ -9261,7 +9261,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_issue_closing_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Market Operation Ts Message: Spot Gold Market Operation TS.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_market_operation_ts_message = {}
@@ -9343,7 +9343,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_market_operation_ts_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Gold Spot Closing Price Message: External Gold Spot (Closing Price) (IFMSRID0036) —
 -- Commodities A CMD variant. NESTED-BRANCH NOTE: TR-CODE M200G is shared with the Real-time variant
 -- (IFMSRID0035); the Data Type field (field 3) discriminates between Closing Price and Real-time.
@@ -9449,7 +9449,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.external_gold_spot_closing_price_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Batch Data Message: Emissions Batch Data. Per-issue reference data dumped at
 -- start-of-day.
 
@@ -9600,7 +9600,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_batch_data_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Batch Data Message: Spot Gold Batch Data. Per-issue reference data dumped at
 -- start-of-day.
 
@@ -9747,7 +9747,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_batch_data_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Auction Results Message: Emissions Auction Results per Issue.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.emissions_auction_results_message = {}
@@ -9821,7 +9821,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_auction_results_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Determination Of Base Price Message: Emissions Determination of Base Price. Per-issue
 -- base price assignment.
 
@@ -9900,7 +9900,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_determination_of_base_pr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Negotiated Trade Message: Emissions Negotiated Trade Data.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.emissions_negotiated_trade_message = {}
@@ -9970,7 +9970,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_negotiated_trade_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Snapshot Message: Emissions Market Data Snapshot. Periodic full state snapshot.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.emissions_snapshot_message = {}
@@ -10160,7 +10160,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_snapshot_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Market Operation Ts Plus Quote Message: Emissions Market Operation TS plus Quote.
 -- Session-state event followed by full quote state.
 
@@ -10339,7 +10339,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_market_operation_ts_plus
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Order Filled Plus Quote Message: Emissions Order Filled plus Quote. Trade print
 -- followed by full quote state.
 
@@ -10530,7 +10530,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_order_filled_plus_quote_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Order Filled Message: Emissions Order Filled. Real-time trade prints with running
 -- totals.
 
@@ -10633,7 +10633,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_order_filled_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emissions Quote Message: Emissions Quote. Multi-level bid/ask quotes for Emissions.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.emissions_quote_message = {}
@@ -10795,7 +10795,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.emissions_quote_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Negotiated Trade Message: Spot Gold Negotiated Trade Data.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_negotiated_trade_message = {}
@@ -10861,7 +10861,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_negotiated_trade_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Snapshot Message: Spot Gold Market Data Snapshot. Periodic full state snapshot.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_snapshot_message = {}
@@ -11203,7 +11203,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_snapshot_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Market Operation Ts Plus Quote Message: Spot Gold Market Operation TS plus Quote.
 -- Session-state event followed by full quote state.
 
@@ -11542,7 +11542,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_market_operation_ts_plus
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Order Filled Plus Quote Message: Spot Gold Order Filled plus Quote. Trade print
 -- followed by full quote state.
 
@@ -11897,7 +11897,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_order_filled_plus_quote_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Order Filled Message: Spot Gold Order Filled. Real-time trade prints with running
 -- totals.
 
@@ -12004,7 +12004,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_order_filled_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Gold Quote Message: Spot Gold Quote. Multi-level bid/ask quotes for Spot Gold.
 
 koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_quote_message = {}
@@ -12326,7 +12326,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.spot_gold_quote_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Index Krx Message: KRX Aggregate Bond Index (AA- or higher) end-of-day index data. Reports
 -- clean-price, total-earnings, market-price, and re-investment indices, their weighted variants,
 -- integrity-index weights, average duration, convexity, yield, coupon, remaining maturity, spread,
@@ -12503,7 +12503,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bond_index_krx_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Ktb Index Term Structure Message: Bond KTB Index TermStructure. One record per ISIN
 -- constituent of a KTB Index showing its basis price, clean price, YTM, and the Index Constituent
 -- flag.
@@ -12579,7 +12579,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bond_ktb_index_term_structure_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Ktb Index Message: Bond KTB Index intraday calculation. Reports total profit, clean price,
 -- market price, call and zero re-investment indices, futures basis price, duration, convexity, and
 -- YTM for one KTB-based Bond Index ID.
@@ -12675,7 +12675,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bond_ktb_index_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Prime Index Message: Bond Prime Index intraday calculation. Reports clean and total-earnings
 -- index values plus their weighted variants and average duration / convexity / yield for one Group
 -- Code and Maturity Code pair.
@@ -12775,7 +12775,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bond_prime_index_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Index Message: Global Index real-time message. Reports the current value of a foreign
 -- index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native
 -- currency.
@@ -12859,7 +12859,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.global_index_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Estimated Index Message: Krx Estimated Index real-time message. Reports the estimated index
 -- value during the pre-opening simultaneous-trading window or during regular session estimation.
 -- Identical field layout to the Krx Index Message.
@@ -12943,7 +12943,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.krx_estimated_index_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Index Message: Krx Index real-time message. Reports current index value, change against
 -- previous day, accumulated trading volume, and accumulated trading value for one index. The Index
 -- ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity
@@ -13028,7 +13028,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.krx_index_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Polling Data Message: Polling data transmitted at one-minute intervals on every market data feed.
 -- Carries Current Time as a heartbeat.
 
@@ -13075,7 +13075,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.polling_data_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 koscom_mdcsrealtime_commodities_exture_v2_018.payload = {}
@@ -13127,7 +13127,7 @@ koscom_mdcsrealtime_commodities_exture_v2_018.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Koscom MDCS Exture Udp Packet
 
 koscom_mdcsrealtime_commodities_exture_v2_018.packet = {}

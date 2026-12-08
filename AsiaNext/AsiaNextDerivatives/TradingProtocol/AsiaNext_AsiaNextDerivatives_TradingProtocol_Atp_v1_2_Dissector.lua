@@ -204,7 +204,7 @@ end
 -- AsiaNext AsiaNextDerivatives TradingProtocol Atp 1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Clearing account identifier. 2 or above = ID for an agreed Client Account code. Account
 -- value assigned by AsiaNext is mandatory
 
@@ -233,7 +233,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aqx Order Id: Unique Quote ID
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id = {}
@@ -261,7 +261,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Atp Seq No: The next sequence number that the trading Member is expecting to receive on messages
 -- from AsiaNext
 
@@ -290,7 +290,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccp Code
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code = {}
@@ -318,7 +318,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Seq No: Next sequence number AsiaNext expects to receive
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no = {}
@@ -346,7 +346,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity: Value must be set to 0
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity = {}
@@ -374,7 +374,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: Expire date/time for Good Till Date orders. Mandatory if timeInForce = 4. If not
 -- applicable, value must be set to 0
 
@@ -403,7 +403,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inactivity Timeout: It is recommended to use 5 seconds. If there are no messages received for
 -- this period of time then AsiaNext will close the session (triggering cancel on disconnect)
 
@@ -432,7 +432,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liq Indicator: Liquidity indicator
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator = {}
@@ -465,7 +465,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason Code: Reason code for logout
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code = {}
@@ -504,7 +504,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Id: The ID of this order as seen in the AsiaNext market data. This value will be zero
 -- if the order is cancelled (IOC) or fully traded on entry.
 
@@ -533,7 +533,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Code 1: Market Maker code of recipient of Quote Request
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_1 = {}
@@ -574,7 +574,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_1.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Code 2: Market Maker code of recipient of Quote Request
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_2 = {}
@@ -615,7 +615,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_2.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Code 3: Market Maker code of recipient of Quote Request
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_3 = {}
@@ -656,7 +656,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_3.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Code 4: Market Maker code of recipient of Quote Request
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_4 = {}
@@ -697,7 +697,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_4.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Code 5: Market Maker code of recipient of Quote Request
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_5 = {}
@@ -738,7 +738,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_maker_code_5.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Value must be set to 0
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty = {}
@@ -766,7 +766,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of message including this header
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length = {}
@@ -794,7 +794,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Ref: Message reference number
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref = {}
@@ -822,7 +822,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq No: Message sequence number, from the user or AsiaNext
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no = {}
@@ -850,7 +850,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Atp Message type
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type = {}
@@ -901,7 +901,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: 1 = AOTC (A), 2 = DEAL (P), 3 = MTCH (R)
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity = {}
@@ -935,7 +935,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Ref: Order reference number
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref = {}
@@ -963,7 +963,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type = {}
@@ -999,7 +999,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password as agreed with AsiaNext to verify the user
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.password = {}
@@ -1040,7 +1040,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.password.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.price = {}
@@ -1074,7 +1074,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: Version of the protocol being used
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version = {}
@@ -1102,7 +1102,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of contracts
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity = {}
@@ -1130,7 +1130,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Status: 1 = Acknowledgement, 2 = Expired, 3 = Rejected
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status = {}
@@ -1164,7 +1164,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Text: Text describing reason for logout
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.reason_text = {}
@@ -1205,7 +1205,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.reason_text.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ref: Sequence number (msgSeqNo) of the trading Member’s Order Cancel message. Note that
 -- this field will be zero in the case of a forced cancel generated by AsiaNext
 
@@ -1234,7 +1234,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Result Code: Set to 0 for successful login
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code = {}
@@ -1271,7 +1271,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Session Id: ID of RFQ Session
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id = {}
@@ -1299,7 +1299,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Long: Numeric security identifier
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long = {}
@@ -1327,7 +1327,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Short: Numeric security identifier
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short = {}
@@ -1355,7 +1355,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Id: Value as agreed with AsiaNext to identify the Member’s ATP session
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.sender_id = {}
@@ -1396,7 +1396,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.sender_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Code 1: Short Code (as qualified by previous field)
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1 = {}
@@ -1431,7 +1431,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Code 2: Short Code (as qualified by previous field)
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2 = {}
@@ -1466,7 +1466,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Code 3: Short Code (as qualified by previous field)
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3 = {}
@@ -1501,7 +1501,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: 1 = Buy Order, 2 = Sell Order
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.side = {}
@@ -1535,7 +1535,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Details
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details = {}
@@ -1579,7 +1579,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force = {}
@@ -1614,7 +1614,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time that the order was accepted or rejected by the AsiaNext system
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp = {}
@@ -1642,7 +1642,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Ref: Trade reference number. Corresponds to the TVTIC (RTS 24 Art.12 & RTS 22 Field 3 Table
 -- 2).
 
@@ -1671,7 +1671,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity: Number of contracts traded, if any
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity = {}
@@ -1699,7 +1699,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Tag: Free form tag assigned by trading Member
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag = {}
@@ -1732,7 +1732,7 @@ end
 -- Dissect AsiaNext AsiaNextDerivatives TradingProtocol Atp 1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message: If a trade is invalidated, a Trade Bust message is sent to notify the trading
 -- Member.
 
@@ -1795,7 +1795,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_bust_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Reserved
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags = {}
@@ -1836,7 +1836,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: The Trade message is published by AsiaNext when an order executes.
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_message = {}
@@ -1918,7 +1918,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Message: Quote Cancel Message is used to disseminate any quote cancelation messages
 -- submitted by the market makers to the RFQ session requestor.
 
@@ -1965,7 +1965,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_cancel_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Modify Message: Quote Modify Message is used to disseminate any quote modification
 -- submitted by the market makers to the RFQ session requestor.
 
@@ -2020,7 +2020,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_modify_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Add Message: The Quote Add Message is used to disseminate quotes sent by Market Makers to
 -- the RFQ session requestor.
 
@@ -2083,7 +2083,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_add_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Notification Message: The Quote Request Notification is sent back to requestor to
 -- acknowledge the Quote Request. It is also sent to Market Maker to share the Quote Request.
 
@@ -2154,7 +2154,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_notification
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Message: The Quote Request Message is sent to commence RFQ session.
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_message = {}
@@ -2228,7 +2228,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Response Flags: Reserved
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags = {}
@@ -2269,7 +2269,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flag
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Modification Reason: Order status and reason code
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason = {}
@@ -2317,7 +2317,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Reject Reason: Order status and reason code
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason = {}
@@ -2365,7 +2365,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.disse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Response Status: Status of order and reject or cancel code (if needed)
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_status = {}
@@ -2390,7 +2390,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_stat
   return asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Response Message: AsiaNext sends an Order Modify Response to accept or reject an
 -- Order Modify or an Order Modify Extended message.
 
@@ -2453,7 +2453,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Order status and reason code
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status = {}
@@ -2501,7 +2501,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Cancel Reason: Order status and reason code
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason = {}
@@ -2549,7 +2549,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.disse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Response Status: Status of order and reject or cancel code (if needed)
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_status = {}
@@ -2575,7 +2575,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_stat
   return asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Response Message: AsiaNext sends an Order Cancel Response to accept or reject an
 -- Order Cancel message. The message is also used if an order is cancelled by Market Operations or
 -- due to cancel on disconnect.
@@ -2635,7 +2635,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_response_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Response Flags: Reserved
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags = {}
@@ -2676,7 +2676,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Response Status: Status of order and reject or cancel code (if needed)
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_status = {}
@@ -2702,7 +2702,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_status.
   return asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Response Message: AsiaNext sends an Order Add Response message to acknowledge the
 -- receipt of an Order Add or an Order Add Extended message.
 
@@ -2769,7 +2769,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Table Select 3: Party role qualifier and role
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3 = {}
@@ -2817,7 +2817,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Table Select 2: Party role qualifier and role
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2 = {}
@@ -2865,7 +2865,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Table Select 1: Party role qualifier and role
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1 = {}
@@ -2913,7 +2913,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: Order flags
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags = {}
@@ -2975,7 +2975,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Extended Message: The Order Modify Extended message is sent when a user wants to
 -- modify an open Order Add Extended.
 
@@ -3074,7 +3074,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_extended_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Message: The Order Modify message is sent when a user wishes to modify an open
 -- order. Order quantity and/or limit price may be modified.
 
@@ -3161,7 +3161,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: The Order Cancel message is sent when a user wishes to cancel an open
 -- order.
 
@@ -3236,7 +3236,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_cancel_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Order Flags: Reserved
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags = {}
@@ -3277,7 +3277,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.disse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Extended Message: The Order Add Extended message is sent by the trading Member to enter
 -- an order for a particular security with additional attributes.
 
@@ -3400,7 +3400,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_extended_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: The Order Add message is sent by the trading Member to enter an order for a
 -- particular security.
 
@@ -3503,7 +3503,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: The Logout message is usually sent as a response to the Logout Request. However
 -- it may also be sent by AsiaNext in case of a low sequence number or other protocol violation, or
 -- for other reasons.
@@ -3551,7 +3551,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message: The Logout Request message is used by the trading Member to request the
 -- closure of a trading session.
 
@@ -3571,7 +3571,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_request_message.dis
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: A Heartbeat message is simply a message header with msgType is set to 0 and
 -- msgSeqNo set to the sequence number that will be sent on the next business message.
 
@@ -3591,7 +3591,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.heartbeat_message.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by AsiaNext to acknowledge a Login
 -- request, and either accept or reject it.
 
@@ -3638,7 +3638,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_response_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is sent by the trading Member as the initial message used to
 -- establish a trading session. It is also used to re-establish a session after a break.
 
@@ -3697,7 +3697,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.login_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.payload = {}
@@ -3736,7 +3736,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: AsiaNext Atp message header
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.message_header = {}
@@ -3786,7 +3786,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: AsiaNext Atp Message
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.message = {}
@@ -3867,7 +3867,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: AsiaNext Atp Tcp Message Block
 
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.packet = {}

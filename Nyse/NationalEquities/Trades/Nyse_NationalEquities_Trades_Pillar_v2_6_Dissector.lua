@@ -258,7 +258,7 @@ nyse_nationalequities_trades_pillar_v2_6.conversation.current = nil
 -- Nyse NationalEquities Trades Pillar 2.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_nationalequities_trades_pillar_v2_6.begin_seq_num = {}
@@ -286,7 +286,7 @@ nyse_nationalequities_trades_pillar_v2_6.begin_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_nationalequities_trades_pillar_v2_6.channel_id = {}
@@ -314,7 +314,7 @@ nyse_nationalequities_trades_pillar_v2_6.channel_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close: The Closing price of the stock for the day. Use the Price scale from the symbol mapping
 -- index.
 
@@ -343,7 +343,7 @@ nyse_nationalequities_trades_pillar_v2_6.close.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update.
 
 nyse_nationalequities_trades_pillar_v2_6.current_refresh_pkt = {}
@@ -371,7 +371,7 @@ nyse_nationalequities_trades_pillar_v2_6.current_refresh_pkt.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -414,7 +414,7 @@ nyse_nationalequities_trades_pillar_v2_6.delivery_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_nationalequities_trades_pillar_v2_6.end_seq_num = {}
@@ -442,7 +442,7 @@ nyse_nationalequities_trades_pillar_v2_6.end_seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed.
 
 nyse_nationalequities_trades_pillar_v2_6.exchange_code = {}
@@ -505,7 +505,7 @@ nyse_nationalequities_trades_pillar_v2_6.exchange_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Day Time: The date and time when this Trade occurred at the participant firm, in seconds
 -- since Jan 1, 1970 00:00:00 UTC.
 
@@ -534,7 +534,7 @@ nyse_nationalequities_trades_pillar_v2_6.exec_day_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Day Time Ns: The nanosecond offset from the ExecutionDayTime.
 
 nyse_nationalequities_trades_pillar_v2_6.exec_day_time_ns = {}
@@ -562,7 +562,7 @@ nyse_nationalequities_trades_pillar_v2_6.exec_day_time_ns.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Volume: The volume of the trade in shares, inclusive of any fractional quantity.
 -- Implied scale is 6.
 
@@ -591,7 +591,7 @@ nyse_nationalequities_trades_pillar_v2_6.fractional_volume.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: The halt or other condition associated with the security status change.
 
 nyse_nationalequities_trades_pillar_v2_6.halt_condition = {}
@@ -681,7 +681,7 @@ nyse_nationalequities_trades_pillar_v2_6.halt_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The High price of the stock for the day. Use the Price scale from the symbol mapping
 -- index.
 
@@ -710,7 +710,7 @@ nyse_nationalequities_trades_pillar_v2_6.high_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_nationalequities_trades_pillar_v2_6.id = {}
@@ -738,7 +738,7 @@ nyse_nationalequities_trades_pillar_v2_6.id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -767,7 +767,7 @@ nyse_nationalequities_trades_pillar_v2_6.last_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state of this symbol as of this symbol sequence number.
 
@@ -796,7 +796,7 @@ nyse_nationalequities_trades_pillar_v2_6.last_symbol_seq_num.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_nationalequities_trades_pillar_v2_6.lot_size = {}
@@ -824,7 +824,7 @@ nyse_nationalequities_trades_pillar_v2_6.lot_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The Low price of the stock for the day. Use the Price scale from the symbol mapping
 -- index.
 
@@ -853,7 +853,7 @@ nyse_nationalequities_trades_pillar_v2_6.low_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market.
 
 nyse_nationalequities_trades_pillar_v2_6.market_id = {}
@@ -892,7 +892,7 @@ nyse_nationalequities_trades_pillar_v2_6.market_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -947,7 +947,7 @@ nyse_nationalequities_trades_pillar_v2_6.market_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_nationalequities_trades_pillar_v2_6.message_size = {}
@@ -975,7 +975,7 @@ nyse_nationalequities_trades_pillar_v2_6.message_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_nationalequities_trades_pillar_v2_6.message_type = {}
@@ -1027,7 +1027,7 @@ nyse_nationalequities_trades_pillar_v2_6.message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
 -- for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -1056,7 +1056,7 @@ nyse_nationalequities_trades_pillar_v2_6.mpv.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_nationalequities_trades_pillar_v2_6.nanoseconds = {}
@@ -1084,7 +1084,7 @@ nyse_nationalequities_trades_pillar_v2_6.nanoseconds.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol.
 
 nyse_nationalequities_trades_pillar_v2_6.next_source_seq_num = {}
@@ -1112,7 +1112,7 @@ nyse_nationalequities_trades_pillar_v2_6.next_source_seq_num.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_nationalequities_trades_pillar_v2_6.number_msgs = {}
@@ -1140,7 +1140,7 @@ nyse_nationalequities_trades_pillar_v2_6.number_msgs.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: The Opening price of the stock for the day. Use the Price scale from the symbol mapping
 -- index.
 
@@ -1169,7 +1169,7 @@ nyse_nationalequities_trades_pillar_v2_6.open.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Id: The original TradeID of the Trade being cancelled.
 
 nyse_nationalequities_trades_pillar_v2_6.original_trade_id = {}
@@ -1197,7 +1197,7 @@ nyse_nationalequities_trades_pillar_v2_6.original_trade_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_nationalequities_trades_pillar_v2_6.pkt_size = {}
@@ -1225,7 +1225,7 @@ nyse_nationalequities_trades_pillar_v2_6.pkt_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day's closing price for this security.
 
 nyse_nationalequities_trades_pillar_v2_6.prev_close_price = {}
@@ -1253,7 +1253,7 @@ nyse_nationalequities_trades_pillar_v2_6.prev_close_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day's closing volume for the security.
 
 nyse_nationalequities_trades_pillar_v2_6.prev_close_volume = {}
@@ -1281,7 +1281,7 @@ nyse_nationalequities_trades_pillar_v2_6.prev_close_volume.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the Trade. Use the Price scale from the Symbol Index Mapping message.
 
 nyse_nationalequities_trades_pillar_v2_6.price = {}
@@ -1309,7 +1309,7 @@ nyse_nationalequities_trades_pillar_v2_6.price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
 -- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
 -- the Indication Low Price.
@@ -1339,7 +1339,7 @@ nyse_nationalequities_trades_pillar_v2_6.price_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
 -- Price.
 
@@ -1368,7 +1368,7 @@ nyse_nationalequities_trades_pillar_v2_6.price_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
 
 nyse_nationalequities_trades_pillar_v2_6.price_resolution = {}
@@ -1402,7 +1402,7 @@ nyse_nationalequities_trades_pillar_v2_6.price_resolution.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_nationalequities_trades_pillar_v2_6.price_scale_code = {}
@@ -1430,7 +1430,7 @@ nyse_nationalequities_trades_pillar_v2_6.price_scale_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Time: The date and time when this Trade occurred at the participant firm, in seconds
 -- since Jan 1, 1970 00:00:00 UTC.
 
@@ -1459,7 +1459,7 @@ nyse_nationalequities_trades_pillar_v2_6.prior_day_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Time Ns: The nanosecond offset from the Prior Day Time
 
 nyse_nationalequities_trades_pillar_v2_6.prior_day_time_ns = {}
@@ -1487,7 +1487,7 @@ nyse_nationalequities_trades_pillar_v2_6.prior_day_time_ns.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
 
 nyse_nationalequities_trades_pillar_v2_6.product_id = {}
@@ -1515,7 +1515,7 @@ nyse_nationalequities_trades_pillar_v2_6.product_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client. This can be used
 -- by the client to couple this response with the original request message.
 
@@ -1544,7 +1544,7 @@ nyse_nationalequities_trades_pillar_v2_6.request_seq_num.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field is reserved for future use.
 
 nyse_nationalequities_trades_pillar_v2_6.reserved_1 = {}
@@ -1572,7 +1572,7 @@ nyse_nationalequities_trades_pillar_v2_6.reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use. Disregard any content.
 
 nyse_nationalequities_trades_pillar_v2_6.reserved_2 = {}
@@ -1600,7 +1600,7 @@ nyse_nationalequities_trades_pillar_v2_6.reserved_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_nationalequities_trades_pillar_v2_6.reserved_4 = {}
@@ -1628,7 +1628,7 @@ nyse_nationalequities_trades_pillar_v2_6.reserved_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information. Valid
 -- values: 0 - deliver via UDP.
 
@@ -1661,7 +1661,7 @@ nyse_nationalequities_trades_pillar_v2_6.retransmit_method.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted: Y - Yes, N - No.
 
 nyse_nationalequities_trades_pillar_v2_6.round_lot = {}
@@ -1706,7 +1706,7 @@ nyse_nationalequities_trades_pillar_v2_6.round_lot.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_nationalequities_trades_pillar_v2_6.seconds = {}
@@ -1734,7 +1734,7 @@ nyse_nationalequities_trades_pillar_v2_6.seconds.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_nationalequities_trades_pillar_v2_6.security_status = {}
@@ -1815,7 +1815,7 @@ nyse_nationalequities_trades_pillar_v2_6.security_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Pillar-powered markets.
 
 nyse_nationalequities_trades_pillar_v2_6.security_type = {}
@@ -1902,7 +1902,7 @@ nyse_nationalequities_trades_pillar_v2_6.security_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_nationalequities_trades_pillar_v2_6.seq_num = {}
@@ -1930,7 +1930,7 @@ nyse_nationalequities_trades_pillar_v2_6.seq_num.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_nationalequities_trades_pillar_v2_6.session_state = {}
@@ -1973,7 +1973,7 @@ nyse_nationalequities_trades_pillar_v2_6.session_state.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
 -- NULL.
 
@@ -2015,7 +2015,7 @@ nyse_nationalequities_trades_pillar_v2_6.source_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -2056,7 +2056,7 @@ nyse_nationalequities_trades_pillar_v2_6.source_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the Source Time
 
 nyse_nationalequities_trades_pillar_v2_6.source_time_ns = {}
@@ -2084,7 +2084,7 @@ nyse_nationalequities_trades_pillar_v2_6.source_time_ns.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code.
 
@@ -2130,7 +2130,7 @@ nyse_nationalequities_trades_pillar_v2_6.ssr_state.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2236,7 +2236,7 @@ nyse_nationalequities_trades_pillar_v2_6.ssr_triggering_exchange_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
 -- and this security is listed on this exchange.
 
@@ -2265,7 +2265,7 @@ nyse_nationalequities_trades_pillar_v2_6.ssr_triggering_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_nationalequities_trades_pillar_v2_6.status = {}
@@ -2331,7 +2331,7 @@ nyse_nationalequities_trades_pillar_v2_6.status.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_nationalequities_trades_pillar_v2_6.symbol = {}
@@ -2372,7 +2372,7 @@ nyse_nationalequities_trades_pillar_v2_6.symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID of the symbol in the Symbol Index message
 
 nyse_nationalequities_trades_pillar_v2_6.symbol_index = {}
@@ -2441,7 +2441,7 @@ nyse_nationalequities_trades_pillar_v2_6.symbol_index.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: The symbol sequence number.
 
 nyse_nationalequities_trades_pillar_v2_6.symbol_seq_num = {}
@@ -2469,7 +2469,7 @@ nyse_nationalequities_trades_pillar_v2_6.symbol_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_nationalequities_trades_pillar_v2_6.system_id = {}
@@ -2497,7 +2497,7 @@ nyse_nationalequities_trades_pillar_v2_6.system_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
 -- security is listed on this exchange, then this field is the SSR Trigger Time.
 
@@ -2536,7 +2536,7 @@ nyse_nationalequities_trades_pillar_v2_6.time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update.
 
 nyse_nationalequities_trades_pillar_v2_6.total_refresh_pkts = {}
@@ -2564,7 +2564,7 @@ nyse_nationalequities_trades_pillar_v2_6.total_refresh_pkts.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: The cumulative volume for the stock throughout the day.
 
 nyse_nationalequities_trades_pillar_v2_6.total_volume = {}
@@ -2592,7 +2592,7 @@ nyse_nationalequities_trades_pillar_v2_6.total_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 1: Settlement related conditions.
 
 nyse_nationalequities_trades_pillar_v2_6.trade_cond_1 = {}
@@ -2643,7 +2643,7 @@ nyse_nationalequities_trades_pillar_v2_6.trade_cond_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 2: The reason for Trade Through Exemptions.
 
 nyse_nationalequities_trades_pillar_v2_6.trade_cond_2 = {}
@@ -2706,7 +2706,7 @@ nyse_nationalequities_trades_pillar_v2_6.trade_cond_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 3: Extended hours/sequencing related conditions.
 
 nyse_nationalequities_trades_pillar_v2_6.trade_cond_3 = {}
@@ -2757,7 +2757,7 @@ nyse_nationalequities_trades_pillar_v2_6.trade_cond_3.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 4: SRO Required Detail.
 
 nyse_nationalequities_trades_pillar_v2_6.trade_cond_4 = {}
@@ -2817,7 +2817,7 @@ nyse_nationalequities_trades_pillar_v2_6.trade_cond_4.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier for this trade.
 
 nyse_nationalequities_trades_pillar_v2_6.trade_id = {}
@@ -2845,7 +2845,7 @@ nyse_nationalequities_trades_pillar_v2_6.trade_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100.
 
@@ -2874,7 +2874,7 @@ nyse_nationalequities_trades_pillar_v2_6.unit_of_trade.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The volume of the trade in shares.
 
 nyse_nationalequities_trades_pillar_v2_6.volume = {}
@@ -2902,7 +2902,7 @@ nyse_nationalequities_trades_pillar_v2_6.volume.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Calculate
 
 nyse_nationalequities_trades_pillar_v2_6.high_price_calculate = {}
@@ -2942,7 +2942,7 @@ nyse_nationalequities_trades_pillar_v2_6.high_price_calculate.dissect = function
   return nyse_nationalequities_trades_pillar_v2_6.high_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Calculate
 
 nyse_nationalequities_trades_pillar_v2_6.low_price_calculate = {}
@@ -2982,7 +2982,7 @@ nyse_nationalequities_trades_pillar_v2_6.low_price_calculate.dissect = function(
   return nyse_nationalequities_trades_pillar_v2_6.low_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Calculate
 
 nyse_nationalequities_trades_pillar_v2_6.price_calculate = {}
@@ -3022,7 +3022,7 @@ nyse_nationalequities_trades_pillar_v2_6.price_calculate.dissect = function(buff
   return nyse_nationalequities_trades_pillar_v2_6.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_nationalequities_trades_pillar_v2_6.timestamp = {}
@@ -3077,7 +3077,7 @@ end
 -- Dissect Nyse NationalEquities Trades Pillar 2.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Fractional Prior Day Trade Cancel Message: If a TRF participant firm discovers that it has
 -- reported a trade with an inaccurate price or volume on a previous day, the firm may correct the
 -- trade on a subsequent day by publishing a Prior Day Trade Cancel message, followed by a Prior Day
@@ -3161,7 +3161,7 @@ nyse_nationalequities_trades_pillar_v2_6.trf_fractional_prior_day_trade_cancel_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Fractional Prior Day Trade Message: If a TRF participant firm fails to report a trade on the
 -- day in which it occurs, the firm may report the trade on a subsequent day by publishing a Prior
 -- Day Trade message. New message effective 1/12/26.
@@ -3260,7 +3260,7 @@ nyse_nationalequities_trades_pillar_v2_6.trf_fractional_prior_day_trade_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Fractional Trade Correction Message: TRF Fractional Trade Correction Message. New message
 -- effective 1/12/26.
 
@@ -3362,7 +3362,7 @@ nyse_nationalequities_trades_pillar_v2_6.trf_fractional_trade_correction_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Trade Cancel Message: TRF Trade Cancel Message. Same structure as Trade Cancel Message (221).
 
 nyse_nationalequities_trades_pillar_v2_6.trf_trade_cancel_message = {}
@@ -3427,7 +3427,7 @@ nyse_nationalequities_trades_pillar_v2_6.trf_trade_cancel_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Fractional Trade Message: TRF Fractional Trade Message. New message effective 1/12/26.
 
 nyse_nationalequities_trades_pillar_v2_6.trf_fractional_trade_message = {}
@@ -3524,7 +3524,7 @@ nyse_nationalequities_trades_pillar_v2_6.trf_fractional_trade_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Summary Message: The stock summary message is sent every 1 minute on a separate channel
 -- from the main trades feed.
 
@@ -3602,7 +3602,7 @@ nyse_nationalequities_trades_pillar_v2_6.stock_summary_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: In the event that an earlier trade has been reported with one or
 -- multiple fields in error, a Trade Correction message is sent.
 
@@ -3696,7 +3696,7 @@ nyse_nationalequities_trades_pillar_v2_6.trade_correction_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: In the event that an earlier trade has been reported in error, a Trade
 -- Cancel message is sent.
 
@@ -3762,7 +3762,7 @@ nyse_nationalequities_trades_pillar_v2_6.trade_cancel_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: A Trade message is sent when there is an execution on the order book.
 
 nyse_nationalequities_trades_pillar_v2_6.trade_message = {}
@@ -3851,7 +3851,7 @@ nyse_nationalequities_trades_pillar_v2_6.trade_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -3895,7 +3895,7 @@ nyse_nationalequities_trades_pillar_v2_6.heartbeat_response_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client's request for retransmission, refresh or Symbol Mapping messages.
 
@@ -3962,7 +3962,7 @@ nyse_nationalequities_trades_pillar_v2_6.request_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_nationalequities_trades_pillar_v2_6.full_refresh_header = {}
@@ -4008,7 +4008,7 @@ nyse_nationalequities_trades_pillar_v2_6.full_refresh_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels is of this type.
 
@@ -4077,7 +4077,7 @@ nyse_nationalequities_trades_pillar_v2_6.refresh_header_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
 -- to inform clients of unavailability of a range of messages (or part of a range) for which they
 -- may have requested a retransmission.
@@ -4133,7 +4133,7 @@ nyse_nationalequities_trades_pillar_v2_6.message_unavailable_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Refresh Request message via TCP to the
 -- Request Controller.
@@ -4189,7 +4189,7 @@ nyse_nationalequities_trades_pillar_v2_6.refresh_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -4248,7 +4248,7 @@ nyse_nationalequities_trades_pillar_v2_6.symbol_index_mapping_request_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller.
@@ -4308,7 +4308,7 @@ nyse_nationalequities_trades_pillar_v2_6.retransmission_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -4418,7 +4418,7 @@ nyse_nationalequities_trades_pillar_v2_6.security_status_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an Pillar
 -- Publisher, the publisher may send a full state refresh for every symbol affected. This
 -- unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of
@@ -4483,7 +4483,7 @@ nyse_nationalequities_trades_pillar_v2_6.symbol_clear_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
 -- Publisher failover. It provides referential data for a single specified symbol.
@@ -4606,7 +4606,7 @@ nyse_nationalequities_trades_pillar_v2_6.symbol_index_mapping_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: For high-volume feeds, this message is sent at the start of every
 -- second during periods of active data publication. The client can concatenate the SourceTime field
 -- with the SourceTimeNS field in subsequent market data messages to get full 8-byte Matching Engine
@@ -4666,7 +4666,7 @@ nyse_nationalequities_trades_pillar_v2_6.source_time_reference_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -4728,7 +4728,7 @@ nyse_nationalequities_trades_pillar_v2_6.sequence_number_reset_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nationalequities_trades_pillar_v2_6.payload = {}
@@ -4768,7 +4768,7 @@ nyse_nationalequities_trades_pillar_v2_6.payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_nationalequities_trades_pillar_v2_6.message_header = {}
@@ -4814,7 +4814,7 @@ nyse_nationalequities_trades_pillar_v2_6.message_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_nationalequities_trades_pillar_v2_6.message = {}
@@ -4884,7 +4884,7 @@ nyse_nationalequities_trades_pillar_v2_6.message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_nationalequities_trades_pillar_v2_6.heartbeat = {}
@@ -4903,7 +4903,7 @@ nyse_nationalequities_trades_pillar_v2_6.heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_nationalequities_trades_pillar_v2_6.messages = {}
@@ -4931,7 +4931,7 @@ nyse_nationalequities_trades_pillar_v2_6.messages.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_nationalequities_trades_pillar_v2_6.send_time = {}
@@ -4994,7 +4994,7 @@ nyse_nationalequities_trades_pillar_v2_6.send_time.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_nationalequities_trades_pillar_v2_6.packet_header = {}
@@ -5055,7 +5055,7 @@ nyse_nationalequities_trades_pillar_v2_6.packet_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_nationalequities_trades_pillar_v2_6.packet = {}

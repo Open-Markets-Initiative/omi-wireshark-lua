@@ -272,7 +272,7 @@ end
 -- Lseg Lse Level2IncrementalReplay Gtp 26.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Info: Populated if the Statistic Type is 1.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.auction_info = {}
@@ -331,7 +331,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.auction_info.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: The value in this field is only relevant when Trade Type is 1.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.auction_type = {}
@@ -393,7 +393,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.auction_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Daily Turnover Adt: Not Applicable to LSE.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.average_daily_turnover_adt = {}
@@ -424,7 +424,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.average_daily_turnover_adt.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: Price of best visible bid available on the book at execution completion. Value
 -- will be set to -1 if top of the book is not disclosed. Value will be set to 0 in case of market
 -- order is on top of the book.
@@ -457,7 +457,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.best_bid_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Aggregated size of all orders at the best buy price available on the book at
 -- execution completion. Value will be set to -1 if top of the book is not disclosed.
 
@@ -489,7 +489,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.best_bid_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price: Price of best visible offer available on the book at execution completion.
 -- Value will be set to -1 if top of the book is not disclosed. Value will be set to 0 in case of
 -- market order is on top of the book.
@@ -522,7 +522,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.best_offer_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Aggregated size of all orders at the best sell price available on the book at
 -- execution completion. Value will be set to -1 if top of the book is not disclosed.
 
@@ -554,7 +554,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.best_offer_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages to be resent.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.count = {}
@@ -582,7 +582,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency Code as per ISO 4217.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.currency = {}
@@ -617,7 +617,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.currency.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deleted Order Quantity: Order Quantity deleted due to Self Execution Prevention (SEP) during an
 -- execution.
 
@@ -652,7 +652,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.deleted_order_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.dynamic_circuit_breaker_tolerances = {}
@@ -683,7 +683,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.dynamic_circuit_breaker_tolerances.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Start or end of day event code.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.event_code = {}
@@ -733,7 +733,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.event_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Size: Total executed quantity.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.executed_size = {}
@@ -767,7 +767,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.executed_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: Far price is the highest price at which volume is depleted as part of the Matching
 -- Engine event in case of an aggressing buy order, or the lowest price at which volume is depleted
 -- in case of an aggressing sell order. Determined by considering all trades in one Matching Engine
@@ -801,7 +801,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.far_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Message: Sequence number of the first message in range to be retransmitted.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.first_message = {}
@@ -829,7 +829,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.first_message.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.fourth_reserved_8 = {}
@@ -857,7 +857,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.fourth_reserved_8.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hidden Execution Indicator: For London Stock Exchange, during continuous trading and CPX session,
 -- 1[2] will be sent for execution of visible[hidden] quantities. For London Stock Exchange Auction
 -- Trades, 0 will be sent indicating 'Not Applicable' (N/A).
@@ -893,7 +893,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.hidden_execution_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Quantity: Quantity that is eligible to be matched at the indicative price but will not
 -- be matched.
 
@@ -928,7 +928,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.imbalance_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.instrument = {}
@@ -956,7 +956,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.instrument.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of an instrument.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.isin = {}
@@ -991,7 +991,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.isin.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.length = {}
@@ -1019,7 +1019,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status of the login request.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.login_status = {}
@@ -1084,7 +1084,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.login_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.market_data_group = {}
@@ -1112,7 +1112,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.market_data_group.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.message_count = {}
@@ -1140,7 +1140,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.message_length = {}
@@ -1168,7 +1168,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.message_type = {}
@@ -1245,7 +1245,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. The field will contain only spaces if Session Change
 -- Reason is '0' or the Session Change Reason is not present. New End Time will be in terms of the
 -- local time on the server (i.e., not UTC).
@@ -1286,7 +1286,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.new_end_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Price: New price of the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.new_price = {}
@@ -1317,7 +1317,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.new_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quantity: New displayed quantity of the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.new_quantity = {}
@@ -1351,7 +1351,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.new_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Count of all trades for the day.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.number_of_trades = {}
@@ -1379,7 +1379,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.number_of_trades.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.number_of_trades_on_book_only = {}
@@ -1407,7 +1407,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.number_of_trades_on_book_only.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Closing Price Indicator: Populated if the Statistic Type is 2 or 3.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.opening_closing_price_indicator = {}
@@ -1472,7 +1472,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.opening_closing_price_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book the status applies to.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.order_book_type = {}
@@ -1507,7 +1507,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.order_book_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.order_id = {}
@@ -1535,7 +1535,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.order_type = {}
@@ -1571,7 +1571,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.order_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Identity of trading participant that submitted the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.participant = {}
@@ -1606,7 +1606,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.participant.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Trading System's partition in which the instrument is traded.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.partition_id = {}
@@ -1649,7 +1649,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.partition_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Price: Previous price of the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.previous_price = {}
@@ -1680,7 +1680,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.previous_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Quantity: Previous displayed quantity of the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.previous_quantity = {}
@@ -1714,7 +1714,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.previous_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.price = {}
@@ -1745,7 +1745,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Status: Status of the replay request.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.replay_status = {}
@@ -1807,7 +1807,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.replay_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: The value set in this will be echoed back in the corresponding Replay Response. The
 -- system will not validate uniqueness of the set value.
 
@@ -1836,7 +1836,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.request_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_1 = {}
@@ -1864,7 +1864,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 11: Reserved for future use.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_11 = {}
@@ -1892,7 +1892,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_11.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_12 = {}
@@ -1920,7 +1920,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_12.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_4 = {}
@@ -1948,7 +1948,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_4.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_8 = {}
@@ -1976,7 +1976,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.reserved_8.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Id: Unique ID assigned to a particular RFQ by the system. Only relevant when Order Book Type
 -- is 4 = Private RFQ.
 
@@ -2012,7 +2012,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.rfq_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.second_reserved_8 = {}
@@ -2040,7 +2040,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.second_reserved_8.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.segment = {}
@@ -2075,7 +2075,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.segment.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.sequence_number = {}
@@ -2103,7 +2103,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason the trading session changed.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.session_change_reason = {}
@@ -2141,7 +2141,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.session_change_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.side = {}
@@ -2191,7 +2191,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Displayed Size of the order.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.size = {}
@@ -2225,7 +2225,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Venue from which market data is received for the instrument.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.source_venue = {}
@@ -2257,7 +2257,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.source_venue.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.static_circuit_breaker_tolerances = {}
@@ -2288,7 +2288,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.static_circuit_breaker_tolerances.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Price: The value of price type statistics. If the Opening or Closing Price is cleared
 -- manually by the venue, '-1' will be stamped.
 
@@ -2320,7 +2320,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.statistic_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Size: The value of size type statistics.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.statistic_size = {}
@@ -2354,7 +2354,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.statistic_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Type: The statistic that is disseminated with this message instance.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.statistic_type = {}
@@ -2398,7 +2398,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.statistic_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.third_reserved_8 = {}
@@ -2426,7 +2426,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.third_reserved_8.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: The tick structure applicable for the instrument.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.tick_id = {}
@@ -2461,7 +2461,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.tick_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.timestamp = {}
@@ -2489,7 +2489,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Executed Quantity: Total quantity executed (visible & hidden quantity).
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.total_executed_quantity = {}
@@ -2523,7 +2523,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.total_executed_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Hidden Executed Quantity: Total hidden order quantity executed (hidden quantity).
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.total_hidden_executed_quantity = {}
@@ -2557,7 +2557,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.total_hidden_executed_quantity.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier of the trade.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.trade_id = {}
@@ -2585,7 +2585,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: Qualifier of the trade.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.trade_qualifier = {}
@@ -2635,7 +2635,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.trade_qualifier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Summary Side: The side of the visible passive order(s) that triggered the trade summary.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.trade_summary_side = {}
@@ -2688,7 +2688,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.trade_summary_side.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Type of the trade.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.trade_type = {}
@@ -2727,7 +2727,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.trade_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
 -- at the end of individual order book snapshots during a trading session.
 
@@ -2838,7 +2838,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.trading_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: Transaction execution timestamp as reported by the upstream system.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.transaction_time = {}
@@ -2866,7 +2866,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.transaction_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Turnover of all trades for the day.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.turnover = {}
@@ -2897,7 +2897,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.turnover.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover On Book Only: Turnover for the day excluding off-book trades.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.turnover_on_book_only = {}
@@ -2928,7 +2928,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.turnover_on_book_only.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.username = {}
@@ -2963,7 +2963,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.username.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.venue_instrument_id = {}
@@ -2998,7 +2998,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.venue_instrument_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Cumulative volume of all trades for the trading day.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.volume = {}
@@ -3032,7 +3032,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.volume_on_book_only = {}
@@ -3066,7 +3066,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.volume_on_book_only.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume weighted average price for the day for all trades.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.vwap = {}
@@ -3097,7 +3097,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.vwap.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.vwap_on_book_only = {}
@@ -3133,7 +3133,7 @@ end
 -- Dissect Lseg Lse Level2IncrementalReplay Gtp 26.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Summary Message: Trade Summary message is used to disseminate results of multi- and
 -- single-fill trade events.
 
@@ -3224,7 +3224,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.trade_summary_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Update Message: Contains a set of statistics that are not updated frequently.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.statistics_update_message = {}
@@ -3302,7 +3302,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.statistics_update_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: Contains a set of statistics that are updated frequently, usually as a result
 -- of executions.
 
@@ -3385,7 +3385,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.statistics_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.trade_flags = {}
@@ -3440,7 +3440,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.trade_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent to indicate trades executed on supported markets.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.trade_message = {}
@@ -3534,7 +3534,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
 -- for the specified instrument.
 
@@ -3589,7 +3589,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.order_book_clear_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Sent to instruct recipients to delete an order from the retrospective order
 -- book.
 
@@ -3664,7 +3664,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.order_delete_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Flags
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.order_modify_flags = {}
@@ -3712,7 +3712,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.order_modify_flags.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Message: Sent to instruct recipients to update an order's price and/or size on the
 -- retrospective order book.
 
@@ -3807,7 +3807,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.order_modify_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Incremental Message: Sent to instruct recipients to add a new displayable order to the
 -- retrospective order book.
 
@@ -3894,7 +3894,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.add_order_incremental_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate scheduled and unscheduled session changes. When
 -- sent in the recovery channel, used to indicate the current trading status of an instrument.
 
@@ -3961,7 +3961,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.instrument_status_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order-book types that are allowed for the instrument
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.allowed_book_types = {}
@@ -4033,7 +4033,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.allowed_book_types.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Used to disseminate a common and limited set of data for all
 -- configured instrument types, except strategy instruments, on the real-time channels.
 
@@ -4188,7 +4188,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.instrument_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.system_event_message = {}
@@ -4238,7 +4238,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.system_event_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
 -- servicing a message replay or a recovery request.
 
@@ -4285,7 +4285,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.replay_and_recovery_complete_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Response Message: Used by the server to respond to a retransmission request on the replay
 -- channel.
 
@@ -4340,7 +4340,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.replay_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Used by the server to accept or reject a login request to the replay or
 -- recovery channel.
 
@@ -4383,7 +4383,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.login_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Used by the client to request a retransmission of messages on the replay
 -- channel.
 
@@ -4434,7 +4434,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.replay_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Used by the client to log in to the replay or recovery channel.
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.login_request_message = {}
@@ -4476,7 +4476,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.login_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.payload = {}
@@ -4551,7 +4551,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Tcp Message Header
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.message_header = {}
@@ -4597,7 +4597,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Gtp Tcp Message
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.message = {}
@@ -4663,7 +4663,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header: Gtp Tcp Unit Header
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.unit_header = {}
@@ -4717,7 +4717,7 @@ lseg_lse_level2incrementalreplay_gtp_v26_2.unit_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.tcp_unit = {}
@@ -4830,7 +4830,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Tcp Packet
 
 lseg_lse_level2incrementalreplay_gtp_v26_2.packet = {}

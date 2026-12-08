@@ -289,7 +289,7 @@ end
 -- Lseg Millennium NativeTradingGateway Ntgi 21.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Optional reference of the investor the order is submitted for
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.account = {}
@@ -335,7 +335,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.account.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type: Clearing Account Type.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.account_type = {}
@@ -367,7 +367,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.account_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anonymity: Whether the order is a named or anonymous order
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.anonymity = {}
@@ -400,7 +400,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.anonymity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- App Id: Partition ID
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.app_id = {}
@@ -436,7 +436,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.app_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- App Status
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.app_status = {}
@@ -470,7 +470,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.app_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Offer price
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.ask_price = {}
@@ -504,7 +504,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.ask_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Offer quantity
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.ask_size = {}
@@ -532,7 +532,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.ask_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auto Cancel: Cancel orders on logout/disconnection of session
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.auto_cancel = {}
@@ -565,7 +565,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.auto_cancel.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auto Rfq Exec Strategy: This field will include the applicable Auto RFQ Execution Strategy ‘Sub
 -- LIS Auction with Order Book Sweep or LIS Winner Takes All’ model.
 
@@ -599,7 +599,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.auto_rfq_exec_strategy.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Avg Px: Volume Weighted Average Price of all the executions reported so far for an RFQ on the
 -- requestor side and it will be the executed price on the quote side.
 
@@ -634,7 +634,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.avg_px.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Id: Unique identifier assigned to the bid side of the quote.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.bid_id = {}
@@ -680,7 +680,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.bid_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.bid_price = {}
@@ -714,7 +714,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.bid_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity: Bid quantity.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.bid_quantity = {}
@@ -742,7 +742,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.bid_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Bid quantity
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.bid_size = {}
@@ -770,7 +770,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.bid_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Reason: Code specifying the reason for the reject.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.cancel_reject_reason = {}
@@ -798,7 +798,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.cancel_reject_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Capacity of the order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.capacity = {}
@@ -832,7 +832,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.capacity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account: Clearing Account Type.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.clearing_account = {}
@@ -865,7 +865,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.clearing_account.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: Identifier of the client.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.client_id = {}
@@ -899,7 +899,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.client_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Client specified identifier of the rejected message if it is available.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.client_order_id = {}
@@ -945,7 +945,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.client_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Firm: For Named Models only, the server will stamp the Firm ID of the Requester to send to
 -- the Market Maker.
 
@@ -992,7 +992,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.contra_firm.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Book: Identifier of the order book of the contra party of an RFQ execution.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.contra_order_book = {}
@@ -1024,7 +1024,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.contra_order_book.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Trader: For Named Models only, the server will stamp the User ID of the Requester to send
 -- to the Market Maker.
 
@@ -1071,7 +1071,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.contra_trader.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty: Counterparty Firm.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.counterparty = {}
@@ -1117,7 +1117,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.counterparty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Maximum quantity that may be displayed.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.display_qty = {}
@@ -1145,7 +1145,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.display_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: The reason the Execution Report is being sent.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.exec_type = {}
@@ -1185,7 +1185,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.exec_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Price: Value of this fill.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.executed_price = {}
@@ -1219,7 +1219,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.executed_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Qty: Quantity that was executed in this fill.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.executed_qty = {}
@@ -1247,7 +1247,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.executed_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Quantity executed.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.executed_quantity = {}
@@ -1275,7 +1275,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.executed_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Trader: Identifier of the trading member/participant who made the execution decision.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.executing_trader = {}
@@ -1307,7 +1307,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.executing_trader.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Unique ID of the Execution Report.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_id = {}
@@ -1353,7 +1353,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Order Status: The status of the order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_report_order_status = {}
@@ -1391,7 +1391,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_report_order_status.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pegged Exec Inst: The instruction for permissioning to trade against mid-priced
 -- pegged orders.
 
@@ -1425,7 +1425,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_report_pegged_exec_ins
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Ref Id: Reference to the trade being cancelled or corrected.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_report_ref_id = {}
@@ -1471,7 +1471,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_report_ref_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Type
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_type = {}
@@ -1507,7 +1507,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Date Time: This field will indicate the date or the time the order expires on.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.expire_date_time = {}
@@ -1535,7 +1535,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.expire_date_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: Indicates the date or the time the RFQ expires, in Unix (Posix) time format (number
 -- of seconds after 1 January 1970).
 
@@ -1571,7 +1571,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.expire_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time Milliseconds: Indicates the number of milliseconds to be added to the date or the
 -- time the RFQ expires on specified in the ‘Expire Time’ field.
 
@@ -1600,7 +1600,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.expire_time_milliseconds.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for Future use
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.fourth_reserved_8 = {}
@@ -1628,7 +1628,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.fourth_reserved_8.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Id: Specified by the user as order submission.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.group_id = {}
@@ -1656,7 +1656,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.group_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Identifier of the instrument for which the order is submitted.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.instrument_id = {}
@@ -1684,7 +1684,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.instrument_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Decision Maker: Identifier of the trading member/participant who made investment
 -- decision.
 
@@ -1717,7 +1717,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.investment_decision_maker.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Market: Market (Segment MIC) where execution took place.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.last_market = {}
@@ -1751,7 +1751,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.last_market.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity available for further execution.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.leaves_qty = {}
@@ -1779,7 +1779,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.leaves_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Quantity: Remaining quantity of the quote.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.leaves_quantity = {}
@@ -1807,7 +1807,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.leaves_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price: Limit Price.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.limit_price = {}
@@ -1841,7 +1841,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.limit_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker: The Market Maker ID who is the owner of the quote.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.market_maker = {}
@@ -1887,7 +1887,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.market_maker.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Firm: The Market Makers’ Firm ID.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.market_maker_firm = {}
@@ -1933,7 +1933,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.market_maker_firm.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Rank: The rank of the market makers the request should be routed to.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.market_maker_rank = {}
@@ -1961,7 +1961,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.market_maker_rank.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Makers: Pipe separated list of Firm IDs, if it is required to target this quote request to
 -- specific Market Makers.
 
@@ -2008,7 +2008,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.market_makers.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: The code that identifies the reason the order mass cancel was
 -- rejected.
 
@@ -2037,7 +2037,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.mass_cancel_reject_reason.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Type: Type of Mass Cancellation.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.mass_cancel_request_type = {}
@@ -2069,7 +2069,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.mass_cancel_request_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response: Whether the Mass Cancel Request was accepted or rejected.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.mass_cancel_response = {}
@@ -2102,7 +2102,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.mass_cancel_response.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message from the Message Type field onwards
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.message_length = {}
@@ -2130,7 +2130,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.message_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Type of message
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.message_type = {}
@@ -2183,7 +2183,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.message_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Version: Message Version that will be used in this session.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.message_version = {}
@@ -2211,7 +2211,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.message_version.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: Minimum Execution Size (MES) of an order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.minimum_quantity = {}
@@ -2239,7 +2239,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.minimum_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanosecond portion of the Transact Time
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.nanoseconds = {}
@@ -2267,7 +2267,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.nanoseconds.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Order Sub Type: Whether the order is a pegged order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.new_order_order_sub_type = {}
@@ -2302,7 +2302,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.new_order_order_sub_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Pegged Exec Inst: The instruction for permissioning for any incoming order to trade
 -- against mid-priced pegged orders. Value 1 entered for hidden orders is converted to 2.
 
@@ -2337,7 +2337,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.new_order_pegged_exec_inst.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.new_password = {}
@@ -2383,7 +2383,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.new_password.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quote Pegged Exec Inst: The instruction for permissioning to trade against mid-priced pegged
 -- orders.
 
@@ -2418,7 +2418,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.new_quote_pegged_exec_inst.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Competitors: The number of competing Respondents (the total number of market maker firms)
 -- the quote request has been routed to.
 
@@ -2447,7 +2447,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.num_of_competitors.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Id: Unique identifier assigned to the offer side of the quote.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.offer_id = {}
@@ -2493,7 +2493,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.offer_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price: Offer price.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.offer_price = {}
@@ -2527,7 +2527,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.offer_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Quantity: Offer quantity.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.offer_quantity = {}
@@ -2555,7 +2555,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.offer_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset: Offset to the Dynamic Reference Price (in basis points) for ATC TIF orders.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.offset = {}
@@ -2583,7 +2583,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.offset.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_book = {}
@@ -2615,7 +2615,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_book.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Capacity of the RFQ.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_capacity = {}
@@ -2649,7 +2649,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_capacity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order assigned by the matching system.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_id = {}
@@ -2695,7 +2695,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Request Order Sub Type: Whether cancellation should apply to orders or quotes.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_mass_cancel_request_order_sub_type = {}
@@ -2728,7 +2728,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_mass_cancel_request_order_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Total order quantity.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_qty = {}
@@ -2756,7 +2756,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Quantity: Quantity that the Requester is expecting to trade.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_quantity = {}
@@ -2784,7 +2784,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Code: Code specifying the reason for the reject or the expiry.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_reject_code = {}
@@ -2812,7 +2812,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_reject_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_type = {}
@@ -2847,7 +2847,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Client Order Id: Client Order ID of the order being amended.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.original_client_order_id = {}
@@ -2893,7 +2893,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.original_client_order_id.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Type: Optional identification (non-public).
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.owner_type = {}
@@ -2927,7 +2927,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.owner_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: The server will stamp the identifier of the matching partition for the instrument
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.partition_id = {}
@@ -2955,7 +2955,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.partition_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Passive Only Order: Order level parameter to allow clients to specify that they would like their
 -- order to rest prior to execution, with flexibility for visible orders to rest at a specified
 -- price level on the book.
@@ -2994,7 +2994,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.passive_only_order.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.password = {}
@@ -3040,7 +3040,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.password.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Expiry Day Count: The number of days before the password will expire
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.password_expiry_day_count = {}
@@ -3086,7 +3086,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.password_expiry_day_count.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit Price.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.price = {}
@@ -3120,7 +3120,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Private Quote
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.private_quote = {}
@@ -3152,7 +3152,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.private_quote.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Order Id: Maintained by matching engine, will be unique for each replenishment of a
 -- particular iceberg order.
 
@@ -3199,7 +3199,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.public_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Status
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_ack_status = {}
@@ -3232,7 +3232,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_ack_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Msg Id: Identifier specified by the client in the RFQ modification/cancellation/execution
 -- request.
 
@@ -3279,7 +3279,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_msg_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id: Client specified identifier of the RFQ.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_req_id = {}
@@ -3325,7 +3325,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_req_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Type: Indicates the type of Quote Request
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_request_type = {}
@@ -3362,7 +3362,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_request_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Resp Type
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_resp_type = {}
@@ -3401,7 +3401,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_resp_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_status = {}
@@ -3434,7 +3434,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for the logout.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reason = {}
@@ -3480,7 +3480,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Code specifying the reason for the reject.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_code = {}
@@ -3515,7 +3515,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: Reject Reason.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_reason = {}
@@ -3561,7 +3561,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Message Type: Message type of the rejected message.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.rejected_message_type = {}
@@ -3589,7 +3589,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.rejected_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This will always be zero (0).
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_1 = {}
@@ -3617,7 +3617,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_10 = {}
@@ -3645,7 +3645,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_10.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 14: Reserved for future use
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_14 = {}
@@ -3673,7 +3673,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_14.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_4 = {}
@@ -3701,7 +3701,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 5: Reserved for future use
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_5 = {}
@@ -3729,7 +3729,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_5.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7: Reserved for future use.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_7 = {}
@@ -3757,7 +3757,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_7.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for Future use
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_8 = {}
@@ -3785,7 +3785,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reserved_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restatement Reason: Reason order was restated or cancelled.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.restatement_reason = {}
@@ -3813,7 +3813,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.restatement_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Disclose Side: Instructs the system whether to disclose the side of the request as stated in
 -- the Side field to the market makers or not.
 
@@ -3847,7 +3847,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.rfq_disclose_side.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Execution Delay: The minimum number of seconds from the time of RFQ submission to be elapsed
 -- for the RFQ execution to be triggered automatically.
 
@@ -3876,7 +3876,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.rfq_execution_delay.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Execution Report Order Status
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.rfq_execution_report_order_status = {}
@@ -3911,7 +3911,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.rfq_execution_report_order_statu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Id: Identifier of the initial RFQ by the Requester.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.rfq_id = {}
@@ -3957,7 +3957,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.rfq_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Min Quotes: The minimum number of market maker quotes to be available for the RFQ execution
 -- to be triggered automatically.
 
@@ -3986,7 +3986,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.rfq_min_quotes.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: This will always be zero (0).
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.second_reserved_1 = {}
@@ -4014,7 +4014,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.second_reserved_1.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for Future use
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.second_reserved_8 = {}
@@ -4042,7 +4042,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.second_reserved_8.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds elapsed since midnight 1 January 1970 UTC, not counting leap seconds
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.seconds = {}
@@ -4070,7 +4070,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.seconds.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: The segment for which the orders will be cancelled.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.segment = {}
@@ -4116,7 +4116,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.segment.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence No: Sequence number of the message.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.sequence_no = {}
@@ -4144,7 +4144,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.sequence_no.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The server will stamp the message sequence number of the matching partition.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.sequence_number = {}
@@ -4172,7 +4172,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.side = {}
@@ -4206,7 +4206,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Indicates the start of the message; always the binary value 2
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.start_of_message = {}
@@ -4238,7 +4238,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.start_of_message.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Price: Stop price.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.stop_price = {}
@@ -4272,7 +4272,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.stop_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for Future use
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.third_reserved_8 = {}
@@ -4300,7 +4300,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.third_reserved_8.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tif: Time qualifier of the order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.tif = {}
@@ -4344,7 +4344,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.tif.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Liquidity Indicator: Whether the order added or removed liquidity.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.trade_liquidity_indicator = {}
@@ -4378,7 +4378,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.trade_liquidity_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Match Id: Identifier of the trade.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.trade_match_id = {}
@@ -4406,7 +4406,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.trade_match_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: Optional Trader ID that clients may submit
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.trader_id = {}
@@ -4452,7 +4452,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.trader_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Trade: Indicates whether the executed portion of a passive order during continuous
 -- trading session is visible or hidden.
 
@@ -4487,7 +4487,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.type_of_trade.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Name
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.user_name = {}
@@ -4538,7 +4538,7 @@ end
 -- Dissect Lseg Millennium NativeTradingGateway Ntgi 21.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Composite
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.transact_time = {}
@@ -4601,7 +4601,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.transact_time.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Message: Indicates that an application message could not be processed.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.business_reject_message = {}
@@ -4671,7 +4671,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.business_reject_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Flags: Pre-trade waiver flags
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.waiver_flags = {}
@@ -4722,7 +4722,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.waiver_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Execution Report Message: Allows the system to notify the Requester and the Market Maker
 -- about a trade or the status of the quote.
 
@@ -4889,7 +4889,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.rfq_execution_report_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Response Message: Carries an RFQ response. Sent by the Requester to execute or cancel an
 -- RFQ Quote, and by the server to report quote and RFQ status.
 
@@ -4992,7 +4992,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_response_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Message: Allows the server to acknowledge a new or modified RFQ Quote to the Market
 -- Maker.
 
@@ -5067,7 +5067,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_ack_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role Qualifiers: Further qualification for the Client Id, Investment Decision Maker and
 -- Executing Trader identifiers
 
@@ -5124,7 +5124,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.party_role_qualifiers.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Flags: Flags identifying Dea involvement, Algo and liquidity provision activity
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.mi_fid_flags = {}
@@ -5186,7 +5186,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.mi_fid_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Quote Message: Carries an RFQ Quote. Sent by the Market Maker to accept an RFQ, and by the
 -- server to deliver the quote to the Requester.
 
@@ -5309,7 +5309,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.rfq_quote_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Reject Message: Rejects an RFQ. Sent by the Market Maker to reject, and by the
 -- server to reject or to relay a Market Maker rejection.
 
@@ -5392,7 +5392,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_request_reject_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status Report Message: Allows the server to communicate the status of the RFQ to the
 -- Requester.
 
@@ -5483,7 +5483,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_status_report_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Message: Carries a Request For Quote. Sent by the Requester to submit an RFQ, and
 -- by the server to deliver it to the Market Maker.
 
@@ -5638,7 +5638,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.quote_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Report Message: Indicates that a mass order cancel request was accepted or
 -- rejected.
 
@@ -5717,7 +5717,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_mass_cancel_report_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message: Indicates that an order cancel request or order cancel/replace
 -- request has been rejected.
 
@@ -5784,7 +5784,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_cancel_reject_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Flags Post Trade Flags: Pre-trade waiver and post trade flags
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.waiver_flags_post_trade_flags = {}
@@ -5855,7 +5855,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.waiver_flags_post_trade_flags.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message: Indicates order accepted, rejected, executed, expired, cancelled,
 -- cancel/replaced, restated or suspended, or a trade cancel.
 
@@ -6022,7 +6022,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.execution_report_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Request Message: Allows the client to mass cancel live orders, optionally
 -- scoped to an instrument or a segment.
 
@@ -6101,7 +6101,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_mass_cancel_request_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message: Allows the client to cancel a live order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_cancel_request_message = {}
@@ -6179,7 +6179,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_cancel_request_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Request Message: Allows the client to cancel or replace a live order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.order_cancel_replace_request_message = {}
@@ -6301,7 +6301,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.order_cancel_replace_request_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quote Message: Allows the client to submit and update a quote.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.new_quote_message = {}
@@ -6403,7 +6403,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.new_quote_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: Allows the client to submit a new order.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.new_order_message = {}
@@ -6561,7 +6561,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.new_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status Message: Indicates service non availability of a partition, disseminated on the
 -- recovery and realtime channels.
 
@@ -6608,7 +6608,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.system_status_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Used to reject a message that does not comply with the Native Trading Gateway
 -- messaging protocol.
 
@@ -6663,7 +6663,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Either side keeps the connection alive
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.heartbeat_message = {}
@@ -6682,7 +6682,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.heartbeat_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Allows the client and server to terminate a session.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.logout_message = {}
@@ -6724,7 +6724,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.logout_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Reply Message: Allows the server to acknowledge a client's Logon.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.logon_reply_message = {}
@@ -6770,7 +6770,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.logon_reply_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Allows the client and server to establish a session.
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.logon_message = {}
@@ -6824,7 +6824,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.logon_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.payload = {}
@@ -6865,7 +6865,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Native Trading Gateway Message Header
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.message_header = {}
@@ -6915,7 +6915,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.message_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Native Trading Gateway Message
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.message = {}
@@ -6996,7 +6996,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Native Trading Gateway Tcp Message Block
 
 lseg_millennium_nativetradinggateway_ntgi_v21_3.packet = {}

@@ -203,7 +203,7 @@ end
 -- Cme Globex Settlements Sbe 7.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 cme_globex_settlements_sbe_v7_0.block_length = {}
@@ -231,7 +231,7 @@ cme_globex_settlements_sbe_v7_0.block_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cleared Volume: Cleared volume reported for prior trading session referenced in Tag 5796
 -- TradingReferenceDate
 
@@ -265,7 +265,7 @@ cme_globex_settlements_sbe_v7_0.cleared_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Product Code
 
 cme_globex_settlements_sbe_v7_0.clearing_product_code = {}
@@ -306,7 +306,7 @@ cme_globex_settlements_sbe_v7_0.clearing_product_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: DD
 
 cme_globex_settlements_sbe_v7_0.day = {}
@@ -339,7 +339,7 @@ cme_globex_settlements_sbe_v7_0.day.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type
 
 cme_globex_settlements_sbe_v7_0.encoding_type = {}
@@ -371,7 +371,7 @@ cme_globex_settlements_sbe_v7_0.encoding_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exponent
 
 cme_globex_settlements_sbe_v7_0.exponent = {}
@@ -404,7 +404,7 @@ cme_globex_settlements_sbe_v7_0.exponent.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Px Ind: High price origin indicator
 
 cme_globex_settlements_sbe_v7_0.high_px_ind = {}
@@ -452,7 +452,7 @@ cme_globex_settlements_sbe_v7_0.high_px_ind.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Guid: External unique instrument ID
 
 cme_globex_settlements_sbe_v7_0.instrument_guid = {}
@@ -485,7 +485,7 @@ cme_globex_settlements_sbe_v7_0.instrument_guid.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Px Ind: Low price origin indicator
 
 cme_globex_settlements_sbe_v7_0.low_px_ind = {}
@@ -533,7 +533,7 @@ cme_globex_settlements_sbe_v7_0.low_px_ind.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mantissa
 
 cme_globex_settlements_sbe_v7_0.mantissa = {}
@@ -566,7 +566,7 @@ cme_globex_settlements_sbe_v7_0.mantissa.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px: Price in Globex decimal format. Sent only for the instruments listed on Globex
 
 cme_globex_settlements_sbe_v7_0.md_entry_px = {}
@@ -610,7 +610,7 @@ cme_globex_settlements_sbe_v7_0.md_entry_px.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Indicates the type of price
 
 cme_globex_settlements_sbe_v7_0.md_entry_type = {}
@@ -648,7 +648,7 @@ cme_globex_settlements_sbe_v7_0.md_entry_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Statistic Desc: An optional textual description for a statistic
 
 cme_globex_settlements_sbe_v7_0.md_statistic_desc = {}
@@ -689,7 +689,7 @@ cme_globex_settlements_sbe_v7_0.md_statistic_desc.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action: Market Data update action
 
 cme_globex_settlements_sbe_v7_0.md_update_action = {}
@@ -723,7 +723,7 @@ cme_globex_settlements_sbe_v7_0.md_update_action.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: Packet Sequence Number
 
 cme_globex_settlements_sbe_v7_0.message_sequence_number = {}
@@ -751,7 +751,7 @@ cme_globex_settlements_sbe_v7_0.message_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size
 
 cme_globex_settlements_sbe_v7_0.message_size = {}
@@ -779,7 +779,7 @@ cme_globex_settlements_sbe_v7_0.message_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: MM
 
 cme_globex_settlements_sbe_v7_0.month = {}
@@ -812,7 +812,7 @@ cme_globex_settlements_sbe_v7_0.month.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 cme_globex_settlements_sbe_v7_0.num_in_group = {}
@@ -840,7 +840,7 @@ cme_globex_settlements_sbe_v7_0.num_in_group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Settl Flag: Estimated vs Actual flag
 
 cme_globex_settlements_sbe_v7_0.open_close_settl_flag = {}
@@ -873,7 +873,7 @@ cme_globex_settlements_sbe_v7_0.open_close_settl_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Qty: Open interest reported for prior trading session referenced in Tag 5796
 -- TradingReferenceDate
 
@@ -907,7 +907,7 @@ cme_globex_settlements_sbe_v7_0.open_interest_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number
 
 cme_globex_settlements_sbe_v7_0.packet_sequence_number = {}
@@ -935,7 +935,7 @@ cme_globex_settlements_sbe_v7_0.packet_sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Guid
 
 cme_globex_settlements_sbe_v7_0.product_guid = {}
@@ -968,7 +968,7 @@ cme_globex_settlements_sbe_v7_0.product_guid.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Put or call indicator
 
 cme_globex_settlements_sbe_v7_0.put_or_call = {}
@@ -1006,7 +1006,7 @@ cme_globex_settlements_sbe_v7_0.put_or_call.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id
 
 cme_globex_settlements_sbe_v7_0.schema_id = {}
@@ -1038,7 +1038,7 @@ cme_globex_settlements_sbe_v7_0.schema_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange
 
 cme_globex_settlements_sbe_v7_0.security_exchange = {}
@@ -1079,7 +1079,7 @@ cme_globex_settlements_sbe_v7_0.security_exchange.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 cme_globex_settlements_sbe_v7_0.security_id = {}
@@ -1112,7 +1112,7 @@ cme_globex_settlements_sbe_v7_0.security_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 cme_globex_settlements_sbe_v7_0.security_type = {}
@@ -1153,7 +1153,7 @@ cme_globex_settlements_sbe_v7_0.security_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Packet Sending Time
 
 cme_globex_settlements_sbe_v7_0.sending_time = {}
@@ -1181,7 +1181,7 @@ cme_globex_settlements_sbe_v7_0.sending_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Contract name, symbol
 
 cme_globex_settlements_sbe_v7_0.symbol = {}
@@ -1222,7 +1222,7 @@ cme_globex_settlements_sbe_v7_0.symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Sending Time: Packet Sending Time
 
 cme_globex_settlements_sbe_v7_0.tcp_sending_time = {}
@@ -1250,7 +1250,7 @@ cme_globex_settlements_sbe_v7_0.tcp_sending_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 cme_globex_settlements_sbe_v7_0.template_id = {}
@@ -1285,7 +1285,7 @@ cme_globex_settlements_sbe_v7_0.template_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Reference Date: Business date corresponding to a statistic entry
 
 cme_globex_settlements_sbe_v7_0.trading_reference_date = {}
@@ -1318,7 +1318,7 @@ cme_globex_settlements_sbe_v7_0.trading_reference_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Event processing time (UTC), sent in number of nanoseconds since Unix epoch
 
 cme_globex_settlements_sbe_v7_0.transact_time = {}
@@ -1346,7 +1346,7 @@ cme_globex_settlements_sbe_v7_0.transact_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Clearing Product Code
 
 cme_globex_settlements_sbe_v7_0.underlying_clearing_product_code = {}
@@ -1387,7 +1387,7 @@ cme_globex_settlements_sbe_v7_0.underlying_clearing_product_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Product Guid
 
 cme_globex_settlements_sbe_v7_0.underlying_product_guid = {}
@@ -1420,7 +1420,7 @@ cme_globex_settlements_sbe_v7_0.underlying_product_guid.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Exchange
 
 cme_globex_settlements_sbe_v7_0.underlying_security_exchange = {}
@@ -1461,7 +1461,7 @@ cme_globex_settlements_sbe_v7_0.underlying_security_exchange.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Type
 
 cme_globex_settlements_sbe_v7_0.underlying_security_type = {}
@@ -1502,7 +1502,7 @@ cme_globex_settlements_sbe_v7_0.underlying_security_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version
 
 cme_globex_settlements_sbe_v7_0.version = {}
@@ -1534,7 +1534,7 @@ cme_globex_settlements_sbe_v7_0.version.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Week: WW
 
 cme_globex_settlements_sbe_v7_0.week = {}
@@ -1567,7 +1567,7 @@ cme_globex_settlements_sbe_v7_0.week.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: YYYY
 
 cme_globex_settlements_sbe_v7_0.year = {}
@@ -1605,7 +1605,7 @@ end
 -- Dissect Cme Globex Settlements Sbe 7.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Heartbeat
 
 cme_globex_settlements_sbe_v7_0.admin_heartbeat = {}
@@ -1624,7 +1624,7 @@ cme_globex_settlements_sbe_v7_0.admin_heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Px: Number of data blocks
 
 cme_globex_settlements_sbe_v7_0.high_px = {}
@@ -1680,7 +1680,7 @@ cme_globex_settlements_sbe_v7_0.high_px.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Px: Number of data blocks
 
 cme_globex_settlements_sbe_v7_0.low_px = {}
@@ -1736,7 +1736,7 @@ cme_globex_settlements_sbe_v7_0.low_px.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Maturity Month Year: Number of data blocks
 
 cme_globex_settlements_sbe_v7_0.underlying_maturity_month_year = {}
@@ -1799,7 +1799,7 @@ cme_globex_settlements_sbe_v7_0.underlying_maturity_month_year.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Number of data blocks
 
 cme_globex_settlements_sbe_v7_0.strike_price = {}
@@ -1855,7 +1855,7 @@ cme_globex_settlements_sbe_v7_0.strike_price.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year: Number of data blocks
 
 cme_globex_settlements_sbe_v7_0.maturity_month_year = {}
@@ -1918,7 +1918,7 @@ cme_globex_settlements_sbe_v7_0.maturity_month_year.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh High Low Group: Number of data blocks
 
 cme_globex_settlements_sbe_v7_0.incremental_refresh_high_low_group = {}
@@ -2042,7 +2042,7 @@ cme_globex_settlements_sbe_v7_0.incremental_refresh_high_low_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size: Repeating group dimensions
 
 cme_globex_settlements_sbe_v7_0.group_size = {}
@@ -2088,7 +2088,7 @@ cme_globex_settlements_sbe_v7_0.group_size.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh High Low Groups: NoMDEntries Block
 
 cme_globex_settlements_sbe_v7_0.incremental_refresh_high_low_groups = {}
@@ -2147,7 +2147,7 @@ cme_globex_settlements_sbe_v7_0.incremental_refresh_high_low_groups.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh High Low
 
 cme_globex_settlements_sbe_v7_0.md_incremental_refresh_high_low = {}
@@ -2199,7 +2199,7 @@ cme_globex_settlements_sbe_v7_0.md_incremental_refresh_high_low.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Voi Group: Number of data blocks
 
 cme_globex_settlements_sbe_v7_0.incremental_refresh_voi_group = {}
@@ -2319,7 +2319,7 @@ cme_globex_settlements_sbe_v7_0.incremental_refresh_voi_group.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Voi Groups: NoMDEntries Block
 
 cme_globex_settlements_sbe_v7_0.incremental_refresh_voi_groups = {}
@@ -2378,7 +2378,7 @@ cme_globex_settlements_sbe_v7_0.incremental_refresh_voi_groups.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Voi
 
 cme_globex_settlements_sbe_v7_0.md_incremental_refresh_voi = {}
@@ -2430,7 +2430,7 @@ cme_globex_settlements_sbe_v7_0.md_incremental_refresh_voi.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Price Type: SettlPriceType bit set
 
 cme_globex_settlements_sbe_v7_0.settl_price_type = {}
@@ -2513,7 +2513,7 @@ cme_globex_settlements_sbe_v7_0.settl_price_type.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Formatted Last Px: Number of data blocks
 
 cme_globex_settlements_sbe_v7_0.formatted_last_px = {}
@@ -2569,7 +2569,7 @@ cme_globex_settlements_sbe_v7_0.formatted_last_px.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Settle Group: Number of data blocks
 
 cme_globex_settlements_sbe_v7_0.incremental_refresh_settle_group = {}
@@ -2701,7 +2701,7 @@ cme_globex_settlements_sbe_v7_0.incremental_refresh_settle_group.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Settle Groups: NoMDEntries Block
 
 cme_globex_settlements_sbe_v7_0.incremental_refresh_settle_groups = {}
@@ -2760,7 +2760,7 @@ cme_globex_settlements_sbe_v7_0.incremental_refresh_settle_groups.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Settle
 
 cme_globex_settlements_sbe_v7_0.md_incremental_refresh_settle = {}
@@ -2812,7 +2812,7 @@ cme_globex_settlements_sbe_v7_0.md_incremental_refresh_settle.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cme_globex_settlements_sbe_v7_0.payload = {}
@@ -2835,7 +2835,7 @@ cme_globex_settlements_sbe_v7_0.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Binary Header: Template ID and length of message root
 
 cme_globex_settlements_sbe_v7_0.simple_binary_header = {}
@@ -2889,7 +2889,7 @@ cme_globex_settlements_sbe_v7_0.simple_binary_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message Size followed by the Simple Binary Header
 
 cme_globex_settlements_sbe_v7_0.message_header = {}
@@ -2935,7 +2935,7 @@ cme_globex_settlements_sbe_v7_0.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Message: Cme Market Data Message
 
 cme_globex_settlements_sbe_v7_0.tcp_message = {}
@@ -2993,7 +2993,7 @@ cme_globex_settlements_sbe_v7_0.tcp_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Header: Cme Technical Header
 
 cme_globex_settlements_sbe_v7_0.technical_header = {}
@@ -3043,7 +3043,7 @@ cme_globex_settlements_sbe_v7_0.technical_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Frame: One technical header framed Cme Sbe message
 
 cme_globex_settlements_sbe_v7_0.tcp_frame = {}
@@ -3121,7 +3121,7 @@ local tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: Cme Sbe Tcp Packet
 
 cme_globex_settlements_sbe_v7_0.tcp_packet = {}
@@ -3167,7 +3167,7 @@ cme_globex_settlements_sbe_v7_0.tcp_packet.dissect = function(buffer, packet, pa
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mdp3 Message: Cme Market Data Message
 
 cme_globex_settlements_sbe_v7_0.mdp3_message = {}
@@ -3227,7 +3227,7 @@ cme_globex_settlements_sbe_v7_0.mdp3_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Packet Header: Cme Mdp Packet Header
 
 cme_globex_settlements_sbe_v7_0.binary_packet_header = {}
@@ -3273,7 +3273,7 @@ cme_globex_settlements_sbe_v7_0.binary_packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Cme Mdp Packet
 
 cme_globex_settlements_sbe_v7_0.udp_packet = {}

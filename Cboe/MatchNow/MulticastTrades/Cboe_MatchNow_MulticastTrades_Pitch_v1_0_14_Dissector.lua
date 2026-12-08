@@ -157,7 +157,7 @@ end
 -- Cboe MatchNow MulticastTrades Pitch 1.0.14 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker Number: Broker number of the buyer of the trade (or 1 for anonymous).
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.buy_broker_number = {}
@@ -185,7 +185,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.buy_broker_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: MATCHNow generated day-unique execution identifier of this execution. Execution Id
 -- is also referenced in the Trade Break message (Trade Condition 'X').
 
@@ -214,7 +214,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.execution_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -243,7 +243,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Exchange: Exchange codes of the listing exchange.
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.listing_exchange = {}
@@ -275,7 +275,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.listing_exchange.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message_count = {}
@@ -303,7 +303,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message_length = {}
@@ -331,7 +331,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message_type = {}
@@ -372,7 +372,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the trade.
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.price = {}
@@ -406,7 +406,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Incremental number of shares executed or reported (see Trade Condition).
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.quantity = {}
@@ -434,7 +434,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved (undefined).
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_2 = {}
@@ -462,7 +462,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_2.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved (undefined).
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_3 = {}
@@ -490,7 +490,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_3.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved (undefined).
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_4 = {}
@@ -518,7 +518,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.reserved_4.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker Number: Broker number of the seller of the trade (or 1 for anonymous).
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.sell_broker_number = {}
@@ -546,7 +546,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.sell_broker_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.sequence = {}
@@ -574,7 +574,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.sequence.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol (right padded with spaces).
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.symbol = {}
@@ -599,7 +599,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.timestamp = {}
@@ -627,7 +627,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total number of shares traded in this symbol during the current trading session
 -- (may decrease if the Trade Condition field indicates a trade break).
 
@@ -656,7 +656,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.total_volume.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Trade condition code.
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_condition = {}
@@ -691,7 +691,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_condition.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current trading status code.
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status = {}
@@ -726,7 +726,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.unit = {}
@@ -759,7 +759,7 @@ end
 -- Dissect Cboe MatchNow MulticastTrades Pitch 1.0.14
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: Sent for each unit when the unit shuts down. No additional sequenced
 -- messages will be delivered for this unit, but heartbeats from the unit may be received.
 
@@ -806,7 +806,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.end_of_session_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Trade flags.
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_flags = {}
@@ -861,7 +861,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sends the trade price, trade quantity, execution id, and trade condition of a
 -- trade as well as the cumulative volume for the trading session. A Trade message will be sent for
 -- each execution, but not every Trade message indicates a trade. Trade Condition = X (Trade Break)
@@ -950,7 +950,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: Indicates the current trading status of a security in the MATCHNow system
 -- (9:30 a.m. - 4:00 p.m. ET). Sequenced Trading Status messages are sent upon system startup for
 -- all active securities with Trading Status = S (suspended).
@@ -1014,7 +1014,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.trading_status_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: Instructs feed recipients to clear all orders for the Cboe Canada order book
 -- in the unit specified in the Sequenced Unit Header. Distributed in rare recovery events such as a
 -- data center fail-over.
@@ -1062,7 +1062,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.unit_clear_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.payload = {}
@@ -1089,7 +1089,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message_header = {}
@@ -1135,7 +1135,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.message = {}
@@ -1205,7 +1205,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.heartbeat = {}
@@ -1224,7 +1224,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.messages = {}
@@ -1252,7 +1252,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.messages.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_header = {}
@@ -1309,7 +1309,7 @@ cboe_matchnow_multicasttrades_pitch_v1_0_14.packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_matchnow_multicasttrades_pitch_v1_0_14.packet = {}

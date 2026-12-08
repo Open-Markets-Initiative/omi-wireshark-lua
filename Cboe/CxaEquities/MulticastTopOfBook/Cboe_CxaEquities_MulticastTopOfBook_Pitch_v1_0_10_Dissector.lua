@@ -175,7 +175,7 @@ end
 -- Cboe CxaEquities MulticastTopOfBook Pitch 1.0.10 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Ask price.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_price = {}
@@ -209,7 +209,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity: Number of shares on the ask side of the inside book. May be zero if only
 -- undisclosed orders exist on the inside book.
 
@@ -238,7 +238,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.ask_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_type = {}
@@ -272,7 +272,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid price.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_price = {}
@@ -306,7 +306,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity: Number of shares on the bid side of the inside book. May be zero if only
 -- undisclosed orders exist on the inside book.
 
@@ -335,7 +335,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.bid_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Shares: Number of shares on buy side eligible to trade at the auction indicative price.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.buy_shares = {}
@@ -363,7 +363,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.buy_shares.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Pid: Contra Participant ID (right padded with spaces). Blank (spaces) if not attributed.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.contra_pid = {}
@@ -398,7 +398,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.contra_pid.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: CXA generated day-unique execution identifier of this trade. Execution Id is also
 -- referenced in trade breaks.
 
@@ -427,7 +427,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.execution_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Indicative Auction Price at which the continuous book would match.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.indicative_price = {}
@@ -461,7 +461,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.indicative_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -490,7 +490,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id Code: Market Identifier Code (right padded with spaces).
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.market_id_code = {}
@@ -523,7 +523,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.market_id_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_count = {}
@@ -551,7 +551,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_length = {}
@@ -579,7 +579,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_type = {}
@@ -635,7 +635,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pid: Participant ID (right padded with spaces). Blank (spaces) if not attributed.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.pid = {}
@@ -670,7 +670,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.pid.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the update.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.price = {}
@@ -704,7 +704,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares on the inside book. May be zero if only undisclosed orders exist on
 -- the inside book.
 
@@ -733,7 +733,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved (undefined).
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_1 = {}
@@ -761,7 +761,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved (undefined).
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_4 = {}
@@ -789,7 +789,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.reserved_4.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved (undefined).
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.second_reserved_1 = {}
@@ -817,7 +817,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.second_reserved_1.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Shares: Number of shares on sell side eligible to trade at the auction indicative price.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sell_shares = {}
@@ -845,7 +845,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sell_shares.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sequence = {}
@@ -873,7 +873,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.sequence.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Cumulative number of shares executed during the auction.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.shares = {}
@@ -901,7 +901,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.shares.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the update.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.side = {}
@@ -934,7 +934,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol (right padded with spaces).
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.symbol = {}
@@ -959,7 +959,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since epoch.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.timestamp = {}
@@ -987,7 +987,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.timestamp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total number of shares executed on the CXA book, or off-exchange reported trades,
 -- for the symbol on the current business day (may decrease if the Flags field indicates a trade
 -- break).
@@ -1017,7 +1017,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.total_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Designation: Trade designation. Valid only for on-exchange executions, space otherwise.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_designation = {}
@@ -1064,7 +1064,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_designation.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Type: Trade report type. Valid only for off-exchange trade reports, space otherwise.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_report_type = {}
@@ -1120,7 +1120,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_report_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Transaction Time: Nanosecond timestamp of the off-exchange trade as specified in the Trade
 -- Report submitted by the trading participant. Valid only for off-exchange trade reports, zero
 -- otherwise.
@@ -1150,7 +1150,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_transaction_time.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Trade type.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_type = {}
@@ -1197,7 +1197,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trade_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the session for the symbol.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status = {}
@@ -1237,7 +1237,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit = {}
@@ -1265,7 +1265,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: The calculated value.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value = {}
@@ -1299,7 +1299,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Category: Category of the calculated value.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value_category = {}
@@ -1334,7 +1334,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value_category.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Timestamp: Timestamp when the calculated value was generated in nanoseconds since epoch.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.value_timestamp = {}
@@ -1367,7 +1367,7 @@ end
 -- Dissect Cboe CxaEquities MulticastTopOfBook Pitch 1.0.10
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Sent at the completion of the Auction per symbol and includes the
 -- Auction Price and Shares traded. If there is no overlapping order book at the time of the
 -- auction, no auction trades will result, however the Auction Summary message will still be
@@ -1432,7 +1432,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_summary_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update Message: Sent during Pre-Open and Pre-Close trading states when a symbol has an
 -- order update which relates to an overlapping order book (where the best bid price is greater than
 -- or equal to the best ask price). Includes the potential number of shares and the indicative
@@ -1502,7 +1502,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.auction_update_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: Sent for each unit when the unit shuts down. No more sequenced messages
 -- will be delivered for this unit, but heartbeats from the unit may be received.
 
@@ -1545,7 +1545,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.end_of_session_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculated Value Message: Sent when CXA calculates market values for a specified symbol or when a
 -- calculated market value is reported to CXA. The specified symbol may not trade on CXA, but
 -- instead could represent index or iNAV values reported to CXA from third parties as indicated by
@@ -1608,7 +1608,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.calculated_value_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: Trade flags.
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.flags = {}
@@ -1663,7 +1663,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.flags.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Trade Message: Provides information about executions of orders on the CXA book or executions
 -- that occur off-exchange and reported to CXA. TOP Trade messages for on-exchange electronic
 -- executions are necessary to calculate CXA execution-based data. TOP Trade messages do not alter
@@ -1757,7 +1757,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.top_trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Side Update Message: Provides an updated price and size for both sides of a Symbol. One Two
 -- Side Update message may reflect one or more updates to the inside book that were processed at the
 -- same time but will only be done so in a way that can be arbitrated between A/B feeds.
@@ -1829,7 +1829,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.two_side_update_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Message: Provides an updated price and size for a single side of a Symbol. The
 -- side is denoted by the Side field. One Single Side Update message may reflect one or more updates
 -- to the inside book that were processed at the same time but will only be done so in a way that
@@ -1894,7 +1894,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.single_side_update_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: Indicates the current trading status of a security. A Trading Status
 -- message will be sent whenever trading status changes for a security.
 
@@ -1953,7 +1953,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.trading_status_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: Instructs feed recipients to clear all data for the CXA book in the unit
 -- specified in the Sequenced Unit Header. Distributed in rare recovery events such as a datacentre
 -- fail-over.
@@ -1997,7 +1997,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.unit_clear_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.payload = {}
@@ -2044,7 +2044,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_header = {}
@@ -2090,7 +2090,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message = {}
@@ -2160,7 +2160,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.heartbeat = {}
@@ -2179,7 +2179,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.messages = {}
@@ -2207,7 +2207,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.messages.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_header = {}
@@ -2264,7 +2264,7 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.packet = {}

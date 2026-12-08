@@ -189,7 +189,7 @@ end
 -- Lme LmeSelect ReferenceDataSnapshot LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code: The instrument classification code.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.cfi_code = {}
@@ -224,7 +224,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.cfi_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Closing, final, trade price for the current day, in implicit six decimal place
 -- format.
 
@@ -259,7 +259,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.closing_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Code: A unique code to identify the contract.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.contract_code = {}
@@ -284,7 +284,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.contract_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Price Type: Price for futures, premium or volatility for options. The specification
 -- names this field PriceType; it is qualified here because the Reference Price message gives a
 -- PriceType of its own carrying a different set of values.
@@ -324,7 +324,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.contract_price_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Type: Constant contract type.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.contract_type = {}
@@ -357,7 +357,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.contract_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style: Exercise Style. Null for futures.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.exercise_style = {}
@@ -398,7 +398,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.exercise_style.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: The expiry date for this tradable instrument, as YYYYMMDD.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.expiry_date = {}
@@ -434,7 +434,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.expiry_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Filler aligning the sequence number to a four byte boundary
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.filler = {}
@@ -462,7 +462,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.filler.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trading Date: First Trading Date, as YYYYMMDD.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.first_trading_date = {}
@@ -493,7 +493,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.first_trading_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code. Space if not applicable.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.isin = {}
@@ -528,7 +528,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.isin.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Sequence number in the real-time channel with which the refresh is synchronised.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.last_seq_num = {}
@@ -556,7 +556,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.last_seq_num.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date: Last Trading Date, as YYYYMMDD.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.last_trading_date = {}
@@ -587,7 +587,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.last_trading_date.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Buy Sell: Leg direction.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.leg_buy_sell = {}
@@ -620,7 +620,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.leg_buy_sell.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Delta Hedge Price: Underlying price for a futures leg in a delta hedge custom strategy, null
 -- otherwise. Implicit six decimal place format.
 
@@ -665,7 +665,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.leg_delta_hedge_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Number: An identifier for each leg in the strategy, starting from one and incrementing by one
 -- for each leg.
 
@@ -694,7 +694,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.leg_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio of the strategy leg, in implicit three decimal place format. Where the
 -- strategy type code is nine it represents the delta value for each delta hedge leg.
 
@@ -729,7 +729,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.leg_ratio.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Tradable Instrument Id: TradableInstrumentID of the strategy leg.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.leg_tradable_instrument_id = {}
@@ -757,7 +757,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.leg_tradable_instrument_id.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Linked Tradable Instrument Id: The TradableInstrumentID of the linked tradable instrument.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.linked_tradable_instrument_id = {}
@@ -785,7 +785,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.linked_tradable_instrument_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: The lot size for this tradable instrument.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.lot_size = {}
@@ -813,7 +813,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.lot_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Type: Lot Size Type.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.lot_size_type = {}
@@ -846,7 +846,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.lot_size_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Unit: Lot Unit.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.lot_unit = {}
@@ -871,7 +871,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.lot_unit.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit: Lower price limit for the outright tradable instrument for the current trading
 -- day, in implicit six decimal place format.
 
@@ -906,7 +906,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.lower_price_limit.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Market Code.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.market_code = {}
@@ -935,7 +935,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.market_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Code: A string identifier for the individual market segment to which the outright
 -- belongs.
 
@@ -961,7 +961,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.market_segment_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Merged Tradable Instrument Id: The TradableInstrumentID of the merged tradable instrument. Null
 -- means no merged tradable instrument.
 
@@ -995,7 +995,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.merged_tradable_instrument_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.msg_count = {}
@@ -1023,7 +1023,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.msg_count.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Message length, including this field
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.msg_size = {}
@@ -1051,7 +1051,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.msg_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of message, selecting the payload that follows the message header
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.msg_type = {}
@@ -1089,7 +1089,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.msg_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name: Name of the contract.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.name = {}
@@ -1114,7 +1114,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.name.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.new_seq_no = {}
@@ -1142,7 +1142,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.new_seq_no.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: Opening trade price for the current day, in implicit six decimal place format.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.open_price = {}
@@ -1176,7 +1176,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.open_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: For option tradable instruments, the type of option.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.option_type = {}
@@ -1219,7 +1219,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.option_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet, including this field
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.pkt_size = {}
@@ -1247,7 +1247,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.pkt_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Code: A code to represent the Trade at Reference or Trade at Settlement price code.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.price_code = {}
@@ -1282,7 +1282,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.price_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: Product code.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.product_code = {}
@@ -1307,7 +1307,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.product_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prompt Date Label: Prompt Date Label.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.prompt_date_label = {}
@@ -1342,7 +1342,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.prompt_date_label.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prompt Type: Identifies whether the prompt is single or a range.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.prompt_type = {}
@@ -1385,7 +1385,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.prompt_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
 -- to the nearest microsecond
 
@@ -1414,7 +1414,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.send_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.seq_num = {}
@@ -1442,7 +1442,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Pricing Method: Settlement Pricing Method.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.settlement_pricing_method = {}
@@ -1475,7 +1475,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.settlement_pricing_method.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement Type.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.settlement_type = {}
@@ -1508,7 +1508,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.settlement_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Leg Count: Number of legs of this strategy instrument.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.strategy_leg_count = {}
@@ -1536,7 +1536,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.strategy_leg_count.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type Code: Strategy Type.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.strategy_type_code = {}
@@ -1569,7 +1569,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.strategy_type_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: The strike price for this tradable instrument, in implicit six decimal place
 -- format. Null for futures.
 
@@ -1614,7 +1614,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.strike_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Id: Tick Size ID.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.tick_size_id = {}
@@ -1642,7 +1642,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.tick_size_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Event: The time LMEselect computed or derived the designated price.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.time_of_event = {}
@@ -1670,7 +1670,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.time_of_event.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable Instrument Id: The id of the security for which trades in this tradable instrument are
 -- held.
 
@@ -1699,7 +1699,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.tradable_instrument_id.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High: Highest trade price for the current day, in implicit six decimal place format.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.trade_high = {}
@@ -1733,7 +1733,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.trade_high.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low: Lowest trade price for the current day, in implicit six decimal place format.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.trade_low = {}
@@ -1767,7 +1767,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.trade_low.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency: The currency code according to ISO 4217.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.trading_currency = {}
@@ -1792,7 +1792,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.trading_currency.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Venue: Trading venue.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.trading_venue = {}
@@ -1823,7 +1823,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.trading_venue.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time at which the price limits were created.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.transaction_time = {}
@@ -1851,7 +1851,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.transaction_time.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Contract Code: Reference to the underlying contract.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.underlying_contract_code = {}
@@ -1876,7 +1876,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.underlying_contract_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type: Underlying Type.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.underlying_type = {}
@@ -1909,7 +1909,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.underlying_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit: Upper price limit for the outright tradable instrument for the current trading
 -- day, in implicit six decimal place format.
 
@@ -1949,7 +1949,7 @@ end
 -- Dissect Lme LmeSelect ReferenceDataSnapshot LmeSource 4.18
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complete Message: Published to mark the end of a refresh cycle.
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.refresh_complete_message = {}
@@ -1991,7 +1991,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.refresh_complete_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Statistics End Of Day Message: Generated when the market moves to the Post-Trade session
 -- for instruments that have traded. LMEsource publishes the LMEselect Opening and Closing Prices,
 -- LMEselect Trading High and LMEselect Trading Low for all contracts that have traded during the
@@ -2060,7 +2060,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.trade_statistics_end_of_day_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limits Message: Describes the upper and lower price limits for an outright tradable
 -- instrument. Where Daily Price Limits are enabled for a contract they are published for electronic
 -- tradable instruments, and the same limits also apply to non-electronic tradable instruments.
@@ -2116,7 +2116,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.price_limits_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Legs: One leg of a strategy tradable instrument definition
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.strategy_legs = {}
@@ -2180,7 +2180,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.strategy_legs.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Definition Message: Describes individual strategy tradable instruments available from
 -- LMEsource.
 
@@ -2332,7 +2332,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.strategy_definition_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Definition Message: Describes individual outright tradable instruments available from
 -- LMEsource.
 
@@ -2475,7 +2475,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.outright_definition_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Definition Message: Published for a new contract prior to its first trading date, to
 -- enable participants to configure risk management parameters before the contract becomes tradable.
 
@@ -2578,7 +2578,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.contract_definition_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
 -- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
 -- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
@@ -2623,7 +2623,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.sequence_reset_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.payload = {}
@@ -2649,7 +2649,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: LMEsource message header, giving the size of the message and its type
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.message_header = {}
@@ -2695,7 +2695,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.message_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: LMEsource application messages carried by this packet; a message is never fragmented
 -- across packets
 
@@ -2759,7 +2759,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
 -- carries, the sequence number of the first of them and the time the packet was sent
 
@@ -2818,7 +2818,7 @@ lme_lmeselect_referencedatasnapshot_lmesource_v4_18.packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
 
 lme_lmeselect_referencedatasnapshot_lmesource_v4_18.packet = {}

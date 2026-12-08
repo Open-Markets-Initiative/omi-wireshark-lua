@@ -390,7 +390,7 @@ end
 -- Nasdaq NordicEquities OrderEntry Ouch 5.02.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -431,7 +431,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.accepted_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.accepted_session = {}
@@ -456,7 +456,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.accepted_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Or Remove: Whether the instruction is added or removed
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.add_or_remove = {}
@@ -484,7 +484,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.add_or_remove.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo Indicator: Whether the order resulted from algorithmic trading
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.algo_indicator = {}
@@ -517,7 +517,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.algo_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appendage Length: Remaining length of the TagValue element
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.appendage_length = {}
@@ -545,7 +545,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.appendage_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Reason: The reason the trade was broken
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.broken_trade_reason = {}
@@ -579,7 +579,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.broken_trade_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of order being entered
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.buy_sell_indicator = {}
@@ -612,7 +612,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.buy_sell_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Pending Reason: Reason the order was pended
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_pending_reason = {}
@@ -644,7 +644,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_pending_reason.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Reason the order was reduced or cancelled
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_reason = {}
@@ -683,7 +683,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Reason: The reason the cancel was rejected
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_rejected_reason = {}
@@ -711,7 +711,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_rejected_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Trading capacity of the order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.capacity = {}
@@ -750,7 +750,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.capacity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account Type Value: Account type used for the order when submitted to clearing
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_account_type_value = {}
@@ -783,7 +783,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_account_type_value.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account Value: Supplemental accounting information forwarded to the Ccp
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_account_value = {}
@@ -808,7 +808,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_account_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm Value: User supplied clearing firm, pass through field
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_firm_value = {}
@@ -833,7 +833,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_firm_value.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Identifier: Short code representing the client behind the order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_identifier = {}
@@ -861,7 +861,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_identifier.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_packet_type = {}
@@ -897,7 +897,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Reference Value: User supplied client reference, returned unchanged
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_reference_value = {}
@@ -922,7 +922,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_reference_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conditional Type Value: PureStream order type
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.conditional_type_value = {}
@@ -955,7 +955,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.conditional_type_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Firm: The Mpid of the counterparty
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.contra_firm = {}
@@ -980,7 +980,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.contra_firm.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type Value: The cross the order is intended for
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cross_type_value = {}
@@ -1016,7 +1016,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cross_type_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Rate: Current cumulative streaming Ltr the order is achieving
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cum_rate = {}
@@ -1044,7 +1044,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cum_rate.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Quantity Value: Previously executed quantity of the good till cancel order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cumulative_quantity_value = {}
@@ -1072,7 +1072,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cumulative_quantity_value.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Order Capacity Value: Whether the order originates from a retail customer
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.customer_order_capacity_value = {}
@@ -1104,7 +1104,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.customer_order_capacity_value.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dea Indicator Value: Origin of the order for direct electronic access reporting
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.dea_indicator_value = {}
@@ -1140,7 +1140,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.dea_indicator_value.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.debug_text = {}
@@ -1161,7 +1161,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.debug_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decrement Quantity: Quantity just decremented from the order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.decrement_quantity = {}
@@ -1189,7 +1189,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.decrement_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Price Value: Price of restated child order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_price_value = {}
@@ -1223,7 +1223,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_price_value.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity Value: Quantity of restated child order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_quantity_value = {}
@@ -1251,7 +1251,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_quantity_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Value: How the order is displayed
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_value = {}
@@ -1287,7 +1287,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_value.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System event code
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.event_code = {}
@@ -1320,7 +1320,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.event_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Incremental quantity executed
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.executed_quantity = {}
@@ -1348,7 +1348,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.executed_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The price at which the shares executed
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.execution_price = {}
@@ -1382,7 +1382,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.execution_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Within Firm: Short code for the execution decision maker
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.execution_within_firm = {}
@@ -1410,7 +1410,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.execution_within_firm.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time Value: Seconds the order should live before being cancelled
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.expire_time_value = {}
@@ -1438,7 +1438,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.expire_time_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Up Id Value: UserRefNum of the Ioi that received a firm up request
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.firm_up_id_value = {}
@@ -1466,7 +1466,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.firm_up_id_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Value: The accepted firm for the order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.firm_value = {}
@@ -1491,7 +1491,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.firm_value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instruction: Notification reason
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.instruction = {}
@@ -1519,7 +1519,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.instruction.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instruction Status: Whether the instruction was accepted or rejected
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.instruction_status = {}
@@ -1547,7 +1547,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.instruction_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Decision Within Firm Short Code: Short code for the investment decision maker
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.investment_decision_within_firm_short_code = {}
@@ -1575,7 +1575,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.investment_decision_within_firm_sh
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Market: The execution venue
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.last_market = {}
@@ -1603,7 +1603,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.last_market.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Remaining length of this tag value element, the tag plus its value
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.length = {}
@@ -1631,7 +1631,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Flag: The type of trade
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.liquidity_flag = {}
@@ -1659,7 +1659,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.liquidity_flag.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provision Indicator Value: Whether the order relates to liquidity provision activity
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.liquidity_provision_indicator_value = {}
@@ -1692,7 +1692,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.liquidity_provision_indicator_valu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Day unique match number
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.match_number = {}
@@ -1720,7 +1720,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.match_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor Value: Displayed quantity for an iceberg order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.max_floor_value = {}
@@ -1748,7 +1748,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.max_floor_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Rate Value: PureStream maximum rate in the 1-500% range
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.max_rate_value = {}
@@ -1776,7 +1776,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.max_rate_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Rate Value: PureStream minimum rate in the 1-500% range
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.min_rate_value = {}
@@ -1804,7 +1804,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.min_rate_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity Value: Minimum quantity that could be traded
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.minimum_quantity_value = {}
@@ -1832,7 +1832,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.minimum_quantity_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmo Refresh Reason: Protection that was triggered
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.mmo_refresh_reason = {}
@@ -1860,7 +1860,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.mmo_refresh_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New User Ref Num: New sequence number for the replacement
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.new_user_ref_num = {}
@@ -1888,7 +1888,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.new_user_ref_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next User Ref Num: The next available UserRefNum
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.next_user_ref_num = {}
@@ -1916,7 +1916,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.next_user_ref_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book: Order book id
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_book = {}
@@ -1944,7 +1944,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_book.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Condition Value: Condition changing the behaviour of the order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_condition_value = {}
@@ -1980,7 +1980,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_condition_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: Day unique order reference number
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_reference_number = {}
@@ -2008,7 +2008,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_reference_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Value: User supplied order reference, returned unchanged
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_reference_value = {}
@@ -2033,7 +2033,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_reference_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig User Ref Num: Sequence number of the order being replaced
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.orig_user_ref_num = {}
@@ -2061,7 +2061,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.orig_user_ref_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Entry Date Value: Original order entry date for a good till cancel order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.original_order_entry_date_value = {}
@@ -2092,7 +2092,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.original_order_entry_date_value.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number Value: Original order reference number for a good till cancel
 -- order
 
@@ -2121,7 +2121,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.original_order_reference_number_va
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.packet_length = {}
@@ -2149,7 +2149,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.packet_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.password = {}
@@ -2174,7 +2174,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.password.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Difference Value: Ticks to offset the price from the peg target
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.peg_difference_value = {}
@@ -2202,7 +2202,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.peg_difference_value.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Type Value: The peg target, valid for any peggable order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.peg_type_value = {}
@@ -2236,7 +2236,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.peg_type_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Order Reason: Reason the order is pending
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.pending_order_reason = {}
@@ -2268,7 +2268,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.pending_order_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The limit price of the order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.price = {}
@@ -2302,7 +2302,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total quantity entered
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.quantity = {}
@@ -2330,7 +2330,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.quantity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Random Reserve Value: Range the display size is randomized by on refresh
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.random_reserve_value = {}
@@ -2358,7 +2358,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.random_reserve_value.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: The reason the Gtc order was cancelled
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.reason = {}
@@ -2386,7 +2386,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.reject_reason_code = {}
@@ -2419,7 +2419,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.reject_reason_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Reason: The reason the order was rejected
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.rejected_order_reason = {}
@@ -2447,7 +2447,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.rejected_order_reason.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Pending Reason: Reason the order was pended
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.replace_pending_reason = {}
@@ -2475,7 +2475,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.replace_pending_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -2516,7 +2516,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.requested_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -2542,7 +2542,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.requested_session.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restate Reason: The reason for this order being restated
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.restate_reason = {}
@@ -2575,7 +2575,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.restate_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Reference Number Value: Alternative order reference used on the market data feeds
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.secondary_order_reference_number_value = {}
@@ -2603,7 +2603,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.secondary_order_reference_number_v
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.sequenced_message_type = {}
@@ -2651,7 +2651,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.sequenced_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_packet_type = {}
@@ -2688,7 +2688,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Whether the stream is on or off
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.status = {}
@@ -2721,7 +2721,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Action Value: Action taken when self trade prevention triggers
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_action_value = {}
@@ -2756,7 +2756,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_action_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Level Value: Scope of self trade prevention for the order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_level_value = {}
@@ -2790,7 +2790,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_level_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Trader Group Value: Client defined trader group for self trade prevention
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_trader_group_value = {}
@@ -2815,7 +2815,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_trader_group_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tag: Identifies the appendage carried by this element
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.tag = {}
@@ -2843,7 +2843,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.tag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Strategy Value: The target strategy of the PureStream order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.target_strategy_value = {}
@@ -2878,7 +2878,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.target_strategy_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force Value: How long the order remains live
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.time_in_force_value = {}
@@ -2914,7 +2914,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.time_in_force_value.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds past midnight
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.timestamp = {}
@@ -2966,7 +2966,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.timestamp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading At Closing Price Value: Whether the order participates in trading at closing price
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.trading_at_closing_price_value = {}
@@ -2999,7 +2999,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.trading_at_closing_price_value.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mode: Market model typology level 2
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.trading_mode = {}
@@ -3036,7 +3036,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.trading_mode.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category: Market model typology level 3.1
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.transaction_category = {}
@@ -3069,7 +3069,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.transaction_category.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Type Algo Indicator: Market model typology level 3.9
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.transaction_type_algo_indicator = {}
@@ -3102,7 +3102,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.transaction_type_algo_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.unsequenced_message_type = {}
@@ -3138,7 +3138,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.unsequenced_message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User: Name of responsible trader
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.user = {}
@@ -3163,7 +3163,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.user.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Ref Num: Sequence number, unique and strictly increasing for the day
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.user_ref_num = {}
@@ -3191,7 +3191,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.user_ref_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.username = {}
@@ -3221,7 +3221,7 @@ end
 -- Dissect Nasdaq NordicEquities OrderEntry Ouch 5.02.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -3241,7 +3241,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.end_of_session.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3261,7 +3261,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Status Message: Sent whenever an indication of interest changes its streaming
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.stream_status_message = {}
@@ -3315,7 +3315,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.stream_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Order Message: An order is pending while the system processes it
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.pending_order_message = {}
@@ -3365,7 +3365,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.pending_order_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.firm = {}
@@ -3424,7 +3424,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.firm.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response To Mmi Notification Message: Response to a market making instruction notification
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.response_to_mmi_notification_message = {}
@@ -3494,7 +3494,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.response_to_mmi_notification_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.original_order_reference_number = {}
@@ -3536,7 +3536,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.original_order_reference_number.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Entry Date
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.original_order_entry_date = {}
@@ -3578,7 +3578,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.original_order_entry_date.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gtc Cancelled Message: A Gtc order could not be restated in the morning
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.gtc_cancelled_message = {}
@@ -3632,7 +3632,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.gtc_cancelled_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Message: Indicates the next available UserRefNum
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.account_query_response_message = {}
@@ -3678,7 +3678,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.account_query_response_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmo Refresh Request Message: Requests a market maker order refresh
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.mmo_refresh_request_message = {}
@@ -3732,7 +3732,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.mmo_refresh_request_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Up Id: Firm-Up ID
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.firm_up_id = {}
@@ -3774,7 +3774,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.firm_up_id.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conditional Type
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.conditional_type = {}
@@ -3816,7 +3816,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.conditional_type.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Rate
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.max_rate = {}
@@ -3858,7 +3858,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.max_rate.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Rate
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.min_rate = {}
@@ -3900,7 +3900,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.min_rate.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Strategy
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.target_strategy = {}
@@ -3942,7 +3942,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.target_strategy.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Order Capacity
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.customer_order_capacity = {}
@@ -3984,7 +3984,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.customer_order_capacity.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Quantity
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cumulative_quantity = {}
@@ -4026,7 +4026,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cumulative_quantity.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Condition
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_condition = {}
@@ -4068,7 +4068,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_condition.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading At Closing Price
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.trading_at_closing_price = {}
@@ -4110,7 +4110,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.trading_at_closing_price.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.time_in_force = {}
@@ -4152,7 +4152,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.time_in_force.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Trader Group
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_trader_group = {}
@@ -4194,7 +4194,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_trader_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Level
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_level = {}
@@ -4236,7 +4236,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_level.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Action
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_action = {}
@@ -4278,7 +4278,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.stp_action.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Reference Number
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.secondary_order_reference_number = {}
@@ -4320,7 +4320,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.secondary_order_reference_number.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Random Reserve
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.random_reserve = {}
@@ -4362,7 +4362,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.random_reserve.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Type
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.peg_type = {}
@@ -4404,7 +4404,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.peg_type.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Difference
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.peg_difference = {}
@@ -4446,7 +4446,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.peg_difference.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_reference = {}
@@ -4488,7 +4488,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_reference.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.minimum_quantity = {}
@@ -4530,7 +4530,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.minimum_quantity.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.max_floor = {}
@@ -4572,7 +4572,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.max_floor.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provision Indicator
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.liquidity_provision_indicator = {}
@@ -4614,7 +4614,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.liquidity_provision_indicator.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.expire_time = {}
@@ -4656,7 +4656,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.expire_time.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_quantity = {}
@@ -4698,7 +4698,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_quantity.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Price
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_price = {}
@@ -4740,7 +4740,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.display_price.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.display = {}
@@ -4782,7 +4782,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.display.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dea Indicator
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.dea_indicator = {}
@@ -4824,7 +4824,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.dea_indicator.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cross_type = {}
@@ -4866,7 +4866,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cross_type.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Reference
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_reference = {}
@@ -4908,7 +4908,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_reference.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_firm = {}
@@ -4950,7 +4950,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_firm.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account Type
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_account_type = {}
@@ -4992,7 +4992,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_account_type.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_account = {}
@@ -5034,7 +5034,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.clearing_account.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Payload: Branch
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.value_payload = {}
@@ -5087,7 +5087,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.value_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TagValue: Additional appendage tag value
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.tagvalue = {}
@@ -5147,7 +5147,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.tagvalue.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Message: An order has been restated by the system
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_restated_message = {}
@@ -5231,7 +5231,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_restated_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Message: A cancel request has been rejected
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_rejected_message = {}
@@ -5281,7 +5281,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_rejected_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Message: An order has been rejected
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.rejected_order_message = {}
@@ -5331,7 +5331,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.rejected_order_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: An execution has been broken and cannot be reinstated
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.broken_trade_message = {}
@@ -5397,7 +5397,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.broken_trade_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Attributes: Packed qualifier bits
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.liquidity_attributes = {}
@@ -5462,7 +5462,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.liquidity_attributes.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Order Message: An order has been executed in whole or in part
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.executed_order_message = {}
@@ -5548,7 +5548,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.executed_order_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Pending Message: A replace request cannot be applied immediately
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.replace_pending_message = {}
@@ -5602,7 +5602,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.replace_pending_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Pending Message: A cancel request cannot be applied immediately
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_pending_message = {}
@@ -5652,7 +5652,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_pending_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Order Message: An order has been reduced or cancelled
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancelled_order_message = {}
@@ -5706,7 +5706,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancelled_order_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: Confirms that an order has been replaced
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_replaced_message = {}
@@ -5808,7 +5808,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_replaced_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role Qualifier: Packed qualifier bits
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.party_role_qualifier = {}
@@ -5864,7 +5864,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.party_role_qualifier.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Message: Acknowledges receipt and acceptance of a valid Enter Order
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_accepted_message = {}
@@ -5981,7 +5981,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.order_accepted_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signals an event affecting the entire Nasdaq Nordic system
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.system_event_message = {}
@@ -6027,7 +6027,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.system_event_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -6064,7 +6064,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.sequenced_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -6158,7 +6158,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.sequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -6201,7 +6201,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.login_rejected_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -6255,7 +6255,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.login_accepted_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -6311,7 +6311,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.debug_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_payload = {}
@@ -6336,7 +6336,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_packet_header = {}
@@ -6382,7 +6382,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_soup_bin_tcp_packet = {}
@@ -6463,7 +6463,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_packet = {}
@@ -6517,7 +6517,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.server_packet.dissect = function(b
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -6537,7 +6537,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.logout_request.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -6557,7 +6557,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmi Notification Request Message: Requests a market making instruction notification
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.mmi_notification_request_message = {}
@@ -6619,7 +6619,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.mmi_notification_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Message: Requests the next available UserRefNum when recovering state
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.account_query_message = {}
@@ -6638,7 +6638,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.account_query_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: Requests that an order be cancelled or reduced
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_order_message = {}
@@ -6688,7 +6688,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.cancel_order_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: Alters attributes of a live order in a single message
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.replace_order_message = {}
@@ -6778,7 +6778,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.replace_order_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message: Enters a new order into Nasdaq Nordic
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.enter_order_message = {}
@@ -6889,7 +6889,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.enter_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -6914,7 +6914,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.unsequenced_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -6970,7 +6970,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.unsequenced_data_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -7025,7 +7025,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.login_request_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_payload = {}
@@ -7049,7 +7049,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_packet_header = {}
@@ -7095,7 +7095,7 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_soup_bin_tcp_packet = {}
@@ -7176,7 +7176,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nordicequities_orderentry_ouch_v5_02_6.client_packet = {}

@@ -263,7 +263,7 @@ end
 -- Lseg Turquoise Level2Incremental Gtp 24.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Info: Populated if the Statistic Type is 1:
 
 lseg_turquoise_level2incremental_gtp_v24_4.auction_info = {}
@@ -310,7 +310,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.auction_info.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Not Applicable to Turquoise
 
 lseg_turquoise_level2incremental_gtp_v24_4.auction_type = {}
@@ -357,7 +357,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.auction_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Daily Turnover Adt: Not Applicable to Turquoise.
 
 lseg_turquoise_level2incremental_gtp_v24_4.average_daily_turnover_adt = {}
@@ -388,7 +388,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.average_daily_turnover_adt.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: Price of best visible bid available on the book at execution completion
 
 lseg_turquoise_level2incremental_gtp_v24_4.best_bid_price = {}
@@ -419,7 +419,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.best_bid_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Aggregated size of all orders at the best buy price available on the book at
 -- execution completion
 
@@ -451,7 +451,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.best_bid_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price: Price of best visible bid available on the book at execution completion
 
 lseg_turquoise_level2incremental_gtp_v24_4.best_offer_price = {}
@@ -482,7 +482,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.best_offer_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Aggregated size of all orders at the best sell price available on the book at
 -- execution completion
 
@@ -514,7 +514,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.best_offer_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: The unique ID of the BTF Order.
 
 lseg_turquoise_level2incremental_gtp_v24_4.cross_id = {}
@@ -549,7 +549,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.cross_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The type of the BTF Order:
 
 lseg_turquoise_level2incremental_gtp_v24_4.cross_type = {}
@@ -582,7 +582,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.cross_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency Code as per ISO 4217.
 
 lseg_turquoise_level2incremental_gtp_v24_4.currency = {}
@@ -617,7 +617,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.currency.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deleted Order Quantity: Order Quantity deleted due to Self Execution Prevention (SEP) during an
 -- execution.
 
@@ -652,7 +652,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.deleted_order_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_turquoise_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances = {}
@@ -683,7 +683,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 lseg_turquoise_level2incremental_gtp_v24_4.event_code = {}
@@ -733,7 +733,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.event_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Size: Total executed quantity.
 
 lseg_turquoise_level2incremental_gtp_v24_4.executed_size = {}
@@ -767,7 +767,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.executed_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: Far price is the highest price at which volume is depleted as part of the Matching
 -- Engine event in case of an aggressing buy order, or the lowest price at which volume is depleted
 -- in case of an aggressing sell order.
@@ -800,7 +800,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.far_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hidden Execution Indicator: For Turquoise Lit Order Book, 1[2] will be sent for execution of
 -- visible[hidden] quantities. For Turquoise Plato Order Book, it will always be set to 2 (Hidden).
 
@@ -835,7 +835,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.hidden_execution_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Quantity: Not Applicable to Turquoise
 
 lseg_turquoise_level2incremental_gtp_v24_4.imbalance_quantity = {}
@@ -869,7 +869,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.imbalance_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier.
 
 lseg_turquoise_level2incremental_gtp_v24_4.instrument = {}
@@ -897,7 +897,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.instrument.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of an instrument.
 
 lseg_turquoise_level2incremental_gtp_v24_4.isin = {}
@@ -932,7 +932,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.isin.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_turquoise_level2incremental_gtp_v24_4.length = {}
@@ -960,7 +960,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_turquoise_level2incremental_gtp_v24_4.market_data_group = {}
@@ -988,7 +988,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.market_data_group.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_turquoise_level2incremental_gtp_v24_4.message_count = {}
@@ -1016,7 +1016,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_turquoise_level2incremental_gtp_v24_4.message_length = {}
@@ -1044,7 +1044,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_turquoise_level2incremental_gtp_v24_4.message_type = {}
@@ -1109,7 +1109,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. The field will contain only spaces if Session Change
 -- Reason is "0" or the Session Change Reason is not present. New End Time will be in terms of the
 -- local time on the server (i.e., not UTC).
@@ -1150,7 +1150,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.new_end_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Price: New price of the order.
 
 lseg_turquoise_level2incremental_gtp_v24_4.new_price = {}
@@ -1181,7 +1181,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.new_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quantity: New displayed quantity of the order.
 
 lseg_turquoise_level2incremental_gtp_v24_4.new_quantity = {}
@@ -1215,7 +1215,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.new_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Count of all trades for the day.
 
 lseg_turquoise_level2incremental_gtp_v24_4.number_of_trades = {}
@@ -1243,7 +1243,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.number_of_trades.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
 
 lseg_turquoise_level2incremental_gtp_v24_4.number_of_trades_on_book_only = {}
@@ -1271,7 +1271,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.number_of_trades_on_book_only.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Closing Price Indicator: Not Applicable to Turquoise
 
 lseg_turquoise_level2incremental_gtp_v24_4.opening_closing_price_indicator = {}
@@ -1314,7 +1314,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.opening_closing_price_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book the status applies to.
 
 lseg_turquoise_level2incremental_gtp_v24_4.order_book_type = {}
@@ -1346,7 +1346,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.order_book_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 lseg_turquoise_level2incremental_gtp_v24_4.order_id = {}
@@ -1374,7 +1374,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of the order.
 
 lseg_turquoise_level2incremental_gtp_v24_4.order_type = {}
@@ -1402,7 +1402,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.order_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Not Applicable to Turquoise
 
 lseg_turquoise_level2incremental_gtp_v24_4.participant = {}
@@ -1437,7 +1437,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.participant.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Price: Previous price of the order.
 
 lseg_turquoise_level2incremental_gtp_v24_4.previous_price = {}
@@ -1468,7 +1468,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.previous_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Quantity: Previous displayed quantity of the order.
 
 lseg_turquoise_level2incremental_gtp_v24_4.previous_quantity = {}
@@ -1502,7 +1502,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.previous_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order
 
 lseg_turquoise_level2incremental_gtp_v24_4.price = {}
@@ -1533,7 +1533,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Band Tolerances: Price Band Tolerance (%) of the instrument.
 
 lseg_turquoise_level2incremental_gtp_v24_4.price_band_tolerances = {}
@@ -1564,7 +1564,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.price_band_tolerances.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_turquoise_level2incremental_gtp_v24_4.reserved_1 = {}
@@ -1592,7 +1592,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 11: Reserved for future use.
 
 lseg_turquoise_level2incremental_gtp_v24_4.reserved_11 = {}
@@ -1620,7 +1620,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.reserved_11.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_turquoise_level2incremental_gtp_v24_4.reserved_12 = {}
@@ -1648,7 +1648,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.reserved_12.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_turquoise_level2incremental_gtp_v24_4.reserved_4 = {}
@@ -1676,7 +1676,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.reserved_4.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_turquoise_level2incremental_gtp_v24_4.reserved_8 = {}
@@ -1704,7 +1704,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.reserved_8.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Id: Not Applicable to Turquoise.
 
 lseg_turquoise_level2incremental_gtp_v24_4.rfq_id = {}
@@ -1739,7 +1739,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.rfq_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use.
 
 lseg_turquoise_level2incremental_gtp_v24_4.second_reserved_1 = {}
@@ -1767,7 +1767,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.second_reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_turquoise_level2incremental_gtp_v24_4.second_reserved_8 = {}
@@ -1795,7 +1795,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.second_reserved_8.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_turquoise_level2incremental_gtp_v24_4.segment = {}
@@ -1830,7 +1830,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.segment.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_turquoise_level2incremental_gtp_v24_4.sequence_number = {}
@@ -1858,7 +1858,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason the trading session changed.
 
 lseg_turquoise_level2incremental_gtp_v24_4.session_change_reason = {}
@@ -1896,7 +1896,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.session_change_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 lseg_turquoise_level2incremental_gtp_v24_4.side = {}
@@ -1946,7 +1946,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Displayed Size of the order.
 
 lseg_turquoise_level2incremental_gtp_v24_4.size = {}
@@ -1980,7 +1980,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Venue from which market data is received for the instrument
 
 lseg_turquoise_level2incremental_gtp_v24_4.source_venue = {}
@@ -2017,7 +2017,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.source_venue.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_turquoise_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances = {}
@@ -2048,7 +2048,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Price: The value of price type statistics
 
 lseg_turquoise_level2incremental_gtp_v24_4.statistic_price = {}
@@ -2079,7 +2079,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.statistic_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Size: The value of size type statistics.
 
 lseg_turquoise_level2incremental_gtp_v24_4.statistic_size = {}
@@ -2113,7 +2113,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.statistic_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Type: The statistic that is disseminated with this message instance:
 
 lseg_turquoise_level2incremental_gtp_v24_4.statistic_type = {}
@@ -2151,7 +2151,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.statistic_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_turquoise_level2incremental_gtp_v24_4.third_reserved_8 = {}
@@ -2179,7 +2179,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.third_reserved_8.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: The tick structure applicable for the instrument.
 
 lseg_turquoise_level2incremental_gtp_v24_4.tick_id = {}
@@ -2214,7 +2214,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.tick_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_turquoise_level2incremental_gtp_v24_4.timestamp = {}
@@ -2242,7 +2242,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Executed Quantity: Total quantity executed
 
 lseg_turquoise_level2incremental_gtp_v24_4.total_executed_quantity = {}
@@ -2276,7 +2276,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.total_executed_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Hidden Executed Quantity: Total hidden order quantity executed (hidden quantity).
 
 lseg_turquoise_level2incremental_gtp_v24_4.total_hidden_executed_quantity = {}
@@ -2310,7 +2310,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.total_hidden_executed_quantity.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier of the trade.
 
 lseg_turquoise_level2incremental_gtp_v24_4.trade_id = {}
@@ -2338,7 +2338,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: Qualifier of the trade.
 
 lseg_turquoise_level2incremental_gtp_v24_4.trade_qualifier = {}
@@ -2388,7 +2388,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_qualifier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Summary Side: The side of the visible passive order(s) that triggered the trade summary.
 
 lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side = {}
@@ -2441,7 +2441,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Type of the trade.
 
 lseg_turquoise_level2incremental_gtp_v24_4.trade_type = {}
@@ -2475,7 +2475,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current trading status of the instrument.
 
 lseg_turquoise_level2incremental_gtp_v24_4.trading_status = {}
@@ -2546,7 +2546,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trading_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: Transaction execution timestamp as reported by the upstream system
 
 lseg_turquoise_level2incremental_gtp_v24_4.transaction_time = {}
@@ -2574,7 +2574,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.transaction_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Turnover of all trades for the day.
 
 lseg_turquoise_level2incremental_gtp_v24_4.turnover = {}
@@ -2605,7 +2605,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.turnover.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover On Book Only: Turnover for the day excluding off-book trades.
 
 lseg_turquoise_level2incremental_gtp_v24_4.turnover_on_book_only = {}
@@ -2636,7 +2636,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.turnover_on_book_only.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: MTF symbol used by the source venue. It will contain the suffixes as
 -- specified in the table below:
 
@@ -2672,7 +2672,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.venue_instrument_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Cumulative volume of all trades for the trading day.
 
 lseg_turquoise_level2incremental_gtp_v24_4.volume = {}
@@ -2706,7 +2706,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
 
 lseg_turquoise_level2incremental_gtp_v24_4.volume_on_book_only = {}
@@ -2740,7 +2740,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.volume_on_book_only.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume weighted average price for the day for all trades.
 
 lseg_turquoise_level2incremental_gtp_v24_4.vwap = {}
@@ -2771,7 +2771,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.vwap.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
 
 lseg_turquoise_level2incremental_gtp_v24_4.vwap_on_book_only = {}
@@ -2807,7 +2807,7 @@ end
 -- Dissect Lseg Turquoise Level2Incremental Gtp 24.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Summary Message: Trade Summary message is used to disseminate results of multi and single
 -- fill trade events
 
@@ -2898,7 +2898,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Update Message: Contains a set of statistics that are not updated frequently
 
 lseg_turquoise_level2incremental_gtp_v24_4.statistics_update_message = {}
@@ -2976,7 +2976,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.statistics_update_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: Contains a set of statistics that are updated frequently, usually as a result
 -- of executions
 
@@ -3059,7 +3059,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.statistics_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags
 
 lseg_turquoise_level2incremental_gtp_v24_4.trade_flags = {}
@@ -3107,7 +3107,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cross Message: Sent to indicate a cross trade execution
 
 lseg_turquoise_level2incremental_gtp_v24_4.trade_cross_message = {}
@@ -3193,7 +3193,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_cross_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent to indicate trades executed on supported markets
 
 lseg_turquoise_level2incremental_gtp_v24_4.trade_message = {}
@@ -3287,7 +3287,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
 -- for the specified instrument
 
@@ -3342,7 +3342,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.order_book_clear_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Sent to instruct recipients to delete an order from the retrospective order
 -- book
 
@@ -3417,7 +3417,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.order_delete_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Flags
 
 lseg_turquoise_level2incremental_gtp_v24_4.order_modify_flags = {}
@@ -3465,7 +3465,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.order_modify_flags.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Message: Sent to instruct recipients to update an order's price and/or size on the
 -- retrospective order book
 
@@ -3560,7 +3560,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.order_modify_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Incremental Message: Sent to instruct recipients to add a new displayable order to the
 -- retrospective order book
 
@@ -3647,7 +3647,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.add_order_incremental_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate scheduled and unscheduled session changes
 
 lseg_turquoise_level2incremental_gtp_v24_4.instrument_status_message = {}
@@ -3713,7 +3713,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.instrument_status_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Allowed Book Types Flags
 
 lseg_turquoise_level2incremental_gtp_v24_4.allowed_book_types = {}
@@ -3764,7 +3764,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.allowed_book_types.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Used to disseminate a common and limited set of data for all
 -- configured instrument types, except strategy instruments, on the real-time channels
 
@@ -3919,7 +3919,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.instrument_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_turquoise_level2incremental_gtp_v24_4.system_event_message = {}
@@ -3969,7 +3969,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.system_event_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_turquoise_level2incremental_gtp_v24_4.payload = {}
@@ -4028,7 +4028,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Udp Message Header
 
 lseg_turquoise_level2incremental_gtp_v24_4.message_header = {}
@@ -4074,7 +4074,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 lseg_turquoise_level2incremental_gtp_v24_4.message = {}
@@ -4146,7 +4146,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header
 
 lseg_turquoise_level2incremental_gtp_v24_4.unit_header = {}
@@ -4203,7 +4203,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.unit_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Udp Packet
 
 lseg_turquoise_level2incremental_gtp_v24_4.packet = {}

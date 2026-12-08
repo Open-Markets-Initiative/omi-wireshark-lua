@@ -223,7 +223,7 @@ end
 -- Cboe ByxEquities MulticastDepthOfBook Pitch 2.41.29 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: N/A. Populated with zero
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.auction_only_price = {}
@@ -257,7 +257,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.auction_only_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Opening Type
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.auction_opening_type = {}
@@ -285,7 +285,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.auction_opening_type.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.auction_type = {}
@@ -323,7 +323,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.auction_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Shares: Paired size of eligible periodic auction orders at the Reference Price
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.buy_shares = {}
@@ -351,7 +351,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.buy_shares.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity: Instrument quantity canceled
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.canceled_quantity = {}
@@ -379,7 +379,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.canceled_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Short: Instrument quantity canceled
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.canceled_quantity_short = {}
@@ -407,7 +407,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.canceled_quantity_short.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.customer_indicator = {}
@@ -450,7 +450,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.customer_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares/contracts executed
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.executed_quantity = {}
@@ -478,7 +478,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.executed_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the Trade Break message
 
@@ -507,7 +507,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.execution_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: N/A. Populated with zero
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.indicative_price = {}
@@ -541,7 +541,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.indicative_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -570,7 +570,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message_count = {}
@@ -598,7 +598,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message_count.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message_length = {}
@@ -626,7 +626,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message_length.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message_type = {}
@@ -718,7 +718,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.order_id = {}
@@ -746,7 +746,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.order_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding: Reserved
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.padding = {}
@@ -774,7 +774,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.padding.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Optionally specified. If specified the Executing Broker of firm attributed to
 -- this quote.
 
@@ -810,7 +810,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.participant_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The limit order price
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.price = {}
@@ -844,7 +844,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The limit order price
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.price_short = {}
@@ -878,7 +878,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.price_short.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Instrument quantity added to the complex book (may be less than the number entered).
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.quantity = {}
@@ -906,7 +906,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Instrument quantity being added to the complex book (may be less than the number
 -- entered).
 
@@ -935,7 +935,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.quantity_short.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Collared price at which the periodic auction would trade
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.reference_price = {}
@@ -969,7 +969,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.reference_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Reg SHO Action Values
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.reg_sho_action = {}
@@ -1002,7 +1002,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.reg_sho_action.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares/contracts remaining after the execution
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.remaining_quantity = {}
@@ -1030,7 +1030,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.remaining_quantity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.retail_price_improvement = {}
@@ -1065,7 +1065,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.retail_price_improvement.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Shares: Paired size of eligible periodic auction orders at the Reference Price.
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.sell_shares = {}
@@ -1093,7 +1093,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.sell_shares.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.sequence = {}
@@ -1121,7 +1121,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.sequence.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Contracts: Cumulative number of shares/contracts executed during the auction or CMC match
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.shares_contracts = {}
@@ -1149,7 +1149,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.shares_contracts.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Order Side
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.side_indicator = {}
@@ -1182,7 +1182,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.side_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Symbol
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.symbol_long = {}
@@ -1207,7 +1207,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.symbol_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Symbol
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.symbol_short = {}
@@ -1232,7 +1232,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.symbol_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds from midnight Eastern Time
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.time = {}
@@ -1270,7 +1270,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.time_offset = {}
@@ -1298,7 +1298,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.time_offset.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.trading_status = {}
@@ -1334,7 +1334,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.trading_status.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.unit = {}
@@ -1362,7 +1362,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.unit.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.timestamp = {}
@@ -1436,7 +1436,7 @@ end
 -- Dissect Cboe ByxEquities MulticastDepthOfBook Pitch 2.41.29
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement Message: This message is a Retail Liquidity Indicator (RLI) that
 -- includes symbol and side, but not price and size
 
@@ -1487,7 +1487,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.retail_price_improvement_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
 -- auction of a complex instrument. An Opening or Re-Opening Auction Summary message for each
 -- complex instrument is sent at the conclusion of its Opening or Re-Opening auction and represents
@@ -1548,7 +1548,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.auction_summary_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update Message: On the BYX Exchange, Auction Update messages will be sent out at a
 -- randomized time between the start of an auction period and the end of the auction period minus 1
 -- millisecond to inform participants that a Periodic Auction is taking place
@@ -1620,7 +1620,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.auction_update_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a complex instrument.
 
@@ -1683,7 +1683,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.trading_status_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The End of Session message is sent for each unit when the unit shuts down
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.end_of_session = {}
@@ -1725,7 +1725,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.end_of_session.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution on Cboe is broken.
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.trade_break_message = {}
@@ -1771,7 +1771,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.trade_break_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Expanded Message: The Trade message provides information about executions of complex order
 -- auctions on the Cboe complex book.
 
@@ -1838,7 +1838,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.trade_expanded_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Short Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers.
 
@@ -1905,7 +1905,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.trade_short_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Long Message: The Trade message provides information about executions of complex order
 -- auctions on the Cboe complex book.
 
@@ -1972,7 +1972,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.trade_long_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: The Delete Order message is sent whenever an open order is completely
 -- canceled. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -2019,7 +2019,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.delete_order_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Flags: Order Modify Flags
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.modify_flags = {}
@@ -2074,7 +2074,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.modify_flags.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -2133,7 +2133,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.modify_order_short_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Long Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -2192,7 +2192,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.modify_order_long_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Short Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced
 
@@ -2243,7 +2243,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.reduce_size_short_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Long Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced.
 
@@ -2294,7 +2294,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.reduce_size_long_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed At Price Size Message: Order Executed at Price/Size messages are sent when a
 -- visible order on the Cboe book is executed in whole or in part at a different price than the
 -- limit price on the original Add Order message or the limit order price in the latest Modify Order
@@ -2359,7 +2359,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.order_executed_at_price_siz
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed messages are sent when a visible order on the Cboe book is
 -- executed in whole or in part
 
@@ -2414,7 +2414,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.order_executed_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Flags
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.add_flags = {}
@@ -2462,7 +2462,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.add_flags.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Expanded Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book. Expanded version accommodates larger symbol sizes possible through the ISRA plan.
 
@@ -2537,7 +2537,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.add_order_expanded_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book.
 
@@ -2604,7 +2604,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.add_order_short_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book
 
@@ -2671,7 +2671,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.add_order_long_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
 -- Cboe book in the unit specified in the Sequenced Unit Header
 
@@ -2714,7 +2714,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.unit_clear_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
 -- given clock second
 
@@ -2764,7 +2764,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.time_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.payload = {}
@@ -2859,7 +2859,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message_header = {}
@@ -2905,7 +2905,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message = {}
@@ -2975,7 +2975,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.heartbeat = {}
@@ -2994,7 +2994,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.messages = {}
@@ -3022,7 +3022,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.messages.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.packet_header = {}
@@ -3079,7 +3079,7 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_29.packet = {}

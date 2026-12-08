@@ -223,7 +223,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.conversation.current = nil
 -- Nyse NyseEquities Bbo Pillar 2.5.b Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The Ask price. Use the Price scale from the Symbol Index message.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.ask_price = {}
@@ -251,7 +251,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.ask_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Volume: The aggregate round lot size at the ask price, in shares.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume = {}
@@ -279,7 +279,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num = {}
@@ -307,7 +307,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The Bid price. Use the Price scale from the Symbol Index message.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.bid_price = {}
@@ -335,7 +335,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.bid_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Volume: The aggregate round lot size at the bid price, in shares.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume = {}
@@ -363,7 +363,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.channel_id = {}
@@ -391,7 +391,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.channel_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update
 
 nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt = {}
@@ -419,7 +419,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -462,7 +462,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.delivery_flag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num = {}
@@ -490,7 +490,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed
 
 nyse_nyseequities_bbo_pillar_v2_5_b.exchange_code = {}
@@ -556,7 +556,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.exchange_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: Halt condition indicator
 
 nyse_nyseequities_bbo_pillar_v2_5_b.halt_condition = {}
@@ -631,7 +631,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.halt_condition.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.id = {}
@@ -659,7 +659,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -688,7 +688,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.last_seq_num.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state of this symbol as of this symbol sequence number.
 
@@ -717,7 +717,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.last_symbol_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.lot_size = {}
@@ -745,7 +745,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.lot_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market
 
 nyse_nyseequities_bbo_pillar_v2_5_b.market_id = {}
@@ -784,7 +784,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.market_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -823,7 +823,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.market_state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_nyseequities_bbo_pillar_v2_5_b.message_size = {}
@@ -851,7 +851,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.message_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_nyseequities_bbo_pillar_v2_5_b.message_type = {}
@@ -895,7 +895,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.message_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
 -- for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -924,7 +924,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.mpv.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds = {}
@@ -952,7 +952,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol
 
 nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num = {}
@@ -980,7 +980,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs = {}
@@ -1008,7 +1008,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size = {}
@@ -1036,7 +1036,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day’s closing price for this security.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price = {}
@@ -1064,7 +1064,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day’s closing volume for the security.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume = {}
@@ -1092,7 +1092,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0
 
 nyse_nyseequities_bbo_pillar_v2_5_b.price_1 = {}
@@ -1120,7 +1120,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.price_1.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0
 
 nyse_nyseequities_bbo_pillar_v2_5_b.price_2 = {}
@@ -1148,7 +1148,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.price_2.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: All Penny, Penny/Nickel, Nickel/Dime
 
 nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution = {}
@@ -1176,7 +1176,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code = {}
@@ -1204,7 +1204,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed’s client specification.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.product_id = {}
@@ -1232,7 +1232,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.product_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Quote condition values. For markets other than NYSE, only condition R is
 -- applicable.
 
@@ -1278,7 +1278,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.quote_condition.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num = {}
@@ -1306,7 +1306,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field is reserved for future use
 
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1 = {}
@@ -1334,7 +1334,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use. Disregard any content.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2 = {}
@@ -1362,7 +1362,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4 = {}
@@ -1390,7 +1390,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method = {}
@@ -1422,7 +1422,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted
 
 nyse_nyseequities_bbo_pillar_v2_5_b.round_lot = {}
@@ -1460,7 +1460,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.round_lot.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpi Indicator: The side(s) where Retail Price Indication orders (RPI orders) exist.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.rpi_indicator = {}
@@ -1511,7 +1511,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.rpi_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_nyseequities_bbo_pillar_v2_5_b.seconds = {}
@@ -1539,7 +1539,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.seconds.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.security_status = {}
@@ -1626,7 +1626,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.security_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Arca, National and American
 
 nyse_nyseequities_bbo_pillar_v2_5_b.security_type = {}
@@ -1713,7 +1713,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.security_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_nyseequities_bbo_pillar_v2_5_b.seq_num = {}
@@ -1741,7 +1741,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.seq_num.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.session_state = {}
@@ -1784,7 +1784,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.session_state.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission . This field is up to 9
 -- characters, null terminated.
 
@@ -1826,7 +1826,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.source_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -1867,7 +1867,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.source_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the SourceTime
 
 nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns = {}
@@ -1895,7 +1895,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code. Valid
 
@@ -1934,7 +1934,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.ssr_state.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2031,7 +2031,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_exchange_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: This field is only populated when securityStatus = A and this security is
 -- listed on this exchange
 
@@ -2060,7 +2060,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_volume.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.status = {}
@@ -2098,7 +2098,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.symbol = {}
@@ -2139,7 +2139,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.symbol.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The unique ID of this symbol for all products within this market. This ID cannot be
 -- used to cross reference a security between markets.
 
@@ -2168,7 +2168,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: Reserved for future use. Ignore any content. This usage will become standard
 -- across all products in future releases.
 
@@ -2197,7 +2197,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.symbol_seq_num.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.system_id = {}
@@ -2225,7 +2225,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.system_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Format : HHMMSSmmm (mmm = milliseconds)
 
 nyse_nyseequities_bbo_pillar_v2_5_b.time = {}
@@ -2263,7 +2263,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update
 
 nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts = {}
@@ -2291,7 +2291,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100
 
@@ -2320,7 +2320,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.unit_of_trade.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_nyseequities_bbo_pillar_v2_5_b.timestamp = {}
@@ -2375,7 +2375,7 @@ end
 -- Dissect Nyse NyseEquities Bbo Pillar 2.5.b
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message: A quote message is sent when any event results in a new top of book value on
 -- either side of the market.
 
@@ -2450,7 +2450,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.quote_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_nyseequities_bbo_pillar_v2_5_b.full_refresh_header = {}
@@ -2496,7 +2496,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.full_refresh_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels is of this type.
 
@@ -2565,7 +2565,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.refresh_header_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -2675,7 +2675,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.security_status_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an XDP Publisher,
 -- the publisher may send a full state refresh for every symbol affected. This kind of unrequested
 -- refresh is preceded by a Symbol Clear message. The client should react to receipt of a Symbol
@@ -2740,7 +2740,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.symbol_clear_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
 -- to inform clients of unavailability of a range of messages (or part of a range) for which they
 -- may have requested a retransmission.
@@ -2796,7 +2796,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.message_unavailable_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Retransmission Request message via TCP
 -- to the Request Controller. A Request Response message will be sent over the TCP connection back
@@ -2854,7 +2854,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.refresh_request_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -2913,7 +2913,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index_mapping_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -2957,7 +2957,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.heartbeat_response_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client’s request for retransmission, refresh or Symbol Mapping messages.
 
@@ -3024,7 +3024,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.request_response_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller. A Request Response message will be sent over the TCP connection back to the
@@ -3086,7 +3086,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.retransmission_request_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or XDP Publisher
 -- failover. It provides referential data for a single specified symbol.
@@ -3198,7 +3198,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index_mapping_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: This message is sent at the start of every second during periods
 -- of active data publication.
 
@@ -3256,7 +3256,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.source_time_reference_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -3318,7 +3318,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.sequence_number_reset_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nyseequities_bbo_pillar_v2_5_b.payload = {}
@@ -3350,7 +3350,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_nyseequities_bbo_pillar_v2_5_b.message_header = {}
@@ -3396,7 +3396,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.message_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_nyseequities_bbo_pillar_v2_5_b.message = {}
@@ -3466,7 +3466,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_nyseequities_bbo_pillar_v2_5_b.heartbeat = {}
@@ -3485,7 +3485,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.heartbeat.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_nyseequities_bbo_pillar_v2_5_b.messages = {}
@@ -3513,7 +3513,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.messages.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_nyseequities_bbo_pillar_v2_5_b.send_time = {}
@@ -3576,7 +3576,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.send_time.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_nyseequities_bbo_pillar_v2_5_b.packet_header = {}
@@ -3637,7 +3637,7 @@ nyse_nyseequities_bbo_pillar_v2_5_b.packet_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_nyseequities_bbo_pillar_v2_5_b.packet = {}

@@ -229,7 +229,7 @@ end
 -- Aquis AquisEquities TradingProtocol Atp 4.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Clearing account identifier
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.account = {}
@@ -257,7 +257,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.account.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Atp Seq No: The next sequence number that the trading Member is expecting to receive on messages
 -- from Aquis
 
@@ -286,7 +286,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.atp_seq_no.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blotter Blacklist: 50 byte blacklist as agreed with OptimX
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.blotter_blacklist = {}
@@ -327,7 +327,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.blotter_blacklist.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bust Timestamp: Time that the trade was busted by Aquis
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.bust_timestamp = {}
@@ -355,7 +355,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.bust_timestamp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancellation Timestamp: Time that the cancellation was accepted or rejected by the Aquis system
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.cancellation_timestamp = {}
@@ -383,7 +383,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.cancellation_timestamp.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccp Code: Clearing CCP code
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.ccp_code = {}
@@ -411,7 +411,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.ccp_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Seq No: Next sequence number Aquis expects to receive
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.client_seq_no = {}
@@ -439,7 +439,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.client_seq_no.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Order Id: The order ID of the contra as provided by OptimX
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.designated_order_id = {}
@@ -472,7 +472,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.designated_order_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity: Display quantity for an iceberg order
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.display_quantity = {}
@@ -505,7 +505,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.display_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inactivity Timeout: Optional inactivity timeout, in seconds. If there are no messages received
 -- for this period of time then Aquis will close the session (triggering cancel on disconnect)
 
@@ -534,7 +534,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.inactivity_timeout.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Invite Timestamp: Time the IOI Invite was sent
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.invite_timestamp = {}
@@ -562,7 +562,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.invite_timestamp.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Order Type
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.ioi_order_type = {}
@@ -596,7 +596,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.ioi_order_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liq Indicator: Liquidity indicator
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.liq_indicator = {}
@@ -632,7 +632,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.liq_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason Code: Reason code for logout
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.logout_reason_code = {}
@@ -670,7 +670,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.logout_reason_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Id: The ID of this order as seen in the Aquis market data
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.market_data_id = {}
@@ -703,7 +703,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.market_data_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum quantity (shares) of an order to be executed
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.min_qty = {}
@@ -736,7 +736,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.min_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Timestamp: Time that the modification was accepted or rejected by the Aquis system
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.modification_timestamp = {}
@@ -764,7 +764,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.modification_timestamp.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of message including this header
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.msg_length = {}
@@ -792,7 +792,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.msg_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq No: Message sequence number, from the user or Aquis
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.msg_seq_no = {}
@@ -820,7 +820,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.msg_seq_no.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Atp Message type
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.msg_type = {}
@@ -872,7 +872,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.msg_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Aqx Ord Id: The ID of the iceberg order refresh as seen in the Aquis market data
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.new_aqx_ord_id = {}
@@ -900,7 +900,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.new_aqx_ord_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optim X Universe: OptimX universe visibility
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.optim_x_universe = {}
@@ -934,7 +934,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.optim_x_universe.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.order_capacity = {}
@@ -968,7 +968,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_capacity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Ref: Order reference number
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.order_ref = {}
@@ -996,7 +996,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_ref.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.order_type = {}
@@ -1038,7 +1038,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Aqx Ord Id: The ID of the original order as seen in the Aquis market data
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.orig_aqx_ord_id = {}
@@ -1066,7 +1066,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.orig_aqx_ord_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password as agreed with Aquis to verify the user
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.password = {}
@@ -1107,7 +1107,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.password.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Difference: Only applicable for AoD Near Touch Pegged orders. Value will be added to the peg
 -- calculation. Value should be < 0 for an aggressive offset on a sell order. PegDifference is
 -- rounded (down for buy, up for sell) to fit the tick size.
@@ -1137,7 +1137,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.peg_difference.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order or trade
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.price = {}
@@ -1181,7 +1181,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: Version of the protocol being used
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.protocol_version = {}
@@ -1209,7 +1209,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.protocol_version.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.quantity = {}
@@ -1237,7 +1237,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Text: Text describing reason for logout
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.reason_text = {}
@@ -1278,7 +1278,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.reason_text.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ref: Sequence number (msgSeqNo) of the trading Member's request message
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.request_ref = {}
@@ -1311,7 +1311,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.request_ref.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.reserved_2 = {}
@@ -1339,7 +1339,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.reserved_2.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.reserved_8 = {}
@@ -1367,7 +1367,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.reserved_8.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Result Code: Login result code
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.result_code = {}
@@ -1404,7 +1404,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.result_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Long: Numeric security identifier
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.security_id_long = {}
@@ -1432,7 +1432,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.security_id_long.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Short: Numeric security identifier
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.security_id_short = {}
@@ -1460,7 +1460,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.security_id_short.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Id: Value as agreed with Aquis to identify the Member’s ATP session
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.sender_id = {}
@@ -1501,7 +1501,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.sender_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Code 1: Short code for party 1, as qualified by tableSelect1
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.short_code_1 = {}
@@ -1536,7 +1536,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.short_code_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Code 2: Short code for party 2, as qualified by tableSelect2
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.short_code_2 = {}
@@ -1571,7 +1571,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.short_code_2.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Code 3: Short code for party 3, as qualified by tableSelect3
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.short_code_3 = {}
@@ -1606,7 +1606,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.short_code_3.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.side = {}
@@ -1634,7 +1634,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.time_in_force = {}
@@ -1669,7 +1669,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.time_in_force.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time that the order was accepted or rejected by the Aquis system
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.timestamp = {}
@@ -1697,7 +1697,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Type
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.trade_capture_type = {}
@@ -1734,7 +1734,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.trade_capture_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Ref: Trade reference number. Corresponds to the TVTIC (RTS 24 Art.12 & RTS 22 Field 3 Table
 -- 2).
 
@@ -1763,7 +1763,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.trade_ref.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Timestamp: Time that the trade occurred on the Aquis system
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.trade_timestamp = {}
@@ -1791,7 +1791,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.trade_timestamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity: Number of shares traded, if any
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.traded_quantity = {}
@@ -1819,7 +1819,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.traded_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Tag: Free form tag assigned by trading Member
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.user_tag = {}
@@ -1852,7 +1852,7 @@ end
 -- Dissect Aquis AquisEquities TradingProtocol Atp 4.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Firmup Message: Firm up message to be used as a response to an invite.
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.ioi_firmup_message = {}
@@ -1914,7 +1914,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.ioi_firmup_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Invite Message: Message from Aquis to the member indicating a firm up invite. The invite will
 -- expire 300ms after the value in the timestamp field.
 
@@ -1977,7 +1977,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.ioi_invite_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Extended Flags: IOI extended order flags
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.ioi_extended_flags = {}
@@ -2032,7 +2032,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.ioi_extended_flags.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Table Select 3: Party role qualifier and role for party 3
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.table_select_3 = {}
@@ -2080,7 +2080,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.table_select_3.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Table Select 2: Party role qualifier and role for party 2
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.table_select_2 = {}
@@ -2128,7 +2128,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.table_select_2.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Table Select 1: Party role qualifier and role for party 1
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.table_select_1 = {}
@@ -2176,7 +2176,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.table_select_1.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: Order flags
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.flags = {}
@@ -2238,7 +2238,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.flags.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Add Message: IOI to send a conditional into the AMP or AVM. Expect a response using Order Add
 -- Response Message. IOIs can be cancelled and modified using Order Modify and Order Cancel.
 
@@ -2357,7 +2357,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.ioi_add_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message: If a trade is invalidated, a Trade Bust message is sent to notify the trading
 -- Member.
 
@@ -2420,7 +2420,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.trade_bust_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.trade_flags = {}
@@ -2475,7 +2475,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.trade_flags.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: The Trade message is published by Aquis when an order executes. The Trade message
 -- is also used to communicate indicative trade reports at lock time for Market at Close orders, and
 -- matched firm VWAP orders beginning their crossing duration.
@@ -2559,7 +2559,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Status of order and reject or cancel code
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.status = {}
@@ -2607,7 +2607,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.status.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Response Message: Aquis sends a Trade Capture Response Message to accept or reject
 -- a Trade Capture Message.
 
@@ -2670,7 +2670,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.trade_capture_response_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Flags
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.trade_capture_flags = {}
@@ -2721,7 +2721,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.trade_capture_flags.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Message: Aquis uses a Trade Capture Report message for the purposes of allowing
 -- members to submit Large In Scale (LIS) and Benchmark Cross trades to the exchange.
 
@@ -2788,7 +2788,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.trade_capture_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iceberg Order Refresh Message: Aquis sends an Iceberg Order Refresh message to notify the Member
 -- when an iceberg order is refreshed from the non-displayed reserve quantity.
 
@@ -2843,7 +2843,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.iceberg_order_refresh_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Response Flags
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.order_modify_response_flags = {}
@@ -2898,7 +2898,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_modify_response_flags.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Modification Reason: Order status and reason code
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.status_modification_reason = {}
@@ -2946,7 +2946,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.status_modification_reason.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Reject Reason: Order status and reason code
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.status_reject_reason = {}
@@ -2994,7 +2994,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.status_reject_reason.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Response Status: Status of order and reject or cancel code
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.order_modify_response_status = {}
@@ -3019,7 +3019,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_modify_response_status.dissec
   return aquis_aquisequities_tradingprotocol_atp_v4_2.status_modification_reason.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Response Message: Aquis sends an Order Modify Response to accept or reject an Order
 -- Modify or an Order Modify Extended message.
 
@@ -3090,7 +3090,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_modify_response_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Cancel Reason: Order status and reason code
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.status_cancel_reason = {}
@@ -3138,7 +3138,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.status_cancel_reason.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Response Status: Status of order and reject or cancel code
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.order_cancel_response_status = {}
@@ -3164,7 +3164,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_cancel_response_status.dissec
   return aquis_aquisequities_tradingprotocol_atp_v4_2.status.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Response Message: Aquis sends an Order Cancel Response to accept or reject an Order
 -- Cancel message. The message is also used if an order is cancelled by Market Operations or due to
 -- cancel on disconnect.
@@ -3232,7 +3232,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_cancel_response_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Response Flags
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.order_add_response_flags = {}
@@ -3287,7 +3287,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_add_response_flags.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Response Status: Status of order and reject or cancel code
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.order_add_response_status = {}
@@ -3313,7 +3313,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_add_response_status.dissect =
   return aquis_aquisequities_tradingprotocol_atp_v4_2.status.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Response Message: Aquis sends an Order Add Response message to acknowledge the receipt
 -- of an Order Add or an Order Add Extended message.
 
@@ -3388,7 +3388,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_add_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Extended Message: The Order Modify Extended message is sent when a user wants to
 -- modify an open Order Add Extended. All values must be included, even if some are unchanged.
 
@@ -3491,7 +3491,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_modify_extended_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Message: The Order Modify message is sent when a user wishes to modify an open
 -- order. Order quantity and/or limit price may be modified. Both values must be included, even if
 -- one of them is unchanged.
@@ -3579,7 +3579,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_modify_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: The Order Cancel message is sent when a user wishes to cancel an open
 -- order.
 
@@ -3654,7 +3654,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_cancel_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Order Flags
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.extended_order_flags = {}
@@ -3719,7 +3719,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.extended_order_flags.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Extended Message: The Order Add Extended message is sent by the trading Member to enter
 -- an order for a particular security with additional attributes.
 
@@ -3858,7 +3858,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_add_extended_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: The Order Add message is sent by the trading Member to enter an order for a
 -- particular security.
 
@@ -3961,7 +3961,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.order_add_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: The Logout message is usually sent as a response to the Logout Request. However
 -- it may also be sent by Aquis in case of a low sequence number or other protocol violation, or for
 -- other reasons. The TCP/IP connection is closed immediately after this message has been sent.
@@ -4009,7 +4009,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.logout_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message: The Logout Request message is used by the trading Member to request the
 -- closure of a trading session.
 
@@ -4029,7 +4029,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.logout_request_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: A Heartbeat message is simply a message header with msgType is set to 0 and msgSeqNo
 -- set to the sequence number that will be sent on the next business message.
 
@@ -4049,7 +4049,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.heartbeat.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by Aquis to acknowledge a Login
 -- request, and either accept or reject it.
 
@@ -4096,7 +4096,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.login_response_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is sent by the trading Member as the initial message used to
 -- establish a trading session. It is also used to re-establish a session after a break.
 
@@ -4155,7 +4155,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.login_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.payload = {}
@@ -4195,7 +4195,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Aquis Atp message header
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.message_header = {}
@@ -4245,7 +4245,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_2.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Aquis Atp Message
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.message = {}
@@ -4326,7 +4326,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aquis Atp Tcp Message Block
 
 aquis_aquisequities_tradingprotocol_atp_v4_2.packet = {}

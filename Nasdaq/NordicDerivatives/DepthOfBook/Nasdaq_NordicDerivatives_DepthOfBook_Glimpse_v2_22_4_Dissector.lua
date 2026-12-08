@@ -303,7 +303,7 @@ end
 -- Nasdaq NordicDerivatives DepthOfBook Glimpse 2.22.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -344,7 +344,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.accepted_sequence_number.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.accepted_session = {}
@@ -369,7 +369,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.accepted_session.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Indicates the number of securities that represents an odd lot for the order book
 -- (the document repeats the Odd Lot Size wording for this block lot field). NOTE: A value of 0
 -- indicates that this lot type is undefined for the order book
@@ -399,7 +399,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.block_lot_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_type = {}
@@ -435,7 +435,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_text = {}
@@ -456,7 +456,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_text.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Financial product of the order book
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.financial_product = {}
@@ -502,7 +502,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.financial_product.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code identifying security
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.isin = {}
@@ -527,7 +527,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.isin.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Ratio: Leg ratio
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_ratio = {}
@@ -555,7 +555,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_ratio.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Side: Leg side. Values: B = As Defined, C = Opposite
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_side = {}
@@ -588,7 +588,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_side.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Symbol: Leg Symbol
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_symbol = {}
@@ -613,7 +613,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_1_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Ratio: Leg ratio
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_ratio = {}
@@ -641,7 +641,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_ratio.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Side: Leg side. Values: B = As Defined, C = Opposite
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_side = {}
@@ -674,7 +674,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_side.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Symbol: Leg Symbol
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_symbol = {}
@@ -699,7 +699,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_2_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Ratio: Leg ratio
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_ratio = {}
@@ -727,7 +727,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_ratio.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Side: Leg side. Values: B = As Defined, C = Opposite
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_side = {}
@@ -760,7 +760,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_side.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Symbol: Leg Symbol
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_symbol = {}
@@ -785,7 +785,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_3_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Ratio: Leg ratio
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_ratio = {}
@@ -813,7 +813,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_ratio.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Side: Leg side. Values: B = As Defined, C = Opposite
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_side = {}
@@ -846,7 +846,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_side.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Symbol: Leg Symbol
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_symbol = {}
@@ -871,7 +871,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.leg_4_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human-readable long name of security
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.long_name = {}
@@ -896,7 +896,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.long_name.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type: Lot Type. Values: 0 = Undefined, 1 = Odd Lot, 2 = Round Lot, 3 = Block Lot, 4 = All or
 -- None Lot
 
@@ -933,7 +933,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.lot_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Timestamp - Nanoseconds. Nanoseconds portion of the timestamp
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nanoseconds = {}
@@ -961,7 +961,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nanoseconds.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nominal_value = {}
@@ -989,7 +989,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.nominal_value.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value: This value defines the number of decimals in Nominal Value
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_nominal_value = {}
@@ -1017,7 +1017,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_nomin
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: This value defines the number of decimals used in price for this
 -- order book. NOTE: A value of 256 means that the instrument is traded in fractions (each fraction
 -- is 1/256)
@@ -1047,7 +1047,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.number_of_decimals_in_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size: Indicates the number of securities that represent an odd lot for the order book.
 -- NOTE: A value of 0 indicates that this lot type is undefined for the order book
 
@@ -1076,7 +1076,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.odd_lot_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may
 -- be reused for new instruments
 
@@ -1105,7 +1105,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Rank within order book. See Appendix A, How to Build an Order Book View
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_position = {}
@@ -1133,7 +1133,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_position.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The identifier assigned to the new order. NOTE: The number is only unique per Order
 -- book and side
 
@@ -1162,7 +1162,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.packet_length = {}
@@ -1190,7 +1190,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.packet_length.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Market participant identifier associated with the entered order
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.participant_id = {}
@@ -1215,7 +1215,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.participant_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.password = {}
@@ -1240,7 +1240,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.password.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order. See Data Types for field processing notes
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price = {}
@@ -1273,7 +1273,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_from = {}
@@ -1306,7 +1306,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_from.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry. Zero (0) means infinity
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_to = {}
@@ -1339,7 +1339,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.price_to.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The visible quantity of the order. NOTE: Orders with an undisclosed quantity will have
 -- this field set to 0
 
@@ -1368,7 +1368,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.reject_reason_code = {}
@@ -1401,7 +1401,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.reject_reason_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1442,7 +1442,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.requested_sequence_number.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1468,7 +1468,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.requested_session.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the quantity that represents a round lot for the issue
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.round_lot_size = {}
@@ -1496,7 +1496,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.round_lot_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.second = {}
@@ -1536,7 +1536,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.second.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Genium INET ITCH SoupBinTCP sequence number when the snapshot was taken. To be
 -- used when logging in to the SoupBinTCP ITCH feed. NOTE: While GLIMPSE is a binary feed, the
 -- SoupBinTCP uses ASCII characters to represent the sequence number
@@ -1563,7 +1563,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_message_type = {}
@@ -1602,7 +1602,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_message_type.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_type = {}
@@ -1639,7 +1639,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The type of order. Values: B = buy order, S = sell order
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.side = {}
@@ -1672,7 +1672,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.side.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of Order Book State
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.state_name = {}
@@ -1697,7 +1697,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.state_name.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security short name
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.symbol = {}
@@ -1722,7 +1722,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.symbol.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the given price range
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size = {}
@@ -1750,7 +1750,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.trading_currency = {}
@@ -1775,7 +1775,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.trading_currency.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1797,7 +1797,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message_type = {}
@@ -1825,7 +1825,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_message_type.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.username = {}
@@ -1850,7 +1850,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.username.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.timestamp = {}
@@ -1905,7 +1905,7 @@ end
 -- Dissect Nasdaq NordicDerivatives DepthOfBook Glimpse 2.22.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1925,7 +1925,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.end_of_session.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1945,7 +1945,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_heartbeat.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: Returns the current ITCH sequence number to be used when connecting to
 -- the ITCH feed. To maintain a real-time order display, firms should begin to process real-time
 -- Genium INET ITCH messages beginning with the sequence number stated in this snapshot message + 1
@@ -1989,7 +1989,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.end_of_snapshot_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Order Type: Additional order attributes. Applicable types may be defined by the
 -- marketplace. The field is a bit map, multiple values may be set simultaneously; 0 = Not
 -- applicable
@@ -2098,7 +2098,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.exchange_order_type.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Mpid Attribution: Add Order Message. Indicates that a new order has been accepted by
 -- the Genium INET Trading system and was added to the displayable book. Generated for attributed
 -- orders and quotations
@@ -2178,7 +2178,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_mpid_attribution.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order No Mpid Attribution: Add Order Message. Indicates that a new order has been accepted by
 -- the Genium INET Trading system and was added to the displayable book. Generated for unattributed
 -- orders
@@ -2254,7 +2254,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.add_order_no_mpid_attributi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: The Order book state message relays information on state changes
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_state_message = {}
@@ -2304,7 +2304,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_state_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry: Contains information on a tick size for a price range. Together, all Tick
 -- Size messages with the same order book ID form a complete Tick Size Table. The number of decimals
 -- in prices are given by the Order Book Directory message for this order book
@@ -2364,7 +2364,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.tick_size_table_entry.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Directory: Specialized directory message used when Combination order books
 -- are traded in the marketplace. It represents both standard combinations defined by the exchange
 -- and tailor-made combinations created by members. Intra-day transmissions may occur when new
@@ -2505,7 +2505,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.combination_order_book_dire
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory: At the start of each trading day, Order book directory messages are
 -- disseminated for all active securities, including halted securities, in the Genium INET Trading
 -- system. Intra-day transmissions of this message may occur when new order books are added to the
@@ -2599,7 +2599,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.order_book_directory.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: This message is sent every second for which at least one message is being
 -- generated. The message contains the number of seconds since the start of 1970-01-01 00:00:00 UTC,
 -- also called Unix Time
@@ -2650,7 +2650,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.seconds_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2678,7 +2678,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_message.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2772,7 +2772,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.sequenced_data_packet.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2815,7 +2815,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_rejected_packet.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2869,7 +2869,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_accepted_packet.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2925,7 +2925,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.debug_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_payload = {}
@@ -2950,7 +2950,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_payload.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_header = {}
@@ -2996,7 +2996,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet_header.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_soup_bin_tcp_packet = {}
@@ -3077,7 +3077,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet = {}
@@ -3133,7 +3133,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.server_packet.dissect = fun
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3153,7 +3153,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.logout_request.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3173,7 +3173,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_heartbeat.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3235,7 +3235,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.unsequenced_data_packet.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3290,7 +3290,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.login_request_packet.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_payload = {}
@@ -3314,7 +3314,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_payload.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_header = {}
@@ -3360,7 +3360,7 @@ nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet_header.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_soup_bin_tcp_packet = {}
@@ -3441,7 +3441,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nordicderivatives_depthofbook_glimpse_v2_22_4.client_packet = {}

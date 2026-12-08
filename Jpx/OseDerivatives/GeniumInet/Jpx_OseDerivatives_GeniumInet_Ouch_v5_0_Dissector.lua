@@ -280,7 +280,7 @@ end
 -- Jpx OseDerivatives GeniumInet Ouch 5.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -321,7 +321,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.accepted_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.accepted_session = {}
@@ -346,7 +346,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.accepted_session.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: System-defined reason code for the cancellation.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.cancel_reason = {}
@@ -389,7 +389,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.cancel_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Account: Pass-through client/account field
 
 jpx_osederivatives_geniuminet_ouch_v5_0.client_account = {}
@@ -424,7 +424,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_account.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_type = {}
@@ -460,7 +460,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Group Id: Identifier for combination trading executions. Zero for trades not related to
 -- combination trading.
 
@@ -489,7 +489,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.combo_group_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Info: Pass-through customer information
 
 jpx_osederivatives_geniuminet_ouch_v5_0.customer_info = {}
@@ -524,7 +524,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.customer_info.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Source: Deal source code equivalent to the OMNet deal_source indicating how the execution
 -- occurred.
 
@@ -559,7 +559,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.deal_source.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 jpx_osederivatives_geniuminet_ouch_v5_0.debug_text = {}
@@ -580,7 +580,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.debug_text.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Info: The Exchange info field is formatted and validated
 
 jpx_osederivatives_geniuminet_ouch_v5_0.exchange_info = {}
@@ -615,7 +615,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.exchange_info.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Order Token: References the order to be replaced. Must be the original order token or
 -- the most recent successful replacement order token.
 
@@ -641,7 +641,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.existing_order_token.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Backend-generated match identifier. May not be unique; quantities with the same MatchID
 -- should be aggregated.
 
@@ -670,7 +670,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.match_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Position update indicator
 
 jpx_osederivatives_geniuminet_ouch_v5_0.open_close = {}
@@ -706,7 +706,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.open_close.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Order book identifier. The Order Book ID can be obtained via ITCH.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.order_book_id = {}
@@ -734,7 +734,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_book_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Identifier assigned to the order by the system.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.order_id = {}
@@ -762,7 +762,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State
 
 jpx_osederivatives_geniuminet_ouch_v5_0.order_state = {}
@@ -795,7 +795,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Token: Client-generated unique order identifier.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.order_token = {}
@@ -830,7 +830,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_token.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 jpx_osederivatives_geniuminet_ouch_v5_0.packet_length = {}
@@ -858,7 +858,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.packet_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 jpx_osederivatives_geniuminet_ouch_v5_0.password = {}
@@ -883,7 +883,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.password.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Order Token: Order token of the order that was replaced.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.previous_order_token = {}
@@ -908,7 +908,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.previous_order_token.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Signed integer price.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.price = {}
@@ -936,7 +936,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Order quantity.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.quantity = {}
@@ -964,7 +964,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Backend error code. See System Error Messages Reference for more information.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.reject_code = {}
@@ -1168,7 +1168,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.reject_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 jpx_osederivatives_geniuminet_ouch_v5_0.reject_reason_code = {}
@@ -1201,7 +1201,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.reject_reason_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replacement Order Token: Client-generated replacement order identifier.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.replacement_order_token = {}
@@ -1236,7 +1236,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.replacement_order_token.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1277,7 +1277,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.requested_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1303,7 +1303,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.requested_session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope: Cancellation scope
 
 jpx_osederivatives_geniuminet_ouch_v5_0.scope = {}
@@ -1335,7 +1335,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.scope.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_message_type = {}
@@ -1372,7 +1372,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_type = {}
@@ -1409,7 +1409,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Order side
 
 jpx_osederivatives_geniuminet_ouch_v5_0.side = {}
@@ -1442,7 +1442,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Status of the mass cancel indicating the number of cancelled orders.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.status = {}
@@ -1470,7 +1470,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 jpx_osederivatives_geniuminet_ouch_v5_0.time_in_force = {}
@@ -1504,7 +1504,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.time_in_force.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Nanoseconds: UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.timestamp_nanoseconds = {}
@@ -1532,7 +1532,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.timestamp_nanoseconds.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Signed integer trade price. Number of decimals is defined by the Order Book
 -- Directory message in ITCH.
 
@@ -1561,7 +1561,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity: Quantity executed in this trade.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.traded_quantity = {}
@@ -1589,7 +1589,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.traded_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Id: Underlying instrument identifier. Required when canceling orders for the
 -- underlying instrument.
 
@@ -1618,7 +1618,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.underlying_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_message_type = {}
@@ -1655,7 +1655,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 jpx_osederivatives_geniuminet_ouch_v5_0.username = {}
@@ -1685,7 +1685,7 @@ end
 -- Dissect Jpx OseDerivatives GeniumInet Ouch 5.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1705,7 +1705,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.end_of_session.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1725,7 +1725,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed: System notification indicating that an order (or order leg) has been executed.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.order_executed = {}
@@ -1795,7 +1795,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_executed.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled: System notification indicating that an order has been canceled.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.order_canceled = {}
@@ -1857,7 +1857,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_canceled.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced: System notification indicating that an order has been successfully replaced.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.order_replaced = {}
@@ -1951,7 +1951,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_replaced.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected: System notification indicating that an order has been rejected.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.order_rejected = {}
@@ -2001,7 +2001,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_rejected.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Accepted: System notification indicating acceptance of a mass cancel request.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel_accepted = {}
@@ -2051,7 +2051,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel_accepted.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted: Acknowledges the receipt and acceptance of a valid Enter Order Message
 
 jpx_osederivatives_geniuminet_ouch_v5_0.order_accepted = {}
@@ -2141,7 +2141,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_accepted.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2167,7 +2167,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2261,7 +2261,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.sequenced_data_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2304,7 +2304,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.login_rejected_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2358,7 +2358,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.login_accepted_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2414,7 +2414,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.debug_packet.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 jpx_osederivatives_geniuminet_ouch_v5_0.server_payload = {}
@@ -2439,7 +2439,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_header = {}
@@ -2485,7 +2485,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 jpx_osederivatives_geniuminet_ouch_v5_0.server_soup_bin_tcp_packet = {}
@@ -2566,7 +2566,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 jpx_osederivatives_geniuminet_ouch_v5_0.server_packet = {}
@@ -2620,7 +2620,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.server_packet.dissect = function(buffer,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2640,7 +2640,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.logout_request.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2660,7 +2660,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel: Client-generated request to cancel multiple orders.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel = {}
@@ -2714,7 +2714,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.mass_cancel.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel By Order Id: Client-generated request to cancel an order by system-assigned order ID.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.cancel_by_order_id = {}
@@ -2764,7 +2764,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.cancel_by_order_id.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order: Client-generated cancel order request.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.cancel_order = {}
@@ -2806,7 +2806,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.cancel_order.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order: Client-generated replace order request.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.replace_order = {}
@@ -2876,7 +2876,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.replace_order.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Mm Order: Client-generated enter market maker order request.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.enter_mm_order = {}
@@ -2942,7 +2942,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.enter_mm_order.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order: Client-generated enter order request.
 
 jpx_osederivatives_geniuminet_ouch_v5_0.enter_order = {}
@@ -3020,7 +3020,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.enter_order.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -3046,7 +3046,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_message.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3102,7 +3102,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.unsequenced_data_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3157,7 +3157,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.login_request_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 jpx_osederivatives_geniuminet_ouch_v5_0.client_payload = {}
@@ -3181,7 +3181,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_header = {}
@@ -3227,7 +3227,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 jpx_osederivatives_geniuminet_ouch_v5_0.client_soup_bin_tcp_packet = {}
@@ -3308,7 +3308,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 jpx_osederivatives_geniuminet_ouch_v5_0.client_packet = {}

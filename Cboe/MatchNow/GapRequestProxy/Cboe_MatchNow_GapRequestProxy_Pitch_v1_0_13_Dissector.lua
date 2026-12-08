@@ -123,7 +123,7 @@ end
 -- Cboe MatchNow GapRequestProxy Pitch 1.0.13 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Count of messages requested.
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.count = {}
@@ -151,7 +151,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.count.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled).
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.filler = {}
@@ -176,7 +176,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.filler.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Response Status: Accepted or reason for reject. All non-A status codes should be interpreted
 -- as a reject.
 
@@ -216,7 +216,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.gap_response_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Sequence: Sequence of first message (lowest sequence in range).
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.gap_sequence = {}
@@ -244,7 +244,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.gap_sequence.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Unit: Unit that the gap is requested for.
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.gap_unit = {}
@@ -272,7 +272,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.gap_unit.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -301,7 +301,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject.
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.login_response_status = {}
@@ -336,7 +336,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.login_response_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message_count = {}
@@ -364,7 +364,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message_length = {}
@@ -392,7 +392,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message_type = {}
@@ -433,7 +433,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe Canada.
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.password = {}
@@ -458,7 +458,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.password.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.sequence = {}
@@ -486,7 +486,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.sequence.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe Canada.
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.session_sub_id = {}
@@ -511,7 +511,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.session_sub_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.unit = {}
@@ -539,7 +539,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.unit.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe Canada.
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.username = {}
@@ -569,7 +569,7 @@ end
 -- Dissect Cboe MatchNow GapRequestProxy Pitch 1.0.13
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Response Message: Sent by the GRP in response to a Gap Request message. The Unit and Sequence
 -- fields will match the values supplied in the Gap Request message. A Gap Response message, with a
 -- Status of Accepted or reason for failure, will be sent for each Gap Request message received by
@@ -626,7 +626,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.gap_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Request Message: Used by a Member's process to request retransmission of a sequenced message
 -- (or messages) by one of Cboe Canada's gap servers.
 
@@ -677,7 +677,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.gap_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Sent by the GRP to the Member process in response to a Login message. The
 -- Status field reflects an accepted login or the reason the session was not accepted. If login
 -- fails, the connection will be dropped after the Login Response message is sent.
@@ -721,7 +721,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.login_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The first message the Member process sends to the GRP after connection to the GRP
 -- is established. Failure to login before sending any other message type will result in the
 -- connection being dropped by the GRP.
@@ -777,7 +777,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.login_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.payload = {}
@@ -804,7 +804,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message_header = {}
@@ -850,7 +850,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message = {}
@@ -914,7 +914,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.heartbeat = {}
@@ -933,7 +933,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.messages = {}
@@ -961,7 +961,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.messages.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.packet_header = {}
@@ -1015,7 +1015,7 @@ cboe_matchnow_gaprequestproxy_pitch_v1_0_13.packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_matchnow_gaprequestproxy_pitch_v1_0_13.packet = {}

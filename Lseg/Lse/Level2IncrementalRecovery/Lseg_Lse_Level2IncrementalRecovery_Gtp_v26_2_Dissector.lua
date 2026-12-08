@@ -297,7 +297,7 @@ end
 -- Lseg Lse Level2IncrementalRecovery Gtp 26.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: The value in this field is only relevant when Trade Type is 1.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.auction_type = {}
@@ -359,7 +359,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.auction_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Ask Price: The best offer price at the time the instrument moves into closing
 -- auction session.
 
@@ -391,7 +391,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.best_closing_ask_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Ask Size: The best offer size at the time the instrument moves into closing auction
 -- session.
 
@@ -426,7 +426,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.best_closing_ask_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Bid Price: The best bid price at the time the instrument moves into closing auction
 -- session.
 
@@ -458,7 +458,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.best_closing_bid_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Bid Size: The best bid size at the time the instrument moves into closing auction
 -- session.
 
@@ -493,7 +493,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.best_closing_bid_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Type: Indicates the settlement mode of the security.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.clearing_type = {}
@@ -526,7 +526,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.clearing_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Indicator: Please refer to Description in Statistics Update message for valid
 -- values. This will be blank if no Closing Price is contained within the snapshot.
 
@@ -592,7 +592,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.closing_price_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages to follow, not including any Replay and Recovery Complete messages.
 -- This will be zero if Status is not 'A'.
 
@@ -621,7 +621,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.count.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Of Register: Country of Register.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.country_of_register = {}
@@ -656,7 +656,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.country_of_register.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency code as per ISO 4217.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.currency = {}
@@ -691,7 +691,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.currency.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Description of the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.description = {}
@@ -726,7 +726,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.description.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances = {}
@@ -757,7 +757,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Reference Price: Reference Price as reported by the source venue.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.dynamic_reference_price = {}
@@ -788,7 +788,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.dynamic_reference_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Start or end of day event code.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.event_code = {}
@@ -838,7 +838,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.event_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Marker Code: The value of an Ex-Marker pertaining to a tradable instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.ex_marker_code = {}
@@ -873,7 +873,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.ex_marker_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Market Size: The Exchange Market Size (EMS) is set to show the minimum size a market
 -- maker must quote in an individual security for all executable and non executable quotes.
 
@@ -902,7 +902,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.exchange_market_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Size: Total executed quantity.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.executed_size = {}
@@ -936,7 +936,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.executed_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.expiration_date = {}
@@ -975,7 +975,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.expiration_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifth Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.fifth_reserved_8 = {}
@@ -1003,7 +1003,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.fifth_reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Trade High: 52-week high price of all trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.fifty_two_week_trade_high = {}
@@ -1034,7 +1034,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.fifty_two_week_trade_high.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Trade Low: 52-week low price of all trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.fifty_two_week_trade_low = {}
@@ -1065,7 +1065,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.fifty_two_week_trade_low.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Reserved 1: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.first_reserved_1 = {}
@@ -1093,7 +1093,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.first_reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.fourth_reserved_8 = {}
@@ -1121,7 +1121,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.fourth_reserved_8.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Id: Group/Segment ID if Request Level is 1. Blank if not.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.group_id = {}
@@ -1156,7 +1156,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.group_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hidden Execution Indicator: For London Stock Exchange, during continuous trading and CPX session,
 -- 1[2] will be sent for execution of visible[hidden] quantities. For London Stock Exchange Auction
 -- Trades, 0 will be sent indicating 'Not Applicable' (N/A).
@@ -1192,7 +1192,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.hidden_execution_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iau Paired Size: Quantity to be matched at the last reported indicative price.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.iau_paired_size = {}
@@ -1226,7 +1226,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.iau_paired_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iau Price: Contains the last reported Indicative Auction Crossing Price.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.iau_price = {}
@@ -1257,7 +1257,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.iau_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Direction of the imbalance.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.imbalance_direction = {}
@@ -1313,7 +1313,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.imbalance_direction.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Quantity: Quantity that was eligible to be matched at the indicative price but was not
 -- matched at the last indicative price.
 
@@ -1348,7 +1348,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.imbalance_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier if Request Level is 0. Blank if not.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.instrument = {}
@@ -1376,7 +1376,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.instrument.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code of the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.isin = {}
@@ -1411,7 +1411,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.isin.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price In Preceding Session: Last execution price in a session prior to the current trading
 -- day.
 
@@ -1443,7 +1443,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.last_price_in_preceding_session.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price In Preceding Session Date: Last execution date in a session prior to current trading
 -- day.
 
@@ -1483,7 +1483,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.last_price_in_preceding_session_dat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price: Executed price at which the instrument was last traded. If no relevant trades
 -- have taken place the value '0' will be populated.
 
@@ -1515,7 +1515,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.last_trade_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Quantity: Executed quantity of the trade which set the 'Last Trade Price'. If no
 -- relevant trades have taken place the value '0' will be populated.
 
@@ -1550,7 +1550,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.last_trade_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Time: Transaction time of the trade which set the 'Last Trade Price'. If no relevant
 -- trades have taken place the value '0' will be populated.
 
@@ -1579,7 +1579,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.last_trade_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.length = {}
@@ -1607,7 +1607,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing End Date: Listing end date of the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.listing_end_date = {}
@@ -1646,7 +1646,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.listing_end_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Start Date: Listing start date of the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.listing_start_date = {}
@@ -1685,7 +1685,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.listing_start_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status of the login request.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.login_status = {}
@@ -1750,7 +1750,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.login_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.market_data_group = {}
@@ -1778,7 +1778,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.market_data_group.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.message_count = {}
@@ -1806,7 +1806,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.message_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.message_length = {}
@@ -1834,7 +1834,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.message_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.message_type = {}
@@ -1899,7 +1899,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Lot Minimum Execution Size: Indicates the minimum quantity/nominal value tradable on the
 -- market for a security.
 
@@ -1934,7 +1934,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.minimum_lot_minimum_execution_size.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Peak Size Multiplier: Used to specify the minimum size of an iceberg peak for an
 -- instrument in conjunction with EMS.
 
@@ -1969,7 +1969,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.minimum_peak_size_multiplier.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. The field will contain only spaces if Session Change
 -- Reason is '0' or the Session Change Reason is not present. New End Time will be in terms of the
 -- local time on the server (i.e., not UTC).
@@ -2010,7 +2010,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.new_end_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Count of all trades for the day.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.number_of_trades = {}
@@ -2038,7 +2038,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.number_of_trades.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.number_of_trades_on_book_only = {}
@@ -2066,7 +2066,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.number_of_trades_on_book_only.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Closing Price: Official Closing Price for the instrument. If the Closing Price is
 -- cleared manually by the venue '-1' will be stamped.
 
@@ -2098,7 +2098,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.official_closing_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Opening Price: Official Opening Price for the instrument. If the Opening Price is
 -- cleared manually by the venue '-1' will be stamped.
 
@@ -2130,7 +2130,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.official_opening_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Indicator: Please refer to Description in Statistics Update message for valid
 -- values. This will be blank if no Opening Price is contained within the snapshot.
 
@@ -2196,7 +2196,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.opening_price_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book the status applies to.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.order_book_type = {}
@@ -2231,7 +2231,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.order_book_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.order_id = {}
@@ -2259,7 +2259,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of the order.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.order_type = {}
@@ -2295,7 +2295,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.order_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Identity of trading participant that submitted the order.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.participant = {}
@@ -2330,7 +2330,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.participant.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Trading System's partition in which the instrument is traded.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.partition_id = {}
@@ -2373,7 +2373,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.partition_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Closing Price: Closing price reported for the previous trading day.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.previous_days_closing_price = {}
@@ -2404,7 +2404,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.previous_days_closing_price.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.price = {}
@@ -2435,7 +2435,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Status: Status of the recovery request.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_status = {}
@@ -2500,7 +2500,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Type: The type of messages to be replayed.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_type = {}
@@ -2538,7 +2538,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: The value set in this will be echoed back in the corresponding Recovery Response and
 -- Recovery Complete. The system will not validate uniqueness of the set value.
 
@@ -2567,7 +2567,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.request_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Level: Defines the level of the request.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.request_level = {}
@@ -2601,7 +2601,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.request_level.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Order Book Type: Only considered if the Request Level is 0. If specified, only data
 -- related to the specified order book type is provided. If not specified, data for all available
 -- book types for the instrument are provided. For Recovery Type = 3 (Statistics) this has to be set
@@ -2640,7 +2640,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.request_order_book_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_1 = {}
@@ -2668,7 +2668,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_12 = {}
@@ -2696,7 +2696,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_12.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_2 = {}
@@ -2724,7 +2724,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_2.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_4 = {}
@@ -2752,7 +2752,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_4.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_8 = {}
@@ -2780,7 +2780,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.reserved_8.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Id: Unique ID assigned to a particular RFQ by the system. Only relevant when Order Book Type
 -- is 4 = Private RFQ.
 
@@ -2816,7 +2816,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.rfq_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.second_reserved_1 = {}
@@ -2844,7 +2844,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.second_reserved_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.second_reserved_8 = {}
@@ -2872,7 +2872,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.second_reserved_8.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Not Applicable to LSE.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.security_exchange = {}
@@ -2907,7 +2907,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.security_exchange.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Maximum Spread: This field informs Participants of the maximum spread allowable for an
 -- instrument when submitting quote messages, calculated as a percentage of mid-price.
 
@@ -2939,7 +2939,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.security_maximum_spread.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of security.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.security_type = {}
@@ -2986,7 +2986,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.security_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sedol: SEDOL code of the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.sedol = {}
@@ -3021,7 +3021,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.sedol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.segment = {}
@@ -3056,7 +3056,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.segment.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Only valid if Recovery Type = 2 (Trades). If specified, the trades reported with
 -- an equal or higher sequence number will be sent.
 
@@ -3085,7 +3085,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason the trading session changed.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.session_change_reason = {}
@@ -3123,7 +3123,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.session_change_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seventh Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.seventh_reserved_8 = {}
@@ -3151,7 +3151,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.seventh_reserved_8.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.side = {}
@@ -3201,7 +3201,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sixth Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.sixth_reserved_8 = {}
@@ -3229,7 +3229,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.sixth_reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Displayed Size of the order.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.size = {}
@@ -3263,7 +3263,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Mandatory field if Request Level = 1. Not considered for other Request Levels.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.source_venue = {}
@@ -3295,7 +3295,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.source_venue.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.static_circuit_breaker_tolerances = {}
@@ -3326,7 +3326,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.static_circuit_breaker_tolerances.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Reference Price: Reference Price as reported by the source venue.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.static_reference_price = {}
@@ -3357,7 +3357,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.static_reference_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price (exercise price for warrants).
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.strike_price = {}
@@ -3388,7 +3388,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.strike_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol of the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.symbol = {}
@@ -3423,7 +3423,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 1: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.third_reserved_1 = {}
@@ -3451,7 +3451,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.third_reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.third_reserved_8 = {}
@@ -3479,7 +3479,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.third_reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: The tick structure applicable for the instrument.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.tick_id = {}
@@ -3514,7 +3514,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.tick_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.timestamp = {}
@@ -3542,7 +3542,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High: Current trading day high price of all trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_high = {}
@@ -3573,7 +3573,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_high.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High On Book Only: Current trading day high price excluding off-book trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_high_on_book_only = {}
@@ -3604,7 +3604,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_high_on_book_only.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier of the trade.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_id = {}
@@ -3632,7 +3632,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low: Current trading day low price of all trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_low = {}
@@ -3663,7 +3663,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_low.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low On Book Only: Current trading day low price excluding off-book trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_low_on_book_only = {}
@@ -3694,7 +3694,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_low_on_book_only.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: Qualifier of the trade.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_qualifier = {}
@@ -3744,7 +3744,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_qualifier.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Type of the trade.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_type = {}
@@ -3783,7 +3783,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
 -- at the end of individual order book snapshots during a trading session.
 
@@ -3894,7 +3894,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trading_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: Transaction execution timestamp as reported by the upstream system.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.transaction_time = {}
@@ -3922,7 +3922,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.transaction_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Turnover of all trades for the day.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.turnover = {}
@@ -3953,7 +3953,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.turnover.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover On Book Only: Turnover for the day excluding off-book trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.turnover_on_book_only = {}
@@ -3984,7 +3984,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.turnover_on_book_only.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.username = {}
@@ -4019,7 +4019,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.username.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.venue_instrument_id = {}
@@ -4054,7 +4054,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.venue_instrument_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Cumulative volume of all trades for the trading day.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.volume = {}
@@ -4088,7 +4088,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.volume.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.volume_on_book_only = {}
@@ -4122,7 +4122,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.volume_on_book_only.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume weighted average price for the day for all trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.vwap = {}
@@ -4153,7 +4153,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.vwap.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.vwap_on_book_only = {}
@@ -4189,7 +4189,7 @@ end
 -- Dissect Lseg Lse Level2IncrementalRecovery Gtp 26.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Snapshot Message: A snapshot of an instrument's statistics that is used for recovery.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.statistics_snapshot_message = {}
@@ -4399,7 +4399,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.statistics_snapshot_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order-book types that are allowed for the instrument
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.allowed_book_types = {}
@@ -4471,7 +4471,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.allowed_book_types.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Equities Message: Used to disseminate reference data information of equity
 -- instruments.
 
@@ -4746,7 +4746,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.instrument_directory_equities_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_flags = {}
@@ -4801,7 +4801,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_flags.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent to indicate trades executed on supported markets.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_message = {}
@@ -4895,7 +4895,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
 -- for the specified instrument.
 
@@ -4950,7 +4950,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.order_book_clear_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Incremental Message: Sent to instruct recipients to add a new displayable order to the
 -- retrospective order book.
 
@@ -5037,7 +5037,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.add_order_incremental_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate scheduled and unscheduled session changes. When
 -- sent in the recovery channel, used to indicate the current trading status of an instrument.
 
@@ -5104,7 +5104,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.instrument_status_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.system_event_message = {}
@@ -5154,7 +5154,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.system_event_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
 -- servicing a message replay or a recovery request.
 
@@ -5201,7 +5201,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.replay_and_recovery_complete_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Response Message: Used by the server to respond to a snapshot request on the Snapshot
 -- channel.
 
@@ -5256,7 +5256,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_response_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Used by the server to accept or reject a login request to the replay or
 -- recovery channel.
 
@@ -5299,7 +5299,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.login_response_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Request Message: Used by the client to request data on the recovery channel.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_request_message = {}
@@ -5369,7 +5369,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.recovery_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Used by the client to log in to the replay or recovery channel.
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.login_request_message = {}
@@ -5411,7 +5411,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.login_request_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.payload = {}
@@ -5470,7 +5470,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Tcp Message Header
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.message_header = {}
@@ -5516,7 +5516,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Gtp Tcp Message
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.message = {}
@@ -5582,7 +5582,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header: Gtp Tcp Unit Header
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.unit_header = {}
@@ -5636,7 +5636,7 @@ lseg_lse_level2incrementalrecovery_gtp_v26_2.unit_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.tcp_unit = {}
@@ -5749,7 +5749,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Tcp Packet
 
 lseg_lse_level2incrementalrecovery_gtp_v26_2.packet = {}

@@ -192,7 +192,7 @@ end
 -- Lseg Turquoise NativeTradingGatewayRecovery Ntgi 6.1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- App Id: Partition ID.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_id = {}
@@ -227,7 +227,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- App Status: Availability of the recovery service for the partition.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_status = {}
@@ -260,7 +260,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.app_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Reason: Code specifying the reason for the reject.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.cancel_reject_reason = {}
@@ -288,7 +288,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.cancel_reject_reason.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Capacity of the order.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.capacity = {}
@@ -322,7 +322,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.capacity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Participant specified identifier of the rejected message if it is available.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.client_order_id = {}
@@ -368,7 +368,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.client_order_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Symbol: MTF Common Symbol of the instrument.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.common_symbol = {}
@@ -414,7 +414,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.common_symbol.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comp Id: Participant name.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.comp_id = {}
@@ -460,7 +460,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.comp_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty: Own Firm ID if internalised, Contra Party Firm ID if not cleared, else the CCP
 -- (ECCP, LCH, X-Clear).
 
@@ -507,7 +507,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.counterparty.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Maximum quantity that may be displayed.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.display_qty = {}
@@ -535,7 +535,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.display_qty.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: The reason the Execution Report is being sent.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.exec_type = {}
@@ -576,7 +576,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.exec_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Price: Value of this fill. Required if ExecType is Trade.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_price = {}
@@ -610,7 +610,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Qty: Quantity that was executed in this fill.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_qty = {}
@@ -638,7 +638,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.executed_qty.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Unique ID of the Execution Report. Unique across all partitions.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_id = {}
@@ -684,7 +684,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Ref Id: Execution ID of the trade being cancelled or corrected. Populated if
 -- ExecType is Trade Cancel.
 
@@ -731,7 +731,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_ref_id.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Market: Market (Segment MIC) where execution took place.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_market = {}
@@ -768,7 +768,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_market.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num: Last received Sequence Number. The response will include the LastMsgSeqNum
 -- message.
 
@@ -797,7 +797,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.last_msg_seq_num.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity available for further execution.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.leaves_qty = {}
@@ -825,7 +825,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.leaves_qty.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Reason for the logout.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_reason = {}
@@ -871,7 +871,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_reason.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: The code that identifies the reason the order mass cancel was
 -- rejected.
 
@@ -900,7 +900,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_reject_reaso
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response: Whether the Mass Cancel Request was accepted or rejected.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_response = {}
@@ -933,7 +933,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.mass_cancel_response.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message from the Message Type field onwards
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_length = {}
@@ -961,7 +961,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_length.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Type of message
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_type = {}
@@ -1005,7 +1005,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Version: Message Version that will be used in this session. Always set to one (1).
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_version = {}
@@ -1033,7 +1033,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_version.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: Minimum Fill size. Set to zero if there is no minimum fill size.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.minimum_quantity = {}
@@ -1061,7 +1061,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.minimum_quantity.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Report Response Type: Whether all requested messages have been sent.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_response_type = {}
@@ -1095,7 +1095,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_re
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Request Ack Response Type: Whether the recovery request is successful.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_ack_response_type = {}
@@ -1130,7 +1130,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_a
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanosecond portion of the Transact Time
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.nanoseconds = {}
@@ -1158,7 +1158,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.nanoseconds.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password: New Password.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.new_password = {}
@@ -1204,7 +1204,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.new_password.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order assigned by the matching system: 11 character base 62
 -- with an O prefix.
 
@@ -1251,7 +1251,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Code: Code specifying the reason for the reject. See TQ801.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_reject_code = {}
@@ -1279,7 +1279,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_reject_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: The status of the order.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_status = {}
@@ -1317,7 +1317,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Type: Denotes whether the order is originated from a retail investor, retail liquidity
 -- provider or not.
 
@@ -1352,7 +1352,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.owner_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password = {}
@@ -1398,7 +1398,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Expiry Day Count: The number of days before the password will expire.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password_expiry_day_count = {}
@@ -1444,7 +1444,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password_expiry_day_coun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Price Type: Pegged Price Type of the order or trade.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.peg_price_type = {}
@@ -1480,7 +1480,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.peg_price_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Order Id: Unique for each replenishment of a particular iceberg order. Base 62 in ASCII.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.public_order_id = {}
@@ -1526,7 +1526,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.public_order_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Code specifying the reason for the reject.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_code = {}
@@ -1554,7 +1554,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: Reject Reason.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_reason = {}
@@ -1600,7 +1600,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_reason.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Message Type: Message type of the rejected message.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.rejected_message_type = {}
@@ -1628,7 +1628,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.rejected_message_type.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reputational Score: Reputational Score for a BI Participant at the time of the Turquoise Block
 -- Discovery match.
 
@@ -1657,7 +1657,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reputational_score.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_1 = {}
@@ -1685,7 +1685,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_1.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_10 = {}
@@ -1713,7 +1713,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_10.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 21: Reserved for future use.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_21 = {}
@@ -1741,7 +1741,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_21.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_4 = {}
@@ -1769,7 +1769,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reserved_4.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: GTP Order ID.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.secondary_order_id = {}
@@ -1797,7 +1797,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.secondary_order_id.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds elapsed since midnight 1 January 1970 UTC, not counting leap seconds
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.seconds = {}
@@ -1825,7 +1825,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.seconds.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence No: Sequence number of the message.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.sequence_no = {}
@@ -1853,7 +1853,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.sequence_no.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.side = {}
@@ -1886,7 +1886,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Indicates the start of the message; always the binary value 2
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.start_of_message = {}
@@ -1918,7 +1918,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.start_of_message.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Book: Indicates the order book that generated the execution report.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.target_book = {}
@@ -1953,7 +1953,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.target_book.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Liquidity Indicator: Whether the order added or removed liquidity. Only considered if Exec
 -- Type is Trade (F) or Trade Cancel (H).
 
@@ -1990,7 +1990,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_liquidity_indicato
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Match Id: Contains the trade identifier sent on the GTP market data feed.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_match_id = {}
@@ -2018,7 +2018,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.trade_match_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Trade: Indicates whether the executed portion of a passive order is visible or hidden.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.type_of_trade = {}
@@ -2052,7 +2052,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.type_of_trade.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Flags: Pre-trade waiver flag. Populated when Execution Type is F or H.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags = {}
@@ -2081,7 +2081,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.waiver_flags.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Flags 2: The pre-trade waiver flag introduced in MiFID II. Populated when ExecType is F
 -- and H.
 
@@ -2117,7 +2117,7 @@ end
 -- Dissect Lseg Turquoise NativeTradingGatewayRecovery Ntgi 6.1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Composite
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.transact_time = {}
@@ -2180,7 +2180,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.transact_time.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Message: Indicates that an application message could not be processed.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.business_reject_message = {}
@@ -2250,7 +2250,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.business_reject_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Report Message: Indicates a mass order cancel request was accepted or rejected.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_mass_cancel_report_message = {}
@@ -2328,7 +2328,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_mass_cancel_report
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message: Indicates that an Order Cancel Request or Order Cancel/Replace
 -- Request has been rejected.
 
@@ -2399,7 +2399,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_cancel_reject_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message: Indicates order accepted, rejected, executed, expired, cancelled,
 -- cancel/replaced, trade cancel, BI triggered or pending cancel.
 
@@ -2578,7 +2578,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status Message: Sent to All Native Recovery Channel Participants on the event of Order
 -- Cache Outage.
 
@@ -2625,7 +2625,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.system_status_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Allows the Server to reject a message that does not comply with the Native
 -- Trading Gateway messaging protocol.
 
@@ -2680,7 +2680,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Report Message: Allows the Server to communicate the result of a Missed Message
 -- Request.
 
@@ -2723,7 +2723,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_report_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Request Ack Message: Allows the server to acknowledge a Participant's Missed
 -- Message Request.
 
@@ -2766,7 +2766,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_a
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Request Message: Allows the Participant to subscribe to missed messages through
 -- the Recovery Channel.
 
@@ -2813,7 +2813,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.missed_message_request_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Allows the Participant and server to exercise the communication line during
 -- periods of inactivity and verify that the interfaces at each end are available.
 
@@ -2833,7 +2833,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.heartbeat_message.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Allows the Participant and server to terminate a session.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_message = {}
@@ -2875,7 +2875,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Reply Message: Allows the server to acknowledge a Participant's Logon.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_reply_message = {}
@@ -2921,7 +2921,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_reply_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Allows the Participant and server to establish a session.
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_message = {}
@@ -2975,7 +2975,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logon_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.payload = {}
@@ -3007,7 +3007,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.payload.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Native Trading Gateway Message Header
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_header = {}
@@ -3057,7 +3057,7 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Native Trading Gateway Message
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.message = {}
@@ -3138,7 +3138,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Native Trading Gateway Tcp Message Block
 
 lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.packet = {}

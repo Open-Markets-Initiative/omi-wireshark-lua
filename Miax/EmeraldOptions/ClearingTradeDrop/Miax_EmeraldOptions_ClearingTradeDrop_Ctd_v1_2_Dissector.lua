@@ -271,7 +271,7 @@ end
 -- Miax EmeraldOptions ClearingTradeDrop Ctd 1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Id: Account ID that is supplied in the FIX order
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.account_id = {}
@@ -296,7 +296,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.account_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Id: Individual Allocation ID (Tag 467) for each Emerald PRIME/cPRIME Order participant
 -- supplied in the FIX New Order Cross. If not applicable, filled with spaces.
 
@@ -332,7 +332,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.allocation_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.application_protocol = {}
@@ -357,7 +357,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.application_protocol.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Simple Market Auction Type. Only applicable when Market State is Auction.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.auction_type = {}
@@ -413,7 +413,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.auction_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Billing Clearing Number: OCC Clearing number to be billed. This defaults to the same as the
 -- Clearing Number unless an alternative Billing MPID is specified on order entry. For Trades due to
 -- Quotes, eQuotes: MM Clearing Number.
@@ -443,7 +443,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.billing_clearing_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Billing Mpid: For Trades due to Orders: specifies the MPID that is being Billed. This defaults to
 -- the same as the Executing MPID unless an alternative MPID is specified on order entry. For Trades
 -- due to Quotes, eQuotes: MM MPID.
@@ -470,7 +470,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.billing_mpid.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Index: For Trades due to Quotes: Index assigned by Emerald to each quote in bulk quote
 -- (Index = quote position in the bulk quote). For Trades due to Orders, eQuotes: zero.
 
@@ -499,7 +499,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.bulk_quote_index.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option leg: Option Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.call_or_put = {}
@@ -537,7 +537,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.call_or_put.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class Fee Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.class_fee_type = {}
@@ -570,7 +570,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.class_fee_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Mpid: Option leg: Clearing MPID of the member. Stock leg: Underlying MPID or the DTC
 -- Account number
 
@@ -596,7 +596,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_mpid.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Number: Option leg: OCC Clearing number. Stock leg: 0 (zero)
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_number = {}
@@ -624,7 +624,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.clearing_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Id: For Trades due to Quotes, eQuotes: Firm assigned ID of the Quote or eQuote.
 -- For Trades due to Orders: zero.
 
@@ -653,7 +653,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.client_message_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta: Option leg: CMTA in case of a give-up trade. Stock leg: 0 (zero)
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.cmta = {}
@@ -681,7 +681,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.cmta.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: ID issued by MIAX during initial setup
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.computer_id = {}
@@ -706,7 +706,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.computer_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Configured Counting Time Period: Configured time period in milliseconds which is used to consider
 -- events for this Metric ID
 
@@ -735,7 +735,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_counting_time_period.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Configured Max Quantity: Configured max threshold of counted items for the Configured Counting
 -- Time interval for this Metric ID. Defines rate for the counting time period.
 
@@ -764,7 +764,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.configured_max_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Clearing Number: Option leg: OCC Clearing number. Stock leg: 0 (zero)
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_clearing_number = {}
@@ -792,7 +792,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_clearing_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cmta: Option leg: CMTA in case of a give-up trade. Stock leg: 0 (zero)
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_cmta = {}
@@ -820,7 +820,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_cmta.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Liquidity Timer Role: When the liquidity is involved in a trade occurring in a Emerald
 -- PRIME Auction or Timer Event, this field contains the role of the contra liquidity.
 
@@ -883,7 +883,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_timer_role.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Liquidity Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_type = {}
@@ -933,7 +933,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_liquidity_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Member Type: Member Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_member_type = {}
@@ -974,7 +974,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_member_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Capacity: Order Capacity
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_order_capacity = {}
@@ -1015,7 +1015,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_order_capacity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Origin: Origin
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_origin = {}
@@ -1052,7 +1052,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_origin.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Strategy Timer Role: When the liquidity is involved in a trade occurring in a Complex
 -- Standard Auction as defined in field Strategy Auction Type, or a cPRIME auction or cC2C or cQCC
 -- crossing, this field contains the role of the liquidity.
@@ -1116,7 +1116,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_strategy_timer_role.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Time In Force
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_time_in_force = {}
@@ -1154,7 +1154,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.contra_time_in_force.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number. Used to identify version of the trade being corrected
 -- or canceled. Increments by 1 for each subsequent correction. While this is 0 for new trades, new
 -- trades resulting from corrections may have a non-zero number.
@@ -1184,7 +1184,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Type: Gives more information to the user when this is a correction.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_type = {}
@@ -1220,7 +1220,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.correction_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ctd Version: E.g.: CTD1.0. Firm are advised to send the CTD Version number indicated on the cover
 -- page this document.
 
@@ -1246,7 +1246,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.ctd_version.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Quantity: Current counted quantity at the time of the event for this Metric ID.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.current_quantity = {}
@@ -1274,7 +1274,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.current_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Directed Status: Status of directed order flow.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.directed_status = {}
@@ -1310,7 +1310,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.directed_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emerald Bbo Posting Increment Indicator: Option leg: This is the Minimum Price Variation as
 -- agreed to by the Options industry (penny pilot program) and as published by Emerald
 
@@ -1352,7 +1352,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.emerald_bbo_posting_increment_ind
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.end_sequence_number = {}
@@ -1380,7 +1380,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.end_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id: Unique ID assigned by Emerald for this event. Can be used to order events. Event Type S
 -- Event ID will equal zero
 
@@ -1409,7 +1409,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_type = {}
@@ -1449,7 +1449,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.event_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Mpid: For Trades due to Orders: MPID of the EEM/OFP (SenderSubID field in FIX order or
 -- FirmMPID for Emerald PRIME/cPRIME Order; Note that this will be different than Clearing MPID for
 -- MM FIX orders). For Trades due to Quotes, eQuotes: MM MPID.
@@ -1476,7 +1476,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.executing_mpid.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Exchange: Option leg: Market where a customer option order was traded after routing
 -- from Emerald
 
@@ -1557,7 +1557,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_exchange.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Emerald- assigned unique Execution ID. Each side of the Clearing trade will have a
 -- unique Execution ID.
 
@@ -1586,7 +1586,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.execution_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Option leg: Expiration date of the option in YYYYMMDD format. Stock leg: 0
 -- (zero)
 
@@ -1623,7 +1623,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.expiration_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fix Order Id: For Trades due to Orders: Firm assigned Order ID sent via the CLOrderID FIX field.
 -- For Trades due to Quotes, eQuotes: Spaces.
 
@@ -1659,7 +1659,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.fix_order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Reason: Reason
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_reason = {}
@@ -1693,7 +1693,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.highest_sequence_number = {}
@@ -1721,7 +1721,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.highest_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Reference Id: Client specified ID in FIX complex order for the leg corresponding to the
 -- option in this trade.
 
@@ -1747,7 +1747,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.leg_reference_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Pertains to this side.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_indicator = {}
@@ -1785,7 +1785,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Timer Role: When the liquidity is involved in a trade occurring in a Emerald PRIME
 -- Auction or Timer Event, this field contains the role of the liquidity.
 
@@ -1848,7 +1848,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_timer_role.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Type: Pertains to this side.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_type = {}
@@ -1898,7 +1898,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.liquidity_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_status = {}
@@ -1948,7 +1948,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Reason
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_reason = {}
@@ -1989,7 +1989,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
 -- above
 
@@ -2011,7 +2011,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_text.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Role: Pertains to this side.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_maker_role = {}
@@ -2055,7 +2055,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_maker_role.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: Simple Market State
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_state = {}
@@ -2099,7 +2099,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.market_state.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Peak Quantity: Max peak for Current Quantity during pulse interval
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.max_peak_quantity = {}
@@ -2127,7 +2127,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.max_peak_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.member_type = {}
@@ -2168,7 +2168,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.member_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metric Id: Metric ID for the group
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_id = {}
@@ -2193,7 +2193,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metric Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_type = {}
@@ -2227,7 +2227,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.metric_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Priority Indicator: Pertains to this side only if this side belongs to a market maker.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mm_priority_indicator = {}
@@ -2265,7 +2265,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mm_priority_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Contra side: Option leg: MPID of the member. Stock leg: Underlying MPID or the DTC Account
 -- number
 
@@ -2291,7 +2291,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mpid.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Group Id: Firm Assigned Group ID
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mpid_group_id = {}
@@ -2316,7 +2316,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.mpid_group_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Account: Sub or multi account ID specified in FIX order
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.multi_account = {}
@@ -2341,7 +2341,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.multi_account.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Time: Time at which this was generated by Emerald system.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.notification_time = {}
@@ -2400,7 +2400,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.notification_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Indicator: Option leg: Open/Close Indicator
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.open_close_indicator = {}
@@ -2438,7 +2438,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.open_close_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_capacity = {}
@@ -2479,7 +2479,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_capacity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Date: For Trades due to Orders: Format: YYYYMMDD. For Trades due to Quotes, eQuotes: zero.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_date = {}
@@ -2515,7 +2515,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.order_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.origin = {}
@@ -2552,7 +2552,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.origin.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage Level: Current Percentage for the Counted Quantity in relationship to Configured Max
 -- Quantity. Valid values from 0 to 255%. Actual percentages greater than 255 will be reported as
 -- the max (255)
@@ -2582,7 +2582,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.percentage_level.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Trade price. This is the corrected trade price if that price changed in a trade
 -- correction.
 
@@ -2617,7 +2617,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Processing Time: Time at which Emerald system (Matching Engine) processed this trade.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.processing_time = {}
@@ -2676,7 +2676,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.processing_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Option leg: Emerald Product ID mapped to a given option. It is assigned per trading
 -- session and is valid for that session. Stock leg: 0 (zero)
 
@@ -2705,7 +2705,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.product_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protection Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.protection_type = {}
@@ -2740,7 +2740,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.protection_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Correction Number: Correction Number of the parent trade in case of a correction or a
 -- new trade generated due to correction. 0 otherwise.
 
@@ -2769,7 +2769,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_correction_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trade Id: Trade ID of the parent trade in case of a correction or a new trade generated
 -- due to correction. 0 otherwise.
 
@@ -2798,7 +2798,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trade Time: Time of the parent trade (version of this trade that was active prior to
 -- this correction) in case of a correction or a new trade generated due to correction. 0 otherwise.
 
@@ -2858,7 +2858,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reference_trade_time.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
 -- client wants to receive upon connection, or 0 to start receiving only new messages without any
 -- replay of old messages
@@ -2888,7 +2888,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or zero to log into
 -- the currently active session
 
@@ -2917,7 +2917,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.requested_session.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_12 = {}
@@ -2945,7 +2945,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_12.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 32: Reserved for future use.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_32 = {}
@@ -2973,7 +2973,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_32.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_4 = {}
@@ -3001,7 +3001,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_4.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7: Reserved for future use
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_7 = {}
@@ -3029,7 +3029,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_7.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_8 = {}
@@ -3057,7 +3057,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.reserved_8.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Route Id: ID used to route to this session.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.route_id = {}
@@ -3082,7 +3082,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.route_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routed Order Quantity: This contains 0 (zero) for trades at Emerald. For trades resulting from
 -- Orders routed to other exchanges, this contains total routed quantity that will be useful in
 -- calculating away-exchange block size billing rate.
@@ -3112,7 +3112,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.routed_order_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 12: Reserved for future use
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_12 = {}
@@ -3140,7 +3140,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_12.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_8 = {}
@@ -3168,7 +3168,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.second_reserved_8.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option leg: Option Security Symbol. Stock leg: Filled with spaces = N/A (Not
 -- Applicable)
 
@@ -3204,7 +3204,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.security_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this sequenced data packet
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequence_number = {}
@@ -3232,7 +3232,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message_type = {}
@@ -3266,7 +3266,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_length = {}
@@ -3294,7 +3294,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_type = {}
@@ -3337,7 +3337,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: 1.1 (right padded with spaces)
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_version = {}
@@ -3362,7 +3362,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_version.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The session ID of the session that is now logged into
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.session_id = {}
@@ -3390,7 +3390,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.session_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side of the trade on which this receiver was involved in.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.side = {}
@@ -3423,7 +3423,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of option contracts or stock shares traded in this clearing trade. This is the
 -- corrected trade size if that size changed in a trade correction.
 
@@ -3452,7 +3452,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.start_sequence_number = {}
@@ -3480,7 +3480,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.start_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Execution Destination: Stock leg: Stock trading/reporting venue that will report and clear
 -- the stock leg trade.
 
@@ -3516,7 +3516,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_execution_destination.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Short Sell Indicator
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_short_sell_indicator = {}
@@ -3557,7 +3557,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.stock_short_sell_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Auction Type: Only applicable when Strategy State is Standard Auction.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_auction_type = {}
@@ -3613,7 +3613,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_auction_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Emerald- assigned unique Complex Strategy ID for the day. Populated only for complex
 -- trades, otherwise set to zero.
 
@@ -3642,7 +3642,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy State
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_state = {}
@@ -3692,7 +3692,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_state.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Timer Role: When the liquidity is involved in a trade occurring in a Complex Standard
 -- Auction as defined in field Strategy Auction Type, or a cPRIME auction or cC2C or cQCC crossing,
 -- this field contains the role of the liquidity.
@@ -3756,7 +3756,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strategy_timer_role.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Option leg: Explicit strike price of the option. Refer to data types for field
 -- processing notes. Stock leg: 0 (zero)
 
@@ -3791,7 +3791,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.strike_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supplementary Id: Supplementary ID supplied in the Text field of the FIX order
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.supplementary_id = {}
@@ -3816,7 +3816,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.supplementary_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_status = {}
@@ -3850,7 +3850,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_text = {}
@@ -3871,7 +3871,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 12: Reserved for future use
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.third_reserved_12 = {}
@@ -3899,7 +3899,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.third_reserved_12.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.time_in_force = {}
@@ -3937,7 +3937,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.time_in_force.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Action: Note that New trades and Trade Cancel messages can also be generated due to a
 -- Clearing changing correction. See Correction Type field for details.
 
@@ -3972,7 +3972,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade As Of Date: As-of Date for As-of Trades. Format: YYYYMMDD. Zero for non As-of Trades.
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_as_of_date = {}
@@ -4008,7 +4008,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_as_of_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: See Appendix A: Trade Conditions for list of possible values. This is the
 -- corrected trade condition if that condition changed in a trade correction.
 
@@ -4164,7 +4164,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_condition.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Emerald- assigned unique Trade ID for the day. For corrections and cancels, this is the
 -- trade ID of the original trade. When used in conjunction with Correction Number, Side and Trade
 -- Action, this is a unique identifier for each clearing trade.
@@ -4194,7 +4194,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Automatic Trades: Time at which the Matching Engine created this trade. Will be same
 -- as Processing Time. Manual Trades: Trade Time of the new manual trade. Trades cancels,
 -- corrections: Trade Time of the original trade.
@@ -4255,7 +4255,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_type = {}
@@ -4288,7 +4288,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded With Directed Mm: Indicates if the trade occurred with the MM to which the order was
 -- Directed
 
@@ -4327,7 +4327,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.traded_with_directed_mm.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: Emerald assigned ID for the current trading session. A change in Session ID
 -- will mean that restarting at message sequence number 1.
 
@@ -4356,7 +4356,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trading_session_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Id: All clearing trades generated from a single Engine transaction will have the same
 -- transaction ID
 
@@ -4385,7 +4385,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.transaction_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Symbol for the option or stock leg. Format for Stock Leg: OCC
 -- Options Underlying Symbol (default) or Stock Ticker Symbol (configurable)
 
@@ -4411,7 +4411,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_type = {}
@@ -4445,7 +4445,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.underlying_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Message type of the application message the unsequenced data packet
 -- carries
 
@@ -4478,7 +4478,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_message_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username issued by MIAX during initial setup
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.username = {}
@@ -4508,7 +4508,7 @@ end
 -- Dissect Miax EmeraldOptions ClearingTradeDrop Ctd 1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
 -- packets are intended to provide human readable text that may aid in debugging problems
 
@@ -4564,7 +4564,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.test_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -4584,7 +4584,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.client_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -4604,7 +4604,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.server_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The server will send an End of Session packet to denote that the current session
 -- is finished
 
@@ -4624,7 +4624,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.end_of_session.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -4685,7 +4685,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.goodbye_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -4746,7 +4746,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.logout_request.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
 -- range of packets
 
@@ -4793,7 +4793,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.retransmission_request.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The server sends a Synchronization complete packet when it is done
 -- replaying all the old packets and is ready to start sending new packets
 
@@ -4813,7 +4813,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.synchronization_complete.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response to a Login request
 -- packet from the client
 
@@ -4864,7 +4864,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_response.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client uses this packet to allow the server to authenticate the client
 -- and to convey to the server the last sequenced packet that the client received
 
@@ -4927,7 +4927,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.login_request.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Notification Message: Firms configured to use Risk Protection Monitoring will receive User
 -- Notification communicating the status of Risk checks. Field Event Type is used to determine the
 -- reason for the notification. The following message will be used to disseminate all Emerald Risk
@@ -5030,7 +5030,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.risk_notification_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_message = {}
@@ -5050,7 +5050,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_message.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-level protocol
 
@@ -5106,7 +5106,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.unsequenced_data_packet.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: This is the message format that will be used to disseminate all Emerald
 -- trade-related content for entitled parties. Emerald sends trades, trade corrections and trade
 -- cancels using this message. This is a sequenced message.
@@ -5498,7 +5498,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State: This message format is used to notify firms of the state changes of the system.
 -- Firms can use notifications as triggers in their system to ensure electronic synchronization of
 -- systems.
@@ -5554,7 +5554,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.system_state.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message = {}
@@ -5576,7 +5576,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
 -- all messages that must be recoverable by the client in case of a connection loss
 
@@ -5635,7 +5635,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_payload = {}
@@ -5666,7 +5666,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_header = {}
@@ -5712,7 +5712,7 @@ miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.sesm_tcp_packet = {}
@@ -5793,7 +5793,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: SesM Packet
 
 miax_emeraldoptions_clearingtradedrop_ctd_v1_2.packet = {}

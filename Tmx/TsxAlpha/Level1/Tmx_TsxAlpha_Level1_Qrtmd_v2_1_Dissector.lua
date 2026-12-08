@@ -214,7 +214,7 @@ end
 -- Tmx TsxAlpha Level1 Qrtmd 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Ask price for the equity.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.ask_price = {}
@@ -261,7 +261,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.ask_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Volume on the ask side.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.ask_size = {}
@@ -301,7 +301,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.ask_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid price for the equity.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.bid_price = {}
@@ -348,7 +348,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.bid_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Volume on the bid side.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.bid_size = {}
@@ -388,7 +388,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.bid_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot: Board lot volume.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.board_lot = {}
@@ -428,7 +428,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.board_lot.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletin Indicator: Indicates the message is a bulletin.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator = {}
@@ -461,7 +461,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer Id: Identifies the buying broker.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.buyer_id = {}
@@ -501,7 +501,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.buyer_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bypass: An indicator for bypass crosses, which can be printed outside of the Protected NBBO and
 -- are not subject to cross interference.
 
@@ -535,7 +535,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.bypass.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comment: Free text accompanying the state change.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.comment = {}
@@ -560,7 +560,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.comment.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuation Identifier: Provides for fragmentation of a message exceeding the maximum
 -- transmission unit
 
@@ -593,7 +593,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.continuation_identifier.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Identifies the type of an intentional cross.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.cross_type = {}
@@ -643,7 +643,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.cross_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: The currency of a price.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.currency = {}
@@ -671,7 +671,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.currency.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cusip: Clearing and settlement registration number.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.cusip = {}
@@ -696,7 +696,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.cusip.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Id: Identifies the exchange from which the message originated.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.exchange_id = {}
@@ -721,7 +721,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.exchange_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Identifier: Code assigned to the originating exchange
 
 tmx_tsxalpha_level1_qrtmd_v2_1.exchange_identifier = {}
@@ -752,7 +752,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.exchange_identifier.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Face Value: The face value of a debenture.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.face_value = {}
@@ -799,7 +799,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.face_value.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Dark: Indicates that one side of the trade is dark.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.is_dark = {}
@@ -831,7 +831,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.is_dark.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale: Last sale price of the symbol.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.last_sale = {}
@@ -878,7 +878,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.last_sale.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: The market on which a security is listed.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.listing_market = {}
@@ -911,7 +911,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.listing_market.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The indication of the current market state.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.market_state = {}
@@ -948,7 +948,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.market_state.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total length of header and message business content, excluding Stx and Etx
 
 tmx_tsxalpha_level1_qrtmd_v2_1.message_length = {}
@@ -988,7 +988,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.message_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Text: Bulletin in textual format.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.message_text = {}
@@ -1013,7 +1013,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.message_text.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Unique code assigned to each message type, specific to each market service
 
 tmx_tsxalpha_level1_qrtmd_v2_1.message_type = {}
@@ -1050,7 +1050,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.message_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Po Qty: The minimum volume required for Post Only orders.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.min_po_qty = {}
@@ -1090,7 +1090,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.min_po_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: The opening time for a stock.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.opening_time = {}
@@ -1122,7 +1122,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.opening_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Trade: An indicator as to whether the trade occurred at the opening or was the first
 -- board lot trade of the day.
 
@@ -1156,7 +1156,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.opening_trade.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Id: Trade number.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.original_trade_id = {}
@@ -1196,7 +1196,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.original_trade_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Type: The product type for a symbol.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.product_type = {}
@@ -1231,7 +1231,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.product_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qrtmd Etx: End of Qrtmd message
 
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx = {}
@@ -1259,7 +1259,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qrtmd Stx: Start of Qrtmd message
 
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx = {}
@@ -1291,7 +1291,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Identifier: Marks a normal transmission, and is always blank on a heartbeat
 
 tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier = {}
@@ -1323,7 +1323,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seller Id: Identifies the selling broker.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.seller_id = {}
@@ -1363,7 +1363,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.seller_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Assigned at service broadcast from 000000001 to 999999999, blank on a heartbeat
 
 tmx_tsxalpha_level1_qrtmd_v2_1.sequence_number = {}
@@ -1403,7 +1403,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.sequence_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Identifier: Service code identifying the market data service carried on the feed
 
 tmx_tsxalpha_level1_qrtmd_v2_1.service_identifier = {}
@@ -1440,7 +1440,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.service_identifier.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Terms: Settlement terms associated with the order.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms = {}
@@ -1487,7 +1487,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Group: An indicator of stock group.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.stock_group = {}
@@ -1527,7 +1527,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.stock_group.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock State: The state of the stock.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.stock_state = {}
@@ -1559,7 +1559,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.stock_state.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Stock symbol.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.symbol = {}
@@ -1584,7 +1584,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.symbol.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Name: The security or issue symbol's complete company name.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.symbol_name = {}
@@ -1609,7 +1609,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.symbol_name.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Symbol: Indicates the symbol is a test symbol.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol = {}
@@ -1642,7 +1642,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Stock Groups: Total number of stock groups per trading tier and exchange ID.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.total_number_of_stock_groups = {}
@@ -1682,7 +1682,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.total_number_of_stock_groups.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Symbols: The total number of stocks per trading tier and Exchange ID.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.total_number_of_symbols = {}
@@ -1722,7 +1722,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.total_number_of_symbols.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier per stock assigned to each trade.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.trade_id = {}
@@ -1762,7 +1762,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trade_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price at which the transaction took place.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.trade_price = {}
@@ -1809,7 +1809,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trade_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time Stamp: Time of trade.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp = {}
@@ -1841,7 +1841,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System Time Stamp: The time at which the business action occurred.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.trading_system_time_stamp = {}
@@ -1870,7 +1870,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trading_system_time_stamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Tier Id: A Trading Engine identifier.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.trading_tier_id = {}
@@ -1895,7 +1895,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trading_tier_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Volume of shares traded.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.volume = {}
@@ -1940,7 +1940,7 @@ end
 -- Dissect Tmx TsxAlpha Level1 Qrtmd 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: Correction of a trade already disseminated.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.trade_correction_message = {}
@@ -2038,7 +2038,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trade_correction_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Tier Status Message: Statistical information on the number of symbols and stock groups
 -- for the current trading day, sent at the beginning of each trading day.
 
@@ -2097,7 +2097,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trading_tier_status_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State Message: The indication of the current market state for a stock group.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.market_state_message = {}
@@ -2147,7 +2147,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.market_state_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancellation Message: Cancellation of a trade, reducing total volume, value and
 -- transactions by the amount of the cancellation.
 
@@ -2222,7 +2222,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trade_cancellation_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Message: Bulletin in textual format.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.general_message = {}
@@ -2272,7 +2272,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.general_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message: Full update quote sent whenever either the bid or the ask has changed.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.quote_message = {}
@@ -2334,7 +2334,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.quote_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock State Message: A change in the trading state of a stock.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.stock_state_message = {}
@@ -2392,7 +2392,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.stock_state_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Message: Reference information for a symbol trading on the current day.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.symbol_status_message = {}
@@ -2490,7 +2490,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.symbol_status_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: A trade in an equity on the Alpha market.
 
 tmx_tsxalpha_level1_qrtmd_v2_1.trade_message = {}
@@ -2584,7 +2584,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trade_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 tmx_tsxalpha_level1_qrtmd_v2_1.message_body = {}
@@ -2612,7 +2612,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.message_body.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Twenty two byte ascii header carried on every Qrtmd message
 
 tmx_tsxalpha_level1_qrtmd_v2_1.message_header = {}
@@ -2678,7 +2678,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.message_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Qrtmd Udp Packet
 
 tmx_tsxalpha_level1_qrtmd_v2_1.packet = {}

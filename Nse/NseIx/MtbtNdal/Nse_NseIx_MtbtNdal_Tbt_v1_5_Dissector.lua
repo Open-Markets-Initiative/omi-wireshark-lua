@@ -234,7 +234,7 @@ end
 -- Nse NseIx MtbtNdal Tbt 1.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Id: Day Unique Order Reference Number for Buy-Side Order
 
 nse_nseix_mtbtndal_tbt_v1_5.buy_order_id = {}
@@ -262,7 +262,7 @@ nse_nseix_mtbtndal_tbt_v1_5.buy_order_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change In Open Interest: Contract change in open interest; zero for the USAIDR instrument
 
 nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest = {}
@@ -290,7 +290,7 @@ nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Contract close price for the day
 
 nse_nseix_mtbtndal_tbt_v1_5.closing_price = {}
@@ -318,7 +318,7 @@ nse_nseix_mtbtndal_tbt_v1_5.closing_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Stream Id: Availability of this contract on a particular stream
 
 nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id = {}
@@ -346,7 +346,7 @@ nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Contract Indicator: Indicates whether the contract is categorized as a Daily contract
 
 nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator = {}
@@ -379,7 +379,7 @@ nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day High Price Diff Range: Day high price difference range for the combination, which may be
 -- changed intraday; divided by 10000 to get the actual price
 
@@ -414,7 +414,7 @@ nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Low Price Diff Range: Day low price difference range for the combination, which may be
 -- changed intraday; divided by 10000 to get the actual price
 
@@ -449,7 +449,7 @@ nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Expiry date of contract in seconds from 01-Jan-1980 00:00:00
 
 nse_nseix_mtbtndal_tbt_v1_5.expiry_date = {}
@@ -486,7 +486,7 @@ nse_nseix_mtbtndal_tbt_v1_5.expiry_date.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Range: Maximum price at which an order can be placed without causing a price freeze;
 -- divided by 10000 for all contracts except INRUSD, which is divided by 100
 
@@ -515,7 +515,7 @@ nse_nseix_mtbtndal_tbt_v1_5.high_price_range.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Identifier: Whether the open price or the close price is being determined
 
 nse_nseix_mtbtndal_tbt_v1_5.identifier = {}
@@ -548,7 +548,7 @@ nse_nseix_mtbtndal_tbt_v1_5.identifier.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Indicative open or close price, in multiples of the tick size; divided by 10000
 -- for converting into USD
 
@@ -583,7 +583,7 @@ nse_nseix_mtbtndal_tbt_v1_5.indicative_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Quantity: Indicative equilibrium quantity which shall be traded at the indicative open
 -- or close price
 
@@ -612,7 +612,7 @@ nse_nseix_mtbtndal_tbt_v1_5.indicative_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: Security instrument, e.g. FUTIDX, FUTSTK; commodity instrument, e.g. FUTCOM
 
 nse_nseix_mtbtndal_tbt_v1_5.instrument = {}
@@ -640,7 +640,7 @@ nse_nseix_mtbtndal_tbt_v1_5.instrument.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sequence No: Last sent data sequence no. of the stream
 
 nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no = {}
@@ -668,7 +668,7 @@ nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Price: Contract last traded price for the day
 
 nse_nseix_mtbtndal_tbt_v1_5.last_traded_price = {}
@@ -696,7 +696,7 @@ nse_nseix_mtbtndal_tbt_v1_5.last_traded_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Range: Minimum price at which an order can be placed without causing a price freeze;
 -- divided by 10000 for all contracts except INRUSD, which is divided by 100
 
@@ -725,7 +725,7 @@ nse_nseix_mtbtndal_tbt_v1_5.low_price_range.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total size of the packet including Stream Header and Stream Data [2, Short]
 
 nse_nseix_mtbtndal_tbt_v1_5.message_length = {}
@@ -753,7 +753,7 @@ nse_nseix_mtbtndal_tbt_v1_5.message_length.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: cMsgType. Code identifying message type [1, Char]
 
 nse_nseix_mtbtndal_tbt_v1_5.message_type = {}
@@ -799,7 +799,7 @@ nse_nseix_mtbtndal_tbt_v1_5.message_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Contract open interest
 
 nse_nseix_mtbtndal_tbt_v1_5.open_interest = {}
@@ -827,7 +827,7 @@ nse_nseix_mtbtndal_tbt_v1_5.open_interest.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: Contract open price for the day
 
 nse_nseix_mtbtndal_tbt_v1_5.opening_price = {}
@@ -855,7 +855,7 @@ nse_nseix_mtbtndal_tbt_v1_5.opening_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operating Range High Price Diff Range: Maximum price difference at which the spread order could
 -- be placed without being rejected by the system, which may be changed intraday and flexed; divided
 -- by 10000 to get the actual price
@@ -891,7 +891,7 @@ nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operating Range Low Price Diff Range: Minimum price difference at which the spread order could be
 -- placed without being rejected by the system, which may be changed intraday and flexed; divided by
 -- 10000 to get the actual price
@@ -927,7 +927,7 @@ nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Option Type for the contract
 
 nse_nseix_mtbtndal_tbt_v1_5.option_type = {}
@@ -955,7 +955,7 @@ nse_nseix_mtbtndal_tbt_v1_5.option_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day Unique Order Reference Number
 
 nse_nseix_mtbtndal_tbt_v1_5.order_id = {}
@@ -983,7 +983,7 @@ nse_nseix_mtbtndal_tbt_v1_5.order_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order Type Values
 
 nse_nseix_mtbtndal_tbt_v1_5.order_type = {}
@@ -1016,7 +1016,7 @@ nse_nseix_mtbtndal_tbt_v1_5.order_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Close Price: Contract previous day's close price
 
 nse_nseix_mtbtndal_tbt_v1_5.previous_close_price = {}
@@ -1044,7 +1044,7 @@ nse_nseix_mtbtndal_tbt_v1_5.previous_close_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order (In cents), at which the order is placed, in multiples of the tick
 -- size; divided by 10000 for converting into USD
 
@@ -1079,7 +1079,7 @@ nse_nseix_mtbtndal_tbt_v1_5.price.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quantity of the order
 
 nse_nseix_mtbtndal_tbt_v1_5.quantity = {}
@@ -1107,7 +1107,7 @@ nse_nseix_mtbtndal_tbt_v1_5.quantity.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Id: Day Unique Order Reference Number for Sell-Side Order
 
 nse_nseix_mtbtndal_tbt_v1_5.sell_order_id = {}
@@ -1135,7 +1135,7 @@ nse_nseix_mtbtndal_tbt_v1_5.sell_order_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the packet for this Stream Id. For Equity Derivative (FO)
 -- segment, this field is unsigned int [4, Uint]
 
@@ -1164,7 +1164,7 @@ nse_nseix_mtbtndal_tbt_v1_5.sequence_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Indicator: Trading session
 
 nse_nseix_mtbtndal_tbt_v1_5.session_indicator = {}
@@ -1197,7 +1197,7 @@ nse_nseix_mtbtndal_tbt_v1_5.session_indicator.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price: Contract settlement price for the day; zero for the USAIDR instrument
 
 nse_nseix_mtbtndal_tbt_v1_5.settlement_price = {}
@@ -1225,7 +1225,7 @@ nse_nseix_mtbtndal_tbt_v1_5.settlement_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Open Interest: Contract open interest; zero for the USAIDR instrument
 
 nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest = {}
@@ -1253,7 +1253,7 @@ nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Market status
 
 nse_nseix_mtbtndal_tbt_v1_5.status = {}
@@ -1290,7 +1290,7 @@ nse_nseix_mtbtndal_tbt_v1_5.status.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Identifies a particular stream
 
 nse_nseix_mtbtndal_tbt_v1_5.stream_id = {}
@@ -1318,7 +1318,7 @@ nse_nseix_mtbtndal_tbt_v1_5.stream_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price of Contract (In Cents), divided by 10000 for converting into USD; zero
 -- for a futures contract
 
@@ -1363,7 +1363,7 @@ nse_nseix_mtbtndal_tbt_v1_5.strike_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Contract Symbol
 
 nse_nseix_mtbtndal_tbt_v1_5.symbol = {}
@@ -1391,7 +1391,7 @@ nse_nseix_mtbtndal_tbt_v1_5.symbol.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time in nanoseconds from 01-Jan-1980 00:00:00
 
 nse_nseix_mtbtndal_tbt_v1_5.timestamp = {}
@@ -1429,7 +1429,7 @@ nse_nseix_mtbtndal_tbt_v1_5.timestamp.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Unique Contract Identifier
 
 nse_nseix_mtbtndal_tbt_v1_5.token = {}
@@ -1457,7 +1457,7 @@ nse_nseix_mtbtndal_tbt_v1_5.token.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token 1: Token No. of First Spread Contract
 
 nse_nseix_mtbtndal_tbt_v1_5.token_1 = {}
@@ -1485,7 +1485,7 @@ nse_nseix_mtbtndal_tbt_v1_5.token_1.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token 2: Token No. of Second Spread Contract
 
 nse_nseix_mtbtndal_tbt_v1_5.token_2 = {}
@@ -1513,7 +1513,7 @@ nse_nseix_mtbtndal_tbt_v1_5.token_2.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Number: Unique identifier for contract
 
 nse_nseix_mtbtndal_tbt_v1_5.token_number = {}
@@ -1541,7 +1541,7 @@ nse_nseix_mtbtndal_tbt_v1_5.token_number.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Traded Quantity: Volume traded today for the contract
 
 nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity = {}
@@ -1569,7 +1569,7 @@ nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Traded Value: Total traded value for the contract; divided by 10000 to get the value in
 -- USD, and by 100000 to get it in lakhs of USD
 
@@ -1598,7 +1598,7 @@ nse_nseix_mtbtndal_tbt_v1_5.total_traded_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High Price: Contract high price for the day
 
 nse_nseix_mtbtndal_tbt_v1_5.trade_high_price = {}
@@ -1626,7 +1626,7 @@ nse_nseix_mtbtndal_tbt_v1_5.trade_high_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low Price: Contract low price for the day
 
 nse_nseix_mtbtndal_tbt_v1_5.trade_low_price = {}
@@ -1654,7 +1654,7 @@ nse_nseix_mtbtndal_tbt_v1_5.trade_low_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Trade Price (In cents), at which the trade took place, in multiples of the tick
 -- size; divided by 10000 for converting into USD
 
@@ -1689,7 +1689,7 @@ nse_nseix_mtbtndal_tbt_v1_5.trade_price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Quantity
 
 nse_nseix_mtbtndal_tbt_v1_5.trade_quantity = {}
@@ -1722,7 +1722,7 @@ end
 -- Dissect Nse NseIx MtbtNdal Tbt 1.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Sent when there is no data available for a few seconds. The sequence number
 -- field in the Stream Header will have the value 0 (zero) for this message.
 
@@ -1765,7 +1765,7 @@ nse_nseix_mtbtndal_tbt_v1_5.heartbeat_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message: Open interest of the contracts traded, sent during trading hours on Stream
 -- Id no. 99.
 
@@ -1816,7 +1816,7 @@ nse_nseix_mtbtndal_tbt_v1_5.open_interest_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Statistics Information Message: End of session market statistics (Bhavcopy), sent on
 -- Stream Id no. 99.
 
@@ -1911,7 +1911,7 @@ nse_nseix_mtbtndal_tbt_v1_5.market_statistics_information_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price And Quantity Message: Indicative equilibrium price and quantity, sent for
 -- contracts with pre-open and pre-close sessions, only between the pre-open or pre-close and the
 -- pre-open end or pre-close end statuses, when the indicative price and quantity are determined or
@@ -1972,7 +1972,7 @@ nse_nseix_mtbtndal_tbt_v1_5.indicative_price_and_quantity_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Message: Sent whenever the status of the market is changed to pre-open, pre-open
 -- end, open, closed, pre-close or pre-close end, for both T and T+1 sessions.
 
@@ -2027,7 +2027,7 @@ nse_nseix_mtbtndal_tbt_v1_5.market_status_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Trade Message: Sent whenever a spread order in the order book gets executed fully or
 -- partially. Either Buy Order ID or Sell Order ID can be zero, in which case that Order ID should
 -- be ignored.
@@ -2091,7 +2091,7 @@ nse_nseix_mtbtndal_tbt_v1_5.spread_trade_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Cancellation Message: For every spread order cancellation request, this message is
 -- sent.
 
@@ -2154,7 +2154,7 @@ nse_nseix_mtbtndal_tbt_v1_5.spread_order_cancellation_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Modification Message: For every spread order modification request, this message is
 -- sent.
 
@@ -2217,7 +2217,7 @@ nse_nseix_mtbtndal_tbt_v1_5.spread_order_modification_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Spread Order Message: For every new spread order request, this message is sent. All new
 -- spread order requests are sent, including the active orders.
 
@@ -2280,7 +2280,7 @@ nse_nseix_mtbtndal_tbt_v1_5.new_spread_order_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent whenever an order in the order book gets executed fully or partially. Either
 -- Buy Order ID or Sell Order ID can be zero, in which case that Order ID should be ignored; both
 -- are never zero at the same time.
@@ -2344,7 +2344,7 @@ nse_nseix_mtbtndal_tbt_v1_5.trade_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Message: For every order cancellation request, this message is sent.
 -- Cancellations must be handled on the basis of Order Id and not on Price; one whose original Order
 -- Id is not found should be ignored.
@@ -2408,7 +2408,7 @@ nse_nseix_mtbtndal_tbt_v1_5.order_cancellation_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modification Message: For every order modification request, this message is sent.
 -- Modifications must be handled on the basis of Order Id and not on Price; one whose original Order
 -- Id is not found should be treated as a New Order.
@@ -2472,7 +2472,7 @@ nse_nseix_mtbtndal_tbt_v1_5.order_modification_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: For every new order request, this message is sent. All new order requests are
 -- sent, including the active orders.
 
@@ -2535,7 +2535,7 @@ nse_nseix_mtbtndal_tbt_v1_5.new_order_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Contract Information Message: Information about the spread contracts valid in the NSE IX
 -- market, sent on Stream Id no. 99.
 
@@ -2606,7 +2606,7 @@ nse_nseix_mtbtndal_tbt_v1_5.spread_contract_information_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Information Message: Beginning of day contract master information, sent before the
 -- market opens on Stream Id no. 99, for contracts valid in the NSE IX market.
 
@@ -2689,7 +2689,7 @@ nse_nseix_mtbtndal_tbt_v1_5.contract_information_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nse_nseix_mtbtndal_tbt_v1_5.payload = {}
@@ -2723,7 +2723,7 @@ nse_nseix_mtbtndal_tbt_v1_5.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: STREAM_DATA. First field is always Message Type and must be read/interpreted first.
 
 nse_nseix_mtbtndal_tbt_v1_5.message = {}
@@ -2796,7 +2796,7 @@ nse_nseix_mtbtndal_tbt_v1_5.message.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Header: STREAM_HEADER
 
 nse_nseix_mtbtndal_tbt_v1_5.stream_header = {}
@@ -2846,7 +2846,7 @@ nse_nseix_mtbtndal_tbt_v1_5.stream_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Mtbt Udp Packet. One STREAM_DATA message per packet.
 
 nse_nseix_mtbtndal_tbt_v1_5.packet = {}

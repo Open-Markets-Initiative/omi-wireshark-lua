@@ -216,7 +216,7 @@ end
 -- Nasdaq NtxOptions TopOfMarket Itch 1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Best ask price. NOTE: When converted to a decimal format, this price is in fixed point
 -- format with 3 whole number places followed by 2 decimal digits.
 
@@ -251,7 +251,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.ask_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: Best ask price.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.ask_price_long = {}
@@ -285,7 +285,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.ask_price_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Aggregated number of contracts on the ask side being displayed in the options market at
 -- the current time.
 
@@ -314,7 +314,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.ask_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Long: Aggregated number of contracts on the ask side being displayed in the options
 -- market at the current time.
 
@@ -343,7 +343,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.ask_size_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Best bid price. NOTE: When converted to a decimal format, this price is in fixed point
 -- format with 3 whole number places followed by 2 decimal digits.
 
@@ -378,7 +378,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.bid_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Best bid price.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.bid_price_long = {}
@@ -412,7 +412,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.bid_price_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Aggregated number of contracts on the bid side being displayed in the options market at
 -- the current time.
 
@@ -441,7 +441,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.bid_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: Aggregated number of contracts on the bid side being displayed in the options
 -- market at the current time.
 
@@ -470,7 +470,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.bid_size_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Indicates the internal control number (cross id) associated with the given options
 -- trade transaction.
 
@@ -499,7 +499,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.cross_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the options security in the options
 -- market. The allowable values are:
 
@@ -533,7 +533,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.current_trading_state.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.event_code = {}
@@ -570,7 +570,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.event_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.expiration_day = {}
@@ -598,7 +598,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.expiration_day.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.expiration_month = {}
@@ -626,7 +626,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.expiration_month.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.expiration_year = {}
@@ -654,7 +654,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.expiration_year.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.message_count = {}
@@ -682,7 +682,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.message_length = {}
@@ -710,7 +710,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.message_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.message_type = {}
@@ -754,7 +754,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Price Variation: Minimum Price Variation for this option:
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.minimum_price_variation = {}
@@ -788,7 +788,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.minimum_price_variation.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The sub-second portion of the time, in nanoseconds (0-999999999). The second portion
 -- of the time is obtained from the most recent timestamp message.
 
@@ -817,7 +817,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.nanoseconds.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open State: Reflects the current eligibility for auto execution of the options security in the
 -- options market. The allowable values are:
 
@@ -851,7 +851,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.open_state.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Closing Type: Denotes which System Event is used to determine when trading ceases in this
 -- symbol.
 
@@ -880,7 +880,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.option_closing_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID for this option, assigned daily, valid for trading day.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.option_id = {}
@@ -908,7 +908,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.option_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.option_type = {}
@@ -941,7 +941,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.option_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Cross Id: Indicates the original internal control number (cross id) associated with the
 -- given trade transaction in the options market system.
 
@@ -970,7 +970,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.original_cross_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Price: Reported Premium Price of an option contract in the original trade report message
 -- on this feed.
 
@@ -1005,7 +1005,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.original_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Volume: Reported number of contracts in the original trade report message on this feed.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.original_volume = {}
@@ -1033,7 +1033,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.original_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Best bid or ask price, the side determined by Message Type. NOTE: When converted to a
 -- decimal format, this price is in fixed point format with 3 whole number places followed by 2
 -- decimal digits.
@@ -1069,7 +1069,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Best bid or ask price, the side determined by Message Type.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.price_long = {}
@@ -1103,7 +1103,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.price_long.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.quote_condition = {}
@@ -1147,7 +1147,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.quote_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight. All messages between this Timestamp Message and the
 -- next Timestamp Message will have this value of seconds in their timestamp.
 
@@ -1186,7 +1186,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.second.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.security_symbol = {}
@@ -1211,7 +1211,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.security_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.sequence_number = {}
@@ -1239,7 +1239,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.session = {}
@@ -1280,7 +1280,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.session.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Aggregated number of contracts on the bid or ask side being displayed in the options market
 -- at the current time.
 
@@ -1309,7 +1309,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Long: Aggregated number of contracts on the bid or ask side being displayed in the options
 -- market at the current time.
 
@@ -1338,7 +1338,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.size_long.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Identifies the source of the option, valid for the trading day.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.source = {}
@@ -1366,7 +1366,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.source.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.strike_price = {}
@@ -1400,7 +1400,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.strike_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Version: Sub-version of this interface. Currently set to 0.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.sub_version = {}
@@ -1428,7 +1428,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.sub_version.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Denotes whether or not this option is tradable at the exchange:
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.tradable = {}
@@ -1461,7 +1461,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.tradable.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: The Trade Condition is the same as defined in the OPRA specification. Either
 -- “Last Sale” or “Transaction”
 
@@ -1490,7 +1490,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.trade_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within the
 -- Exchange System.
 
@@ -1516,7 +1516,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.underlying_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of this interface. Currently set to 3.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.version = {}
@@ -1544,7 +1544,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.version.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Current number of contracts traded for an option in one trade.
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.volume = {}
@@ -1572,7 +1572,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.timestamp = {}
@@ -1646,7 +1646,7 @@ end
 -- Dissect Nasdaq NtxOptions TopOfMarket Itch 1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Report Message: The following message is used in the event that an options trade
 -- transaction is broken on the same business day that it is reported.
 
@@ -1705,7 +1705,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.broken_trade_report_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: The Trade Report message will be used to relay execution system
 -- transactions that are reported during the current business day. The options system only reports
 -- one-side of a trade execution on the feed and other data feed products.
@@ -1769,7 +1769,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.trade_report_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Update Long Form Message: This message is the same as the Best Bid OR Ask Update Message
 -- – Short Form described above except that Prices and Sizes are 4 byte Integers, the price having 4
 -- implied decimal places.
@@ -1829,7 +1829,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.best_ask_update_long_form_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Update Long Form Message: This message is the same as the Best Bid OR Ask Update Message
 -- – Short Form described above except that Prices and Sizes are 4 byte Integers, the price having 4
 -- implied decimal places.
@@ -1889,7 +1889,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.best_bid_update_long_form_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Update Short Form Message: The options system will continuously calculate its best bid
 -- and offer position for active options contracts on the options market during the trading day.
 -- Whenever the best bid or ask position changes on one side but not the other side, the options
@@ -1953,7 +1953,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.best_ask_update_short_form_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Update Short Form Message: The options system will continuously calculate its best bid
 -- and offer position for active options contracts on the options market during the trading day.
 -- Whenever the best bid or ask position changes on one side but not the other side, the options
@@ -2017,7 +2017,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.best_bid_update_short_form_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid And Ask Update Long Form Message: This message is the same as the Best Bid AND Ask
 -- Update Message – Short Form described above except that Prices and Sizes are 4 byte Integers, the
 -- price having 4 implied decimal places.
@@ -2085,7 +2085,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.best_bid_and_ask_update_long_form_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid And Ask Update Short Form Message: The options system will continuously calculate its
 -- best bid and offer position for active options contracts on the options market during the trading
 -- day. Whenever the best bid and ask position changes on both sides, the options system will send
@@ -2157,7 +2157,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.best_bid_and_ask_update_short_form_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Open Message: The options system uses this administrative message to indicate when an
 -- option has completed the opening process and is now available for auto execution or when the
 -- option has closed and is no longer available for auto execution.
@@ -2209,7 +2209,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.security_open_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: The options system uses this administrative message to indicate the
 -- current trading status of an index or equity option within the options market.
 
@@ -2260,7 +2260,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.trading_action_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Directory Message: At the start of each trading day, the options system disseminates
 -- directory messages for all symbols eligible for the auction process in the options system.
 
@@ -2351,7 +2351,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.options_directory_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event. The format is as follows:
 
@@ -2406,7 +2406,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.system_event_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Message: For bandwidth efficiency reasons, the timestamp for a message is divided into
 -- two pieces: the seconds portion and sub-seconds portion. The seconds portion of the timestamp
 -- appears in the Timestamp Message, any message on the stream following this message has this
@@ -2458,7 +2458,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.timestamp_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.payload = {}
@@ -2490,7 +2490,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.message_header = {}
@@ -2536,7 +2536,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.message = {}
@@ -2606,7 +2606,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.end_of_session = {}
@@ -2625,7 +2625,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.end_of_session.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.heartbeat = {}
@@ -2644,7 +2644,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.messages = {}
@@ -2676,7 +2676,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.messages.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.packet_header = {}
@@ -2729,7 +2729,7 @@ nasdaq_ntxoptions_topofmarket_itch_v1_2.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_ntxoptions_topofmarket_itch_v1_2.packet = {}

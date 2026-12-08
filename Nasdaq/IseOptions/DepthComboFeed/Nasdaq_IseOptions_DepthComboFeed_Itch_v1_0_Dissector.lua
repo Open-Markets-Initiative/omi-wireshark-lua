@@ -321,7 +321,7 @@ end
 -- Nasdaq IseOptions DepthComboFeed Itch 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -362,7 +362,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.accepted_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.accepted_session = {}
@@ -387,7 +387,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.accepted_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Market Size: The aggregate market size on Ask side.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.ask_market_size = {}
@@ -415,7 +415,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.ask_market_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Ntt Market Size: The aggregate market size on Ask side.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.ask_ntt_market_size = {}
@@ -443,7 +443,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.ask_ntt_market_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Market Size: The aggregate market size on Bid side.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.bid_market_size = {}
@@ -471,7 +471,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.bid_market_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ntt Market Size: The aggregate market size on Bid side.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.bid_ntt_market_size = {}
@@ -499,7 +499,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.bid_ntt_market_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.client_packet_type = {}
@@ -535,7 +535,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.client_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Day: The current calendar day, with values 1 to 31 inclusive.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.current_day = {}
@@ -563,7 +563,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.current_day.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Month: The current calendar month, with values 1 to 12 inclusive, January=1, etc.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.current_month = {}
@@ -591,7 +591,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.current_month.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the strategy on the ISE market.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.current_trading_state = {}
@@ -624,7 +624,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.current_trading_state.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Year: The current calendar year (example: 2016).
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.current_year = {}
@@ -652,7 +652,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.current_year.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Size: Aggregated Customer Professional quantity in the price level. Present for New and
 -- Change Update Actions only.
 
@@ -681,7 +681,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.cust_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.debug_text = {}
@@ -702,7 +702,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.debug_text.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Side: The side of the book the update is on
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.depth_side = {}
@@ -735,7 +735,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.depth_side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.event_code = {}
@@ -774,7 +774,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.event_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.expiration_day = {}
@@ -802,7 +802,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.expiration_day.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.expiration_month = {}
@@ -830,7 +830,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.expiration_month.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.expiration_year = {}
@@ -858,7 +858,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.expiration_year.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Denotes the explicit strike price of the option. Refer to Data Types for
 -- field processing notes. Zero (0) for Stock Leg.
 
@@ -893,7 +893,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.explicit_strike_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First: Opening price for the day
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.first = {}
@@ -927,7 +927,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.first.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High: High price for the day.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.high = {}
@@ -961,7 +961,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.high.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Most recent price.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.last_price = {}
@@ -995,7 +995,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.last_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Id: Leg identifier within this strategy. This is an exchange-assigned 0-based index. E.g. Nth
 -- leg has LegId=N-1.
 
@@ -1024,7 +1024,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.leg_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.leg_ratio = {}
@@ -1052,7 +1052,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.leg_ratio.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level: The numeric order of the price level, where “1” is the (best) price level. With is feed,
 -- this field has a value from 1 to 5 inclusive.
 
@@ -1081,7 +1081,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.level.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low: Low price for the day.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.low = {}
@@ -1115,7 +1115,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.low.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.message_count = {}
@@ -1143,7 +1143,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.message_length = {}
@@ -1171,7 +1171,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.message_type = {}
@@ -1208,7 +1208,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ntt Size: Limit size that can’t be traded through. Present for New and Change Update Actions
 -- only.
 
@@ -1237,7 +1237,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.ntt_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Depth Incrementals: Number of times the following 7 fields repeat. If the number of
 -- incrementals is N (the value of this field), then the offsets are evaluated “N” times, with
 -- values 0 to N-1 inclusive.
@@ -1267,7 +1267,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.number_of_depth_incrementals.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the strategy
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.number_of_legs = {}
@@ -1295,7 +1295,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.number_of_legs.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open State: Reflects the current eligibility for auto execution of the options security in the
 -- options market.
 
@@ -1329,7 +1329,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.open_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: ISE’s Option ID for this leg, valid for the trading day. The same ID as the
 -- corresponding Option in the Options Directory Message. Zero (0) for Stock Leg.
 
@@ -1358,7 +1358,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.option_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.option_type = {}
@@ -1396,7 +1396,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.option_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.packet_length = {}
@@ -1424,7 +1424,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.packet_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.password = {}
@@ -1449,7 +1449,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price level’s price (fixed point format with 6 whole number places followed by 4 decimal
 -- digits). Present for New and Change Update Actions only.
 
@@ -1484,7 +1484,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Cust Size: Aggregated Customer quantity in the price level. Present for New and Change Update
 -- Actions only.
 
@@ -1513,7 +1513,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.pro_cust_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Whether the strategy is quoting regularly or is pre-open or halted
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.quote_condition = {}
@@ -1548,7 +1548,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.quote_condition.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.reject_reason_code = {}
@@ -1581,7 +1581,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.reject_reason_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1622,7 +1622,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.requested_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1648,7 +1648,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.requested_session.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.security_symbol = {}
@@ -1673,7 +1673,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.security_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.sequence_number = {}
@@ -1701,7 +1701,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.sequenced_message_type = {}
@@ -1738,7 +1738,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.sequenced_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_packet_type = {}
@@ -1775,7 +1775,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.session = {}
@@ -1816,7 +1816,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the leg
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.side = {}
@@ -1849,7 +1849,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Last traded quantity.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.size = {}
@@ -1877,7 +1877,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Identifies the source of the Strategy, valid for the trading day
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.source = {}
@@ -1905,7 +1905,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.source.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: ISE’s Strategy ID assigned daily, valid while there are any open complex orders for
 -- the day
 
@@ -1934,7 +1934,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.strategy_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type: The kind of strategy the legs below make up
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.strategy_type = {}
@@ -1974,7 +1974,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.strategy_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Version: Sub-version of this interface. Currently set to 0.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.sub_version = {}
@@ -2002,7 +2002,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.sub_version.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: The time, expressed as the number of nanoseconds after midnight.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.timestamp = {}
@@ -2061,7 +2061,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Same value as the Trade Condition sent to OPRA for this trade. To obtain a list
 -- of Trade Conditions, refer to the NOTES below.
 
@@ -2090,7 +2090,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.trade_condition.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Symbol for the strategy. All legs in this strategy belong to this
 -- Underlying
 
@@ -2116,7 +2116,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.underlying_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2138,7 +2138,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.unsequenced_message.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.unsequenced_message_type = {}
@@ -2166,7 +2166,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.unsequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Action: What the update does to the price level
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.update_action = {}
@@ -2201,7 +2201,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.update_action.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.username = {}
@@ -2226,7 +2226,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.username.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of this interface. Currently set to 1.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.version = {}
@@ -2254,7 +2254,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.version.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Total traded quantity.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.volume = {}
@@ -2287,7 +2287,7 @@ end
 -- Dissect Nasdaq IseOptions DepthComboFeed Itch 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Ticker Message: The ticker message is used to send real time trade information.
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.complex_strategy_ticker_message = {}
@@ -2361,7 +2361,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.complex_strategy_ticker_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Incrementals: One update of one side of one price level. The Price, Size, Cust Size,
 -- ProCust Size and NTTSize fields are present for New and Change Update Actions only; if Update
 -- Action is Delete or Delete From they are absent, so the entry is 23 or 3 bytes long.
@@ -2506,7 +2506,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.depth_incrementals.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Depth Incremental Message: This message is used to send information regarding any of the
 -- top five price levels of an option’s order book. The message may contain multiple repeating
 -- items, each of which updates one side of one price level. All repeating items within the message
@@ -2601,7 +2601,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.strategy_depth_incremental_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Open Closed Message: The options system uses this administrative message to indicate
 -- when a strategy has completed the opening process and is now available for auto execution or when
 -- the option has closed and is no longer available for auto execution.
@@ -2653,7 +2653,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.strategy_open_closed_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trading Action Message: ISE uses this administrative message to indicate the current
 -- trading status of a strategy within the ISE Options Market. Messages will be sent when the
 -- strategy is halted or is released for trading.
@@ -2705,7 +2705,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.strategy_trading_action_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Information: Leg information, legs repeated. n = 0, 1 and so on...
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.leg_information = {}
@@ -2789,7 +2789,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.leg_information.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Directory Message: Whenever a complex order is added in the system for an
 -- underlying, the order is normalized and results in either the creation of a new complex strategy
 -- or is added to an existing strategy. A Complex Strategy Message containing the strategy
@@ -2873,7 +2873,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.complex_strategy_directory_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2940,7 +2940,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.system_event_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.payload = {}
@@ -2965,7 +2965,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.message_header = {}
@@ -3011,7 +3011,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.message = {}
@@ -3081,7 +3081,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.end_of_session = {}
@@ -3100,7 +3100,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.heartbeat = {}
@@ -3119,7 +3119,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.messages = {}
@@ -3151,7 +3151,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.messages.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.packet_header = {}
@@ -3204,7 +3204,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.packet = {}
@@ -3230,7 +3230,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.packet.dissect = function(buffer, pac
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3250,7 +3250,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -3276,7 +3276,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.sequenced_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -3370,7 +3370,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.sequenced_data_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -3413,7 +3413,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.login_rejected_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -3467,7 +3467,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.login_accepted_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3523,7 +3523,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.debug_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_payload = {}
@@ -3548,7 +3548,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_packet_header = {}
@@ -3594,7 +3594,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_soup_bin_tcp_packet = {}
@@ -3675,7 +3675,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_packet = {}
@@ -3729,7 +3729,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.server_packet.dissect = function(buff
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3749,7 +3749,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.logout_request.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3769,7 +3769,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.client_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3831,7 +3831,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.unsequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3886,7 +3886,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.login_request_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.client_payload = {}
@@ -3910,7 +3910,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.client_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.client_packet_header = {}
@@ -3956,7 +3956,7 @@ nasdaq_iseoptions_depthcombofeed_itch_v1_0.client_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.client_soup_bin_tcp_packet = {}
@@ -4037,7 +4037,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_iseoptions_depthcombofeed_itch_v1_0.client_packet = {}

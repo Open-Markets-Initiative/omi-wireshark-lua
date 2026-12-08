@@ -226,7 +226,7 @@ end
 -- Lseg Lse Analytics Gtp 26.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Daily Turnover Adt: Not Applicable to LSE.
 
 lseg_lse_analytics_gtp_v26_2.average_daily_turnover_adt = {}
@@ -257,7 +257,7 @@ lseg_lse_analytics_gtp_v26_2.average_daily_turnover_adt.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ask Spread: Most Recent Bid/Ask spread at the time of publication of the message. If the
 -- value is set to zero, this means, either: 1) No sell/buy liquidity 2) Order book is locked or
 -- crossed 3) No orders on order book.
@@ -290,7 +290,7 @@ lseg_lse_analytics_gtp_v26_2.bid_ask_spread.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Limit Order Cancellations: Number of buy limit orders cancelled by clients within the
 -- calculation window.
 
@@ -319,7 +319,7 @@ lseg_lse_analytics_gtp_v26_2.buy_limit_order_cancellations.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Market Order Cancellations: Number of buy market orders cancelled by clients within the
 -- calculation window.
 
@@ -348,7 +348,7 @@ lseg_lse_analytics_gtp_v26_2.buy_market_order_cancellations.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Cancellations: Number of buy orders cancelled by clients within the calculation window.
 
 lseg_lse_analytics_gtp_v26_2.buy_order_cancellations = {}
@@ -376,7 +376,7 @@ lseg_lse_analytics_gtp_v26_2.buy_order_cancellations.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Count: Number of buy orders received within the calculation window.
 
 lseg_lse_analytics_gtp_v26_2.buy_order_count = {}
@@ -404,7 +404,7 @@ lseg_lse_analytics_gtp_v26_2.buy_order_count.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Size: Cumulative quantity of all buy orders received within the calculation window.
 
 lseg_lse_analytics_gtp_v26_2.buy_order_size = {}
@@ -438,7 +438,7 @@ lseg_lse_analytics_gtp_v26_2.buy_order_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency Code as per ISO 4217.
 
 lseg_lse_analytics_gtp_v26_2.currency = {}
@@ -473,7 +473,7 @@ lseg_lse_analytics_gtp_v26_2.currency.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse_analytics_gtp_v26_2.dynamic_circuit_breaker_tolerances = {}
@@ -504,7 +504,7 @@ lseg_lse_analytics_gtp_v26_2.dynamic_circuit_breaker_tolerances.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Time: Time the calculation of the statistics on this message ended.
 
 lseg_lse_analytics_gtp_v26_2.end_time = {}
@@ -532,7 +532,7 @@ lseg_lse_analytics_gtp_v26_2.end_time.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Start or end of day event code.
 
 lseg_lse_analytics_gtp_v26_2.event_code = {}
@@ -582,7 +582,7 @@ lseg_lse_analytics_gtp_v26_2.event_code.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for future use.
 
 lseg_lse_analytics_gtp_v26_2.fourth_reserved_8 = {}
@@ -610,7 +610,7 @@ lseg_lse_analytics_gtp_v26_2.fourth_reserved_8.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier.
 
 lseg_lse_analytics_gtp_v26_2.instrument = {}
@@ -638,7 +638,7 @@ lseg_lse_analytics_gtp_v26_2.instrument.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of an instrument.
 
 lseg_lse_analytics_gtp_v26_2.isin = {}
@@ -673,7 +673,7 @@ lseg_lse_analytics_gtp_v26_2.isin.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_lse_analytics_gtp_v26_2.length = {}
@@ -701,7 +701,7 @@ lseg_lse_analytics_gtp_v26_2.length.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_lse_analytics_gtp_v26_2.market_data_group = {}
@@ -729,7 +729,7 @@ lseg_lse_analytics_gtp_v26_2.market_data_group.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_lse_analytics_gtp_v26_2.message_count = {}
@@ -757,7 +757,7 @@ lseg_lse_analytics_gtp_v26_2.message_count.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_lse_analytics_gtp_v26_2.message_length = {}
@@ -785,7 +785,7 @@ lseg_lse_analytics_gtp_v26_2.message_length.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_lse_analytics_gtp_v26_2.message_type = {}
@@ -826,7 +826,7 @@ lseg_lse_analytics_gtp_v26_2.message_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. The field will contain only spaces if Session Change
 -- Reason is '0' or the Session Change Reason is not present. New End Time will be in terms of the
 -- local time on the server (i.e., not UTC).
@@ -867,7 +867,7 @@ lseg_lse_analytics_gtp_v26_2.new_end_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book the status applies to.
 
 lseg_lse_analytics_gtp_v26_2.order_book_type = {}
@@ -902,7 +902,7 @@ lseg_lse_analytics_gtp_v26_2.order_book_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Trading System's partition in which the instrument is traded.
 
 lseg_lse_analytics_gtp_v26_2.partition_id = {}
@@ -945,7 +945,7 @@ lseg_lse_analytics_gtp_v26_2.partition_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_lse_analytics_gtp_v26_2.reserved_1 = {}
@@ -973,7 +973,7 @@ lseg_lse_analytics_gtp_v26_2.reserved_1.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 11: Reserved for future use.
 
 lseg_lse_analytics_gtp_v26_2.reserved_11 = {}
@@ -1001,7 +1001,7 @@ lseg_lse_analytics_gtp_v26_2.reserved_11.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_lse_analytics_gtp_v26_2.reserved_12 = {}
@@ -1029,7 +1029,7 @@ lseg_lse_analytics_gtp_v26_2.reserved_12.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_lse_analytics_gtp_v26_2.reserved_4 = {}
@@ -1057,7 +1057,7 @@ lseg_lse_analytics_gtp_v26_2.reserved_4.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_lse_analytics_gtp_v26_2.reserved_8 = {}
@@ -1085,7 +1085,7 @@ lseg_lse_analytics_gtp_v26_2.reserved_8.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_lse_analytics_gtp_v26_2.second_reserved_8 = {}
@@ -1113,7 +1113,7 @@ lseg_lse_analytics_gtp_v26_2.second_reserved_8.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_lse_analytics_gtp_v26_2.segment = {}
@@ -1148,7 +1148,7 @@ lseg_lse_analytics_gtp_v26_2.segment.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Limit Order Cancellations: Number of sell limit orders cancelled by clients within the
 -- calculation window.
 
@@ -1177,7 +1177,7 @@ lseg_lse_analytics_gtp_v26_2.sell_limit_order_cancellations.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Market Order Cancellations: Number of sell market orders cancelled by clients within the
 -- calculation window.
 
@@ -1206,7 +1206,7 @@ lseg_lse_analytics_gtp_v26_2.sell_market_order_cancellations.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Cancellations: Number of sell orders cancelled by clients within the calculation
 -- window.
 
@@ -1235,7 +1235,7 @@ lseg_lse_analytics_gtp_v26_2.sell_order_cancellations.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Count: Number of sell orders received within the calculation window.
 
 lseg_lse_analytics_gtp_v26_2.sell_order_count = {}
@@ -1263,7 +1263,7 @@ lseg_lse_analytics_gtp_v26_2.sell_order_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Size: Cumulative quantity of all sell orders received within the calculation window.
 
 lseg_lse_analytics_gtp_v26_2.sell_order_size = {}
@@ -1297,7 +1297,7 @@ lseg_lse_analytics_gtp_v26_2.sell_order_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_lse_analytics_gtp_v26_2.sequence_number = {}
@@ -1325,7 +1325,7 @@ lseg_lse_analytics_gtp_v26_2.sequence_number.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason the trading session changed.
 
 lseg_lse_analytics_gtp_v26_2.session_change_reason = {}
@@ -1363,7 +1363,7 @@ lseg_lse_analytics_gtp_v26_2.session_change_reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Venue from which market data is received for the instrument.
 
 lseg_lse_analytics_gtp_v26_2.source_venue = {}
@@ -1395,7 +1395,7 @@ lseg_lse_analytics_gtp_v26_2.source_venue.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time: Time the calculation of the statistics on this message began.
 
 lseg_lse_analytics_gtp_v26_2.start_time = {}
@@ -1423,7 +1423,7 @@ lseg_lse_analytics_gtp_v26_2.start_time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse_analytics_gtp_v26_2.static_circuit_breaker_tolerances = {}
@@ -1454,7 +1454,7 @@ lseg_lse_analytics_gtp_v26_2.static_circuit_breaker_tolerances.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_lse_analytics_gtp_v26_2.third_reserved_8 = {}
@@ -1482,7 +1482,7 @@ lseg_lse_analytics_gtp_v26_2.third_reserved_8.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: The tick structure applicable for the instrument.
 
 lseg_lse_analytics_gtp_v26_2.tick_id = {}
@@ -1517,7 +1517,7 @@ lseg_lse_analytics_gtp_v26_2.tick_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_lse_analytics_gtp_v26_2.timestamp = {}
@@ -1545,7 +1545,7 @@ lseg_lse_analytics_gtp_v26_2.timestamp.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current trading status of the instrument.
 
 lseg_lse_analytics_gtp_v26_2.trading_status = {}
@@ -1655,7 +1655,7 @@ lseg_lse_analytics_gtp_v26_2.trading_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_lse_analytics_gtp_v26_2.venue_instrument_id = {}
@@ -1690,7 +1690,7 @@ lseg_lse_analytics_gtp_v26_2.venue_instrument_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap Buy: Volume Weighted Average Price for trades triggered by an aggressing buy order.
 -- Calculated within the calculation window for trades executed in continuous trading.
 
@@ -1722,7 +1722,7 @@ lseg_lse_analytics_gtp_v26_2.vwap_buy.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap Sell: Volume Weighted Average Price for trades triggered by an aggressing sell order.
 -- Calculated within the calculation window for trades executed in continuous trading.
 
@@ -1759,7 +1759,7 @@ end
 -- Dissect Lseg Lse Analytics Gtp 26.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Analytics Message: Analytics Message is used to disseminate additional statistics including order
 -- book activity statistics.
 
@@ -1870,7 +1870,7 @@ lseg_lse_analytics_gtp_v26_2.analytics_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate scheduled and unscheduled session changes. When
 -- sent in the recovery channel, used to indicate the current trading status of an instrument.
 
@@ -1937,7 +1937,7 @@ lseg_lse_analytics_gtp_v26_2.instrument_status_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order-book types that are allowed for the instrument
 
 lseg_lse_analytics_gtp_v26_2.allowed_book_types = {}
@@ -2009,7 +2009,7 @@ lseg_lse_analytics_gtp_v26_2.allowed_book_types.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Used to disseminate a common and limited set of data for all
 -- configured instrument types, except strategy instruments, on the real-time channels.
 
@@ -2164,7 +2164,7 @@ lseg_lse_analytics_gtp_v26_2.instrument_directory_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_lse_analytics_gtp_v26_2.system_event_message = {}
@@ -2214,7 +2214,7 @@ lseg_lse_analytics_gtp_v26_2.system_event_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_lse_analytics_gtp_v26_2.payload = {}
@@ -2241,7 +2241,7 @@ lseg_lse_analytics_gtp_v26_2.payload.dissect = function(buffer, offset, packet, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Udp Message Header
 
 lseg_lse_analytics_gtp_v26_2.message_header = {}
@@ -2287,7 +2287,7 @@ lseg_lse_analytics_gtp_v26_2.message_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 lseg_lse_analytics_gtp_v26_2.message = {}
@@ -2359,7 +2359,7 @@ lseg_lse_analytics_gtp_v26_2.message.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header
 
 lseg_lse_analytics_gtp_v26_2.unit_header = {}
@@ -2416,7 +2416,7 @@ lseg_lse_analytics_gtp_v26_2.unit_header.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Udp Packet
 
 lseg_lse_analytics_gtp_v26_2.packet = {}

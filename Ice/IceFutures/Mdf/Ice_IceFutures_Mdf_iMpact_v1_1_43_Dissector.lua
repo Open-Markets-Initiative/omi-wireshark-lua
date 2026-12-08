@@ -413,7 +413,7 @@ local tree = {
 -- Ice IceFutures Mdf iMpact 1.1.43 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agg Bid Qty: Aggregate bid quantity
 
 ice_icefutures_mdf_impact_v1_1_43.agg_bid_qty = {}
@@ -441,7 +441,7 @@ ice_icefutures_mdf_impact_v1_1_43.agg_bid_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agg Offer Qty: Aggregate offer quantity
 
 ice_icefutures_mdf_impact_v1_1_43.agg_offer_qty = {}
@@ -469,7 +469,7 @@ ice_icefutures_mdf_impact_v1_1_43.agg_offer_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side
 
 ice_icefutures_mdf_impact_v1_1_43.aggressor_side = {}
@@ -517,7 +517,7 @@ ice_icefutures_mdf_impact_v1_1_43.aggressor_side.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allow Options: Indicate if the market supports option markets, ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.allow_options = {}
@@ -562,7 +562,7 @@ ice_icefutures_mdf_impact_v1_1_43.allow_options.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allows Implied: ‘Y’ indicates this is a spread market, and, implied is allowed in this market
 
 ice_icefutures_mdf_impact_v1_1_43.allows_implied = {}
@@ -607,7 +607,7 @@ ice_icefutures_mdf_impact_v1_1_43.allows_implied.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alt High Price: High Eris Futures Price
 
 ice_icefutures_mdf_impact_v1_1_43.alt_high_price = {}
@@ -635,7 +635,7 @@ ice_icefutures_mdf_impact_v1_1_43.alt_high_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alt Last Trade Price: Last Trade Eris Futures Price
 
 ice_icefutures_mdf_impact_v1_1_43.alt_last_trade_price = {}
@@ -663,7 +663,7 @@ ice_icefutures_mdf_impact_v1_1_43.alt_last_trade_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alt Low Price: Low Eris Futures Price
 
 ice_icefutures_mdf_impact_v1_1_43.alt_low_price = {}
@@ -691,7 +691,7 @@ ice_icefutures_mdf_impact_v1_1_43.alt_low_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alt Price: Eris Futures Price
 
 ice_icefutures_mdf_impact_v1_1_43.alt_price = {}
@@ -719,7 +719,7 @@ ice_icefutures_mdf_impact_v1_1_43.alt_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alt Vwap: Volume-weighted Average Eris Futures Price
 
 ice_icefutures_mdf_impact_v1_1_43.alt_vwap = {}
@@ -747,7 +747,7 @@ ice_icefutures_mdf_impact_v1_1_43.alt_vwap.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aon: Order is All-Or-None
 
 ice_icefutures_mdf_impact_v1_1_43.aon = {}
@@ -785,7 +785,7 @@ ice_icefutures_mdf_impact_v1_1_43.aon.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Date: Date format
 
 ice_icefutures_mdf_impact_v1_1_43.auction_date = {}
@@ -813,7 +813,7 @@ ice_icefutures_mdf_impact_v1_1_43.auction_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Time: Date time the Auction will end
 
 ice_icefutures_mdf_impact_v1_1_43.auction_end_time = {}
@@ -841,7 +841,7 @@ ice_icefutures_mdf_impact_v1_1_43.auction_end_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Day
 
 ice_icefutures_mdf_impact_v1_1_43.begin_day = {}
@@ -869,7 +869,7 @@ ice_icefutures_mdf_impact_v1_1_43.begin_day.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Month: Month range 1-12
 
 ice_icefutures_mdf_impact_v1_1_43.begin_month = {}
@@ -897,7 +897,7 @@ ice_icefutures_mdf_impact_v1_1_43.begin_month.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Year: 4 digit year
 
 ice_icefutures_mdf_impact_v1_1_43.begin_year = {}
@@ -925,7 +925,7 @@ ice_icefutures_mdf_impact_v1_1_43.begin_year.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Volume
 
 ice_icefutures_mdf_impact_v1_1_43.block_volume = {}
@@ -953,7 +953,7 @@ ice_icefutures_mdf_impact_v1_1_43.block_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cleared Alias: Clearing limit admin related
 
 ice_icefutures_mdf_impact_v1_1_43.cleared_alias = {}
@@ -994,7 +994,7 @@ ice_icefutures_mdf_impact_v1_1_43.cleared_alias.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Price: DealPriceDenominator for the market should be applied to get the real price.
 
 ice_icefutures_mdf_impact_v1_1_43.close_price = {}
@@ -1022,7 +1022,7 @@ ice_icefutures_mdf_impact_v1_1_43.close_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Symbol
 
 ice_icefutures_mdf_impact_v1_1_43.contract_symbol = {}
@@ -1063,7 +1063,7 @@ ice_icefutures_mdf_impact_v1_1_43.contract_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Symbol Extra: Extra contract symbol. Some contract symbols might contain more than 35
 -- characters. Clients should append this field to ContractSymbol (Offset 11) to get the complete
 -- contract symbol.
@@ -1106,7 +1106,7 @@ ice_icefutures_mdf_impact_v1_1_43.contract_symbol_extra.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Order Supported: Indicates if Cross Order is supported in the market. ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.cross_order_supported = {}
@@ -1151,7 +1151,7 @@ ice_icefutures_mdf_impact_v1_1_43.cross_order_supported.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: The currency that the market is traded on.
 
 ice_icefutures_mdf_impact_v1_1_43.currency = {}
@@ -1192,7 +1192,7 @@ ice_icefutures_mdf_impact_v1_1_43.currency.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Price Denominator: Denominator for the deal price fields in the market. For most markets,
 -- this is the same as OrderPriceDenominator. However, it could be different for some crack or
 -- spread markets.
@@ -1232,7 +1232,7 @@ ice_icefutures_mdf_impact_v1_1_43.deal_price_denominator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Begin Date Time
 
 ice_icefutures_mdf_impact_v1_1_43.delivery_begin_date_time = {}
@@ -1260,7 +1260,7 @@ ice_icefutures_mdf_impact_v1_1_43.delivery_begin_date_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery End Date Time
 
 ice_icefutures_mdf_impact_v1_1_43.delivery_end_date_time = {}
@@ -1288,7 +1288,7 @@ ice_icefutures_mdf_impact_v1_1_43.delivery_end_date_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta: Apply 2 as the denominator to get the real value. For example, delta of 3.00 will be sent
 -- as 300.
 
@@ -1323,7 +1323,7 @@ ice_icefutures_mdf_impact_v1_1_43.delta.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: The auction runs twice daily at 10:30am and 3:00pm London time. The values
 -- disseminated via this field are: ‘GOLD_1030’, ‘GOLD_1500’
 
@@ -1365,7 +1365,7 @@ ice_icefutures_mdf_impact_v1_1_43.description.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efp Volume
 
 ice_icefutures_mdf_impact_v1_1_43.efp_volume = {}
@@ -1393,7 +1393,7 @@ ice_icefutures_mdf_impact_v1_1_43.efp_volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efs Volume
 
 ice_icefutures_mdf_impact_v1_1_43.efs_volume = {}
@@ -1421,7 +1421,7 @@ ice_icefutures_mdf_impact_v1_1_43.efs_volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Day
 
 ice_icefutures_mdf_impact_v1_1_43.end_day = {}
@@ -1449,7 +1449,7 @@ ice_icefutures_mdf_impact_v1_1_43.end_day.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Month: Month range 1-12
 
 ice_icefutures_mdf_impact_v1_1_43.end_month = {}
@@ -1477,7 +1477,7 @@ ice_icefutures_mdf_impact_v1_1_43.end_month.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Year: 4 digit year
 
 ice_icefutures_mdf_impact_v1_1_43.end_year = {}
@@ -1505,7 +1505,7 @@ ice_icefutures_mdf_impact_v1_1_43.end_year.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eur Price: Obsolete. The price will be published via the Fixing Indicative Price Message.
 
 ice_icefutures_mdf_impact_v1_1_43.eur_price = {}
@@ -1533,7 +1533,7 @@ ice_icefutures_mdf_impact_v1_1_43.eur_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Event code: ‘0’ – Normal trade, ‘1’ – Cancelled trade, ‘2’ – Adjusted trade
 
 ice_icefutures_mdf_impact_v1_1_43.event_code = {}
@@ -1581,7 +1581,7 @@ ice_icefutures_mdf_impact_v1_1_43.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type: ‘A’ – Implication Disabled for the Market
 
 ice_icefutures_mdf_impact_v1_1_43.event_type = {}
@@ -1623,7 +1623,7 @@ ice_icefutures_mdf_impact_v1_1_43.event_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Silo: Exchange silo code for the market.
 
 ice_icefutures_mdf_impact_v1_1_43.exchange_silo = {}
@@ -1671,7 +1671,7 @@ ice_icefutures_mdf_impact_v1_1_43.exchange_silo.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extra Data: Message bytes past the fields this version decodes
 
 ice_icefutures_mdf_impact_v1_1_43.extra_data = {}
@@ -1692,7 +1692,7 @@ ice_icefutures_mdf_impact_v1_1_43.extra_data.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extra Flags: For Future use
 
 ice_icefutures_mdf_impact_v1_1_43.extra_flags = {}
@@ -1720,7 +1720,7 @@ ice_icefutures_mdf_impact_v1_1_43.extra_flags.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixing Status: C - Closed, P - Preopen, L - Lockdown
 
 ice_icefutures_mdf_impact_v1_1_43.fixing_status = {}
@@ -1768,7 +1768,7 @@ ice_icefutures_mdf_impact_v1_1_43.fixing_status.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Allowed: Indicates if flexible strikes can be created for the option market. ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.flex_allowed = {}
@@ -1813,7 +1813,7 @@ ice_icefutures_mdf_impact_v1_1_43.flex_allowed.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fragment Bytes: The serialized bytes of the fragmented message
 
 ice_icefutures_mdf_impact_v1_1_43.fragment_bytes = {}
@@ -1834,7 +1834,7 @@ ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fragment Length: The number of bytes in this fragment
 
 ice_icefutures_mdf_impact_v1_1_43.fragment_length = {}
@@ -1862,7 +1862,7 @@ ice_icefutures_mdf_impact_v1_1_43.fragment_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fragment Offset: The index of the byte where this fragment starts within the total length of the
 -- fragmented message.
 
@@ -1891,7 +1891,7 @@ ice_icefutures_mdf_impact_v1_1_43.fragment_offset.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Contract Symbol
 
 ice_icefutures_mdf_impact_v1_1_43.futures_contract_symbol = {}
@@ -1932,7 +1932,7 @@ ice_icefutures_mdf_impact_v1_1_43.futures_contract_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gbp Price: Obsolete. The price will be published via the Fixing Indicative Price Message.
 
 ice_icefutures_mdf_impact_v1_1_43.gbp_price = {}
@@ -1960,7 +1960,7 @@ ice_icefutures_mdf_impact_v1_1_43.gbp_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gt Allowed: Indicates if GTC is allowed in the market. ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.gt_allowed = {}
@@ -2005,7 +2005,7 @@ ice_icefutures_mdf_impact_v1_1_43.gt_allowed.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Guaranteed Cross Supported: Indicates if Guarantee Cross is supported in the market. ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.guaranteed_cross_supported = {}
@@ -2050,7 +2050,7 @@ ice_icefutures_mdf_impact_v1_1_43.guaranteed_cross_supported.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Has Pre Open Volume: Indicates message contains PreOpenVolume. ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.has_pre_open_volume = {}
@@ -2088,7 +2088,7 @@ ice_icefutures_mdf_impact_v1_1_43.has_pre_open_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Has Previous Day Settlement Price: Indicate if the PreviousSettlementDayPrice is populated, ‘Y’
 -- or ‘N’.
 
@@ -2134,7 +2134,7 @@ ice_icefutures_mdf_impact_v1_1_43.has_previous_day_settlement_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Body Length: Message length, including this field, for a hedge
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_body_length = {}
@@ -2162,7 +2162,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_body_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Delta
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_delta = {}
@@ -2190,7 +2190,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_delta.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Delta Obsolete
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_delta_obsolete = {}
@@ -2218,7 +2218,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_delta_obsolete.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Market Id: Market ID for the corresponding hedge market.
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_market_id = {}
@@ -2246,7 +2246,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_market_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Only: Indicate if the contract is for hedge only. ‘Y’ or ‘N’.
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_only = {}
@@ -2291,7 +2291,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_only.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Price
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_price = {}
@@ -2319,7 +2319,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Price Denominator
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_price_denominator = {}
@@ -2357,7 +2357,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_price_denominator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Security Type: Futures
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_security_type = {}
@@ -2395,7 +2395,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_security_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Side: Number of futures contracts per increment quantity.
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_side = {}
@@ -2443,7 +2443,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Strategy Code
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_strategy_code = {}
@@ -2471,7 +2471,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_strategy_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High: DealPriceDenominator for the market should be applied to get the real price.
 
 ice_icefutures_mdf_impact_v1_1_43.high = {}
@@ -2499,7 +2499,7 @@ ice_icefutures_mdf_impact_v1_1_43.high.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hub Alias: Alias of the hub for the contract/market
 
 ice_icefutures_mdf_impact_v1_1_43.hub_alias = {}
@@ -2540,7 +2540,7 @@ ice_icefutures_mdf_impact_v1_1_43.hub_alias.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hub Id: ID of the hub for the contract/market
 
 ice_icefutures_mdf_impact_v1_1_43.hub_id = {}
@@ -2568,7 +2568,7 @@ ice_icefutures_mdf_impact_v1_1_43.hub_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iba Currency: Currency Code
 
 ice_icefutures_mdf_impact_v1_1_43.iba_currency = {}
@@ -2609,7 +2609,7 @@ ice_icefutures_mdf_impact_v1_1_43.iba_currency.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Order Count: Number of implied orders at the price level
 
 ice_icefutures_mdf_impact_v1_1_43.implied_order_count = {}
@@ -2637,7 +2637,7 @@ ice_icefutures_mdf_impact_v1_1_43.implied_order_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Quantity: Quantity that were implied
 
 ice_icefutures_mdf_impact_v1_1_43.implied_quantity = {}
@@ -2665,7 +2665,7 @@ ice_icefutures_mdf_impact_v1_1_43.implied_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Increment Premium Price: Price increment for the option market.
 
 ice_icefutures_mdf_impact_v1_1_43.increment_premium_price = {}
@@ -2693,7 +2693,7 @@ ice_icefutures_mdf_impact_v1_1_43.increment_premium_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Increment Price: Minimum increment premium price for this market. OrderPriceDenominator should be
 -- applied to this field.
 
@@ -2722,7 +2722,7 @@ ice_icefutures_mdf_impact_v1_1_43.increment_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Increment Qty: Minimum increment quantity for this market
 
 ice_icefutures_mdf_impact_v1_1_43.increment_qty = {}
@@ -2750,7 +2750,7 @@ ice_icefutures_mdf_impact_v1_1_43.increment_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Price Denominator: This field should be applied to the Price field to get the number of
 -- decimals for the Marker/Index.
 
@@ -2789,7 +2789,7 @@ ice_icefutures_mdf_impact_v1_1_43.index_price_denominator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investigation Status: ‘1’ – Under Investigation, ‘2’ – Investigation Completed
 
 ice_icefutures_mdf_impact_v1_1_43.investigation_status = {}
@@ -2834,7 +2834,7 @@ ice_icefutures_mdf_impact_v1_1_43.investigation_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipl Down: IPL lower bound. OrderPriceDenominator for the market should be applied to get the real
 -- price limit. >N/A when IPLHoldNotifyType = ‘E’
 
@@ -2863,7 +2863,7 @@ ice_icefutures_mdf_impact_v1_1_43.ipl_down.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipl Hold Duration: Hold duration, in milliseconds. N/A when IPLHoldNotifyType = ‘E’
 
 ice_icefutures_mdf_impact_v1_1_43.ipl_hold_duration = {}
@@ -2891,7 +2891,7 @@ ice_icefutures_mdf_impact_v1_1_43.ipl_hold_duration.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipl Hold Type: IPL Hold Type: ‘S’ – IPL Hold Start, ‘E’ – IPL Hold End
 
 ice_icefutures_mdf_impact_v1_1_43.ipl_hold_type = {}
@@ -2936,7 +2936,7 @@ ice_icefutures_mdf_impact_v1_1_43.ipl_hold_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipl Up: IPL upper bound. OrderPriceDenominator for the market should be applied to get the real
 -- price limit. N/A when IPLHoldNotifyType = ‘E’
 
@@ -2965,7 +2965,7 @@ ice_icefutures_mdf_impact_v1_1_43.ipl_up.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Adjusted Trade: Indicate if the trade is an adjusted trade, ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.is_adjusted_trade = {}
@@ -3003,7 +3003,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_adjusted_trade.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Balanced: ‘Y’/’N’
 
 ice_icefutures_mdf_impact_v1_1_43.is_balanced = {}
@@ -3048,7 +3048,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_balanced.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Block Only: Indicates if Market is only tradable via ICE Block Trade. This also means the
 -- screen trading is not allowed for the market. ‘Y’ or ‘N’
 
@@ -3094,7 +3094,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_block_only.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Final: ‘Y’/’N’
 
 ice_icefutures_mdf_impact_v1_1_43.is_final = {}
@@ -3139,7 +3139,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_final.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Implied: Indicate if this is an implied order or not
 
 ice_icefutures_mdf_impact_v1_1_43.is_implied = {}
@@ -3184,7 +3184,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_implied.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Implied Spread At Market Open: Indicate if the trade happens at market open due to spread
 -- implied. When set to ‘Y’, such deal should not be included in market stats.
 
@@ -3223,7 +3223,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_implied_spread_at_market_open.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Official: Flag to indicate this is official settlement price or not
 
 ice_icefutures_mdf_impact_v1_1_43.is_official = {}
@@ -3268,7 +3268,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_official.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Rfq: Indicate whether it is just an RFQ or not. Client should filter the order if it doesn’t
 -- care about RFQ.
 
@@ -3314,7 +3314,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_rfq.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Settle Price Official: Indicate if the SettlementPrice is official, ‘Y’ or ‘N’.
 
 ice_icefutures_mdf_impact_v1_1_43.is_settle_price_official = {}
@@ -3359,7 +3359,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_settle_price_official.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is System Priced Leg: Indicate if it is a system priced leg, ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.is_system_priced_leg = {}
@@ -3404,7 +3404,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_system_priced_leg.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Tradable: Indicate if the contract is tradable. ‘Y’ or ‘N’.
 
 ice_icefutures_mdf_impact_v1_1_43.is_tradable = {}
@@ -3449,7 +3449,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_tradable.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Transaction End: This field will always be set to ‘ ‘ for Start of a message bundle.
 
 ice_icefutures_mdf_impact_v1_1_43.is_transaction_end = {}
@@ -3494,7 +3494,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_transaction_end.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Up: ‘Y’ – IPL Upper bound violation (Bidding too high), ‘N’ – IPL Lower bound violation
 -- (Asking too low), N/A when IPLHoldType = ‘E’
 
@@ -3540,7 +3540,7 @@ ice_icefutures_mdf_impact_v1_1_43.is_up.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: The ISIN of the security this market is associated with. This is currently only populated
 -- for Liffe Equity markets.
 
@@ -3582,7 +3582,7 @@ ice_icefutures_mdf_impact_v1_1_43.isin.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Message Sequence Id: This should be used for synchronization with live update messages.
 -- Please see the main tech spec for details on how it can be done.
 
@@ -3611,7 +3611,7 @@ ice_icefutures_mdf_impact_v1_1_43.last_message_sequence_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Date Time: time of last trade
 
 ice_icefutures_mdf_impact_v1_1_43.last_trade_date_time = {}
@@ -3639,7 +3639,7 @@ ice_icefutures_mdf_impact_v1_1_43.last_trade_date_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price: DealPriceDenominator for the market should be applied to get the real price.
 
 ice_icefutures_mdf_impact_v1_1_43.last_trade_price = {}
@@ -3667,7 +3667,7 @@ ice_icefutures_mdf_impact_v1_1_43.last_trade_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Quantity
 
 ice_icefutures_mdf_impact_v1_1_43.last_trade_quantity = {}
@@ -3695,7 +3695,7 @@ ice_icefutures_mdf_impact_v1_1_43.last_trade_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Body Length: Message length, including this field, for a leg
 
 ice_icefutures_mdf_impact_v1_1_43.leg_body_length = {}
@@ -3723,7 +3723,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_body_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Deal Suppressed: Indicates whether leg deals are suppressed. ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.leg_deal_suppressed = {}
@@ -3768,7 +3768,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_deal_suppressed.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Market Id: Market Id of the futures leg
 
 ice_icefutures_mdf_impact_v1_1_43.leg_market_id = {}
@@ -3796,7 +3796,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_market_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Obsolete: Number of futures contracts per increment quantity.
 
 ice_icefutures_mdf_impact_v1_1_43.leg_ratio_obsolete = {}
@@ -3824,7 +3824,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_ratio_obsolete.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Price Denominator
 
 ice_icefutures_mdf_impact_v1_1_43.leg_ratio_price_denominator = {}
@@ -3852,7 +3852,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_ratio_price_denominator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Price Numerator
 
 ice_icefutures_mdf_impact_v1_1_43.leg_ratio_price_numerator = {}
@@ -3880,7 +3880,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_ratio_price_numerator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty Denominator
 
 ice_icefutures_mdf_impact_v1_1_43.leg_ratio_qty_denominator = {}
@@ -3908,7 +3908,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_ratio_qty_denominator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty Numerator
 
 ice_icefutures_mdf_impact_v1_1_43.leg_ratio_qty_numerator = {}
@@ -3936,7 +3936,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_ratio_qty_numerator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Number of futures contracts per increment quantity.
 
 ice_icefutures_mdf_impact_v1_1_43.leg_side = {}
@@ -3984,7 +3984,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Strategy Code
 
 ice_icefutures_mdf_impact_v1_1_43.leg_strategy_code = {}
@@ -4012,7 +4012,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_strategy_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Underlying Market Id: Futures market id of the underlying futures market
 
 ice_icefutures_mdf_impact_v1_1_43.leg_underlying_market_id = {}
@@ -4040,7 +4040,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_underlying_market_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of message
 
 ice_icefutures_mdf_impact_v1_1_43.length = {}
@@ -4068,7 +4068,7 @@ ice_icefutures_mdf_impact_v1_1_43.length.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: The lot size is minimum size of contracts in lots. It is multiplier to determine the
 -- total lots.
 
@@ -4097,7 +4097,7 @@ ice_icefutures_mdf_impact_v1_1_43.lot_size.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low: DealPriceDenominator for the market should be applied to get the real price.
 
 ice_icefutures_mdf_impact_v1_1_43.low = {}
@@ -4125,7 +4125,7 @@ ice_icefutures_mdf_impact_v1_1_43.low.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Desc: Description of the market
 
 ice_icefutures_mdf_impact_v1_1_43.market_desc = {}
@@ -4166,7 +4166,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_desc.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id
 
 ice_icefutures_mdf_impact_v1_1_43.market_id = {}
@@ -4194,7 +4194,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Type
 
 ice_icefutures_mdf_impact_v1_1_43.market_type = {}
@@ -4222,7 +4222,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Type Id: Number of cycles for a contract.
 
 ice_icefutures_mdf_impact_v1_1_43.market_type_id = {}
@@ -4393,7 +4393,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_type_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Day
 
 ice_icefutures_mdf_impact_v1_1_43.maturity_day = {}
@@ -4421,7 +4421,7 @@ ice_icefutures_mdf_impact_v1_1_43.maturity_day.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month: Month range 1-12
 
 ice_icefutures_mdf_impact_v1_1_43.maturity_month = {}
@@ -4449,7 +4449,7 @@ ice_icefutures_mdf_impact_v1_1_43.maturity_month.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Year: 4 digit year
 
 ice_icefutures_mdf_impact_v1_1_43.maturity_year = {}
@@ -4477,7 +4477,7 @@ ice_icefutures_mdf_impact_v1_1_43.maturity_year.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Options Price: Maximum premium price for the option.
 
 ice_icefutures_mdf_impact_v1_1_43.max_options_price = {}
@@ -4505,7 +4505,7 @@ ice_icefutures_mdf_impact_v1_1_43.max_options_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price: Maximum Price, OrderPriceDenominator should be applied to this field
 
 ice_icefutures_mdf_impact_v1_1_43.max_price = {}
@@ -4533,7 +4533,7 @@ ice_icefutures_mdf_impact_v1_1_43.max_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Date Time: Date time the trade was investigated
 
 ice_icefutures_mdf_impact_v1_1_43.message_date_time = {}
@@ -4561,7 +4561,7 @@ ice_icefutures_mdf_impact_v1_1_43.message_date_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Timestamp: Date time of the RFQ
 
 ice_icefutures_mdf_impact_v1_1_43.message_timestamp = {}
@@ -4589,7 +4589,7 @@ ice_icefutures_mdf_impact_v1_1_43.message_timestamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 ice_icefutures_mdf_impact_v1_1_43.message_type = {}
@@ -4659,7 +4659,7 @@ ice_icefutures_mdf_impact_v1_1_43.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic Code: Market Identifier Code for the market.
 
 ice_icefutures_mdf_impact_v1_1_43.mic_code = {}
@@ -4700,7 +4700,7 @@ ice_icefutures_mdf_impact_v1_1_43.mic_code.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Regulated Market: Indicates MIFID-II market. ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.mifid_regulated_market = {}
@@ -4745,7 +4745,7 @@ ice_icefutures_mdf_impact_v1_1_43.mifid_regulated_market.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Options Price: Minimum premium price for the option.
 
 ice_icefutures_mdf_impact_v1_1_43.min_options_price = {}
@@ -4773,7 +4773,7 @@ ice_icefutures_mdf_impact_v1_1_43.min_options_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price: Minimum Price, OrderPriceDenominator should be applied to this field
 
 ice_icefutures_mdf_impact_v1_1_43.min_price = {}
@@ -4801,7 +4801,7 @@ ice_icefutures_mdf_impact_v1_1_43.min_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum quantity for this market
 
 ice_icefutures_mdf_impact_v1_1_43.min_qty = {}
@@ -4829,7 +4829,7 @@ ice_icefutures_mdf_impact_v1_1_43.min_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Timestamp: This field can be used to get the order modification time
 
 ice_icefutures_mdf_impact_v1_1_43.modification_timestamp = {}
@@ -4857,7 +4857,7 @@ ice_icefutures_mdf_impact_v1_1_43.modification_timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Date Time: Date time of the IPL Hold notification
 
 ice_icefutures_mdf_impact_v1_1_43.notification_date_time = {}
@@ -4885,7 +4885,7 @@ ice_icefutures_mdf_impact_v1_1_43.notification_date_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Decimals Options Price: Only used for OffExchangeIncrementOptionPrice.
 
 ice_icefutures_mdf_impact_v1_1_43.num_decimals_options_price = {}
@@ -4923,7 +4923,7 @@ ice_icefutures_mdf_impact_v1_1_43.num_decimals_options_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Decimals Price: Number of decimals to use for Prices
 
 ice_icefutures_mdf_impact_v1_1_43.num_decimals_price = {}
@@ -4951,7 +4951,7 @@ ice_icefutures_mdf_impact_v1_1_43.num_decimals_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Decimals Price In Gram: Number of decimals to use for PriceInGram
 
 ice_icefutures_mdf_impact_v1_1_43.num_decimals_price_in_gram = {}
@@ -4979,7 +4979,7 @@ ice_icefutures_mdf_impact_v1_1_43.num_decimals_price_in_gram.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Decimals Strike Price: Denominator for the strike price field.
 
 ice_icefutures_mdf_impact_v1_1_43.num_decimals_strike_price = {}
@@ -5017,7 +5017,7 @@ ice_icefutures_mdf_impact_v1_1_43.num_decimals_strike_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Book Entries: Number of book entries in the market. It is the number of order messages
 -- followed for full order depth snapshot channel. In case of price level snapshot, it is the number
 -- of price level messages that followed for the market.
@@ -5047,7 +5047,7 @@ ice_icefutures_mdf_impact_v1_1_43.num_of_book_entries.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Cycles: Numeric Number of cycles for a contract
 
 ice_icefutures_mdf_impact_v1_1_43.num_of_cycles = {}
@@ -5075,7 +5075,7 @@ ice_icefutures_mdf_impact_v1_1_43.num_of_cycles.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Extra Leg Definitions: Number of strategy leg definitions. The leg info
 
 ice_icefutures_mdf_impact_v1_1_43.number_of_extra_leg_definitions = {}
@@ -5103,7 +5103,7 @@ ice_icefutures_mdf_impact_v1_1_43.number_of_extra_leg_definitions.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Extra Strategy Leg Definitions: Number of strategy leg definitions. The leg info are in
 -- repeating group followed
 
@@ -5132,7 +5132,7 @@ ice_icefutures_mdf_impact_v1_1_43.number_of_extra_strategy_leg_definitions.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Hedge Definitions
 
 ice_icefutures_mdf_impact_v1_1_43.number_of_hedge_definitions = {}
@@ -5160,7 +5160,7 @@ ice_icefutures_mdf_impact_v1_1_43.number_of_hedge_definitions.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Leg Definitions: Number of strategy leg definitions. The leg info
 
 ice_icefutures_mdf_impact_v1_1_43.number_of_leg_definitions = {}
@@ -5188,7 +5188,7 @@ ice_icefutures_mdf_impact_v1_1_43.number_of_leg_definitions.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Msgs: Field indicates the number of messages contained in the block.
 
 ice_icefutures_mdf_impact_v1_1_43.number_of_msgs = {}
@@ -5216,7 +5216,7 @@ ice_icefutures_mdf_impact_v1_1_43.number_of_msgs.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Special Fields: Number of Fields present on this message
 
 ice_icefutures_mdf_impact_v1_1_43.number_of_special_fields = {}
@@ -5244,7 +5244,7 @@ ice_icefutures_mdf_impact_v1_1_43.number_of_special_fields.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Strategy Leg Definitions: Number of strategy leg definitions. The leg info are in
 -- repeating group followed
 
@@ -5273,7 +5273,7 @@ ice_icefutures_mdf_impact_v1_1_43.number_of_strategy_leg_definitions.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Exchange Increment Option Price: Off exchange options increment price.
 -- NumDecimalsOptionsPrice should be applied to this field
 
@@ -5302,7 +5302,7 @@ ice_icefutures_mdf_impact_v1_1_43.off_exchange_increment_option_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Exchange Increment Price: Off exchange increment price.
 
 ice_icefutures_mdf_impact_v1_1_43.off_exchange_increment_price = {}
@@ -5330,7 +5330,7 @@ ice_icefutures_mdf_impact_v1_1_43.off_exchange_increment_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Exchange Increment Qty: Off exchange increment qty. OffExchangeIncrementQtyDenominator should
 -- be applied to this field.
 
@@ -5359,7 +5359,7 @@ ice_icefutures_mdf_impact_v1_1_43.off_exchange_increment_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Exchange Increment Qty Denominator: Denominator for OffExchangeIncrementQty.
 
 ice_icefutures_mdf_impact_v1_1_43.off_exchange_increment_qty_denominator = {}
@@ -5397,7 +5397,7 @@ ice_icefutures_mdf_impact_v1_1_43.off_exchange_increment_qty_denominator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Market Trade Indicator: Legacy field that supports all single character trade types on ICE.
 -- The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier
 -- than 2015), ICE anticipates the introduction of 3 character trade types that will only be
@@ -5440,7 +5440,7 @@ ice_icefutures_mdf_impact_v1_1_43.off_market_trade_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Market Trade Type: Only for off market trade. The first character is ‘ ‘ when it is a regular
 -- trade. One or two null characters (‘\0’) will be appended to the end of this field when
 -- applicable.
@@ -5512,7 +5512,7 @@ ice_icefutures_mdf_impact_v1_1_43.off_market_trade_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Num Of Cycles: Number of cycles for a contract.
 
 ice_icefutures_mdf_impact_v1_1_43.old_num_of_cycles = {}
@@ -5540,7 +5540,7 @@ ice_icefutures_mdf_impact_v1_1_43.old_num_of_cycles.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Off Market Trade Type: Legacy field that supports all single character trade types on ICE.
 -- The new 3-character “OffMarketTradeType” field replaces this field. In the future (no earlier
 -- than 2015), ICE anticipates the introduction of 3 character trade types that will only be
@@ -5582,7 +5582,7 @@ ice_icefutures_mdf_impact_v1_1_43.old_off_market_trade_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Strip Id: Not used. Kept here for backward compatibility. Client should use the new 4-byte
 -- StripID field.
 
@@ -5611,7 +5611,7 @@ ice_icefutures_mdf_impact_v1_1_43.old_strip_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest
 
 ice_icefutures_mdf_impact_v1_1_43.open_interest = {}
@@ -5639,7 +5639,7 @@ ice_icefutures_mdf_impact_v1_1_43.open_interest.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Change
 
 ice_icefutures_mdf_impact_v1_1_43.open_interest_change = {}
@@ -5667,7 +5667,7 @@ ice_icefutures_mdf_impact_v1_1_43.open_interest_change.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Date: The date Open Interest is effective for
 
 ice_icefutures_mdf_impact_v1_1_43.open_interest_date = {}
@@ -5695,7 +5695,7 @@ ice_icefutures_mdf_impact_v1_1_43.open_interest_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: DealPriceDenominator for the market should be applied to get the real price.
 
 ice_icefutures_mdf_impact_v1_1_43.open_price = {}
@@ -5723,7 +5723,7 @@ ice_icefutures_mdf_impact_v1_1_43.open_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: DealPriceDenominator for the market should be applied to get the real price.
 
 ice_icefutures_mdf_impact_v1_1_43.opening_price = {}
@@ -5751,7 +5751,7 @@ ice_icefutures_mdf_impact_v1_1_43.opening_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: “C” – Call, “P” – Put
 
 ice_icefutures_mdf_impact_v1_1_43.option_type = {}
@@ -5796,7 +5796,7 @@ ice_icefutures_mdf_impact_v1_1_43.option_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Expiration Day: Day of the month
 
 ice_icefutures_mdf_impact_v1_1_43.options_expiration_day = {}
@@ -5824,7 +5824,7 @@ ice_icefutures_mdf_impact_v1_1_43.options_expiration_day.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Expiration Month: Month Range
 
 ice_icefutures_mdf_impact_v1_1_43.options_expiration_month = {}
@@ -5852,7 +5852,7 @@ ice_icefutures_mdf_impact_v1_1_43.options_expiration_month.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Expiration Type: Options expiration type: ‘M’ – Monthly ‘D’ – Daily
 
 ice_icefutures_mdf_impact_v1_1_43.options_expiration_type = {}
@@ -5897,7 +5897,7 @@ ice_icefutures_mdf_impact_v1_1_43.options_expiration_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Expiration Year: 4 digit year
 
 ice_icefutures_mdf_impact_v1_1_43.options_expiration_year = {}
@@ -5925,7 +5925,7 @@ ice_icefutures_mdf_impact_v1_1_43.options_expiration_year.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Style: OptionsStyle: ‘A’ – American, ‘E’ – European, ‘0’ – None, ‘3’ – Asian, ‘4’ – One
 -- Time
 
@@ -5980,7 +5980,7 @@ ice_icefutures_mdf_impact_v1_1_43.options_style.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of all orders at the price level
 
 ice_icefutures_mdf_impact_v1_1_43.order_count = {}
@@ -6008,7 +6008,7 @@ ice_icefutures_mdf_impact_v1_1_43.order_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Date Time
 
 ice_icefutures_mdf_impact_v1_1_43.order_entry_date_time = {}
@@ -6036,7 +6036,7 @@ ice_icefutures_mdf_impact_v1_1_43.order_entry_date_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique per market
 
 ice_icefutures_mdf_impact_v1_1_43.order_id = {}
@@ -6064,7 +6064,7 @@ ice_icefutures_mdf_impact_v1_1_43.order_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price Denominator: Denominator for the order price fields in this market.
 
 ice_icefutures_mdf_impact_v1_1_43.order_price_denominator = {}
@@ -6102,7 +6102,7 @@ ice_icefutures_mdf_impact_v1_1_43.order_price_denominator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Sequence Id: Sequence ID of the order. When an order is modified, this will be incremented
 -- while OrderID remains the same. It is for legacy reason and can be ignored.
 
@@ -6131,7 +6131,7 @@ ice_icefutures_mdf_impact_v1_1_43.order_sequence_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Override Block Min: Override Block Minimum
 
 ice_icefutures_mdf_impact_v1_1_43.override_block_min = {}
@@ -6169,7 +6169,7 @@ ice_icefutures_mdf_impact_v1_1_43.override_block_min.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Open Price: DealPriceDenominator for the market should be applied to get the real price.
 
 ice_icefutures_mdf_impact_v1_1_43.pre_open_price = {}
@@ -6197,7 +6197,7 @@ ice_icefutures_mdf_impact_v1_1_43.pre_open_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Open Volume: Indicative volume that would trade at the preOpenPrice
 
 ice_icefutures_mdf_impact_v1_1_43.pre_open_volume = {}
@@ -6225,7 +6225,7 @@ ice_icefutures_mdf_impact_v1_1_43.pre_open_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Day Settlement Price: SettlePriceDenominator for the market should be applied to get the
 -- real previous day settlement price.
 
@@ -6254,7 +6254,7 @@ ice_icefutures_mdf_impact_v1_1_43.previous_day_settlement_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: DealPriceDenominator for the market should be applied to get the real price.
 
 ice_icefutures_mdf_impact_v1_1_43.price = {}
@@ -6282,7 +6282,7 @@ ice_icefutures_mdf_impact_v1_1_43.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price In Gram: Auctioneers price in gram for the round in specified currency
 
 ice_icefutures_mdf_impact_v1_1_43.price_in_gram = {}
@@ -6310,7 +6310,7 @@ ice_icefutures_mdf_impact_v1_1_43.price_in_gram.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level Position: Position of the price level
 
 ice_icefutures_mdf_impact_v1_1_43.price_level_position = {}
@@ -6338,7 +6338,7 @@ ice_icefutures_mdf_impact_v1_1_43.price_level_position.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: ID of the product that the contract/market is under.
 
 ice_icefutures_mdf_impact_v1_1_43.product_id = {}
@@ -6366,7 +6366,7 @@ ice_icefutures_mdf_impact_v1_1_43.product_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Name: Name of the product that the contract/market is under
 
 ice_icefutures_mdf_impact_v1_1_43.product_name = {}
@@ -6407,7 +6407,7 @@ ice_icefutures_mdf_impact_v1_1_43.product_name.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Published Date Time: The date and time the marker was put into
 
 ice_icefutures_mdf_impact_v1_1_43.published_date_time = {}
@@ -6435,7 +6435,7 @@ ice_icefutures_mdf_impact_v1_1_43.published_date_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 ice_icefutures_mdf_impact_v1_1_43.quantity = {}
@@ -6463,7 +6463,7 @@ ice_icefutures_mdf_impact_v1_1_43.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Trading Engine Received Timestamp: time the trading engine received the request that
 -- triggers this message
 
@@ -6492,7 +6492,7 @@ ice_icefutures_mdf_impact_v1_1_43.request_trading_engine_received_timestamp.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use
 
 ice_icefutures_mdf_impact_v1_1_43.reserved_2 = {}
@@ -6520,7 +6520,7 @@ ice_icefutures_mdf_impact_v1_1_43.reserved_2.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 ice_icefutures_mdf_impact_v1_1_43.reserved_4 = {}
@@ -6548,7 +6548,7 @@ ice_icefutures_mdf_impact_v1_1_43.reserved_4.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq System Id: System ID of the RFQ
 
 ice_icefutures_mdf_impact_v1_1_43.rfq_system_id = {}
@@ -6576,7 +6576,7 @@ ice_icefutures_mdf_impact_v1_1_43.rfq_system_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round
 
 ice_icefutures_mdf_impact_v1_1_43.round = {}
@@ -6604,7 +6604,7 @@ ice_icefutures_mdf_impact_v1_1_43.round.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Screen Last Trade Day: Screen last trade day of the month
 
 ice_icefutures_mdf_impact_v1_1_43.screen_last_trade_day = {}
@@ -6632,7 +6632,7 @@ ice_icefutures_mdf_impact_v1_1_43.screen_last_trade_day.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Screen Last Trade Month: Screen last trade month, range 1-12
 
 ice_icefutures_mdf_impact_v1_1_43.screen_last_trade_month = {}
@@ -6660,7 +6660,7 @@ ice_icefutures_mdf_impact_v1_1_43.screen_last_trade_month.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Screen Last Trade Year: Screen last trade year, 4 digits
 
 ice_icefutures_mdf_impact_v1_1_43.screen_last_trade_year = {}
@@ -6688,7 +6688,7 @@ ice_icefutures_mdf_impact_v1_1_43.screen_last_trade_year.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type: Contains the Strategy Code for defined market where applicable. See Appendix E
 -- for list of codes.
 
@@ -6839,7 +6839,7 @@ ice_icefutures_mdf_impact_v1_1_43.security_sub_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sent Date Time: Field is the timestamp of when the message block is sent, the number of
 -- milliseconds since Jan 1st, 1970, 00:00:00 GMT
 
@@ -6868,7 +6868,7 @@ ice_icefutures_mdf_impact_v1_1_43.sent_date_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: TODO
 
 ice_icefutures_mdf_impact_v1_1_43.sequence = {}
@@ -6896,7 +6896,7 @@ ice_icefutures_mdf_impact_v1_1_43.sequence.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Within Millis: Can be used in conjunction with TransactDateTime field for sequence of
 -- deals within same milliseconds time.
 
@@ -6925,7 +6925,7 @@ ice_icefutures_mdf_impact_v1_1_43.sequence_within_millis.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: TODO
 
 ice_icefutures_mdf_impact_v1_1_43.session = {}
@@ -6953,7 +6953,7 @@ ice_icefutures_mdf_impact_v1_1_43.session.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settle Price Date Time: Settlement price time
 
 ice_icefutures_mdf_impact_v1_1_43.settle_price_date_time = {}
@@ -6981,7 +6981,7 @@ ice_icefutures_mdf_impact_v1_1_43.settle_price_date_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settle Price Denominator: Denominator for the settlement price fields in the market. For most
 -- markets, this is the same as DealPriceDenominator.
 
@@ -7020,7 +7020,7 @@ ice_icefutures_mdf_impact_v1_1_43.settle_price_denominator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price: SettlePriceDenominator for the market should be applied to get the real
 -- settlement price.
 
@@ -7049,7 +7049,7 @@ ice_icefutures_mdf_impact_v1_1_43.settlement_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price With Deal Price Precision: DealPriceDenominator for the market should be applied
 -- to get this price.
 
@@ -7078,7 +7078,7 @@ ice_icefutures_mdf_impact_v1_1_43.settlement_price_with_deal_price_precision.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement Type: ‘0’ - financial, ‘1’ - physical
 
 ice_icefutures_mdf_impact_v1_1_43.settlement_type = {}
@@ -7123,7 +7123,7 @@ ice_icefutures_mdf_impact_v1_1_43.settlement_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Name: The short name date of the Marker/Index. For example “Morn5Min”
 
 ice_icefutures_mdf_impact_v1_1_43.short_name = {}
@@ -7164,7 +7164,7 @@ ice_icefutures_mdf_impact_v1_1_43.short_name.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: 1 = Bid, 2 = Offer
 
 ice_icefutures_mdf_impact_v1_1_43.side = {}
@@ -7212,7 +7212,7 @@ ice_icefutures_mdf_impact_v1_1_43.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Field Id: Special field type
 
 ice_icefutures_mdf_impact_v1_1_43.special_field_id = {}
@@ -7249,7 +7249,7 @@ ice_icefutures_mdf_impact_v1_1_43.special_field_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Field Length: Length of this field
 
 ice_icefutures_mdf_impact_v1_1_43.special_field_length = {}
@@ -7277,7 +7277,7 @@ ice_icefutures_mdf_impact_v1_1_43.special_field_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Or End: Marker: ‘S’ – Start of a message bundle, ‘E’ – End of a message bundle
 
 ice_icefutures_mdf_impact_v1_1_43.start_or_end = {}
@@ -7322,7 +7322,7 @@ ice_icefutures_mdf_impact_v1_1_43.start_or_end.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: For Endex Spot markets
 
 ice_icefutures_mdf_impact_v1_1_43.status = {}
@@ -7360,7 +7360,7 @@ ice_icefutures_mdf_impact_v1_1_43.status.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Symbol
 
 ice_icefutures_mdf_impact_v1_1_43.strategy_symbol = {}
@@ -7401,7 +7401,7 @@ ice_icefutures_mdf_impact_v1_1_43.strategy_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price of the option. Used in conjunction with the NumDecimalsStrikePrice.
 -- This is often different from the premium price decimals.
 
@@ -7430,7 +7430,7 @@ ice_icefutures_mdf_impact_v1_1_43.strike_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Id
 
 ice_icefutures_mdf_impact_v1_1_43.strip_id = {}
@@ -7458,7 +7458,7 @@ ice_icefutures_mdf_impact_v1_1_43.strip_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Info
 
 ice_icefutures_mdf_impact_v1_1_43.strip_info = {}
@@ -7499,7 +7499,7 @@ ice_icefutures_mdf_impact_v1_1_43.strip_info.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Name: Name of the strip for the contract/market
 
 ice_icefutures_mdf_impact_v1_1_43.strip_name = {}
@@ -7540,7 +7540,7 @@ ice_icefutures_mdf_impact_v1_1_43.strip_name.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Type
 
 ice_icefutures_mdf_impact_v1_1_43.strip_type = {}
@@ -7581,7 +7581,7 @@ ice_icefutures_mdf_impact_v1_1_43.strip_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Priced Leg Type
 
 ice_icefutures_mdf_impact_v1_1_43.system_priced_leg_type = {}
@@ -7626,7 +7626,7 @@ ice_icefutures_mdf_impact_v1_1_43.system_priced_leg_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Market Indicator: Indicates Test Market. ‘Y’ or ‘N’
 
 ice_icefutures_mdf_impact_v1_1_43.test_market_indicator = {}
@@ -7671,7 +7671,7 @@ ice_icefutures_mdf_impact_v1_1_43.test_market_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Message
 
 ice_icefutures_mdf_impact_v1_1_43.text_message = {}
@@ -7712,7 +7712,7 @@ ice_icefutures_mdf_impact_v1_1_43.text_message.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Message Extra Fld: Extra field for text message when TextMessage field is not big enough.
 -- This should be appended to TextMessage if it is not empty.
 
@@ -7754,7 +7754,7 @@ ice_icefutures_mdf_impact_v1_1_43.text_message_extra_fld.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Imbalance Qty
 
 ice_icefutures_mdf_impact_v1_1_43.threshold_imbalance_qty = {}
@@ -7782,7 +7782,7 @@ ice_icefutures_mdf_impact_v1_1_43.threshold_imbalance_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value: OrderPriceDenominator should be applied to get the real value.
 
 ice_icefutures_mdf_impact_v1_1_43.tick_value = {}
@@ -7810,7 +7810,7 @@ ice_icefutures_mdf_impact_v1_1_43.tick_value.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp of last update used to derive the price level message
 
 ice_icefutures_mdf_impact_v1_1_43.timestamp = {}
@@ -7838,7 +7838,7 @@ ice_icefutures_mdf_impact_v1_1_43.timestamp.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Length: The total length of the fragmented message.
 
 ice_icefutures_mdf_impact_v1_1_43.total_length = {}
@@ -7866,7 +7866,7 @@ ice_icefutures_mdf_impact_v1_1_43.total_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: N/A if set to -1
 
 ice_icefutures_mdf_impact_v1_1_43.total_volume = {}
@@ -7894,7 +7894,7 @@ ice_icefutures_mdf_impact_v1_1_43.total_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier of the trade message, unique per market.
 
 ice_icefutures_mdf_impact_v1_1_43.trade_id = {}
@@ -7922,7 +7922,7 @@ ice_icefutures_mdf_impact_v1_1_43.trade_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Transaction Id: The value used to associate bundles of the same transaction. This value
 -- will be 0 when the transaction has no trade. The value will be -1 if the channel does not support
 -- sub-bundling.
@@ -7952,7 +7952,7 @@ ice_icefutures_mdf_impact_v1_1_43.trade_transaction_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: See Appendix A on the trading status codes
 
 ice_icefutures_mdf_impact_v1_1_43.trading_status = {}
@@ -8006,7 +8006,7 @@ ice_icefutures_mdf_impact_v1_1_43.trading_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Date Time: Deal date time
 
 ice_icefutures_mdf_impact_v1_1_43.transact_date_time = {}
@@ -8034,7 +8034,7 @@ ice_icefutures_mdf_impact_v1_1_43.transact_date_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Isin: The ISIN of the security this market is associated with. This is currently only
 -- populated for Liffe Equity markets.
 
@@ -8076,7 +8076,7 @@ ice_icefutures_mdf_impact_v1_1_43.underlying_isin.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Market Id: Unique identifier of the underlying market
 
 ice_icefutures_mdf_impact_v1_1_43.underlying_market_id = {}
@@ -8104,7 +8104,7 @@ ice_icefutures_mdf_impact_v1_1_43.underlying_market_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure
 
 ice_icefutures_mdf_impact_v1_1_43.unit_of_measure = {}
@@ -8145,7 +8145,7 @@ ice_icefutures_mdf_impact_v1_1_43.unit_of_measure.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Qty Denominator: Denominator for UnitQuantity. This field will be ‘0’ for most of the
 -- markets.
 
@@ -8184,7 +8184,7 @@ ice_icefutures_mdf_impact_v1_1_43.unit_qty_denominator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Quantity: The quantity in unit of measurement per lot. For example, it is 1000 barrels per
 -- lot for Brent.
 
@@ -8213,7 +8213,7 @@ ice_icefutures_mdf_impact_v1_1_43.unit_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Price: Auctioneers price for the round in USD. Please apply OrderPriceDenominator. Use 2
 -- decimal places for USD Price for Gold and 3 decimal places for Silver.
 
@@ -8242,7 +8242,7 @@ ice_icefutures_mdf_impact_v1_1_43.usd_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valuation Date Applying Date: The date this price is effective for
 
 ice_icefutures_mdf_impact_v1_1_43.valuation_date_applying_date = {}
@@ -8270,7 +8270,7 @@ ice_icefutures_mdf_impact_v1_1_43.valuation_date_applying_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valuation Date Time: Date time the settlement price is for
 
 ice_icefutures_mdf_impact_v1_1_43.valuation_date_time = {}
@@ -8298,7 +8298,7 @@ ice_icefutures_mdf_impact_v1_1_43.valuation_date_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Apply 2 as the denominator to get the real value. For example, volatility of 3.00
 -- will be sent as 300.
 
@@ -8333,7 +8333,7 @@ ice_icefutures_mdf_impact_v1_1_43.volatility.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Electronic trade volume only, excluding block and other volumes.
 
 ice_icefutures_mdf_impact_v1_1_43.volume = {}
@@ -8361,7 +8361,7 @@ ice_icefutures_mdf_impact_v1_1_43.volume.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Weighted Average Price. DealPriceDenominator for the market should be applied to get the
 -- real price.
 
@@ -8395,7 +8395,7 @@ end
 -- Dissect Ice IceFutures Mdf iMpact 1.1.43
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Style Options Trade And Market Stats Message: Option settlement prices could be official or
 -- unofficial. For a given market, the exchange usually sends out unofficial price before the
 -- official one.
@@ -8499,7 +8499,7 @@ ice_icefutures_mdf_impact_v1_1_43.old_style_options_trade_and_market_stats_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Settlement Price Message: Option settlement prices could be official or unofficial. For a
 -- given market, the exchange usually sends out unofficial price before the official one.
 
@@ -8570,7 +8570,7 @@ ice_icefutures_mdf_impact_v1_1_43.option_settlement_price_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Open Interest Message
 
 ice_icefutures_mdf_impact_v1_1_43.option_open_interest_message = {}
@@ -8624,7 +8624,7 @@ ice_icefutures_mdf_impact_v1_1_43.option_open_interest_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Message: Request for Quote Message.
 
 ice_icefutures_mdf_impact_v1_1_43.rfq_message = {}
@@ -8690,7 +8690,7 @@ ice_icefutures_mdf_impact_v1_1_43.rfq_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Options Market Definition Message: New Options Market Definition messages will be sent out
 -- when new options markets are created.
 
@@ -8893,7 +8893,7 @@ ice_icefutures_mdf_impact_v1_1_43.new_options_market_definition_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extra Strategy Leg Definition
 
 ice_icefutures_mdf_impact_v1_1_43.extra_strategy_leg_definition = {}
@@ -8981,7 +8981,7 @@ ice_icefutures_mdf_impact_v1_1_43.extra_strategy_leg_definition.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Definition
 
 ice_icefutures_mdf_impact_v1_1_43.hedge_definition = {}
@@ -9061,7 +9061,7 @@ ice_icefutures_mdf_impact_v1_1_43.hedge_definition.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Leg Definition
 
 ice_icefutures_mdf_impact_v1_1_43.strategy_leg_definition = {}
@@ -9145,7 +9145,7 @@ ice_icefutures_mdf_impact_v1_1_43.strategy_leg_definition.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Options Strategy Definition Message: New Options Strategy Definition messages will be sent
 -- out when new UDS markets for options are created.
 
@@ -9365,7 +9365,7 @@ ice_icefutures_mdf_impact_v1_1_43.new_options_strategy_definition_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Price Level Message: Upon receipt of this message, client should remove the price level at
 -- the specified position in its book for the given market.
 
@@ -9420,7 +9420,7 @@ ice_icefutures_mdf_impact_v1_1_43.delete_price_level_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Price Level Message: Upon receipt of this message, client should update the price level at
 -- the specified position in its book for the given market.
 
@@ -9495,7 +9495,7 @@ ice_icefutures_mdf_impact_v1_1_43.change_price_level_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Price Level Message: Upon receipt of this message, client should add/insert a price level at
 -- the specified position in the book for the given market, and push down the price levels that were
 -- previously at or below that position.
@@ -9571,7 +9571,7 @@ ice_icefutures_mdf_impact_v1_1_43.add_price_level_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Snapshot Price Level Message: This message is for price level in snapshot only.
 
 ice_icefutures_mdf_impact_v1_1_43.market_snapshot_price_level_message = {}
@@ -9641,7 +9641,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_snapshot_price_level_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixing Indicative Price Message: This message supports ICE Benchmark Administration’s (IBA)
 -- electronic Gold and Silver Auction and is disseminated at the end of the final auction when the
 -- final price is published
@@ -9705,7 +9705,7 @@ ice_icefutures_mdf_impact_v1_1_43.fixing_indicative_price_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixing Lockdown Message: This message supports ICE Benchmark Administration’s (IBA) electronic
 -- Gold Auction and it is disseminated when there is a transition of the fixing market.
 
@@ -9792,7 +9792,7 @@ ice_icefutures_mdf_impact_v1_1_43.fixing_lockdown_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixing Transition Message: This message supports ICE Benchmark Administration’s (IBA) electronic
 -- Gold Auction and it is disseminated when there is a transition of the fixing market.
 
@@ -9851,7 +9851,7 @@ ice_icefutures_mdf_impact_v1_1_43.fixing_transition_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Bundle Marker: This message indicates where a bundle of messages starts or ends.
 
 ice_icefutures_mdf_impact_v1_1_43.message_bundle_marker = {}
@@ -9901,7 +9901,7 @@ ice_icefutures_mdf_impact_v1_1_43.message_bundle_marker.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: Upon receipt of this message, client should remove the order from its local
 -- book.
 
@@ -9960,7 +9960,7 @@ ice_icefutures_mdf_impact_v1_1_43.delete_order_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Or Modify Order Message: Client should add the order to book if it is not there already.
 -- Otherwise, just overwrite the existing order.
 
@@ -10051,7 +10051,7 @@ ice_icefutures_mdf_impact_v1_1_43.add_or_modify_order_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Snapshot Order Message: This message is for orders in snapshot only. It is different from
 -- the order message for incremental updates.
 
@@ -10130,7 +10130,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_snapshot_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fragment Wrapper Message: When multicast messages become too large to fit within a single packet,
 -- their serialized content will be split into byte fragments and sent within this Fragment Wrapper
 -- Message
@@ -10195,7 +10195,7 @@ ice_icefutures_mdf_impact_v1_1_43.fragment_wrapper_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variable Field: Branch
 
 ice_icefutures_mdf_impact_v1_1_43.variable_field = {}
@@ -10220,7 +10220,7 @@ ice_icefutures_mdf_impact_v1_1_43.variable_field.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Field
 
 ice_icefutures_mdf_impact_v1_1_43.special_field = {}
@@ -10284,7 +10284,7 @@ ice_icefutures_mdf_impact_v1_1_43.special_field.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Field Message: The Special Field Message is used to send extra information on existing
 -- messages.
 
@@ -10342,7 +10342,7 @@ ice_icefutures_mdf_impact_v1_1_43.special_field_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Expiry Message: New Expiry message will be sent out when a new equity market is created
 -- during the day.
 
@@ -10557,7 +10557,7 @@ ice_icefutures_mdf_impact_v1_1_43.new_expiry_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extra Leg Definition
 
 ice_icefutures_mdf_impact_v1_1_43.extra_leg_definition = {}
@@ -10641,7 +10641,7 @@ ice_icefutures_mdf_impact_v1_1_43.extra_leg_definition.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Definition
 
 ice_icefutures_mdf_impact_v1_1_43.leg_definition = {}
@@ -10721,7 +10721,7 @@ ice_icefutures_mdf_impact_v1_1_43.leg_definition.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Futures Strategy Definition Message: New Futures Strategy Definition messages will be sent
 -- out when new UDS markets for futures are created.
 
@@ -11036,7 +11036,7 @@ ice_icefutures_mdf_impact_v1_1_43.new_futures_strategy_definition_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interval Price Limit Notification Message: Interval Price Limit (IPL) might be enabled for
 -- certain markets. IPL check is to prevent sudden movements (in both directions) in the market
 -- during a short period of time.
@@ -11104,7 +11104,7 @@ ice_icefutures_mdf_impact_v1_1_43.interval_price_limit_notification_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Info Message: This message will be sent out if there is strip date change during the
 -- trading session. If client does not care about strip date changes, client should ignore these
 -- messages.
@@ -11184,7 +11184,7 @@ ice_icefutures_mdf_impact_v1_1_43.strip_info_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Open Price Indicator Message: This message contains the estimate of what the opening price
 -- could be, based on the orders in the market or previous settlement price.
 
@@ -11243,7 +11243,7 @@ ice_icefutures_mdf_impact_v1_1_43.pre_open_price_indicator_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Event Message: End of Day Market Summary Message
 
 ice_icefutures_mdf_impact_v1_1_43.market_event_message = {}
@@ -11293,7 +11293,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_event_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Market Summary Message: The message is streamed to client when market is closed and
 -- settlement price is available for the current trading day.
 
@@ -11384,7 +11384,7 @@ ice_icefutures_mdf_impact_v1_1_43.end_of_day_market_summary_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Prices Message: The exchange sends out Marker/Index Prices when there is an update.
 
 ice_icefutures_mdf_impact_v1_1_43.index_prices_message = {}
@@ -11458,7 +11458,7 @@ ice_icefutures_mdf_impact_v1_1_43.index_prices_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Message: Settlement prices could be official or unofficial. For a given market,
 -- the exchange usually sends out unofficial price before the official one.
 
@@ -11521,7 +11521,7 @@ ice_icefutures_mdf_impact_v1_1_43.settlement_price_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Price Message
 
 ice_icefutures_mdf_impact_v1_1_43.close_price_message = {}
@@ -11571,7 +11571,7 @@ ice_icefutures_mdf_impact_v1_1_43.close_price_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Message
 
 ice_icefutures_mdf_impact_v1_1_43.open_price_message = {}
@@ -11621,7 +11621,7 @@ ice_icefutures_mdf_impact_v1_1_43.open_price_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message
 
 ice_icefutures_mdf_impact_v1_1_43.open_interest_message = {}
@@ -11679,7 +11679,7 @@ ice_icefutures_mdf_impact_v1_1_43.open_interest_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Text Message
 
 ice_icefutures_mdf_impact_v1_1_43.system_text_message = {}
@@ -11729,7 +11729,7 @@ ice_icefutures_mdf_impact_v1_1_43.system_text_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State Change Message
 
 ice_icefutures_mdf_impact_v1_1_43.market_state_change_message = {}
@@ -11779,7 +11779,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_state_change_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Statistics Message: This is usually sent after a trade or cancelled trade message.
 
 ice_icefutures_mdf_impact_v1_1_43.market_statistics_message = {}
@@ -11853,7 +11853,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_statistics_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Trade Message: This message is sent when a trade is cancelled.
 
 ice_icefutures_mdf_impact_v1_1_43.cancelled_trade_message = {}
@@ -11919,7 +11919,7 @@ ice_icefutures_mdf_impact_v1_1_43.cancelled_trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investigated Trade Message: This message is sent when a trade is put under investigation or the
 -- investigation is completed. Client can use the market ID and order ID to find and flag the
 -- original trade if needed.
@@ -11991,7 +11991,7 @@ ice_icefutures_mdf_impact_v1_1_43.investigated_trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Market Trade Message: This message will be sent only upon trade in spot markets and it will
 -- be rendered on spot market channels.
 
@@ -12066,7 +12066,7 @@ ice_icefutures_mdf_impact_v1_1_43.spot_market_trade_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Trade Message Flags
 
 ice_icefutures_mdf_impact_v1_1_43.trade_flags = {}
@@ -12135,7 +12135,7 @@ ice_icefutures_mdf_impact_v1_1_43.trade_flags.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: A trade with IsSystemPricedLeg equal to ‘Y’ should not be used for the last price,
 -- High, Low and Open. Also please refer to Appendix B on how to handle market stats for given
 -- OffTradeMarketType. This message will not be sent for trades in Endex Spot markets.
@@ -12235,7 +12235,7 @@ ice_icefutures_mdf_impact_v1_1_43.trade_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Snapshot Message: The market snapshot message is the same for full order depth and price
 -- level snapshot channel.
 
@@ -12378,7 +12378,7 @@ ice_icefutures_mdf_impact_v1_1_43.market_snapshot_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 ice_icefutures_mdf_impact_v1_1_43.payload = {}
@@ -12436,7 +12436,7 @@ ice_icefutures_mdf_impact_v1_1_43.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: iMpact message header
 
 ice_icefutures_mdf_impact_v1_1_43.message_header = {}
@@ -12482,7 +12482,7 @@ ice_icefutures_mdf_impact_v1_1_43.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: iMpact message
 
 ice_icefutures_mdf_impact_v1_1_43.message = {}
@@ -12552,7 +12552,7 @@ ice_icefutures_mdf_impact_v1_1_43.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: iMpact heartbeat packet
 
 ice_icefutures_mdf_impact_v1_1_43.heartbeat = {}
@@ -12571,7 +12571,7 @@ ice_icefutures_mdf_impact_v1_1_43.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 ice_icefutures_mdf_impact_v1_1_43.messages = {}
@@ -12602,7 +12602,7 @@ ice_icefutures_mdf_impact_v1_1_43.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: iMpact Upd market data packet header
 
 ice_icefutures_mdf_impact_v1_1_43.packet_header = {}
@@ -12656,7 +12656,7 @@ ice_icefutures_mdf_impact_v1_1_43.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: iMpact Upd market data packet
 
 ice_icefutures_mdf_impact_v1_1_43.packet = {}

@@ -224,7 +224,7 @@ end
 -- Nyse AmexOptions DeepFeed Xdp 1.3.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Multicast channel ID of the symbols being provided.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id = {}
@@ -252,7 +252,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: Contract quantity
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier = {}
@@ -280,7 +280,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message.
 
@@ -318,7 +318,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.delivery_flag.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: Exchanges where it is listed
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.exchange_code = {}
@@ -375,7 +375,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.exchange_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Level Customer Volume: Total volume of customer orders at the first level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume = {}
@@ -403,7 +403,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Level Price: Price of first buy level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price = {}
@@ -431,7 +431,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Level Volume: Total volume at first price level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume = {}
@@ -459,7 +459,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Volume: Total volume at First price level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume = {}
@@ -487,7 +487,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Id: Used by Market Makers. Predefined group of series within a given underlying symbol.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id = {}
@@ -515,7 +515,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: Not applicable
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.halt_condition = {}
@@ -553,7 +553,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.halt_condition.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Identifies originating market
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id = {}
@@ -593,7 +593,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: YY MM DD
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.maturity_date = {}
@@ -634,7 +634,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.maturity_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in this packet
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count = {}
@@ -662,7 +662,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Size of the message body in bytes including this field.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size = {}
@@ -690,7 +690,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type = {}
@@ -731,7 +731,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds = {}
@@ -759,7 +759,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Symbol Root: OCC root of option symbol
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.option_symbol_root = {}
@@ -800,7 +800,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.option_symbol_root.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size = {}
@@ -828,7 +828,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: Price Resolution value
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution = {}
@@ -862,7 +862,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Price Scale Code for price conversion of the symbol. See Price Formats.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code = {}
@@ -890,7 +890,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed’s client specification.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id = {}
@@ -918,7 +918,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call = {}
@@ -951,7 +951,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: QuoteCondition values
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.quote_condition = {}
@@ -1005,7 +1005,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.quote_condition.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Filler
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1 = {}
@@ -1033,7 +1033,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Filler
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2 = {}
@@ -1061,7 +1061,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved A 1: Filler
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1 = {}
@@ -1089,7 +1089,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved B 1: Filler
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1 = {}
@@ -1117,7 +1117,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Level Customer Volume: Total volume of customer orders at the second level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume = {}
@@ -1145,7 +1145,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Level Price: Price of second buy level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price = {}
@@ -1173,7 +1173,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Level Volume: Total volume at second price level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume = {}
@@ -1201,7 +1201,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Volume: Total volume at Second price level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume = {}
@@ -1229,7 +1229,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
 -- 1, 1970 00:00:00 UTC.
 
@@ -1258,7 +1258,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.seconds.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: SecurityStatus value
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.security_status = {}
@@ -1321,7 +1321,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.security_status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.security_type = {}
@@ -1408,7 +1408,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.security_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The message sequence number of the first message in this packet
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number = {}
@@ -1436,7 +1436,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Index: The unique ID of the symbol in the Series Index message
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index = {}
@@ -1464,7 +1464,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Ns: The nanosecond offset from the SourceTime.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns = {}
@@ -1492,7 +1492,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -1533,7 +1533,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the SourceTime.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns = {}
@@ -1561,7 +1561,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Identifies Stream on which this symbol will be updated
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id = {}
@@ -1589,7 +1589,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price. ASCII 0-9 with optional decimal point. EG: 51.75, 123
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.strike_price = {}
@@ -1630,7 +1630,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.strike_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: Sequence number of messages for the Outright options symbol.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num = {}
@@ -1658,7 +1658,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating System
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id = {}
@@ -1686,7 +1686,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Level Customer Volume: Total volume of customer orders at the third level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume = {}
@@ -1714,7 +1714,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Level Price: Price of third buy level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price = {}
@@ -1742,7 +1742,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Level Volume: Total volume at third price level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume = {}
@@ -1770,7 +1770,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Volume: Total volume at Third price level
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume = {}
@@ -1798,7 +1798,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Index: The unique ID of the symbol in the Series Index message
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index = {}
@@ -1826,7 +1826,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Seq Num: Sequence number of messages for the underlying symbol.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num = {}
@@ -1854,7 +1854,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Full symbol in NYSE Symbology.
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_symbol = {}
@@ -1895,7 +1895,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.timestamp = {}
@@ -1950,7 +1950,7 @@ end
 -- Dissect Nyse AmexOptions DeepFeed Xdp 1.3.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -2020,7 +2020,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number_reset_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id Message: In all multicast channels, a Stream ID Message is sent immediately after each
 -- packet header to uniquely identify the source or Stream ID of the data in the packet.
 
@@ -2071,7 +2071,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Index Mapping Message: On system startup, each multicast channel sends all the symbols on
 -- its channel. Underlying Index Mapping messages are published first, followed by all Series Index
 -- Mapping messages, and for the Complex feed, Complex Symbol Definitions last of all.
@@ -2183,7 +2183,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index_mapping_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Index Mapping Message: On system startup, each multicast channel sends all the symbols
 -- on its channel. Underlying Index Mapping messages are published first, followed by all Series
 -- Index Mapping messages, and for the Complex feed, Complex Symbol Definitions last of all.
@@ -2267,7 +2267,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index_mapping_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Outright Market Depth Sell Message: The Refresh Market Depth Sell message is sent in the
 -- event no Sell Market Depth messages are published for the symbol for 2 consecutive minutes.
 
@@ -2385,7 +2385,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_sell_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Outright Market Depth Buy Message: The Refresh Market Depth Buy message is sent in the
 -- event no Buy Market Depth messages are published for the symbol for 2 consecutive minutes.
 
@@ -2503,7 +2503,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.refresh_outright_market_depth_buy_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Series Status Message: The Series Status message is used to inform the subscribers of
 -- changes in symbol status of an outright symbol.
 
@@ -2581,7 +2581,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.outright_series_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Status Message: The Underlying Status message is used to inform the subscribers of
 -- changes in the status of an Underlying symbol.
 
@@ -2659,7 +2659,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Market Depth Sell Message: The Sell Market Depth message provides prices and aggregated
 -- volumes for each of the best three Sell levels.
 
@@ -2777,7 +2777,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.outright_market_depth_sell_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Market Depth Buy Message: The Buy Market Depth message provides prices and aggregated
 -- volumes for each of the best three Buy levels.
 
@@ -2895,7 +2895,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.outright_market_depth_buy_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.payload = {}
@@ -2924,7 +2924,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_header = {}
@@ -2970,7 +2970,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.message_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message = {}
@@ -3036,7 +3036,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.send_time = {}
@@ -3099,7 +3099,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.send_time.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_header = {}
@@ -3157,7 +3157,7 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Xdp Udp Packet
 
 nyse_amexoptions_deepfeed_xdp_v1_3_a.packet = {}

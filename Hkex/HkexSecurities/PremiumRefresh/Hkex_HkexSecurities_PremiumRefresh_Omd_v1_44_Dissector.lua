@@ -299,7 +299,7 @@ end
 -- Hkex HkexSecurities PremiumRefresh Omd 1.44 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest: Accrued interest of the security. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest = {}
@@ -333,7 +333,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Quantity: IEV.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity = {}
@@ -361,7 +361,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Maturity Date: Date of maturity of a bond security. YYYYMMDD.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date = {}
@@ -392,7 +392,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Price: Call price for CBBC. See DecimalsInCallPrice for the number of decimal places. 0
 -- means Not available.
 
@@ -421,7 +421,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put Flag: Indicator of whether the warrant or structured product is a call or put option.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag = {}
@@ -455,7 +455,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Flag: Indicator of whether previously released exchange news (identified by NewsType and
 -- NewsID) has been cancelled.
 
@@ -489,7 +489,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.cancel_flag.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cas Flag: Indicates whether Closing Auction Session (CAS) is applicable to the security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag = {}
@@ -522,7 +522,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccass Flag: Indicates whether or not the security is a CCASS security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag = {}
@@ -555,7 +555,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Current Day Closing Price. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price = {}
@@ -589,7 +589,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Ratio: Conversion ratio for Structured Product. 3 implied decimal places. 0 means Not
 -- available.
 
@@ -624,7 +624,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cooling Off End Time: Time when the cooling off period ends. Nanoseconds since Unix epoch UTC,
 -- precision to the nearest second.
 
@@ -653,7 +653,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_end_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cooling Off Start Time: Time when the cooling off period starts. Nanoseconds since Unix epoch
 -- UTC, precision to the nearest second.
 
@@ -682,7 +682,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_start_time.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: Coupon rate of a bond security. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate = {}
@@ -716,7 +716,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code: Base currency code of the market segment.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_code = {}
@@ -741,7 +741,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Factor: Currency factor conversion. A non-zero value n means all price fields for this
 -- security should be interpreted as a value equal to the price multiplied by 10^n.
 
@@ -770,7 +770,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_factor.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Rate: Rate, expressed in HKD for one foreign currency unit. 4 decimals implied.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate = {}
@@ -804,7 +804,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Call Price: Number of decimal places in Call Price. Not applicable if CallPrice = 0.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price = {}
@@ -832,7 +832,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Entitlement: Number of decimal places in Entitlement. Not applicable if Entitlement =
 -- 0.
 
@@ -861,7 +861,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_entitlement.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Face Value: Number of decimal places in Face Value. Not applicable if FaceValue = 0.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value = {}
@@ -889,7 +889,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: Date of security delisting. YYYYMMDD. Value is 0 if no date exists.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date = {}
@@ -925,7 +925,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Domain Stmt Security Code: Security code of the corresponding Domain Settlement Counter. Value is
 -- 0 if the security itself is already the domain settlement counter.
 
@@ -954,7 +954,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.domain_stmt_security_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dummy Security Flag: Dummy Security Flag.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag = {}
@@ -987,7 +987,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efn Flag: EFN Indicator (Bonds Specific Data).
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag = {}
@@ -1020,7 +1020,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Date Time: End time of the trading status. Nanoseconds since Unix epoch UTC, precision to the
 -- nearest second. 0 if no time is available.
 
@@ -1056,7 +1056,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.end_date_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement: Entitlement of the warrant. See DecimalsInEntitlement for the number of decimal
 -- places. 0 means Not available.
 
@@ -1085,7 +1085,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.entitlement.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Face Value: Face value of a bond security. See DecimalsInFaceValue for the number of decimal
 -- places. 0 means Not available.
 
@@ -1114,7 +1114,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Face Value Currency: Currency code of Face Value.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value_currency = {}
@@ -1139,7 +1139,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value_currency.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Reserved filler byte (OMD does not use payload compression)
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler = {}
@@ -1167,7 +1167,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1 = {}
@@ -1195,7 +1195,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2 = {}
@@ -1223,7 +1223,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 3: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3 = {}
@@ -1251,7 +1251,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 37: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37 = {}
@@ -1279,7 +1279,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4 = {}
@@ -1307,7 +1307,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 44: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44 = {}
@@ -1335,7 +1335,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 62: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62 = {}
@@ -1363,7 +1363,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 63: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63 = {}
@@ -1391,7 +1391,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Filler 1: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1 = {}
@@ -1419,7 +1419,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Text: Free text associated to the security. When there is no free text, spaces are present
 -- instead.
 
@@ -1455,7 +1455,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.free_text.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline Ascii: News headline. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if
 -- NewsType is EXC.
 
@@ -1497,7 +1497,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_ascii.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline Utf16: News headline. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if
 -- NewsType is EXC.
 
@@ -1526,7 +1526,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest trade price currently performed for a security. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price = {}
@@ -1560,7 +1560,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Instrument type of the security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.instrument_type = {}
@@ -1592,7 +1592,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.instrument_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Type: Investor type of a bond security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type = {}
@@ -1625,7 +1625,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: ISIN code of the security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.isin_code = {}
@@ -1650,7 +1650,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.isin_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Fragment: Indicates whether this message is the last in a sequence of messages.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment = {}
@@ -1683,7 +1683,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Last trade price for a security. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price = {}
@@ -1717,7 +1717,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Sequence number with which the refresh is synchronized.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num = {}
@@ -1745,7 +1745,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Date: Date of security listing. YYYYMMDD. Value is 19000101 for unknown listing date.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date = {}
@@ -1781,7 +1781,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Board lot size for the security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size = {}
@@ -1809,7 +1809,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest trade price currently performed for a security. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price = {}
@@ -1843,7 +1843,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price: Lower price limit of at-auction Limit sell order in POS No Cancellation and Random
 -- Matching periods, or lower price of the allowed price band in CAS. 3 implied decimal places. 0
 -- means Not available.
@@ -1879,7 +1879,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Broker Number: Broker number of the liquidity provider.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number = {}
@@ -1907,7 +1907,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Market segment identifier.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.market_code = {}
@@ -1939,7 +1939,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.market_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Name: Market segment name.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.market_name = {}
@@ -1964,7 +1964,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.market_name.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count = {}
@@ -1992,7 +1992,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Length of the message including this field
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size = {}
@@ -2020,7 +2020,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Code identifying this message type
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type = {}
@@ -2069,7 +2069,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Id: Unique number for the news page within each NewsType.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_id = {}
@@ -2094,7 +2094,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Line Ascii: News line. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if
 -- NewsType is EXC.
 
@@ -2136,7 +2136,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_ascii.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Line Utf16: News line. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if
 -- NewsType is EXC.
 
@@ -2165,7 +2165,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Type: Type of Exchange news.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_type = {}
@@ -2195,7 +2195,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Entries: Number of book entries within the message.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries = {}
@@ -2223,7 +2223,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Liquidity Providers: Number of liquidity providers within this message. 1 to 50.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers = {}
@@ -2251,7 +2251,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Market Codes: Number of Market segment identifiers within this message. 0 to 4.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes = {}
@@ -2279,7 +2279,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No News Lines: Number of news lines. Maximum of 10 lines per news page currently supported.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines = {}
@@ -2307,7 +2307,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Security Codes: Number of security codes within this message. 0 to 200.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes = {}
@@ -2335,7 +2335,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Underlying Securities: Number of underlying securities if the underlying security is defined
 -- in Security Definition (11) message. 0 for structured product of which the underlying is not a
 -- security defined in Security Definition, 1 for structured product of which the underlying is
@@ -2366,7 +2366,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_underlying_securities.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Warrants Per Entitlement: Number of warrants per entitlement. Not applicable if Entitlement =
 -- 0.
 
@@ -2395,7 +2395,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_warrants_per_entitlement.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Price: Nominal price of a security. 3 implied decimal places. May be 0 in specific cases
 -- (e.g. no reference price).
 
@@ -2430,7 +2430,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: Number of orders.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders = {}
@@ -2458,7 +2458,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Securities: Number of securities within the market segment.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities = {}
@@ -2486,7 +2486,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Total Number of Trades performed on the given instrument.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades = {}
@@ -2514,7 +2514,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Imbalance Direction: Indicates the imbalance direction when the matchable buy quantity and
 -- sell quantity at IEP are not equal.
 
@@ -2556,7 +2556,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_direction.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Imbalance Quantity: The absolute difference between the matchable buy quantity and sell
 -- quantity at IEP. Value should be ignored if Order Imbalance Direction is space.
 
@@ -2585,7 +2585,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet including this field
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size = {}
@@ -2613,7 +2613,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Flag: Indicates whether Pre-Opening Session (POS) is applicable to the security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag = {}
@@ -2646,7 +2646,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Lower Limit: Lower price limit of all orders in POS Order Input period, and At-auction Limit
 -- buy order in POS No Cancellation and Random Matching periods. 3 implied decimal places. 0 means
 -- Not available.
@@ -2682,7 +2682,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Upper Limit: Upper price limit of all orders in POS Order Input period, and At-auction Limit
 -- sell order in POS No Cancellation and Random Matching periods. 3 implied decimal places. 0 means
 -- Not available.
@@ -2718,7 +2718,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Closing Price: Previous closing price of the security, or NAV published by issuer for
 -- ETF or L&I Product on the trading day before its first day listing. 3 implied decimal places.
 
@@ -2753,7 +2753,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: IEP. 3 implied decimal places. Value is 0 if IEP is not available.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.price = {}
@@ -2787,7 +2787,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level: Price level.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level = {}
@@ -2815,7 +2815,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Type: Product type of the security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type = {}
@@ -2866,7 +2866,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Reference price of the security for order input in POS and CAS. 3 implied
 -- decimal places. 0 if the reference price is not available.
 
@@ -2901,7 +2901,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Release Time: Release time of the news. Nanoseconds since Unix epoch UTC, precision to the
 -- nearest second.
 
@@ -2930,7 +2930,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.release_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Filler 1: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1 = {}
@@ -2958,7 +2958,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Filler 2: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2 = {}
@@ -2986,7 +2986,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Code: Uniquely identifies a security available for trading.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code = {}
@@ -3014,7 +3014,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Name Gb: Security name in Simplified Chinese using Unicode UTF-16LE encoding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb = {}
@@ -3042,7 +3042,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Name Gccs: Security name in Traditional Chinese using Unicode UTF-16LE encoding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs = {}
@@ -3070,7 +3070,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Short Name: Security short name.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_short_name = {}
@@ -3095,7 +3095,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_short_name.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time of the packet — nanoseconds since Unix epoch UTC (precision to millisecond)
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.send_time = {}
@@ -3123,7 +3123,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.send_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num = {}
@@ -3151,7 +3151,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Traded: Number of shares traded for a security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded = {}
@@ -3179,7 +3179,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Flag: Indicator for short-sell authorization.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag = {}
@@ -3212,7 +3212,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Shares Traded: Number of short-sell shares traded for a security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded = {}
@@ -3240,7 +3240,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Turnover: Current short-sell turnover for a security. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover = {}
@@ -3274,7 +3274,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.side = {}
@@ -3307,7 +3307,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Table Code: Spread table code of the security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.spread_table_code = {}
@@ -3340,7 +3340,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.spread_table_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stamp Duty Flag: Indicator for stamp duty requirement.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag = {}
@@ -3373,7 +3373,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date Time: Start time of the trading status. Nanoseconds since Unix epoch UTC, precision to
 -- the nearest second. 0 if no time is available.
 
@@ -3409,7 +3409,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.start_date_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price 1: Strike price of the security if it has only one strike price, or Lower strike
 -- price of the security if it has lower and upper strike prices. 3 implied decimal places.
 
@@ -3444,7 +3444,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price 2: Upper strike price of the security if it has lower and upper strike prices. 3
 -- implied decimal places. Value is 0 if the security has only one strike price.
 
@@ -3479,7 +3479,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Style: Style of the warrant.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.style = {}
@@ -3517,7 +3517,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.style.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspension Indicator: Indicate whether the security is currently halted/suspended for trading.
 -- 'Resume' means the security is now available for trading.
 
@@ -3551,7 +3551,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.suspension_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Filler 1: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1 = {}
@@ -3579,7 +3579,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Filler 2: Padding.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2 = {}
@@ -3607,7 +3607,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Ses Control Flag: Indicates how control of trading session and sub-session transitions
 -- are performed.
 
@@ -3641,7 +3641,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_control_flag.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Ses Status: Status of the current trading session.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status = {}
@@ -3679,7 +3679,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id: Trading session sub-identifier.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id = {}
@@ -3726,7 +3726,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Current turnover. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover = {}
@@ -3760,7 +3760,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Code: 5-digit code identifying the underlying security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code = {}
@@ -3788,7 +3788,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Action: Type of market data update action.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action = {}
@@ -3823,7 +3823,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price: Upper price limit of at-auction Limit buy order in POS No Cancellation and Random
 -- Matching periods, or upper price of the allowed price band in CAS. 3 implied decimal places. 0
 -- means Not available.
@@ -3859,7 +3859,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Flag: Indicates whether Volatility Control Mechanism (VCM) is applicable to the security.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag = {}
@@ -3892,7 +3892,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Lower Price: Lower price in the price band allowed during the cooling off period. 3 implied
 -- decimal places.
 
@@ -3927,7 +3927,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Reference Price: Reference Price for the cooling off period. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price = {}
@@ -3961,7 +3961,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Upper Price: Upper price in the price band allowed during the cooling off period. 3 implied
 -- decimal places.
 
@@ -3996,7 +3996,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume-Weighted Average Price. 3 implied decimal places.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap = {}
@@ -4030,7 +4030,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Maturity Date: Date of maturity of a bond security. YYYYMMDD.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date = {}
@@ -4061,7 +4061,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Type: Warrant type of the warrant.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type = {}
@@ -4095,7 +4095,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield: Current yield of the bond security based on its coupon rate and nominal price. 3 implied
 -- decimal places. 0 means Not available.
 
@@ -4135,7 +4135,7 @@ end
 -- Dissect Hkex HkexSecurities PremiumRefresh Omd 1.44
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Trigger Message: The VCM Trigger message is generated whenever a cooling off period is
 -- triggered by Volatility Control Mechanism (VCM).
 
@@ -4198,7 +4198,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_trigger_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: The Security Status message is generated at the start of the business
 -- day if the security is not available for trading, and whenever a security state changes.
 
@@ -4253,7 +4253,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_status_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message: The Trading Session Status provides information on the status of
 -- a market segment. It is sent whenever there is change of trading session. This message may be
 -- sent on a separate multicast channel from order and trade data and therefore may not be
@@ -4334,7 +4334,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_status_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield Message: The Yield message is generated for bond securities when their yield percentage
 -- changes.
 
@@ -4381,7 +4381,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Turnover Message: The Market Turnover message contains the total turnover (excluding
 -- overseas trades) for all securities on a given market segment for a given trading currency. When
 -- CurrencyCode is blank, the turnover represents the total for all trading currencies, expressed in
@@ -4442,7 +4442,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.market_turnover_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: The Statistics message provides statistics including volume-weighted average
 -- price and turnover. Generated (excluding overseas trades) once after CTS/auction match, manual
 -- trade, odd lot trade, or trade cancel. VWAP is not populated for SS (OMD Securities Standard)
@@ -4519,7 +4519,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.statistics_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complete Message: This message is published to mark the end of a refresh.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.refresh_complete_message = {}
@@ -4561,7 +4561,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.refresh_complete_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Message: Reference price, lower and upper price limits for order input during an
 -- applicable auction session (POS or CAS). Sent again when there is any change.
 
@@ -4616,7 +4616,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Rate Message: The Currency Rate message provides the foreign exchange conversion rates
 -- between various foreign currencies and the Hong Kong dollar.
 
@@ -4683,7 +4683,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provider: Repeating group of liquidity providers.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.liquidity_provider = {}
@@ -4731,7 +4731,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.liquidity_provider.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provider Message: The Liquidity Provider message is generated at the start of the
 -- business day for securities that have at least one liquidity provider.
 
@@ -4793,7 +4793,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.liquidity_provider_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security: Repeating group of underlying security references.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security = {}
@@ -4849,7 +4849,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message: The Security Definition message contains all the reference data for
 -- a security. Security Definition messages may be received intraday (for example the FreeText field
 -- may be updated during the day).
@@ -5222,7 +5222,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_definition_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Definition Message: The Market Definition message is generated at the start of the
 -- business day for each market segment.
 
@@ -5277,7 +5277,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.market_definition_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Imbalance Message: The Order Imbalance message provides order imbalance information at the
 -- Indicative Equilibrium Price (IEP) during the Pre-Opening Session (POS) and Closing Auction
 -- Session (CAS).
@@ -5345,7 +5345,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Price Message: The Nominal message may be generated when an order is added, deleted or
 -- modified in a book or when trade or trade cancel is performed. Before the first Nominal Price
 -- message, the nominal price should be the same as the previous closing price provided in Security
@@ -5394,7 +5394,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Line: News line. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if NewsType is
 -- EXC.
 
@@ -5420,7 +5420,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line.dissect = function(buffer
   return hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Line Item: Repeating group of news lines.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_item = {}
@@ -5468,7 +5468,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_item.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Security: Repeating group of security codes referenced by this news item.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_security = {}
@@ -5516,7 +5516,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_security.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Market: Repeating group of market codes referenced by this news item.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_market = {}
@@ -5564,7 +5564,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_market.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: News headline. ASCII encoded if NewsType is EXN, Unicode UTF-16LE encoded if NewsType
 -- is EXC.
 
@@ -5590,7 +5590,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline.dissect = function(buffer,
   return hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Message: The News message is generated whenever a news update occurs. The message indicates
 -- which markets and/or securities the news applies to. If NoMarketCode and NoSecurityCodes are both
 -- zero, the news applies to all markets. News may be fragmented across multiple consecutive
@@ -5744,7 +5744,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Equilibrium Price Message: The Indicative Equilibrium Price (IEP) message is generated
 -- whenever there is change of the IEP or Indicative Equilibrium Volume (IEV) during Pre-Opening
 -- Session (POS) or Closing Auction Session (CAS). The IEP is 0 when IEP does not exist.
@@ -5796,7 +5796,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.indicative_equilibrium_price_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Message: The Closing Price message is generated near the end of the business day
 -- for each security. If the closing price is not available, ClosingPrice is set to 0.
 -- NumberOfTrades is not populated for SS (OMD Securities Standard) clients.
@@ -5848,7 +5848,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Entry: Aggregate order book entry repeating group.
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.book_entry = {}
@@ -5924,7 +5924,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.book_entry.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Order Book Update Message: The Aggregate Order Book Update message is sent whenever
 -- there is an orderbook change. Applies to Board Lots only.
 
@@ -5995,7 +5995,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_order_book_update_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.payload = {}
@@ -6032,7 +6032,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Header: Omd message header
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_header = {}
@@ -6078,7 +6078,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.message = {}
@@ -6144,7 +6144,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Omd packet header (no payload compression; byte 3 is Filler)
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.packet_header = {}
@@ -6206,7 +6206,7 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Omd Udp Packet
 
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.packet = {}

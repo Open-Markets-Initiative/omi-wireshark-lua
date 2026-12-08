@@ -124,7 +124,7 @@ local tree = {
 -- Athex Oasis ControlChannel Iocp 5.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel: The channel to close or to check
 
 athex_oasis_controlchannel_iocp_v5_1.channel = {}
@@ -157,7 +157,7 @@ athex_oasis_controlchannel_iocp_v5_1.channel.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Type: Header 1 and Header 2 of a message sent by the client, which together name
 -- it
 
@@ -194,7 +194,7 @@ athex_oasis_controlchannel_iocp_v5_1.client_message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dtype: Data feed type to start or stop: all real time data feed for a time-sensitive account,
 -- Other feeds for a relaxed one
 
@@ -228,7 +228,7 @@ athex_oasis_controlchannel_iocp_v5_1.dtype.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Errorid: The error ID
 
 athex_oasis_controlchannel_iocp_v5_1.errorid = {}
@@ -264,7 +264,7 @@ athex_oasis_controlchannel_iocp_v5_1.errorid.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Errortype: The error type
 
 athex_oasis_controlchannel_iocp_v5_1.errortype = {}
@@ -297,7 +297,7 @@ athex_oasis_controlchannel_iocp_v5_1.errortype.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Itype: Instrument type to retransmit: all real time data feed for a time-sensitive account, Other
 -- feeds for a relaxed one
 
@@ -331,7 +331,7 @@ athex_oasis_controlchannel_iocp_v5_1.itype.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lstpacksent: Transmission's initial point: below -1 the next message after the last one the
 -- client received, -1 the last message in the client's list, 0 or more the given serial number
 
@@ -360,7 +360,7 @@ athex_oasis_controlchannel_iocp_v5_1.lstpacksent.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notifid: The notification ID
 
 athex_oasis_controlchannel_iocp_v5_1.notifid = {}
@@ -392,7 +392,7 @@ athex_oasis_controlchannel_iocp_v5_1.notifid.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notiftype: The notification type
 
 athex_oasis_controlchannel_iocp_v5_1.notiftype = {}
@@ -425,7 +425,7 @@ athex_oasis_controlchannel_iocp_v5_1.notiftype.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Randnum: The signed random number to challenge with
 
 athex_oasis_controlchannel_iocp_v5_1.randnum = {}
@@ -453,7 +453,7 @@ athex_oasis_controlchannel_iocp_v5_1.randnum.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Randomnum: The random number sent by the Iocp in the authentication challenge 'AC' message
 
 athex_oasis_controlchannel_iocp_v5_1.randomnum = {}
@@ -481,7 +481,7 @@ athex_oasis_controlchannel_iocp_v5_1.randomnum.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rcateg: Retransmission category
 
 athex_oasis_controlchannel_iocp_v5_1.rcateg = {}
@@ -514,7 +514,7 @@ athex_oasis_controlchannel_iocp_v5_1.rcateg.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Result: The result of the server's reply: 0 for success, otherwise an error code of Appendix II
 
 athex_oasis_controlchannel_iocp_v5_1.result = {}
@@ -567,7 +567,7 @@ athex_oasis_controlchannel_iocp_v5_1.result.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retrid: The retransmission ID if notifID is 6, otherwise -1
 
 athex_oasis_controlchannel_iocp_v5_1.retrid = {}
@@ -595,7 +595,7 @@ athex_oasis_controlchannel_iocp_v5_1.retrid.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rid: Retransmission ID
 
 athex_oasis_controlchannel_iocp_v5_1.rid = {}
@@ -623,7 +623,7 @@ athex_oasis_controlchannel_iocp_v5_1.rid.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rrangeb: The beginning of the retransmission range: 0 or less starts from the beginning
 
 athex_oasis_controlchannel_iocp_v5_1.rrangeb = {}
@@ -651,7 +651,7 @@ athex_oasis_controlchannel_iocp_v5_1.rrangeb.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rrangee: The ending of the retransmission range: 0 or less retransmits to the end of the client's
 -- list
 
@@ -680,7 +680,7 @@ athex_oasis_controlchannel_iocp_v5_1.rrangee.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Type: Header 1 and Header 2 of a message sent by the server, which together name
 -- it
 
@@ -720,7 +720,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snum: Packet's Serial number, for future use
 
 athex_oasis_controlchannel_iocp_v5_1.snum = {}
@@ -748,7 +748,7 @@ athex_oasis_controlchannel_iocp_v5_1.snum.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State: Transmission or retransmission state
 
 athex_oasis_controlchannel_iocp_v5_1.state = {}
@@ -781,7 +781,7 @@ athex_oasis_controlchannel_iocp_v5_1.state.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usernamehash: User name + IP address SHA1 hash
 
 athex_oasis_controlchannel_iocp_v5_1.usernamehash = {}
@@ -809,7 +809,7 @@ athex_oasis_controlchannel_iocp_v5_1.usernamehash.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Userpasswordhash: User password + random number + user name + IP address SHA1 hash
 
 athex_oasis_controlchannel_iocp_v5_1.userpasswordhash = {}
@@ -842,7 +842,7 @@ end
 -- Dissect Athex Oasis ControlChannel Iocp 5.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server General Notification Message: Sent by the Iocp when a systemic or transaction notification
 -- occurs
 
@@ -897,7 +897,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_general_notification_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server General Error Message: Sent by the Iocp when a systemic or transaction error occurs
 
 athex_oasis_controlchannel_iocp_v5_1.server_general_error_message = {}
@@ -947,7 +947,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_general_error_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Authentication Challenge Message: First message of the authentication phase, carrying the
 -- random number the client computes its password hash with
 
@@ -994,7 +994,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_authentication_challenge_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Retransmission Message: Sent by the Iocp in reply to a client's 'CR' request
 
 athex_oasis_controlchannel_iocp_v5_1.server_retransmission_message = {}
@@ -1056,7 +1056,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_retransmission_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Transmission Message: Sent by the Iocp in reply to a client's 'CT' request
 
 athex_oasis_controlchannel_iocp_v5_1.server_transmission_message = {}
@@ -1110,7 +1110,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_transmission_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Channel Status Message: Sent by the Iocp in reply to a client's 'CS' request
 
 athex_oasis_controlchannel_iocp_v5_1.server_channel_status_message = {}
@@ -1160,7 +1160,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_channel_status_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Close Connection Message: Sent by the Iocp in reply to a client's 'CC' request
 
 athex_oasis_controlchannel_iocp_v5_1.server_close_connection_message = {}
@@ -1210,7 +1210,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_close_connection_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Login Message: Sent by the Iocp in reply to a client's 'CL' request
 
 athex_oasis_controlchannel_iocp_v5_1.server_login_message = {}
@@ -1256,7 +1256,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_login_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 athex_oasis_controlchannel_iocp_v5_1.server_payload = {}
@@ -1283,7 +1283,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Header: Two characters opening every control message sent by the server, naming
 -- the message
 
@@ -1326,7 +1326,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Iocp control message sent by the server over the control channel
 
 athex_oasis_controlchannel_iocp_v5_1.server_packet = {}
@@ -1352,7 +1352,7 @@ athex_oasis_controlchannel_iocp_v5_1.server_packet.dissect = function(buffer, pa
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Retransmission Message: Sent by a client to begin, or to stop and purge, a retransmission
 
 athex_oasis_controlchannel_iocp_v5_1.client_retransmission_message = {}
@@ -1418,7 +1418,7 @@ athex_oasis_controlchannel_iocp_v5_1.client_retransmission_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Transmission Message: Sent by a client to begin or stop the dissemination of
 -- time-sensitive or relaxed data feed
 
@@ -1473,7 +1473,7 @@ athex_oasis_controlchannel_iocp_v5_1.client_transmission_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Channel Status Message: Sent by a client to query the status of its control or data
 -- connection, also usable as a session keep alive
 
@@ -1520,7 +1520,7 @@ athex_oasis_controlchannel_iocp_v5_1.client_channel_status_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Close Connection Message: Sent by a client to terminate its control and/or data connection
 
 athex_oasis_controlchannel_iocp_v5_1.client_close_connection_message = {}
@@ -1566,7 +1566,7 @@ athex_oasis_controlchannel_iocp_v5_1.client_close_connection_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Login Message: Sent by a client to authenticate itself immediately after establishing its
 -- control channel and receiving the 'AC' message
 
@@ -1621,7 +1621,7 @@ athex_oasis_controlchannel_iocp_v5_1.client_login_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 athex_oasis_controlchannel_iocp_v5_1.client_payload = {}
@@ -1645,7 +1645,7 @@ athex_oasis_controlchannel_iocp_v5_1.client_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Header: Two characters opening every control message sent by the client, naming
 -- the message
 
@@ -1688,7 +1688,7 @@ athex_oasis_controlchannel_iocp_v5_1.client_message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Iocp control message sent by the client over the control channel
 
 athex_oasis_controlchannel_iocp_v5_1.client_packet = {}

@@ -202,7 +202,7 @@ local tree = {
 -- OtcMarkets LinkAts QuoteInside Link 4.13 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Num Priced Mp: Number of market participants at the ask inside price level.
 
 otcmarkets_linkats_quoteinside_link_v4_13.ask_num_priced_mp = {}
@@ -230,7 +230,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.ask_num_priced_mp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Ask price with 6 decimal places assumed.
 
 otcmarkets_linkats_quoteinside_link_v4_13.ask_price = {}
@@ -264,7 +264,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.ask_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Unsigned Integer 4: Number of shares at the ask.
 
 otcmarkets_linkats_quoteinside_link_v4_13.ask_size_unsigned_integer_4 = {}
@@ -292,7 +292,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.ask_size_unsigned_integer_4.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Unsigned Integer 8: Number of shares, 8 decimal places assumed.
 
 otcmarkets_linkats_quoteinside_link_v4_13.ask_size_unsigned_integer_8 = {}
@@ -326,7 +326,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.ask_size_unsigned_integer_8.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Time Milli: Ask timestamp in milliseconds since UTC epoch.
 
 otcmarkets_linkats_quoteinside_link_v4_13.ask_time_milli = {}
@@ -354,7 +354,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.ask_time_milli.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Class: Asset class of the security.
 
 otcmarkets_linkats_quoteinside_link_v4_13.asset_class = {}
@@ -387,7 +387,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.asset_class.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Num Priced Mp: Number of market participants at the bid inside price level.
 
 otcmarkets_linkats_quoteinside_link_v4_13.bid_num_priced_mp = {}
@@ -415,7 +415,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.bid_num_priced_mp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid price with 6 decimal places assumed.
 
 otcmarkets_linkats_quoteinside_link_v4_13.bid_price = {}
@@ -449,7 +449,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.bid_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Unsigned Integer 4: Number of shares at the bid.
 
 otcmarkets_linkats_quoteinside_link_v4_13.bid_size_unsigned_integer_4 = {}
@@ -477,7 +477,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.bid_size_unsigned_integer_4.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Unsigned Integer 8: Number of shares, 8 decimal places assumed.
 
 otcmarkets_linkats_quoteinside_link_v4_13.bid_size_unsigned_integer_8 = {}
@@ -511,7 +511,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.bid_size_unsigned_integer_8.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Time Milli: Bid timestamp in milliseconds since UTC epoch.
 
 otcmarkets_linkats_quoteinside_link_v4_13.bid_time_milli = {}
@@ -539,7 +539,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.bid_time_milli.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Seq Num: Monotonically increasing message sequence number at the channel level.
 
 otcmarkets_linkats_quoteinside_link_v4_13.channel_seq_num = {}
@@ -567,7 +567,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.channel_seq_num.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Ask Price: Ask price with 6 decimal places assumed.
 
 otcmarkets_linkats_quoteinside_link_v4_13.fractional_ask_price = {}
@@ -601,7 +601,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.fractional_ask_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Bid Price: Bid price with 6 decimal places assumed.
 
 otcmarkets_linkats_quoteinside_link_v4_13.fractional_bid_price = {}
@@ -635,7 +635,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.fractional_bid_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Price: Price with 6 decimal places assumed.
 
 otcmarkets_linkats_quoteinside_link_v4_13.fractional_price = {}
@@ -669,7 +669,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.fractional_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Action: Inside action indicator (Add, Delete, Spin).
 
 otcmarkets_linkats_quoteinside_link_v4_13.inside_action = {}
@@ -703,7 +703,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.inside_action.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Id: Unique inside quote identifier.
 
 otcmarkets_linkats_quoteinside_link_v4_13.inside_id = {}
@@ -731,7 +731,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.inside_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Time Milli: Timestamp in milliseconds since UTC epoch.
 
 otcmarkets_linkats_quoteinside_link_v4_13.inside_time_milli = {}
@@ -759,7 +759,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.inside_time_milli.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_quoteinside_link_v4_13.last_update_milli = {}
@@ -787,7 +787,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.last_update_milli.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close: Anticipated market close time in milliseconds since UTC epoch.
 
 otcmarkets_linkats_quoteinside_link_v4_13.market_close = {}
@@ -815,7 +815,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.market_close.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close Time Milli: Market close time in milliseconds since UTC epoch midnight.
 
 otcmarkets_linkats_quoteinside_link_v4_13.market_close_time_milli = {}
@@ -843,7 +843,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.market_close_time_milli.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Msg Ct: Total day message count.
 
 otcmarkets_linkats_quoteinside_link_v4_13.market_msg_ct = {}
@@ -871,7 +871,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.market_msg_ct.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Open: Market open time in milliseconds since UTC epoch.
 
 otcmarkets_linkats_quoteinside_link_v4_13.market_open = {}
@@ -899,7 +899,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.market_open.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in packet
 
 otcmarkets_linkats_quoteinside_link_v4_13.message_count = {}
@@ -927,7 +927,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Size of message in bytes
 
 otcmarkets_linkats_quoteinside_link_v4_13.message_size = {}
@@ -955,7 +955,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.message_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 otcmarkets_linkats_quoteinside_link_v4_13.message_type = {}
@@ -996,7 +996,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Notional Value: Notional value below which quotes and trade messages cannot be entered.
 
 otcmarkets_linkats_quoteinside_link_v4_13.min_notional_value = {}
@@ -1024,7 +1024,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.min_notional_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Quote Size: Minimum size that can be entered on a quote. Zero means any size can be entered,
 -- even fractions below 1.
 
@@ -1053,7 +1053,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.min_quote_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Priced Mp: Number of market participants at the inside price level.
 
 otcmarkets_linkats_quoteinside_link_v4_13.num_priced_mp = {}
@@ -1081,7 +1081,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.num_priced_mp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Milli: Milliseconds since local time midnight (EST/EDT)
 
 otcmarkets_linkats_quoteinside_link_v4_13.packet_milli = {}
@@ -1140,7 +1140,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.packet_milli.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: Size of packet in bytes
 
 otcmarkets_linkats_quoteinside_link_v4_13.packet_size = {}
@@ -1168,7 +1168,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.packet_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price with 6 decimal places assumed.
 
 otcmarkets_linkats_quoteinside_link_v4_13.price = {}
@@ -1202,7 +1202,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reporting Status: Reporting status of the issuer.
 
 otcmarkets_linkats_quoteinside_link_v4_13.reporting_status = {}
@@ -1244,7 +1244,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.reporting_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Action: Security action indicator.
 
 otcmarkets_linkats_quoteinside_link_v4_13.security_action = {}
@@ -1279,7 +1279,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.security_action.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Unique security ID issued by OTC Markets.
 
 otcmarkets_linkats_quoteinside_link_v4_13.security_id = {}
@@ -1307,7 +1307,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.security_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: Current security status.
 
 otcmarkets_linkats_quoteinside_link_v4_13.security_status = {}
@@ -1345,7 +1345,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.security_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Channel specific Sequence number of packet
 
 otcmarkets_linkats_quoteinside_link_v4_13.seq_num = {}
@@ -1373,7 +1373,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.seq_num.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Unsigned Integer 4: Number of shares at the inside price level.
 
 otcmarkets_linkats_quoteinside_link_v4_13.size_unsigned_integer_4 = {}
@@ -1401,7 +1401,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.size_unsigned_integer_4.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Unsigned Integer 8: Number of shares, 8 decimal places assumed.
 
 otcmarkets_linkats_quoteinside_link_v4_13.size_unsigned_integer_8 = {}
@@ -1435,7 +1435,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.size_unsigned_integer_8.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin End Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_quoteinside_link_v4_13.spin_end_time_milli = {}
@@ -1463,7 +1463,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.spin_end_time_milli.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Last Seq Num: Last sequence number applied to this spin.
 
 otcmarkets_linkats_quoteinside_link_v4_13.spin_last_seq_num = {}
@@ -1491,7 +1491,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.spin_last_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Msg Ct: Total number of messages in the spin.
 
 otcmarkets_linkats_quoteinside_link_v4_13.spin_msg_ct = {}
@@ -1519,7 +1519,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.spin_msg_ct.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Start Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_quoteinside_link_v4_13.spin_start_time_milli = {}
@@ -1547,7 +1547,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.spin_start_time_milli.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Type
 
 otcmarkets_linkats_quoteinside_link_v4_13.spin_type = {}
@@ -1581,7 +1581,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.spin_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the
 -- SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier.
 
@@ -1610,7 +1610,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tier: Market tier assigned by OTC Markets Group.
 
 otcmarkets_linkats_quoteinside_link_v4_13.tier = {}
@@ -1659,7 +1659,7 @@ end
 -- Dissect OtcMarkets LinkAts QuoteInside Link 4.13
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Flags: Notes security level attributes
 
 otcmarkets_linkats_quoteinside_link_v4_13.security_flags = {}
@@ -1753,7 +1753,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.security_flags.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Security Message: The Security Message is included in all the quote channels and
 -- provides basic security attribute information.
 
@@ -1840,7 +1840,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.fractional_security_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Flags: Inside Quote Information
 
 otcmarkets_linkats_quoteinside_link_v4_13.quote_flags = {}
@@ -1926,7 +1926,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.quote_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Inside Update Message: Quote update information for the Quote Inside channel and the
 -- Quote Inside with Global OTC data channel.
 
@@ -1993,7 +1993,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.fractional_inside_update_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Inside Message: This message is sent on the Quote Inside Channel and the Quote Inside
 -- with Global OTC data channel.
 
@@ -2084,7 +2084,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.fractional_inside_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Update Message: Quote update information for the Quote Inside channel and the Quote Inside
 -- with Global OTC data channel.
 
@@ -2151,7 +2151,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.inside_update_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Message: This message is sent on the Quote Inside Channel and the Quote Inside with Global
 -- OTC data channel.
 
@@ -2242,7 +2242,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.inside_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Message: The Security Message is included in all quote channels and provides basic
 -- security attribute information.
 
@@ -2321,7 +2321,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.security_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close Message: This message is sent out at 5 PM on all channels. The message can also be
 -- sent mid-day if a technical outage causes a temporary closure of the market.
 
@@ -2372,7 +2372,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.market_close_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Open Message: This message is sent out at 6 AM on all channels. The message can also be
 -- sent mid-day if a technical outage caused a temporary closure of the market.
 
@@ -2423,7 +2423,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.market_open_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Spin Message: This message appears on all quote channels and indicates the end of a spin
 -- message cycle.
 
@@ -2482,7 +2482,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.end_of_spin_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Spin Message: This message appears on all quote channels and indicates the beginning of
 -- a spin message cycle.
 
@@ -2537,7 +2537,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.start_of_spin_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 otcmarkets_linkats_quoteinside_link_v4_13.payload = {}
@@ -2566,7 +2566,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Otc Udp Message Header
 
 otcmarkets_linkats_quoteinside_link_v4_13.message_header = {}
@@ -2612,7 +2612,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 otcmarkets_linkats_quoteinside_link_v4_13.message = {}
@@ -2682,7 +2682,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Packet: Otc Markets heartbeat, a packet header with no messages behind it
 
 otcmarkets_linkats_quoteinside_link_v4_13.heartbeat_packet = {}
@@ -2701,7 +2701,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.heartbeat_packet.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: Branch
 
 otcmarkets_linkats_quoteinside_link_v4_13.message_block = {}
@@ -2729,7 +2729,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.message_block.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flag: Packet Flags
 
 otcmarkets_linkats_quoteinside_link_v4_13.packet_flag = {}
@@ -2798,7 +2798,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.packet_flag.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 otcmarkets_linkats_quoteinside_link_v4_13.packet_header = {}
@@ -2859,7 +2859,7 @@ otcmarkets_linkats_quoteinside_link_v4_13.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Otc Udp Packet
 
 otcmarkets_linkats_quoteinside_link_v4_13.packet = {}

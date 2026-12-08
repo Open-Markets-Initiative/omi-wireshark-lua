@@ -187,7 +187,7 @@ end
 -- Cboe EdgaEquities SummaryDepth Csdp 1.0.7 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Block Size: Size of each ADAP Block message
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_block_size = {}
@@ -215,7 +215,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_block_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Blocks: Number of ADAP Blocks messages to follow
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_blocks = {}
@@ -243,7 +243,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_blocks.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe Cumulative Executed Volume: Cumulative number of shares traded today.
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume = {}
@@ -271,7 +271,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Execution identifier of this trade. Execution ID is also referenced in the Trade
 -- Break message.
 
@@ -300,7 +300,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.execution_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Status
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.halt_status = {}
@@ -336,7 +336,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.halt_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Last trade price.
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.last_price = {}
@@ -370,7 +370,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.last_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Quantity: Last trade quantity.
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.last_quantity = {}
@@ -398,7 +398,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.last_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Timestamp: Timestamp of the last matching engine message that updated the quote
 -- information for this symbol in the Cboe Summary Depth server's cache. Encoded as the number of
 -- nanoseconds since midnight.
@@ -459,7 +459,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.last_update_timestamp.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -488,7 +488,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.market_status = {}
@@ -522,7 +522,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.market_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.message_count = {}
@@ -550,7 +550,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.message_length = {}
@@ -578,7 +578,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.message_type = {}
@@ -628,7 +628,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Price level to add/update in the ADAP book.
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.price_long = {}
@@ -662,7 +662,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.price_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Price level to add/update in the ADAP book.
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.price_short = {}
@@ -696,7 +696,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.price_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Quantity of shares at this price level in the ADAP book. A value of zero implies
 -- deletion of this ADAP level.
 
@@ -725,7 +725,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.quantity_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Quantity of shares at this price level in the ADAP book. A value of zero implies
 -- deletion of this ADAP level.
 
@@ -754,7 +754,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.quantity_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.reg_sho_action = {}
@@ -787,7 +787,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.reg_sho_action.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.reserved_1 = {}
@@ -815,7 +815,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.reserved_8 = {}
@@ -843,7 +843,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.reserved_8.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.retail_price_improvement = {}
@@ -878,7 +878,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.retail_price_improvement.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.sequence = {}
@@ -906,7 +906,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.sequence.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Indicator
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.session_indicator = {}
@@ -939,7 +939,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.session_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.side = {}
@@ -972,7 +972,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spare Reserved 1: Spare
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.spare_reserved_1 = {}
@@ -1000,7 +1000,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.spare_reserved_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.symbol = {}
@@ -1025,7 +1025,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp of when the Market Status changed, encoded as the number of nanoseconds
 -- since midnight.
 
@@ -1085,7 +1085,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time the trade occurred, encoded as the number of nanoseconds since
 -- midnight.
 
@@ -1145,7 +1145,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.transaction_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.unit = {}
@@ -1178,7 +1178,7 @@ end
 -- Dissect Cboe EdgaEquities SummaryDepth Csdp 1.0.7
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a security on the Cboe exchange.
 
@@ -1241,7 +1241,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.trading_status_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Flags
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.trade_break_flags = {}
@@ -1282,7 +1282,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.trade_break_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution on the Cboe exchange
 -- is broken.
 
@@ -1357,7 +1357,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.trade_break_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.trade_flags = {}
@@ -1408,7 +1408,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.trade_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Trade messages are sent when an order is executed in whole or in part on the Cboe
 -- exchange.
 
@@ -1491,7 +1491,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpi Message: The Retail Price Improvement (RPI) message is a retail liquidity indicator that
 -- includes symbol and side, but not price and size.
 
@@ -1550,7 +1550,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.rpi_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Update Adap Block
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.long_update_adap_block = {}
@@ -1608,7 +1608,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.long_update_adap_block.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Update Adap Block
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.short_update_adap_block = {}
@@ -1666,7 +1666,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.short_update_adap_block.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Update: Branch
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_update = {}
@@ -1687,7 +1687,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_update.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Block
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_block = {}
@@ -1736,7 +1736,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_block.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Flags
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_flags = {}
@@ -1798,7 +1798,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Message: Each ADAP message delivers one or more updates for a Symbol's ADAP book.
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_message = {}
@@ -1884,7 +1884,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.adap_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe Market Status Message: The Cboe Market Status message is disseminated to reflect a change in
 -- the status of the market.
 
@@ -1943,7 +1943,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.cboe_market_status_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clear Quote Message: The Clear Quote message instructs feed recipients to clear all quotes and
 -- ADAP information for the specified symbol. This message does not affect the executed volume of
 -- the symbol.
@@ -1999,7 +1999,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.clear_quote_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.payload = {}
@@ -2038,7 +2038,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.message_header = {}
@@ -2084,7 +2084,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.message = {}
@@ -2154,7 +2154,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.heartbeat = {}
@@ -2173,7 +2173,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.messages = {}
@@ -2201,7 +2201,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.messages.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.packet_header = {}
@@ -2258,7 +2258,7 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_edgaequities_summarydepth_csdp_v1_0_7.packet = {}

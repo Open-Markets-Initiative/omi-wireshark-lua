@@ -109,7 +109,7 @@ local tree = {
 -- Nyse NyseOptions CommonClient Pillar 2.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -152,7 +152,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.delivery_flag.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_nyseoptions_commonclient_pillar_v2_6.message_size = {}
@@ -180,7 +180,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.message_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_nyseoptions_commonclient_pillar_v2_6.message_type = {}
@@ -208,7 +208,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds = {}
@@ -236,7 +236,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs = {}
@@ -264,7 +264,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Raw message bytes
 
 nyse_nyseoptions_commonclient_pillar_v2_6.payload = {}
@@ -285,7 +285,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.payload.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size = {}
@@ -313,7 +313,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_nyseoptions_commonclient_pillar_v2_6.seconds = {}
@@ -341,7 +341,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.seconds.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_nyseoptions_commonclient_pillar_v2_6.seq_num = {}
@@ -374,7 +374,7 @@ end
 -- Dissect Nyse NyseOptions CommonClient Pillar 2.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_nyseoptions_commonclient_pillar_v2_6.message_header = {}
@@ -420,7 +420,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_nyseoptions_commonclient_pillar_v2_6.message = {}
@@ -487,7 +487,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_nyseoptions_commonclient_pillar_v2_6.heartbeat = {}
@@ -506,7 +506,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_nyseoptions_commonclient_pillar_v2_6.messages = {}
@@ -534,7 +534,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.messages.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_nyseoptions_commonclient_pillar_v2_6.send_time = {}
@@ -597,7 +597,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.send_time.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_nyseoptions_commonclient_pillar_v2_6.packet_header = {}
@@ -655,7 +655,7 @@ nyse_nyseoptions_commonclient_pillar_v2_6.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_nyseoptions_commonclient_pillar_v2_6.packet = {}

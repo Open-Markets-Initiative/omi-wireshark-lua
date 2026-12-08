@@ -292,7 +292,7 @@ end
 -- Box BoxOptions SolaTradeReporting Atr 4.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type: Account type of the Executing Broker of the trade 6: Public Customer 7: Broker
 -- Dealer 8: Market Maker T: Professional Customer V: Floor Broker Customer W: Broker Dealer cleared
 -- as Customer X: Away Market Maker Y: Floor Broker Dealer Z: Floor Market Maker FLEX Symbology:
@@ -337,7 +337,7 @@ box_boxoptions_solatradereporting_atr_v4_5.account_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Acknowledgement Sequence Number: Original outbound number of the message being acknowledged,
 -- right justified and zero padded
 
@@ -366,7 +366,7 @@ box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Client Memo: Left justified, right blank filled Free text field
 
 box_boxoptions_solatradereporting_atr_v4_5.additional_client_memo = {}
@@ -391,7 +391,7 @@ box_boxoptions_solatradereporting_atr_v4_5.additional_client_memo.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Firm: Contains the numeric portion of the BOX Participant ID (FirmID) to which this
 -- message is to be drop-copied In the [0001,9999] range Right justified, zero padded
 
@@ -432,7 +432,7 @@ box_boxoptions_solatradereporting_atr_v4_5.additional_firm.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Account Number: Left justified, right blank filled Used with Client Order ID and Client
 -- Memo for Order Identification
 
@@ -458,7 +458,7 @@ box_boxoptions_solatradereporting_atr_v4_5.client_account_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Memo: Left justified, right blank filled Used with Client Account Number and Client Order
 -- ID for Order Identification
 
@@ -484,7 +484,7 @@ box_boxoptions_solatradereporting_atr_v4_5.client_memo.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Left justified, right blank filled Used with Client Account Number and Client
 -- Memo for Order Identification
 
@@ -510,7 +510,7 @@ box_boxoptions_solatradereporting_atr_v4_5.client_order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta Broker: Contains the numeric portion of the Firm ID who will receive the trade in a CMTA
 
 box_boxoptions_solatradereporting_atr_v4_5.cmta_broker = {}
@@ -550,7 +550,7 @@ box_boxoptions_solatradereporting_atr_v4_5.cmta_broker.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Byte: Unused, always blank
 
 box_boxoptions_solatradereporting_atr_v4_5.control_byte = {}
@@ -578,7 +578,7 @@ box_boxoptions_solatradereporting_atr_v4_5.control_byte.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Destination: Contains the mnemonic of the message destination, Box for Box or the firm's clearing
 -- number
 
@@ -604,7 +604,7 @@ box_boxoptions_solatradereporting_atr_v4_5.destination.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Refer to Error Codes below.
 
 box_boxoptions_solatradereporting_atr_v4_5.error_code = {}
@@ -644,7 +644,7 @@ box_boxoptions_solatradereporting_atr_v4_5.error_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Text: Contains the error description.
 
 box_boxoptions_solatradereporting_atr_v4_5.error_text = {}
@@ -669,7 +669,7 @@ box_boxoptions_solatradereporting_atr_v4_5.error_text.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Broker: Contains the numeric portion of the BOX Participant ID executing the trade In
 -- the [0001,9999] range Right justified, zero padded
 
@@ -710,7 +710,7 @@ box_boxoptions_solatradereporting_atr_v4_5.executing_broker.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the instrument YYMMDD
 
 box_boxoptions_solatradereporting_atr_v4_5.expiration_date = {}
@@ -735,7 +735,7 @@ box_boxoptions_solatradereporting_atr_v4_5.expiration_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up Destination: Firm ID to which the trade is given up, as per the same field defined in the
 -- Give-Up Agreement.
 
@@ -761,7 +761,7 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up_destination.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up Firm: Contains the Give-Up Firm Applies only for Message Type 52 (New Give-Up) or Message
 -- Type 53 (Modify Give-Up), otherwise leave blank. The guide states no data type for this field;
 -- read as alphabetic, as every other firm field of this width is.
@@ -798,7 +798,7 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up_firm.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up Source: Firm ID that is giving up the trade, as per the same field defined in the Give-Up
 -- Agreement.
 
@@ -824,7 +824,7 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up_source.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Sequence Number: The ATR Server will begin at this specific sequence number In the
 -- [1,99999999] range Right justified, zero padded
 
@@ -865,7 +865,7 @@ box_boxoptions_solatradereporting_atr_v4_5.initial_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last User Sequence Number: This will be the last user sequence number which was sent by the
 -- Participant to the ATR Server.
 
@@ -906,7 +906,7 @@ box_boxoptions_solatradereporting_atr_v4_5.last_user_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Status: Possible values: ? : Unknown ’ ’: None M: Maker T: Taker
 
 box_boxoptions_solatradereporting_atr_v4_5.liquidity_status = {}
@@ -939,7 +939,7 @@ box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number: In the [0001,9999] range Right justified, zero padded
 
 box_boxoptions_solatradereporting_atr_v4_5.member_number = {}
@@ -979,7 +979,7 @@ box_boxoptions_solatradereporting_atr_v4_5.member_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Flag: Whether the message is a retransmission or a duplicate, blank for a normal message
 
 box_boxoptions_solatradereporting_atr_v4_5.message_flag = {}
@@ -1012,7 +1012,7 @@ box_boxoptions_solatradereporting_atr_v4_5.message_flag.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The two digits naming which message follows the header
 
 box_boxoptions_solatradereporting_atr_v4_5.message_type = {}
@@ -1066,7 +1066,7 @@ box_boxoptions_solatradereporting_atr_v4_5.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Position of the trade O: Open C: Close
 
 box_boxoptions_solatradereporting_atr_v4_5.open_close = {}
@@ -1099,7 +1099,7 @@ box_boxoptions_solatradereporting_atr_v4_5.open_close.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opposite Account Type: Account type of the opposite Executing Broker of the trade 6: Public
 -- Customer 7: Broker Dealer 8: Market Maker T: Professional Customer V: Floor Broker Customer W:
 -- Broker Dealer cleared as Customer X: Away Market Maker Y: Floor Broker Dealer Z: Floor Market
@@ -1142,7 +1142,7 @@ box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opposite Executing Broker: Populated with the Counterpart Executing Firm ID when the message is
 -- sent to the Executing Broker Otherwise will be filled with ‘0000’.
 
@@ -1183,7 +1183,7 @@ box_boxoptions_solatradereporting_atr_v4_5.opposite_executing_broker.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: C: Call P: Put Blank: If not an option
 
 box_boxoptions_solatradereporting_atr_v4_5.option_type = {}
@@ -1216,7 +1216,7 @@ box_boxoptions_solatradereporting_atr_v4_5.option_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parent Transaction Id: This field will be empty for Trade(30) and TradeCancel (31) Otherwise, it
 -- identifies the Parent Transaction Id of of the Trade For example: For an Allocation, the Unique
 -- Transaction Id is for the Allocation message, and the Parent Transaction Id refers to its parent
@@ -1259,7 +1259,7 @@ box_boxoptions_solatradereporting_atr_v4_5.parent_transaction_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Session Name: Session Name of the Participant who executed the trade Filled for
 -- Regular (Trade, Trade Cancel, Allocation and Allocation Cancel) Empty for AsOf (Trade, Trade
 -- Cancel, Allocation and Allocation Cancel) when TradeType is ‘A’ (AsOf)
@@ -1286,7 +1286,7 @@ box_boxoptions_solatradereporting_atr_v4_5.participant_session_name.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Md 5 Encryption: Used when establishing an ATR Logical connection See Section 7 for
 -- details on how to encode password. (Please contact BOX MOC for details about new password
 -- procedure or password reset)
@@ -1316,7 +1316,7 @@ box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Transaction price Right justified, Zero padded
 
 box_boxoptions_solatradereporting_atr_v4_5.price = {}
@@ -1363,7 +1363,7 @@ box_boxoptions_solatradereporting_atr_v4_5.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: Protocol versions supported: A2, A3
 
 box_boxoptions_solatradereporting_atr_v4_5.protocol_version = {}
@@ -1388,7 +1388,7 @@ box_boxoptions_solatradereporting_atr_v4_5.protocol_version.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Message Type: Message Type of the message which caused the error.
 
 box_boxoptions_solatradereporting_atr_v4_5.reference_message_type = {}
@@ -1428,7 +1428,7 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trade Number: Identification of the Trade received from the Message Type 30 - Trade
 -- This refers to the Trade Number under which a New Allocation (or Give-Up) is to be created or
 -- under which an existing Allocation (or Give-Up) is to be modified.
@@ -1455,7 +1455,7 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_trade_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Transaction Id: For Message Type 42 – New Allocation Identifies the Unique Transaction
 -- ID of the parent Trade under which the Allocation is to be created. For Message Type 43 – Modify
 -- Allocation Identifies the Unique Transaction ID of the original Allocation which is to be
@@ -1500,7 +1500,7 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_transaction_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: If the sequence number is higher than any message number known to the ATR
 -- Server, the Participant will receive the next message from the last sequence number which was
 -- sent by the ATR Server. In the [1,99999999] range, right justified, zero padded
@@ -1542,7 +1542,7 @@ box_boxoptions_solatradereporting_atr_v4_5.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sola Message End: End of text, an ascii character of 0x03, closing every Atr message
 
 box_boxoptions_solatradereporting_atr_v4_5.sola_message_end = {}
@@ -1574,7 +1574,7 @@ box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Contains the mnemonic of the message source
 
 box_boxoptions_solatradereporting_atr_v4_5.source = {}
@@ -1599,7 +1599,7 @@ box_boxoptions_solatradereporting_atr_v4_5.source.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Option Strike Price The format is defined by the new field ‘Strike Price Fraction
 -- Indicator’. Filled with zero when the instrument is not an option Right justified, Zero padded
 
@@ -1640,7 +1640,7 @@ box_boxoptions_solatradereporting_atr_v4_5.strike_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Fraction Indicator: Define the number of decimal places or fraction positions
 
 box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator = {}
@@ -1688,7 +1688,7 @@ box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Trader Id: For Allocation (40) and Allocation Cancel (41) messages, the 'Sub-trader ID' field
 -- contains the Market Maker OCC sub-account. For Trade (30) and Trade Cancel (31) messages, the
 -- ‘Sub-trader ID’ field contains the last 2 digits of the Trader ID.
@@ -1715,7 +1715,7 @@ box_boxoptions_solatradereporting_atr_v4_5.sub_trader_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument symbol Left justified, Blank padded
 
 box_boxoptions_solatradereporting_atr_v4_5.symbol = {}
@@ -1740,7 +1740,7 @@ box_boxoptions_solatradereporting_atr_v4_5.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Time at which the Client Signon is sent (HHMMSS)
 
 box_boxoptions_solatradereporting_atr_v4_5.time = {}
@@ -1777,7 +1777,7 @@ box_boxoptions_solatradereporting_atr_v4_5.time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time at which the trade occurred (Eastern Time) HHMMSS
 
 box_boxoptions_solatradereporting_atr_v4_5.timestamp = {}
@@ -1806,7 +1806,7 @@ box_boxoptions_solatradereporting_atr_v4_5.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Standard TradeId consisting of: Side field: only the first letter of the verb,
 -- i.e., "B" for Buy and "S" for Sell InstrumentId and GroupId field TradeId field
 
@@ -1832,7 +1832,7 @@ box_boxoptions_solatradereporting_atr_v4_5.trade_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Possible values: N: Normal – A regular trade O: CrossedOrders – A trade with the same
 -- Firm ID on both sides T: TraderCrossedOrders – A trade with the same Trader ID on both sides M:
 -- TPR Trade – A trade done by a Third Party Router P: PIP – A trade done at the end of a PIP
@@ -1881,7 +1881,7 @@ box_boxoptions_solatradereporting_atr_v4_5.trade_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Type: Side of the trader in the present trade B: Buy S: Sell
 
 box_boxoptions_solatradereporting_atr_v4_5.transaction_type = {}
@@ -1914,7 +1914,7 @@ box_boxoptions_solatradereporting_atr_v4_5.transaction_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unique Transaction Id: Unique Identification for this message. Applies to: Trade (30) Trade
 -- Cancel (31) Allocation (40) Allocation Cancel (41)
 
@@ -1955,7 +1955,7 @@ box_boxoptions_solatradereporting_atr_v4_5.unique_transaction_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Identifies the User for a connection. The Username must be configured by BOX MOC
 -- (Please contact BOX MOC for details)
 
@@ -1984,7 +1984,7 @@ box_boxoptions_solatradereporting_atr_v4_5.username.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Volume of the trade Right justified, Zero padded
 
 box_boxoptions_solatradereporting_atr_v4_5.volume = {}
@@ -2024,7 +2024,7 @@ box_boxoptions_solatradereporting_atr_v4_5.volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price
 
 box_boxoptions_solatradereporting_atr_v4_5.scaled_strike_price = {}
@@ -2120,7 +2120,7 @@ end
 -- Dissect Box BoxOptions SolaTradeReporting Atr 4.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Message: The guide heads this message up to 112 bytes, while the fields it states measure
 -- 114 including the 28 byte header.
 
@@ -2171,7 +2171,7 @@ box_boxoptions_solatradereporting_atr_v4_5.error_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Acknowledgement Message: Action
 
 box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_message = {}
@@ -2190,7 +2190,7 @@ box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_message.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up Cancel: The guide states this message as having the same structure as message type 50,
 -- whose fields are written out here. The guide heads this message 216 bytes, while the fields it
 -- states measure 236 including the 28 byte header.
@@ -2341,7 +2341,7 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up_cancel.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up: The guide heads this message 220 bytes, while the fields it states measure 236 including
 -- the 28 byte header.
 
@@ -2491,7 +2491,7 @@ box_boxoptions_solatradereporting_atr_v4_5.give_up.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Cancel: The guide states this message as having the same structure as message type 30,
 -- whose fields are written out here. The guide heads this message 212 bytes, while the fields it
 -- states measure 228 including the 28 byte header.
@@ -2634,7 +2634,7 @@ box_boxoptions_solatradereporting_atr_v4_5.allocation_cancel.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation: The guide states this message as having the same structure as message type 30, whose
 -- fields are written out here. The guide heads this message 212 bytes, while the fields it states
 -- measure 228 including the 28 byte header.
@@ -2777,7 +2777,7 @@ box_boxoptions_solatradereporting_atr_v4_5.allocation.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel: The guide states this message as having the same structure as message type 30,
 -- whose fields are written out here. The guide heads this message 212 bytes, while the fields it
 -- states measure 228 including the 28 byte header.
@@ -2920,7 +2920,7 @@ box_boxoptions_solatradereporting_atr_v4_5.trade_cancel.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade: The guide heads this message 212 bytes, while the fields it states measure 228 including
 -- the 28 byte header.
 
@@ -3062,7 +3062,7 @@ box_boxoptions_solatradereporting_atr_v4_5.trade.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Signon Acknowledgment
 
 box_boxoptions_solatradereporting_atr_v4_5.client_signon_acknowledgment = {}
@@ -3104,7 +3104,7 @@ box_boxoptions_solatradereporting_atr_v4_5.client_signon_acknowledgment.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Trading: Action
 
 box_boxoptions_solatradereporting_atr_v4_5.end_of_trading = {}
@@ -3123,7 +3123,7 @@ box_boxoptions_solatradereporting_atr_v4_5.end_of_trading.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restart Accepted: Action
 
 box_boxoptions_solatradereporting_atr_v4_5.restart_accepted = {}
@@ -3142,7 +3142,7 @@ box_boxoptions_solatradereporting_atr_v4_5.restart_accepted.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Circuit Assurance: Action
 
 box_boxoptions_solatradereporting_atr_v4_5.circuit_assurance = {}
@@ -3161,7 +3161,7 @@ box_boxoptions_solatradereporting_atr_v4_5.circuit_assurance.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day: Action
 
 box_boxoptions_solatradereporting_atr_v4_5.start_of_day = {}
@@ -3180,7 +3180,7 @@ box_boxoptions_solatradereporting_atr_v4_5.start_of_day.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: The message the header dispatches to, chosen by its message type.
 
 box_boxoptions_solatradereporting_atr_v4_5.server_message = {}
@@ -3212,7 +3212,7 @@ box_boxoptions_solatradereporting_atr_v4_5.server_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Atr message header, twenty eight bytes opening every message either way
 
 box_boxoptions_solatradereporting_atr_v4_5.message_header = {}
@@ -3278,7 +3278,7 @@ box_boxoptions_solatradereporting_atr_v4_5.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sola Frame: One Atr message sent by the Atr server, opened by the header and closed by an
 -- end of text
 
@@ -3369,7 +3369,7 @@ local server_sola_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Atr message sent by the Atr server, opened by the header and closed by an end of
 -- text
 
@@ -3410,7 +3410,7 @@ box_boxoptions_solatradereporting_atr_v4_5.server_packet.dissect = function(buff
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Give Up: The guide states this message as having the same structure as message type 44,
 -- whose fields are written out here.
 
@@ -3457,7 +3457,7 @@ box_boxoptions_solatradereporting_atr_v4_5.delete_give_up.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Give Up: The guide states this message as having the same structure as message type 42,
 -- whose fields are written out here. The guide heads this message 106 bytes, while the fields it
 -- states measure 122 including the 28 byte header.
@@ -3545,7 +3545,7 @@ box_boxoptions_solatradereporting_atr_v4_5.modify_give_up.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Give Up: The guide states this message as having the same structure as message type 42, whose
 -- fields are written out here. The guide heads this message 106 bytes, while the fields it states
 -- measure 122 including the 28 byte header.
@@ -3633,7 +3633,7 @@ box_boxoptions_solatradereporting_atr_v4_5.new_give_up.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Allocation
 
 box_boxoptions_solatradereporting_atr_v4_5.delete_allocation = {}
@@ -3679,7 +3679,7 @@ box_boxoptions_solatradereporting_atr_v4_5.delete_allocation.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Allocation: The guide states this message as having the same structure as message type 42,
 -- whose fields are written out here. The guide heads this message 106 bytes, while the fields it
 -- states measure 122 including the 28 byte header.
@@ -3767,7 +3767,7 @@ box_boxoptions_solatradereporting_atr_v4_5.modify_allocation.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Allocation: The guide heads this message 106 bytes, while the fields it states measure 122
 -- including the 28 byte header.
 
@@ -3854,7 +3854,7 @@ box_boxoptions_solatradereporting_atr_v4_5.new_allocation.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Signon
 
 box_boxoptions_solatradereporting_atr_v4_5.client_signon = {}
@@ -3916,7 +3916,7 @@ box_boxoptions_solatradereporting_atr_v4_5.client_signon.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restart Request
 
 box_boxoptions_solatradereporting_atr_v4_5.restart_request = {}
@@ -3958,7 +3958,7 @@ box_boxoptions_solatradereporting_atr_v4_5.restart_request.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Circuit Response: Action
 
 box_boxoptions_solatradereporting_atr_v4_5.circuit_response = {}
@@ -3977,7 +3977,7 @@ box_boxoptions_solatradereporting_atr_v4_5.circuit_response.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Acknowledgement: Action
 
 box_boxoptions_solatradereporting_atr_v4_5.start_of_day_acknowledgement = {}
@@ -3996,7 +3996,7 @@ box_boxoptions_solatradereporting_atr_v4_5.start_of_day_acknowledgement.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: The message the header dispatches to, chosen by its message type.
 
 box_boxoptions_solatradereporting_atr_v4_5.client_message = {}
@@ -4025,7 +4025,7 @@ box_boxoptions_solatradereporting_atr_v4_5.client_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sola Frame: One Atr message sent by the participant, opened by the header and closed by an
 -- end of text
 
@@ -4116,7 +4116,7 @@ local client_sola_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Atr message sent by the participant, opened by the header and closed by an end of
 -- text
 

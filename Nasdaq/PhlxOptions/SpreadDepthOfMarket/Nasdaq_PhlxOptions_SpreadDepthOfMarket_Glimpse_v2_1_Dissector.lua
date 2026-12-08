@@ -296,7 +296,7 @@ end
 -- Nasdaq PhlxOptions SpreadDepthOfMarket Glimpse 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -337,7 +337,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.accepted_sequence_number.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.accepted_session = {}
@@ -362,7 +362,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.accepted_session.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.client_packet_type = {}
@@ -398,7 +398,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.client_packet_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the strategy in the options market.
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.current_trading_state = {}
@@ -435,7 +435,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.current_trading_state.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.debug_text = {}
@@ -456,7 +456,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.debug_text.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Side: Indicates the side of the order. When Side = O or P price can be ignored.
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.depth_side = {}
@@ -491,7 +491,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.depth_side.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.event_code = {}
@@ -530,7 +530,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.event_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.expiration_day = {}
@@ -558,7 +558,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.expiration_day.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.expiration_month = {}
@@ -586,7 +586,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.expiration_month.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.expiration_year = {}
@@ -614,7 +614,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.expiration_year.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 -- Zero (0) for Stock Leg.
 
@@ -649,7 +649,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.explicit_strike_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.leg_ratio = {}
@@ -677,7 +677,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.leg_ratio.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the strategy
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.number_of_legs = {}
@@ -705,7 +705,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.number_of_legs.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID for this leg, valid for the trading day. The same ID as the corresponding
 -- Option in the Options Directory Message. Zero (0) for Stock Leg.
 
@@ -734,7 +734,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.option_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.option_type = {}
@@ -772,7 +772,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.option_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.order_capacity = {}
@@ -810,7 +810,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.order_capacity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order. The order
 -- reference number is increasing, but not necessarily sequential.
 
@@ -839,7 +839,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.order_reference_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.packet_length = {}
@@ -867,7 +867,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.packet_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.password = {}
@@ -892,7 +892,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.password.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The display price of the new order being added to the book. The price will be zero
 -- for market orders. Fixed point format with 6 whole number places followed by 4 decimal digits.
 
@@ -927,7 +927,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.price_long.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The display price of the new order being added to the book. The price will be zero
 -- for market orders. Fixed point format with 3 whole number places followed by 2 decimal digits.
 
@@ -962,7 +962,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.price_short.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.reject_reason_code = {}
@@ -995,7 +995,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.reject_reason_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1036,7 +1036,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.requested_sequence_number.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1062,7 +1062,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.requested_session.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use.
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.reserved_16 = {}
@@ -1090,7 +1090,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.reserved_16.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.reserved_3 = {}
@@ -1118,7 +1118,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.reserved_3.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.scope = {}
@@ -1151,7 +1151,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.scope.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.security_symbol = {}
@@ -1176,7 +1176,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.security_symbol.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Spread Depth of Market Feed sequence number when the Glimpse snapshot was taken.
 -- To keep the stream current, process the Spread Depth of Market Feed messages beginning with this
 -- sequence number.
@@ -1218,7 +1218,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.sequenced_message_type = {}
@@ -1255,7 +1255,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.sequenced_message_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_packet_type = {}
@@ -1292,7 +1292,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_packet_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the leg
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.side = {}
@@ -1325,7 +1325,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.side.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Option ID assigned daily. Valid for trading day
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.strategy_id = {}
@@ -1353,7 +1353,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.strategy_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.strategy_type = {}
@@ -1395,7 +1395,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.strategy_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.timestamp = {}
@@ -1454,7 +1454,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.timestamp.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Internal system tracking number
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.tracking_number = {}
@@ -1482,7 +1482,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.tracking_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Symbol for the strategy. All legs in this strategy belong to this
 -- Underlying
 
@@ -1508,7 +1508,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.underlying_symbol.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1530,7 +1530,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.unsequenced_message.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.unsequenced_message_type = {}
@@ -1558,7 +1558,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.unsequenced_message_type.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.username = {}
@@ -1583,7 +1583,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.username.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Long: The total quantity of the new order being added to the book
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.volume_long = {}
@@ -1611,7 +1611,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.volume_long.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Short: The total quantity of the new order being added to the book
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.volume_short = {}
@@ -1644,7 +1644,7 @@ end
 -- Dissect Nasdaq PhlxOptions SpreadDepthOfMarket Glimpse 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1664,7 +1664,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.end_of_session.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1684,7 +1684,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_heartbeat.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Message: The Snapshot message reflects the Spread Depth of Market Feed sequence number
 -- at the time the GLIMPSE spin was requested.
 
@@ -1727,7 +1727,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.snapshot_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Form Message: An Add Order Message indicates that a new order has been accepted
 -- and was added to the displayable book.
 
@@ -1810,7 +1810,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.add_order_long_form_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Form Message: An Add Order Message indicates that a new order has been accepted
 -- and was added to the displayable book.
 
@@ -1893,7 +1893,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.add_order_short_form_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trading Action Message: The options system uses this administrative message to indicate
 -- the current trading status of a strategy within the options market.
 
@@ -1948,7 +1948,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.strategy_trading_action_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Information: Leg Information, legs repeated
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.leg_information = {}
@@ -2028,7 +2028,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.leg_information.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Directory Message: A Complex Strategy Directory Message containing the strategy
 -- definition will be sent whenever a complex order is added in the system.
 
@@ -2119,7 +2119,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.complex_strategy_directory_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2170,7 +2170,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.system_event_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2196,7 +2196,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.sequenced_message.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2290,7 +2290,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.sequenced_data_packet.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2333,7 +2333,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.login_rejected_packet.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2387,7 +2387,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.login_accepted_packet.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2443,7 +2443,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.debug_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_payload = {}
@@ -2468,7 +2468,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_payload.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_packet_header = {}
@@ -2514,7 +2514,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_packet_header.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_soup_bin_tcp_packet = {}
@@ -2595,7 +2595,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_packet = {}
@@ -2649,7 +2649,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.server_packet.dissect = func
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2669,7 +2669,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.logout_request.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2689,7 +2689,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.client_heartbeat.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -2751,7 +2751,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.unsequenced_data_packet.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -2806,7 +2806,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.login_request_packet.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.client_payload = {}
@@ -2830,7 +2830,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.client_payload.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.client_packet_header = {}
@@ -2876,7 +2876,7 @@ nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.client_packet_header.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.client_soup_bin_tcp_packet = {}
@@ -2957,7 +2957,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_phlxoptions_spreaddepthofmarket_glimpse_v2_1.client_packet = {}

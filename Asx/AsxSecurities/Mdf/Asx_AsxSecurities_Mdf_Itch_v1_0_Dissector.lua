@@ -363,7 +363,7 @@ end
 -- Asx AsxSecurities Mdf Itch 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Rounding: Accrued interest rounding decimals
 
 asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding = {}
@@ -391,7 +391,7 @@ asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Updown: Accrued interest up/down.
 
 asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown = {}
@@ -425,7 +425,7 @@ asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Currently set to 0. This field will be used in future releases
 
 asx_asxsecurities_mdf_itch_v1_0.action = {}
@@ -459,7 +459,7 @@ asx_asxsecurities_mdf_itch_v1_0.action.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor: Aggressor side
 
 asx_asxsecurities_mdf_itch_v1_0.aggressor = {}
@@ -492,7 +492,7 @@ asx_asxsecurities_mdf_itch_v1_0.aggressor.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alias Name: Alias name of orderbook. The Square Bracket Value from the LongName
 
 asx_asxsecurities_mdf_itch_v1_0.alias_name = {}
@@ -517,7 +517,7 @@ asx_asxsecurities_mdf_itch_v1_0.alias_name.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Date: As of Date if populated, else zero
 
 asx_asxsecurities_mdf_itch_v1_0.as_of_date = {}
@@ -548,7 +548,7 @@ asx_asxsecurities_mdf_itch_v1_0.as_of_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Name: Is currently always set to N/A
 
 asx_asxsecurities_mdf_itch_v1_0.asset_name = {}
@@ -573,7 +573,7 @@ asx_asxsecurities_mdf_itch_v1_0.asset_name.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Ask Quantity At Equilibrium Price: Quantity at equilibrium price on the ask side
 
 asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price = {}
@@ -601,7 +601,7 @@ asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Bid Quantity At Equilibrium Price: Quantity at equilibrium price on the bid side
 
 asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price = {}
@@ -629,7 +629,7 @@ asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Price
 
 asx_asxsecurities_mdf_itch_v1_0.best_ask_price = {}
@@ -663,7 +663,7 @@ asx_asxsecurities_mdf_itch_v1_0.best_ask_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Quantity
 
 asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity = {}
@@ -691,7 +691,7 @@ asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price
 
 asx_asxsecurities_mdf_itch_v1_0.best_bid_price = {}
@@ -725,7 +725,7 @@ asx_asxsecurities_mdf_itch_v1_0.best_bid_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Quantity
 
 asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity = {}
@@ -753,7 +753,7 @@ asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Boq List: Corporate action codes. May be null filled.
 
 asx_asxsecurities_mdf_itch_v1_0.boq_list = {}
@@ -778,7 +778,7 @@ asx_asxsecurities_mdf_itch_v1_0.boq_list.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date: Today's Business Date
 
 asx_asxsecurities_mdf_itch_v1_0.business_date = {}
@@ -809,7 +809,7 @@ asx_asxsecurities_mdf_itch_v1_0.business_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Convention
 
 asx_asxsecurities_mdf_itch_v1_0.calculation_convention = {}
@@ -847,7 +847,7 @@ asx_asxsecurities_mdf_itch_v1_0.calculation_convention.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category: Limit category
 
 asx_asxsecurities_mdf_itch_v1_0.category = {}
@@ -880,7 +880,7 @@ asx_asxsecurities_mdf_itch_v1_0.category.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code: Currently it is set to blank. 6 Letter Code in line with the ISO Standard for
 -- Classification of Financial Instruments.
 
@@ -916,7 +916,7 @@ asx_asxsecurities_mdf_itch_v1_0.cfi_code.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Previous: Change since previous
 
 asx_asxsecurities_mdf_itch_v1_0.change_previous = {}
@@ -944,7 +944,7 @@ asx_asxsecurities_mdf_itch_v1_0.change_previous.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Yesterday: Change since yesterday
 
 asx_asxsecurities_mdf_itch_v1_0.change_yesterday = {}
@@ -972,7 +972,7 @@ asx_asxsecurities_mdf_itch_v1_0.change_yesterday.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Rounding: Clean price rounding decimals
 
 asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding = {}
@@ -1000,7 +1000,7 @@ asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Updown: Clean price up/down.
 
 asx_asxsecurities_mdf_itch_v1_0.clean_price_updown = {}
@@ -1034,7 +1034,7 @@ asx_asxsecurities_mdf_itch_v1_0.clean_price_updown.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Id: Denotes the primary identifier of an order book.
 
 asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id = {}
@@ -1062,7 +1062,7 @@ asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Code: ID of the Underlying instrument (Underlying Order Book ID)
 
 asx_asxsecurities_mdf_itch_v1_0.commodity_code = {}
@@ -1090,7 +1090,7 @@ asx_asxsecurities_mdf_itch_v1_0.commodity_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: The number of Underlying Assets one unit of the derivatives contract is
 -- based on.
 
@@ -1119,7 +1119,7 @@ asx_asxsecurities_mdf_itch_v1_0.contract_multiplier.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Action Code: The name of the CA Code (Appendix 1).
 
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_code = {}
@@ -1185,7 +1185,7 @@ asx_asxsecurities_mdf_itch_v1_0.corporate_action_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Action Id: Identifier of a Corporate Action. (Currently set to 0)
 
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_id = {}
@@ -1213,7 +1213,7 @@ asx_asxsecurities_mdf_itch_v1_0.corporate_action_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Action Status
 
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_status = {}
@@ -1246,7 +1246,7 @@ asx_asxsecurities_mdf_itch_v1_0.corporate_action_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Action Type: The type of the CA Code.
 
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_type = {}
@@ -1279,7 +1279,7 @@ asx_asxsecurities_mdf_itch_v1_0.corporate_action_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Div Date: Coupon date for bond underlying or dividend date for stock underlying.
 
 asx_asxsecurities_mdf_itch_v1_0.coupon_div_date = {}
@@ -1310,7 +1310,7 @@ asx_asxsecurities_mdf_itch_v1_0.coupon_div_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Frequency: Number of coupons per year
 
 asx_asxsecurities_mdf_itch_v1_0.coupon_frequency = {}
@@ -1338,7 +1338,7 @@ asx_asxsecurities_mdf_itch_v1_0.coupon_frequency.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon From Date: Dated date. Contains the date of the underlying from when the coupon interest
 -- is calculated.
 
@@ -1370,7 +1370,7 @@ asx_asxsecurities_mdf_itch_v1_0.coupon_from_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Interest: Coupon interest for the underlying. Only applicable for interest related
 -- underlyings
 
@@ -1399,7 +1399,7 @@ asx_asxsecurities_mdf_itch_v1_0.coupon_interest.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Books Close: Books close date for bond underlying.
 
 asx_asxsecurities_mdf_itch_v1_0.date_books_close = {}
@@ -1430,7 +1430,7 @@ asx_asxsecurities_mdf_itch_v1_0.date_books_close.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Calculation Rule
 
 asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule = {}
@@ -1468,7 +1468,7 @@ asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Count Convention
 
 asx_asxsecurities_mdf_itch_v1_0.day_count_convention = {}
@@ -1506,7 +1506,7 @@ asx_asxsecurities_mdf_itch_v1_0.day_count_convention.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Id: Deal identifier
 
 asx_asxsecurities_mdf_itch_v1_0.deal_id = {}
@@ -1534,7 +1534,7 @@ asx_asxsecurities_mdf_itch_v1_0.deal_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Source
 
 asx_asxsecurities_mdf_itch_v1_0.deal_source = {}
@@ -1581,7 +1581,7 @@ asx_asxsecurities_mdf_itch_v1_0.deal_source.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Time: Nano seconds since Epoch
 
 asx_asxsecurities_mdf_itch_v1_0.deal_time = {}
@@ -1609,7 +1609,7 @@ asx_asxsecurities_mdf_itch_v1_0.deal_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Multiplier: The number of decimals used for Multiplier or Contract Multiplier.
 
 asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier = {}
@@ -1637,7 +1637,7 @@ asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deliverable: Defines if a series can be delivered or not (cash settlement)
 
 asx_asxsecurities_mdf_itch_v1_0.deliverable = {}
@@ -1670,7 +1670,7 @@ asx_asxsecurities_mdf_itch_v1_0.deliverable.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Name: The display name of the state
 
 asx_asxsecurities_mdf_itch_v1_0.display_name = {}
@@ -1695,7 +1695,7 @@ asx_asxsecurities_mdf_itch_v1_0.display_name.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend: The dividend for the stock
 
 asx_asxsecurities_mdf_itch_v1_0.dividend = {}
@@ -1723,7 +1723,7 @@ asx_asxsecurities_mdf_itch_v1_0.dividend.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Document Url: The URL link where more information may be found, typically a document.
 
 asx_asxsecurities_mdf_itch_v1_0.document_url = {}
@@ -1748,7 +1748,7 @@ asx_asxsecurities_mdf_itch_v1_0.document_url.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Expiration Date: The effective expiration date is the actual expiration date of the
 -- series.
 
@@ -1780,7 +1780,7 @@ asx_asxsecurities_mdf_itch_v1_0.effective_expiration_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Date: The last date the CA is active. (Currently set to 0)
 
 asx_asxsecurities_mdf_itch_v1_0.end_date = {}
@@ -1811,7 +1811,7 @@ asx_asxsecurities_mdf_itch_v1_0.end_date.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Month Count Convention: End of month count convention.
 
 asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention = {}
@@ -1846,7 +1846,7 @@ asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price
 
 asx_asxsecurities_mdf_itch_v1_0.equilibrium_price = {}
@@ -1880,7 +1880,7 @@ asx_asxsecurities_mdf_itch_v1_0.equilibrium_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Quantity: The tradable quantity at equilibrium price
 
 asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity = {}
@@ -1908,7 +1908,7 @@ asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System event code
 
 asx_asxsecurities_mdf_itch_v1_0.event_code = {}
@@ -1942,7 +1942,7 @@ asx_asxsecurities_mdf_itch_v1_0.event_code.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Coupon Period
 
 asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period = {}
@@ -1973,7 +1973,7 @@ asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Id: Exchange code
 
 asx_asxsecurities_mdf_itch_v1_0.exchange_id = {}
@@ -2001,7 +2001,7 @@ asx_asxsecurities_mdf_itch_v1_0.exchange_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Name: Exchange Name.
 
 asx_asxsecurities_mdf_itch_v1_0.exchange_name = {}
@@ -2026,7 +2026,7 @@ asx_asxsecurities_mdf_itch_v1_0.exchange_name.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Order Type: Exchange Order Type.
 
 asx_asxsecurities_mdf_itch_v1_0.exchange_order_type = {}
@@ -2060,7 +2060,7 @@ asx_asxsecurities_mdf_itch_v1_0.exchange_order_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Date of expiration. 0 for instruments that do not have an Expiration date
 
 asx_asxsecurities_mdf_itch_v1_0.expiration_date = {}
@@ -2091,7 +2091,7 @@ asx_asxsecurities_mdf_itch_v1_0.expiration_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Externally Price Sourced: Indicates if the Item is externally priced
 
 asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced = {}
@@ -2124,7 +2124,7 @@ asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product
 
 asx_asxsecurities_mdf_itch_v1_0.financial_product = {}
@@ -2171,7 +2171,7 @@ asx_asxsecurities_mdf_itch_v1_0.financial_product.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Settlement Date: First settlement date in YYYYMMDD format.
 
 asx_asxsecurities_mdf_itch_v1_0.first_settlement_date = {}
@@ -2202,7 +2202,7 @@ asx_asxsecurities_mdf_itch_v1_0.first_settlement_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Income Type: Type of fixed income security
 
 asx_asxsecurities_mdf_itch_v1_0.fixed_income_type = {}
@@ -2243,7 +2243,7 @@ asx_asxsecurities_mdf_itch_v1_0.fixed_income_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Foreign Ownership Restriction: Foreign ownership restriction. Incorporated outside country.
 
 asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction = {}
@@ -2276,7 +2276,7 @@ asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header: Header of the message.
 
 asx_asxsecurities_mdf_itch_v1_0.header = {}
@@ -2301,7 +2301,7 @@ asx_asxsecurities_mdf_itch_v1_0.header.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest price of the Order Book during the current day.
 
 asx_asxsecurities_mdf_itch_v1_0.high_price = {}
@@ -2335,7 +2335,7 @@ asx_asxsecurities_mdf_itch_v1_0.high_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market: Indicates if the market is an Index Market.
 
 asx_asxsecurities_mdf_itch_v1_0.index_market = {}
@@ -2368,7 +2368,7 @@ asx_asxsecurities_mdf_itch_v1_0.index_market.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State Level
 
 asx_asxsecurities_mdf_itch_v1_0.instrument_state_level = {}
@@ -2403,7 +2403,7 @@ asx_asxsecurities_mdf_itch_v1_0.instrument_state_level.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: The four-letter instrument Type
 
 asx_asxsecurities_mdf_itch_v1_0.instrument_type = {}
@@ -2428,7 +2428,7 @@ asx_asxsecurities_mdf_itch_v1_0.instrument_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code identifying security
 
 asx_asxsecurities_mdf_itch_v1_0.isin = {}
@@ -2453,7 +2453,7 @@ asx_asxsecurities_mdf_itch_v1_0.isin.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date: Contains the issue date of the underlying if it has a limited lifetime.
 
 asx_asxsecurities_mdf_itch_v1_0.issue_date = {}
@@ -2484,7 +2484,7 @@ asx_asxsecurities_mdf_itch_v1_0.issue_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer: Issuer of underlying
 
 asx_asxsecurities_mdf_itch_v1_0.issuer = {}
@@ -2509,7 +2509,7 @@ asx_asxsecurities_mdf_itch_v1_0.issuer.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Items Url: Characters in Document URL link.
 
 asx_asxsecurities_mdf_itch_v1_0.items_url = {}
@@ -2537,7 +2537,7 @@ asx_asxsecurities_mdf_itch_v1_0.items_url.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Auction Price
 
 asx_asxsecurities_mdf_itch_v1_0.last_auction_price = {}
@@ -2571,7 +2571,7 @@ asx_asxsecurities_mdf_itch_v1_0.last_auction_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Last Traded price
 
 asx_asxsecurities_mdf_itch_v1_0.last_price = {}
@@ -2605,7 +2605,7 @@ asx_asxsecurities_mdf_itch_v1_0.last_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Quantity: Quantity of last trade
 
 asx_asxsecurities_mdf_itch_v1_0.last_quantity = {}
@@ -2633,7 +2633,7 @@ asx_asxsecurities_mdf_itch_v1_0.last_quantity.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Date: This is the last date the asset can be traded.
 
 asx_asxsecurities_mdf_itch_v1_0.last_traded_date = {}
@@ -2664,7 +2664,7 @@ asx_asxsecurities_mdf_itch_v1_0.last_traded_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Time: Used in conjunction with Last Traded Date. Set to null if no Last Trading time
 
 asx_asxsecurities_mdf_itch_v1_0.last_trading_time = {}
@@ -2689,7 +2689,7 @@ asx_asxsecurities_mdf_itch_v1_0.last_trading_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Order Book Id: Order book ID of Leg instrument
 
 asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id = {}
@@ -2717,7 +2717,7 @@ asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 asx_asxsecurities_mdf_itch_v1_0.leg_ratio = {}
@@ -2745,7 +2745,7 @@ asx_asxsecurities_mdf_itch_v1_0.leg_ratio.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 asx_asxsecurities_mdf_itch_v1_0.leg_side = {}
@@ -2778,7 +2778,7 @@ asx_asxsecurities_mdf_itch_v1_0.leg_side.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level: The numeric order of the price level, where 1 is the first price level.
 
 asx_asxsecurities_mdf_itch_v1_0.level = {}
@@ -2806,7 +2806,7 @@ asx_asxsecurities_mdf_itch_v1_0.level.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Update Action: Type of market update action.
 
 asx_asxsecurities_mdf_itch_v1_0.level_update_action = {}
@@ -2840,7 +2840,7 @@ asx_asxsecurities_mdf_itch_v1_0.level_update_action.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human-readable long name of orderbook
 
 asx_asxsecurities_mdf_itch_v1_0.long_name = {}
@@ -2865,7 +2865,7 @@ asx_asxsecurities_mdf_itch_v1_0.long_name.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest price of the Order Book during the current day.
 
 asx_asxsecurities_mdf_itch_v1_0.low_price = {}
@@ -2899,7 +2899,7 @@ asx_asxsecurities_mdf_itch_v1_0.low_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit: The Lower Price Limit. Min Long Value means limit is removed/no limits
 
 asx_asxsecurities_mdf_itch_v1_0.lower_limit = {}
@@ -2933,7 +2933,7 @@ asx_asxsecurities_mdf_itch_v1_0.lower_limit.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id
 
 asx_asxsecurities_mdf_itch_v1_0.market_id = {}
@@ -2961,7 +2961,7 @@ asx_asxsecurities_mdf_itch_v1_0.market_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Name: Market Name.
 
 asx_asxsecurities_mdf_itch_v1_0.market_name = {}
@@ -2986,7 +2986,7 @@ asx_asxsecurities_mdf_itch_v1_0.market_name.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Type
 
 asx_asxsecurities_mdf_itch_v1_0.market_type = {}
@@ -3025,7 +3025,7 @@ asx_asxsecurities_mdf_itch_v1_0.market_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Contains the maturity date of the underlying if it has a limited lifetime.
 
 asx_asxsecurities_mdf_itch_v1_0.maturity_date = {}
@@ -3056,7 +3056,7 @@ asx_asxsecurities_mdf_itch_v1_0.maturity_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Order Quantity: For ASX this is the Max value for the field
 
 asx_asxsecurities_mdf_itch_v1_0.max_order_quantity = {}
@@ -3084,7 +3084,7 @@ asx_asxsecurities_mdf_itch_v1_0.max_order_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Level: The maximum price level. Price levels above Maximum Level shall be deleted by a
 -- consumer.
 
@@ -3113,7 +3113,7 @@ asx_asxsecurities_mdf_itch_v1_0.maximum_level.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 asx_asxsecurities_mdf_itch_v1_0.message_count = {}
@@ -3141,7 +3141,7 @@ asx_asxsecurities_mdf_itch_v1_0.message_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Information Type: Kind of message sent in announcement.
 
 asx_asxsecurities_mdf_itch_v1_0.message_information_type = {}
@@ -3176,7 +3176,7 @@ asx_asxsecurities_mdf_itch_v1_0.message_information_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Item: A row in the message.
 
 asx_asxsecurities_mdf_itch_v1_0.message_item = {}
@@ -3201,7 +3201,7 @@ asx_asxsecurities_mdf_itch_v1_0.message_item.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 asx_asxsecurities_mdf_itch_v1_0.message_length = {}
@@ -3229,7 +3229,7 @@ asx_asxsecurities_mdf_itch_v1_0.message_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Priority
 
 asx_asxsecurities_mdf_itch_v1_0.message_priority = {}
@@ -3264,7 +3264,7 @@ asx_asxsecurities_mdf_itch_v1_0.message_priority.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Source: A description of the source of the message, e.g. the market control.
 
 asx_asxsecurities_mdf_itch_v1_0.message_source = {}
@@ -3289,7 +3289,7 @@ asx_asxsecurities_mdf_itch_v1_0.message_source.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 asx_asxsecurities_mdf_itch_v1_0.message_type = {}
@@ -3343,7 +3343,7 @@ asx_asxsecurities_mdf_itch_v1_0.message_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Order Quantity: For ASX this will be set to 1
 
 asx_asxsecurities_mdf_itch_v1_0.min_order_quantity = {}
@@ -3371,7 +3371,7 @@ asx_asxsecurities_mdf_itch_v1_0.min_order_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Value For Initial Trade Report: The required minimum trade value for initial trade
 -- reports.
 
@@ -3400,7 +3400,7 @@ asx_asxsecurities_mdf_itch_v1_0.minimum_value_for_initial_trade_report.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier: Specifies the ratio or multiply factor used to convert from contracts to shares.
 
 asx_asxsecurities_mdf_itch_v1_0.multiplier = {}
@@ -3428,7 +3428,7 @@ asx_asxsecurities_mdf_itch_v1_0.multiplier.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name Of The Instrument State Level: Name of the applicable Instrument State level.
 
 asx_asxsecurities_mdf_itch_v1_0.name_of_the_instrument_state_level = {}
@@ -3453,7 +3453,7 @@ asx_asxsecurities_mdf_itch_v1_0.name_of_the_instrument_state_level.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value
 
 asx_asxsecurities_mdf_itch_v1_0.nominal_value = {}
@@ -3481,7 +3481,7 @@ asx_asxsecurities_mdf_itch_v1_0.nominal_value.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In: Currently not in use
 
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in = {}
@@ -3509,7 +3509,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value: This value defines the number of decimals in Nominal Value.
 
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value = {}
@@ -3537,7 +3537,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: This value defines the number of decimals used in price for this
 -- order book.
 
@@ -3566,7 +3566,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Strike Price: This value defines the number of decimals used in Strike
 -- Price for this order book.
 
@@ -3595,7 +3595,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_strike_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Deletes: Number of Levels deleted in this update. Used for a Price Delete Item.
 
 asx_asxsecurities_mdf_itch_v1_0.number_of_deletes = {}
@@ -3623,7 +3623,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_deletes.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs. Only applicable for combination instruments
 
 asx_asxsecurities_mdf_itch_v1_0.number_of_legs = {}
@@ -3651,7 +3651,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_legs.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Level Items: The number of times the item fields below are repeated.
 
 asx_asxsecurities_mdf_itch_v1_0.number_of_level_items = {}
@@ -3679,7 +3679,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_level_items.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Message Items: The number of message items in the following array. A maximum of 10
 -- items may be used.
 
@@ -3708,7 +3708,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_message_items.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Messages Items: Duplicate field of Number of Message Items. Not used for current
 -- encoding
 
@@ -3737,7 +3737,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_messages_items.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: Number of orders at this level.
 
 asx_asxsecurities_mdf_itch_v1_0.number_of_orders = {}
@@ -3765,7 +3765,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_orders.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Outstanding Equities: The number of shares/equities available for trading at the
 -- exchange, also called floating shares (Currently set to 0).
 
@@ -3794,7 +3794,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_outstanding_equities.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Settlement Days: The number of settlement days applicable for trades in this order book
 
 asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days = {}
@@ -3822,7 +3822,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Tradable Equities: The number of shares/equities held by all shareholders (Currently
 -- set to 0)
 
@@ -3851,7 +3851,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_tradable_equities.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: The total number of trades.
 
 asx_asxsecurities_mdf_itch_v1_0.number_of_trades = {}
@@ -3879,7 +3879,7 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_trades.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest
 
 asx_asxsecurities_mdf_itch_v1_0.open_interest = {}
@@ -3907,7 +3907,7 @@ asx_asxsecurities_mdf_itch_v1_0.open_interest.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: Open price of the Order Book.
 
 asx_asxsecurities_mdf_itch_v1_0.open_price = {}
@@ -3941,7 +3941,7 @@ asx_asxsecurities_mdf_itch_v1_0.open_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Style: The Execution Style
 
 asx_asxsecurities_mdf_itch_v1_0.option_style = {}
@@ -3976,7 +3976,7 @@ asx_asxsecurities_mdf_itch_v1_0.option_style.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 asx_asxsecurities_mdf_itch_v1_0.option_type = {}
@@ -4010,7 +4010,7 @@ asx_asxsecurities_mdf_itch_v1_0.option_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Denotes the primary identifier of an order book.
 
 asx_asxsecurities_mdf_itch_v1_0.order_book_id = {}
@@ -4038,7 +4038,7 @@ asx_asxsecurities_mdf_itch_v1_0.order_book_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Buy: ID of order on buy side if public. Zero otherwise.
 
 asx_asxsecurities_mdf_itch_v1_0.order_id_buy = {}
@@ -4066,7 +4066,7 @@ asx_asxsecurities_mdf_itch_v1_0.order_id_buy.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Sell: ID of order on sell side if public. Zero otherwise.
 
 asx_asxsecurities_mdf_itch_v1_0.order_id_sell = {}
@@ -4094,7 +4094,7 @@ asx_asxsecurities_mdf_itch_v1_0.order_id_sell.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Buy: Participant ID of participant on Buy side if public. Null otherwise.
 
 asx_asxsecurities_mdf_itch_v1_0.participant_id_buy = {}
@@ -4119,7 +4119,7 @@ asx_asxsecurities_mdf_itch_v1_0.participant_id_buy.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Sell: Participant ID of participant on Sell side if public. Null otherwise.
 
 asx_asxsecurities_mdf_itch_v1_0.participant_id_sell = {}
@@ -4144,7 +4144,7 @@ asx_asxsecurities_mdf_itch_v1_0.participant_id_sell.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Is always zero
 
 asx_asxsecurities_mdf_itch_v1_0.partition_id = {}
@@ -4172,7 +4172,7 @@ asx_asxsecurities_mdf_itch_v1_0.partition_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Point Of Movement: Number of points of movement.
 
 asx_asxsecurities_mdf_itch_v1_0.point_of_movement = {}
@@ -4200,7 +4200,7 @@ asx_asxsecurities_mdf_itch_v1_0.point_of_movement.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 asx_asxsecurities_mdf_itch_v1_0.price = {}
@@ -4234,7 +4234,7 @@ asx_asxsecurities_mdf_itch_v1_0.price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Date: The date of the price. Implemented as the date of the updated time stamp in Local
 -- time.
 
@@ -4266,7 +4266,7 @@ asx_asxsecurities_mdf_itch_v1_0.price_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry. Always set to 4 decimals
 
 asx_asxsecurities_mdf_itch_v1_0.price_from = {}
@@ -4300,7 +4300,7 @@ asx_asxsecurities_mdf_itch_v1_0.price_from.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry. Zero (0) means infinity.
 
 asx_asxsecurities_mdf_itch_v1_0.price_to = {}
@@ -4334,7 +4334,7 @@ asx_asxsecurities_mdf_itch_v1_0.price_to.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Type of price published.
 
 asx_asxsecurities_mdf_itch_v1_0.price_type = {}
@@ -4369,7 +4369,7 @@ asx_asxsecurities_mdf_itch_v1_0.price_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Unit
 
 asx_asxsecurities_mdf_itch_v1_0.price_unit = {}
@@ -4409,7 +4409,7 @@ asx_asxsecurities_mdf_itch_v1_0.price_unit.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary: Primary Order Book
 
 asx_asxsecurities_mdf_itch_v1_0.primary = {}
@@ -4442,7 +4442,7 @@ asx_asxsecurities_mdf_itch_v1_0.primary.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable
 
 asx_asxsecurities_mdf_itch_v1_0.printable = {}
@@ -4475,7 +4475,7 @@ asx_asxsecurities_mdf_itch_v1_0.printable.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Proceed Date: Proceed date for fixed income underlying.
 
 asx_asxsecurities_mdf_itch_v1_0.proceed_date = {}
@@ -4506,7 +4506,7 @@ asx_asxsecurities_mdf_itch_v1_0.proceed_date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 asx_asxsecurities_mdf_itch_v1_0.quantity = {}
@@ -4534,7 +4534,7 @@ asx_asxsecurities_mdf_itch_v1_0.quantity.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rate Determination Days: Specifies number of rate determination days
 
 asx_asxsecurities_mdf_itch_v1_0.rate_determination_days = {}
@@ -4562,7 +4562,7 @@ asx_asxsecurities_mdf_itch_v1_0.rate_determination_days.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Date: The record date for the CA. Informational field only. (Currently set to 0)
 
 asx_asxsecurities_mdf_itch_v1_0.record_date = {}
@@ -4593,7 +4593,7 @@ asx_asxsecurities_mdf_itch_v1_0.record_date.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The reference price used for the calculated static or dynamic Price limits
 
 asx_asxsecurities_mdf_itch_v1_0.reference_price = {}
@@ -4627,7 +4627,7 @@ asx_asxsecurities_mdf_itch_v1_0.reference_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reported Trades Turnover Quantity: Calculated as sum of Reported Trades Quantity.
 
 asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity = {}
@@ -4655,7 +4655,7 @@ asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the quantity that represents a round lot for the issue.
 
 asx_asxsecurities_mdf_itch_v1_0.round_lot_size = {}
@@ -4683,7 +4683,7 @@ asx_asxsecurities_mdf_itch_v1_0.round_lot_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
 
 asx_asxsecurities_mdf_itch_v1_0.second = {}
@@ -4723,7 +4723,7 @@ asx_asxsecurities_mdf_itch_v1_0.second.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector Code: Sector Code (Currently set to N/A)
 
 asx_asxsecurities_mdf_itch_v1_0.sector_code = {}
@@ -4748,7 +4748,7 @@ asx_asxsecurities_mdf_itch_v1_0.sector_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 asx_asxsecurities_mdf_itch_v1_0.sequence_number = {}
@@ -4776,7 +4776,7 @@ asx_asxsecurities_mdf_itch_v1_0.sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 asx_asxsecurities_mdf_itch_v1_0.session = {}
@@ -4817,7 +4817,7 @@ asx_asxsecurities_mdf_itch_v1_0.session.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set End Consideration: End consideration.
 
 asx_asxsecurities_mdf_itch_v1_0.set_end_consideration = {}
@@ -4850,7 +4850,7 @@ asx_asxsecurities_mdf_itch_v1_0.set_end_consideration.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set Start Consideration: Start consideration.
 
 asx_asxsecurities_mdf_itch_v1_0.set_start_consideration = {}
@@ -4883,7 +4883,7 @@ asx_asxsecurities_mdf_itch_v1_0.set_start_consideration.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: The settlement date
 
 asx_asxsecurities_mdf_itch_v1_0.settlement_date = {}
@@ -4914,7 +4914,7 @@ asx_asxsecurities_mdf_itch_v1_0.settlement_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 asx_asxsecurities_mdf_itch_v1_0.side = {}
@@ -4947,7 +4947,7 @@ asx_asxsecurities_mdf_itch_v1_0.side.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Sequence Number: MDF SoupBin TCP sequence number when the snapshot was taken, in ASCII.
 
 asx_asxsecurities_mdf_itch_v1_0.snapshot_sequence_number = {}
@@ -4972,7 +4972,7 @@ asx_asxsecurities_mdf_itch_v1_0.snapshot_sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date: The first date the CA is active. (Currently set to 0)
 
 asx_asxsecurities_mdf_itch_v1_0.start_date = {}
@@ -5003,7 +5003,7 @@ asx_asxsecurities_mdf_itch_v1_0.start_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time: Start Time. Leading zeros are removed in this field
 
 asx_asxsecurities_mdf_itch_v1_0.start_time = {}
@@ -5035,7 +5035,7 @@ asx_asxsecurities_mdf_itch_v1_0.start_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of the Order Book State
 
 asx_asxsecurities_mdf_itch_v1_0.state_name = {}
@@ -5060,7 +5060,7 @@ asx_asxsecurities_mdf_itch_v1_0.state_name.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Status of the Instrument
 
 asx_asxsecurities_mdf_itch_v1_0.status = {}
@@ -5094,7 +5094,7 @@ asx_asxsecurities_mdf_itch_v1_0.status.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Only applicable for derivative instruments
 
 asx_asxsecurities_mdf_itch_v1_0.strike_price = {}
@@ -5128,7 +5128,7 @@ asx_asxsecurities_mdf_itch_v1_0.strike_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Orderbook symbol
 
 asx_asxsecurities_mdf_itch_v1_0.symbol = {}
@@ -5153,7 +5153,7 @@ asx_asxsecurities_mdf_itch_v1_0.symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Order Book
 
 asx_asxsecurities_mdf_itch_v1_0.test_order_book = {}
@@ -5186,7 +5186,7 @@ asx_asxsecurities_mdf_itch_v1_0.test_order_book.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the give price range
 
 asx_asxsecurities_mdf_itch_v1_0.tick_size = {}
@@ -5214,7 +5214,7 @@ asx_asxsecurities_mdf_itch_v1_0.tick_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: The time (in UTC) when the Price was updated (if available).
 
 asx_asxsecurities_mdf_itch_v1_0.timestamp = {}
@@ -5242,7 +5242,7 @@ asx_asxsecurities_mdf_itch_v1_0.timestamp.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Nanoseconds: Nanoseconds portion of the timestamp.
 
 asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds = {}
@@ -5270,7 +5270,7 @@ asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable
 
 asx_asxsecurities_mdf_itch_v1_0.tradable = {}
@@ -5303,7 +5303,7 @@ asx_asxsecurities_mdf_itch_v1_0.tradable.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Trade Condition.
 
 asx_asxsecurities_mdf_itch_v1_0.trade_condition = {}
@@ -5338,7 +5338,7 @@ asx_asxsecurities_mdf_itch_v1_0.trade_condition.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Type: 0 (zero) indicates not a trade report.
 
 asx_asxsecurities_mdf_itch_v1_0.trade_report_type = {}
@@ -5366,7 +5366,7 @@ asx_asxsecurities_mdf_itch_v1_0.trade_report_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Slip Number: TSN.
 
 asx_asxsecurities_mdf_itch_v1_0.trade_slip_number = {}
@@ -5394,7 +5394,7 @@ asx_asxsecurities_mdf_itch_v1_0.trade_slip_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 asx_asxsecurities_mdf_itch_v1_0.trading_currency = {}
@@ -5419,7 +5419,7 @@ asx_asxsecurities_mdf_itch_v1_0.trading_currency.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State Name: Name of the State. NoState means the previous state at Instrument Series
 -- level or Underlying Level has been removed.
 
@@ -5445,7 +5445,7 @@ asx_asxsecurities_mdf_itch_v1_0.trading_state_name.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Currently set to -9223372036854775808 (minimum value of an 8 byte signed integer).
 
 asx_asxsecurities_mdf_itch_v1_0.transact_time = {}
@@ -5473,7 +5473,7 @@ asx_asxsecurities_mdf_itch_v1_0.transact_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trend Indicator
 
 asx_asxsecurities_mdf_itch_v1_0.trend_indicator = {}
@@ -5514,7 +5514,7 @@ asx_asxsecurities_mdf_itch_v1_0.trend_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover Quantity: Calculated as sum of Traded Quantity. Includes Reported Trades Quantity.
 
 asx_asxsecurities_mdf_itch_v1_0.turnover_quantity = {}
@@ -5542,7 +5542,7 @@ asx_asxsecurities_mdf_itch_v1_0.turnover_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover Value: Calculated as sum of Traded Price * Traded Quantity.
 
 asx_asxsecurities_mdf_itch_v1_0.turnover_value = {}
@@ -5570,7 +5570,7 @@ asx_asxsecurities_mdf_itch_v1_0.turnover_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type: Limit type
 
 asx_asxsecurities_mdf_itch_v1_0.type = {}
@@ -5603,7 +5603,7 @@ asx_asxsecurities_mdf_itch_v1_0.type.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Level Series: The Upper-Level series. Only populated for instruments that have an
 -- Underlying.
 
@@ -5629,7 +5629,7 @@ asx_asxsecurities_mdf_itch_v1_0.upper_level_series.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit: The Upper Price Limit. Min Long Value means limit is removed/no limits
 
 asx_asxsecurities_mdf_itch_v1_0.upper_limit = {}
@@ -5663,7 +5663,7 @@ asx_asxsecurities_mdf_itch_v1_0.upper_limit.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Series Level Order Book Id: The Order Book ID of the Upper-Level series. Zero otherwise.
 
 asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id = {}
@@ -5691,7 +5691,7 @@ asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield Convention: Yield convention. Number of months.
 
 asx_asxsecurities_mdf_itch_v1_0.yield_convention = {}
@@ -5719,7 +5719,7 @@ asx_asxsecurities_mdf_itch_v1_0.yield_convention.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Timestamp
 
 asx_asxsecurities_mdf_itch_v1_0.message_timestamp = {}
@@ -5774,7 +5774,7 @@ end
 -- Dissect Asx AsxSecurities Mdf Itch 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: Returns the current MDF sequence number to be used when connecting to
 -- the MDF feed (Glimpse).
 
@@ -5817,7 +5817,7 @@ asx_asxsecurities_mdf_itch_v1_0.end_of_snapshot_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Array Of Message Items
 
 asx_asxsecurities_mdf_itch_v1_0.array_of_message_items = {}
@@ -5865,7 +5865,7 @@ asx_asxsecurities_mdf_itch_v1_0.array_of_message_items.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Announcement Message: Publishes Market Announcements for Order Books, Markets, Underlyings
 -- or Exchanges.
 
@@ -5982,7 +5982,7 @@ asx_asxsecurities_mdf_itch_v1_0.market_announcement_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limits Message: Provides an update to the price limits or circuit breaker limits for an
 -- order book.
 
@@ -6049,7 +6049,7 @@ asx_asxsecurities_mdf_itch_v1_0.price_limits_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Ticker Message: Publishes Trade Ticker.
 
 asx_asxsecurities_mdf_itch_v1_0.trade_ticker_message = {}
@@ -6167,7 +6167,7 @@ asx_asxsecurities_mdf_itch_v1_0.trade_ticker_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message: Publishes Open Interest.
 
 asx_asxsecurities_mdf_itch_v1_0.open_interest_message = {}
@@ -6221,7 +6221,7 @@ asx_asxsecurities_mdf_itch_v1_0.open_interest_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Message: Used for sending index price information.
 
 asx_asxsecurities_mdf_itch_v1_0.index_message = {}
@@ -6291,7 +6291,7 @@ asx_asxsecurities_mdf_itch_v1_0.index_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Message: Publishes Reference Prices per Price Types.
 
 asx_asxsecurities_mdf_itch_v1_0.reference_price_message = {}
@@ -6353,7 +6353,7 @@ asx_asxsecurities_mdf_itch_v1_0.reference_price_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Statistics Message: Publishes Trade Statistics per Orderbook ID for the current Trading
 -- Day.
 
@@ -6444,7 +6444,7 @@ asx_asxsecurities_mdf_itch_v1_0.trade_statistics_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Array Of Level Items
 
 asx_asxsecurities_mdf_itch_v1_0.array_of_level_items = {}
@@ -6516,7 +6516,7 @@ asx_asxsecurities_mdf_itch_v1_0.array_of_level_items.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market By Price Message: Publishes order book Prices per Price level.
 
 asx_asxsecurities_mdf_itch_v1_0.market_by_price_message = {}
@@ -6587,7 +6587,7 @@ asx_asxsecurities_mdf_itch_v1_0.market_by_price_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price Message: Used when auctions occur; provides the changes in equilibrium price.
 
 asx_asxsecurities_mdf_itch_v1_0.equilibrium_price_message = {}
@@ -6665,7 +6665,7 @@ asx_asxsecurities_mdf_itch_v1_0.equilibrium_price_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Received when the State of an Instrument is changed at any of the
 -- applicable levels.
 
@@ -6728,7 +6728,7 @@ asx_asxsecurities_mdf_itch_v1_0.instrument_status_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Recovery Message: Received when a recovery is done and it has reached the end.
 
 asx_asxsecurities_mdf_itch_v1_0.end_of_recovery_message = {}
@@ -6747,7 +6747,7 @@ asx_asxsecurities_mdf_itch_v1_0.end_of_recovery_message.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date Message: Relays information on the current business date.
 
 asx_asxsecurities_mdf_itch_v1_0.business_date_message = {}
@@ -6793,7 +6793,7 @@ asx_asxsecurities_mdf_itch_v1_0.business_date_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: Relays information on state changes.
 
 asx_asxsecurities_mdf_itch_v1_0.order_book_state_message = {}
@@ -6847,7 +6847,7 @@ asx_asxsecurities_mdf_itch_v1_0.order_book_state_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Used to signal a market or data feed handler event.
 
 asx_asxsecurities_mdf_itch_v1_0.system_event_message = {}
@@ -6893,7 +6893,7 @@ asx_asxsecurities_mdf_itch_v1_0.system_event_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory Extension Message: Provides additional information that are valid only for
 -- Fixed Income instruments; sent for all instruments.
 
@@ -7040,7 +7040,7 @@ asx_asxsecurities_mdf_itch_v1_0.order_book_directory_extension_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Action Entry Message: Displays the entries of assigned Corporate Action Codes to Order
 -- Books.
 
@@ -7119,7 +7119,7 @@ asx_asxsecurities_mdf_itch_v1_0.corporate_action_entry_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry Message: Contains information on a tick size for a price range.
 
 asx_asxsecurities_mdf_itch_v1_0.tick_size_table_entry_message = {}
@@ -7177,7 +7177,7 @@ asx_asxsecurities_mdf_itch_v1_0.tick_size_table_entry_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Leg Directory Message: Provides a mapping between a combination order book
 -- and one of the combination leg order books.
 
@@ -7236,7 +7236,7 @@ asx_asxsecurities_mdf_itch_v1_0.combination_order_book_leg_directory_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Directory Message: Disseminated at the start of each trading day for all active Markets in
 -- the system.
 
@@ -7295,7 +7295,7 @@ asx_asxsecurities_mdf_itch_v1_0.market_directory_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Directory Message: Disseminated at the start of each trading day for all active
 -- Exchanges in the system.
 
@@ -7346,7 +7346,7 @@ asx_asxsecurities_mdf_itch_v1_0.exchange_directory_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory Message: Disseminated at the start of each trading day for all active
 -- securities, including halted securities.
 
@@ -7585,7 +7585,7 @@ asx_asxsecurities_mdf_itch_v1_0.order_book_directory_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Sent every second for which at least one MDF message is being generated.
 
 asx_asxsecurities_mdf_itch_v1_0.seconds_message = {}
@@ -7634,7 +7634,7 @@ asx_asxsecurities_mdf_itch_v1_0.seconds_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 asx_asxsecurities_mdf_itch_v1_0.payload = {}
@@ -7676,7 +7676,7 @@ asx_asxsecurities_mdf_itch_v1_0.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 asx_asxsecurities_mdf_itch_v1_0.message_header = {}
@@ -7722,7 +7722,7 @@ asx_asxsecurities_mdf_itch_v1_0.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 asx_asxsecurities_mdf_itch_v1_0.message = {}
@@ -7792,7 +7792,7 @@ asx_asxsecurities_mdf_itch_v1_0.message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 asx_asxsecurities_mdf_itch_v1_0.end_of_session = {}
@@ -7811,7 +7811,7 @@ asx_asxsecurities_mdf_itch_v1_0.end_of_session.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 asx_asxsecurities_mdf_itch_v1_0.heartbeat = {}
@@ -7830,7 +7830,7 @@ asx_asxsecurities_mdf_itch_v1_0.heartbeat.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 asx_asxsecurities_mdf_itch_v1_0.messages = {}
@@ -7862,7 +7862,7 @@ asx_asxsecurities_mdf_itch_v1_0.messages.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 asx_asxsecurities_mdf_itch_v1_0.packet_header = {}
@@ -7915,7 +7915,7 @@ asx_asxsecurities_mdf_itch_v1_0.packet_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 asx_asxsecurities_mdf_itch_v1_0.packet = {}

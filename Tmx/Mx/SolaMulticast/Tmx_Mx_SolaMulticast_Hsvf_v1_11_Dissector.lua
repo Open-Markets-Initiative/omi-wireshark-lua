@@ -847,7 +847,7 @@ end
 -- Tmx Mx SolaMulticast Hsvf 1.11 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_fraction_indicator = {}
@@ -895,7 +895,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_fraction_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric: Ask Price for the future contract For Implied, it represents the
 -- best (1st limit) indicative implied ask price
 
@@ -936,7 +936,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Opening: Ask Price for the future contract For Implied, it represents the
 -- best (1st limit) indicative implied ask price
 
@@ -965,7 +965,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_opening.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric: Ask price for the option series
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric = {}
@@ -1005,7 +1005,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Opening: Ask price for the option series
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_opening = {}
@@ -1033,7 +1033,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_opening.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Sign: For Ask Price field
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_sign = {}
@@ -1066,7 +1066,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_sign.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary: Closing or most recent ask price
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary = {}
@@ -1106,7 +1106,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Number of option contracts represented by the Ask Price. If size is greater than 99999,
 -- the 5th character becomes an exponent
 
@@ -1152,7 +1152,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Associated Product Delivery Month: Delivery month for the contract
 
 tmx_mx_solamulticast_hsvf_v1_11.associated_product_delivery_month = {}
@@ -1195,7 +1195,7 @@ tmx_mx_solamulticast_hsvf_v1_11.associated_product_delivery_month.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Associated Product Delivery Year: Two last digits of the delivery year of the future series
 
 tmx_mx_solamulticast_hsvf_v1_11.associated_product_delivery_year = {}
@@ -1235,7 +1235,7 @@ tmx_mx_solamulticast_hsvf_v1_11.associated_product_delivery_year.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Associated Product Expiry Day: Expiry day of the option
 
 tmx_mx_solamulticast_hsvf_v1_11.associated_product_expiry_day = {}
@@ -1275,7 +1275,7 @@ tmx_mx_solamulticast_hsvf_v1_11.associated_product_expiry_day.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Associated Product Root Symbol: Associated product’s class symbol
 
 tmx_mx_solamulticast_hsvf_v1_11.associated_product_root_symbol = {}
@@ -1300,7 +1300,7 @@ tmx_mx_solamulticast_hsvf_v1_11.associated_product_root_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_fraction_indicator = {}
@@ -1348,7 +1348,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_fraction_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric: Bid price for the option series
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric = {}
@@ -1388,7 +1388,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Opening: Bid price for the option series
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_opening = {}
@@ -1416,7 +1416,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_opening.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Sign: For Bid Price field
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_sign = {}
@@ -1449,7 +1449,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_sign.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary: Closing or most recent bid price
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary = {}
@@ -1489,7 +1489,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Number of option contracts represented by the Bid Price. If size is greater than 99999,
 -- the 5th character becomes an exponent
 
@@ -1535,7 +1535,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletin Type
 
 tmx_mx_solamulticast_hsvf_v1_11.bulletin_type = {}
@@ -1568,7 +1568,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bulletin_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put Code: C = Call, P = Put
 
 tmx_mx_solamulticast_hsvf_v1_11.call_put_code = {}
@@ -1601,7 +1601,7 @@ tmx_mx_solamulticast_hsvf_v1_11.call_put_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Flow Alignment Date: The date used to set up the Payment and Reset Dates of the contract
 -- (YYMMDD)
 
@@ -1634,7 +1634,7 @@ tmx_mx_solamulticast_hsvf_v1_11.cash_flow_alignment_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continue Marker
 
 tmx_mx_solamulticast_hsvf_v1_11.continue_marker = {}
@@ -1679,7 +1679,7 @@ tmx_mx_solamulticast_hsvf_v1_11.continue_marker.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Month Code: Option month code
 
 tmx_mx_solamulticast_hsvf_v1_11.contract_month_code = {}
@@ -1722,7 +1722,7 @@ tmx_mx_solamulticast_hsvf_v1_11.contract_month_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Defines the quantity of an underlying per contract
 
 tmx_mx_solamulticast_hsvf_v1_11.contract_size = {}
@@ -1762,7 +1762,7 @@ tmx_mx_solamulticast_hsvf_v1_11.contract_size.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Defines the currency of an underlying
 
 tmx_mx_solamulticast_hsvf_v1_11.currency = {}
@@ -1797,7 +1797,7 @@ tmx_mx_solamulticast_hsvf_v1_11.currency.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Count Convention: Convention used in the swap future contract settlement price calculations:
 
 tmx_mx_solamulticast_hsvf_v1_11.day_count_convention = {}
@@ -1831,7 +1831,7 @@ tmx_mx_solamulticast_hsvf_v1_11.day_count_convention.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Day: Delivery day of the future series
 
 tmx_mx_solamulticast_hsvf_v1_11.delivery_day = {}
@@ -1871,7 +1871,7 @@ tmx_mx_solamulticast_hsvf_v1_11.delivery_day.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Month: Delivery month for the contract
 
 tmx_mx_solamulticast_hsvf_v1_11.delivery_month = {}
@@ -1914,7 +1914,7 @@ tmx_mx_solamulticast_hsvf_v1_11.delivery_month.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Month Strategy: Delivery month for the contract Refer to Month Codes
 
 tmx_mx_solamulticast_hsvf_v1_11.delivery_month_strategy = {}
@@ -1942,7 +1942,7 @@ tmx_mx_solamulticast_hsvf_v1_11.delivery_month_strategy.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Type: Indicates the delivery type of the instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.delivery_type = {}
@@ -1975,7 +1975,7 @@ tmx_mx_solamulticast_hsvf_v1_11.delivery_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Year Futures: Two last digits of the delivery year of the future series
 
 tmx_mx_solamulticast_hsvf_v1_11.delivery_year_futures = {}
@@ -2015,7 +2015,7 @@ tmx_mx_solamulticast_hsvf_v1_11.delivery_year_futures.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Year Underlying: Last digit of the delivery year of the underlying futures contract
 
 tmx_mx_solamulticast_hsvf_v1_11.delivery_year_underlying = {}
@@ -2055,7 +2055,7 @@ tmx_mx_solamulticast_hsvf_v1_11.delivery_year_underlying.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Date: The date when the swap contract becomes effective (YYMMDD)
 
 tmx_mx_solamulticast_hsvf_v1_11.effective_date = {}
@@ -2087,7 +2087,7 @@ tmx_mx_solamulticast_hsvf_v1_11.effective_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Id: Exchange on which the trade occurred Q = Montreal
 
 tmx_mx_solamulticast_hsvf_v1_11.exchange_id = {}
@@ -2119,7 +2119,7 @@ tmx_mx_solamulticast_hsvf_v1_11.exchange_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Day: Expiry day of the swap future
 
 tmx_mx_solamulticast_hsvf_v1_11.expiry_day = {}
@@ -2159,7 +2159,7 @@ tmx_mx_solamulticast_hsvf_v1_11.expiry_day.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Month: Expiry month code of the option
 
 tmx_mx_solamulticast_hsvf_v1_11.expiry_month = {}
@@ -2214,7 +2214,7 @@ tmx_mx_solamulticast_hsvf_v1_11.expiry_month.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Month Swap Future: Expiry month code of the swap future Refer to Month Codes
 
 tmx_mx_solamulticast_hsvf_v1_11.expiry_month_swap_future = {}
@@ -2257,7 +2257,7 @@ tmx_mx_solamulticast_hsvf_v1_11.expiry_month_swap_future.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Year: Last two digits of the expiry year of the swap future
 
 tmx_mx_solamulticast_hsvf_v1_11.expiry_year = {}
@@ -2297,7 +2297,7 @@ tmx_mx_solamulticast_hsvf_v1_11.expiry_year.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source: Last price obtained from an external pricing source
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source = {}
@@ -2337,7 +2337,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price Fraction Indicator: Fraction indicator for last price obtained from external
 -- pricing source
 
@@ -2386,7 +2386,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_fraction_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Symbol: External identifier used by traders when entering an order
 
 tmx_mx_solamulticast_hsvf_v1_11.external_symbol = {}
@@ -2414,7 +2414,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Filler
 
 tmx_mx_solamulticast_hsvf_v1_11.filler_1 = {}
@@ -2442,7 +2442,7 @@ tmx_mx_solamulticast_hsvf_v1_11.filler_1.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Filler
 
 tmx_mx_solamulticast_hsvf_v1_11.filler_2 = {}
@@ -2470,7 +2470,7 @@ tmx_mx_solamulticast_hsvf_v1_11.filler_2.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 6: Filler
 
 tmx_mx_solamulticast_hsvf_v1_11.filler_6 = {}
@@ -2498,7 +2498,7 @@ tmx_mx_solamulticast_hsvf_v1_11.filler_6.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Payment Date: The date when the first payment is made (YYMMDD)
 
 tmx_mx_solamulticast_hsvf_v1_11.first_payment_date = {}
@@ -2530,7 +2530,7 @@ tmx_mx_solamulticast_hsvf_v1_11.first_payment_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Reset Date: The date when the floating rate is set for the first time (YYMMDD)
 
 tmx_mx_solamulticast_hsvf_v1_11.first_reset_date = {}
@@ -2562,7 +2562,7 @@ tmx_mx_solamulticast_hsvf_v1_11.first_reset_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate: The swap fixed rate
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate = {}
@@ -2602,7 +2602,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_fraction_indicator = {}
@@ -2650,7 +2650,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_fraction_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Instrument: group of the instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.group_instrument = {}
@@ -2678,7 +2678,7 @@ tmx_mx_solamulticast_hsvf_v1_11.group_instrument.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Status: group status of the trading instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.group_status = {}
@@ -2734,7 +2734,7 @@ tmx_mx_solamulticast_hsvf_v1_11.group_status.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest trade price of the day or current high price if sent after a cancellation
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price = {}
@@ -2774,7 +2774,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_fraction_indicator = {}
@@ -2822,7 +2822,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_fraction_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Sign: For the High Price field
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_sign = {}
@@ -2855,7 +2855,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_sign.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B: Net present value of all cash flows in the past (Floating cash flow - Fixed
 -- cash flow)
 
@@ -2896,7 +2896,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_fraction_indicator = {}
@@ -2944,7 +2944,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_fraction_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Effective Date: The third Wednesday of the effective months (March, June, September, and
 -- December) (Quarterly IMM Dates (International Monetary Market Dates)). This date will be
 -- different from the Effective Date if it falls on a non-business date (YYMMDD)
@@ -2978,7 +2978,7 @@ tmx_mx_solamulticast_hsvf_v1_11.initial_effective_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.instrument = {}
@@ -3006,7 +3006,7 @@ tmx_mx_solamulticast_hsvf_v1_11.instrument.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument External Code: External identifier used by traders when entering an order
 
 tmx_mx_solamulticast_hsvf_v1_11.instrument_external_code = {}
@@ -3031,7 +3031,7 @@ tmx_mx_solamulticast_hsvf_v1_11.instrument_external_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.instrument_id = {}
@@ -3059,7 +3059,7 @@ tmx_mx_solamulticast_hsvf_v1_11.instrument_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Marker: Indicates instrument status
 
 tmx_mx_solamulticast_hsvf_v1_11.instrument_status_marker = {}
@@ -3124,7 +3124,7 @@ tmx_mx_solamulticast_hsvf_v1_11.instrument_status_marker.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Closing or most recent trade price
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price = {}
@@ -3164,7 +3164,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_fraction_indicator = {}
@@ -3212,7 +3212,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_fraction_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Sign: For the Last Price field
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_sign = {}
@@ -3245,7 +3245,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_sign.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Quantity (bought or sold) on underlying in the strategy. 1 to 20
 
 tmx_mx_solamulticast_hsvf_v1_11.leg_ratio = {}
@@ -3285,7 +3285,7 @@ tmx_mx_solamulticast_hsvf_v1_11.leg_ratio.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Sign: Identification of the transaction in the strategy (buy or sell of the underlying)
 
 tmx_mx_solamulticast_hsvf_v1_11.leg_ratio_sign = {}
@@ -3318,7 +3318,7 @@ tmx_mx_solamulticast_hsvf_v1_11.leg_ratio_sign.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Identification of the underlying (also referred to as HSVF Symbol)
 
 tmx_mx_solamulticast_hsvf_v1_11.leg_symbol = {}
@@ -3346,7 +3346,7 @@ tmx_mx_solamulticast_hsvf_v1_11.leg_symbol.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level: Level of market depth. 1 - 5 and A (Implied)
 
 tmx_mx_solamulticast_hsvf_v1_11.level = {}
@@ -3383,7 +3383,7 @@ tmx_mx_solamulticast_hsvf_v1_11.level.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Of Market Depth: Level of market depth. 1 to 5 and A (Implied)
 
 tmx_mx_solamulticast_hsvf_v1_11.level_of_market_depth = {}
@@ -3420,7 +3420,7 @@ tmx_mx_solamulticast_hsvf_v1_11.level_of_market_depth.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest trade price of the day or current low price if sent after a cancellation
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price = {}
@@ -3460,7 +3460,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_fraction_indicator = {}
@@ -3508,7 +3508,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_fraction_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Sign: For the Low Price field
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_sign = {}
@@ -3541,7 +3541,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_sign.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Flow: Defines the type of instruments
 
 tmx_mx_solamulticast_hsvf_v1_11.market_flow = {}
@@ -3569,7 +3569,7 @@ tmx_mx_solamulticast_hsvf_v1_11.market_flow.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Flow Indicator: Defines the type of instruments
 
 tmx_mx_solamulticast_hsvf_v1_11.market_flow_indicator = {}
@@ -3597,7 +3597,7 @@ tmx_mx_solamulticast_hsvf_v1_11.market_flow_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Indicator: Identifies the type of transaction
 
 tmx_mx_solamulticast_hsvf_v1_11.market_price_indicator = {}
@@ -3695,7 +3695,7 @@ tmx_mx_solamulticast_hsvf_v1_11.market_price_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Number Of Contracts Per Order: Maximum authorized number of contract per order
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_number_of_contracts_per_order = {}
@@ -3740,7 +3740,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_number_of_contracts_per_order.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Fraction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -3789,7 +3789,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_fraction_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures: Maximum threshold price authorized for an option contract
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures = {}
@@ -3829,7 +3829,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options: Maximum threshold price authorized for an option contract
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options = {}
@@ -3869,7 +3869,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Identifies the type of message being sent
 
 tmx_mx_solamulticast_hsvf_v1_11.message_type = {}
@@ -3956,7 +3956,7 @@ tmx_mx_solamulticast_hsvf_v1_11.message_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price: Starting price for this tick entry
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price = {}
@@ -3996,7 +3996,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_fraction_indicator = {}
@@ -4044,7 +4044,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_fraction_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Number Of Contracts Per Order: Minimum authorized number of contract per order
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_number_of_contracts_per_order = {}
@@ -4089,7 +4089,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_number_of_contracts_per_order.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Fraction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -4138,7 +4138,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_fraction_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures: Minimum threshold price authorized for an option contract
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures = {}
@@ -4178,7 +4178,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options: Minimum threshold price authorized for an option contract
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options = {}
@@ -4218,7 +4218,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change: Net change = last trade price - previous settlement price
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change = {}
@@ -4258,7 +4258,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Fraction Indicator: Fraction indicator for the net change
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_fraction_indicator = {}
@@ -4306,7 +4306,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_fraction_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Sign: For the net change field
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_sign = {}
@@ -4339,7 +4339,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_sign.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A: Net present value of all cash flows in the future (Floating cash flow -
 -- Fixed cash flow)
 
@@ -4380,7 +4380,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_fraction_indicator = {}
@@ -4428,7 +4428,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_fraction_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Payment Date: The date when the next payment will be made (YYMMDD)
 
 tmx_mx_solamulticast_hsvf_v1_11.next_payment_date = {}
@@ -4460,7 +4460,7 @@ tmx_mx_solamulticast_hsvf_v1_11.next_payment_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Reset Date: The date when the next floating rate will be set (YYMMDD)
 
 tmx_mx_solamulticast_hsvf_v1_11.next_reset_date = {}
@@ -4492,7 +4492,7 @@ tmx_mx_solamulticast_hsvf_v1_11.next_reset_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount: Value of the contract
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount = {}
@@ -4532,7 +4532,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Faction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -4581,7 +4581,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_faction_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Ask Orders: Number of Ask Orders, present at a given moment, in the order book. For
 -- Implied, it represents the indicative number of implied ask orders making up the implied ask size
 -- at that implied ask price. If greater than 99, the 2nd character becomes an exponent
@@ -4628,7 +4628,7 @@ tmx_mx_solamulticast_hsvf_v1_11.number_of_ask_orders.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Bid Orders: Number of bid orders, present at a given moment, in the order book. For
 -- Implied, it represents the indicative number of implied bid orders making up the implied bid size
 -- at that implied bid price. If greater than 99-> the 2nd character becomes an exponent.
@@ -4675,7 +4675,7 @@ tmx_mx_solamulticast_hsvf_v1_11.number_of_bid_orders.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Entries: Indicates the number of entries in the table (from 1 to 30)
 
 tmx_mx_solamulticast_hsvf_v1_11.number_of_entries = {}
@@ -4715,7 +4715,7 @@ tmx_mx_solamulticast_hsvf_v1_11.number_of_entries.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the strategy. 2 to 20
 
 tmx_mx_solamulticast_hsvf_v1_11.number_of_legs = {}
@@ -4755,7 +4755,7 @@ tmx_mx_solamulticast_hsvf_v1_11.number_of_legs.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Level: Number of level for the trading instrument. 1 to 5
 
 tmx_mx_solamulticast_hsvf_v1_11.number_of_level = {}
@@ -4795,7 +4795,7 @@ tmx_mx_solamulticast_hsvf_v1_11.number_of_level.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Outstanding number of contracts in the series as of previous day Refer to
 -- Indicator Code
 
@@ -4841,7 +4841,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_interest.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: Price of the first trade of the day
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price = {}
@@ -4881,7 +4881,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_fraction_indicator = {}
@@ -4929,7 +4929,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_fraction_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Sign: For the Open Price field
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_sign = {}
@@ -4962,7 +4962,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_sign.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: Opening price of the option series for the day
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price = {}
@@ -5002,7 +5002,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_fraction_indicator = {}
@@ -5050,7 +5050,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_fraction_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Marker: Refer to Options Markers
 
 tmx_mx_solamulticast_hsvf_v1_11.option_marker = {}
@@ -5088,7 +5088,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_marker.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Type of option
 
 tmx_mx_solamulticast_hsvf_v1_11.option_type = {}
@@ -5121,7 +5121,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payment Frequency: Frequency on which Payment Dates are defined
 
 tmx_mx_solamulticast_hsvf_v1_11.payment_frequency = {}
@@ -5157,7 +5157,7 @@ tmx_mx_solamulticast_hsvf_v1_11.payment_frequency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Date: The date when the previous floating rate was set. When the current date is a
 -- Reset Date, the previous Reset Date will be the current date (YYMMDD)
 
@@ -5190,7 +5190,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate: Reset rate at the previous reset date
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate = {}
@@ -5230,7 +5230,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_fraction_indicator = {}
@@ -5278,7 +5278,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_fraction_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement: Settlement Price for the previous day
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement = {}
@@ -5318,7 +5318,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Fraction Indicator: Fraction indicator for the previous Settlement Price
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_fraction_indicator = {}
@@ -5366,7 +5366,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_fraction_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price = {}
@@ -5406,7 +5406,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Fraction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -5455,7 +5455,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_fraction_indicator.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price at which the transaction took place
 
 tmx_mx_solamulticast_hsvf_v1_11.price = {}
@@ -5495,7 +5495,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C: Cumulative daily interest adjustment
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c = {}
@@ -5535,7 +5535,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest Fraction Indicator: Defines number of decimal places or fraction
 -- positions
 
@@ -5584,7 +5584,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_fraction_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.price_fraction_indicator = {}
@@ -5632,7 +5632,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_fraction_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Indicator Marker: Identifies the type of transaction
 
 tmx_mx_solamulticast_hsvf_v1_11.price_indicator_marker = {}
@@ -5730,7 +5730,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_indicator_marker.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Futures Depth Numeric: Ask Price for the future contract For Implied, it represents
 -- the best (1st limit) indicative implied ask price
 
@@ -5771,7 +5771,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_futures_depth_numeric.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Quote Numeric: Ask price for the option series
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_quote_numeric = {}
@@ -5811,7 +5811,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_quote_numeric.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair: Ask Price for the
 -- future contract
 
@@ -5852,7 +5852,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_quote_numeric_ask_price_quote_futu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair: Ask price for
 -- the future contract
 
@@ -5893,7 +5893,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_quote_numeric_ask_price_quote_stra
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Ask Price Summary: Closing or most recent ask price
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_summary = {}
@@ -5933,7 +5933,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_summary.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric: Bid price for the option series
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_quote_numeric = {}
@@ -5973,7 +5973,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_quote_numeric.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair:
 -- Bid price for the future contract For Implied, it represents the best (1st limit) indicative
 -- implied bid price
@@ -6015,7 +6015,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_quote_numeric_bid_price_quote_futu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair: Bid price for the
 -- future contract
 
@@ -6056,7 +6056,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_quote_numeric_bid_price_quote_futu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair: Bid Price for
 -- the future contract
 
@@ -6097,7 +6097,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_quote_numeric_bid_price_quote_stra
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Bid Price Summary: Closing or most recent bid price
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_summary = {}
@@ -6137,7 +6137,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_summary.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw External Price At Source: Last price obtained from an external pricing source
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_external_price_at_source = {}
@@ -6177,7 +6177,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_external_price_at_source.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Fixed Rate: The swap fixed rate
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_fixed_rate = {}
@@ -6217,7 +6217,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_fixed_rate.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw High Price: Highest trade price of the day or current high price if sent after a cancellation
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_high_price = {}
@@ -6257,7 +6257,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_high_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Historical Coupon B: Net present value of all cash flows in the past (Floating cash flow -
 -- Fixed cash flow)
 
@@ -6298,7 +6298,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_historical_coupon_b.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Last Price: Closing or most recent trade price
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_last_price = {}
@@ -6338,7 +6338,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_last_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Last Price Future Options Summary Message: Closing or most recent trade price
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_last_price_future_options_summary_message = {}
@@ -6378,7 +6378,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_last_price_future_options_summary_message.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Low Price: Lowest trade price of the day or current low price if sent after a cancellation
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_low_price = {}
@@ -6418,7 +6418,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_low_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Maximum Threshold Price Futures: Maximum threshold price authorized for an option contract
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_maximum_threshold_price_futures = {}
@@ -6458,7 +6458,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_maximum_threshold_price_futures.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Maximum Threshold Price Options: Maximum threshold price authorized for an option contract
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_maximum_threshold_price_options = {}
@@ -6498,7 +6498,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_maximum_threshold_price_options.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Min Price: Starting price for this tick entry
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_min_price = {}
@@ -6538,7 +6538,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_min_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Minimum Threshold Price Futures: Minimum threshold price authorized for an option contract
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_minimum_threshold_price_futures = {}
@@ -6578,7 +6578,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_minimum_threshold_price_futures.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Minimum Threshold Price Options: Minimum threshold price authorized for an option contract
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_minimum_threshold_price_options = {}
@@ -6618,7 +6618,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_minimum_threshold_price_options.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change: Net change = last trade price - previous close
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_net_change = {}
@@ -6658,7 +6658,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Future Options Summary Message: Net change = last trade price - previous
 -- settlement price If no previous settlement price (new series) then net change is zero
 
@@ -6699,7 +6699,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_future_options_summary_message.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Future Options Trade Message: Net change = last trade price - previous settlement
 -- price
 
@@ -6740,7 +6740,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_future_options_trade_message.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Futures Summary Message: Net change = last Trade Price - previous Settlement Price
 -- If no previous settlement price (new series) then net change is zero
 
@@ -6781,7 +6781,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_futures_summary_message.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Futures Trade Message: Net change = last trade price - previous settlement price
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_futures_trade_message = {}
@@ -6821,7 +6821,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_futures_trade_message.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Strategy Summary Message: Net change = last trade price - previous close If no
 -- previous settlement price (new series) then net change is zero
 
@@ -6862,7 +6862,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_strategy_summary_message.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Change Swap Future Summary Message: Net change = last trade price - previous close Expiry
 -- month code of the swap future If no previous settlement price, then net change is zero
 
@@ -6903,7 +6903,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_swap_future_summary_message.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Net Present Value A: Net present value of all cash flows in the future (Floating cash flow -
 -- Fixed cash flow)
 
@@ -6944,7 +6944,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_present_value_a.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Notional Principal Amount: Value of the contract
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_notional_principal_amount = {}
@@ -6984,7 +6984,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_notional_principal_amount.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Open Price: Price of the first trade of the day
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_open_price = {}
@@ -7024,7 +7024,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_open_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Opening Price: Opening price of the option series for the day
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_opening_price = {}
@@ -7064,7 +7064,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_opening_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Previous Reset Rate: Reset rate at the previous reset date
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_previous_reset_rate = {}
@@ -7104,7 +7104,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_previous_reset_rate.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Previous Settlement: Settlement Price for the previous day
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_previous_settlement = {}
@@ -7144,7 +7144,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_previous_settlement.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Previous Settlement Price: Previous Settlement Price
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_previous_settlement_price = {}
@@ -7184,7 +7184,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_previous_settlement_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Price: Price at which the transaction took place
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_price = {}
@@ -7224,7 +7224,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Price Alignment Interest C: Cumulative daily interest adjustment
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_price_alignment_interest_c = {}
@@ -7264,7 +7264,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_price_alignment_interest_c.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Settlement Price: Settlement Price
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_settlement_price = {}
@@ -7304,7 +7304,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_settlement_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Settlement Price Future Options Summary Message: Settlement Price
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_settlement_price_future_options_summary_message = {}
@@ -7344,7 +7344,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_settlement_price_future_options_summary_mess
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Strike Price Instrument: Strike price of the option in full
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_strike_price_instrument = {}
@@ -7384,7 +7384,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_strike_price_instrument.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Strike Price Schedule Notice: Strike Price of the option in full.
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_strike_price_schedule_notice = {}
@@ -7424,7 +7424,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_strike_price_schedule_notice.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Tick Increment Numeric: Contains the Tick Table Short Name if available. If so, field starts
 -- with TT=. Otherwise, indicates precision with which the price of an order limit can be expressed
 
@@ -7465,7 +7465,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_tick_increment_numeric.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Tick Price: Used for this instrument if the price is higher than Min Price
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_tick_price = {}
@@ -7505,7 +7505,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_tick_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Tick Value: Exchange premium multiplier for derivatives with a contract size equal to 1. All
 -- derivatives with a contract size > 1 will have a tick value defaulted to 1.
 
@@ -7546,7 +7546,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_tick_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Trade Price: Price at which the transaction took place
 
 tmx_mx_solamulticast_hsvf_v1_11.raw_trade_price = {}
@@ -7586,7 +7586,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_trade_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Indicates the reason of the summary message
 
 tmx_mx_solamulticast_hsvf_v1_11.reason = {}
@@ -7621,7 +7621,7 @@ tmx_mx_solamulticast_hsvf_v1_11.reason.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regular Bulletin Contents: Bulletin in textual form
 
 tmx_mx_solamulticast_hsvf_v1_11.regular_bulletin_contents = {}
@@ -7646,7 +7646,7 @@ tmx_mx_solamulticast_hsvf_v1_11.regular_bulletin_contents.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Market Side: Requested quote side
 
 tmx_mx_solamulticast_hsvf_v1_11.requested_market_side = {}
@@ -7680,7 +7680,7 @@ tmx_mx_solamulticast_hsvf_v1_11.requested_market_side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Size: Size of the market requested
 
 tmx_mx_solamulticast_hsvf_v1_11.requested_size = {}
@@ -7725,7 +7725,7 @@ tmx_mx_solamulticast_hsvf_v1_11.requested_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved for future use
 
 tmx_mx_solamulticast_hsvf_v1_11.reserved = {}
@@ -7753,7 +7753,7 @@ tmx_mx_solamulticast_hsvf_v1_11.reserved.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset Frequency: Frequency on which Reset Dates are defined
 
 tmx_mx_solamulticast_hsvf_v1_11.reset_frequency = {}
@@ -7789,7 +7789,7 @@ tmx_mx_solamulticast_hsvf_v1_11.reset_frequency.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Symbol: Futures series symbol
 
 tmx_mx_solamulticast_hsvf_v1_11.root_symbol = {}
@@ -7814,7 +7814,7 @@ tmx_mx_solamulticast_hsvf_v1_11.root_symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Symbol Group: Root of the instrument group
 
 tmx_mx_solamulticast_hsvf_v1_11.root_symbol_group = {}
@@ -7842,7 +7842,7 @@ tmx_mx_solamulticast_hsvf_v1_11.root_symbol_group.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Symbol Swap Future: Swap future base symbol
 
 tmx_mx_solamulticast_hsvf_v1_11.root_symbol_swap_future = {}
@@ -7870,7 +7870,7 @@ tmx_mx_solamulticast_hsvf_v1_11.root_symbol_swap_future.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Status Change Time: Time at which the status change is scheduled. HHMMSS
 
 tmx_mx_solamulticast_hsvf_v1_11.scheduled_status_change_time = {}
@@ -7907,7 +7907,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scheduled_status_change_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Filler 1: Filler
 
 tmx_mx_solamulticast_hsvf_v1_11.second_filler_1 = {}
@@ -7935,7 +7935,7 @@ tmx_mx_solamulticast_hsvf_v1_11.second_filler_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence numbers will range from ascii decimal 000000001 to 999999999
 
 tmx_mx_solamulticast_hsvf_v1_11.sequence_number = {}
@@ -7975,7 +7975,7 @@ tmx_mx_solamulticast_hsvf_v1_11.sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Status: Series status of the trading instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.series_status = {}
@@ -8040,7 +8040,7 @@ tmx_mx_solamulticast_hsvf_v1_11.series_status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price = {}
@@ -8080,7 +8080,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_fraction_indicator = {}
@@ -8128,7 +8128,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_fraction_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sola Message End: End of Hsvf message
 
 tmx_mx_solamulticast_hsvf_v1_11.sola_message_end = {}
@@ -8160,7 +8160,7 @@ tmx_mx_solamulticast_hsvf_v1_11.sola_message_end.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sola Message Start: Start of Hsvf message
 
 tmx_mx_solamulticast_hsvf_v1_11.sola_message_start = {}
@@ -8192,7 +8192,7 @@ tmx_mx_solamulticast_hsvf_v1_11.sola_message_start.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Bulletin Contents: Bulletin in textual form
 
 tmx_mx_solamulticast_hsvf_v1_11.special_bulletin_contents = {}
@@ -8217,7 +8217,7 @@ tmx_mx_solamulticast_hsvf_v1_11.special_bulletin_contents.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Allow Implied: Indicates if the Strategy supports Implied Pricing
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_allow_implied = {}
@@ -8250,7 +8250,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_allow_implied.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Symbol: Identification of the strategy. The legs (underlying) are defined in message
 -- type NS
 
@@ -8276,7 +8276,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Currency: Currency used for the Option Strike Price
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_currency = {}
@@ -8311,7 +8311,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_currency.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_fraction_indicator = {}
@@ -8359,7 +8359,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_fraction_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument: Strike price of the option in full
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument = {}
@@ -8399,7 +8399,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice: Strike Price of the option in full.
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice = {}
@@ -8439,7 +8439,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Identifies the strategy. The legs (underlying) are defined in message type NS.
 -- Alphanumeric with ".", "+", "-"
 
@@ -8465,7 +8465,7 @@ tmx_mx_solamulticast_hsvf_v1_11.symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tenor: The tenor of the swap future
 
 tmx_mx_solamulticast_hsvf_v1_11.tenor = {}
@@ -8505,7 +8505,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tenor.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick: Determined by the difference between last price and the previous different trade price
 
 tmx_mx_solamulticast_hsvf_v1_11.tick = {}
@@ -8538,7 +8538,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Fraction Indicator: If Tick Increment starts with TT= (Table Name available),
 -- Fraction Indicator is blank. Otherwise, defines number of decimal places or fraction positions
 
@@ -8587,7 +8587,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_fraction_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric: Contains the Tick Table Short Name if available. If so, field starts with
 -- TT=. Otherwise, indicates precision with which the price of an order limit can be expressed
 
@@ -8628,7 +8628,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Raw: Contains the Tick Table Short Name if available. If so, field starts with
 -- TT=. Otherwise, indicates precision with which the price of an order limit can be expressed
 
@@ -8657,7 +8657,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_raw.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price: Used for this instrument if the price is higher than Min Price
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price = {}
@@ -8697,7 +8697,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_fraction_indicator = {}
@@ -8745,7 +8745,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_fraction_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Name
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_table_name = {}
@@ -8773,7 +8773,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_table_name.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Short Name
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_table_short_name = {}
@@ -8801,7 +8801,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_table_short_name.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value: Exchange premium multiplier for derivatives with a contract size equal to 1. All
 -- derivatives with a contract size > 1 will have a tick value defaulted to 1.
 
@@ -8842,7 +8842,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_fraction_indicator = {}
@@ -8890,7 +8890,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_fraction_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Time at which the message is transmitted. HHMMSS
 
 tmx_mx_solamulticast_hsvf_v1_11.time = {}
@@ -8927,7 +8927,7 @@ tmx_mx_solamulticast_hsvf_v1_11.time.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time With Milliseconds: Time at which the message is transmitted HHMMSSmmm
 
 tmx_mx_solamulticast_hsvf_v1_11.time_with_milliseconds = {}
@@ -8964,7 +8964,7 @@ tmx_mx_solamulticast_hsvf_v1_11.time_with_milliseconds.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time of transaction (HHMMSSmmm)
 
 tmx_mx_solamulticast_hsvf_v1_11.timestamp = {}
@@ -9001,7 +9001,7 @@ tmx_mx_solamulticast_hsvf_v1_11.timestamp.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Unique Trade Number for this instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_number = {}
@@ -9029,7 +9029,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_number.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price at which the transaction took place
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price = {}
@@ -9069,7 +9069,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Fraction Indicator: Defines number of decimal places or fraction positions
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_fraction_indicator = {}
@@ -9117,7 +9117,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_fraction_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Sign: For Trade Price field (sign)
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_sign = {}
@@ -9150,7 +9150,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_sign.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume: Total number of contracts traded
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_volume = {}
@@ -9195,7 +9195,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Symbol root for the underlying security
 
 tmx_mx_solamulticast_hsvf_v1_11.underlying_symbol = {}
@@ -9220,7 +9220,7 @@ tmx_mx_solamulticast_hsvf_v1_11.underlying_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Root Future Options: Base symbol of the underlying future
 
 tmx_mx_solamulticast_hsvf_v1_11.underlying_symbol_root_future_options = {}
@@ -9245,7 +9245,7 @@ tmx_mx_solamulticast_hsvf_v1_11.underlying_symbol_root_future_options.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Root Options: Symbol root for the underlying security
 
 tmx_mx_solamulticast_hsvf_v1_11.underlying_symbol_root_options = {}
@@ -9273,7 +9273,7 @@ tmx_mx_solamulticast_hsvf_v1_11.underlying_symbol_root_options.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Number of contracts for the trade
 
 tmx_mx_solamulticast_hsvf_v1_11.volume = {}
@@ -9318,7 +9318,7 @@ tmx_mx_solamulticast_hsvf_v1_11.volume.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Ask Price Futures Depth
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_ask_price_futures_depth = {}
@@ -9409,7 +9409,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_ask_price_futures_depth.dissect = functio
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.ask_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Ask Price Quote
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_ask_price_quote = {}
@@ -9500,7 +9500,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_ask_price_quote.dissect = function(buffer
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.ask_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Ask Price Summary
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_ask_price_summary = {}
@@ -9591,7 +9591,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_ask_price_summary.dissect = function(buff
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.ask_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Bid Price Quote
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_bid_price_quote = {}
@@ -9682,7 +9682,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_bid_price_quote.dissect = function(buffer
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.bid_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Bid Price Summary
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_bid_price_summary = {}
@@ -9773,7 +9773,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_bid_price_summary.dissect = function(buff
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.bid_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled External Price At Source
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_external_price_at_source = {}
@@ -9864,7 +9864,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_external_price_at_source.dissect = functi
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.external_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Fixed Rate
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_fixed_rate = {}
@@ -9955,7 +9955,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_fixed_rate.dissect = function(buffer, off
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled High Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_high_price = {}
@@ -10046,7 +10046,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_high_price.dissect = function(buffer, off
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.high_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Historical Coupon B
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_historical_coupon_b = {}
@@ -10137,7 +10137,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_historical_coupon_b.dissect = function(bu
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Last Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_last_price = {}
@@ -10228,7 +10228,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_last_price.dissect = function(buffer, off
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.last_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Low Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_low_price = {}
@@ -10319,7 +10319,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_low_price.dissect = function(buffer, offs
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.low_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Maximum Threshold Price Futures
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_maximum_threshold_price_futures = {}
@@ -10410,7 +10410,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_maximum_threshold_price_futures.dissect =
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Maximum Threshold Price Options
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_maximum_threshold_price_options = {}
@@ -10501,7 +10501,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_maximum_threshold_price_options.dissect =
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Min Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_min_price = {}
@@ -10592,7 +10592,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_min_price.dissect = function(buffer, offs
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.min_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Minimum Threshold Price Futures
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_minimum_threshold_price_futures = {}
@@ -10683,7 +10683,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_minimum_threshold_price_futures.dissect =
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Minimum Threshold Price Options
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_minimum_threshold_price_options = {}
@@ -10774,7 +10774,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_minimum_threshold_price_options.dissect =
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Net Change
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_net_change = {}
@@ -10865,7 +10865,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_net_change.dissect = function(buffer, off
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.net_change_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Net Present Value A
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_net_present_value_a = {}
@@ -10956,7 +10956,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_net_present_value_a.dissect = function(bu
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.net_present_value_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Notional Principal Amount
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_notional_principal_amount = {}
@@ -11047,7 +11047,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_notional_principal_amount.dissect = funct
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_faction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Open Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_open_price = {}
@@ -11138,7 +11138,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_open_price.dissect = function(buffer, off
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.open_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Opening Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_opening_price = {}
@@ -11229,7 +11229,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_opening_price.dissect = function(buffer, 
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.opening_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Previous Reset Rate
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_previous_reset_rate = {}
@@ -11320,7 +11320,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_previous_reset_rate.dissect = function(bu
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Previous Settlement
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_previous_settlement = {}
@@ -11411,7 +11411,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_previous_settlement.dissect = function(bu
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Previous Settlement Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_previous_settlement_price = {}
@@ -11502,7 +11502,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_previous_settlement_price.dissect = funct
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_price = {}
@@ -11593,7 +11593,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_price.dissect = function(buffer, offset, 
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price Alignment Interest C
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_price_alignment_interest_c = {}
@@ -11684,7 +11684,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_price_alignment_interest_c.dissect = func
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Settlement Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_settlement_price = {}
@@ -11775,7 +11775,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_settlement_price.dissect = function(buffe
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.settlement_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price Instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_strike_price_instrument = {}
@@ -11866,7 +11866,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_strike_price_instrument.dissect = functio
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.strike_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price Schedule Notice
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_strike_price_schedule_notice = {}
@@ -11957,7 +11957,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_strike_price_schedule_notice.dissect = fu
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.strike_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Increment
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_tick_increment = {}
@@ -12048,7 +12048,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_tick_increment.dissect = function(buffer,
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.tick_increment_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_tick_price = {}
@@ -12139,7 +12139,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_tick_price.dissect = function(buffer, off
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.tick_price_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Value
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_tick_value = {}
@@ -12230,7 +12230,7 @@ tmx_mx_solamulticast_hsvf_v1_11.scaled_tick_value.dissect = function(buffer, off
   return offset + length + tmx_mx_solamulticast_hsvf_v1_11.tick_value_fraction_indicator.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Trade Price
 
 tmx_mx_solamulticast_hsvf_v1_11.scaled_trade_price = {}
@@ -12326,7 +12326,7 @@ end
 -- Dissect Tmx Mx SolaMulticast Hsvf 1.11
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timebeat Message: This message is sent out every second.
 
 tmx_mx_solamulticast_hsvf_v1_11.timebeat_message = {}
@@ -12368,7 +12368,7 @@ tmx_mx_solamulticast_hsvf_v1_11.timebeat_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Circuit Assurance Message
 
 tmx_mx_solamulticast_hsvf_v1_11.circuit_assurance_message = {}
@@ -12410,7 +12410,7 @@ tmx_mx_solamulticast_hsvf_v1_11.circuit_assurance_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmission Message
 
 tmx_mx_solamulticast_hsvf_v1_11.end_of_transmission_message = {}
@@ -12456,7 +12456,7 @@ tmx_mx_solamulticast_hsvf_v1_11.end_of_transmission_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_numeric_pair = {}
@@ -12501,7 +12501,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_numeric_pair.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_million_pair = {}
@@ -12547,7 +12547,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_million_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_hundred_thousand_pair = {}
@@ -12593,7 +12593,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_hundred_thousand_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_ten_thousand_pair = {}
@@ -12639,7 +12639,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_ten_thousand_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_thousand_pair = {}
@@ -12685,7 +12685,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_thousand_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_hundred_pair = {}
@@ -12731,7 +12731,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_hundred_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_ten_pair = {}
@@ -12777,7 +12777,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_ten_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_whole_pair = {}
@@ -12823,7 +12823,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_negative_whole_pair.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_price_fraction_pair = {}
@@ -12854,7 +12854,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price_fraction_pair.dissect = function(buff
   return tmx_mx_solamulticast_hsvf_v1_11.tick_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_numeric_pair = {}
@@ -12899,7 +12899,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_numeric_pair.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_million_pair = {}
@@ -12945,7 +12945,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_million_pair.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_hundred_thousand_pair = {}
@@ -12991,7 +12991,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_hundred_thousand_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_ten_thousand_pair = {}
@@ -13037,7 +13037,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_ten_thousand_pair.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_thousand_pair = {}
@@ -13083,7 +13083,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_thousand_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_hundred_pair = {}
@@ -13129,7 +13129,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_hundred_pair.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_ten_pair = {}
@@ -13175,7 +13175,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_ten_pair.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_whole_pair = {}
@@ -13221,7 +13221,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_negative_whole_pair.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.min_price_fraction_pair = {}
@@ -13252,7 +13252,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price_fraction_pair.dissect = function(buffe
   return tmx_mx_solamulticast_hsvf_v1_11.min_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Entry Group
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_entry_group = {}
@@ -13304,7 +13304,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_entry_group.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Message
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_table_message = {}
@@ -13375,7 +13375,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_table_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Sales Message
 
 tmx_mx_solamulticast_hsvf_v1_11.end_of_sales_message = {}
@@ -13425,7 +13425,7 @@ tmx_mx_solamulticast_hsvf_v1_11.end_of_sales_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Text Bulletin: This bulletin type will be used for bulletins relating to a specific
 -- trading instrument. Any continuation records will also contain the symbol as the first 30 bytes
 -- of the bulletin field.
@@ -13477,7 +13477,7 @@ tmx_mx_solamulticast_hsvf_v1_11.special_text_bulletin.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regular Text Bulletin
 
 tmx_mx_solamulticast_hsvf_v1_11.regular_text_bulletin = {}
@@ -13523,7 +13523,7 @@ tmx_mx_solamulticast_hsvf_v1_11.regular_text_bulletin.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletin: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.bulletin = {}
@@ -13544,7 +13544,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bulletin.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulletins Message
 
 tmx_mx_solamulticast_hsvf_v1_11.bulletins_message = {}
@@ -13608,7 +13608,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bulletins_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Status Strategies Message: Strategies message
 
 tmx_mx_solamulticast_hsvf_v1_11.group_status_strategies_message = {}
@@ -13658,7 +13658,7 @@ tmx_mx_solamulticast_hsvf_v1_11.group_status_strategies_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Status Message
 
 tmx_mx_solamulticast_hsvf_v1_11.group_status_message = {}
@@ -13708,7 +13708,7 @@ tmx_mx_solamulticast_hsvf_v1_11.group_status_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_numeric_pair = {}
@@ -13753,7 +13753,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_numeric_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_million_pair = {}
@@ -13799,7 +13799,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_millio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_hundred_thousand_pair = {}
@@ -13845,7 +13845,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_hundre
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_ten_thousand_pair = {}
@@ -13891,7 +13891,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_ten_th
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_thousand_pair = {}
@@ -13937,7 +13937,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_thousa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_hundred_pair = {}
@@ -13983,7 +13983,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_hundre
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_ten_pair = {}
@@ -14029,7 +14029,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_ten_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_whole_pair = {}
@@ -14075,7 +14075,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_negative_whole_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Trade Message Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_fraction_pair = {}
@@ -14106,7 +14106,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_fraction_pair.d
   return tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_trade_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_numeric_pair = {}
@@ -14151,7 +14151,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_numeric_pair.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_million_pair = {}
@@ -14197,7 +14197,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_million_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_hundred_thousand_pair = {}
@@ -14243,7 +14243,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_hundred_thousand_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_ten_thousand_pair = {}
@@ -14289,7 +14289,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_ten_thousand_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_thousand_pair = {}
@@ -14335,7 +14335,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_thousand_pair.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_hundred_pair = {}
@@ -14381,7 +14381,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_hundred_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_ten_pair = {}
@@ -14427,7 +14427,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_ten_pair.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_whole_pair = {}
@@ -14473,7 +14473,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_negative_whole_pair.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.trade_price_fraction_pair = {}
@@ -14504,7 +14504,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price_fraction_pair.dissect = function(buf
   return tmx_mx_solamulticast_hsvf_v1_11.trade_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_numeric_pair = {}
@@ -14549,7 +14549,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_numeric_pair.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_million_pair = {}
@@ -14595,7 +14595,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_million_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_hundred_thousand_pair = {}
@@ -14641,7 +14641,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_hundred_thousand_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_ten_thousand_pair = {}
@@ -14687,7 +14687,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_ten_thousand_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_thousand_pair = {}
@@ -14733,7 +14733,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_thousand_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_hundred_pair = {}
@@ -14779,7 +14779,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_hundred_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_ten_pair = {}
@@ -14825,7 +14825,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_ten_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_whole_pair = {}
@@ -14871,7 +14871,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_negative_whole_pair.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_fraction_pair = {}
@@ -14902,7 +14902,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_fraction_pair.dissect = function(buff
   return tmx_mx_solamulticast_hsvf_v1_11.fixed_rate_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Trade Correction Message
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_trade_correction_message = {}
@@ -14996,7 +14996,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_trade_correction_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_numeric_pair = {}
@@ -15041,7 +15041,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_numeric_pair.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_million_pair = {}
@@ -15087,7 +15087,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_million_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_hundred_thousand_pair = {}
@@ -15133,7 +15133,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_hundred_thousand_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_ten_thousand_pair = {}
@@ -15179,7 +15179,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_ten_thousand_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_thousand_pair = {}
@@ -15225,7 +15225,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_thousand_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_hundred_pair = {}
@@ -15271,7 +15271,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_hundred_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_ten_pair = {}
@@ -15317,7 +15317,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_ten_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_whole_pair = {}
@@ -15363,7 +15363,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_negative_whole_pair.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_fraction_pair = {}
@@ -15394,7 +15394,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_fraction_pair.dissect = function(buff
   return tmx_mx_solamulticast_hsvf_v1_11.net_change_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trade Correction Message
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_trade_correction_message = {}
@@ -15480,7 +15480,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_trade_correction_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Trade Correction Message
 
 tmx_mx_solamulticast_hsvf_v1_11.futures_trade_correction_message = {}
@@ -15574,7 +15574,7 @@ tmx_mx_solamulticast_hsvf_v1_11.futures_trade_correction_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_numeric_pair = {}
@@ -15619,7 +15619,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_numeric_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative_million_pair = {}
@@ -15665,7 +15665,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative_hundred_thousand_pair = {}
@@ -15711,7 +15711,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative_ten_thousand_pair = {}
@@ -15757,7 +15757,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative_thousand_pair = {}
@@ -15803,7 +15803,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative_hundred_pair = {}
@@ -15849,7 +15849,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative_ten_pair = {}
@@ -15895,7 +15895,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative_whole_pair = {}
@@ -15941,7 +15941,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_negative
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Trade Message Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_fraction_pair = {}
@@ -15972,7 +15972,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_fraction
   return tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_trade_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_numeric_pair = {}
@@ -16017,7 +16017,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_numeric_pair.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_million_pair = {}
@@ -16063,7 +16063,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_million_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_hundred_thousand_pair = {}
@@ -16109,7 +16109,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_hundred_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_ten_thousand_pair = {}
@@ -16155,7 +16155,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_ten_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_thousand_pair = {}
@@ -16201,7 +16201,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_hundred_pair = {}
@@ -16247,7 +16247,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_hundred_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_ten_pair = {}
@@ -16293,7 +16293,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_ten_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_whole_pair = {}
@@ -16339,7 +16339,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_negative_whole_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Instrument Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_fraction_pair = {}
@@ -16370,7 +16370,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_fraction_pair.dissect = 
   return tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Trade Correction Message
 
 tmx_mx_solamulticast_hsvf_v1_11.future_options_trade_correction_message = {}
@@ -16484,7 +16484,7 @@ tmx_mx_solamulticast_hsvf_v1_11.future_options_trade_correction_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Trade Correction Message
 
 tmx_mx_solamulticast_hsvf_v1_11.option_trade_correction_message = {}
@@ -16602,7 +16602,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_trade_correction_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Beginning Of Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_beginning_of_summary_message = {}
@@ -16644,7 +16644,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_beginning_of_summary_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Strategy Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.beginning_of_strategy_summary_message = {}
@@ -16686,7 +16686,7 @@ tmx_mx_solamulticast_hsvf_v1_11.beginning_of_strategy_summary_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Futures Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.beginning_of_futures_summary_message = {}
@@ -16728,7 +16728,7 @@ tmx_mx_solamulticast_hsvf_v1_11.beginning_of_futures_summary_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Future Options Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.beginning_of_future_options_summary_message = {}
@@ -16770,7 +16770,7 @@ tmx_mx_solamulticast_hsvf_v1_11.beginning_of_future_options_summary_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Options Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.beginning_of_options_summary_message = {}
@@ -16812,7 +16812,7 @@ tmx_mx_solamulticast_hsvf_v1_11.beginning_of_options_summary_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_numeric_pair = {}
@@ -16857,7 +16857,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_numeric_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_million_pair = {}
@@ -16903,7 +16903,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_million_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_hundred_thousand_pair = {}
@@ -16949,7 +16949,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_hundred_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_ten_thousand_pair = {}
@@ -16995,7 +16995,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_ten_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_thousand_pair = {}
@@ -17041,7 +17041,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_thousand_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_hundred_pair = {}
@@ -17087,7 +17087,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_hundred_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_ten_pair = {}
@@ -17133,7 +17133,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_ten_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_whole_pair = {}
@@ -17179,7 +17179,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_negative_whole_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Reset Rate Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_fraction_pair = {}
@@ -17210,7 +17210,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_fraction_pair.dissect = func
   return tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_numeric_pair = {}
@@ -17255,7 +17255,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_numeric_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_million_pair = {}
@@ -17301,7 +17301,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_million_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_hundred_thousand_pair = {}
@@ -17347,7 +17347,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_hundred_thous
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_ten_thousand_pair = {}
@@ -17393,7 +17393,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_ten_thousand_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_thousand_pair = {}
@@ -17439,7 +17439,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_thousand_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_hundred_pair = {}
@@ -17485,7 +17485,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_hundred_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_ten_pair = {}
@@ -17531,7 +17531,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_ten_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_whole_pair = {}
@@ -17577,7 +17577,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_negative_whole_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_fraction_pair = {}
@@ -17608,7 +17608,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_fraction_pair.dissect 
   return tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Swap Future Summary Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_numeric_pair = {}
@@ -17653,7 +17653,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_numeric_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Swap Future Summary Message Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_million_pair = {}
@@ -17699,7 +17699,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Swap Future Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_hundred_thousand_pair = {}
@@ -17745,7 +17745,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Swap Future Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_ten_thousand_pair = {}
@@ -17791,7 +17791,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Swap Future Summary Message Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_thousand_pair = {}
@@ -17837,7 +17837,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Swap Future Summary Message Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_hundred_pair = {}
@@ -17883,7 +17883,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Swap Future Summary Message Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_ten_pair = {}
@@ -17929,7 +17929,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Swap Future Summary Message Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_whole_pair = {}
@@ -17975,7 +17975,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_negative_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Swap Future Summary Message Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_fraction_pair = {}
@@ -18006,7 +18006,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_fraction_
   return tmx_mx_solamulticast_hsvf_v1_11.net_change_swap_future_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_numeric_pair = {}
@@ -18051,7 +18051,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_numeric_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_million_pair = {}
@@ -18097,7 +18097,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_million_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_hundred_thousand_pair = {}
@@ -18143,7 +18143,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_hundred_thou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_ten_thousand_pair = {}
@@ -18189,7 +18189,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_ten_thousand
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_thousand_pair = {}
@@ -18235,7 +18235,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_thousand_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_hundred_pair = {}
@@ -18281,7 +18281,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_hundred_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_ten_pair = {}
@@ -18327,7 +18327,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_ten_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_whole_pair = {}
@@ -18373,7 +18373,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_negative_whole_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Alignment Interest C Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_fraction_pair = {}
@@ -18404,7 +18404,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_fraction_pair.dissect
   return tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_numeric_pair = {}
@@ -18449,7 +18449,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_numeric_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_million_pair = {}
@@ -18495,7 +18495,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_million_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_hundred_thousand_pair = {}
@@ -18541,7 +18541,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_hundred_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_ten_thousand_pair = {}
@@ -18587,7 +18587,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_ten_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_thousand_pair = {}
@@ -18633,7 +18633,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_thousand_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_hundred_pair = {}
@@ -18679,7 +18679,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_hundred_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_ten_pair = {}
@@ -18725,7 +18725,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_ten_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_whole_pair = {}
@@ -18771,7 +18771,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_negative_whole_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Historical Coupon B Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_fraction_pair = {}
@@ -18802,7 +18802,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_fraction_pair.dissect = func
   return tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_numeric_pair = {}
@@ -18847,7 +18847,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_numeric_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_million_pair = {}
@@ -18893,7 +18893,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_million_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_hundred_thousand_pair = {}
@@ -18939,7 +18939,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_hundred_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_ten_thousand_pair = {}
@@ -18985,7 +18985,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_ten_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_thousand_pair = {}
@@ -19031,7 +19031,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_thousand_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_hundred_pair = {}
@@ -19077,7 +19077,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_hundred_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_ten_pair = {}
@@ -19123,7 +19123,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_ten_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_whole_pair = {}
@@ -19169,7 +19169,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_negative_whole_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Present Value A Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_fraction_pair = {}
@@ -19200,7 +19200,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_fraction_pair.dissect = func
   return tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_numeric_pair = {}
@@ -19245,7 +19245,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_negative_million_pair = {}
@@ -19291,7 +19291,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_negative_hundred_thousand_pair = {}
@@ -19337,7 +19337,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_negative_ten_thousand_pair = {}
@@ -19383,7 +19383,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_negative_thousand_pair = {}
@@ -19429,7 +19429,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_negative_hundred_pair = {}
@@ -19475,7 +19475,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_negative_ten_pair = {}
@@ -19521,7 +19521,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_negative_whole_pair = {}
@@ -19567,7 +19567,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Future Options Summary Message Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_fraction_pair = {}
@@ -19598,7 +19598,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_
   return tmx_mx_solamulticast_hsvf_v1_11.settlement_price_future_options_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_numeric_pair = {}
@@ -19643,7 +19643,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_numeric_pair.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_million_pair = {}
@@ -19689,7 +19689,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_million_pair.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_hundred_thousand_pair = {}
@@ -19735,7 +19735,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_hundred_thousand_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_ten_thousand_pair = {}
@@ -19781,7 +19781,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_ten_thousand_pair.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_thousand_pair = {}
@@ -19827,7 +19827,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_thousand_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_hundred_pair = {}
@@ -19873,7 +19873,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_hundred_pair.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_ten_pair = {}
@@ -19919,7 +19919,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_ten_pair.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_whole_pair = {}
@@ -19965,7 +19965,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_negative_whole_pair.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.low_price_fraction_pair = {}
@@ -19996,7 +19996,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price_fraction_pair.dissect = function(buffe
   return tmx_mx_solamulticast_hsvf_v1_11.low_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_numeric_pair = {}
@@ -20041,7 +20041,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_numeric_pair.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_million_pair = {}
@@ -20087,7 +20087,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_million_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_hundred_thousand_pair = {}
@@ -20133,7 +20133,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_hundred_thousand_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_ten_thousand_pair = {}
@@ -20179,7 +20179,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_ten_thousand_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_thousand_pair = {}
@@ -20225,7 +20225,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_thousand_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_hundred_pair = {}
@@ -20271,7 +20271,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_hundred_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_ten_pair = {}
@@ -20317,7 +20317,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_ten_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_whole_pair = {}
@@ -20363,7 +20363,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_negative_whole_pair.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.high_price_fraction_pair = {}
@@ -20394,7 +20394,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price_fraction_pair.dissect = function(buff
   return tmx_mx_solamulticast_hsvf_v1_11.high_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_numeric_pair = {}
@@ -20439,7 +20439,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_numeric_pair.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_million_pair = {}
@@ -20485,7 +20485,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_million_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_hundred_thousand_pair = {}
@@ -20531,7 +20531,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_hundred_thousand_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_ten_thousand_pair = {}
@@ -20577,7 +20577,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_ten_thousand_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_thousand_pair = {}
@@ -20623,7 +20623,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_thousand_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_hundred_pair = {}
@@ -20669,7 +20669,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_hundred_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_ten_pair = {}
@@ -20715,7 +20715,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_ten_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_whole_pair = {}
@@ -20761,7 +20761,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_negative_whole_pair.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.open_price_fraction_pair = {}
@@ -20792,7 +20792,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price_fraction_pair.dissect = function(buff
   return tmx_mx_solamulticast_hsvf_v1_11.open_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_numeric_pair = {}
@@ -20837,7 +20837,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_numeric_pair.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_million_pair = {}
@@ -20883,7 +20883,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_million_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_hundred_thousand_pair = {}
@@ -20929,7 +20929,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_hundred_thousand_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_ten_thousand_pair = {}
@@ -20975,7 +20975,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_ten_thousand_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_thousand_pair = {}
@@ -21021,7 +21021,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_thousand_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_hundred_pair = {}
@@ -21067,7 +21067,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_hundred_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_ten_pair = {}
@@ -21113,7 +21113,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_ten_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_whole_pair = {}
@@ -21159,7 +21159,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_negative_whole_pair.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_fraction_pair = {}
@@ -21190,7 +21190,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_fraction_pair.dissect = function(buff
   return tmx_mx_solamulticast_hsvf_v1_11.last_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_numeric_pair = {}
@@ -21235,7 +21235,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_numeric_pair.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_million_pair = {}
@@ -21281,7 +21281,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_million_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_hundred_thousand_pair = {}
@@ -21327,7 +21327,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_hundred_thousand_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_ten_thousand_pair = {}
@@ -21373,7 +21373,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_ten_thousand_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_thousand_pair = {}
@@ -21419,7 +21419,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_thousand_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_hundred_pair = {}
@@ -21465,7 +21465,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_hundred_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_ten_pair = {}
@@ -21511,7 +21511,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_ten_pair.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_whole_pair = {}
@@ -21557,7 +21557,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_negative_whole_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Summary Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_fraction_pair = {}
@@ -21588,7 +21588,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_fraction_pair.dissect = functi
   return tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_numeric_pair = {}
@@ -21633,7 +21633,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_numeric_pair.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_million_pair = {}
@@ -21679,7 +21679,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_million_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_hundred_thousand_pair = {}
@@ -21725,7 +21725,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_hundred_thousand_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_ten_thousand_pair = {}
@@ -21771,7 +21771,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_ten_thousand_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_thousand_pair = {}
@@ -21817,7 +21817,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_thousand_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_hundred_pair = {}
@@ -21863,7 +21863,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_hundred_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_ten_pair = {}
@@ -21909,7 +21909,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_ten_pair.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_whole_pair = {}
@@ -21955,7 +21955,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_negative_whole_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Summary Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_fraction_pair = {}
@@ -21986,7 +21986,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_fraction_pair.dissect = functi
   return tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_summary_message = {}
@@ -22128,7 +22128,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_summary_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Summary Strategy Leg
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_summary_strategy_leg = {}
@@ -22184,7 +22184,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_summary_strategy_leg.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_numeric_pair = {}
@@ -22229,7 +22229,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_numeric_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_million_pair = {}
@@ -22275,7 +22275,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_mil
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_hundred_thousand_pair = {}
@@ -22321,7 +22321,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_hun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_ten_thousand_pair = {}
@@ -22367,7 +22367,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_ten
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_thousand_pair = {}
@@ -22413,7 +22413,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_hundred_pair = {}
@@ -22459,7 +22459,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_hun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_ten_pair = {}
@@ -22505,7 +22505,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_ten
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_whole_pair = {}
@@ -22551,7 +22551,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_negative_who
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Strategy Summary Message Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_fraction_pair = {}
@@ -22582,7 +22582,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_fraction_pai
   return tmx_mx_solamulticast_hsvf_v1_11.net_change_strategy_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_summary_message = {}
@@ -22738,7 +22738,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_summary_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_numeric_pair = {}
@@ -22783,7 +22783,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_numeric_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_million_pair = {}
@@ -22829,7 +22829,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_million_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_hundred_thousand_pair = {}
@@ -22875,7 +22875,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_hundred_thousa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_ten_thousand_pair = {}
@@ -22921,7 +22921,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_ten_thousand_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_thousand_pair = {}
@@ -22967,7 +22967,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_thousand_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_hundred_pair = {}
@@ -23013,7 +23013,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_hundred_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_ten_pair = {}
@@ -23059,7 +23059,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_ten_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_whole_pair = {}
@@ -23105,7 +23105,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_negative_whole_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Price At Source Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_fraction_pair = {}
@@ -23136,7 +23136,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_fraction_pair.dissect =
   return tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_numeric_pair = {}
@@ -23181,7 +23181,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_numeric_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_million_pair = {}
@@ -23227,7 +23227,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_million_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_hundred_thousand_pair = {}
@@ -23273,7 +23273,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_hundred_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_ten_thousand_pair = {}
@@ -23319,7 +23319,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_ten_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_thousand_pair = {}
@@ -23365,7 +23365,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_thousand_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_hundred_pair = {}
@@ -23411,7 +23411,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_hundred_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_ten_pair = {}
@@ -23457,7 +23457,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_ten_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_whole_pair = {}
@@ -23503,7 +23503,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_negative_whole_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_fraction_pair = {}
@@ -23534,7 +23534,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_fraction_pair.dissect = func
   return tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_numeric_pair = {}
@@ -23579,7 +23579,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_numeric_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_million_pair = {}
@@ -23625,7 +23625,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_mill
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_hundred_thousand_pair = {}
@@ -23671,7 +23671,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_hund
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_ten_thousand_pair = {}
@@ -23717,7 +23717,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_ten_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_thousand_pair = {}
@@ -23763,7 +23763,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_thou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_hundred_pair = {}
@@ -23809,7 +23809,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_hund
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_ten_pair = {}
@@ -23855,7 +23855,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_ten_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_whole_pair = {}
@@ -23901,7 +23901,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_negative_whol
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Futures Summary Message Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_fraction_pair = {}
@@ -23932,7 +23932,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_fraction_pair
   return tmx_mx_solamulticast_hsvf_v1_11.net_change_futures_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.futures_summary_message = {}
@@ -24054,7 +24054,7 @@ tmx_mx_solamulticast_hsvf_v1_11.futures_summary_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_numeric_pair = {}
@@ -24099,7 +24099,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_numeric_pair.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_million_pair = {}
@@ -24145,7 +24145,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_million_pair.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_hundred_thousand_pair = {}
@@ -24191,7 +24191,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_hundred_thousand_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_ten_thousand_pair = {}
@@ -24237,7 +24237,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_ten_thousand_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_thousand_pair = {}
@@ -24283,7 +24283,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_thousand_pair.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_hundred_pair = {}
@@ -24329,7 +24329,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_hundred_pair.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_ten_pair = {}
@@ -24375,7 +24375,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_ten_pair.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_whole_pair = {}
@@ -24421,7 +24421,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_negative_whole_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.opening_price_fraction_pair = {}
@@ -24452,7 +24452,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price_fraction_pair.dissect = function(b
   return tmx_mx_solamulticast_hsvf_v1_11.opening_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_numeric_pair = {}
@@ -24497,7 +24497,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_numeri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negative_million_pair = {}
@@ -24543,7 +24543,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negative_hundred_thousand_pair = {}
@@ -24589,7 +24589,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negative_ten_thousand_pair = {}
@@ -24635,7 +24635,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negative_thousand_pair = {}
@@ -24681,7 +24681,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negative_hundred_pair = {}
@@ -24727,7 +24727,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negative_ten_pair = {}
@@ -24773,7 +24773,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negative_whole_pair = {}
@@ -24819,7 +24819,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Future Options Summary Message Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_fraction_pair = {}
@@ -24850,7 +24850,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_fracti
   return tmx_mx_solamulticast_hsvf_v1_11.net_change_future_options_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Future Options Summary Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_numeric_pair = {}
@@ -24895,7 +24895,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_numeri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Future Options Summary Message Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negative_million_pair = {}
@@ -24941,7 +24941,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Future Options Summary Message Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negative_hundred_thousand_pair = {}
@@ -24987,7 +24987,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Future Options Summary Message Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negative_ten_thousand_pair = {}
@@ -25033,7 +25033,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Future Options Summary Message Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negative_thousand_pair = {}
@@ -25079,7 +25079,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Future Options Summary Message Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negative_hundred_pair = {}
@@ -25125,7 +25125,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Future Options Summary Message Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negative_ten_pair = {}
@@ -25171,7 +25171,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Future Options Summary Message Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negative_whole_pair = {}
@@ -25217,7 +25217,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_negati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Future Options Summary Message Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_fraction_pair = {}
@@ -25248,7 +25248,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_fracti
   return tmx_mx_solamulticast_hsvf_v1_11.last_price_future_options_summary_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.future_options_summary_message = {}
@@ -25398,7 +25398,7 @@ tmx_mx_solamulticast_hsvf_v1_11.future_options_summary_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_numeric_pair = {}
@@ -25443,7 +25443,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_numeric_pair.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_million_pair = {}
@@ -25489,7 +25489,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_million_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_hundred_thousand_pair = {}
@@ -25535,7 +25535,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_hundred_thousand_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_ten_thousand_pair = {}
@@ -25581,7 +25581,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_ten_thousand_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_thousand_pair = {}
@@ -25627,7 +25627,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_thousand_pair.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_hundred_pair = {}
@@ -25673,7 +25673,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_hundred_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_ten_pair = {}
@@ -25719,7 +25719,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_ten_pair.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_whole_pair = {}
@@ -25765,7 +25765,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_negative_whole_pair.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.settlement_price_fraction_pair = {}
@@ -25796,7 +25796,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price_fraction_pair.dissect = functio
   return tmx_mx_solamulticast_hsvf_v1_11.settlement_price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Summary Message
 
 tmx_mx_solamulticast_hsvf_v1_11.option_summary_message = {}
@@ -25938,7 +25938,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_summary_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_numeric_pair = {}
@@ -25983,7 +25983,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_numeric_pair.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_million_pair = {}
@@ -26029,7 +26029,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_million_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_hundred_thousand_pair = {}
@@ -26075,7 +26075,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_hundred_thous
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_ten_thousand_pair = {}
@@ -26121,7 +26121,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_ten_thousand_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_thousand_pair = {}
@@ -26167,7 +26167,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_thousand_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_hundred_pair = {}
@@ -26213,7 +26213,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_hundred_pair.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_ten_pair = {}
@@ -26259,7 +26259,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_ten_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_whole_pair = {}
@@ -26305,7 +26305,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_negative_whole_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Principal Amount Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_fraction_pair = {}
@@ -26336,7 +26336,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_fraction_pair.dissect 
   return tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_numeric_pair = {}
@@ -26381,7 +26381,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_numeric_pair.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_million_pair = {}
@@ -26427,7 +26427,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_million_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_hundred_thousand_pair = {}
@@ -26473,7 +26473,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_hundred_thousand_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_ten_thousand_pair = {}
@@ -26519,7 +26519,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_ten_thousand_pair.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_thousand_pair = {}
@@ -26565,7 +26565,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_thousand_pair.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_hundred_pair = {}
@@ -26611,7 +26611,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_hundred_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_ten_pair = {}
@@ -26657,7 +26657,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_ten_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_whole_pair = {}
@@ -26703,7 +26703,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_negative_whole_pair.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_value_fraction_pair = {}
@@ -26734,7 +26734,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value_fraction_pair.dissect = function(buff
   return tmx_mx_solamulticast_hsvf_v1_11.tick_value_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Raw Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_increment_raw_pair = {}
@@ -26780,7 +26780,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_raw_pair.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_million_pair = {}
@@ -26826,7 +26826,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_million_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_hundred_thousand_pair = {}
@@ -26872,7 +26872,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_hundred_thousand
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_ten_thousand_pair = {}
@@ -26918,7 +26918,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_ten_thousand_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_thousand_pair = {}
@@ -26964,7 +26964,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_thousand_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_hundred_pair = {}
@@ -27010,7 +27010,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_hundred_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_ten_pair = {}
@@ -27056,7 +27056,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_ten_pair.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_whole_pair = {}
@@ -27102,7 +27102,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_negative_whole_pair.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_pair = {}
@@ -27147,7 +27147,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric_pair.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment: Contains the Tick Table Short Name if available. If so, field starts with TT=.
 -- Otherwise, indicates precision with which the price of an order limit can be expressed
 
@@ -27189,7 +27189,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment.dissect = function(buffer, offset
   return tmx_mx_solamulticast_hsvf_v1_11.tick_increment_raw_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_numeric_pair = {}
@@ -27234,7 +27234,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_numeric_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_million_pair = {}
@@ -27280,7 +27280,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_million
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_hundred_thousand_pair = {}
@@ -27326,7 +27326,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_ten_thousand_pair = {}
@@ -27372,7 +27372,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_ten_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_thousand_pair = {}
@@ -27418,7 +27418,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_hundred_pair = {}
@@ -27464,7 +27464,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_ten_pair = {}
@@ -27510,7 +27510,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_ten_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_whole_pair = {}
@@ -27556,7 +27556,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_negative_whole_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Options Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_fraction_pair = {}
@@ -27587,7 +27587,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_fraction_pair.di
   return tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_numeric_pair = {}
@@ -27632,7 +27632,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_numeric_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_million_pair = {}
@@ -27678,7 +27678,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_million
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_hundred_thousand_pair = {}
@@ -27724,7 +27724,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_ten_thousand_pair = {}
@@ -27770,7 +27770,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_ten_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_thousand_pair = {}
@@ -27816,7 +27816,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_hundred_pair = {}
@@ -27862,7 +27862,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_ten_pair = {}
@@ -27908,7 +27908,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_ten_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_whole_pair = {}
@@ -27954,7 +27954,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_negative_whole_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Options Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_fraction_pair = {}
@@ -27985,7 +27985,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_fraction_pair.di
   return tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Instrument Keys Message
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_instrument_keys_message = {}
@@ -28151,7 +28151,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_instrument_keys_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Instrument Keys Message
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_instrument_keys_message = {}
@@ -28249,7 +28249,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_instrument_keys_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_numeric_pair = {}
@@ -28294,7 +28294,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_numeric_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_million_pair = {}
@@ -28340,7 +28340,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_million
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_hundred_thousand_pair = {}
@@ -28386,7 +28386,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_ten_thousand_pair = {}
@@ -28432,7 +28432,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_ten_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_thousand_pair = {}
@@ -28478,7 +28478,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_hundred_pair = {}
@@ -28524,7 +28524,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_ten_pair = {}
@@ -28570,7 +28570,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_ten_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_whole_pair = {}
@@ -28616,7 +28616,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_negative_whole_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Threshold Price Futures Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_fraction_pair = {}
@@ -28647,7 +28647,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_fraction_pair.di
   return tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_numeric_pair = {}
@@ -28692,7 +28692,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_numeric_pair.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_million_pair = {}
@@ -28738,7 +28738,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_million
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_hundred_thousand_pair = {}
@@ -28784,7 +28784,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_ten_thousand_pair = {}
@@ -28830,7 +28830,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_ten_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_thousand_pair = {}
@@ -28876,7 +28876,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_hundred_pair = {}
@@ -28922,7 +28922,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_ten_pair = {}
@@ -28968,7 +28968,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_ten_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_whole_pair = {}
@@ -29014,7 +29014,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_negative_whole_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Threshold Price Futures Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_fraction_pair = {}
@@ -29045,7 +29045,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_fraction_pair.di
   return tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Instrument Keys Message
 
 tmx_mx_solamulticast_hsvf_v1_11.futures_instrument_keys_message = {}
@@ -29175,7 +29175,7 @@ tmx_mx_solamulticast_hsvf_v1_11.futures_instrument_keys_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Instrument Keys Message
 
 tmx_mx_solamulticast_hsvf_v1_11.underlying_instrument_keys_message = {}
@@ -29229,7 +29229,7 @@ tmx_mx_solamulticast_hsvf_v1_11.underlying_instrument_keys_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Instrument Keys Message
 
 tmx_mx_solamulticast_hsvf_v1_11.future_options_instrument_keys_message = {}
@@ -29351,7 +29351,7 @@ tmx_mx_solamulticast_hsvf_v1_11.future_options_instrument_keys_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Instrument Keys Message
 
 tmx_mx_solamulticast_hsvf_v1_11.option_instrument_keys_message = {}
@@ -29489,7 +29489,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_instrument_keys_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Trade Cancellation Message
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_trade_cancellation_message = {}
@@ -29575,7 +29575,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_trade_cancellation_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trade Cancellation Message
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_trade_cancellation_message = {}
@@ -29657,7 +29657,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_trade_cancellation_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Trade Cancellation Message
 
 tmx_mx_solamulticast_hsvf_v1_11.futures_trade_cancellation_message = {}
@@ -29743,7 +29743,7 @@ tmx_mx_solamulticast_hsvf_v1_11.futures_trade_cancellation_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_numeric_pair = {}
@@ -29788,7 +29788,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_numeric_pair.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_negative_million_pair = {}
@@ -29834,7 +29834,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_negative_million_pair.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_negative_hundred_thousand_pair = {}
@@ -29880,7 +29880,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_negative_hundred_thousand_pair.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_negative_ten_thousand_pair = {}
@@ -29926,7 +29926,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_negative_ten_thousand_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_negative_thousand_pair = {}
@@ -29972,7 +29972,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_negative_thousand_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_negative_hundred_pair = {}
@@ -30018,7 +30018,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_negative_hundred_pair.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_negative_ten_pair = {}
@@ -30064,7 +30064,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_negative_ten_pair.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.price_negative_whole_pair = {}
@@ -30110,7 +30110,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_negative_whole_pair.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.price_fraction_pair = {}
@@ -30141,7 +30141,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_fraction_pair.dissect = function(buffer, o
   return tmx_mx_solamulticast_hsvf_v1_11.price_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Trade Cancellation Message
 
 tmx_mx_solamulticast_hsvf_v1_11.future_options_trade_cancellation_message = {}
@@ -30247,7 +30247,7 @@ tmx_mx_solamulticast_hsvf_v1_11.future_options_trade_cancellation_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Trade Cancellation Message
 
 tmx_mx_solamulticast_hsvf_v1_11.option_trade_cancellation_message = {}
@@ -30357,7 +30357,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_trade_cancellation_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_pair = {}
@@ -30402,7 +30402,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_million_pair = {}
@@ -30448,7 +30448,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_million_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_hundred_thousand_pair = {}
@@ -30494,7 +30494,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_hundred_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_ten_thousand_pair = {}
@@ -30540,7 +30540,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_ten_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_thousand_pair = {}
@@ -30586,7 +30586,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_hundred_pair = {}
@@ -30632,7 +30632,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_hundred_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_ten_pair = {}
@@ -30678,7 +30678,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_ten_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_whole_pair = {}
@@ -30724,7 +30724,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_negative_whole_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Opening Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_opening_pair = {}
@@ -30770,7 +30770,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_opening_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote: Ask price for the option series
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote = {}
@@ -30819,7 +30819,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote.dissect = function(buffer, offse
   return tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_pair = {}
@@ -30864,7 +30864,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_million_pair = {}
@@ -30910,7 +30910,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_million_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_hundred_thousand_pair = {}
@@ -30956,7 +30956,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_hundred_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_ten_thousand_pair = {}
@@ -31002,7 +31002,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_ten_thousand_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_thousand_pair = {}
@@ -31048,7 +31048,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_thousand_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_hundred_pair = {}
@@ -31094,7 +31094,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_hundred_pair.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_ten_pair = {}
@@ -31140,7 +31140,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_ten_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_whole_pair = {}
@@ -31186,7 +31186,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_negative_whole_pair.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Opening Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_opening_pair = {}
@@ -31232,7 +31232,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_opening_pair.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote: Bid price for the option series
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote = {}
@@ -31281,7 +31281,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote.dissect = function(buffer, offse
   return tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Market Depth Trading Instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_market_depth_trading_instrument = {}
@@ -31353,7 +31353,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_market_depth_trading_instrument.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Market Depth Message
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_market_depth_message = {}
@@ -31449,7 +31449,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_market_depth_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Market Depth Trading Instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_market_depth_trading_instrument = {}
@@ -31529,7 +31529,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_market_depth_trading_instrument.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Market Depth Message
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_market_depth_message = {}
@@ -31600,7 +31600,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_market_depth_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Futures Market Depth Trading Instrument Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_futures_market_depth_trading_instrument_numeric_pair = {}
@@ -31645,7 +31645,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_futures_market_depth_tra
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_million_pair = {}
@@ -31691,7 +31691,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_million
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_hundred_thousand_pair = {}
@@ -31737,7 +31737,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_ten_thousand_pair = {}
@@ -31783,7 +31783,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_ten_tho
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_thousand_pair = {}
@@ -31829,7 +31829,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_thousan
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_hundred_pair = {}
@@ -31875,7 +31875,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_hundred
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_ten_pair = {}
@@ -31921,7 +31921,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_ten_pai
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Numeric Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_whole_pair = {}
@@ -31967,7 +31967,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric_negative_whole_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Futures Market Depth Trading Instrument Opening Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_futures_market_depth_trading_instrument_opening_pair = {}
@@ -32013,7 +32013,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_futures_market_depth_tra
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Futures Depth Futures Market Depth Trading Instrument: Ask Price for the future
 -- contract For Implied, it represents the best (1st limit) indicative implied ask price
 
@@ -32063,7 +32063,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_futures_market_depth_tra
   return tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_futures_market_depth_trading_instrument_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_market_depth_trading_instrument_numeric_pair = {}
@@ -32108,7 +32108,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_market_depth_trading_ins
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Million Pair
 
@@ -32155,7 +32155,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Hundred Thousand Pair
 
@@ -32202,7 +32202,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Ten Thousand Pair
 
@@ -32249,7 +32249,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Thousand Pair
 
@@ -32296,7 +32296,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Hundred Pair
 
@@ -32343,7 +32343,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Ten Pair
 
@@ -32390,7 +32390,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair
 -- Negative Whole Pair
 
@@ -32437,7 +32437,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Market Depth Trading Instrument Opening Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_market_depth_trading_instrument_opening_pair = {}
@@ -32483,7 +32483,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_market_depth_trading_ins
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Market Depth Trading Instrument: Bid price for the future contract For
 -- Implied, it represents the best (1st limit) indicative implied bid price
 
@@ -32533,7 +32533,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_market_depth_trading_ins
   return tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_market_depth_trading_instrument_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Market Depth Trading Instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.futures_market_depth_trading_instrument = {}
@@ -32605,7 +32605,7 @@ tmx_mx_solamulticast_hsvf_v1_11.futures_market_depth_trading_instrument.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Market Depth Message
 
 tmx_mx_solamulticast_hsvf_v1_11.futures_market_depth_message = {}
@@ -32691,7 +32691,7 @@ tmx_mx_solamulticast_hsvf_v1_11.futures_market_depth_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Market Depth Trading Instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.future_options_market_depth_trading_instrument = {}
@@ -32763,7 +32763,7 @@ tmx_mx_solamulticast_hsvf_v1_11.future_options_market_depth_trading_instrument.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Market Depth Message
 
 tmx_mx_solamulticast_hsvf_v1_11.future_options_market_depth_message = {}
@@ -32859,7 +32859,7 @@ tmx_mx_solamulticast_hsvf_v1_11.future_options_market_depth_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Market Depth Trading Instrument
 
 tmx_mx_solamulticast_hsvf_v1_11.option_market_depth_trading_instrument = {}
@@ -32931,7 +32931,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_market_depth_trading_instrument.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Market Depth Message
 
 tmx_mx_solamulticast_hsvf_v1_11.option_market_depth_message = {}
@@ -33031,7 +33031,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_market_depth_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Strategy Quote Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_strategy_quote_message_numeric_pair = {}
@@ -33076,7 +33076,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_strategy_quote_message_numeric_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy_quote_message_numeric_pair_negative_million_pair = {}
@@ -33122,7 +33122,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -33169,7 +33169,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Ten Thousand
 -- Pair
 
@@ -33216,7 +33216,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Thousand
 -- Pair
 
@@ -33263,7 +33263,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy_quote_message_numeric_pair_negative_hundred_pair = {}
@@ -33309,7 +33309,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy_quote_message_numeric_pair_negative_ten_pair = {}
@@ -33355,7 +33355,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy_quote_message_numeric_pair_negative_whole_pair = {}
@@ -33401,7 +33401,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Strategy Quote Message Opening Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_strategy_quote_message_opening_pair = {}
@@ -33447,7 +33447,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_strategy_quote_message_opening_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Strategy Quote Message: Ask price for the future contract
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_strategy_quote_message = {}
@@ -33496,7 +33496,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_strategy_quote_message.dissect =
   return tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_strategy_quote_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Quote Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_quote_message_numeric_pair = {}
@@ -33541,7 +33541,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_quote_message_numeric_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_million_pair = {}
@@ -33587,7 +33587,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -33634,7 +33634,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Ten Thousand
 -- Pair
 
@@ -33681,7 +33681,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_thousand_pair = {}
@@ -33727,7 +33727,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_hundred_pair = {}
@@ -33773,7 +33773,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_ten_pair = {}
@@ -33819,7 +33819,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair_negative_whole_pair = {}
@@ -33865,7 +33865,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Quote Message Opening Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_quote_message_opening_pair = {}
@@ -33911,7 +33911,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_quote_message_opening_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Futures Quote Message: Bid price for the future contract
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_quote_message = {}
@@ -33960,7 +33960,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_quote_message.dissect = 
   return tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_futures_quote_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Quote Message
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_quote_message = {}
@@ -34046,7 +34046,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_quote_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Strategy Quote Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_strategy_quote_message_numeric_pair = {}
@@ -34091,7 +34091,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_strategy_quote_message_numeric_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy_quote_message_numeric_pair_negative_million_pair = {}
@@ -34137,7 +34137,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -34184,7 +34184,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Ten Thousand
 -- Pair
 
@@ -34231,7 +34231,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Thousand
 -- Pair
 
@@ -34278,7 +34278,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy_quote_message_numeric_pair_negative_hundred_pair = {}
@@ -34324,7 +34324,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy_quote_message_numeric_pair_negative_ten_pair = {}
@@ -34370,7 +34370,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy_quote_message_numeric_pair_negative_whole_pair = {}
@@ -34416,7 +34416,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric_bid_price_quote_strategy
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Strategy Quote Message Opening Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_strategy_quote_message_opening_pair = {}
@@ -34462,7 +34462,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_strategy_quote_message_opening_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Quote Strategy Quote Message: Bid Price for the future contract
 
 tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_strategy_quote_message = {}
@@ -34511,7 +34511,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_strategy_quote_message.dissect =
   return tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_strategy_quote_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Quote Message
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_quote_message = {}
@@ -34585,7 +34585,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_quote_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Futures Quote Message Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_futures_quote_message_numeric_pair = {}
@@ -34630,7 +34630,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_futures_quote_message_numeric_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_million_pair = {}
@@ -34676,7 +34676,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Hundred
 -- Thousand Pair
 
@@ -34723,7 +34723,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Ten Thousand
 -- Pair
 
@@ -34770,7 +34770,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_thousand_pair = {}
@@ -34816,7 +34816,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_hundred_pair = {}
@@ -34862,7 +34862,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_ten_pair = {}
@@ -34908,7 +34908,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair_negative_whole_pair = {}
@@ -34954,7 +34954,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric_ask_price_quote_futures_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Futures Quote Message Opening Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_futures_quote_message_opening_pair = {}
@@ -35000,7 +35000,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_futures_quote_message_opening_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Quote Futures Quote Message: Ask Price for the future contract
 
 tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_futures_quote_message = {}
@@ -35049,7 +35049,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_futures_quote_message.dissect = 
   return tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_futures_quote_message_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Quote Message
 
 tmx_mx_solamulticast_hsvf_v1_11.futures_quote_message = {}
@@ -35127,7 +35127,7 @@ tmx_mx_solamulticast_hsvf_v1_11.futures_quote_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Quote Message
 
 tmx_mx_solamulticast_hsvf_v1_11.future_options_quote_message = {}
@@ -35221,7 +35221,7 @@ tmx_mx_solamulticast_hsvf_v1_11.future_options_quote_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Quote Message
 
 tmx_mx_solamulticast_hsvf_v1_11.option_quote_message = {}
@@ -35319,7 +35319,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_quote_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Schedule Notice Swap Future Message
 
 tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_swap_future_message = {}
@@ -35393,7 +35393,7 @@ tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_swap_future_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Schedule Notice Strategy Message
 
 tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_strategy_message = {}
@@ -35447,7 +35447,7 @@ tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_strategy_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Schedule Notice Future Message
 
 tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_future_message = {}
@@ -35513,7 +35513,7 @@ tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_future_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Schedule Notice Futures Option Message
 
 tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_futures_option_message = {}
@@ -35587,7 +35587,7 @@ tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_futures_option_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Numeric Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_numeric_pair = {}
@@ -35632,7 +35632,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_numeric_pair.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Million Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_million_pair = {}
@@ -35678,7 +35678,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_million_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Hundred Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_hundred_thousand_pair = {}
@@ -35724,7 +35724,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_hundred_th
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Ten Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_ten_thousand_pair = {}
@@ -35770,7 +35770,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_ten_thousa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Thousand Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_thousand_pair = {}
@@ -35816,7 +35816,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_thousand_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Hundred Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_hundred_pair = {}
@@ -35862,7 +35862,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_hundred_pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Ten Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_ten_pair = {}
@@ -35908,7 +35908,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_ten_pair.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Negative Whole Pair
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_whole_pair = {}
@@ -35954,7 +35954,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_negative_whole_pair
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Schedule Notice Fraction Pair: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_fraction_pair = {}
@@ -35985,7 +35985,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_fraction_pair.disse
   return tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice_numeric_pair.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Schedule Notice Option Message
 
 tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_option_message = {}
@@ -36063,7 +36063,7 @@ tmx_mx_solamulticast_hsvf_v1_11.instrument_schedule_notice_option_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Rfq Message: Swap Future Request for Quote message
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_rfq_message = {}
@@ -36137,7 +36137,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_rfq_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Rfq Message: Strategy Request for Quote message
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_rfq_message = {}
@@ -36191,7 +36191,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_rfq_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Rfq Message: Futures Request for Quote message
 
 tmx_mx_solamulticast_hsvf_v1_11.futures_rfq_message = {}
@@ -36257,7 +36257,7 @@ tmx_mx_solamulticast_hsvf_v1_11.futures_rfq_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Rfq Message: Future Options Request for Quote message
 
 tmx_mx_solamulticast_hsvf_v1_11.future_options_rfq_message = {}
@@ -36331,7 +36331,7 @@ tmx_mx_solamulticast_hsvf_v1_11.future_options_rfq_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Rfq Message: Option Request for Quote message
 
 tmx_mx_solamulticast_hsvf_v1_11.option_rfq_message = {}
@@ -36409,7 +36409,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_rfq_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Swap Future Trade Message
 
 tmx_mx_solamulticast_hsvf_v1_11.swap_future_trade_message = {}
@@ -36503,7 +36503,7 @@ tmx_mx_solamulticast_hsvf_v1_11.swap_future_trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trade Message
 
 tmx_mx_solamulticast_hsvf_v1_11.strategy_trade_message = {}
@@ -36589,7 +36589,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strategy_trade_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Trade Message
 
 tmx_mx_solamulticast_hsvf_v1_11.futures_trade_message = {}
@@ -36683,7 +36683,7 @@ tmx_mx_solamulticast_hsvf_v1_11.futures_trade_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Options Trade Message
 
 tmx_mx_solamulticast_hsvf_v1_11.future_options_trade_message = {}
@@ -36797,7 +36797,7 @@ tmx_mx_solamulticast_hsvf_v1_11.future_options_trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Trade Message
 
 tmx_mx_solamulticast_hsvf_v1_11.option_trade_message = {}
@@ -36915,7 +36915,7 @@ tmx_mx_solamulticast_hsvf_v1_11.option_trade_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 tmx_mx_solamulticast_hsvf_v1_11.message_body = {}
@@ -36993,7 +36993,7 @@ tmx_mx_solamulticast_hsvf_v1_11.message_body.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Hsvf Udp Market Data Packet Header
 
 tmx_mx_solamulticast_hsvf_v1_11.message_header = {}
@@ -37039,7 +37039,7 @@ tmx_mx_solamulticast_hsvf_v1_11.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sola Frame: One Hsvf record, from STX through ETX
 
 tmx_mx_solamulticast_hsvf_v1_11.sola_frame = {}
@@ -37115,7 +37115,7 @@ tmx_mx_solamulticast_hsvf_v1_11.sola_frame.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Hsvf Udp Packet
 
 tmx_mx_solamulticast_hsvf_v1_11.packet = {}

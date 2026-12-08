@@ -240,7 +240,7 @@ end
 -- Nasdaq NfxFutures MarketData GeniumAmd 2.30.7 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Indicates the number of securities that represent a block lot for the order book.
 -- NOTE: A value of 0 indicates that this lot type is undefined for the order book. The document
 -- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
@@ -271,7 +271,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order
 -- book IDs may be reused for new instruments.
 
@@ -300,7 +300,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Group Id: Used to group combination order book executions and the trades in the constituent
 -- order books to- gether.
 
@@ -329,7 +329,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: The system supports the following event codes on a daily basis: “O” = Start of
 -- Messages. Outside of time stamp messages, the start of day message is the first message sent in
 -- any trading day. “C” = End of Messages. This is always the last mes- sage sent in any trading
@@ -365,7 +365,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Date of expiration. NOTE: Only applicable for derivative instruments. NOTE: If
 -- the effective expiration date is set in the system, it is also contained in this field.
 
@@ -397,7 +397,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Values: 0 = Not applicable 1 = Option 2 = Forward 3 = Future 4 = FRA 5 = Cash
 -- 6 = Payment 7 = Exchange Rate 8 = Interest Rate Swap 9 = REPO 10 = Synthetic Box Leg/Reference 11
 -- = Standard Combination 12 = Guarantee 13 = OTC General 14 = Equity Warrant 15 = Security Lending
@@ -446,7 +446,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code identifying security.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.isin = {}
@@ -471,7 +471,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.isin.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Delta: The leg delta as specified in the TMC for Covered Options
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta = {}
@@ -499,7 +499,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Order Book Id: Order book ID of Leg instrument
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id = {}
@@ -527,7 +527,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Future: The price of the Future leg as specified in the TMC for Covered Options
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future = {}
@@ -555,7 +555,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Quantity Future: The quantity multiple of the Future leg in the TMC for Covered Options, as
 -- calculated by the system
 
@@ -584,7 +584,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio = {}
@@ -612,7 +612,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Values: B = As Defined C = Opposite
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side = {}
@@ -645,7 +645,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human-readable long name of security.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.long_name = {}
@@ -670,7 +670,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.long_name.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id = {}
@@ -698,7 +698,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id = {}
@@ -726,7 +726,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count = {}
@@ -754,7 +754,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length = {}
@@ -782,7 +782,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type = {}
@@ -810,7 +810,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity And Multiple: Minimum quantity and quantity multiple for Cov- ered Options
 -- calculated by the system.
 
@@ -839,7 +839,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value: Nominal value.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value = {}
@@ -867,7 +867,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value: This value defines the number of decimals in Nom- inal
 -- Value.
 
@@ -896,7 +896,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_val
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: This value defines the number of decimals used in price for this
 -- order book. NOTE: A value of 256 means that the instrument is traded in fractions (each fraction
 -- is 1/256).
@@ -926,7 +926,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Strike Price: This value defines the number of decimals used in Strike
 -- Price for this order book. NOTE: Only applicable for derivative instruments.
 
@@ -955,7 +955,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_pric
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs. NOTE: Only applicable for combination instruments.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs = {}
@@ -983,7 +983,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size: Indicates the number of securities that represent an odd lot for the order book.
 -- NOTE: A value of 0 indicates that this lot type is undefined for the order book. The document
 -- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
@@ -1014,7 +1014,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Open interest.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest = {}
@@ -1042,7 +1042,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may
 -- be reused for new instruments.
 
@@ -1116,7 +1116,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: If set to MIN_INT (decimal -2147483648), it means that no price is available.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price = {}
@@ -1144,7 +1144,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from = {}
@@ -1172,7 +1172,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry. Zero (0) means infinity.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to = {}
@@ -1200,7 +1200,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Type of price published. Valid values: “P” = Preliminary Settlement Price “F” = Final
 -- Settlement Price “I” = Index Price “U” = Underlying Price
 
@@ -1236,7 +1236,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Option type. Values: 1 = Call 2 = Put NOTE: A value of 0 indicates that Put or Call
 -- is un- defined for the order book.
 
@@ -1270,7 +1270,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reserved = {}
@@ -1295,7 +1295,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reserved.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the quantity that represent a round lot for the issue The document
 -- states no data type for this field. Numeric is taken from the Nasdaq Nordic Equities TotalView
 -- Itch specification, which types Round Lot Size as Integer.
@@ -1325,7 +1325,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second = {}
@@ -1353,7 +1353,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second_reserved = {}
@@ -1378,7 +1378,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second_reserved.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number = {}
@@ -1406,7 +1406,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.session = {}
@@ -1447,7 +1447,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.session.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of Order book State
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.state_name = {}
@@ -1472,7 +1472,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.state_name.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Subtype: Strategy subtype. Values: 0 = Not applicable 1 = Covered Option The document
 -- states the data type as Byte, which it does not declare. Numeric is what is written here, the two
 -- being the same at one byte.
@@ -1507,7 +1507,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: NOTE: Only applicable for derivative instruments.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price = {}
@@ -1535,7 +1535,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security short name.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.symbol = {}
@@ -1560,7 +1560,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the give price range
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size = {}
@@ -1588,7 +1588,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Trade Agreement
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement = {}
@@ -1639,7 +1639,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement.dissect =
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Trade Dissemination
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination = {}
@@ -1690,7 +1690,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination.disse
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Trade Execution
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution = {}
@@ -1741,7 +1741,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution.dissect =
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Nanoseconds: Nanoseconds portion of the timestamp.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds = {}
@@ -1769,7 +1769,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price = {}
@@ -1797,7 +1797,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Values: 1 = Block Trade 2 = Exchange for Physical 11 = Exchange for Risk 14 =
 -- Exchange for Options
 
@@ -1833,7 +1833,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity = {}
@@ -1861,7 +1861,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency: Trading currency.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trading_currency = {}
@@ -1886,7 +1886,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trading_currency.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Order Book Id: Order book ID of underlying instrument. NOTE: Only applicable for
 -- derivative instruments except for combinations
 
@@ -1915,7 +1915,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price = {}
@@ -1972,7 +1972,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price.dissect = function(b
   return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price From
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_from = {}
@@ -2029,7 +2029,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_from.dissect = funct
   return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price To
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_to = {}
@@ -2086,7 +2086,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_price_to.dissect = functio
   return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Size
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_tick_size = {}
@@ -2143,7 +2143,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_tick_size.dissect = functi
   return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Trade Price
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.scaled_trade_price = {}
@@ -2205,7 +2205,7 @@ end
 -- Dissect Nasdaq NfxFutures MarketData GeniumAmd 2.30.7
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Message
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_message = {}
@@ -2259,7 +2259,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest_message = {}
@@ -2309,7 +2309,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.broken_trade_message = {}
@@ -2355,7 +2355,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.broken_trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reported Trade
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reported_trade = {}
@@ -2441,7 +2441,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.reported_trade.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_state_message = {}
@@ -2491,7 +2491,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_state_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.system_event_message = {}
@@ -2537,7 +2537,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.system_event_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry: L - Tick Size Message.
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size_table_entry = {}
@@ -2595,7 +2595,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size_table_entry.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Leg: Combination Order book Directory Message
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_leg = {}
@@ -2665,7 +2665,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_leg.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_directory = {}
@@ -2803,7 +2803,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_directory.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.seconds_message = {}
@@ -2845,7 +2845,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.seconds_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.payload = {}
@@ -2874,7 +2874,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_header = {}
@@ -2920,7 +2920,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message = {}
@@ -2990,7 +2990,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.end_of_session = {}
@@ -3009,7 +3009,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.end_of_session.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.heartbeat = {}
@@ -3028,7 +3028,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.messages = {}
@@ -3060,7 +3060,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.messages.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_header = {}
@@ -3113,7 +3113,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.packet = {}

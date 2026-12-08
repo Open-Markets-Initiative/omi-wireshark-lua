@@ -253,7 +253,7 @@ end
 -- Miax OnyxFutures DepthOfMarketRetransmission SesM 1.1.b Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side: Side of the trade that was the Aggressor:
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.aggressor_side = {}
@@ -287,7 +287,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.aggressor_side.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anticipated Opening Price
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.anticipated_opening_price = {}
@@ -331,7 +331,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.anticipated_opening_pri
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.application_protocol = {}
@@ -359,7 +359,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.application_protocol.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Id: Provided in the Add Order message
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.buy_order_id = {}
@@ -387,7 +387,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.buy_order_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Trade Id: For Trade Type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.complex_trade_id = {}
@@ -415,7 +415,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.complex_trade_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: issued by MIAX Futures Exchange during initial setup
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.computer_id = {}
@@ -440,7 +440,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.computer_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Date: The Contract Date will be assigned to each Simple Instrument
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.contract_date = {}
@@ -468,7 +468,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.contract_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.correction_number = {}
@@ -496,7 +496,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.correction_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: The currency in which all Futures Instruments of the Futures Product will trade
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.currency = {}
@@ -528,7 +528,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.currency.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Do M Version: e.g.: DoM1.0
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.do_m_version = {}
@@ -553,7 +553,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.do_m_version.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.end_sequence_number = {}
@@ -581,7 +581,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.end_sequence_number.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.exchange = {}
@@ -611,7 +611,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.exchange.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Delivery Date: First Delivery Date will be the first business day of the month of the
 -- Maturity Date of the Simple Instrument
 
@@ -640,7 +640,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.first_delivery_date.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Notice Date: Last business date of the month preceding the month of the Maturity Date of
 -- the Simple Instrument
 
@@ -669,7 +669,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.first_notice_date.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trade Date: First Trade Date will be the Trading Date that the Simple Instrument is
 -- initially made available for Trading on MIAX Futures Onyx
 
@@ -698,7 +698,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.first_trade_date.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Price: The Upper Band of the Daily Trading Limit of a Futures Product
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.high_limit_price = {}
@@ -732,7 +732,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.high_limit_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: the highest sequence number that the server currently has for the client
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.highest_sequence_number = {}
@@ -760,7 +760,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.highest_sequence_number
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Unique numeric ID assigned by MIAX Futures Onyx for a Simple instrument and is
 -- permanent for the life of a Simple instrument
 
@@ -789,7 +789,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id Formerly Known As Strategy Id: Unique ID assigned by MIAX Futures Onyx for a
 -- Complex instrument and is permanent for the life of an instrument
 
@@ -818,7 +818,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_id_formerly_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id Source: Indicates whether the Instrument ID has been assigned by the exchange or
 -- from an external industry source
 
@@ -851,7 +851,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_id_source.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_type = {}
@@ -884,7 +884,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Delivery Date: Last Delivery Date will be the seventh business day following the Last
 -- Trading Date of the Simple Instrument
 
@@ -913,7 +913,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.last_delivery_date.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Notice Date: Last Notice Date will be the business day preceding the Last Delivery Date of
 -- the Simple Instrument
 
@@ -942,7 +942,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.last_notice_date.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Date: Last Trade Date will be the Maturity Date of the Simple Instrument
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.last_trade_date = {}
@@ -970,7 +970,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.last_trade_date.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio And Side: Leg ratio for the specified instrument Positive indicates Buy Negative
 -- indicates Sell
 
@@ -999,7 +999,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.leg_ratio_and_side.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.login_status = {}
@@ -1049,7 +1049,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.login_status.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.logout_reason = {}
@@ -1090,7 +1090,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.logout_reason.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.logout_text = {}
@@ -1111,7 +1111,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.logout_text.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Price: The Lower Band of the Daily Trading Limit of a Futures Product
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.low_limit_price = {}
@@ -1145,7 +1145,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.low_limit_price.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: 1 - Pre-Opening 2 - Extended 1 Trading Session 3 - Regular Trading Session 4 -
 -- Extended 2 Trading Session
 
@@ -1181,7 +1181,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.market_state.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Algorithm: The allocation model used by the MIAX Futures Onyx Trading Platform for the
 -- Product
 
@@ -1214,7 +1214,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.match_algorithm.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Maturity Date is the expiration date of a Simple Instrument
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.maturity_date = {}
@@ -1242,7 +1242,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.maturity_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Size: Maximum Order Size
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.maximum_size = {}
@@ -1270,7 +1270,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.maximum_size.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.message_type = {}
@@ -1315,7 +1315,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Size: Minimum Order Size
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.minimum_size = {}
@@ -1343,7 +1343,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.minimum_size.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of strategy legs
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.number_of_legs = {}
@@ -1371,7 +1371,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.number_of_legs.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Quantity: The amount of aggregate open contracts in a Simple Instrument
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.open_interest_quantity = {}
@@ -1399,7 +1399,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.open_interest_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Match Quantity: Opening Matched Quantity
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.opening_match_quantity = {}
@@ -1427,7 +1427,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.opening_match_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Expiration Type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.option_expiration_type = {}
@@ -1461,7 +1461,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.option_expiration_type.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Strike Currency
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.option_strike_currency = {}
@@ -1494,7 +1494,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.option_strike_currency.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Strike Price: NULL when Instrument Type not equal to
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.option_strike_price = {}
@@ -1538,7 +1538,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.option_strike_price.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.option_type = {}
@@ -1572,7 +1572,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.option_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Matching engine assigned Order ID
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.order_id = {}
@@ -1600,7 +1600,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.order_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side: Side of order
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.order_side = {}
@@ -1633,7 +1633,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.order_side.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.order_type = {}
@@ -1667,7 +1667,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.order_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.price = {}
@@ -1701,7 +1701,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Group Code: Product Group Code: e.g.: MWE for Hard Red Spring Wheat Standard Deliverable
 -- (5000 Bushels)
 
@@ -1727,7 +1727,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.product_group_code.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Message Type: Category of data being refreshed
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_message_type = {}
@@ -1762,7 +1762,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_message_type.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Type: Request or response type of this unsequenced packet
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_type = {}
@@ -1796,7 +1796,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.requested_sequence_number = {}
@@ -1824,7 +1824,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.requested_sequence_numb
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or zero to log into
 -- the currently active session
 
@@ -1853,7 +1853,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.requested_session.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.reserved_16 = {}
@@ -1881,7 +1881,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.reserved_16.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Previously was Maturity Month-Year field; replaced by the Maturity Date field below.
 -- Currently reserved for future use
 
@@ -1910,7 +1910,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.reserved_4.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: Reserved for future use
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.reserved_6 = {}
@@ -1938,7 +1938,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.reserved_6.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Id: Provided in the Add Order message
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sell_order_id = {}
@@ -1966,7 +1966,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sell_order_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Original sequence number from the live feed
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sequence_number = {}
@@ -1994,7 +1994,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_packet_length = {}
@@ -2022,7 +2022,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_packet_length.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: Code identifying this packet type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_packet_type = {}
@@ -2064,7 +2064,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_packet_type.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: SesM protocol version: 1.0 (right padded with spaces)
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_version = {}
@@ -2089,7 +2089,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_version.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Current trading session identifier
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.session_id = {}
@@ -2117,7 +2117,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.session_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Currency: The Currency in which the Product settles
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_currency = {}
@@ -2149,7 +2149,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_currency.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price: The previous day
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_price = {}
@@ -2183,7 +2183,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Type: Daily or Final Settlement Price Indicator
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_price_type = {}
@@ -2216,7 +2216,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_price_type.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Type Calc Method: Actual or Theoretical Settlement Price Indicator
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_price_type_calc_method = {}
@@ -2249,7 +2249,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_price_type_c
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Open order size
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.size = {}
@@ -2277,7 +2277,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Flags: Open order size after this modify
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.size_flags = {}
@@ -2305,7 +2305,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.size_flags.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.spread_type = {}
@@ -2339,7 +2339,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.spread_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.start_sequence_number = {}
@@ -2367,7 +2367,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.start_sequence_number.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.system_status = {}
@@ -2402,7 +2402,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.system_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick: Order Entry Price Tick of the Product
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.tick = {}
@@ -2436,7 +2436,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.tick.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Matching Engine time
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.timestamp = {}
@@ -2464,7 +2464,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.timestamp.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: The aggregate amount of volume that has traded from the prior Trading Day
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.total_volume = {}
@@ -2492,7 +2492,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.total_volume.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trade_date = {}
@@ -2520,7 +2520,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trade_date.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique ID assigned by the Matching Engine
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trade_id = {}
@@ -2548,7 +2548,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trade_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trade_type = {}
@@ -2585,7 +2585,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trade_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Collar Variation: The Dollar Value or Percentage Value used in the calculation of the
 -- Trading Collar
 
@@ -2620,7 +2620,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trading_collar_variatio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Collar Variation Type
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trading_collar_variation_type = {}
@@ -2653,7 +2653,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trading_collar_variatio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: 1 - Pre-Open 2 - Opening Freeze 3 - Trading 4 - Halt 5 - Operational Halt 6 -
 -- Closed
 
@@ -2691,7 +2691,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trading_status.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset: Underlying Asset Code
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.underlying_asset = {}
@@ -2716,7 +2716,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.underlying_asset.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Type: Underlying Asset Type of this instrument:
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.underlying_asset_type = {}
@@ -2750,7 +2750,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.underlying_asset_type.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Future Instrument Id: The Instrument ID of the Futures Instrument that is the
 -- Underlying Asset of the Options on Futures Instrument Value of 0 when Instrument Type not equal
 -- to 'O'
@@ -2780,7 +2780,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.underlying_future_instr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure: Individual unit of the Deliverable of the Underlying Asset associated with the
 -- Futures Contract
 
@@ -2812,7 +2812,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.unit_of_measure.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Quantity: The quantity of the Underlying Asset that is required for the
 -- Deliverable associated with the Futures Contract
 
@@ -2841,7 +2841,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.unit_of_measure_quantit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX Futures Exchange during initial setup
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.username = {}
@@ -2866,7 +2866,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.username.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valuation Date: The date that the Final Settlement Price will be calculated for purposes of
 -- Simple Instrument expiration
 
@@ -2900,7 +2900,7 @@ end
 -- Dissect Miax OnyxFutures DepthOfMarketRetransmission SesM 1.1.b
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2920,7 +2920,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.client_heartbeat.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2940,7 +2940,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.server_heartbeat.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The SesM server sends an End of Session packet to denote that the current session
 -- is finished
 
@@ -2960,7 +2960,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.end_of_session.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -3021,7 +3021,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.goodbye_packet.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -3082,7 +3082,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.logout_request.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
 -- range of packets
 
@@ -3129,7 +3129,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.retransmission_request.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The SesM server sends a Login response packet in response a Login
 -- request packet from the client
 
@@ -3149,7 +3149,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.synchronization_complet
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response a Login request packet
 -- from the client
 
@@ -3200,7 +3200,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.login_response.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -3263,7 +3263,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.login_request.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Refresh: Sent when the refresh of the requested message type is complete
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.end_of_refresh = {}
@@ -3305,7 +3305,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.end_of_refresh.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trade_cancel_message = {}
@@ -3375,7 +3375,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.trade_cancel_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.order_execution_message = {}
@@ -3465,7 +3465,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.order_execution_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.delete_order_message = {}
@@ -3523,7 +3523,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.delete_order_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.modify_order_message = {}
@@ -3589,7 +3589,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.modify_order_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.add_order_message = {}
@@ -3659,7 +3659,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.add_order_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Clear Message
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_clear_message = {}
@@ -3705,7 +3705,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_clear_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Update Message: Total Volume Update
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.total_volume_update_message = {}
@@ -3759,7 +3759,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.total_volume_update_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Update Message: Open Interest Update
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.open_interest_update_message = {}
@@ -3813,7 +3813,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.open_interest_update_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Update Message: Settlement Price Update
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_price_update_message = {}
@@ -3875,7 +3875,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.settlement_price_update
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anticipated Opening Price Message: Anticipated Opening Price
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.anticipated_opening_price_message = {}
@@ -3933,7 +3933,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.anticipated_opening_pri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Status Notification Message: Instrument Trading Status Notification
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_trading_status_notification_message = {}
@@ -3987,7 +3987,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_trading_stat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: System State
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.system_state_message = {}
@@ -4041,7 +4041,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.system_state_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Leg: Complex Strategy Number of Legs
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_leg = {}
@@ -4113,7 +4113,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.instrument_leg.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Definition Message: Complex Instrument Definition
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.complex_instrument_definition_message = {}
@@ -4273,7 +4273,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.complex_instrument_defi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Instrument Definition Message: Simple Instrument Definition
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.simple_instrument_definition_message = {}
@@ -4471,7 +4471,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.simple_instrument_defin
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.data = {}
@@ -4504,7 +4504,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.data.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Response: One refreshed application message, replayed in response to a refresh request
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_response = {}
@@ -4562,7 +4562,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_response.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request: Firms request a last value refresh of market data and status information
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_request = {}
@@ -4604,7 +4604,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_request.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Payload: Branch
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_payload = {}
@@ -4626,7 +4626,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.refresh_payload.dissect
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Carries the Last Value Refresh request, response and completion messages
 -- of the retransmission interface
 
@@ -4682,7 +4682,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.unsequenced_data_packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: Gap fill replay of a sequenced packet from the live feed, carrying one
 -- application message
 
@@ -4741,7 +4741,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sequenced_data_packet.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_payload = {}
@@ -4771,7 +4771,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_payload.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_packet_header = {}
@@ -4817,7 +4817,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_packet_header.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.sesm_tcp_packet = {}
@@ -4898,7 +4898,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: SesM Packet
 
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_b.packet = {}

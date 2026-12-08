@@ -318,7 +318,7 @@ end
 -- Jpx TseEquities IndexStatistics Flex 19.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Trading Volume: Indicates the aggregate of trading volume for transactions conducted on
 -- ToSTNeT.
 
@@ -344,7 +344,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.aggregate_trading_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Turnover: Indicates the aggregate of turnovers for transactions conducted on the
 -- ToSTNeT.
 
@@ -370,7 +370,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.aggregate_turnover.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basket Transaction: Indicates the total of trading volumes for basket transactions.
 
 jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction = {}
@@ -395,7 +395,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basket Transaction Count: Indicates the number of basket transactions.
 
 jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction_count = {}
@@ -420,7 +420,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.basket_transaction_count.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blank Issue Code: Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7)
 -- sets to spaces. The twelve bytes are on the wire either way, so they are read rather than
 -- skipped.
@@ -447,7 +447,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.blank_issue_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Proper Name Code: Proper Name Code.
 
 jpx_tseequities_indexstatistics_flex_v19_5.cb_proper_name_code = {}
@@ -472,7 +472,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.cb_proper_name_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Reserved Code: Reserved Code.
 
 jpx_tseequities_indexstatistics_flex_v19_5.cb_reserved_code = {}
@@ -513,7 +513,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.cb_reserved_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Space: Space.
 
 jpx_tseequities_indexstatistics_flex_v19_5.cb_space = {}
@@ -538,7 +538,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.cb_space.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Transaction: Indicates the total of trading volumes for closing price transactions.
 
 jpx_tseequities_indexstatistics_flex_v19_5.closing_price_transaction = {}
@@ -563,7 +563,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.closing_price_transaction.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comparison Type: Indicates comparison type.
 
 jpx_tseequities_indexstatistics_flex_v19_5.comparison_type = {}
@@ -598,7 +598,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.comparison_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Medium Classification: Medium Classification of a Control Message. Indicates details and
 -- other information.
 
@@ -636,7 +636,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.control_medium_classification.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Price Value: Indicates the current price.
 
 jpx_tseequities_indexstatistics_flex_v19_5.current_price_value = {}
@@ -683,7 +683,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.current_price_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day On Day Comparison: Indicates the change in the total market value (after adjustment) from the
 -- previous day.
 
@@ -731,7 +731,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day On Day Comparison Rate: Indicates the change in the final yield from the previous day.
 
 jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison_rate = {}
@@ -778,7 +778,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison_rate.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direct Yield Average Value: Indicates the direct yield. The unit is 1/100%.
 
 jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average_value = {}
@@ -825,7 +825,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average_value.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Divergence Average Value: Indicates the divergence average. The unit is 1/100%.
 
 jpx_tseequities_indexstatistics_flex_v19_5.divergence_average_value = {}
@@ -872,7 +872,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.divergence_average_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Total Trading Volume Value: Indicates the estimated total trading volume for each issue
 -- classification.
 
@@ -898,7 +898,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_value.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Total Turnover Value: Indicates the estimated total turnover.
 
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_value = {}
@@ -923,7 +923,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_value.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: Exchange the information belongs to. This section is a space in Control Message.
 
 jpx_tseequities_indexstatistics_flex_v19_5.exchange_code = {}
@@ -970,7 +970,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.exchange_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flag: Indicates the flag of the opening price.
 
 jpx_tseequities_indexstatistics_flex_v19_5.flag = {}
@@ -1008,7 +1008,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.flag.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Trading Volume/Turnover Unit Flag: Indicates the unit of the turnover.
 
 jpx_tseequities_indexstatistics_flex_v19_5.fourth_trading_volumeturnover_unit_flag = {}
@@ -1070,7 +1070,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.fourth_trading_volumeturnover_unit_fl
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Medium Classification: Medium Classification of a Index Message. Indicates details and
 -- other information.
 
@@ -1100,7 +1100,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_medium_classification.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Type: Indicates the type of index.
 
 jpx_tseequities_indexstatistics_flex_v19_5.index_type = {}
@@ -1224,7 +1224,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value: Indicates the opening price of the index. Unit used for computation: 1/100 (the
 -- second decimal places will be set)
 
@@ -1272,7 +1272,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_value.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Code: This tag will also be sent for industries without issues.
 
 jpx_tseequities_indexstatistics_flex_v19_5.industry_code = {}
@@ -1334,7 +1334,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.industry_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Basic Medium Classification: Medium Classification of a Issue Basic Message. Indicates
 -- details and other information.
 
@@ -1365,7 +1365,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_basic_medium_classification.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification Code: Indicates the issue classification code.
 
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_code = {}
@@ -1400,7 +1400,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification Large Classification: Large Classification of the Issue Classification Code.
 
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classification = {}
@@ -1442,7 +1442,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classifica
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification Medium Classification: Medium Classification of the Issue Classification
 -- Code. Its meaning depends on the Large Classification: under 01 Stock-Related, 11 Prime Market
 -- (Domestic Stock) through 23 TOKYO PRO Market (Foreign Stock); under 02 CB-Related, 11 CB / 13 SW
@@ -1480,7 +1480,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_medium_classific
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Realtime Medium Classification: Medium Classification of a Issue Realtime Message.
 -- Indicates details and other information.
 
@@ -1512,7 +1512,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_realtime_medium_classification.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total Length: Control Code (DC1 and DC2) + Service Header Section + User Data
 -- Section (including DC3). Right-align the data, suppress space in the leading space.
 
@@ -1553,7 +1553,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type Large Classification: Large Classification indicates Message Type.
 
 jpx_tseequities_indexstatistics_flex_v19_5.message_type_large_classification = {}
@@ -1589,7 +1589,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_type_large_classification.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multicast Group Number: Multicast group number, set in the first to third byte of the Message
 -- Serial No.
 
@@ -1630,7 +1630,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.multicast_group_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change: Indicates the net change.
 
 jpx_tseequities_indexstatistics_flex_v19_5.net_change = {}
@@ -1677,7 +1677,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Distinction: Indicates the distinction between net change.
 
 jpx_tseequities_indexstatistics_flex_v19_5.net_change_distinction = {}
@@ -1710,7 +1710,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change_distinction.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Rate: Indicates net change rate. The unit will be 1/100%.
 
 jpx_tseequities_indexstatistics_flex_v19_5.net_change_rate = {}
@@ -1757,7 +1757,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change_rate.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues: Unit: issue
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues = {}
@@ -1782,7 +1782,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Listed Companies: Indicates the number of listed companies. Unit: company
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_companies = {}
@@ -1807,7 +1807,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_companies.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Listed Issues: Indicates the number of listed issues. Unit: issue
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_issues = {}
@@ -1832,7 +1832,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_listed_issues.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Classification Code: Identifies the classifications that are not included in the issue
 -- classification codes.
 
@@ -1868,7 +1868,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.other_classification_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Classification Flag: Identifies the classifications that are not included in the issue
 -- classification codes.
 
@@ -1910,7 +1910,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.other_classification_flag.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Medium Classification: Medium Classification of a Message Type whose Large Classification
 -- 5.3.3 (3) does not list. The two bytes are on the wire either way, so they are read rather than
 -- skipped.
@@ -1937,7 +1937,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.other_medium_classification.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Output Time: Indicates the time of computation.
 
 jpx_tseequities_indexstatistics_flex_v19_5.output_time = {}
@@ -1973,7 +1973,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.output_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parity Average Value: Indicates the parity average. The unit used for the computation is 1/100
 -- points.
 
@@ -2021,7 +2021,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_average_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rank: Indicates the rank.
 
 jpx_tseequities_indexstatistics_flex_v19_5.rank = {}
@@ -2046,7 +2046,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.rank.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranked Issue Code: Indicates the issue code.
 
 jpx_tseequities_indexstatistics_flex_v19_5.ranked_issue_code = {}
@@ -2071,7 +2071,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranked_issue_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ratio: Unit: 1/100%
 
 jpx_tseequities_indexstatistics_flex_v19_5.ratio = {}
@@ -2118,7 +2118,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.ratio.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This item is reserved for future use.
 
 jpx_tseequities_indexstatistics_flex_v19_5.reserved_1 = {}
@@ -2146,7 +2146,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: This item is reserved.
 
 jpx_tseequities_indexstatistics_flex_v19_5.reserved_2 = {}
@@ -2171,7 +2171,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.reserved_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Sign: Indicates the sign of Day-on-day comparison.
 
 jpx_tseequities_indexstatistics_flex_v19_5.second_sign = {}
@@ -2209,7 +2209,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.second_sign.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Trading Volume/Turnover Unit Flag: Indicates the unit of the turnover.
 
 jpx_tseequities_indexstatistics_flex_v19_5.second_trading_volumeturnover_unit_flag = {}
@@ -2271,7 +2271,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.second_trading_volumeturnover_unit_fl
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Unit Flag: Indicates that this is the unit flag.
 
 jpx_tseequities_indexstatistics_flex_v19_5.second_unit_flag = {}
@@ -2318,7 +2318,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.second_unit_flag.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Separation Between Service Header And Data Section: Control Code DC2 (0x12), Separation between
 -- Service Header and Data Section
 
@@ -2347,7 +2347,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.separation_between_service_header_and
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Separation Of Tag: Control Code DC3 (0x13) between tags, or DC1 (0x11) on the tag that ends the
 -- message
 
@@ -2381,7 +2381,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.separation_of_tag.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Numbered in sequence, beginning with 00000001. Space is set in the case of
 -- Backup Information, All-Day Information or Issue Basic Information, and the requested serial
 -- number which was used for the UDP message is set in Retransmission.
@@ -2423,7 +2423,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Distinction: Indicates the session in which the new information is generated. Set in
 -- Issue Real-time Message (FLEX Standard, ToSTNeT) and Index Message; for Issue Basic Message,
 -- Statistics Message and Control Message, spaces is set.
@@ -2463,7 +2463,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.session_distinction.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign: Indicates the sign of Day-on-day comparison.
 
 jpx_tseequities_indexstatistics_flex_v19_5.sign = {}
@@ -2501,7 +2501,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.sign.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Average Value: Indicates the simple average. The unit used for the computation is 1/100
 -- yen (i.e., sen).
 
@@ -2549,7 +2549,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_average_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Stock Price Average Value: Indicates the simple stock price average. The unit used for the
 -- computation is 1/100 yen (i.e., sen).
 
@@ -2597,7 +2597,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_value.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Yield Value: Indicates the simple yield. Unit: 1/100%
 
 jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_value = {}
@@ -2644,7 +2644,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Issue Transaction: Indicates the total of trading volumes for single-issue transactions.
 
 jpx_tseequities_indexstatistics_flex_v19_5.single_issue_transaction = {}
@@ -2669,7 +2669,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.single_issue_transaction.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Issue Transaction Count: Indicates the number of single-issue transactions. Unit:
 -- transaction
 
@@ -2695,7 +2695,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.single_issue_transaction_count.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sq Type: Indicates the type of S.Q.
 
 jpx_tseequities_indexstatistics_flex_v19_5.sq_type = {}
@@ -2730,7 +2730,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.sq_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Control Code DC1 (0x11), Start of a message
 
 jpx_tseequities_indexstatistics_flex_v19_5.start_of_message = {}
@@ -2758,7 +2758,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.start_of_message.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Startend Flag: Indicates the flag for identifying the distinction between start and end.
 
 jpx_tseequities_indexstatistics_flex_v19_5.startend_flag = {}
@@ -2796,7 +2796,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.startend_flag.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Sign: Indicates the state of the current price.
 
 jpx_tseequities_indexstatistics_flex_v19_5.state_sign = {}
@@ -2840,7 +2840,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.state_sign.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Medium Classification: Medium Classification of a Statistics Message. Indicates
 -- details and other information.
 
@@ -2870,7 +2870,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.statistics_medium_classification.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Proper Name Code: Proper Name Code.
 
 jpx_tseequities_indexstatistics_flex_v19_5.stock_proper_name_code = {}
@@ -2895,7 +2895,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_proper_name_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Reserved Code: Reserved Code. Space is set on the reserved code of a Mother Stock.
 
 jpx_tseequities_indexstatistics_flex_v19_5.stock_reserved_code = {}
@@ -2923,7 +2923,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_reserved_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Space: Space.
 
 jpx_tseequities_indexstatistics_flex_v19_5.stock_space = {}
@@ -2948,7 +2948,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_space.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tag ID: Tag ID is numbered using 1 to 9 and A to Z. Different tags are used for different
 -- information classifications.
 
@@ -2996,7 +2996,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.tag_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Mode Flag: Indicates the flag for identifying the distinction between real and test
 -- operation.
 
@@ -3030,7 +3030,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.test_mode_flag.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Trading Volume/Turnover Unit Flag: Indicates the unit of the turnover.
 
 jpx_tseequities_indexstatistics_flex_v19_5.third_trading_volumeturnover_unit_flag = {}
@@ -3092,7 +3092,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.third_trading_volumeturnover_unit_fla
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time C 6 Hhmm: Indicates the time of computation.
 
 jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmm = {}
@@ -3133,7 +3133,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmm.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time C 6 Hhmmss: Indicates the time at which the opening price was computed.
 
 jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmmss = {}
@@ -3162,7 +3162,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmmss.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Symbol: Time Symbol.
 
 jpx_tseequities_indexstatistics_flex_v19_5.time_symbol = {}
@@ -3187,7 +3187,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.time_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Market Value Amount: Indicates the total market value. The unit used for the computation is
 -- 1 million yen.
 
@@ -3235,7 +3235,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.total_market_value_amount.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume Turnover Unit Flag: Indicates the unit of the turnover.
 
 jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_turnover_unit_flag = {}
@@ -3297,7 +3297,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_turnover_unit_flag.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume Value: Indicates the trading volume.
 
 jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_value = {}
@@ -3322,7 +3322,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.trading_volume_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover Value: Indicates the turnover.
 
 jpx_tseequities_indexstatistics_flex_v19_5.turnover_value = {}
@@ -3347,7 +3347,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.turnover_value.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Flag: Indicates that this is the unit flag.
 
 jpx_tseequities_indexstatistics_flex_v19_5.unit_flag = {}
@@ -3394,7 +3394,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.unit_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap By Market Value: Indicates the VWAP by market. Unit used for computation: 1/100 yen
 
 jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_value = {}
@@ -3441,7 +3441,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Stock Price Average Value: Indicates the weighted stock price average. The unit used for
 -- the computation is 1/100 yen (i.e., sen).
 
@@ -3489,7 +3489,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_value.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Yield Value: Indicates the weighted yield. Unit: 1/100%
 
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_value = {}
@@ -3541,7 +3541,7 @@ end
 -- Dissect Jpx TseEquities IndexStatistics Flex 19.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: In this tag, the test mode flag and the start/end flag that are used in a
 -- control message will be set. This tag will be edited into a control message (communication
 -- control and health check control) for output.
@@ -3597,7 +3597,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.control_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index
 
 jpx_tseequities_indexstatistics_flex_v19_5.index = {}
@@ -3651,7 +3651,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.index.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Quotation Message: In this tag, special quotation (S.Q.) information will be set. This
 -- data appears as part of index data.
 
@@ -3706,7 +3706,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.special_quotation_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Day On Day Comparison: Index Day-on-day comparison
 
 jpx_tseequities_indexstatistics_flex_v19_5.index_day_on_day_comparison = {}
@@ -3764,7 +3764,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_day_on_day_comparison.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Price
 
 jpx_tseequities_indexstatistics_flex_v19_5.current_price = {}
@@ -3822,7 +3822,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.current_price.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lowest
 
 jpx_tseequities_indexstatistics_flex_v19_5.lowest = {}
@@ -3880,7 +3880,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.lowest.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest
 
 jpx_tseequities_indexstatistics_flex_v19_5.highest = {}
@@ -3938,7 +3938,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.highest.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open
 
 jpx_tseequities_indexstatistics_flex_v19_5.open = {}
@@ -3996,7 +3996,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.open.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Open High Low And Closing Prices Message: In this tag, index information will be set. This
 -- data is appeared as one of index data.
 
@@ -4063,7 +4063,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_open_high_low_and_closing_price
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Transactions
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_transactions = {}
@@ -4109,7 +4109,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_transactions.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover
 
 jpx_tseequities_indexstatistics_flex_v19_5.turnover = {}
@@ -4179,7 +4179,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.turnover.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume
 
 jpx_tseequities_indexstatistics_flex_v19_5.trading_volume = {}
@@ -4249,7 +4249,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.trading_volume.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ToSTNeT Statistics Message: In this tag, the quantities traded on the ToSTNeT and other
 -- information will be set. This data appears as part of a statistics message.
 
@@ -4312,7 +4312,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.tostnet_statistics_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Rank By Net Change Rate
 
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change_rate = {}
@@ -4392,7 +4392,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change_rate.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking By Net Change Rate Message: In this tag, information concerning top 30 issues in net
 -- change rate for each market (issue classification) will be set. This data appears as part of a
 -- statistics message.
@@ -4454,7 +4454,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_rate_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Rank By Net Change
 
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change = {}
@@ -4538,7 +4538,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_net_change.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking By Net Change Message: In this tag, information concerning top 30 issues by net change
 -- for each market (issue classification) will be set. This data appears as part of a statistics
 -- message.
@@ -4600,7 +4600,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_net_change_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Rank By Turnover
 
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_turnover = {}
@@ -4664,7 +4664,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_turnover.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking By Turnover Message: In this tag, information concerning top 30 issues by turnover for
 -- each market (issue classification) will be set. This data appears as part of a statistics
 -- message.
@@ -4722,7 +4722,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_turnover_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Rank By Trading Volume
 
 jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_trading_volume = {}
@@ -4786,7 +4786,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.top_rank_by_trading_volume.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking By Trading Volume Message: In this tag, information concerning top 30 issues by trading
 -- volume for each market (issue classification) will be set. This data appears as part of a
 -- statistics message.
@@ -4844,7 +4844,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.ranking_by_trading_volume_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap By Market
 
 jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market = {}
@@ -4910,7 +4910,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap By Market Message: In this tag, volume weighted average price (VWAP) information for each
 -- market (issue classification) will be set. This data appears as part of a statistics message.
 
@@ -4965,7 +4965,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Total Turnover
 
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover = {}
@@ -5015,7 +5015,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Total Turnover Message: In this tag, estimated total turnover information for each
 -- market (issue classification) will be set. This data appears as part of a statistics message.
 
@@ -5074,7 +5074,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_turnover_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Total Trading Volume
 
 jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume = {}
@@ -5120,7 +5120,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Total Trading Volume Message: In this tag, estimated total trading volume information
 -- for each market (issue classification) will be set. This data appears as part of a statistics
 -- message.
@@ -5180,7 +5180,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.estimated_total_trading_volume_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Inactive Issues
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_inactive_issues = {}
@@ -5226,7 +5226,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_inactive_issues.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues With No Comparison
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_comparison = {}
@@ -5272,7 +5272,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_comparison.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issues With No Change
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_change = {}
@@ -5318,7 +5318,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_issues_with_no_change.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decliners
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_decliners = {}
@@ -5364,7 +5364,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_decliners.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Gainers
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers = {}
@@ -5410,7 +5410,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Active Issues
 
 jpx_tseequities_indexstatistics_flex_v19_5.number_of_active_issues = {}
@@ -5456,7 +5456,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_active_issues.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Gainers Decliners Message: In this tag, number of listed issues and number of
 -- gainers/decliners information by market (issue classification) will be set. This data appears as
 -- part of a statistics message.
@@ -5540,7 +5540,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.number_of_gainers_decliners_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direct Yield Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average = {}
@@ -5586,7 +5586,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parity Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.parity_average = {}
@@ -5636,7 +5636,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_average.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Divergence Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.divergence_average = {}
@@ -5682,7 +5682,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.divergence_average.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.simple_average = {}
@@ -5732,7 +5732,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_average.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parity Less Than 100
 
 jpx_tseequities_indexstatistics_flex_v19_5.parity_less_than_100 = {}
@@ -5786,7 +5786,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_less_than_100.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parity 100 Or Higher
 
 jpx_tseequities_indexstatistics_flex_v19_5.parity_100_or_higher = {}
@@ -5840,7 +5840,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_100_or_higher.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Overall Direct Yield Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.overall_direct_yield_average = {}
@@ -5894,7 +5894,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall_direct_yield_average.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Overall Parity Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.overall_parity_average = {}
@@ -5956,7 +5956,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall_parity_average.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Overall Divergence Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.overall_divergence_average = {}
@@ -6010,7 +6010,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall_divergence_average.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Overall Simple Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.overall_simple_average = {}
@@ -6072,7 +6072,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall_simple_average.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Overall
 
 jpx_tseequities_indexstatistics_flex_v19_5.overall = {}
@@ -6126,7 +6126,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.overall.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Japanese Yen Cb Indicator Message: In this tag, CB indicator (overall, parity 100 or higher, and
 -- parity less than 100) information will be set. This data appears as part of a statistics message.
 
@@ -6185,7 +6185,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.japanese_yen_cb_indicator_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Price Average Day On Day Comparison: Stock price average Day-on-day comparison
 
 jpx_tseequities_indexstatistics_flex_v19_5.stock_price_average_day_on_day_comparison = {}
@@ -6235,7 +6235,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_price_average_day_on_day_compar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Stock Price Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average = {}
@@ -6285,7 +6285,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Stock Price Average By Industry Message: In this tag, simple stock price average
 -- information by industry classification will be set. This data appears as part of a statistics
 -- message.
@@ -6345,7 +6345,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_by_industr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Stock Price Average
 
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average = {}
@@ -6395,7 +6395,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Stock Price Average Message: In this tag, weighted stock price average information for
 -- each market (issue classification) will be set. This data appears as part of a statistics
 -- message.
@@ -6455,7 +6455,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Stock Price Average Message: In this tag, simple stock price average information for each
 -- market (issue classification) will be set. This data appears as part of a statistics message.
 
@@ -6514,7 +6514,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield Day On Day Comparison: Yield Day-on-day comparison
 
 jpx_tseequities_indexstatistics_flex_v19_5.yield_day_on_day_comparison = {}
@@ -6560,7 +6560,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.yield_day_on_day_comparison.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Yield
 
 jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield = {}
@@ -6606,7 +6606,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Yield Message: In this tag, weighted yield information for each market (issue
 -- classification) will be set. This data appears as part of a statistics message.
 
@@ -6665,7 +6665,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Yield
 
 jpx_tseequities_indexstatistics_flex_v19_5.simple_yield = {}
@@ -6711,7 +6711,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_yield.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Yield Message: In this tag, simple yield information for each market (issue
 -- classification) will be set. This data appears as part of a statistics message.
 
@@ -6770,7 +6770,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Value Day On Day Comparison: Market value Day-on-day comparison
 
 jpx_tseequities_indexstatistics_flex_v19_5.market_value_day_on_day_comparison = {}
@@ -6820,7 +6820,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.market_value_day_on_day_comparison.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Market Value
 
 jpx_tseequities_indexstatistics_flex_v19_5.total_market_value = {}
@@ -6866,7 +6866,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.total_market_value.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Value Message: In this tag, total market value information for each market (issue
 -- classification) will be set. This data appears as part of a statistics message.
 
@@ -6925,7 +6925,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.market_value_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 jpx_tseequities_indexstatistics_flex_v19_5.payload = {}
@@ -6963,7 +6963,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tag Information: One tag: its two character Tag ID, its data, and the control code that closes it
 -- (DC3 between tags, DC1 at the end of the message)
 
@@ -7024,7 +7024,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.tag_information.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Issue Code: Issue Code layout used when Issue Classification Large Classification is 02
 -- CB-Related. The figure carries no label of its own in 5.3.3 (7). FLEX Issue Code is set with
 -- right-align.
@@ -7080,7 +7080,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.cb_issue_code.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Issue Code: Issue Code layout a. Stocks, used when Issue Classification Large
 -- Classification is 01 Stock-Related. FLEX Issue Code is set with right-align.
 
@@ -7131,7 +7131,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.stock_issue_code.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Code: Indicates the issue code.
 
 jpx_tseequities_indexstatistics_flex_v19_5.issue_code = {}
@@ -7156,7 +7156,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_code.dissect = function(buffer,
   return jpx_tseequities_indexstatistics_flex_v19_5.blank_issue_code.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Set in issue realtime message and issue basic message. In the case of
 -- Control, Index and Statistics Message, space is set.
 
@@ -7203,7 +7203,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type Medium Classification: Branch
 
 jpx_tseequities_indexstatistics_flex_v19_5.message_type_medium_classification = {}
@@ -7231,7 +7231,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_type_medium_classification.di
   return jpx_tseequities_indexstatistics_flex_v19_5.other_medium_classification.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Large Classification indicates Message Type, and Medium Classification indicates
 -- details and other information
 
@@ -7278,7 +7278,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_type.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Serial No: Numbered from 1 on each Multicast Group, with the multicast group number in
 -- the first to third byte
 
@@ -7325,7 +7325,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_serial_no.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Header: Jpx Flex 39 byte service header, common to all message types
 
 jpx_tseequities_indexstatistics_flex_v19_5.service_header = {}
@@ -7394,7 +7394,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.service_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: One Flex user message per datagram: DC1, Service Header, DC2, then the tags
 
 jpx_tseequities_indexstatistics_flex_v19_5.udp_packet = {}

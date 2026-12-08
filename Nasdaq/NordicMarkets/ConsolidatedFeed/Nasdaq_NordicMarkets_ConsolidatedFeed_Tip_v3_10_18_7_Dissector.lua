@@ -55,6 +55,15 @@ omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.unsequenced_data
 omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "nasdaq.nordicmarkets.consolidatedfeed.tip.v3.10.18.7.sequenceddatapacketsequencenumber", ftypes.UINT64)
 
 -----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.not_a_number = ProtoExpert.new("nasdaq.nordicmarkets.consolidatedfeed.tip.v3.10.18.7.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.undecoded = ProtoExpert.new("nasdaq.nordicmarkets.consolidatedfeed.tip.v3.10.18.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.trailing_bytes = ProtoExpert.new("nasdaq.nordicmarkets.consolidatedfeed.tip.v3.10.18.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.experts.packet_length_too_small = ProtoExpert.new("nasdaq.nordicmarkets.consolidatedfeed.tip.v3.10.18.7.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+
+-----------------------------------------------------------------------
 -- Declare Tip Fields
 -----------------------------------------------------------------------
 
@@ -25638,7 +25647,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.messages = {
 -- Nasdaq NordicMarkets ConsolidatedFeed Tip 3.10.18.7 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -25679,7 +25688,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accepted_sequence_number.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accepted_session = {}
@@ -25704,7 +25713,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.accepted_session.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_type = {}
@@ -25740,7 +25749,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_text = {}
@@ -25761,7 +25770,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_text.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.packet_length = {}
@@ -25789,7 +25798,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.packet_length.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.password = {}
@@ -25814,7 +25823,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.password.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reject_reason_code = {}
@@ -25847,7 +25856,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.reject_reason_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -25888,7 +25897,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.requested_sequence_number.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -25914,7 +25923,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.requested_session.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Raw sequenced message bytes
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message = {}
@@ -25935,7 +25944,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message_type = {}
@@ -25963,7 +25972,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_message_type.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_type = {}
@@ -26000,7 +26009,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Raw unsequenced message bytes
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message = {}
@@ -26021,7 +26030,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message_type = {}
@@ -26049,7 +26058,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_message_type.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.username = {}
@@ -26079,7 +26088,7 @@ end
 -- Dissect Nasdaq NordicMarkets ConsolidatedFeed Tip 3.10.18.7
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -26099,7 +26108,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.end_of_session.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -26153,7 +26162,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.sequenced_data_packet.disse
   return offset + size, type
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -26196,7 +26205,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_rejected_packet.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -26250,7 +26259,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_accepted_packet.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -26306,7 +26315,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.debug_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_payload = {}
@@ -26331,7 +26340,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_payload.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_header = {}
@@ -26377,7 +26386,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet_header.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_soup_bin_tcp_packet = {}
@@ -26458,7 +26467,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet = {}
@@ -26512,7 +26521,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.server_packet.dissect = fun
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -26532,7 +26541,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.logout_request.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -26552,7 +26561,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_heartbeat.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -26614,7 +26623,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.unsequenced_data_packet.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -26669,7 +26678,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.login_request_packet.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_payload = {}
@@ -26693,7 +26702,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_payload.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_header = {}
@@ -26739,7 +26748,7 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet_header.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_soup_bin_tcp_packet = {}
@@ -26820,7 +26829,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_18_7.client_packet = {}

@@ -135,7 +135,7 @@ end
 -- Moex Asts InstrumentStatus Simba 1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 moex_asts_instrumentstatus_simba_v1_2.block_length = {}
@@ -163,7 +163,7 @@ moex_asts_instrumentstatus_simba_v1_2.block_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board
 
 moex_asts_instrumentstatus_simba_v1_2.board = {}
@@ -198,7 +198,7 @@ moex_asts_instrumentstatus_simba_v1_2.board.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Px
 
 moex_asts_instrumentstatus_simba_v1_2.high_limit_px = {}
@@ -242,7 +242,7 @@ moex_asts_instrumentstatus_simba_v1_2.high_limit_px.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Px
 
 moex_asts_instrumentstatus_simba_v1_2.low_limit_px = {}
@@ -286,7 +286,7 @@ moex_asts_instrumentstatus_simba_v1_2.low_limit_px.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id
 
 moex_asts_instrumentstatus_simba_v1_2.market_segment_id = {}
@@ -324,7 +324,7 @@ moex_asts_instrumentstatus_simba_v1_2.market_segment_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 moex_asts_instrumentstatus_simba_v1_2.msg_seq_num = {}
@@ -352,7 +352,7 @@ moex_asts_instrumentstatus_simba_v1_2.msg_seq_num.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size
 
 moex_asts_instrumentstatus_simba_v1_2.msg_size = {}
@@ -380,7 +380,7 @@ moex_asts_instrumentstatus_simba_v1_2.msg_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Message schema identifier
 
 moex_asts_instrumentstatus_simba_v1_2.schema_id = {}
@@ -412,7 +412,7 @@ moex_asts_instrumentstatus_simba_v1_2.schema_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Status
 
 moex_asts_instrumentstatus_simba_v1_2.sec_status = {}
@@ -450,7 +450,7 @@ moex_asts_instrumentstatus_simba_v1_2.sec_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 moex_asts_instrumentstatus_simba_v1_2.sending_time = {}
@@ -485,7 +485,7 @@ moex_asts_instrumentstatus_simba_v1_2.sending_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 moex_asts_instrumentstatus_simba_v1_2.symbol = {}
@@ -520,7 +520,7 @@ moex_asts_instrumentstatus_simba_v1_2.symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Message template identifier
 
 moex_asts_instrumentstatus_simba_v1_2.template_id = {}
@@ -566,7 +566,7 @@ moex_asts_instrumentstatus_simba_v1_2.template_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status
 
 moex_asts_instrumentstatus_simba_v1_2.trad_ses_status = {}
@@ -609,7 +609,7 @@ moex_asts_instrumentstatus_simba_v1_2.trad_ses_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 moex_asts_instrumentstatus_simba_v1_2.trading_session_id = {}
@@ -693,7 +693,7 @@ moex_asts_instrumentstatus_simba_v1_2.trading_session_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id
 
 moex_asts_instrumentstatus_simba_v1_2.trading_session_sub_id = {}
@@ -777,7 +777,7 @@ moex_asts_instrumentstatus_simba_v1_2.trading_session_sub_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Message schema version
 
 moex_asts_instrumentstatus_simba_v1_2.version = {}
@@ -814,7 +814,7 @@ end
 -- Dissect Moex Asts InstrumentStatus Simba 1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message
 
 moex_asts_instrumentstatus_simba_v1_2.trading_session_status_message = {}
@@ -860,7 +860,7 @@ moex_asts_instrumentstatus_simba_v1_2.trading_session_status_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message
 
 moex_asts_instrumentstatus_simba_v1_2.security_status_message = {}
@@ -926,7 +926,7 @@ moex_asts_instrumentstatus_simba_v1_2.security_status_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 moex_asts_instrumentstatus_simba_v1_2.heartbeat_message = {}
@@ -945,7 +945,7 @@ moex_asts_instrumentstatus_simba_v1_2.heartbeat_message.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 moex_asts_instrumentstatus_simba_v1_2.payload = {}
@@ -967,7 +967,7 @@ moex_asts_instrumentstatus_simba_v1_2.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Root block length, message template id, message schema id and schema version
 
 moex_asts_instrumentstatus_simba_v1_2.sbe_header = {}
@@ -1021,7 +1021,7 @@ moex_asts_instrumentstatus_simba_v1_2.sbe_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Moex Asts Simba Market Data Message
 
 moex_asts_instrumentstatus_simba_v1_2.message = {}
@@ -1079,7 +1079,7 @@ moex_asts_instrumentstatus_simba_v1_2.message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Flags: MsgFlagsSet bit set
 
 moex_asts_instrumentstatus_simba_v1_2.msg_flags = {}
@@ -1148,7 +1148,7 @@ moex_asts_instrumentstatus_simba_v1_2.msg_flags.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: MarketDataDummyMessage
 
 moex_asts_instrumentstatus_simba_v1_2.market_data_packet_header = {}
@@ -1202,7 +1202,7 @@ moex_asts_instrumentstatus_simba_v1_2.market_data_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Moex Asts Simba Snapshot Packet
 
 moex_asts_instrumentstatus_simba_v1_2.udp_packet = {}

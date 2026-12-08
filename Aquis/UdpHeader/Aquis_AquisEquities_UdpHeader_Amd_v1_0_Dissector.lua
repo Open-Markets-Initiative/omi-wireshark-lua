@@ -100,7 +100,7 @@ end
 -- Aquis AquisEquities UdpHeader Amd 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: number of messages (n) in this packet
 
 aquis_aquisequities_udpheader_amd_v1_0.message_count = {}
@@ -128,7 +128,7 @@ aquis_aquisequities_udpheader_amd_v1_0.message_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 aquis_aquisequities_udpheader_amd_v1_0.msg_length = {}
@@ -156,7 +156,7 @@ aquis_aquisequities_udpheader_amd_v1_0.msg_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 aquis_aquisequities_udpheader_amd_v1_0.msg_type = {}
@@ -184,7 +184,7 @@ aquis_aquisequities_udpheader_amd_v1_0.msg_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload
 
 aquis_aquisequities_udpheader_amd_v1_0.payload = {}
@@ -212,7 +212,7 @@ aquis_aquisequities_udpheader_amd_v1_0.payload.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 aquis_aquisequities_udpheader_amd_v1_0.seq_no = {}
@@ -245,7 +245,7 @@ end
 -- Dissect Aquis AquisEquities UdpHeader Amd 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Aquis market data message header
 
 aquis_aquisequities_udpheader_amd_v1_0.message_header = {}
@@ -295,7 +295,7 @@ aquis_aquisequities_udpheader_amd_v1_0.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Aquis Amd Message
 
 aquis_aquisequities_udpheader_amd_v1_0.message = {}
@@ -358,7 +358,7 @@ aquis_aquisequities_udpheader_amd_v1_0.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Aquis udp packet header
 
 aquis_aquisequities_udpheader_amd_v1_0.packet_header = {}
@@ -400,7 +400,7 @@ aquis_aquisequities_udpheader_amd_v1_0.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aquis Udp Packet
 
 aquis_aquisequities_udpheader_amd_v1_0.packet = {}

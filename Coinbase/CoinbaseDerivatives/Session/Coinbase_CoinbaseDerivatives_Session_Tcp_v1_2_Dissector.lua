@@ -150,7 +150,7 @@ end
 -- Coinbase CoinbaseDerivatives Session Tcp 1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the root of the message contained before repeating groups or
 -- variable-length fields
 
@@ -179,7 +179,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.block_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correlation Id
 
 coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id = {}
@@ -207,7 +207,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Details: Logout details
 
 coinbase_coinbasederivatives_session_tcp_v1_2.details = {}
@@ -248,7 +248,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.details.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- From Sequence Number
 
 coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number = {}
@@ -276,7 +276,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Fill Padding: padding
 
 coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding = {}
@@ -304,7 +304,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Interval Seconds
 
 coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds = {}
@@ -332,7 +332,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Processed Seq No: Highest sequence number the sender has processed from the counterparty
 
 coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no = {}
@@ -360,7 +360,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: reason
 
 coinbase_coinbasederivatives_session_tcp_v1_2.logout_reason = {}
@@ -401,7 +401,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logout_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total message length in bytes including this header
 
 coinbase_coinbasederivatives_session_tcp_v1_2.message_length = {}
@@ -429,7 +429,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.message_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Sequence Number
 
 coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number = {}
@@ -457,7 +457,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding: Tcp sbe alignment padding
 
 coinbase_coinbasederivatives_session_tcp_v1_2.padding = {}
@@ -478,7 +478,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.padding.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Logon password
 
 coinbase_coinbasederivatives_session_tcp_v1_2.password = {}
@@ -519,7 +519,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.password.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Id: Coinbase protocol identifier
 
 coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id = {}
@@ -551,7 +551,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Sequence Number
 
 coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number = {}
@@ -579,7 +579,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: reason
 
 coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason = {}
@@ -614,7 +614,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved for future use
 
 coinbase_coinbasederivatives_session_tcp_v1_2.reserved = {}
@@ -642,7 +642,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reserved.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset Seq Num
 
 coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num = {}
@@ -675,7 +675,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.schema_id = {}
@@ -707,7 +707,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time Epoch Nanos
 
 coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos = {}
@@ -735,7 +735,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Outbound sequence number per session
 
 coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number = {}
@@ -763,7 +763,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.template_id = {}
@@ -803,7 +803,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.template_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- To Sequence Number
 
 coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number = {}
@@ -831,7 +831,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Logon username
 
 coinbase_coinbasederivatives_session_tcp_v1_2.username = {}
@@ -872,7 +872,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.username.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 coinbase_coinbasederivatives_session_tcp_v1_2.version = {}
@@ -909,7 +909,7 @@ end
 -- Dissect Coinbase CoinbaseDerivatives Session Tcp 1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.reject_message = {}
@@ -959,7 +959,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reject_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Fill Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_message = {}
@@ -1005,7 +1005,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Request Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.resend_request_message = {}
@@ -1051,7 +1051,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.resend_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.test_request_message = {}
@@ -1093,7 +1093,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.test_request_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_message = {}
@@ -1135,7 +1135,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logged Out Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.logged_out_message = {}
@@ -1177,7 +1177,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logged_out_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.logout_message = {}
@@ -1219,7 +1219,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logout_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Conf Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.logon_conf_message = {}
@@ -1261,7 +1261,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logon_conf_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.logon_message = {}
@@ -1311,7 +1311,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.logon_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 coinbase_coinbasederivatives_session_tcp_v1_2.payload = {}
@@ -1339,7 +1339,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Flags: Uint8 bit set carrying the isResend indicator
 
 coinbase_coinbasederivatives_session_tcp_v1_2.session_flags = {}
@@ -1387,7 +1387,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Coinbase Orders Api Sbe message header — FIX session fields plus standard SBE
 -- header
 
@@ -1470,7 +1470,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.message_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message: Coinbase Sbe Message
 
 coinbase_coinbasederivatives_session_tcp_v1_2.sbe_message = {}
@@ -1568,7 +1568,7 @@ local sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Coinbase Tcp Message Block
 
 coinbase_coinbasederivatives_session_tcp_v1_2.packet = {}

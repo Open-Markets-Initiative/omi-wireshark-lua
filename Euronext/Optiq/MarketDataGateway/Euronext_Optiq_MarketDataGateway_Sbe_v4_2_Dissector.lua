@@ -663,7 +663,7 @@ end
 -- Euronext Optiq MarketDataGateway Sbe 4.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.account_type = {}
@@ -702,7 +702,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.account_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.action_type = {}
@@ -741,7 +741,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.action_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amount Decimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.amount_decimals = {}
@@ -774,7 +774,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.amount_decimals.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anonymous
 
 euronext_optiq_marketdatagateway_sbe_v4_2.anonymous = {}
@@ -812,7 +812,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.anonymous.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Offer Date Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.bid_offer_date_time = {}
@@ -847,7 +847,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.bid_offer_date_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.bid_price = {}
@@ -880,7 +880,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.bid_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the root of the message contained before repeating groups or
 -- variable-length fields
 
@@ -909,7 +909,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.block_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length Short: blockLength
 
 euronext_optiq_marketdatagateway_sbe_v4_2.block_length_short = {}
@@ -937,7 +937,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.block_length_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Trade Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.block_trade_code = {}
@@ -993,7 +993,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.block_trade_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book State
 
 euronext_optiq_marketdatagateway_sbe_v4_2.book_state = {}
@@ -1052,7 +1052,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.book_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi
 
 euronext_optiq_marketdatagateway_sbe_v4_2.cfi = {}
@@ -1093,7 +1093,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.cfi.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Optional: cFI
 
 euronext_optiq_marketdatagateway_sbe_v4_2.cfi_optional = {}
@@ -1139,7 +1139,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.cfi_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.change_type = {}
@@ -1173,7 +1173,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.change_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Identifies the channel
 
 euronext_optiq_marketdatagateway_sbe_v4_2.channel_id = {}
@@ -1201,7 +1201,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.channel_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.closing_price = {}
@@ -1234,7 +1234,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.closing_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Reference Level
 
 euronext_optiq_marketdatagateway_sbe_v4_2.closing_reference_level = {}
@@ -1262,7 +1262,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.closing_reference_level.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Reference Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.closing_reference_time = {}
@@ -1290,7 +1290,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.closing_reference_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Expansion Factor
 
 euronext_optiq_marketdatagateway_sbe_v4_2.collar_expansion_factor = {}
@@ -1323,7 +1323,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.collar_expansion_factor.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Max Unhalt Nb
 
 euronext_optiq_marketdatagateway_sbe_v4_2.collar_max_unhalt_nb = {}
@@ -1356,7 +1356,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.collar_max_unhalt_nb.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Unhalt Delay
 
 euronext_optiq_marketdatagateway_sbe_v4_2.collar_unhalt_delay = {}
@@ -1389,7 +1389,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.collar_unhalt_delay.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Confirmed Reference Level
 
 euronext_optiq_marketdatagateway_sbe_v4_2.confirmed_reference_level = {}
@@ -1422,7 +1422,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.confirmed_reference_level.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Confirmed Reference Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.confirmed_reference_time = {}
@@ -1457,7 +1457,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.confirmed_reference_time.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Event Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.contract_event_date = {}
@@ -1490,7 +1490,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.contract_event_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Name
 
 euronext_optiq_marketdatagateway_sbe_v4_2.contract_name = {}
@@ -1531,7 +1531,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.contract_name.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Symbol Index
 
 euronext_optiq_marketdatagateway_sbe_v4_2.contract_symbol_index = {}
@@ -1559,7 +1559,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.contract_symbol_index.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Trading Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.contract_trading_type = {}
@@ -1594,7 +1594,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.contract_trading_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.contract_type = {}
@@ -1650,7 +1650,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.contract_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Of Exchange
 
 euronext_optiq_marketdatagateway_sbe_v4_2.country_of_exchange = {}
@@ -1691,7 +1691,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.country_of_exchange.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Of Exchange Optional: countryOfExchange
 
 euronext_optiq_marketdatagateway_sbe_v4_2.country_of_exchange_optional = {}
@@ -1737,7 +1737,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.country_of_exchange_optional.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon
 
 euronext_optiq_marketdatagateway_sbe_v4_2.coupon = {}
@@ -1770,7 +1770,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.coupon.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.currency = {}
@@ -1811,7 +1811,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.currency.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Coefficient
 
 euronext_optiq_marketdatagateway_sbe_v4_2.currency_coefficient = {}
@@ -1844,7 +1844,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.currency_coefficient.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Optional: currency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.currency_optional = {}
@@ -1890,7 +1890,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.currency_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dark Eligibility
 
 euronext_optiq_marketdatagateway_sbe_v4_2.dark_eligibility = {}
@@ -1923,7 +1923,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.dark_eligibility.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dark Lis Threshold
 
 euronext_optiq_marketdatagateway_sbe_v4_2.dark_lis_threshold = {}
@@ -1956,7 +1956,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.dark_lis_threshold.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dark Min Quantity
 
 euronext_optiq_marketdatagateway_sbe_v4_2.dark_min_quantity = {}
@@ -1989,7 +1989,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.dark_min_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Of Initial Listing
 
 euronext_optiq_marketdatagateway_sbe_v4_2.date_of_initial_listing = {}
@@ -2022,7 +2022,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.date_of_initial_listing.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Of Last Trade
 
 euronext_optiq_marketdatagateway_sbe_v4_2.date_of_last_trade = {}
@@ -2055,7 +2055,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.date_of_last_trade.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Days To Expiry
 
 euronext_optiq_marketdatagateway_sbe_v4_2.days_to_expiry = {}
@@ -2088,7 +2088,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.days_to_expiry.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depositary List
 
 euronext_optiq_marketdatagateway_sbe_v4_2.depositary_list = {}
@@ -2134,7 +2134,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.depositary_list.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Instrument Trading Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_instrument_trading_code = {}
@@ -2175,7 +2175,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_instrument_trading_code.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Instrument Trading Code Optional: derivativesInstrumentTradingCode
 
 euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_instrument_trading_code_optional = {}
@@ -2221,7 +2221,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_instrument_trading_code_op
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Instrument Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_instrument_type = {}
@@ -2268,7 +2268,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_instrument_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Market Model
 
 euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_market_model = {}
@@ -2309,7 +2309,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_market_model.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Currency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.dividend_currency = {}
@@ -2355,7 +2355,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.dividend_currency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Payment Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.dividend_payment_date = {}
@@ -2388,7 +2388,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.dividend_payment_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Rate
 
 euronext_optiq_marketdatagateway_sbe_v4_2.dividend_rate = {}
@@ -2421,7 +2421,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.dividend_rate.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Record Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.dividend_record_date = {}
@@ -2454,7 +2454,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.dividend_record_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Collar Logic
 
 euronext_optiq_marketdatagateway_sbe_v4_2.dynamic_collar_logic = {}
@@ -2495,7 +2495,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.dynamic_collar_logic.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Edsp Tick Size
 
 euronext_optiq_marketdatagateway_sbe_v4_2.edsp_tick_size = {}
@@ -2528,7 +2528,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.edsp_tick_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Date Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.effective_date_indicator = {}
@@ -2566,7 +2566,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.effective_date_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Agency Cross Trade Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_agency_cross_trade_indicator = {}
@@ -2619,7 +2619,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_agency_cross_trade_indic
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Algorithmic Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_algorithmic_indicator = {}
@@ -2672,7 +2672,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_algorithmic_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Benchmark Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_benchmark_indicator = {}
@@ -2728,7 +2728,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_benchmark_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Contributionto Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_contributionto_price = {}
@@ -2787,7 +2787,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_contributionto_price.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Duplicative Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_duplicative_indicator = {}
@@ -2840,7 +2840,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_duplicative_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Market Mechanism
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_market_mechanism = {}
@@ -2893,7 +2893,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_market_mechanism.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Modification Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_modification_indicator = {}
@@ -2949,7 +2949,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_modification_indicator.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Negotiation Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_negotiation_indicator = {}
@@ -3020,7 +3020,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_negotiation_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Off Book Automated Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_off_book_automated_indicator = {}
@@ -3076,7 +3076,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_off_book_automated_indic
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Post Trade Deferral
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_post_trade_deferral = {}
@@ -3159,7 +3159,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_post_trade_deferral.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Publication Mode
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_publication_mode = {}
@@ -3227,7 +3227,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_publication_mode.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Special Dividend Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_special_dividend_indicator = {}
@@ -3280,7 +3280,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_special_dividend_indicat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Trading Mode
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_trading_mode = {}
@@ -3360,7 +3360,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_trading_mode.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efficient Mmt Transaction Category
 
 euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_transaction_category = {}
@@ -3422,7 +3422,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_transaction_category.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emm
 
 euronext_optiq_marketdatagateway_sbe_v4_2.emm = {}
@@ -3463,7 +3463,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.emm.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emm Optional: eMM
 
 euronext_optiq_marketdatagateway_sbe_v4_2.emm_optional = {}
@@ -3525,7 +3525,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.emm_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Time Vwap
 
 euronext_optiq_marketdatagateway_sbe_v4_2.end_time_vwap = {}
@@ -3558,7 +3558,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.end_time_vwap.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Evaluated Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.evaluated_price = {}
@@ -3591,7 +3591,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.evaluated_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.event_time = {}
@@ -3619,7 +3619,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.event_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time Optional: eventTime
 
 euronext_optiq_marketdatagateway_sbe_v4_2.event_time_optional = {}
@@ -3652,7 +3652,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.event_time_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Dividend Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.ex_dividend_date = {}
@@ -3685,7 +3685,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.ex_dividend_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.exchange_code = {}
@@ -3778,7 +3778,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.exchange_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exer Style
 
 euronext_optiq_marketdatagateway_sbe_v4_2.exer_style = {}
@@ -3825,7 +3825,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.exer_style.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Cycle Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.expiry_cycle_type = {}
@@ -3866,7 +3866,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.expiry_cycle_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.expiry_date = {}
@@ -3916,7 +3916,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.expiry_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id
 
 euronext_optiq_marketdatagateway_sbe_v4_2.firm_id = {}
@@ -3957,7 +3957,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.firm_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Settlement Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.first_settlement_date = {}
@@ -3990,7 +3990,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.first_settlement_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Total bytes of packet including this header
 
 euronext_optiq_marketdatagateway_sbe_v4_2.frame = {}
@@ -4018,7 +4018,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.frame.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Instrument Name
 
 euronext_optiq_marketdatagateway_sbe_v4_2.full_instrument_name = {}
@@ -4064,7 +4064,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.full_instrument_name.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Dividend In Euros
 
 euronext_optiq_marketdatagateway_sbe_v4_2.gross_dividend_in_euros = {}
@@ -4097,7 +4097,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.gross_dividend_in_euros.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Dividend Payable Per Unit
 
 euronext_optiq_marketdatagateway_sbe_v4_2.gross_dividend_payable_per_unit = {}
@@ -4130,7 +4130,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.gross_dividend_payable_per_unit.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Of Cdsc Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.gross_of_cdsc_indicator = {}
@@ -4183,7 +4183,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.gross_of_cdsc_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Guarantee Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.guarantee_indicator = {}
@@ -4227,7 +4227,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.guarantee_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Level
 
 euronext_optiq_marketdatagateway_sbe_v4_2.high_level = {}
@@ -4255,7 +4255,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.high_level.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.high_time = {}
@@ -4283,7 +4283,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.high_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Icb
 
 euronext_optiq_marketdatagateway_sbe_v4_2.icb = {}
@@ -4329,7 +4329,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.icb.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Icb Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.icb_code = {}
@@ -4375,7 +4375,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.icb_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Qty
 
 euronext_optiq_marketdatagateway_sbe_v4_2.imbalance_qty = {}
@@ -4408,7 +4408,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.imbalance_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Qty Side
 
 euronext_optiq_marketdatagateway_sbe_v4_2.imbalance_qty_side = {}
@@ -4449,7 +4449,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.imbalance_qty_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Level
 
 euronext_optiq_marketdatagateway_sbe_v4_2.index_level = {}
@@ -4477,7 +4477,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.index_level.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Level Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.index_level_type = {}
@@ -4516,7 +4516,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.index_level_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Price Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.index_price_code = {}
@@ -4554,7 +4554,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.index_price_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Unit Exp
 
 euronext_optiq_marketdatagateway_sbe_v4_2.inst_unit_exp = {}
@@ -4607,7 +4607,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.inst_unit_exp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Category
 
 euronext_optiq_marketdatagateway_sbe_v4_2.instrument_category = {}
@@ -4649,7 +4649,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.instrument_category.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Event Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.instrument_event_date = {}
@@ -4677,7 +4677,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.instrument_event_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Group Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.instrument_group_code = {}
@@ -4718,7 +4718,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.instrument_group_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name
 
 euronext_optiq_marketdatagateway_sbe_v4_2.instrument_name = {}
@@ -4759,7 +4759,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.instrument_name.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State
 
 euronext_optiq_marketdatagateway_sbe_v4_2.instrument_state = {}
@@ -4848,7 +4848,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.instrument_state.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.instrument_trading_code = {}
@@ -4894,7 +4894,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.instrument_trading_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Payment Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.interest_payment_date = {}
@@ -4927,7 +4927,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.interest_payment_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.isin_code = {}
@@ -4968,7 +4968,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.isin_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code Optional: iSINCode
 
 euronext_optiq_marketdatagateway_sbe_v4_2.isin_code_optional = {}
@@ -5014,7 +5014,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.isin_code_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.issue_date = {}
@@ -5047,7 +5047,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.issue_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.issue_price = {}
@@ -5080,7 +5080,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.issue_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Price Decimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.issue_price_decimals = {}
@@ -5113,7 +5113,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.issue_price_decimals.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuing Country
 
 euronext_optiq_marketdatagateway_sbe_v4_2.issuing_country = {}
@@ -5159,7 +5159,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.issuing_country.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Adjusted Closing Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.last_adjusted_closing_price = {}
@@ -5192,7 +5192,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.last_adjusted_closing_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Md Seq Num
 
 euronext_optiq_marketdatagateway_sbe_v4_2.last_md_seq_num = {}
@@ -5225,7 +5225,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.last_md_seq_num.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Nav Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.last_nav_price = {}
@@ -5258,7 +5258,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.last_nav_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.last_trading_date = {}
@@ -5291,7 +5291,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.last_trading_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Buy Sell
 
 euronext_optiq_marketdatagateway_sbe_v4_2.leg_buy_sell = {}
@@ -5336,7 +5336,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.leg_buy_sell.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.leg_price = {}
@@ -5369,7 +5369,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.leg_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 euronext_optiq_marketdatagateway_sbe_v4_2.leg_ratio = {}
@@ -5397,7 +5397,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.leg_ratio.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol Index
 
 euronext_optiq_marketdatagateway_sbe_v4_2.leg_symbol_index = {}
@@ -5425,7 +5425,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.leg_symbol_index.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lei Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.lei_code = {}
@@ -5466,7 +5466,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.lei_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquid Instrument Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.liquid_instrument_indicator = {}
@@ -5499,7 +5499,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.liquid_instrument_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidation Level
 
 euronext_optiq_marketdatagateway_sbe_v4_2.liquidation_level = {}
@@ -5532,7 +5532,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.liquidation_level.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidation Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.liquidation_time = {}
@@ -5567,7 +5567,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.liquidation_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Instrument Name
 
 euronext_optiq_marketdatagateway_sbe_v4_2.long_instrument_name = {}
@@ -5613,7 +5613,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.long_instrument_name.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Issuer Name
 
 euronext_optiq_marketdatagateway_sbe_v4_2.long_issuer_name = {}
@@ -5659,7 +5659,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.long_issuer_name.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Trade Reference
 
 euronext_optiq_marketdatagateway_sbe_v4_2.long_trade_reference = {}
@@ -5705,7 +5705,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.long_trade_reference.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size
 
 euronext_optiq_marketdatagateway_sbe_v4_2.lot_size = {}
@@ -5733,7 +5733,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.lot_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Optional: lotSize
 
 euronext_optiq_marketdatagateway_sbe_v4_2.lot_size_optional = {}
@@ -5766,7 +5766,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.lot_size_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Level
 
 euronext_optiq_marketdatagateway_sbe_v4_2.low_level = {}
@@ -5794,7 +5794,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.low_level.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.low_time = {}
@@ -5822,7 +5822,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.low_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Main Depositary
 
 euronext_optiq_marketdatagateway_sbe_v4_2.main_depositary = {}
@@ -5868,7 +5868,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.main_depositary.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Model
 
 euronext_optiq_marketdatagateway_sbe_v4_2.market_model = {}
@@ -5918,7 +5918,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_model.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Of Reference Mic
 
 euronext_optiq_marketdatagateway_sbe_v4_2.market_of_reference_mic = {}
@@ -5964,7 +5964,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_of_reference_mic.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.maturity_date = {}
@@ -6004,7 +6004,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.maturity_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date Optional: maturityDate
 
 euronext_optiq_marketdatagateway_sbe_v4_2.maturity_date_optional = {}
@@ -6054,7 +6054,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.maturity_date_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Decimals In Quantity
 
 euronext_optiq_marketdatagateway_sbe_v4_2.maximum_decimals_in_quantity = {}
@@ -6087,7 +6087,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.maximum_decimals_in_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Seq Num
 
 euronext_optiq_marketdatagateway_sbe_v4_2.md_seq_num = {}
@@ -6115,7 +6115,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.md_seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Seq Num Optional: mDSeqNum
 
 euronext_optiq_marketdatagateway_sbe_v4_2.md_seq_num_optional = {}
@@ -6148,7 +6148,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.md_seq_num_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Price Notation
 
 euronext_optiq_marketdatagateway_sbe_v4_2.message_price_notation = {}
@@ -6189,7 +6189,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.message_price_notation.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mic = {}
@@ -6230,7 +6230,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mic.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic List
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mic_list = {}
@@ -6276,7 +6276,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mic_list.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic Optional: mIC
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mic_optional = {}
@@ -6322,7 +6322,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mic_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Clearing Flag
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_clearing_flag = {}
@@ -6368,7 +6368,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_clearing_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Currency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_currency = {}
@@ -6414,7 +6414,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_currency.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Emission Allowance Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_emission_allowance_type = {}
@@ -6460,7 +6460,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_emission_allowance_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Execution Id
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_execution_id = {}
@@ -6501,7 +6501,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_execution_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Instrument Id
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id = {}
@@ -6542,7 +6542,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Instrument Id Optional: mifidInstrumentID
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_optional = {}
@@ -6588,7 +6588,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_optional.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Instrument Id Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_type = {}
@@ -6629,7 +6629,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Instrument Id Type Optional: mifidInstrumentIdType
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_type_optional = {}
@@ -6675,7 +6675,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_type_optional.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Notional Amount
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_notional_amount = {}
@@ -6721,7 +6721,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_notional_amount.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price = {}
@@ -6762,7 +6762,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Price Notation
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price_notation = {}
@@ -6808,7 +6808,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price_notation.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Price Optional: mifidPrice
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price_optional = {}
@@ -6854,7 +6854,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Qty In Msrmt Unit Notation
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_qty_in_msrmt_unit_notation = {}
@@ -6900,7 +6900,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_qty_in_msrmt_unit_notation.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Quantity
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_quantity = {}
@@ -6941,7 +6941,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Quantity Measurement Unit
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_quantity_measurement_unit = {}
@@ -6987,7 +6987,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_quantity_measurement_unit.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Transaction Id
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifid_transaction_id = {}
@@ -7028,7 +7028,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_transaction_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifidii Liquid Flag
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mifidii_liquid_flag = {}
@@ -7056,7 +7056,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifidii_liquid_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Amount
 
 euronext_optiq_marketdatagateway_sbe_v4_2.minimum_amount = {}
@@ -7089,7 +7089,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.minimum_amount.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Agency Cross Trade Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_agency_cross_trade_indicator = {}
@@ -7135,7 +7135,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_agency_cross_trade_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Algorithmic Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_algorithmic_indicator = {}
@@ -7181,7 +7181,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_algorithmic_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Benchmark Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_benchmark_indicator = {}
@@ -7227,7 +7227,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_benchmark_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Contributionto Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_contributionto_price = {}
@@ -7273,7 +7273,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_contributionto_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Duplicative Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_duplicative_indicator = {}
@@ -7319,7 +7319,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_duplicative_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Market Mechanism
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_market_mechanism = {}
@@ -7369,7 +7369,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_market_mechanism.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Modification Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_modification_indicator = {}
@@ -7410,7 +7410,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_modification_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Modification Indicator Optional: mMTModificationIndicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_modification_indicator_optional = {}
@@ -7456,7 +7456,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_modification_indicator_optional.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Negotiation Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_negotiation_indicator = {}
@@ -7502,7 +7502,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_negotiation_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Off Book Automated Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_off_book_automated_indicator = {}
@@ -7558,7 +7558,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_off_book_automated_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Post Trade Deferral
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_post_trade_deferral = {}
@@ -7604,7 +7604,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_post_trade_deferral.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Publication Mode
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_publication_mode = {}
@@ -7650,7 +7650,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_publication_mode.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Special Dividend Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_special_dividend_indicator = {}
@@ -7696,7 +7696,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_special_dividend_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Trading Mode
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_trading_mode = {}
@@ -7776,7 +7776,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_trading_mode.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Transaction Category
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mmt_transaction_category = {}
@@ -7822,7 +7822,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_transaction_category.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mnemonic
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mnemonic = {}
@@ -7868,7 +7868,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mnemonic.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mother Stock Isin
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mother_stock_isin = {}
@@ -7914,7 +7914,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mother_stock_isin.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nav Bid Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.nav_bid_price = {}
@@ -7947,7 +7947,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.nav_bid_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nav Offer Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.nav_offer_price = {}
@@ -7980,7 +7980,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.nav_offer_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nav Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.nav_price = {}
@@ -8013,7 +8013,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.nav_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Meeting
 
 euronext_optiq_marketdatagateway_sbe_v4_2.next_meeting = {}
@@ -8059,7 +8059,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.next_meeting.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Currency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.nominal_currency = {}
@@ -8105,7 +8105,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.nominal_currency.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount Traded
 
 euronext_optiq_marketdatagateway_sbe_v4_2.notional_amount_traded = {}
@@ -8138,7 +8138,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.notional_amount_traded.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.notional_currency = {}
@@ -8184,7 +8184,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.notional_currency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 euronext_optiq_marketdatagateway_sbe_v4_2.num_in_group = {}
@@ -8212,7 +8212,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.num_in_group.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Traded Instruments
 
 euronext_optiq_marketdatagateway_sbe_v4_2.num_traded_instruments = {}
@@ -8245,7 +8245,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.num_traded_instruments.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Instrument Circulating
 
 euronext_optiq_marketdatagateway_sbe_v4_2.number_instrument_circulating = {}
@@ -8278,7 +8278,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.number_instrument_circulating.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders
 
 euronext_optiq_marketdatagateway_sbe_v4_2.number_of_orders = {}
@@ -8311,7 +8311,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.number_of_orders.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.offer_price = {}
@@ -8344,7 +8344,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.offer_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opened Closed Fund
 
 euronext_optiq_marketdatagateway_sbe_v4_2.opened_closed_fund = {}
@@ -8397,7 +8397,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.opened_closed_fund.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Level
 
 euronext_optiq_marketdatagateway_sbe_v4_2.opening_level = {}
@@ -8425,7 +8425,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.opening_level.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.opening_time = {}
@@ -8453,7 +8453,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.opening_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.option_type = {}
@@ -8491,7 +8491,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.option_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optiq Segment
 
 euronext_optiq_marketdatagateway_sbe_v4_2.optiq_segment = {}
@@ -8538,7 +8538,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.optiq_segment.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Qualifier
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_entry_qualifier = {}
@@ -8582,7 +8582,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_entry_qualifier.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_priority = {}
@@ -8615,7 +8615,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_priority.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Px
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_px = {}
@@ -8648,7 +8648,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_px.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Quantity
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_quantity = {}
@@ -8681,7 +8681,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_side = {}
@@ -8722,7 +8722,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_type = {}
@@ -8784,7 +8784,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Report Timestamp
 
 euronext_optiq_marketdatagateway_sbe_v4_2.original_report_timestamp = {}
@@ -8819,7 +8819,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.original_report_timestamp.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: Each channel has its own PSN sequence
 
 euronext_optiq_marketdatagateway_sbe_v4_2.packet_sequence_number = {}
@@ -8847,7 +8847,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.packet_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Time: Time when the packet is pushed to the clients
 
 euronext_optiq_marketdatagateway_sbe_v4_2.packet_time = {}
@@ -8875,7 +8875,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.packet_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Par Value
 
 euronext_optiq_marketdatagateway_sbe_v4_2.par_value = {}
@@ -8908,7 +8908,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.par_value.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id
 
 euronext_optiq_marketdatagateway_sbe_v4_2.partition_id = {}
@@ -8936,7 +8936,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.partition_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pattern Id
 
 euronext_optiq_marketdatagateway_sbe_v4_2.pattern_id = {}
@@ -8969,7 +8969,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.pattern_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payment Frequency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.payment_frequency = {}
@@ -9025,7 +9025,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.payment_frequency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pctg Of Capitalization
 
 euronext_optiq_marketdatagateway_sbe_v4_2.pctg_of_capitalization = {}
@@ -9058,7 +9058,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.pctg_of_capitalization.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset
 
 euronext_optiq_marketdatagateway_sbe_v4_2.peg_offset = {}
@@ -9091,7 +9091,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.peg_offset.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Phase Id
 
 euronext_optiq_marketdatagateway_sbe_v4_2.phase_id = {}
@@ -9128,7 +9128,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.phase_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Phase Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.phase_time = {}
@@ -9166,7 +9166,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.phase_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prct Varfrom Prev Close
 
 euronext_optiq_marketdatagateway_sbe_v4_2.prct_varfrom_prev_close = {}
@@ -9194,7 +9194,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.prct_varfrom_prev_close.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Priority
 
 euronext_optiq_marketdatagateway_sbe_v4_2.previous_priority = {}
@@ -9227,7 +9227,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.previous_priority.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price = {}
@@ -9260,7 +9260,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_decimals = {}
@@ -9288,7 +9288,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_decimals.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals Optional: priceDecimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_decimals_optional = {}
@@ -9321,7 +9321,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_decimals_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Index Level Decimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_index_level_decimals = {}
@@ -9354,7 +9354,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_index_level_decimals.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limits
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_limits = {}
@@ -9398,7 +9398,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_limits.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Multiplier
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_multiplier = {}
@@ -9431,7 +9431,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_multiplier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Multiplier Decimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_multiplier_decimals = {}
@@ -9464,7 +9464,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_multiplier_decimals.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_type = {}
@@ -9517,7 +9517,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pricing Algorithm
 
 euronext_optiq_marketdatagateway_sbe_v4_2.pricing_algorithm = {}
@@ -9551,7 +9551,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.pricing_algorithm.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.product_code = {}
@@ -9592,7 +9592,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.product_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Date Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.publication_date_time = {}
@@ -9638,7 +9638,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.publication_date_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 euronext_optiq_marketdatagateway_sbe_v4_2.quantity = {}
@@ -9666,7 +9666,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Decimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.quantity_decimals = {}
@@ -9699,7 +9699,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.quantity_decimals.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Notation
 
 euronext_optiq_marketdatagateway_sbe_v4_2.quantity_notation = {}
@@ -9745,7 +9745,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.quantity_notation.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Optional: quantity
 
 euronext_optiq_marketdatagateway_sbe_v4_2.quantity_optional = {}
@@ -9778,7 +9778,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.quantity_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Spread Multiplier
 
 euronext_optiq_marketdatagateway_sbe_v4_2.quote_spread_multiplier = {}
@@ -9819,7 +9819,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.quote_spread_multiplier.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.quote_update_type = {}
@@ -9854,7 +9854,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.quote_update_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ratio Decimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.ratio_decimals = {}
@@ -9882,7 +9882,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.ratio_decimals.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ratio Decimals Optional: ratioDecimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.ratio_decimals_optional = {}
@@ -9915,7 +9915,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.ratio_decimals_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ratio Multiplier Decimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.ratio_multiplier_decimals = {}
@@ -9948,7 +9948,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.ratio_multiplier_decimals.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rebroadcast Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.rebroadcast_indicator = {}
@@ -9976,7 +9976,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.rebroadcast_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Origin In Continuous
 
 euronext_optiq_marketdatagateway_sbe_v4_2.reference_price_origin_in_continuous = {}
@@ -10029,7 +10029,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.reference_price_origin_in_continuous.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Origin In Opening Call
 
 euronext_optiq_marketdatagateway_sbe_v4_2.reference_price_origin_in_opening_call = {}
@@ -10082,7 +10082,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.reference_price_origin_in_opening_call
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Origin In Trading Interruption
 
 euronext_optiq_marketdatagateway_sbe_v4_2.reference_price_origin_in_trading_interruption = {}
@@ -10135,7 +10135,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.reference_price_origin_in_trading_inte
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Spread Table Id
 
 euronext_optiq_marketdatagateway_sbe_v4_2.reference_spread_table_id = {}
@@ -10168,7 +10168,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.reference_spread_table_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.repo_indicator = {}
@@ -10221,7 +10221,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.repo_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Settlement Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.repo_settlement_date = {}
@@ -10254,7 +10254,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.repo_settlement_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission End Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.retransmission_end_time = {}
@@ -10289,7 +10289,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.retransmission_end_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Start Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.retransmission_start_time = {}
@@ -10324,7 +10324,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.retransmission_start_time.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Event
 
 euronext_optiq_marketdatagateway_sbe_v4_2.scheduled_event = {}
@@ -10401,7 +10401,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.scheduled_event.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Event Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.scheduled_event_time = {}
@@ -10436,7 +10436,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.scheduled_event_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.schema_id = {}
@@ -10468,7 +10468,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.schema_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Notional Currency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.second_notional_currency = {}
@@ -10514,7 +10514,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.second_notional_currency.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Condition
 
 euronext_optiq_marketdatagateway_sbe_v4_2.security_condition = {}
@@ -10582,7 +10582,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.security_condition.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sedol Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.sedol_code = {}
@@ -10628,7 +10628,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.sedol_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session
 
 euronext_optiq_marketdatagateway_sbe_v4_2.session = {}
@@ -10669,7 +10669,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Trading Day
 
 euronext_optiq_marketdatagateway_sbe_v4_2.session_trading_day = {}
@@ -10697,7 +10697,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.session_trading_day.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date
 
 euronext_optiq_marketdatagateway_sbe_v4_2.settlement_date = {}
@@ -10730,7 +10730,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.settlement_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Delay
 
 euronext_optiq_marketdatagateway_sbe_v4_2.settlement_delay = {}
@@ -10776,7 +10776,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.settlement_delay.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Method
 
 euronext_optiq_marketdatagateway_sbe_v4_2.settlement_method = {}
@@ -10819,7 +10819,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.settlement_method.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Tick Size
 
 euronext_optiq_marketdatagateway_sbe_v4_2.settlement_tick_size = {}
@@ -10852,7 +10852,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.settlement_tick_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Share Amount In Issue
 
 euronext_optiq_marketdatagateway_sbe_v4_2.share_amount_in_issue = {}
@@ -10885,7 +10885,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.share_amount_in_issue.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.snapshot_time = {}
@@ -10913,7 +10913,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.snapshot_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time Vwap
 
 euronext_optiq_marketdatagateway_sbe_v4_2.start_time_vwap = {}
@@ -10946,7 +10946,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.start_time_vwap.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stats Update Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.stats_update_type = {}
@@ -10992,7 +10992,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.stats_update_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stats Update Value
 
 euronext_optiq_marketdatagateway_sbe_v4_2.stats_update_value = {}
@@ -11025,7 +11025,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.stats_update_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Reason
 
 euronext_optiq_marketdatagateway_sbe_v4_2.status_reason = {}
@@ -11099,7 +11099,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.status_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strategy_code = {}
@@ -11282,7 +11282,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strategy_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Currency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strike_currency = {}
@@ -11328,7 +11328,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strike_currency.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Currency Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strike_currency_indicator = {}
@@ -11366,7 +11366,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strike_currency_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strike_price = {}
@@ -11399,7 +11399,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strike_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Decimals
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strike_price_decimals = {}
@@ -11432,7 +11432,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strike_price_decimals.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Decimals Ratio
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strike_price_decimals_ratio = {}
@@ -11465,7 +11465,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strike_price_decimals_ratio.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index
 
 euronext_optiq_marketdatagateway_sbe_v4_2.symbol_index = {}
@@ -11493,7 +11493,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.symbol_index.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Optional: symbolIndex
 
 euronext_optiq_marketdatagateway_sbe_v4_2.symbol_index_optional = {}
@@ -11526,7 +11526,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.symbol_index_optional.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tax Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.tax_code = {}
@@ -11567,7 +11567,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.tax_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tax Description Attaching To A Dividend
 
 euronext_optiq_marketdatagateway_sbe_v4_2.tax_description_attaching_to_a_dividend = {}
@@ -11617,7 +11617,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.tax_description_attaching_to_a_dividen
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Notification Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.technical_notification_type = {}
@@ -11651,7 +11651,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.technical_notification_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.template_id = {}
@@ -11710,7 +11710,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.template_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Lis Post Trade 120mn
 
 euronext_optiq_marketdatagateway_sbe_v4_2.threshold_lis_post_trade_120mn = {}
@@ -11743,7 +11743,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.threshold_lis_post_trade_120mn.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Lis Post Trade 60mn
 
 euronext_optiq_marketdatagateway_sbe_v4_2.threshold_lis_post_trade_60mn = {}
@@ -11776,7 +11776,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.threshold_lis_post_trade_60mn.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Lis Post Trade Eod
 
 euronext_optiq_marketdatagateway_sbe_v4_2.threshold_lis_post_trade_eod = {}
@@ -11809,7 +11809,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.threshold_lis_post_trade_eod.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Index Id
 
 euronext_optiq_marketdatagateway_sbe_v4_2.tick_size_index_id = {}
@@ -11842,7 +11842,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.tick_size_index_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Reference
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trade_reference = {}
@@ -11888,7 +11888,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trade_reference.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trade_type = {}
@@ -11967,7 +11967,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trade_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trading_currency = {}
@@ -12008,7 +12008,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_currency.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trading_currency_indicator = {}
@@ -12046,7 +12046,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_currency_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency Optional: tradingCurrency
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trading_currency_optional = {}
@@ -12092,7 +12092,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_currency_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date Time
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trading_date_time = {}
@@ -12133,7 +12133,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_date_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Period
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trading_period = {}
@@ -12167,7 +12167,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_period.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Period Optional: tradingPeriod
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trading_period_optional = {}
@@ -12208,7 +12208,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_period_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Policy
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trading_policy = {}
@@ -12246,7 +12246,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_policy.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Side
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trading_side = {}
@@ -12290,7 +12290,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Unit
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trading_unit = {}
@@ -12323,7 +12323,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_unit.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.transaction_type = {}
@@ -12379,7 +12379,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.transaction_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transparency Indicator
 
 euronext_optiq_marketdatagateway_sbe_v4_2.transparency_indicator = {}
@@ -12420,7 +12420,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.transparency_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Corporate Event
 
 euronext_optiq_marketdatagateway_sbe_v4_2.type_of_corporate_event = {}
@@ -12466,7 +12466,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.type_of_corporate_event.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Market Admission
 
 euronext_optiq_marketdatagateway_sbe_v4_2.type_of_market_admission = {}
@@ -12561,7 +12561,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.type_of_market_admission.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Derivatives Instrument Trading Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.underlying_derivatives_instrument_trading_code = {}
@@ -12607,7 +12607,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_derivatives_instrument_trad
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Expiry
 
 euronext_optiq_marketdatagateway_sbe_v4_2.underlying_expiry = {}
@@ -12640,7 +12640,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_expiry.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Index Name
 
 euronext_optiq_marketdatagateway_sbe_v4_2.underlying_index_name = {}
@@ -12686,7 +12686,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_index_name.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Index Term
 
 euronext_optiq_marketdatagateway_sbe_v4_2.underlying_index_term = {}
@@ -12732,7 +12732,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_index_term.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Isin Code
 
 euronext_optiq_marketdatagateway_sbe_v4_2.underlying_isin_code = {}
@@ -12778,7 +12778,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_isin_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Mic
 
 euronext_optiq_marketdatagateway_sbe_v4_2.underlying_mic = {}
@@ -12824,7 +12824,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_mic.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Subtype
 
 euronext_optiq_marketdatagateway_sbe_v4_2.underlying_subtype = {}
@@ -12934,7 +12934,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_subtype.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Index
 
 euronext_optiq_marketdatagateway_sbe_v4_2.underlying_symbol_index = {}
@@ -12967,7 +12967,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_symbol_index.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.underlying_type = {}
@@ -13021,7 +13021,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Type
 
 euronext_optiq_marketdatagateway_sbe_v4_2.update_type = {}
@@ -13141,7 +13141,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.update_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue
 
 euronext_optiq_marketdatagateway_sbe_v4_2.venue = {}
@@ -13182,7 +13182,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.venue.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 euronext_optiq_marketdatagateway_sbe_v4_2.version = {}
@@ -13219,7 +13219,7 @@ end
 -- Dissect Euronext Optiq MarketDataGateway Sbe 4.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.end_of_snapshot_message = {}
@@ -13265,7 +13265,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.end_of_snapshot_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Snapshot Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.start_of_snapshot_message = {}
@@ -13311,7 +13311,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.start_of_snapshot_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bf Instrument Suspension Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.bf_instrument_suspension_message = {}
@@ -13369,7 +13369,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.bf_instrument_suspension_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bfnav Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.bfnav_message = {}
@@ -13447,7 +13447,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.bfnav_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bf Trade Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.bf_trade_message = {}
@@ -13561,7 +13561,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.bf_trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Payment Date Rep Group: InterestPaymentDateRep
 
 euronext_optiq_marketdatagateway_sbe_v4_2.interest_payment_date_rep_group = {}
@@ -13609,7 +13609,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.interest_payment_date_rep_group.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding
 
 euronext_optiq_marketdatagateway_sbe_v4_2.group_size_encoding = {}
@@ -13655,7 +13655,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.group_size_encoding.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Payment Date Rep Groups: InterestPaymentDateRep Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.interest_payment_date_rep_groups = {}
@@ -13714,7 +13714,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.interest_payment_date_rep_groups.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bf Instrument Reference Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.bf_instrument_reference_message = {}
@@ -13956,7 +13956,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.bf_instrument_reference_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Apa Full Trade Information Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.apa_full_trade_information_message = {}
@@ -14154,7 +14154,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.apa_full_trade_information_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Apa Standing Data Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.apa_standing_data_message = {}
@@ -14272,7 +14272,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.apa_standing_data_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Apa Quotes Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.apa_quotes_message = {}
@@ -14354,7 +14354,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.apa_quotes_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Package Components Group: PackageComponents
 
 euronext_optiq_marketdatagateway_sbe_v4_2.package_components_group = {}
@@ -14406,7 +14406,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.package_components_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Package Components Groups: PackageComponents Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.package_components_groups = {}
@@ -14465,7 +14465,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.package_components_groups.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lis Package Structure Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.lis_package_structure_message = {}
@@ -14547,7 +14547,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.lis_package_structure_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Updates Group: Orders
 
 euronext_optiq_marketdatagateway_sbe_v4_2.long_order_updates_group = {}
@@ -14635,7 +14635,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.long_order_updates_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Updates Groups: Orders Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.long_order_updates_groups = {}
@@ -14694,7 +14694,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.long_order_updates_groups.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Order Update Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.long_order_update_message = {}
@@ -14761,7 +14761,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.long_order_update_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Rep Group: OutrightRep
 
 euronext_optiq_marketdatagateway_sbe_v4_2.outright_rep_group = {}
@@ -14809,7 +14809,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.outright_rep_group.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Rep Groups: OutrightRep Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.outright_rep_groups = {}
@@ -14868,7 +14868,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.outright_rep_groups.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Standing Data Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.outright_standing_data_message = {}
@@ -15005,7 +15005,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.outright_standing_data_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Authorized: StrategyAuthorized_set bit set
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strategy_authorized = {}
@@ -15382,7 +15382,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strategy_authorized.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Emm Properties Group: ContractEMMProperties
 
 euronext_optiq_marketdatagateway_sbe_v4_2.contract_emm_properties_group = {}
@@ -15458,7 +15458,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.contract_emm_properties_group.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Emm Properties Groups: ContractEMMProperties Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.contract_emm_properties_groups = {}
@@ -15517,7 +15517,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.contract_emm_properties_groups.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Protections: MMProtections_set bit set
 
 euronext_optiq_marketdatagateway_sbe_v4_2.mm_protections = {}
@@ -15572,7 +15572,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mm_protections.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type Rules: OrderTypeRules_set bit set
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_type_rules = {}
@@ -15655,7 +15655,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_type_rules.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Standing Data Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.contract_standing_data_message = {}
@@ -15922,7 +15922,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.contract_standing_data_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Standing Data Group: StrategyStandingDatarep1
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strategy_standing_data_group = {}
@@ -15982,7 +15982,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strategy_standing_data_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Standing Data Groups: StrategyStandingDatarep1 Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strategy_standing_data_groups = {}
@@ -16041,7 +16041,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strategy_standing_data_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Standing Data Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.strategy_standing_data_message = {}
@@ -16138,7 +16138,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strategy_standing_data_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Summary Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.index_summary_message = {}
@@ -16248,7 +16248,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.index_summary_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Stats Group: NewStats
 
 euronext_optiq_marketdatagateway_sbe_v4_2.new_stats_group = {}
@@ -16300,7 +16300,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.new_stats_group.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Stats Groups: NewStats Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.new_stats_groups = {}
@@ -16359,7 +16359,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.new_stats_groups.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.statistics_message = {}
@@ -16421,7 +16421,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.statistics_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Real Time Index Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.real_time_index_message = {}
@@ -16503,7 +16503,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.real_time_index_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emm Pattern Rep Group: EMMPatternRep
 
 euronext_optiq_marketdatagateway_sbe_v4_2.emm_pattern_rep_group = {}
@@ -16575,7 +16575,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.emm_pattern_rep_group.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emm Pattern Rep Groups: EMMPatternRep Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.emm_pattern_rep_groups = {}
@@ -16634,7 +16634,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.emm_pattern_rep_groups.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Standing Data Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.standing_data_message = {}
@@ -16986,7 +16986,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.standing_data_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Phase Qualifier: PhaseQualifier_set bit set
 
 euronext_optiq_marketdatagateway_sbe_v4_2.phase_qualifier = {}
@@ -17069,7 +17069,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.phase_qualifier.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timetables Group: Timetables
 
 euronext_optiq_marketdatagateway_sbe_v4_2.timetables_group = {}
@@ -17141,7 +17141,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.timetables_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timetables Groups: Timetables Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.timetables_groups = {}
@@ -17200,7 +17200,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.timetables_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timetable Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.timetable_message = {}
@@ -17272,7 +17272,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.timetable_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market States Group: MarketStates
 
 euronext_optiq_marketdatagateway_sbe_v4_2.market_states_group = {}
@@ -17376,7 +17376,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_states_group.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market States Groups: MarketStates Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.market_states_groups = {}
@@ -17435,7 +17435,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_states_groups.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Change Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.market_status_change_message = {}
@@ -17497,7 +17497,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_status_change_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Used Groups: NotUsedGroup1 Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.not_used_groups = {}
@@ -17560,7 +17560,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.not_used_groups.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: TradeQualifier_set bit set
 
 euronext_optiq_marketdatagateway_sbe_v4_2.trade_qualifier = {}
@@ -17654,7 +17654,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trade_qualifier.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Trade Information Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.full_trade_information_message = {}
@@ -17966,7 +17966,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.full_trade_information_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Updates Group: Prices
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_updates_group = {}
@@ -18034,7 +18034,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_updates_group.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Updates Groups: Prices Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_updates_groups = {}
@@ -18093,7 +18093,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_updates_groups.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Update Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.price_update_message = {}
@@ -18160,7 +18160,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.price_update_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Updates Group: Orders
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_updates_group = {}
@@ -18240,7 +18240,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_updates_group.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Updates Groups: Orders Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_updates_groups = {}
@@ -18299,7 +18299,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_updates_groups.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Update Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.order_update_message = {}
@@ -18366,7 +18366,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.order_update_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Updates Group: Updates
 
 euronext_optiq_marketdatagateway_sbe_v4_2.market_updates_group = {}
@@ -18430,7 +18430,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_updates_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Updates Groups: Updates Block
 
 euronext_optiq_marketdatagateway_sbe_v4_2.market_updates_groups = {}
@@ -18489,7 +18489,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_updates_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Update Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.market_update_message = {}
@@ -18556,7 +18556,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_update_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Notification Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.technical_notification_message = {}
@@ -18618,7 +18618,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.technical_notification_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Health Status Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.health_status_message = {}
@@ -18664,7 +18664,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.health_status_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.end_of_day_message = {}
@@ -18710,7 +18710,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.end_of_day_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.start_of_day_message = {}
@@ -18756,7 +18756,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.start_of_day_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 euronext_optiq_marketdatagateway_sbe_v4_2.payload = {}
@@ -18803,7 +18803,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Optiq Sbe message header — message identifiers and length of message root
 
 euronext_optiq_marketdatagateway_sbe_v4_2.message_header = {}
@@ -18857,7 +18857,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optiq Message: Optiq Udp Message
 
 euronext_optiq_marketdatagateway_sbe_v4_2.optiq_message = {}
@@ -18920,7 +18920,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.optiq_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flags
 
 euronext_optiq_marketdatagateway_sbe_v4_2.packet_flags = {}
@@ -18995,7 +18995,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.packet_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: Optiq Udp Market Data Packet Header
 
 euronext_optiq_marketdatagateway_sbe_v4_2.market_data_packet_header = {}
@@ -19049,7 +19049,7 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_data_packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Optiq Udp Packet
 
 euronext_optiq_marketdatagateway_sbe_v4_2.packet = {}

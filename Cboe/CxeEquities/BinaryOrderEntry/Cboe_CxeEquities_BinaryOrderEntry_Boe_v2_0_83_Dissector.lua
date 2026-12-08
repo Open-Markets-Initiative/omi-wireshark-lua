@@ -2714,7 +2714,7 @@ local tree = {
 -- Cboe CxeEquities BinaryOrderEntry Boe 2.0.83 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.account = {}
@@ -2760,7 +2760,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.account.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Indicator
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.algorithmic_indicator = {}
@@ -2810,7 +2810,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.algorithmic_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Liquidity Indicator
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.base_liquidity_indicator = {}
@@ -2869,7 +2869,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.base_liquidity_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orig On Reject
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_orig_on_reject = {}
@@ -2919,7 +2919,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_orig_on_reject.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Reason for the order cancellation. See Reason Codes (§ 8, p. 128) for a list of
 -- possible reasons.
 
@@ -3054,7 +3054,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Reason: Reason for a cancel rejection. See Reason Codes (§ 8, p. 128) for a list of
 -- possible reasons.
 
@@ -3189,7 +3189,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_reject_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Order Count: Number of orders cancelled. This field corre- sponds to
 -- CancelledOrderCount (7696) in Cboe FIX.
 
@@ -3218,7 +3218,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancelled_order_count.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.capacity = {}
@@ -3271,7 +3271,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.capacity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Central Counterparty
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.central_counterparty = {}
@@ -3327,7 +3327,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.central_counterparty.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: Corresponds to ClOrdID (11) in Cboe FIX. Day-unique ID chosen by the client.
 -- Characters in the ASCII range 33–126 are allowed, except for comma, semicolon, and pipe (—). A
 -- leading tilde (˜) cannot be sent on any ClOrdID and will result in a reject. These are reserved
@@ -3380,7 +3380,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cl_ord_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.clearing_account = {}
@@ -3426,7 +3426,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.clearing_account.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.clearing_firm = {}
@@ -3472,7 +3472,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.clearing_firm.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.client_id = {}
@@ -3506,7 +3506,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.client_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Qualified Role
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.client_qualified_role = {}
@@ -3534,7 +3534,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.client_qualified_role.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: Corresponds to ContraBroker (375) in Cboe FIX. Indicates the market of execution.
 -- Markets are identified by their ISO Market Identification Code (MIC)12
 
@@ -3581,7 +3581,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.contra_broker.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Price: For trade corrections, this is the new trade price. For trade breaks, this is
 -- set to 0.
 
@@ -3616,7 +3616,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.corrected_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Size
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.corrected_size = {}
@@ -3644,7 +3644,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.corrected_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.currency = {}
@@ -3690,7 +3690,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.currency.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Group Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.custom_group_id = {}
@@ -3718,7 +3718,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.custom_group_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Group Id Cnt: Number of repeating CustomGroupId included in this message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.custom_group_id_cnt = {}
@@ -3746,7 +3746,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.custom_group_id_cnt.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Reason
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.deferral_reason = {}
@@ -3796,7 +3796,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.deferral_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Indicator
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.display_indicator = {}
@@ -3846,7 +3846,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.display_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Price
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.display_price = {}
@@ -3880,7 +3880,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.display_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Corresponds to ExecID (17) in Cboe FIX. Execution ID. Unique across all matching units
 -- on a given day. Note: ExecIDs will be rep- resented on ODROP, FIXDROP and standard DROP ports as
 -- base 36 ASCII. Example conversion: Decimal Base 36 28294005440239 A1234B567 76335905726621
@@ -3911,7 +3911,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.exec_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.exec_inst = {}
@@ -3970,7 +3970,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.exec_inst.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id: Corresponds to ExecRefID (19) in Cboe FIX. Refers to the ExecID (o)f the fill being
 -- cancelled or corrected.
 
@@ -3999,7 +3999,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.exec_ref_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Method
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.execution_method = {}
@@ -4052,7 +4052,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.execution_method.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executor Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.executor_id = {}
@@ -4080,7 +4080,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.executor_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executor Qualified Role
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.executor_qualified_role = {}
@@ -4108,7 +4108,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.executor_qualified_role.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.expire_time = {}
@@ -4136,7 +4136,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.expire_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ext Exec Inst
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.ext_exec_inst = {}
@@ -4195,7 +4195,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.ext_exec_inst.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fee Code
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.fee_code = {}
@@ -4241,7 +4241,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.fee_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Trade Amt
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.gross_trade_amt = {}
@@ -4275,7 +4275,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.gross_trade_amt.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id Source
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.id_source = {}
@@ -4325,7 +4325,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.id_source.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intra Firm Trade Ind
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.intra_firm_trade_ind = {}
@@ -4375,7 +4375,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.intra_firm_trade_ind.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.investor_id = {}
@@ -4403,7 +4403,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.investor_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Qualified Role
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.investor_qualified_role = {}
@@ -4431,7 +4431,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.investor_qualified_role.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Large Size
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.large_size = {}
@@ -4459,7 +4459,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.large_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Mkt
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.last_mkt = {}
@@ -4505,7 +4505,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.last_mkt.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.last_px = {}
@@ -4539,7 +4539,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.last_px.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Received Sequence Number: Last inbound (Participant to Cboe) message se- quence number
 -- processed by Cboe.
 
@@ -4568,7 +4568,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.last_received_sequence_number.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares: Corresponds to LastShares (32) in Cboe FIX. Executed share quantity. If the
 -- LargeSize op- tional field is specified, that value holds pre- cedance over this field.
 
@@ -4597,7 +4597,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.last_shares.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.leaves_qty = {}
@@ -4625,7 +4625,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.leaves_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provision
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.liquidity_provision = {}
@@ -4675,7 +4675,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.liquidity_provision.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted, or the reason for the rejection. A = Login Accepted N = Not
 -- authorized (invalid user- name/password) D = Session is disabled B = Session in use S = Invalid
 -- session Q = Sequence ahead in Login message I = Invalid unit given in Login message F = Invalid
@@ -4749,7 +4749,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.login_response_status.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Text: Human-readable text with additional informa- tion about the reason for
 -- rejection. For suc- cessful logins, this is empty. ASCII NUL (0x00) filled on the right, if
 -- necessary.
@@ -4797,7 +4797,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.login_response_text.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: The reason why the Logout message was sent. U = User Requested E = End of Day A =
 -- Administrative ! = Protocol Violation
 
@@ -4854,7 +4854,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.logout_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason Text: Human-readable text with additional informa- tion about the reason for
 -- logout. Particularly useful if LogoutReason = ! (Protocol Viola- tion).
 
@@ -4901,7 +4901,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.logout_reason_text.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.mass_cancel_id = {}
@@ -4947,7 +4947,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.mass_cancel_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Inst
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.mass_cancel_inst = {}
@@ -4993,7 +4993,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.mass_cancel_inst.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Type
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.match_type = {}
@@ -5021,7 +5021,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.match_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Unit: The matching unit which created this message. Only populated on sequenced,
 -- non-session level messages sent from Cboe to the Member; 0 for inbound and all session level
 -- messages.
@@ -5051,7 +5051,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.matching_unit.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.max_floor = {}
@@ -5079,7 +5079,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.max_floor.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes for the message, including this field but not including the two
 -- bytes of the StartOfMessage field.
 
@@ -5108,7 +5108,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.message_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Return message type for which the bitfields are being specified (e.g., 0x25 for an
 -- Order Ac- knowledgment V2 message)
 
@@ -5219,7 +5219,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.min_qty = {}
@@ -5247,7 +5247,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.min_qty.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Reject Reason: Reason for a modify rejection. See Reason Codes (§ 8, p. 128) for a list of
 -- possible reasons.
 
@@ -5382,7 +5382,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.modify_reject_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Sides: Corresponds to NoSides (552) in Cboe FIX. Indicates the number of repeating groups to
 -- fol- low. Must be 2.
 
@@ -5411,7 +5411,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.no_sides.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Unspecified Unit Replay: Echoed back from the original Login Request V2 message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.no_unspecified_unit_replay = {}
@@ -5439,7 +5439,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.no_unspecified_unit_replay.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Cancel Order V 2 Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -5468,7 +5468,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_cancel_order_v_2_bitfiel
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Modify Order V 2 Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -5497,7 +5497,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_modify_order_v_2_bitfiel
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of New Order V 2 Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -5526,7 +5526,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_new_order_v_2_bitfields.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Param Groups: A number, n (possibly 0), of parameter groups to follow.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_param_groups = {}
@@ -5554,7 +5554,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_param_groups.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Purge Orders V 2 Bitfields: Number of bitfields that follow; the fields they gate are
 -- appended.
 
@@ -5583,7 +5583,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_purge_orders_v_2_bitfiel
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Return Bitfields: Number of bitfields that follow; the fields they gate are appended.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_return_bitfields = {}
@@ -5611,7 +5611,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_return_bitfields.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trade Capture Report V 2 Bitfields: Number of bitfields that follow; the fields they
 -- gate are appended.
 
@@ -5640,7 +5640,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_trade_capture_report_v_2
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Units: A number, n, of unit/sequence pairs to follow, one per unit. A pair for every
 -- unit will be sent, even if no messages have been sent to this port today. For unsuccessful
 -- logins, this will be 0.
@@ -5670,7 +5670,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.number_of_units.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.ord_type = {}
@@ -5723,7 +5723,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.ord_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Category
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_category = {}
@@ -5756,7 +5756,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_category.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Corresponds to OrderID (37) in Cboe FIX. Order identifier supplied by Cboe. This
 -- identi- fier corresponds to the identifiers used in Cboe market data products.
 
@@ -5785,7 +5785,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Origination
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_origination = {}
@@ -5835,7 +5835,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_origination.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Corresponds to OrderQty (38) in Cboe FIX. Order quantity. System limit is 99,999,999
 -- shares.
 
@@ -5864,7 +5864,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: Reason for an order rejection. See Reason Codes (§ 8, p. 128) for a list of
 -- possible reasons.
 
@@ -5999,7 +5999,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_reject_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: Corresponds to OrigClOrdID (41) in Cboe FIX. ClOrdID of the order to cancel.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.orig_cl_ord_id = {}
@@ -6045,7 +6045,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.orig_cl_ord_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time: Corresponds to OrigTime (42). The date and time of the original trade, in GMT.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.orig_time = {}
@@ -6073,7 +6073,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.orig_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Param Group Length: Number of bytes for the parameter group, in- cluding this field.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.param_group_length = {}
@@ -6101,7 +6101,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.param_group_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Param Group Type: 0x80 = Unit Sequences, 0x81 = Return Bitfields
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.param_group_type = {}
@@ -6129,7 +6129,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.param_group_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id: Corresponds to PartyID (448) in Cboe FIX. The end-client responsible for the trade.
 -- Must be an identifier (4 uppercase letters) known to Cboe.
 
@@ -6176,7 +6176,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.party_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role: Corresponds to PartyRole (452) in Cboe FIX. Contains the PartyRole specified on this
 -- leg on the trade capture, if any. Reflected back on trade capture report confirmations. 1 =
 -- ExecutingFirm (default) (if used, must be set on both sides. Is not permitted for bilateral
@@ -6233,7 +6233,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.party_role.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.password = {}
@@ -6279,7 +6279,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.password.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Difference
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.peg_difference = {}
@@ -6313,7 +6313,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.peg_difference.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevent Match
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.prevent_match = {}
@@ -6359,7 +6359,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.prevent_match.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.price = {}
@@ -6393,7 +6393,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Formation
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.price_formation = {}
@@ -6443,7 +6443,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.price_formation.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Reject Reason: Reason for a purge rejection. See Reason Codes (§ 8, p. 128) for a list of
 -- possible reasons.
 
@@ -6578,7 +6578,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.purge_reject_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for a Trade Capture Report reject or decline. See Reason Codes (§ 8, p. 128) for a
 -- list of possible reasons.
 
@@ -6713,7 +6713,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Time
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.report_time = {}
@@ -6741,7 +6741,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.report_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for Cboe internal use. To maintain for- ward compatibility, fill with 0.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.reserved_1 = {}
@@ -6769,7 +6769,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.reserved_1.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restatement Reason: The reason for this Order Restated message. R = Reroute X = Locked in cross W
 -- = Wash L = Reload Q = Liquidity Updated Cboe reserves the right to add new values as necessary
 -- without prior notice.
@@ -6830,7 +6830,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.restatement_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Bitfield: Bitfield identifying fields to return.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.return_bitfield = {}
@@ -6858,7 +6858,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.return_bitfield.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Reset
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.risk_reset = {}
@@ -6904,7 +6904,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.risk_reset.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routing Inst
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.routing_inst = {}
@@ -6950,7 +6950,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.routing_inst.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Time
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.rpt_time = {}
@@ -6978,7 +6978,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.rpt_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.secondary_order_id = {}
@@ -7006,7 +7006,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.secondary_order_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Trd Type
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.secondary_trd_type = {}
@@ -7034,7 +7034,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.secondary_trd_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.security_exchange = {}
@@ -7080,7 +7080,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.security_exchange.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.security_id = {}
@@ -7126,7 +7126,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.security_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence number for this message. Cboe-to-Member messages sequenced
 -- distinctly per matching unit; Member-to-Cboe sequenced across all matching units with a single
 -- stream.
@@ -7156,7 +7156,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: Session Sub ID supplied by Cboe.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.session_sub_id = {}
@@ -7202,7 +7202,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.session_sub_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Currency
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.settlement_currency = {}
@@ -7248,7 +7248,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.settlement_currency.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.settlement_date = {}
@@ -7276,7 +7276,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.settlement_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Location
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.settlement_location = {}
@@ -7322,7 +7322,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.settlement_location.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.settlement_price = {}
@@ -7356,7 +7356,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.settlement_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Corresponds to Side (54) in Cboe FIX. 1 = Buy 2 = Sell 5 = Sell Short 6 = Sell Short Exempt
 -- H = Sell Undisclosed
 
@@ -7416,7 +7416,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.side.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: BA BA (47802). Two initial bytes present to aid in message reassembly for
 -- network capture purposes.
 
@@ -7445,7 +7445,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.start_of_message.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Liquidity Indicator
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.sub_liquidity_indicator = {}
@@ -7531,7 +7531,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.sub_liquidity_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.symbol = {}
@@ -7577,7 +7577,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tertiary Trd Type
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.tertiary_trd_type = {}
@@ -7605,7 +7605,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.tertiary_trd_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Human readable text with more information about the reject reason.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.text = {}
@@ -7651,7 +7651,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.text.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.time_in_force = {}
@@ -7716,7 +7716,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.time_in_force.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tolerance
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.tolerance = {}
@@ -7744,7 +7744,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.tolerance.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Last Px: Corresponds to LastPx (31) in Cboe FIX. Price of this fill.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_last_px = {}
@@ -7778,7 +7778,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_last_px.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Handling Instruction
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_handling_instruction = {}
@@ -7806,7 +7806,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_handling_instruction.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_id = {}
@@ -7834,7 +7834,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Link Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_link_id = {}
@@ -7877,7 +7877,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_link_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Condition
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_price_condition = {}
@@ -7905,7 +7905,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_price_condition.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Publish Ind
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_publish_ind = {}
@@ -7939,7 +7939,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_publish_ind.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Publish Indicator
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_publish_indicator = {}
@@ -7973,7 +7973,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_publish_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Id: Corresponds to TradeReportID (571) in Cboe FIX. Day-unique ID chosen by client.
 -- Cboe will en- force port level day-uniqueness. 20 characters or less. Characters in ASCII range
 -- 33–126 are allowed, except for comma, semi- colon, and pipe. If the TradeReportID matches a live
@@ -8023,7 +8023,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_report_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Ref Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_report_ref_id = {}
@@ -8069,7 +8069,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_report_ref_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Trans Type
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_report_trans_type = {}
@@ -8104,7 +8104,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_report_trans_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Type
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_report_type = {}
@@ -8137,7 +8137,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_report_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Type Return
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_report_type_return = {}
@@ -8165,7 +8165,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_report_type_return.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_time = {}
@@ -8193,7 +8193,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trading_session_sub_id = {}
@@ -8231,7 +8231,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trading_session_sub_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.transaction_category = {}
@@ -8287,7 +8287,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.transaction_category.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time the event occurred in the Cboe match- ing engine (not the time the
 -- message was sent). Nanosecond precision.
 
@@ -8316,7 +8316,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.transaction_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Sub Type
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trd_sub_type = {}
@@ -8344,7 +8344,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trd_sub_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Number: A unit number.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.unit_number = {}
@@ -8372,7 +8372,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.unit_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Sequence: Highest available Cboe to Participant sequence number for the unit.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.unit_sequence = {}
@@ -8400,7 +8400,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.unit_sequence.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.username = {}
@@ -8446,7 +8446,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.username.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Type
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.venue_type = {}
@@ -8489,7 +8489,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.venue_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Type
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.waiver_type = {}
@@ -8560,7 +8560,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.waiver_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.working_price = {}
@@ -8599,7 +8599,7 @@ end
 -- Dissect Cboe CxeEquities BinaryOrderEntry Boe 2.0.83
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Trd Cap Ack Side Grp: Repeating group stated NoSides times.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_trd_cap_ack_side_grp = {}
@@ -8687,7 +8687,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 19: BitSet TradeCaptureReportDeclineV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_19 = {}
@@ -8781,7 +8781,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 18: BitSet TradeCaptureReportDeclineV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_18 = {}
@@ -8875,7 +8875,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 17: BitSet TradeCaptureReportDeclineV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_17 = {}
@@ -8969,7 +8969,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 16: BitSet TradeCaptureReportDeclineV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_16 = {}
@@ -9063,7 +9063,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 15: BitSet TradeCaptureReportDeclineV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_15 = {}
@@ -9157,7 +9157,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 14: BitSet TradeCaptureReportDeclineV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_14 = {}
@@ -9251,7 +9251,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 13: BitSet TradeCaptureReportDeclineV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_13 = {}
@@ -9345,7 +9345,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 12: BitSet TradeCaptureReportDeclineV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_12 = {}
@@ -9439,7 +9439,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 11: BitSet TradeCaptureReportDeclineV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_11 = {}
@@ -9533,7 +9533,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 10: BitSet TradeCaptureReportDeclineV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_10 = {}
@@ -9627,7 +9627,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 9: BitSet TradeCaptureReportDeclineV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_9 = {}
@@ -9721,7 +9721,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 8: BitSet TradeCaptureReportDeclineV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_8 = {}
@@ -9815,7 +9815,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 7: BitSet TradeCaptureReportDeclineV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_7 = {}
@@ -9909,7 +9909,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 6: BitSet TradeCaptureReportDeclineV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_6 = {}
@@ -10003,7 +10003,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 5: BitSet TradeCaptureReportDeclineV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_5 = {}
@@ -10097,7 +10097,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 4: BitSet TradeCaptureReportDeclineV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_4 = {}
@@ -10191,7 +10191,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 3: BitSet TradeCaptureReportDeclineV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_3 = {}
@@ -10285,7 +10285,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 2: BitSet TradeCaptureReportDeclineV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_2 = {}
@@ -10379,7 +10379,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Return Bitfield 1: BitSet TradeCaptureReportDeclineV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_return_bitfield_1 = {}
@@ -10473,7 +10473,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_r
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Decline V 2 Message: Trade Capture Report Decline V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_message = {}
@@ -10893,7 +10893,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_decline_v_2_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Trd Cap Ack Side Grp: Repeating group stated NoSides times.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_trd_cap_ack_side_grp = {}
@@ -10999,7 +10999,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_trd_cap_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 19: BitSet TradeCaptureConfirmV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_19 = {}
@@ -11093,7 +11093,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 18: BitSet TradeCaptureConfirmV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_18 = {}
@@ -11187,7 +11187,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 17: BitSet TradeCaptureConfirmV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_17 = {}
@@ -11281,7 +11281,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 16: BitSet TradeCaptureConfirmV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_16 = {}
@@ -11375,7 +11375,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 15: BitSet TradeCaptureConfirmV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_15 = {}
@@ -11469,7 +11469,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 14: BitSet TradeCaptureConfirmV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_14 = {}
@@ -11563,7 +11563,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 13: BitSet TradeCaptureConfirmV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_13 = {}
@@ -11657,7 +11657,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 12: BitSet TradeCaptureConfirmV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_12 = {}
@@ -11751,7 +11751,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 11: BitSet TradeCaptureConfirmV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_11 = {}
@@ -11845,7 +11845,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 10: BitSet TradeCaptureConfirmV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_10 = {}
@@ -11939,7 +11939,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 9: BitSet TradeCaptureConfirmV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_9 = {}
@@ -12033,7 +12033,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 8: BitSet TradeCaptureConfirmV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_8 = {}
@@ -12127,7 +12127,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 7: BitSet TradeCaptureConfirmV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_7 = {}
@@ -12221,7 +12221,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 6: BitSet TradeCaptureConfirmV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_6 = {}
@@ -12315,7 +12315,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 5: BitSet TradeCaptureConfirmV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_5 = {}
@@ -12409,7 +12409,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 4: BitSet TradeCaptureConfirmV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_4 = {}
@@ -12503,7 +12503,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 3: BitSet TradeCaptureConfirmV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_3 = {}
@@ -12597,7 +12597,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 2: BitSet TradeCaptureConfirmV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_2 = {}
@@ -12691,7 +12691,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Return Bitfield 1: BitSet TradeCaptureConfirmV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_bitfield_1 = {}
@@ -12785,7 +12785,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_return_b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Confirm V 2 Message: Trade Capture Confirm V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_message = {}
@@ -13253,7 +13253,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_confirm_v_2_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Trd Cap Ack Side Grp: Repeating group stated NoSides times.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_trd_cap_ack_side_grp = {}
@@ -13341,7 +13341,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_tr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 19: BitSet TradeCaptureReportRejectV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_19 = {}
@@ -13435,7 +13435,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 18: BitSet TradeCaptureReportRejectV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_18 = {}
@@ -13529,7 +13529,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 17: BitSet TradeCaptureReportRejectV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_17 = {}
@@ -13623,7 +13623,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 16: BitSet TradeCaptureReportRejectV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_16 = {}
@@ -13717,7 +13717,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 15: BitSet TradeCaptureReportRejectV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_15 = {}
@@ -13811,7 +13811,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 14: BitSet TradeCaptureReportRejectV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_14 = {}
@@ -13905,7 +13905,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 13: BitSet TradeCaptureReportRejectV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_13 = {}
@@ -13999,7 +13999,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 12: BitSet TradeCaptureReportRejectV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_12 = {}
@@ -14093,7 +14093,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 11: BitSet TradeCaptureReportRejectV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_11 = {}
@@ -14187,7 +14187,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 10: BitSet TradeCaptureReportRejectV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_10 = {}
@@ -14281,7 +14281,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 9: BitSet TradeCaptureReportRejectV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_9 = {}
@@ -14375,7 +14375,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 8: BitSet TradeCaptureReportRejectV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_8 = {}
@@ -14469,7 +14469,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 7: BitSet TradeCaptureReportRejectV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_7 = {}
@@ -14563,7 +14563,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 6: BitSet TradeCaptureReportRejectV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_6 = {}
@@ -14657,7 +14657,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 5: BitSet TradeCaptureReportRejectV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_5 = {}
@@ -14751,7 +14751,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 4: BitSet TradeCaptureReportRejectV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_4 = {}
@@ -14845,7 +14845,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 3: BitSet TradeCaptureReportRejectV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_3 = {}
@@ -14939,7 +14939,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 2: BitSet TradeCaptureReportRejectV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_2 = {}
@@ -15033,7 +15033,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Return Bitfield 1: BitSet TradeCaptureReportRejectV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_return_bitfield_1 = {}
@@ -15127,7 +15127,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_re
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Reject V 2 Message: Trade Capture Report Reject V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_message = {}
@@ -15532,7 +15532,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_reject_v_2_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Cap Ack Side Grp: Repeating group stated NoSides times.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trd_cap_ack_side_grp = {}
@@ -15620,7 +15620,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trd_cap_ack_side_grp.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 19: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 19.
 
@@ -15715,7 +15715,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 18: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 18.
 
@@ -15810,7 +15810,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 17: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 17.
 
@@ -15905,7 +15905,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 16: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 16.
 
@@ -16000,7 +16000,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 15: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 15.
 
@@ -16095,7 +16095,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 14: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 14.
 
@@ -16190,7 +16190,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 13: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 13.
 
@@ -16285,7 +16285,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 12: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 12.
 
@@ -16380,7 +16380,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 11: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 11.
 
@@ -16475,7 +16475,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 10: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 10.
 
@@ -16570,7 +16570,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 9: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 9.
 
@@ -16665,7 +16665,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 8: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 8.
 
@@ -16760,7 +16760,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 7: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 7.
 
@@ -16855,7 +16855,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 6: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 6.
 
@@ -16950,7 +16950,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 5: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 5.
 
@@ -17045,7 +17045,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 4: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 4.
 
@@ -17140,7 +17140,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 3: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 3.
 
@@ -17235,7 +17235,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 2: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 2.
 
@@ -17330,7 +17330,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Return Bitfield 1: BitSet
 -- TradeCaptureReportAcknowledgmentV2 byte 1.
 
@@ -17425,7 +17425,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Acknowledgment V 2 Message: Trade Capture Report Acknowledgment V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgment_v_2_message = {}
@@ -17833,7 +17833,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_acknowledgmen
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Acknowledgment V 2 Message: Mass Cancel Acknowledgment V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.mass_cancel_acknowledgment_v_2_message = {}
@@ -17898,7 +17898,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.mass_cancel_acknowledgment_v_2_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected V 2 Message: Purge Rejected V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.purge_rejected_v_2_message = {}
@@ -17963,7 +17963,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.purge_rejected_v_2_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 19: BitSet TradeCancelorCorrectV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_19 = {}
@@ -18057,7 +18057,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 18: BitSet TradeCancelorCorrectV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_18 = {}
@@ -18151,7 +18151,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 17: BitSet TradeCancelorCorrectV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_17 = {}
@@ -18245,7 +18245,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 16: BitSet TradeCancelorCorrectV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_16 = {}
@@ -18339,7 +18339,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 15: BitSet TradeCancelorCorrectV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_15 = {}
@@ -18433,7 +18433,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 14: BitSet TradeCancelorCorrectV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_14 = {}
@@ -18527,7 +18527,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 13: BitSet TradeCancelorCorrectV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_13 = {}
@@ -18621,7 +18621,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 12: BitSet TradeCancelorCorrectV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_12 = {}
@@ -18715,7 +18715,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 11: BitSet TradeCancelorCorrectV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_11 = {}
@@ -18809,7 +18809,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 10: BitSet TradeCancelorCorrectV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_10 = {}
@@ -18903,7 +18903,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 9: BitSet TradeCancelorCorrectV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_9 = {}
@@ -18997,7 +18997,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 8: BitSet TradeCancelorCorrectV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_8 = {}
@@ -19091,7 +19091,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 7: BitSet TradeCancelorCorrectV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_7 = {}
@@ -19185,7 +19185,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 6: BitSet TradeCancelorCorrectV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_6 = {}
@@ -19279,7 +19279,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 5: BitSet TradeCancelorCorrectV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_5 = {}
@@ -19373,7 +19373,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 4: BitSet TradeCancelorCorrectV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_4 = {}
@@ -19467,7 +19467,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 3: BitSet TradeCancelorCorrectV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_3 = {}
@@ -19561,7 +19561,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 2: BitSet TradeCancelorCorrectV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_2 = {}
@@ -19655,7 +19655,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelor Correct V 2 Return Bitfield 1: BitSet TradeCancelorCorrectV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_bitfield_1 = {}
@@ -19749,7 +19749,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancelor_correct_v_2_return_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Or Correct V 2 Message: Trade Cancel or Correct V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancel_or_correct_v_2_message = {}
@@ -20125,7 +20125,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_cancel_or_correct_v_2_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 19: BitSet OrderExecutionV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_19 = {}
@@ -20219,7 +20219,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 18: BitSet OrderExecutionV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_18 = {}
@@ -20313,7 +20313,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 17: BitSet OrderExecutionV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_17 = {}
@@ -20407,7 +20407,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 16: BitSet OrderExecutionV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_16 = {}
@@ -20501,7 +20501,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 15: BitSet OrderExecutionV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_15 = {}
@@ -20595,7 +20595,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 14: BitSet OrderExecutionV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_14 = {}
@@ -20689,7 +20689,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 13: BitSet OrderExecutionV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_13 = {}
@@ -20783,7 +20783,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 12: BitSet OrderExecutionV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_12 = {}
@@ -20877,7 +20877,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 11: BitSet OrderExecutionV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_11 = {}
@@ -20971,7 +20971,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 10: BitSet OrderExecutionV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_10 = {}
@@ -21065,7 +21065,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 9: BitSet OrderExecutionV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_9 = {}
@@ -21159,7 +21159,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 8: BitSet OrderExecutionV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_8 = {}
@@ -21253,7 +21253,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 7: BitSet OrderExecutionV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_7 = {}
@@ -21347,7 +21347,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 6: BitSet OrderExecutionV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_6 = {}
@@ -21441,7 +21441,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 5: BitSet OrderExecutionV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_5 = {}
@@ -21535,7 +21535,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 4: BitSet OrderExecutionV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_4 = {}
@@ -21629,7 +21629,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 3: BitSet OrderExecutionV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_3 = {}
@@ -21723,7 +21723,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 2: BitSet OrderExecutionV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_2 = {}
@@ -21817,7 +21817,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Return Bitfield 1: BitSet OrderExecutionV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfield_1 = {}
@@ -21911,7 +21911,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution V 2 Message: Order Execution V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_message = {}
@@ -22530,7 +22530,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_execution_v_2_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 19: BitSet CancelRejectedV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_19 = {}
@@ -22624,7 +22624,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 18: BitSet CancelRejectedV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_18 = {}
@@ -22718,7 +22718,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 17: BitSet CancelRejectedV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_17 = {}
@@ -22812,7 +22812,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 16: BitSet CancelRejectedV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_16 = {}
@@ -22906,7 +22906,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 15: BitSet CancelRejectedV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_15 = {}
@@ -23000,7 +23000,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 14: BitSet CancelRejectedV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_14 = {}
@@ -23094,7 +23094,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 13: BitSet CancelRejectedV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_13 = {}
@@ -23188,7 +23188,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 12: BitSet CancelRejectedV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_12 = {}
@@ -23282,7 +23282,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 11: BitSet CancelRejectedV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_11 = {}
@@ -23376,7 +23376,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 10: BitSet CancelRejectedV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_10 = {}
@@ -23470,7 +23470,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 9: BitSet CancelRejectedV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_9 = {}
@@ -23564,7 +23564,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 8: BitSet CancelRejectedV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_8 = {}
@@ -23658,7 +23658,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 7: BitSet CancelRejectedV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_7 = {}
@@ -23752,7 +23752,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 6: BitSet CancelRejectedV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_6 = {}
@@ -23846,7 +23846,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 5: BitSet CancelRejectedV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_5 = {}
@@ -23940,7 +23940,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 4: BitSet CancelRejectedV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_4 = {}
@@ -24034,7 +24034,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 3: BitSet CancelRejectedV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_3 = {}
@@ -24128,7 +24128,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 2: BitSet CancelRejectedV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_2 = {}
@@ -24222,7 +24222,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Return Bitfield 1: BitSet CancelRejectedV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfield_1 = {}
@@ -24316,7 +24316,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected V 2 Message: Cancel Rejected V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_message = {}
@@ -24812,7 +24812,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_rejected_v_2_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 19: BitSet OrderCancelledV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_19 = {}
@@ -24906,7 +24906,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 18: BitSet OrderCancelledV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_18 = {}
@@ -25000,7 +25000,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 17: BitSet OrderCancelledV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_17 = {}
@@ -25094,7 +25094,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 16: BitSet OrderCancelledV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_16 = {}
@@ -25188,7 +25188,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 15: BitSet OrderCancelledV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_15 = {}
@@ -25282,7 +25282,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 14: BitSet OrderCancelledV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_14 = {}
@@ -25376,7 +25376,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 13: BitSet OrderCancelledV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_13 = {}
@@ -25470,7 +25470,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 12: BitSet OrderCancelledV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_12 = {}
@@ -25564,7 +25564,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 11: BitSet OrderCancelledV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_11 = {}
@@ -25658,7 +25658,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 10: BitSet OrderCancelledV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_10 = {}
@@ -25752,7 +25752,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 9: BitSet OrderCancelledV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_9 = {}
@@ -25846,7 +25846,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 8: BitSet OrderCancelledV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_8 = {}
@@ -25940,7 +25940,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 7: BitSet OrderCancelledV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_7 = {}
@@ -26034,7 +26034,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 6: BitSet OrderCancelledV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_6 = {}
@@ -26128,7 +26128,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 5: BitSet OrderCancelledV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_5 = {}
@@ -26222,7 +26222,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 4: BitSet OrderCancelledV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_4 = {}
@@ -26316,7 +26316,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 3: BitSet OrderCancelledV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_3 = {}
@@ -26410,7 +26410,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 2: BitSet OrderCancelledV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_2 = {}
@@ -26504,7 +26504,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Return Bitfield 1: BitSet OrderCancelledV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfield_1 = {}
@@ -26598,7 +26598,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_return_bitfiel
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled V 2 Message: Order Cancelled V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_message = {}
@@ -27235,7 +27235,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_cancelled_v_2_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 19: BitSet UserModifyRejectedV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_19 = {}
@@ -27329,7 +27329,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 18: BitSet UserModifyRejectedV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_18 = {}
@@ -27423,7 +27423,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 17: BitSet UserModifyRejectedV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_17 = {}
@@ -27517,7 +27517,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 16: BitSet UserModifyRejectedV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_16 = {}
@@ -27611,7 +27611,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 15: BitSet UserModifyRejectedV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_15 = {}
@@ -27705,7 +27705,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 14: BitSet UserModifyRejectedV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_14 = {}
@@ -27799,7 +27799,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 13: BitSet UserModifyRejectedV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_13 = {}
@@ -27893,7 +27893,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 12: BitSet UserModifyRejectedV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_12 = {}
@@ -27987,7 +27987,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 11: BitSet UserModifyRejectedV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_11 = {}
@@ -28081,7 +28081,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 10: BitSet UserModifyRejectedV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_10 = {}
@@ -28175,7 +28175,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 9: BitSet UserModifyRejectedV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_9 = {}
@@ -28269,7 +28269,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 8: BitSet UserModifyRejectedV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_8 = {}
@@ -28363,7 +28363,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 7: BitSet UserModifyRejectedV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_7 = {}
@@ -28457,7 +28457,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 6: BitSet UserModifyRejectedV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_6 = {}
@@ -28551,7 +28551,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 5: BitSet UserModifyRejectedV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_5 = {}
@@ -28645,7 +28645,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 4: BitSet UserModifyRejectedV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_4 = {}
@@ -28739,7 +28739,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 3: BitSet UserModifyRejectedV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_3 = {}
@@ -28833,7 +28833,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 2: BitSet UserModifyRejectedV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_2 = {}
@@ -28927,7 +28927,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Return Bitfield 1: BitSet UserModifyRejectedV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bitfield_1 = {}
@@ -29021,7 +29021,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Modify Rejected V 2 Message: User Modify Rejected V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_message = {}
@@ -29301,7 +29301,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.user_modify_rejected_v_2_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 19: BitSet OrderRestatedV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_19 = {}
@@ -29395,7 +29395,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 18: BitSet OrderRestatedV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_18 = {}
@@ -29489,7 +29489,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 17: BitSet OrderRestatedV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_17 = {}
@@ -29583,7 +29583,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 16: BitSet OrderRestatedV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_16 = {}
@@ -29677,7 +29677,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 15: BitSet OrderRestatedV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_15 = {}
@@ -29771,7 +29771,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 14: BitSet OrderRestatedV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_14 = {}
@@ -29865,7 +29865,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 13: BitSet OrderRestatedV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_13 = {}
@@ -29959,7 +29959,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 12: BitSet OrderRestatedV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_12 = {}
@@ -30053,7 +30053,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 11: BitSet OrderRestatedV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_11 = {}
@@ -30147,7 +30147,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 10: BitSet OrderRestatedV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_10 = {}
@@ -30241,7 +30241,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 9: BitSet OrderRestatedV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_9 = {}
@@ -30335,7 +30335,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 8: BitSet OrderRestatedV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_8 = {}
@@ -30429,7 +30429,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 7: BitSet OrderRestatedV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_7 = {}
@@ -30523,7 +30523,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 6: BitSet OrderRestatedV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_6 = {}
@@ -30617,7 +30617,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 5: BitSet OrderRestatedV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_5 = {}
@@ -30711,7 +30711,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 4: BitSet OrderRestatedV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_4 = {}
@@ -30805,7 +30805,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 3: BitSet OrderRestatedV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_3 = {}
@@ -30899,7 +30899,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 2: BitSet OrderRestatedV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_2 = {}
@@ -30993,7 +30993,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Return Bitfield 1: BitSet OrderRestatedV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield_1 = {}
@@ -31087,7 +31087,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated V 2 Message: Order Restated V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_message = {}
@@ -31727,7 +31727,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_restated_v_2_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 19: BitSet OrderModifiedV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_19 = {}
@@ -31821,7 +31821,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 18: BitSet OrderModifiedV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_18 = {}
@@ -31915,7 +31915,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 17: BitSet OrderModifiedV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_17 = {}
@@ -32009,7 +32009,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 16: BitSet OrderModifiedV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_16 = {}
@@ -32103,7 +32103,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 15: BitSet OrderModifiedV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_15 = {}
@@ -32197,7 +32197,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 14: BitSet OrderModifiedV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_14 = {}
@@ -32291,7 +32291,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 13: BitSet OrderModifiedV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_13 = {}
@@ -32385,7 +32385,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 12: BitSet OrderModifiedV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_12 = {}
@@ -32479,7 +32479,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 11: BitSet OrderModifiedV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_11 = {}
@@ -32573,7 +32573,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 10: BitSet OrderModifiedV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_10 = {}
@@ -32667,7 +32667,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 9: BitSet OrderModifiedV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_9 = {}
@@ -32761,7 +32761,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 8: BitSet OrderModifiedV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_8 = {}
@@ -32855,7 +32855,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 7: BitSet OrderModifiedV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_7 = {}
@@ -32949,7 +32949,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 6: BitSet OrderModifiedV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_6 = {}
@@ -33043,7 +33043,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 5: BitSet OrderModifiedV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_5 = {}
@@ -33137,7 +33137,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 4: BitSet OrderModifiedV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_4 = {}
@@ -33231,7 +33231,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 3: BitSet OrderModifiedV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_3 = {}
@@ -33325,7 +33325,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 2: BitSet OrderModifiedV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_2 = {}
@@ -33419,7 +33419,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Return Bitfield 1: BitSet OrderModifiedV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield_1 = {}
@@ -33513,7 +33513,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified V 2 Message: Order Modified V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_message = {}
@@ -34096,7 +34096,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_modified_v_2_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 19: BitSet OrderRejectedV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_19 = {}
@@ -34190,7 +34190,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 18: BitSet OrderRejectedV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_18 = {}
@@ -34284,7 +34284,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 17: BitSet OrderRejectedV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_17 = {}
@@ -34378,7 +34378,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 16: BitSet OrderRejectedV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_16 = {}
@@ -34472,7 +34472,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 15: BitSet OrderRejectedV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_15 = {}
@@ -34566,7 +34566,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 14: BitSet OrderRejectedV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_14 = {}
@@ -34660,7 +34660,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 13: BitSet OrderRejectedV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_13 = {}
@@ -34754,7 +34754,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 12: BitSet OrderRejectedV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_12 = {}
@@ -34848,7 +34848,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 11: BitSet OrderRejectedV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_11 = {}
@@ -34942,7 +34942,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 10: BitSet OrderRejectedV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_10 = {}
@@ -35036,7 +35036,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 9: BitSet OrderRejectedV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_9 = {}
@@ -35130,7 +35130,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 8: BitSet OrderRejectedV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_8 = {}
@@ -35224,7 +35224,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 7: BitSet OrderRejectedV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_7 = {}
@@ -35318,7 +35318,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 6: BitSet OrderRejectedV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_6 = {}
@@ -35412,7 +35412,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 5: BitSet OrderRejectedV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_5 = {}
@@ -35506,7 +35506,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 4: BitSet OrderRejectedV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_4 = {}
@@ -35600,7 +35600,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 3: BitSet OrderRejectedV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_3 = {}
@@ -35694,7 +35694,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 2: BitSet OrderRejectedV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_2 = {}
@@ -35788,7 +35788,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Return Bitfield 1: BitSet OrderRejectedV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield_1 = {}
@@ -35882,7 +35882,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_return_bitfield
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected V 2 Message: Order Rejected V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_message = {}
@@ -36441,7 +36441,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_rejected_v_2_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 19: BitSet OrderAcknowledgmentV2 byte 19.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_19 = {}
@@ -36535,7 +36535,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 18: BitSet OrderAcknowledgmentV2 byte 18.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_18 = {}
@@ -36629,7 +36629,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 17: BitSet OrderAcknowledgmentV2 byte 17.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_17 = {}
@@ -36723,7 +36723,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 16: BitSet OrderAcknowledgmentV2 byte 16.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_16 = {}
@@ -36817,7 +36817,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 15: BitSet OrderAcknowledgmentV2 byte 15.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_15 = {}
@@ -36911,7 +36911,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 14: BitSet OrderAcknowledgmentV2 byte 14.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_14 = {}
@@ -37005,7 +37005,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 13: BitSet OrderAcknowledgmentV2 byte 13.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_13 = {}
@@ -37099,7 +37099,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 12: BitSet OrderAcknowledgmentV2 byte 12.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_12 = {}
@@ -37193,7 +37193,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 11: BitSet OrderAcknowledgmentV2 byte 11.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_11 = {}
@@ -37287,7 +37287,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 10: BitSet OrderAcknowledgmentV2 byte 10.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_10 = {}
@@ -37381,7 +37381,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 9: BitSet OrderAcknowledgmentV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_9 = {}
@@ -37475,7 +37475,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 8: BitSet OrderAcknowledgmentV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_8 = {}
@@ -37569,7 +37569,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 7: BitSet OrderAcknowledgmentV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_7 = {}
@@ -37663,7 +37663,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 6: BitSet OrderAcknowledgmentV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_6 = {}
@@ -37757,7 +37757,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 5: BitSet OrderAcknowledgmentV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_5 = {}
@@ -37851,7 +37851,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 4: BitSet OrderAcknowledgmentV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_4 = {}
@@ -37945,7 +37945,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 3: BitSet OrderAcknowledgmentV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_3 = {}
@@ -38039,7 +38039,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 2: BitSet OrderAcknowledgmentV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_2 = {}
@@ -38133,7 +38133,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Return Bitfield 1: BitSet OrderAcknowledgmentV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bitfield_1 = {}
@@ -38227,7 +38227,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_return_bi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgment V 2 Message: Order Acknowledgment V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_message = {}
@@ -38873,7 +38873,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.order_acknowledgment_v_2_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Cap Rpt Side Grp: Repeating group stated NoSides times.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trd_cap_rpt_side_grp = {}
@@ -38949,7 +38949,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trd_cap_rpt_side_grp.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 6: BitSet TradeCaptureReportV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_6 = {}
@@ -39043,7 +39043,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 5: BitSet TradeCaptureReportV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_5 = {}
@@ -39137,7 +39137,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 4: BitSet TradeCaptureReportV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_4 = {}
@@ -39231,7 +39231,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 3: BitSet TradeCaptureReportV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_3 = {}
@@ -39325,7 +39325,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 2: BitSet TradeCaptureReportV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_2 = {}
@@ -39419,7 +39419,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Bitfield 1: BitSet TradeCaptureReportV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_1 = {}
@@ -39513,7 +39513,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_bitfield_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report V 2 Message: Trade Capture Report V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_message = {}
@@ -39945,7 +39945,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.trade_capture_report_v_2_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Group Ids: Repeating group stated CustomGroupIdCnt times.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.custom_group_ids = {}
@@ -39993,7 +39993,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.custom_group_ids.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Orders V 2 Bitfield 2: BitSet PurgeOrdersV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.purge_orders_v_2_bitfield_2 = {}
@@ -40087,7 +40087,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.purge_orders_v_2_bitfield_2.dissec
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Orders V 2 Bitfield 1: BitSet PurgeOrdersV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.purge_orders_v_2_bitfield_1 = {}
@@ -40181,7 +40181,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.purge_orders_v_2_bitfield_1.dissec
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Orders V 2 Message: Purge Orders V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.purge_orders_v_2_message = {}
@@ -40342,7 +40342,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.purge_orders_v_2_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order V 2 Bitfield 2: BitSet ModifyOrderV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.modify_order_v_2_bitfield_2 = {}
@@ -40436,7 +40436,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.modify_order_v_2_bitfield_2.dissec
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order V 2 Bitfield 1: BitSet ModifyOrderV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.modify_order_v_2_bitfield_1 = {}
@@ -40530,7 +40530,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.modify_order_v_2_bitfield_1.dissec
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order V 2 Message: Modify Order V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.modify_order_v_2_message = {}
@@ -40655,7 +40655,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.modify_order_v_2_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order V 2 Bitfield 2: BitSet CancelOrderV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_order_v_2_bitfield_2 = {}
@@ -40749,7 +40749,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_order_v_2_bitfield_2.dissec
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order V 2 Bitfield 1: BitSet CancelOrderV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_order_v_2_bitfield_1 = {}
@@ -40843,7 +40843,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_order_v_2_bitfield_1.dissec
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order V 2 Message: Cancel Order V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_order_v_2_message = {}
@@ -40929,7 +40929,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.cancel_order_v_2_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Bitfield 9: BitSet NewOrderV2 byte 9.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_9 = {}
@@ -41023,7 +41023,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_9.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Bitfield 8: BitSet NewOrderV2 byte 8.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_8 = {}
@@ -41117,7 +41117,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_8.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Bitfield 7: BitSet NewOrderV2 byte 7.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_7 = {}
@@ -41211,7 +41211,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_7.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Bitfield 6: BitSet NewOrderV2 byte 6.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_6 = {}
@@ -41305,7 +41305,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_6.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Bitfield 5: BitSet NewOrderV2 byte 5.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_5 = {}
@@ -41399,7 +41399,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_5.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Bitfield 4: BitSet NewOrderV2 byte 4.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_4 = {}
@@ -41493,7 +41493,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_4.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Bitfield 3: BitSet NewOrderV2 byte 3.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_3 = {}
@@ -41587,7 +41587,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_3.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Bitfield 2: BitSet NewOrderV2 byte 2.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_2 = {}
@@ -41681,7 +41681,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_2.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Bitfield 1: BitSet NewOrderV2 byte 1.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_1 = {}
@@ -41775,7 +41775,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_bitfield_1.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order V 2 Message: New Order V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_message = {}
@@ -42223,7 +42223,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.new_order_v_2_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: Replay Complete Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.replay_complete_message = {}
@@ -42242,7 +42242,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.replay_complete_message.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Message: Server Heartbeat Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.server_heartbeat_message = {}
@@ -42261,7 +42261,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.server_heartbeat_message.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Units: Repeating group stated NumberOfUnits times.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.units = {}
@@ -42313,7 +42313,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.units.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Logout Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.logout_message = {}
@@ -42379,7 +42379,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.logout_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Bitfields: Repeating group stated NumberOfReturnBitfields times.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.return_bitfields = {}
@@ -42427,7 +42427,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.return_bitfields.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Bitfields Param Group
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.return_bitfields_param_group = {}
@@ -42488,7 +42488,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.return_bitfields_param_group.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Sequences Param Group
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.unit_sequences_param_group = {}
@@ -42549,7 +42549,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.unit_sequences_param_group.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ParamGroupPayload: Raw parameter group bytes, read as the group its ParamGroupType names
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.paramgrouppayload = {}
@@ -42568,7 +42568,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.paramgrouppayload.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Param Group: Repeating group stated NumberOfParamGroups times.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.param_group = {}
@@ -42634,7 +42634,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.param_group.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response V 2 Message: Login Response V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.login_response_v_2_message = {}
@@ -42711,7 +42711,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.login_response_v_2_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Message: Client Heartbeat Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.client_heartbeat_message = {}
@@ -42730,7 +42730,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.client_heartbeat_message.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message: Logout Request Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.logout_request_message = {}
@@ -42749,7 +42749,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.logout_request_message.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request V 2 Message: Login Request V2 Message.
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.login_request_v_2_message = {}
@@ -42815,7 +42815,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.login_request_v_2_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Branch
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.message = {}
@@ -42934,7 +42934,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.message.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: 10-byte BOE v2 message header. Every message starts with StartOfMessage = 0xBA
 -- 0xBA.
 
@@ -42993,7 +42993,7 @@ cboe_cxeequities_binaryorderentry_boe_v2_0_83.message_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Binary Order Entry Tcp Packet
 
 cboe_cxeequities_binaryorderentry_boe_v2_0_83.packet = {}

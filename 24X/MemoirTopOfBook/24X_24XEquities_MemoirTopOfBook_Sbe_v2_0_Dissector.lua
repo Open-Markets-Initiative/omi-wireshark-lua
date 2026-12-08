@@ -198,7 +198,7 @@ end
 -- 24X 24XEquities MemoirTopOfBook Sbe 2.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Sequence Number
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.as_of_sequence_number = {}
@@ -226,7 +226,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.as_of_sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_id = {}
@@ -254,7 +254,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Price
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_price = {}
@@ -288,7 +288,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Quantity
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_quantity = {}
@@ -316,7 +316,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_type = {}
@@ -373,7 +373,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_price = {}
@@ -407,7 +407,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: BidPrice
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_price_short = {}
@@ -441,7 +441,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_price_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_size = {}
@@ -469,7 +469,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: BidSize
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_size_short = {}
@@ -497,7 +497,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_size_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Message Type
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.block_length = {}
@@ -525,7 +525,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.block_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Auction Price
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_auction_price = {}
@@ -559,7 +559,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_auction_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Auction Quantity
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_auction_quantity = {}
@@ -587,7 +587,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_auction_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 1
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_sale_condition_1 = {}
@@ -629,7 +629,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_sale_condition_1.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 2
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_sale_condition_2 = {}
@@ -680,7 +680,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_sale_condition_2.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 3
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_sale_condition_3 = {}
@@ -725,7 +725,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_sale_condition_3.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 4
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_sale_condition_4 = {}
@@ -776,7 +776,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_sale_condition_4.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.halt_reason = {}
@@ -825,7 +825,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.halt_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.header_length = {}
@@ -853,7 +853,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.header_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Test Symbol
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.is_test_symbol = {}
@@ -886,7 +886,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.is_test_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.message_count = {}
@@ -914,7 +914,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.message_length = {}
@@ -942,7 +942,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Memx Udp Message Type
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.message_type = {}
@@ -976,7 +976,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_price = {}
@@ -1010,7 +1010,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Short: OfferPrice
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_price_short = {}
@@ -1044,7 +1044,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_price_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_size = {}
@@ -1072,7 +1072,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Short: OfferSize
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_size_short = {}
@@ -1100,7 +1100,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_size_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Auction Price
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.original_auction_price = {}
@@ -1134,7 +1134,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.original_auction_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Auction Quantity
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.original_auction_quantity = {}
@@ -1162,7 +1162,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.original_auction_quantity.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 1
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.original_sale_condition_1 = {}
@@ -1204,7 +1204,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.original_sale_condition_1.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 2
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.original_sale_condition_2 = {}
@@ -1255,7 +1255,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.original_sale_condition_2.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 3
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.original_sale_condition_3 = {}
@@ -1300,7 +1300,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.original_sale_condition_3.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 4
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.original_sale_condition_4 = {}
@@ -1351,7 +1351,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.original_sale_condition_4.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.round_lot = {}
@@ -1379,7 +1379,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.round_lot.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 1
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.sale_condition_1 = {}
@@ -1421,7 +1421,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.sale_condition_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 2
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.sale_condition_2 = {}
@@ -1472,7 +1472,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.sale_condition_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 3
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.sale_condition_3 = {}
@@ -1517,7 +1517,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.sale_condition_3.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 4
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.sale_condition_4 = {}
@@ -1568,7 +1568,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.sale_condition_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.schema_id = {}
@@ -1600,7 +1600,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.schema_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.security_id = {}
@@ -1628,7 +1628,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.security_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.security_trading_status = {}
@@ -1679,7 +1679,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.security_trading_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Reason
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.security_trading_status_reason = {}
@@ -1727,7 +1727,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.security_trading_status_reason.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.sequence_number = {}
@@ -1755,7 +1755,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: session identifier
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.session_id = {}
@@ -1783,7 +1783,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.session_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.short_sale_restriction = {}
@@ -1816,7 +1816,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.short_sale_restriction.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.symbol = {}
@@ -1857,7 +1857,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.symbol_sfx = {}
@@ -1898,7 +1898,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.symbol_sfx.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.template_id = {}
@@ -1943,7 +1943,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.template_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.timestamp = {}
@@ -1971,7 +1971,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.timestamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.trade_id = {}
@@ -1999,7 +1999,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.trade_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.trading_session = {}
@@ -2053,7 +2053,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.trading_session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.version = {}
@@ -2090,7 +2090,7 @@ end
 -- Dissect 24X 24XEquities MemoirTopOfBook Sbe 2.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Auction Trade Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_auction_trade_message = {}
@@ -2192,7 +2192,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.corrected_auction_trade_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Auction Trade Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.broken_auction_trade_message = {}
@@ -2254,7 +2254,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.broken_auction_trade_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_trade_message = {}
@@ -2336,7 +2336,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.auction_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clear Book Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.clear_book_message = {}
@@ -2382,7 +2382,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.clear_book_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Flags: OfferFlagsType bit set
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_flags = {}
@@ -2430,7 +2430,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.offer_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Short Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.best_offer_short_message = {}
@@ -2488,7 +2488,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.best_offer_short_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Flags: BidFlagsType bit set
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_flags = {}
@@ -2536,7 +2536,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.bid_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Short Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.best_bid_short_message = {}
@@ -2594,7 +2594,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.best_bid_short_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.best_offer_message = {}
@@ -2652,7 +2652,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.best_offer_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.best_bid_message = {}
@@ -2710,7 +2710,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.best_bid_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Offer Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.best_bid_offer_message = {}
@@ -2780,7 +2780,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.best_bid_offer_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.trading_session_status_message = {}
@@ -2826,7 +2826,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.trading_session_status_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.snapshot_complete_message = {}
@@ -2872,7 +2872,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.snapshot_complete_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.security_trading_status_message = {}
@@ -2930,7 +2930,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.security_trading_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Restriction Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.reg_sho_restriction_message = {}
@@ -2980,7 +2980,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.reg_sho_restriction_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.instrument_directory_message = {}
@@ -3042,7 +3042,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.instrument_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.payload = {}
@@ -3075,7 +3075,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.sbe_header = {}
@@ -3129,7 +3129,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.sbe_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.sbe_message = {}
@@ -3189,7 +3189,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.sbe_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Memx Udp Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.message = {}
@@ -3258,7 +3258,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Memx Udp Sequenced Message
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.sequenced_message = {}
@@ -3322,7 +3322,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.sequenced_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: Memx Udp session shutdown: no further sequenced message will be sent for this
 -- session id
 
@@ -3342,7 +3342,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.session_shutdown.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Memx Udp heartbeat: the session is alive and no sequenced message follows the header
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.heartbeat = {}
@@ -3361,7 +3361,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.sequenced_messages = {}
@@ -3383,7 +3383,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.sequenced_messages.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Memx Udp Common Header
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.common_header = {}
@@ -3437,7 +3437,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.common_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Memx Udp Packet
 
 n24x_24xequities_memoirtopofbook_sbe_v2_0.packet = {}

@@ -676,7 +676,7 @@ end
 -- NseKenya NairobiDerivatives MarketData Mits 2.14 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Not used for request.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.action = {}
@@ -711,7 +711,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.action.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- All Or Nothing Allowed: Indicates if all or nothing order type can be used on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.all_or_nothing_allowed = {}
@@ -739,7 +739,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.all_or_nothing_allowed.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcement Characters: Announcement as sent by the exchange.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_characters = {}
@@ -785,7 +785,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_characters.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcement Length Byte: Count of characters in Announcement
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_length_byte = {}
@@ -813,7 +813,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_length_byte.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcement Sequence: Sequence number of the exchange announcement record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_sequence = {}
@@ -841,7 +841,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_sequence.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Another Set To Come: Indicates if there is another set of data to come.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.another_set_to_come = {}
@@ -869,7 +869,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.another_set_to_come.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- At Best Orders Allowed: Indicates if at best order type can be used on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_best_orders_allowed = {}
@@ -897,7 +897,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_best_orders_allowed.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- At Close Orders Allowed: Indicates if at close orders can be used on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_close_orders_allowed = {}
@@ -925,7 +925,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.at_close_orders_allowed.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction: Indicates if this contract is in auction.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.auction = {}
@@ -963,7 +963,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.auction.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Balance: Indicates the current number of shares in issue.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.balance = {}
@@ -991,7 +991,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.balance.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Big Depth: Indicates the maximum depth available to view on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.big_depth = {}
@@ -1019,7 +1019,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.big_depth.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Formula Decimal Places: Indicates the number of decimal places the bond pricing calculation
 -- should use for rounding.
 
@@ -1048,7 +1048,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.bond_formula_decimal_places.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Id: Active Order ID.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_id = {}
@@ -1076,7 +1076,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Type: Order Type (Table 8.3.3).
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_type = {}
@@ -1123,7 +1123,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_order_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Price: Price of bid.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_price = {}
@@ -1151,7 +1151,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Quantity: Quantity of bid.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_quantity = {}
@@ -1179,7 +1179,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Side Phantom: Indicates if this buy element is a phantom.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_side_phantom = {}
@@ -1207,7 +1207,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_side_phantom.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Who Characters: Member bidding.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_characters = {}
@@ -1253,7 +1253,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_characters.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Who Length Byte: Count of characters in Buy Who
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_length_byte = {}
@@ -1281,7 +1281,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_length_byte.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Indicates if this is a Call or Put option strike.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_or_put = {}
@@ -1314,7 +1314,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_or_put.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put B 1: Call (C) or Put (P) indicator for an option contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_b_1 = {}
@@ -1342,7 +1342,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_b_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put C 1: For option contracts, indicates if this is a Call or Put option contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_c_1 = {}
@@ -1370,7 +1370,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.call_put_c_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Can Trade Onscreen: Indicates if this contract can be traded onscreen.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_onscreen = {}
@@ -1398,7 +1398,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_onscreen.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Can Trade Options Onscreen: Indicates if options can be traded onscreen on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_onscreen = {}
@@ -1426,7 +1426,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_onscreen.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Can Trade Options Report Only: Indicates if options can be traded report only on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_report_only = {}
@@ -1454,7 +1454,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_options_report_only.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Can Trade Report Only: Indicates if this contract can be traded report only.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_report_only = {}
@@ -1482,7 +1482,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.can_trade_report_only.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Challenge: The session challenge message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.challenge = {}
@@ -1510,7 +1510,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.challenge.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change: Change In Percentage From Previous day Closing Price.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.change = {}
@@ -1538,7 +1538,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.change.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Classification Characters: This field defines the instrument classification to which the bonds
 -- belongs to.
 
@@ -1585,7 +1585,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification_characters.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Classification Length Byte: Count of characters in Classification
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification_length_byte = {}
@@ -1613,7 +1613,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification_length_byte.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Code Characters: This is the code used for the clearing member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_characters = {}
@@ -1659,7 +1659,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_character
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Code Length Byte: Count of characters in Clearing Member Code
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_length_byte = {}
@@ -1687,7 +1687,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code_length_by
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Description Characters: This is the Description of the clearing member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_characters = {}
@@ -1733,7 +1733,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_ch
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Description Length Byte: Count of characters in Clearing Member Description
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_length_byte = {}
@@ -1761,7 +1761,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description_le
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Sequence: Clearing member sequence of this members clearing member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_sequence = {}
@@ -1789,7 +1789,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_sequence.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Type: Message number of a message sent by the user
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_type = {}
@@ -1832,7 +1832,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Last traded price at the end of day when the market closes.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_price = {}
@@ -1860,7 +1860,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Date Sequence: Contract Date Sequence Number.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_date_sequence = {}
@@ -1888,7 +1888,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_date_sequence.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Status: Please see table below for descriptions.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_status = {}
@@ -1927,7 +1927,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Code Characters: Indicates the exchanges country code.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_characters = {}
@@ -1973,7 +1973,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_characters.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Code Length Byte: Count of characters in Country Code
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_length_byte = {}
@@ -2001,7 +2001,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code_length_byte.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: Coupon rate paid for this bond.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_rate = {}
@@ -2029,7 +2029,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_rate.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Sequence: Indicates the sequence number for this record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_sequence = {}
@@ -2057,7 +2057,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_sequence.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Value: Indicates the current value of the shares in issue based on yesterday's closing
 -- price.
 
@@ -2086,7 +2086,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.current_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Type: File identifier requested.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_type = {}
@@ -2136,7 +2136,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Sequence: Date Sequence of contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.date_sequence = {}
@@ -2164,7 +2164,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.date_sequence.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.day = {}
@@ -2192,7 +2192,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.day.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Volume: Total trades that have occurred.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.day_volume = {}
@@ -2220,7 +2220,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.day_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Days Closing Price: Closing Mark-to-market price.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_price = {}
@@ -2248,7 +2248,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Days Closing Rate: Closing Mark-to-market rate (this would apply to rate traded products such as
 -- Spot Bonds, Bond Futures).
 
@@ -2277,7 +2277,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_closing_rate.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Days Volume D 8: Total volume traded on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_d_8 = {}
@@ -2305,7 +2305,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_d_8.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Days Volume I 8: Total volume traded on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_i_8 = {}
@@ -2333,7 +2333,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.days_volume_i_8.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Volume: Last volume traded on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.deal_volume = {}
@@ -2361,7 +2361,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.deal_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Fee Sequence: Fee Sequence Number which defines the fee structure for deliveries on this
 -- instrument.
 
@@ -2390,7 +2390,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.delivery_fee_sequence.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deltas: Indicates if this is a delta option strike.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas = {}
@@ -2418,7 +2418,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deltas Allowed: Indicates if delta options are traded on this contract or not.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas_allowed = {}
@@ -2446,7 +2446,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.deltas_allowed.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description P 50 Characters: Name or Description of this member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_characters = {}
@@ -2492,7 +2492,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_characters.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description P 50 Length Byte: Count of characters in Description P 50
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_length_byte = {}
@@ -2520,7 +2520,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50_length_byte.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description P 62 Characters: A Description of the instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_characters = {}
@@ -2566,7 +2566,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_characters.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description P 62 Length Byte: Count of characters in Description P 62
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_length_byte = {}
@@ -2594,7 +2594,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62_length_byte.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Name Characters: This field allows the exchange to indicate how an instrument should be
 -- presented.
 
@@ -2641,7 +2641,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name_characters.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Name Length Byte: Count of characters in Display Name
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name_length_byte = {}
@@ -2669,7 +2669,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name_length_byte.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Sequence: Display sequence number of this record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_sequence = {}
@@ -2697,7 +2697,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_sequence.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encrypted Password: Length of the encrypted password in the first 4 bytes, then the password
 -- encrypted with the session public key.
 
@@ -2726,7 +2726,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.encrypted_password.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Number: This is the error number of the associated error message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.error_number = {}
@@ -2845,7 +2845,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.error_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Failure Notice Identifier: Identifier to identify if a market shard has failed or recovered.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.failure_notice_identifier = {}
@@ -2878,7 +2878,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.failure_notice_identifier.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trade Reference Characters: Indicates the reference number of the first trade on this
 -- instrument.
 
@@ -2925,7 +2925,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference_characte
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trade Reference Length Byte: Count of characters in First Trade Reference
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference_length_byte = {}
@@ -2953,7 +2953,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference_length_b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- From Sequence: From this sequence number.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.from_sequence = {}
@@ -2981,7 +2981,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.from_sequence.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Anonymous: Indicates if the futures on this contract are anonymously traded.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_anonymous = {}
@@ -3009,7 +3009,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_anonymous.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Fee Sequence: Fee Sequence Number which defines the fee structure for future deals on this
 -- instrument.
 
@@ -3038,7 +3038,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_fee_sequence.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Good Till Cancelled Allowed: Indicates whether Good Till Cancelled (GTC) order instructions are
 -- allowed.
 
@@ -3067,7 +3067,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.good_till_cancelled_allowed.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Description Characters: Indicates the group make up for this instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_characters = {}
@@ -3113,7 +3113,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_characters.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Description Length Byte: Count of characters in Group Description
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_length_byte = {}
@@ -3141,7 +3141,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description_length_byte.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Margin: Indicates the group margin applicable for this instrument when part of a group.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_margin = {}
@@ -3169,7 +3169,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_margin.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High: High price for security.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.high = {}
@@ -3197,7 +3197,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.high.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The high for the day on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.high_price = {}
@@ -3225,7 +3225,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.high_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hold Over Orders Allowed: Indicates if hold over orders can be used on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.hold_over_orders_allowed = {}
@@ -3253,7 +3253,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.hold_over_orders_allowed.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Holiday Sequence: Holiday sequence number.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_sequence = {}
@@ -3281,7 +3281,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_sequence.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hours
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.hours = {}
@@ -3309,7 +3309,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.hours.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ice Berg Orders Allowed: Indicates if ice berg orders can be used on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.ice_berg_orders_allowed = {}
@@ -3337,7 +3337,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.ice_berg_orders_allowed.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id Market: Identifier of the market.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.id_market = {}
@@ -3365,7 +3365,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.id_market.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Identifier Prefix B 4: Identifies the type of the contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_b_4 = {}
@@ -3393,7 +3393,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_b_4.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Identifier Prefix C 1: Indicates the identifier prefix to use on contract definitions.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_c_1 = {}
@@ -3421,7 +3421,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_c_1.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Identifier Prefix I 4: Defines the asset class of the contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_i_4 = {}
@@ -3449,7 +3449,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.identifier_prefix_i_4.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Data Sequence: Indicates the sequence number for this record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data_sequence = {}
@@ -3477,7 +3477,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data_sequence.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Instrument Sequence: Indicates the sequence number for this record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_instrument_sequence = {}
@@ -3505,7 +3505,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_instrument_sequence.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Price: Indicates the current price of the index.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_price = {}
@@ -3533,7 +3533,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Sequence Number Characters: Indicates the sequence number of the index.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_characters = {}
@@ -3579,7 +3579,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_characte
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Sequence Number Length Byte: Count of characters in Index Sequence Number
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_length_byte = {}
@@ -3607,7 +3607,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number_length_b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value: Indicates the value of the index at the indicated date.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_value = {}
@@ -3635,7 +3635,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Code Characters: Indicates the short code for this index.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_characters = {}
@@ -3681,7 +3681,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_characters.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Code Length Byte: Count of characters in Indices Code
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_length_byte = {}
@@ -3709,7 +3709,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code_length_byte.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Description Characters: Provides a description for the index.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_characters = {}
@@ -3755,7 +3755,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_characters
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Description Length Byte: Count of characters in Indices Description
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_length_byte = {}
@@ -3783,7 +3783,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description_length_byt
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Sequence: Indicates the index sequence number for this record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_sequence = {}
@@ -3811,7 +3811,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_sequence.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Information Or Error Indicator: 0 - information message, 1 - error message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.information_or_error_indicator = {}
@@ -3844,7 +3844,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.information_or_error_indicator
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Margin: Indicates the initial margin requirement for this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.initial_margin = {}
@@ -3872,7 +3872,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.initial_margin.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Group Sequence: Group Sequence Number to which this instrument belongs to.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_group_sequence = {}
@@ -3900,7 +3900,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_group_sequence.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name B 5: The short name of the instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_b_5 = {}
@@ -3928,7 +3928,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_b_5.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name P 5 Characters: Defines the instrument which represents this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_characters = {}
@@ -3974,7 +3974,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_characters
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name P 5 Length Byte: Count of characters in Instrument Name P 5
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_length_byte = {}
@@ -4002,7 +4002,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5_length_byt
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Sequence: Instrument sequence number.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_sequence = {}
@@ -4030,7 +4030,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_sequence.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Code Characters: Indicates the instrument type code.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_characters = {}
@@ -4076,7 +4076,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_character
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Code Length Byte: Count of characters in Instrument Type Code
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_length_byte = {}
@@ -4104,7 +4104,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code_length_by
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Name Characters: A description of the instrument type.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_characters = {}
@@ -4150,7 +4150,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_character
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Name Length Byte: Count of characters in Instrument Type Name
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_length_byte = {}
@@ -4178,7 +4178,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name_length_by
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Number C 1: Instrument type number which defines the class of instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_c_1 = {}
@@ -4206,7 +4206,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_c_1.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Number I 4: A unique number for this instrument type.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_i_4 = {}
@@ -4234,7 +4234,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_number_i_4.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Sequence: Sequence number for this record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_sequence = {}
@@ -4262,7 +4262,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_sequence.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Delta Option: For option contracts, indicates if this is a Delta Neutral Option strategy.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_delta_option = {}
@@ -4290,7 +4290,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_delta_option.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Early Close: Indicates if this day is when the market will close early.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_early_close = {}
@@ -4318,7 +4318,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_early_close.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Futures Close Out: Indicates if this day is a futures close out day.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_futures_close_out = {}
@@ -4346,7 +4346,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_futures_close_out.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Successful: Indicates if the login was successful or not.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_successful = {}
@@ -4374,7 +4374,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.is_successful.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code Characters: ISIN number of the instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_characters = {}
@@ -4420,7 +4420,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_characters.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code Length Byte: Count of characters in Isin Code
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_length_byte = {}
@@ -4448,7 +4448,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code_length_byte.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Chunk: Indicates if this 99 message contains the last chunk of compressed data.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_chunk = {}
@@ -4476,7 +4476,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_chunk.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Dealt Price: Last traded price for this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_price = {}
@@ -4504,7 +4504,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Order Buy Sell: Last action on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_buy_sell = {}
@@ -4532,7 +4532,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_buy_sell.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Order Price: Last price bid on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_price = {}
@@ -4560,7 +4560,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Order Qty: Last quantity bid on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_qty = {}
@@ -4588,7 +4588,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_order_qty.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Piece Of Chunk: Not used for request.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_piece_of_chunk = {}
@@ -4616,7 +4616,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_piece_of_chunk.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Quantity: Last traded quantity.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_traded_quantity = {}
@@ -4644,7 +4644,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_traded_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length Check: XOR of bytes 2 and 3
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.length_check = {}
@@ -4672,7 +4672,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.length_check.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Linked To Floating Rate: Indicates if this bond is linked to a floating rate.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.linked_to_floating_rate = {}
@@ -4705,7 +4705,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.linked_to_floating_rate.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Indicates if a full lot size is applicable to this contract, otherwise 1.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.lot_size = {}
@@ -4733,7 +4733,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.lot_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low: Low price for a security.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.low = {}
@@ -4761,7 +4761,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.low.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The low for the day on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.low_price = {}
@@ -4789,7 +4789,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.low_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Capitalisation: Indicates the total market cap for this index.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalisation = {}
@@ -4817,7 +4817,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalisation.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Capitalization: Indicates the market capitalization of the index at the indicated date.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalization = {}
@@ -4845,7 +4845,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_capitalization.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Number C 1: Market Number on which this instrument trades.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_c_1 = {}
@@ -4873,7 +4873,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_c_1.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Number I 4: Indicates the market number on which an announcement was generated.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_i_4 = {}
@@ -4901,7 +4901,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_number_i_4.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Shard Global Sequence Number: Global sequence number for re-request message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_global_sequence_number = {}
@@ -4929,7 +4929,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_global_sequence_n
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Shard Number C 1: Indicates the market subset on which this instrument is listed.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_c_1 = {}
@@ -4957,7 +4957,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_c_1.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Shard Number I 4: Indicates the market shard number on which you would like to re-request
 -- data from.
 
@@ -4986,7 +4986,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_shard_number_i_4.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Master Member Sequence: Member sequence of the master member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.master_member_sequence = {}
@@ -5014,7 +5014,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.master_member_sequence.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Change: Percentage of the maximum change from the last traded price allowed.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_change = {}
@@ -5042,7 +5042,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_change.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Days Move: Value of the maximum change from the opening price allowed.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_days_move = {}
@@ -5070,7 +5070,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_days_move.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Gap: Maximum gap between the current value and upper and lower bound as a percentage.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_gap = {}
@@ -5098,7 +5098,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.max_gap.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Code P 5 Characters: Member code for this member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_characters = {}
@@ -5144,7 +5144,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_characters.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Code P 5 Length Byte: Count of characters in Member Code P 5
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_length_byte = {}
@@ -5172,7 +5172,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5_length_byte.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Code P 6 Characters: Member code of affiliated member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_characters = {}
@@ -5218,7 +5218,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_characters.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Code P 6 Length Byte: Count of characters in Member Code P 6
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_length_byte = {}
@@ -5246,7 +5246,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6_length_byte.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Sequence: Member sequence of this record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_sequence = {}
@@ -5274,7 +5274,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_sequence.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category Type: Indicates the filter for this news message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_type = {}
@@ -5308,7 +5308,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category Value Characters: Indicates the value which is associated with the category
 -- type.
 
@@ -5355,7 +5355,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value_charact
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category Value Length Byte: Count of characters in Message Category Value
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value_length_byte = {}
@@ -5383,7 +5383,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value_length_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Message length, not including the 4 byte transport header
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_length = {}
@@ -5411,7 +5411,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message P 250 Characters: A Description of the error.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_characters = {}
@@ -5457,7 +5457,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_characters.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message P 250 Length Byte: Count of characters in Message P 250
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_length_byte = {}
@@ -5485,7 +5485,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250_length_byte.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message P 255 Characters: Indicates the text for this segment of the news message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_characters = {}
@@ -5531,7 +5531,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_characters.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message P 255 Length Byte: Count of characters in Message P 255
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_length_byte = {}
@@ -5559,7 +5559,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255_length_byte.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Price: Mid price for this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.mid_price = {}
@@ -5587,7 +5587,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.mid_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum All Or Nothing Quantity: Indicates the minimum quantity allowed for all or nothing
 -- orders.
 
@@ -5616,7 +5616,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_all_or_nothing_quantit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Iceberg Quantity: Indicates the minimum quantity for iceberg orders.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_iceberg_quantity = {}
@@ -5644,7 +5644,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_iceberg_quantity.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Initiation Fee: Fee applied for the first trade on this instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_initiation_fee = {}
@@ -5672,7 +5672,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_initiation_fee.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Valid Bid Volume Off Screen: Indicates the minimum unmatched trade quantity which can be
 -- submitted off screen.
 
@@ -5701,7 +5701,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_s
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Valid Bid Volume Off Screen Options: Indicates the minimum unmatched trade quantity which
 -- can be submitted off screen for options.
 
@@ -5730,7 +5730,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_off_s
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Valid Bid Volume On Screen: Indicates the minimum order quantity which can be submitted
 -- on screen.
 
@@ -5759,7 +5759,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_sc
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Valid Bid Volume On Screen Options: Indicates the minimum order quantity which can be
 -- submitted on screen for options.
 
@@ -5788,7 +5788,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minimum_valid_bid_volume_on_sc
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minutes
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.minutes = {}
@@ -5816,7 +5816,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.minutes.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.month = {}
@@ -5844,7 +5844,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.month.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password: New password if the user requires to change their password.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.new_password = {}
@@ -5872,7 +5872,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.new_password.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Number: Indicates the number associated to this News message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_number = {}
@@ -5900,7 +5900,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal: Nominal in which this instrument is issued.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal = {}
@@ -5928,7 +5928,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Divisor: For bond instruments, indicates what divisor should be applied when representing
 -- a quantity as nominal.
 
@@ -5957,7 +5957,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.nominal_divisor.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Days In A Year: Indicates the number of days in a year to be used in pricing.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_days_in_a_year = {}
@@ -5985,7 +5985,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_days_in_a_year.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Depth: Number of depth available on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_depth = {}
@@ -6013,7 +6013,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_depth.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Unique Members: The number of member codes that is affiliated with this member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_unique_members = {}
@@ -6041,7 +6041,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.number_of_unique_members.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot: Indicates if there is an odd lot depth available on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.odd_lot = {}
@@ -6069,7 +6069,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.odd_lot.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- On Screen: Indicates if this instrument is tradable or not.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.on_screen = {}
@@ -6097,7 +6097,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.on_screen.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Market capitalization per security.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_interest = {}
@@ -6125,7 +6125,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_interest.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: Trade price when the market opens.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_price = {}
@@ -6153,7 +6153,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.open_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: Indicates the opening price of the index.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_price = {}
@@ -6181,7 +6181,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Anonymous: Indicates if the options on this contract are anonymously traded.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_anonymous = {}
@@ -6209,7 +6209,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_anonymous.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Fee Sequence: Fee Sequence Number which defines the fee structure for option deals on this
 -- instrument.
 
@@ -6238,7 +6238,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_fee_sequence.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Lot Size: Indicates if a full lot size is applicable to option contracts, otherwise 1.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_lot_size = {}
@@ -6266,7 +6266,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_lot_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Premium Format Decimal Places: Indicates the format of the premiums at which option deals
 -- are recorded at.
 
@@ -6295,7 +6295,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_premium_format_decimal_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Allowed: Indicates if options are traded on this contract or not.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_allowed = {}
@@ -6323,7 +6323,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_allowed.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Exercise Cost: Indicates either the percentage or amount which an option will be
 -- considered in the money.
 
@@ -6352,7 +6352,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_cost.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Exercise Is Percentage: Indicates of this instrument uses a percentage based option
 -- exercise points system or not.
 
@@ -6381,7 +6381,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.options_exercise_is_percentage
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Physical Settlement: Indicates if this instrument is physically settled, or not.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.physical_settlement = {}
@@ -6409,7 +6409,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.physical_settlement.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Balance: Indicates the previous days shares in issue.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_balance = {}
@@ -6437,7 +6437,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_balance.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Close Price: The previous business days closing price for the security.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_close_price = {}
@@ -6465,7 +6465,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_close_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Closing Price: Previous day closing price.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_closing_price = {}
@@ -6493,7 +6493,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_closing_price.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Value: Indicates the previous value of the shares in issue.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_value = {}
@@ -6521,7 +6521,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_value.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of on the traded order.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price = {}
@@ -6549,7 +6549,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Format Decimal Places: Indicates the format of the price at which deals are recorded at.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_format_decimal_places = {}
@@ -6577,7 +6577,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_format_decimal_places.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Interval: Indicates in what intervals prices can be quoted.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_interval = {}
@@ -6605,7 +6605,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_interval.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Multiplier: Indicates the unit size for bonds when calculating the consideration.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_multiplier = {}
@@ -6633,7 +6633,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_multiplier.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Rate: 'P' for Price or 'R' for Rate.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_rate = {}
@@ -6666,7 +6666,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_rate.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Proprietary Trading Allowed: Indicates if the instrument allows orders to be placed directly on
 -- the brokers code.
 
@@ -6695,7 +6695,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.proprietary_trading_allowed.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity D 8: The quantity on the traded order.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_d_8 = {}
@@ -6723,7 +6723,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_d_8.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity I 2: Number of contracts to unsubscribe from.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_2 = {}
@@ -6751,7 +6751,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_2.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity I 8: Quantity of instrument at time.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_8 = {}
@@ -6779,7 +6779,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_i_8.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size: Indicates the interval in which quantities are allowed to be submitted.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_tick_size = {}
@@ -6807,7 +6807,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quantity_tick_size.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Format Decimal Places: Indicates the format of the prices quoted on screen for live
 -- trading.
 
@@ -6836,7 +6836,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.quote_format_decimal_places.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Re Request: Indicates if this is a re-request for data.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request = {}
@@ -6864,7 +6864,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Redemption Value: Indicates the percentage of the bond which is redeemed on this date.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.redemption_value = {}
@@ -6892,7 +6892,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.redemption_value.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Inflation Rate: Used to specify a reference inflation rate.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_inflation_rate = {}
@@ -6920,7 +6920,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_inflation_rate.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Message Type Characters: Indicates the message type of the incoming message this reject
 -- is in response to.
 
@@ -6967,7 +6967,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type_charact
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Message Type Length Byte: Count of characters in Reference Message Type
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type_length_byte = {}
@@ -6995,7 +6995,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type_length_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Sequence Number: Indicates the sequence number of the failed message to which this
 -- reject is in response to.
 
@@ -7024,7 +7024,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_sequence_number.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reminder Only: Indicates if this item is only a reminder.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reminder_only = {}
@@ -7052,7 +7052,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reminder_only.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for internal use.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.reserved_1 = {}
@@ -7080,7 +7080,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Allowed: Indicates if RFQs can be processed on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.rfq_allowed = {}
@@ -7108,7 +7108,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.rfq_allowed.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpve: Range Price Volatility Effect for this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.rpve = {}
@@ -7136,7 +7136,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.rpve.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Date Sequence: Secondary dates sequence number for spread instruments.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_date_sequence = {}
@@ -7164,7 +7164,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_date_sequence.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Instrument Sequence: Secondary instrument sequence number for split / switch instruments.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_instrument_sequence = {}
@@ -7192,7 +7192,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_instrument_sequence.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Unused 4: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_4 = {}
@@ -7220,7 +7220,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_4.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Unused 8: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_8 = {}
@@ -7248,7 +7248,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.second_unused_8.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Contract Date Sequence: Secondary Date Sequence of contract if contract is spread or
 -- split.
 
@@ -7277,7 +7277,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_contract_date_sequen
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Instrument Name B 5: The Short Name of the second instrument traded for split
 -- contracts.
 
@@ -7306,7 +7306,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_b_5.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Instrument Name P 5 Characters: For strategy type products such as Product spreads,
 -- represents the instrument name of the second leg of the contract.
 
@@ -7353,7 +7353,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Instrument Name P 5 Length Byte: Count of characters in Secondary Instrument Name P 5
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte = {}
@@ -7381,7 +7381,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.seconds = {}
@@ -7409,7 +7409,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.seconds.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector Characters: Describes a market sector for a security.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_characters = {}
@@ -7455,7 +7455,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_characters.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector Length Byte: Count of characters in Sector
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_length_byte = {}
@@ -7483,7 +7483,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector_length_byte.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type Characters: Categorizes securities into their various types.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_characters = {}
@@ -7529,7 +7529,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_characters.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type Length Byte: Count of characters in Security Type
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_length_byte = {}
@@ -7557,7 +7557,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type_length_byte.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment Number: Indicates the number of this segment.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.segment_number = {}
@@ -7585,7 +7585,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.segment_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Id: Active Order ID.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_id = {}
@@ -7613,7 +7613,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Type: Order Type (Table 8.3.3).
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_type = {}
@@ -7660,7 +7660,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_order_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Price: Price of ask.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_price = {}
@@ -7688,7 +7688,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Quantity: Quantity of ask.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_quantity = {}
@@ -7716,7 +7716,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Side Phantom: Indicates if this sell element is a phantom.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_side_phantom = {}
@@ -7744,7 +7744,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_side_phantom.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Who Characters: Member asking.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_characters = {}
@@ -7790,7 +7790,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_characters.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Who Length Byte: Count of characters in Sell Who
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_length_byte = {}
@@ -7818,7 +7818,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_length_byte.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sequence_number = {}
@@ -7846,7 +7846,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Type: Message number of a message sent by the exchange
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_type = {}
@@ -7891,7 +7891,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Days: Indicates the settlement days applied for the settlement cycle on this
 -- instrument.
 
@@ -7920,7 +7920,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_days.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Margin: The settlement margin used for agricultural derivative instruments.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_margin = {}
@@ -7948,7 +7948,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.settlement_margin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Share Holding Percentage Limit: The allowed share holding percentage any one account can hold.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.share_holding_percentage_limit = {}
@@ -7976,7 +7976,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.share_holding_percentage_limit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares In Issue: Indicate the shares in issue.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue = {}
@@ -8004,7 +8004,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares In Issue Sequence: Indicates the sequence number for this record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_sequence = {}
@@ -8032,7 +8032,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_sequence.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sor Account Characters: SOR Account Number for the Member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_characters = {}
@@ -8078,7 +8078,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_characters.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sor Account Length Byte: Count of characters in Sor Account
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_length_byte = {}
@@ -8106,7 +8106,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account_length_byte.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Specific Record: Allows the download of a specific record sequence number and onwards.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.specific_record = {}
@@ -8134,7 +8134,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.specific_record.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Price: Spot price for this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.spot_price = {}
@@ -8162,7 +8162,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.spot_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Margin: Indicates the spread margin applicable for this expiry in a group.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.spread_margin = {}
@@ -8190,7 +8190,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.spread_margin.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spreads Allowed: Indicates if spreads are traded on this contract or not.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.spreads_allowed = {}
@@ -8218,7 +8218,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.spreads_allowed.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stack Sequence Number: Sequence number of this message for a particular contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.stack_sequence_number = {}
@@ -8246,7 +8246,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.stack_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Byte: 255 or FF
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.start_byte = {}
@@ -8274,7 +8274,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.start_byte.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Orders Allowed: Indicates if stop orders can be used on this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.stop_orders_allowed = {}
@@ -8302,7 +8302,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.stop_orders_allowed.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike: For option contracts, indicates the strike price.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike = {}
@@ -8330,7 +8330,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Interval: Interval in which new strikes can be loaded.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval = {}
@@ -8358,7 +8358,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Interval Off Screen: Interval in which new strikes can be loaded when trading report only.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval_off_screen = {}
@@ -8386,7 +8386,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_interval_off_screen.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Sequence: Strike Sequence of contract if contract is an option.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence = {}
@@ -8414,7 +8414,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Sequence Number: The strike sequence number of this record.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence_number = {}
@@ -8442,7 +8442,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscribe: Indicates if the user would like to subscribe or unsubscribe from the service.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribe = {}
@@ -8470,7 +8470,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribe.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text P 250 Characters: The text of the rejection message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_characters = {}
@@ -8516,7 +8516,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_characters.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text P 250 Length Byte: Count of characters in Text P 250
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_length_byte = {}
@@ -8544,7 +8544,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250_length_byte.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text P 50 Characters: Indicates further detail on logon failures and success.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_characters = {}
@@ -8590,7 +8590,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_characters.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text P 50 Length Byte: Count of characters in Text P 50
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_length_byte = {}
@@ -8618,7 +8618,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50_length_byte.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Unused 4: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.third_unused_4 = {}
@@ -8646,7 +8646,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.third_unused_4.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- To Sequence: To this sequence number.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.to_sequence = {}
@@ -8674,7 +8674,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.to_sequence.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Segments: Indicates the number of segments that make up the full news message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.total_number_of_segments = {}
@@ -8702,7 +8702,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.total_number_of_segments.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Specifies the type of trade that took place.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_type = {}
@@ -8735,7 +8735,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Anonymous: Indicates if the contract is anonymous or not.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_anonymous = {}
@@ -8763,7 +8763,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_anonymous.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Name Characters: Indicates the name of the trading session.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_characters = {}
@@ -8809,7 +8809,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_character
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Name Length Byte: Count of characters in Trading Session Name
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_length_byte = {}
@@ -8837,7 +8837,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name_length_by
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sequence: Sequence number of the trading session linked to this instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_sequence = {}
@@ -8865,7 +8865,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_sequence.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uncompressed Length: Length of the decompressed data, ahead of the gzip stream (5.6)
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.uncompressed_length = {}
@@ -8893,7 +8893,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.uncompressed_length.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Instrument sequence of underlying instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.underlying = {}
@@ -8921,7 +8921,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.underlying.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unique Member Number: Unique member number of affiliated member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unique_member_number = {}
@@ -8949,7 +8949,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unique_member_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused 1: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1 = {}
@@ -8977,7 +8977,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused 12: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_12 = {}
@@ -9005,7 +9005,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_12.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused 17: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_17 = {}
@@ -9033,7 +9033,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_17.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused 21: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_21 = {}
@@ -9061,7 +9061,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_21.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused 4: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_4 = {}
@@ -9089,7 +9089,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused 5: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_5 = {}
@@ -9117,7 +9117,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_5.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused 8: Unused
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_8 = {}
@@ -9145,7 +9145,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unused_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Name Characters: User name as assigned by the exchange
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_characters = {}
@@ -9186,7 +9186,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_characters.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Name Length Byte: Count of characters in User Name
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_length_byte = {}
@@ -9214,7 +9214,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name_length_byte.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Number: Any user integer, kept by the system and returned unchanged
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_number = {}
@@ -9242,7 +9242,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Validated At Csd: Indicates if a balance for trading is validated at the CSD for this instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.validated_at_csd = {}
@@ -9270,7 +9270,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.validated_at_csd.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vat: Indicates if VAT is applicable on this instrument or not.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vat = {}
@@ -9298,7 +9298,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vat.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vetting Agent Contact Characters: Contact information for the vetting agent.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_characters = {}
@@ -9344,7 +9344,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_characte
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vetting Agent Contact Length Byte: Count of characters in Vetting Agent Contact
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_length_byte = {}
@@ -9372,7 +9372,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact_length_b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vetting Agent Name Characters: The name of any vetting agent for this instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_characters = {}
@@ -9418,7 +9418,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_characters.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vetting Agent Name Length Byte: Count of characters in Vetting Agent Name
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_length_byte = {}
@@ -9446,7 +9446,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name_length_byte
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Future or Option Volatility for this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility = {}
@@ -9474,7 +9474,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility Rounding Places: Indicates the number of decimal places volatilities are rounded to
 -- for options.
 
@@ -9503,7 +9503,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.volatility_rounding_places.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vsr: Volatility Scanning Range for this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vsr = {}
@@ -9531,7 +9531,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vsr.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Total price divided by total volume.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vwap = {}
@@ -9559,7 +9559,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vwap.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.year = {}
@@ -9592,7 +9592,7 @@ end
 -- Dissect NseKenya NairobiDerivatives MarketData Mits 2.14
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text P 250: The text of the rejection message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250 = {}
@@ -9638,7 +9638,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_250.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Message Type: Indicates the message type of the incoming message this reject is in
 -- response to.
 
@@ -9685,7 +9685,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.reference_message_type.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Message Reject Message: Returned in response to an incoming message to indicate a
 -- failure to process this message for some business validation failure.
 
@@ -9736,7 +9736,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.business_message_reject_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Of Failure Message: Sent on the failure or the recovery of the exchange trading
 -- system.
 
@@ -9787,7 +9787,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.notification_of_failure_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message P 250: A Description of the error.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250 = {}
@@ -9833,7 +9833,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_250.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Announcements Message: Error and information messages.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements_message = {}
@@ -9891,7 +9891,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Constituents Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_constituents_data = {}
@@ -9941,7 +9941,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_constituents_data.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date = {}
@@ -9991,7 +9991,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trade_date.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data = {}
@@ -10049,7 +10049,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_data.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares In Issue Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_data = {}
@@ -10111,7 +10111,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.shares_in_issue_data.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Classification: This field defines the instrument classification to which the bonds belongs to.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification = {}
@@ -10157,7 +10157,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.classification.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Description: Provides a description for the index.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description = {}
@@ -10203,7 +10203,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_description.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Code: Indicates the short code for this index.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code = {}
@@ -10249,7 +10249,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_code.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_data = {}
@@ -10303,7 +10303,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_data.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date = {}
@@ -10353,7 +10353,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_date.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time = {}
@@ -10411,7 +10411,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.update_time.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Price Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_price_data = {}
@@ -10473,7 +10473,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_price_data.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Open Order Entry Close Time: Pre-open order entry Close Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_time = {}
@@ -10531,7 +10531,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_close_tim
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Open Order Entry Open Time: Pre-open order entry Open Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time = {}
@@ -10589,7 +10589,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pre_open_order_entry_open_time
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Period Close Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time = {}
@@ -10647,7 +10647,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.admin_period_close_time.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Overnight Admin Close Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time = {}
@@ -10705,7 +10705,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_close_time.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Overnight Admin Open Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time = {}
@@ -10763,7 +10763,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.overnight_admin_open_time.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intraday Auction Three Auction Close Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction_close_time = {}
@@ -10821,7 +10821,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_auction
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intraday Auction Three Start Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_time = {}
@@ -10879,7 +10879,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_three_start_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intraday Auction Two Auction Close Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_close_time = {}
@@ -10937,7 +10937,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_auction_c
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intraday Auction Two Start Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_time = {}
@@ -10995,7 +10995,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_two_start_tim
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intraday Auction One Auction Close Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_close_time = {}
@@ -11053,7 +11053,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_auction_c
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intraday Auction One Start Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_time = {}
@@ -11111,7 +11111,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.intraday_auction_one_start_tim
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Close Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time = {}
@@ -11169,7 +11169,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_close_time.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Open Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time = {}
@@ -11227,7 +11227,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_open_time.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Auction Close Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time = {}
@@ -11285,7 +11285,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_close_time.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Auction Start Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time = {}
@@ -11343,7 +11343,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.closing_auction_start_time.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Auction Close Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time = {}
@@ -11401,7 +11401,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_close_time.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Auction Start Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time = {}
@@ -11459,7 +11459,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.opening_auction_start_time.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Name: Indicates the name of the trading session.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name = {}
@@ -11505,7 +11505,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_session_name.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Sessions
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_sessions = {}
@@ -11635,7 +11635,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.trading_sessions.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books Close Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date = {}
@@ -11685,7 +11685,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.books_close_date.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date = {}
@@ -11735,7 +11735,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_date.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Information
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_information = {}
@@ -11797,7 +11797,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.coupon_information.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message P 255: Indicates the text for this segment of the news message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255 = {}
@@ -11843,7 +11843,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_p_255.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category Value: Indicates the value which is associated with the category type.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value = {}
@@ -11889,7 +11889,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.message_category_value.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.time = {}
@@ -11947,7 +11947,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.time.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.date = {}
@@ -11997,7 +11997,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.date.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Service
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_service = {}
@@ -12067,7 +12067,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.news_service.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcement: Announcement as sent by the exchange.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement = {}
@@ -12113,7 +12113,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcement Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time = {}
@@ -12171,7 +12171,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_time.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcement Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date = {}
@@ -12221,7 +12221,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.announcement_date.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Announcements
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements = {}
@@ -12279,7 +12279,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.exchange_announcements.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Description: This is the Description of the clearing member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description = {}
@@ -12325,7 +12325,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_description.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Code: This is the code used for the clearing member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code = {}
@@ -12371,7 +12371,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_code.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_data = {}
@@ -12421,7 +12421,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearing_member_data.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Name: A description of the instrument type.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name = {}
@@ -12467,7 +12467,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_name.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type Code: Indicates the instrument type code.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code = {}
@@ -12513,7 +12513,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_type_code.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Types
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_types = {}
@@ -12579,7 +12579,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_types.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Holiday Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date = {}
@@ -12629,7 +12629,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_date.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Code: Indicates the exchanges country code.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code = {}
@@ -12675,7 +12675,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.country_code.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Holiday Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_data = {}
@@ -12737,7 +12737,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.holiday_data.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Instrument Name P 5: For strategy type products such as Product spreads, represents the
 -- instrument name of the second leg of the contract.
 
@@ -12784,7 +12784,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_instrument_name_p_5.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date = {}
@@ -12834,7 +12834,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_date.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name P 5: Defines the instrument which represents this contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5 = {}
@@ -12880,7 +12880,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instrument_name_p_5.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract = {}
@@ -12950,7 +12950,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mtm Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.mtm_data = {}
@@ -13052,7 +13052,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.mtm_data.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sor Account: SOR Account Number for the Member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account = {}
@@ -13098,7 +13098,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sor_account.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description P 50: Name or Description of this member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50 = {}
@@ -13144,7 +13144,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_50.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Code P 5: Member code for this member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5 = {}
@@ -13190,7 +13190,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_5.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_data = {}
@@ -13268,7 +13268,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_data.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Expiry Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date = {}
@@ -13318,7 +13318,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_expiry_date.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_data = {}
@@ -13380,7 +13380,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.strike_data.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearance Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date = {}
@@ -13430,7 +13430,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.clearance_date.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valuation Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date = {}
@@ -13480,7 +13480,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.valuation_date.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date = {}
@@ -13530,7 +13530,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.expiry_date.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Dates
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_dates = {}
@@ -13792,7 +13792,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_dates.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Categorizes securities into their various types.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type = {}
@@ -13838,7 +13838,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.security_type.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector: Describes a market sector for a security.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector = {}
@@ -13884,7 +13884,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sector.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vetting Agent Contact: Contact information for the vetting agent.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact = {}
@@ -13930,7 +13930,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_contact.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vetting Agent Name: The name of any vetting agent for this instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name = {}
@@ -13976,7 +13976,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.vetting_agent_name.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Name: This field allows the exchange to indicate how an instrument should be presented.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name = {}
@@ -14022,7 +14022,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_name.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trade Reference: Indicates the reference number of the first trade on this instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference = {}
@@ -14068,7 +14068,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.first_trade_reference.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Description: Indicates the group make up for this instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description = {}
@@ -14114,7 +14114,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.group_description.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date = {}
@@ -14164,7 +14164,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.issue_date.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date = {}
@@ -14214,7 +14214,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.maturity_date.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description P 62: A Description of the instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62 = {}
@@ -14260,7 +14260,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.description_p_62.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: ISIN number of the instrument.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code = {}
@@ -14306,7 +14306,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.isin_code.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instruments Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.instruments_data = {}
@@ -14552,7 +14552,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.instruments_data.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Display Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_display_data = {}
@@ -14622,7 +14622,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.market_display_data.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record: Branch
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.record = {}
@@ -14659,7 +14659,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.record.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Download Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date = {}
@@ -14709,7 +14709,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_date.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Update Message: Updates or inserts received intra-session, which always contains only one
 -- record.
 
@@ -14796,7 +14796,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_update_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Who Unique Member: Anonymous contract: length byte 0, then the unique member number
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_unique_member = {}
@@ -14850,7 +14850,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_unique_member.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Who Member: Member asking
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_member = {}
@@ -14896,7 +14896,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who_member.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Who: Branch
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who = {}
@@ -14915,7 +14915,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.sell_who.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Who Unique Member: Anonymous contract: length byte 0, then the unique member number
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_unique_member = {}
@@ -14969,7 +14969,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_unique_member.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Who Member: Member bidding
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_member = {}
@@ -15015,7 +15015,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who_member.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Who: Branch
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who = {}
@@ -15034,7 +15034,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.buy_who.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Data: Display Update Message - Message Type 59\99 Depth Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.depth_data = {}
@@ -15113,7 +15113,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.depth_data.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Dealt Time
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time = {}
@@ -15171,7 +15171,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.last_dealt_time.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display = {}
@@ -15333,7 +15333,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Record: A Display and its Number of depth Depth Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_record = {}
@@ -15396,7 +15396,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_record.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Records: Decompressed Display entries
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_records = {}
@@ -15454,7 +15454,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_records.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display data: Compressed Display and Depth Data
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_data = {}
@@ -15522,7 +15522,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_data.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Update Message: A 99 message is received in reply to a 99 message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_update_message = {}
@@ -15592,7 +15592,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.price_update_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- History Suffix
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.history_suffix = {}
@@ -15642,7 +15642,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.history_suffix.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Trend Data: The decompressed layout of 8.6
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_data = {}
@@ -15703,7 +15703,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_data.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Trend Reply Message: On screen trade activity recorded on a particular contract.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_reply_message = {}
@@ -15771,7 +15771,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_reply_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Sequence Number: Indicates the sequence number of the index.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number = {}
@@ -15817,7 +15817,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.index_sequence_number.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Message: Each Index will be sent in this format.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_message = {}
@@ -15879,7 +15879,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.indices_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Update Message: Returned whenever on screen activity is recorded on a particular
 -- contract.
 
@@ -15948,7 +15948,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_update_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Expiry Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date = {}
@@ -15998,7 +15998,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.secondary_expiry_date.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Contract
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.order_contract = {}
@@ -16068,7 +16068,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.order_contract.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Completed Trade Message: Sent when an order has been matched or trading has occurred between two
 -- parties.
 
@@ -16167,7 +16167,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.completed_trade_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Records: Decompressed records, a multiple of the size of the Data Type's structure
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.records = {}
@@ -16231,7 +16231,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.records.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Download Data: Compressed data returned
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data = {}
@@ -16289,7 +16289,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Download Data Response Message: Request Data Header and the compressed data returned.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data_response_message = {}
@@ -16390,7 +16390,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.download_data_response_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Key Challenge Message: Returned to a user when a successful TCP socket connection is
 -- established to the system.
 
@@ -16433,7 +16433,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.session_key_challenge_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Beat Message: A heartbeat message sent to the logged in member as simply a blank header.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.heart_beat_message = {}
@@ -16452,7 +16452,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.heart_beat_message.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Code P 6: Member code of affiliated member.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6 = {}
@@ -16498,7 +16498,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.member_code_p_6.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pair Member Codes With Unique Number: The structure for the Member Unique Numbers send with the
 -- login reply message
 
@@ -16551,7 +16551,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.pair_member_codes_with_unique_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text P 50: Indicates further detail on logon failures and success.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50 = {}
@@ -16597,7 +16597,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.text_p_50.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Business Day
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day = {}
@@ -16647,7 +16647,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.previous_business_day.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Today Date
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date = {}
@@ -16697,7 +16697,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.today_date.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Successful Log In Response Message: Returned to users when the user successfully authenticates to
 -- the system.
 
@@ -16797,7 +16797,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.successful_log_in_response_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Payload: Branch
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_payload = {}
@@ -16830,7 +16830,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_payload.dissect
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Name: User name as assigned by the exchange
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name = {}
@@ -16876,7 +16876,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.user_name.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Header: Table 2: Message Header
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_header = {}
@@ -16934,7 +16934,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message_header.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transport Header: Table 1: Transport Header
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.transport_header = {}
@@ -16984,7 +16984,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.transport_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Mits message packet sent by the exchange
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message = {}
@@ -17068,7 +17068,7 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Mits Tcp block of one or more messages sent by the exchange
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_packet = {}
@@ -17108,7 +17108,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_packet.dissect = functi
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Name
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_name = {}
@@ -17178,7 +17178,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contract_name.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Statistics Request Message: Request a Display Update with information for all option
 -- contracts traded since the beginning of the trading session.
 
@@ -17221,7 +17221,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_statistics_request_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts Requested For Display
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_requested_for_display = {}
@@ -17269,7 +17269,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_requested_for_displa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Contract Subscription Message: Subscribe to Display Updates on up to 40 contracts.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_contract_subscription_message = {}
@@ -17317,7 +17317,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.future_contract_subscription_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscribing To Indices Service Message: Subscribe or unsubscribe from the indices service.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribing_to_indices_service_message = {}
@@ -17359,7 +17359,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.subscribing_to_indices_service
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Beats Message: This message contains only a header with message type 84.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.heart_beats_message = {}
@@ -17378,7 +17378,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.heart_beats_message.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Contract Subscription Message: Subscribe to Display Updates on the contracts listed.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_contract_subscription_message = {}
@@ -17420,7 +17420,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.option_contract_subscription_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Daily Trend Message: Request the on screen trade history for a contract for the current
 -- trading session.
 
@@ -17463,7 +17463,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_daily_trend_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts To Unsubscribe
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_to_unsubscribe = {}
@@ -17511,7 +17511,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.contracts_to_unsubscribe.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsubscribe Contract Message: Unsubscribe from Display Updates on up to 40 contracts.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.unsubscribe_contract_message = {}
@@ -17559,7 +17559,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.unsubscribe_contract_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Data Retrieval Message: Allows users to request data from the system.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_data_retrieval_message = {}
@@ -17629,7 +17629,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.request_data_retrieval_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Log Out Message: This message does not contain any details.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_out_message = {}
@@ -17648,7 +17648,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_out_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Re Request Message: Re-Request of 59 messages.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request_message = {}
@@ -17698,7 +17698,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.re_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Log In Message: Log in message.
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_in_message = {}
@@ -17744,7 +17744,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.log_in_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Payload: Branch
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_payload = {}
@@ -17775,7 +17775,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_payload.dissect
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Header: Table 2: Message Header
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_header = {}
@@ -17833,7 +17833,7 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message_header.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Mits message packet sent by the user
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message = {}
@@ -17917,7 +17917,7 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Mits Tcp block of one or more messages sent by the user
 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_packet = {}

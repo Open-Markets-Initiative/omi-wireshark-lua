@@ -426,7 +426,7 @@ local tree = {
 -- Gpw Wse StreamBbo Wats 1.7.6.20 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Table Entry Date
 
 gpw_wse_streambbo_wats_v1_7_6_20.accrued_interest_table_entry_date = {}
@@ -457,7 +457,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.accrued_interest_table_entry_date.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Table Entry Value
 
 gpw_wse_streambbo_wats_v1_7_6_20.accrued_interest_table_entry_value = {}
@@ -491,7 +491,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.accrued_interest_table_entry_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Value: Accrued iterest value of the instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.accrued_interest_value = {}
@@ -525,7 +525,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.accrued_interest_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Interest: Accumulated interest on the bonds or for mortgage-backed bonds on the day
 -- of settling the transaction
 
@@ -560,7 +560,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.accumulated_interest.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price: Adjusted Closing Price (ACP)
 
 gpw_wse_streambbo_wats_v1_7_6_20.adjusted_closing_price = {}
@@ -594,7 +594,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.adjusted_closing_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price Reason: Reason for adjusting the Closing Price
 
 gpw_wse_streambbo_wats_v1_7_6_20.adjusted_closing_price_reason = {}
@@ -635,7 +635,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.adjusted_closing_price_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of auction
 
 gpw_wse_streambbo_wats_v1_7_6_20.auction_type = {}
@@ -675,7 +675,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.auction_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Buy Level: Best buy price level (1st BBO level)
 
 gpw_wse_streambbo_wats_v1_7_6_20.best_buy_level = {}
@@ -709,7 +709,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.best_buy_level.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Buy Level Quantity: Quantity at the best buy price level
 
 gpw_wse_streambbo_wats_v1_7_6_20.best_buy_level_quantity = {}
@@ -737,7 +737,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.best_buy_level_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Sell Level: Best sell price level (1st BBO level)
 
 gpw_wse_streambbo_wats_v1_7_6_20.best_sell_level = {}
@@ -771,7 +771,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.best_sell_level.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Sell Level Quantity: Quantity at the best sell price level
 
 gpw_wse_streambbo_wats_v1_7_6_20.best_sell_level_quantity = {}
@@ -799,7 +799,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.best_sell_level_quantity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Coupon Type: Coupon type for a bond
 
 gpw_wse_streambbo_wats_v1_7_6_20.bond_coupon_type = {}
@@ -835,7 +835,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.bond_coupon_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calendar Exception Date
 
 gpw_wse_streambbo_wats_v1_7_6_20.calendar_exception_date = {}
@@ -866,7 +866,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.calendar_exception_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calendar Exception Type
 
 gpw_wse_streambbo_wats_v1_7_6_20.calendar_exception_type = {}
@@ -899,7 +899,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.calendar_exception_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calendar Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.calendar_id = {}
@@ -927,7 +927,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.calendar_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi: CFI (Classification of Financial Instrument) code
 
 gpw_wse_streambbo_wats_v1_7_6_20.cfi = {}
@@ -955,7 +955,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.cfi.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clat Id: ID of last auction phase
 
 gpw_wse_streambbo_wats_v1_7_6_20.clat_id = {}
@@ -983,7 +983,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.clat_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Capitalisation Portfolio: Capitalisation of the portfolio for the closing index expressed
 -- in the currency of the index, on basis of which the closing index is calculated
 
@@ -1018,7 +1018,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.closing_capitalisation_portfolio.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Index Value
 
 gpw_wse_streambbo_wats_v1_7_6_20.closing_index_value = {}
@@ -1052,7 +1052,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.closing_index_value.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Closing Price (CP)
 
 gpw_wse_streambbo_wats_v1_7_6_20.closing_price = {}
@@ -1086,7 +1086,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.closing_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Type
 
 gpw_wse_streambbo_wats_v1_7_6_20.closing_price_type = {}
@@ -1123,7 +1123,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.closing_price_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Expression: Collar expression (percentage or absolute value in reference price)
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_expression = {}
@@ -1156,7 +1156,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_expression.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Group Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_group_id = {}
@@ -1184,7 +1184,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_group_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Lower Ask: Lower ask collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_lower_ask = {}
@@ -1218,7 +1218,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_lower_ask.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Lower Bid: Lower bid collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_lower_bid = {}
@@ -1252,7 +1252,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_lower_bid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Lower Bound
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_lower_bound = {}
@@ -1286,7 +1286,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_lower_bound.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Mode: Collar mode (trade price collar or order price collar)
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_mode = {}
@@ -1319,7 +1319,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_mode.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Table Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_table_id = {}
@@ -1347,7 +1347,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_table_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Type: Collars type
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_type = {}
@@ -1380,7 +1380,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Upper Ask: Upper ask collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_upper_ask = {}
@@ -1414,7 +1414,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_upper_ask.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Upper Bid: Upper bid collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_upper_bid = {}
@@ -1448,7 +1448,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_upper_bid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Value
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_value = {}
@@ -1482,7 +1482,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_value.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Coefficient: Index adjustment coefficient K(t)
 
 gpw_wse_streambbo_wats_v1_7_6_20.correction_coefficient = {}
@@ -1516,7 +1516,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.correction_coefficient.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: How many elements does IndexUnderlyings contain
 
 gpw_wse_streambbo_wats_v1_7_6_20.count = {}
@@ -1544,7 +1544,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.count.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency (e.g
 
 gpw_wse_streambbo_wats_v1_7_6_20.currency = {}
@@ -1755,7 +1755,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.currency.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date: Date of the business session when provided and 0 for StartOfTechnicalSession and
 -- EndOfTechnicalSession events
 
@@ -1787,7 +1787,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.date.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Validity: Date of validity of index portfolio
 
 gpw_wse_streambbo_wats_v1_7_6_20.date_validity = {}
@@ -1818,7 +1818,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.date_validity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Days Since Last Publication: Number of calendar days between current session and the previous
 -- session day
 
@@ -1847,7 +1847,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.days_since_last_publication.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta: Value of Delta indicator from the current session
 
 gpw_wse_streambbo_wats_v1_7_6_20.delta = {}
@@ -1881,7 +1881,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.delta.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Financial instrument code
 
 gpw_wse_streambbo_wats_v1_7_6_20.description = {}
@@ -1909,7 +1909,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.description.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Difference Central Spread: The point difference between midSpreadIndex and indexValue
 
 gpw_wse_streambbo_wats_v1_7_6_20.difference_central_spread = {}
@@ -1943,7 +1943,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.difference_central_spread.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend: The positive field value (true) informs that the instruments are traded the first time
 -- after determining the right to dividend
 
@@ -1972,7 +1972,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.dividend.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Rate: Dividend rate for the company is given on the basis of dividends paid by companies
 -- being the base instrument for futures and options
 
@@ -2007,7 +2007,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.dividend_rate.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Collar Volatility Auction Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.dynamic_collar_volatility_auction_id = {}
@@ -2035,7 +2035,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encryption Key Id: Encryption Key ID - reference to a EncryptionKey message
 
 gpw_wse_streambbo_wats_v1_7_6_20.encryption_key_id = {}
@@ -2063,7 +2063,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.encryption_key_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encryption Offset: Encryption byte offset
 
 gpw_wse_streambbo_wats_v1_7_6_20.encryption_offset = {}
@@ -2091,7 +2091,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.encryption_offset.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Trading Date: End of trading date
 
 gpw_wse_streambbo_wats_v1_7_6_20.end_trading_date = {}
@@ -2122,7 +2122,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.end_trading_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Number: News entry number
 
 gpw_wse_streambbo_wats_v1_7_6_20.entry_number = {}
@@ -2150,7 +2150,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.entry_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type: Test event type
 
 gpw_wse_streambbo_wats_v1_7_6_20.event_type = {}
@@ -2184,7 +2184,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.event_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Type: Identifier of exercise style
 
 gpw_wse_streambbo_wats_v1_7_6_20.exercise_type = {}
@@ -2218,7 +2218,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.exercise_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Expiration date
 
 gpw_wse_streambbo_wats_v1_7_6_20.expiry_date = {}
@@ -2249,7 +2249,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.expiry_date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ext Dynamic Collar Volatility Auction Id: ID of Dynamic Collar Volatility Auction
 
 gpw_wse_streambbo_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id = {}
@@ -2277,7 +2277,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ext Static Collar Volatility Auction Id: ID of Static Collar Volatility Auction
 
 gpw_wse_streambbo_wats_v1_7_6_20.ext_static_collar_volatility_auction_id = {}
@@ -2305,7 +2305,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Underlying Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.external_underlying_id = {}
@@ -2333,7 +2333,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.external_underlying_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trading Date: First trading day of the financial instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.first_trading_date = {}
@@ -2364,7 +2364,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.first_trading_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fisn: Product FISN (Financial Instrument Short Name) code
 
 gpw_wse_streambbo_wats_v1_7_6_20.fisn = {}
@@ -2392,7 +2392,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.fisn.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gamma: Value of Gamma indicator from the current session
 
 gpw_wse_streambbo_wats_v1_7_6_20.gamma = {}
@@ -2426,7 +2426,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.gamma.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iceberg Min Value: Minimum iceberg order value
 
 gpw_wse_streambbo_wats_v1_7_6_20.iceberg_min_value = {}
@@ -2460,7 +2460,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.iceberg_min_value.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the market structure
 
 gpw_wse_streambbo_wats_v1_7_6_20.id = {}
@@ -2488,7 +2488,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ind Index Opening Portfolio: Indicator of the index opening portfolio W(t)
 
 gpw_wse_streambbo_wats_v1_7_6_20.ind_index_opening_portfolio = {}
@@ -2522,7 +2522,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.ind_index_opening_portfolio.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Base Capitalisation
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_base_capitalisation = {}
@@ -2556,7 +2556,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_base_capitalisation.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Base Date
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_base_date = {}
@@ -2587,7 +2587,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_base_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Base Value
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_base_value = {}
@@ -2621,7 +2621,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_base_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Id: ID of index
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_id = {}
@@ -2649,7 +2649,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Level Code: Level of the index
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_level_code = {}
@@ -2688,7 +2688,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_level_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Publication Schedule: Mode of index dissemination
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_publication_schedule = {}
@@ -2722,7 +2722,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_publication_schedule.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Type: Index product classification
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_type = {}
@@ -2759,7 +2759,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Underlying Type: Underlying type of index
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_underlying_type = {}
@@ -2793,7 +2793,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_underlying_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value: The value of the last level for the index according to the definition provided in
 -- the indexLevelCode
 
@@ -2828,7 +2828,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_value.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Ask: Value of the sell index based on the best sell offers of instruments
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_value_ask = {}
@@ -2862,7 +2862,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_value_ask.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Bid: Value of the buy index based on the best sell offers of instruments
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_value_bid = {}
@@ -2896,7 +2896,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_value_bid.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indexation Table Entry Date
 
 gpw_wse_streambbo_wats_v1_7_6_20.indexation_table_entry_date = {}
@@ -2927,7 +2927,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.indexation_table_entry_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indexation Table Entry Value
 
 gpw_wse_streambbo_wats_v1_7_6_20.indexation_table_entry_value = {}
@@ -2961,7 +2961,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.indexation_table_entry_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Matching Price: Indicative Matching Price (IMP)
 
 gpw_wse_streambbo_wats_v1_7_6_20.indicative_matching_price = {}
@@ -2995,7 +2995,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.indicative_matching_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Matching Volume: Indicative Matching Volume (IMV)
 
 gpw_wse_streambbo_wats_v1_7_6_20.indicative_matching_volume = {}
@@ -3023,7 +3023,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.indicative_matching_volume.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Phase Id: Id of starting phase for the instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.initial_phase_id = {}
@@ -3051,7 +3051,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.initial_phase_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: ID of financial instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.instrument_id = {}
@@ -3079,7 +3079,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.instrument_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Packet: Instrument packet in index portfolio / of information product
 
 gpw_wse_streambbo_wats_v1_7_6_20.instrument_packet = {}
@@ -3107,7 +3107,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.instrument_packet.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate: Interest rate is determined on the basis of WIBOR/WIBID/WIRON rates for each
 -- expiration date of options and futures
 
@@ -3142,7 +3142,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.interest_rate.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interim Dividend Right: The positive field value (true) informs that the instruments are traded
 -- the first time after determining the interim dividend right
 
@@ -3171,7 +3171,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.interim_dividend_right.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Correction: Previous message correction flag
 
 gpw_wse_streambbo_wats_v1_7_6_20.is_correction = {}
@@ -3199,7 +3199,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.is_correction.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Encrypted: A boolean value specifying whether the level is encrypted
 
 gpw_wse_streambbo_wats_v1_7_6_20.is_encrypted = {}
@@ -3227,7 +3227,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.is_encrypted.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Leverage: Identifier of leverage instruments
 
 gpw_wse_streambbo_wats_v1_7_6_20.is_leverage = {}
@@ -3261,7 +3261,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.is_leverage.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Size: Size of the issue (depends on the issue size type)
 
 gpw_wse_streambbo_wats_v1_7_6_20.issue_size = {}
@@ -3289,7 +3289,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.issue_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer: Name of the issuer
 
 gpw_wse_streambbo_wats_v1_7_6_20.issuer = {}
@@ -3317,7 +3317,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.issuer.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer Reg Country: Identifier of the country of the registration
 
 gpw_wse_streambbo_wats_v1_7_6_20.issuer_reg_country = {}
@@ -3597,7 +3597,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.issuer_reg_country.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kid
 
 gpw_wse_streambbo_wats_v1_7_6_20.kid = {}
@@ -3625,7 +3625,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.kid.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kid Issue Date
 
 gpw_wse_streambbo_wats_v1_7_6_20.kid_issue_date = {}
@@ -3656,7 +3656,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.kid_issue_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Date: The date of execution of the last trade for the given instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.last_trade_date = {}
@@ -3687,7 +3687,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.last_trade_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Price: Last Traded Price (LTP)
 
 gpw_wse_streambbo_wats_v1_7_6_20.last_traded_price = {}
@@ -3721,7 +3721,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.last_traded_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date: Last trading day of the financial instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.last_trading_date = {}
@@ -3752,7 +3752,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.last_trading_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity: Liquidity flag, true - liquid, false - Illiquid
 
 gpw_wse_streambbo_wats_v1_7_6_20.liquidity = {}
@@ -3780,7 +3780,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.liquidity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Support Pge: The field informs if the company entered to Liquidity Support Programme
 
 gpw_wse_streambbo_wats_v1_7_6_20.liquidity_support_pge = {}
@@ -3808,7 +3808,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.liquidity_support_pge.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Lot size for the instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.lot_size = {}
@@ -3836,7 +3836,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.lot_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower: Value of the lower Price collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.lower = {}
@@ -3870,7 +3870,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.lower.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Ask: Value of the lower ask Price collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.lower_ask = {}
@@ -3904,7 +3904,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.lower_ask.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Bid: Value of the lower bid Price collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.lower_bid = {}
@@ -3938,7 +3938,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.lower_bid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Bound: Tick size lower bound
 
 gpw_wse_streambbo_wats_v1_7_6_20.lower_bound = {}
@@ -3972,7 +3972,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.lower_bound.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Liquidity: The positive field value (true) informs if the company was qualified to Lower
 -- Liquidity Space
 
@@ -4001,7 +4001,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.lower_liquidity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Price Change: The field contains the direction of the percentage change in the instrument
 -- closing price from the current session in relation to the reference price
 
@@ -4037,7 +4037,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.marker_price_change.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: Defines the market the instrument belongs to
 
 gpw_wse_streambbo_wats_v1_7_6_20.market = {}
@@ -4065,7 +4065,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.market.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Market structure's Market Identifier Code (MIC) as specified in ISO 10383
 
 gpw_wse_streambbo_wats_v1_7_6_20.market_id = {}
@@ -4093,7 +4093,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.market_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Model Type
 
 gpw_wse_streambbo_wats_v1_7_6_20.market_model_type = {}
@@ -4132,7 +4132,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.market_model_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Structure Id: ID of the financial instrument’s market segment
 
 gpw_wse_streambbo_wats_v1_7_6_20.market_structure_id = {}
@@ -4160,7 +4160,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.market_structure_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Depth: The number of BBO levels contained in the message
 
 gpw_wse_streambbo_wats_v1_7_6_20.max_depth = {}
@@ -4188,7 +4188,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.max_depth.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price: Highest price of the instrument on the current trading day
 
 gpw_wse_streambbo_wats_v1_7_6_20.max_price = {}
@@ -4222,7 +4222,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.max_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message, which the worked example of section 6.1.4.2 shows includes
 -- the 42 byte header: an Instrument message states length 741 and occupies 741 bytes
 
@@ -4251,7 +4251,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.message_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Type of the message
 
 gpw_wse_streambbo_wats_v1_7_6_20.message_type = {}
@@ -4313,7 +4313,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Version: Message version, used to differentiate between messages sent using different
 -- versions of the protocol
 
@@ -4342,7 +4342,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.message_version.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: Market structure's Market Identifier Code (MIC) as specified in ISO 10383
 
 gpw_wse_streambbo_wats_v1_7_6_20.mic = {}
@@ -4370,7 +4370,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mic.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Spread Index: Mean of indexValueBid and indexValueAsk
 
 gpw_wse_streambbo_wats_v1_7_6_20.mid_spread_index = {}
@@ -4404,7 +4404,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mid_spread_index.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price: Lowest price of the instrument on the current trading day
 
 gpw_wse_streambbo_wats_v1_7_6_20.min_price = {}
@@ -4438,7 +4438,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.min_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Buy Quote Level: Id of an level on which mm quote rests (0 means no mm)
 
 gpw_wse_streambbo_wats_v1_7_6_20.mm_buy_quote_level = {}
@@ -4466,7 +4466,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mm_buy_quote_level.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Sell Quote Level: Id of an level on which mm quote rests (0 means no mm)
 
 gpw_wse_streambbo_wats_v1_7_6_20.mm_sell_quote_level = {}
@@ -4494,7 +4494,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mm_sell_quote_level.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Agency Cross Trade Indicator
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_agency_cross_trade_indicator = {}
@@ -4527,7 +4527,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Algorithmic Indicator
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_algorithmic_indicator = {}
@@ -4560,7 +4560,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_algorithmic_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Benchmark Reference Price Indicator: MMT Benchmark / Reference Price Indicator
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator = {}
@@ -4594,7 +4594,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Market Mechanism
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_market_mechanism = {}
@@ -4632,7 +4632,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_market_mechanism.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Modification Indicator
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_modification_indicator = {}
@@ -4666,7 +4666,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_modification_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Negotiation Indicator
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_negotiation_indicator = {}
@@ -4705,7 +4705,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_negotiation_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Off Book Automated Indicator
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_off_book_automated_indicator = {}
@@ -4739,7 +4739,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_off_book_automated_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Ordinary Trade Indicator
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_ordinary_trade_indicator = {}
@@ -4774,7 +4774,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_ordinary_trade_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Post Trade Deferral Reason: MMT Post-Trade Deferral Reason
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_post_trade_deferral_reason = {}
@@ -4812,7 +4812,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_post_trade_deferral_reason.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Post Trade Deferral Type: MMT Post-Trade Deferral Type
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_post_trade_deferral_type = {}
@@ -4850,7 +4850,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_post_trade_deferral_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Special Dividend Indicator
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_special_dividend_indicator = {}
@@ -4883,7 +4883,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_special_dividend_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Trading Mode
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_trading_mode = {}
@@ -4925,7 +4925,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_trading_mode.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Transaction Category
 
 gpw_wse_streambbo_wats_v1_7_6_20.mmt_transaction_category = {}
@@ -4961,7 +4961,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.mmt_transaction_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier: Product value multiplier
 
 gpw_wse_streambbo_wats_v1_7_6_20.multiplier = {}
@@ -4995,7 +4995,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.multiplier.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name: Market structure name assigned by market operator
 
 gpw_wse_streambbo_wats_v1_7_6_20.name = {}
@@ -5023,7 +5023,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.name.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Id: News id - The news id serves as a unique reference for tracking purposes within the WATS
 -- system
 
@@ -5052,7 +5052,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.news_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Trades: Total number of transactions
 
 gpw_wse_streambbo_wats_v1_7_6_20.no_trades = {}
@@ -5080,7 +5080,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.no_trades.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Currency
 
 gpw_wse_streambbo_wats_v1_7_6_20.nominal_currency = {}
@@ -5291,7 +5291,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.nominal_currency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value: Nominal value of the financial instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.nominal_value = {}
@@ -5325,7 +5325,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.nominal_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value Type: Type of the product's nominal value (no nominal, constant or unknown)
 
 gpw_wse_streambbo_wats_v1_7_6_20.nominal_value_type = {}
@@ -5358,7 +5358,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.nominal_value_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Active Instruments: Number of instruments – participants of the index, for which the
 -- quotation was set during the session
 
@@ -5387,7 +5387,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.num_of_active_instruments.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Components: Total number of instruments in the portfolio
 
 gpw_wse_streambbo_wats_v1_7_6_20.num_of_components = {}
@@ -5415,7 +5415,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.num_of_components.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Dividends: Number of dividends included in the index calculation
 
 gpw_wse_streambbo_wats_v1_7_6_20.number_of_dividends = {}
@@ -5443,7 +5443,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.number_of_dividends.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Positions: Number of open positions
 
 gpw_wse_streambbo_wats_v1_7_6_20.open_positions = {}
@@ -5471,7 +5471,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.open_positions.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Index Value
 
 gpw_wse_streambbo_wats_v1_7_6_20.opening_index_value = {}
@@ -5505,7 +5505,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.opening_index_value.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: The price of the first trade on the current trading day
 
 gpw_wse_streambbo_wats_v1_7_6_20.opening_price = {}
@@ -5539,7 +5539,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.opening_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Identifier of option type
 
 gpw_wse_streambbo_wats_v1_7_6_20.option_type = {}
@@ -5573,7 +5573,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.option_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Strike Price: Option product strike price
 
 gpw_wse_streambbo_wats_v1_7_6_20.options_strike_price = {}
@@ -5607,7 +5607,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.options_strike_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of open orders at BBO level 1
 
 gpw_wse_streambbo_wats_v1_7_6_20.order_count = {}
@@ -5635,7 +5635,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.order_count.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Dynamic Collar Table Id: Collar table ID
 
 gpw_wse_streambbo_wats_v1_7_6_20.order_dynamic_collar_table_id = {}
@@ -5663,7 +5663,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.order_dynamic_collar_table_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Static Collar Table Id: Collar table ID
 
 gpw_wse_streambbo_wats_v1_7_6_20.order_static_collar_table_id = {}
@@ -5691,7 +5691,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.order_static_collar_table_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parent Id: ID of the market structure's parent market structure if the market structure is a
 -- sub-structure
 
@@ -5720,7 +5720,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.parent_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pct Change: Percentage change
 
 gpw_wse_streambbo_wats_v1_7_6_20.pct_change = {}
@@ -5754,7 +5754,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pct_change.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pct Change Index Val Prev Session: Percentage change of the index value in relation to the value
 -- of the closing index from the previous session
 
@@ -5789,7 +5789,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pct_change_index_val_prev_session.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pct Change Index Val Prev Year: Percentage change of the index value in relation to its value at
 -- the end of the previous year
 
@@ -5824,7 +5824,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pct_change_index_val_prev_year.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Type: Type of quantity returned
 
 gpw_wse_streambbo_wats_v1_7_6_20.pos_type = {}
@@ -5858,7 +5858,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pos_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Check Max Price: Maximum order price for pre-trade check
 
 gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_max_price = {}
@@ -5892,7 +5892,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_max_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Check Max Quantity: Maximum volume for pre-trade check
 
 gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_max_quantity = {}
@@ -5920,7 +5920,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_max_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Check Max Value: Maximum value for pre-trade check
 
 gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_max_value = {}
@@ -5954,7 +5954,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_max_value.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Check Min Price: Minimum order price for pre-trade check
 
 gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_min_price = {}
@@ -5988,7 +5988,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_min_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Check Min Quantity: Minimum volume for pre-trade check
 
 gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_min_quantity = {}
@@ -6016,7 +6016,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_min_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Check Min Value: Minimum value for pre-trade check
 
 gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_min_value = {}
@@ -6050,7 +6050,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.pre_trade_check_min_value.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Auction price (final auction price)
 
 gpw_wse_streambbo_wats_v1_7_6_20.price = {}
@@ -6084,7 +6084,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Currency: Currency in which the price is expressed (applicable if the price is expressed as
 -- monetary value)
 
@@ -6296,7 +6296,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.price_currency.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Expression Type: Price expression type for the financial instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.price_expression_type = {}
@@ -6330,7 +6330,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.price_expression_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation: Indication as to whether the price is expressed in monetary value, in percentage
 -- or in yield
 
@@ -6365,7 +6365,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.price_notation.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Update Type: Indicates price update message variant
 
 gpw_wse_streambbo_wats_v1_7_6_20.price_update_type = {}
@@ -6402,7 +6402,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.price_update_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_code = {}
@@ -6430,7 +6430,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Reference to financial product definition
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_id = {}
@@ -6458,7 +6458,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Identification
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_identification = {}
@@ -6486,7 +6486,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_identification.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Identification Type
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_identification_type = {}
@@ -6519,7 +6519,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_identification_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Name
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_name = {}
@@ -6547,7 +6547,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_name.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Subtype: Subtype of the product
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_subtype = {}
@@ -6634,7 +6634,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_subtype.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Summary Multiplier: Instrument multiplier
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_summary_multiplier = {}
@@ -6668,7 +6668,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_summary_multiplier.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Type: Type of the product
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_type = {}
@@ -6707,7 +6707,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Order: Index publication presentation order
 
 gpw_wse_streambbo_wats_v1_7_6_20.publication_order = {}
@@ -6735,7 +6735,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.publication_order.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Timestamp: Date and time when the transaction was published by a trading venue
 
 gpw_wse_streambbo_wats_v1_7_6_20.publication_timestamp = {}
@@ -6763,7 +6763,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.publication_timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Auction quantity (final auction volume)
 
 gpw_wse_streambbo_wats_v1_7_6_20.quantity = {}
@@ -6791,7 +6791,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.quantity.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation System: The field informing about the system of listing the instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.quotation_system = {}
@@ -6826,7 +6826,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.quotation_system.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Instrument Id: Identifier of reference instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.reference_instrument_id = {}
@@ -6854,7 +6854,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.reference_instrument_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price
 
 gpw_wse_streambbo_wats_v1_7_6_20.reference_price = {}
@@ -6888,7 +6888,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.reference_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rho: Value of Rho indicator from the current session
 
 gpw_wse_streambbo_wats_v1_7_6_20.rho = {}
@@ -6922,7 +6922,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.rho.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scenario Name: Test scenario name
 
 gpw_wse_streambbo_wats_v1_7_6_20.scenario_name = {}
@@ -6950,7 +6950,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.scenario_name.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector: Defines the sector of the economy that the company belongs to
 
 gpw_wse_streambbo_wats_v1_7_6_20.sector = {}
@@ -6978,7 +6978,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.sector.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the message, used for gap detection and, for orders at one
 -- price level, for priority
 
@@ -7007,7 +7007,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.sequence_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Avg: Average value of the day
 
 gpw_wse_streambbo_wats_v1_7_6_20.session_avg = {}
@@ -7041,7 +7041,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.session_avg.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Date: Stock Exchange session date
 
 gpw_wse_streambbo_wats_v1_7_6_20.session_date = {}
@@ -7072,7 +7072,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.session_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session High: Highest value of the day
 
 gpw_wse_streambbo_wats_v1_7_6_20.session_high = {}
@@ -7106,7 +7106,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.session_high.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: ID of the session
 
 gpw_wse_streambbo_wats_v1_7_6_20.session_id = {}
@@ -7134,7 +7134,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.session_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Low: Lowest value of the day
 
 gpw_wse_streambbo_wats_v1_7_6_20.session_low = {}
@@ -7168,7 +7168,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.session_low.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Calendar Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.settlement_calendar_id = {}
@@ -7196,7 +7196,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.settlement_calendar_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date
 
 gpw_wse_streambbo_wats_v1_7_6_20.settlement_date = {}
@@ -7227,7 +7227,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.settlement_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price
 
 gpw_wse_streambbo_wats_v1_7_6_20.settlement_price = {}
@@ -7261,7 +7261,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.settlement_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Identifier of settlement type
 
 gpw_wse_streambbo_wats_v1_7_6_20.settlement_type = {}
@@ -7295,7 +7295,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.settlement_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Value
 
 gpw_wse_streambbo_wats_v1_7_6_20.settlement_value = {}
@@ -7329,7 +7329,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.settlement_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side (buy or sell)
 
 gpw_wse_streambbo_wats_v1_7_6_20.side = {}
@@ -7362,7 +7362,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.side.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Timestamp: Date and time the source system generated the event, in nanoseconds since the
 -- Unix epoch
 
@@ -7391,7 +7391,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.source_timestamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Split: The positive field value (true) informs that the instruments are traded the first time
 -- after the change of the nominal value of shares
 
@@ -7420,7 +7420,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.split.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Collar Volatility Auction Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.static_collar_volatility_auction_id = {}
@@ -7448,7 +7448,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.static_collar_volatility_auction_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Instrument status
 
 gpw_wse_streambbo_wats_v1_7_6_20.status = {}
@@ -7488,7 +7488,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.status.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: ID of the market data stream, which section 12.7.2 states is static and names non
 -- overlapping fragments of the market structure
 
@@ -7517,7 +7517,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.stream_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stressed Market: Stressed market conditions is called for when instrument experience high and
 -- short term intraday volatility
 
@@ -7546,7 +7546,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.stressed_market.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Product strike price
 
 gpw_wse_streambbo_wats_v1_7_6_20.strike_price = {}
@@ -7580,7 +7580,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.strike_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Currency
 
 gpw_wse_streambbo_wats_v1_7_6_20.strike_price_currency = {}
@@ -7791,7 +7791,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.strike_price_currency.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Right: The positive field value (true) informs that the instruments are traded the
 -- first time after determining the subscription right
 
@@ -7820,7 +7820,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.subscription_right.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspended: Is instrument suspended
 
 gpw_wse_streambbo_wats_v1_7_6_20.suspended = {}
@@ -7848,7 +7848,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.suspended.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: News text
 
 gpw_wse_streambbo_wats_v1_7_6_20.text = {}
@@ -7876,7 +7876,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.text.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theta: Value of Theta indicator from the current session
 
 gpw_wse_streambbo_wats_v1_7_6_20.theta = {}
@@ -7910,7 +7910,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.theta.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Max: upper threshold for leveraged instruments
 
 gpw_wse_streambbo_wats_v1_7_6_20.threshold_max = {}
@@ -7944,7 +7944,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.threshold_max.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Min: lower threshold for leveraged instruments
 
 gpw_wse_streambbo_wats_v1_7_6_20.threshold_min = {}
@@ -7978,7 +7978,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.threshold_min.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Size of the tick
 
 gpw_wse_streambbo_wats_v1_7_6_20.tick_size = {}
@@ -8012,7 +8012,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.tick_size.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.tick_table_id = {}
@@ -8040,7 +8040,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.tick_table_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Exact date and time of the event, in nanoseconds since the Unix epoch. Section 12.1
 -- states the zone, that GPW WATS runs on UTC time, and the worked example of section 6.1.4.2 states
 -- the unit, 1717902001730705137 being 9 June 2024
@@ -8070,7 +8070,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.timestamp.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Title: News title, unique per message
 
 gpw_wse_streambbo_wats_v1_7_6_20.title = {}
@@ -8098,7 +8098,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.title.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total: Total number of news entries
 
 gpw_wse_streambbo_wats_v1_7_6_20.total = {}
@@ -8126,7 +8126,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.total.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Buy Quantity At Imp
 
 gpw_wse_streambbo_wats_v1_7_6_20.total_buy_quantity_at_imp = {}
@@ -8154,7 +8154,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.total_buy_quantity_at_imp.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sell Quantity At Imp
 
 gpw_wse_streambbo_wats_v1_7_6_20.total_sell_quantity_at_imp = {}
@@ -8182,7 +8182,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.total_sell_quantity_at_imp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Value: Total transaction value
 
 gpw_wse_streambbo_wats_v1_7_6_20.total_value = {}
@@ -8216,7 +8216,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.total_value.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total transaction volume
 
 gpw_wse_streambbo_wats_v1_7_6_20.total_volume = {}
@@ -8244,7 +8244,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.total_volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Dynamic Collar Table Id: Collar table ID
 
 gpw_wse_streambbo_wats_v1_7_6_20.trade_dynamic_collar_table_id = {}
@@ -8272,7 +8272,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trade_dynamic_collar_table_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: ID of the trade
 
 gpw_wse_streambbo_wats_v1_7_6_20.trade_id = {}
@@ -8300,7 +8300,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trade_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Nominal Value: Nominal value
 
 gpw_wse_streambbo_wats_v1_7_6_20.trade_nominal_value = {}
@@ -8334,7 +8334,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trade_nominal_value.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Settlement Value: Settlement value
 
 gpw_wse_streambbo_wats_v1_7_6_20.trade_settlement_value = {}
@@ -8368,7 +8368,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trade_settlement_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Static Collar Table Id: Collar table ID
 
 gpw_wse_streambbo_wats_v1_7_6_20.trade_static_collar_table_id = {}
@@ -8396,7 +8396,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trade_static_collar_table_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade To Be Cleared: Code to identify whether the transaction will be cleared
 
 gpw_wse_streambbo_wats_v1_7_6_20.trade_to_be_cleared = {}
@@ -8424,7 +8424,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trade_to_be_cleared.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_currency = {}
@@ -8635,7 +8635,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_currency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_id = {}
@@ -8663,7 +8663,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Max Block Settlement Cycle: Max settlement cycle for block transactions
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle = {}
@@ -8691,7 +8691,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Settlement Cycle: Settlement cycle for transactions made during a continuous phase
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_settlement_cycle = {}
@@ -8719,7 +8719,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_settlement_cycle.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Start Time
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_start_time = {}
@@ -8747,7 +8747,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_start_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Type: Type of matching algorithm
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_type = {}
@@ -8801,7 +8801,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Schedule Id
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_schedule_id = {}
@@ -8829,7 +8829,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_schedule_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Event: Identifies an event related to the trading status of a trading session
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_session_event = {}
@@ -8871,7 +8871,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_session_event.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Timestamp: Date and time when the transaction was executed
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_timestamp = {}
@@ -8899,7 +8899,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_timestamp.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Value: Value of trading in the instruments from the given index
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_value = {}
@@ -8933,7 +8933,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Value Currency: The field comprises the trading value expressed in trading currency
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_value_currency = {}
@@ -8967,7 +8967,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_value_currency.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uncrossing: True if the phase includes an uncrossing
 
 gpw_wse_streambbo_wats_v1_7_6_20.uncrossing = {}
@@ -8995,7 +8995,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.uncrossing.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Instrument Id: Identifier of the underlying instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.underlying_instrument_id = {}
@@ -9023,7 +9023,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.underlying_instrument_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper: Value of the upper Price collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.upper = {}
@@ -9057,7 +9057,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.upper.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Ask: Value of the upper ask Price collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.upper_ask = {}
@@ -9091,7 +9091,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.upper_ask.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Bid: Value of the upper bid Price collar
 
 gpw_wse_streambbo_wats_v1_7_6_20.upper_bid = {}
@@ -9125,7 +9125,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.upper_bid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Us Indicator: Identifier of the us indicator
 
 gpw_wse_streambbo_wats_v1_7_6_20.us_indicator = {}
@@ -9159,7 +9159,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.us_indicator.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: Indicates the updated price or YTM
 
 gpw_wse_streambbo_wats_v1_7_6_20.value = {}
@@ -9193,7 +9193,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.value.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Ask: Indicates the updated ask price or ask YTM
 
 gpw_wse_streambbo_wats_v1_7_6_20.value_ask = {}
@@ -9227,7 +9227,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.value_ask.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value At Risk
 
 gpw_wse_streambbo_wats_v1_7_6_20.value_at_risk = {}
@@ -9255,7 +9255,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.value_at_risk.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Bid: Indicates the updated bid price or bid YTM
 
 gpw_wse_streambbo_wats_v1_7_6_20.value_bid = {}
@@ -9289,7 +9289,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.value_bid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vega: Value of Vega indicator from the current session
 
 gpw_wse_streambbo_wats_v1_7_6_20.vega = {}
@@ -9323,7 +9323,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.vega.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version Number: Version of the derivative
 
 gpw_wse_streambbo_wats_v1_7_6_20.version_number = {}
@@ -9351,7 +9351,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.version_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Volatility is calculated according to algorithm worked out by the WSE
 
 gpw_wse_streambbo_wats_v1_7_6_20.volatility = {}
@@ -9385,7 +9385,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.volatility.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume-weighted average price
 
 gpw_wse_streambbo_wats_v1_7_6_20.vwap = {}
@@ -9419,7 +9419,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.vwap.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weekdays: Boolean array of weekdays (Monday to Sunday) open or closed for trading; true – weekday
 -- open for trading, false – weekday closed for trading
 
@@ -9453,7 +9453,7 @@ end
 -- Dissect Gpw Wse StreamBbo Wats 1.7.6.20
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Event
 
 gpw_wse_streambbo_wats_v1_7_6_20.test_event = {}
@@ -9499,7 +9499,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.test_event.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: A message type used to check connectivity
 
 gpw_wse_streambbo_wats_v1_7_6_20.heartbeat = {}
@@ -9518,7 +9518,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.heartbeat.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status: The Trading Session Status provides information on the status of a market
 -- and on a trading day events
 
@@ -9573,7 +9573,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_session_status.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Presence Flags Index Summary Presence Flags: Indicates presence of values within IndexSummary
 -- fields
 
@@ -9622,7 +9622,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Summary: The index summary message provides a summary of the data calculated in a stock
 -- index for a given day
 
@@ -9705,7 +9705,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_summary.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Presence Flags Real Time Index Presence Flags: Indicates presence of values within RealTimeIndex
 -- fields
 
@@ -9782,7 +9782,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Real Time Index: Message providing real-time index values for instruments
 
 gpw_wse_streambbo_wats_v1_7_6_20.real_time_index = {}
@@ -9876,7 +9876,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.real_time_index.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News: News message
 
 gpw_wse_streambbo_wats_v1_7_6_20.news = {}
@@ -9938,7 +9938,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.news.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Ytm Presence: Bit flags indicating the filling of 'value', 'valueAsk', 'valueBid'
 -- attributes in the price update message
 
@@ -10022,7 +10022,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.price_ytm_presence.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Update: Message indicating a price or YTM update
 
 gpw_wse_streambbo_wats_v1_7_6_20.price_update = {}
@@ -10084,7 +10084,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.price_update.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hybrid Instrument: SingleInstrumentSummary
 
 gpw_wse_streambbo_wats_v1_7_6_20.hybrid_instrument = {}
@@ -10198,7 +10198,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.hybrid_instrument.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Instrument: SingleInstrumentSummary
 
 gpw_wse_streambbo_wats_v1_7_6_20.block_instrument = {}
@@ -10312,7 +10312,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.block_instrument.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Instrument: SingleInstrumentSummary
 
 gpw_wse_streambbo_wats_v1_7_6_20.cross_instrument = {}
@@ -10426,7 +10426,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.cross_instrument.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clob Instrument: SingleInstrumentSummary
 
 gpw_wse_streambbo_wats_v1_7_6_20.clob_instrument = {}
@@ -10540,7 +10540,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.clob_instrument.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Summary: Session day product summary
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_summary = {}
@@ -10710,7 +10710,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_summary.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Summary: Provides brief instrument summary
 
 gpw_wse_streambbo_wats_v1_7_6_20.instrument_summary = {}
@@ -10808,7 +10808,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.instrument_summary.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Collars: New trade price collars
 
 gpw_wse_streambbo_wats_v1_7_6_20.trade_collars = {}
@@ -10866,7 +10866,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trade_collars.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Collars: New order price collars
 
 gpw_wse_streambbo_wats_v1_7_6_20.order_collars = {}
@@ -10932,7 +10932,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.order_collars.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Change: Start of a new trading phase
 
 gpw_wse_streambbo_wats_v1_7_6_20.instrument_status_change = {}
@@ -10990,7 +10990,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.instrument_status_change.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Product Identification
 
 gpw_wse_streambbo_wats_v1_7_6_20.public_product_identification = {}
@@ -11036,7 +11036,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.public_product_identification.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Report: Report of open positions
 
 gpw_wse_streambbo_wats_v1_7_6_20.position_report = {}
@@ -11090,7 +11090,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.position_report.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade: Enriched trade report
 
 gpw_wse_streambbo_wats_v1_7_6_20.trade = {}
@@ -11272,7 +11272,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trade.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Price Level Update: BBO Level 1
 
 gpw_wse_streambbo_wats_v1_7_6_20.top_price_level_update = {}
@@ -11330,7 +11330,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.top_price_level_update.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level
 
 gpw_wse_streambbo_wats_v1_7_6_20.price_level = {}
@@ -11392,7 +11392,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.price_level.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell: PriceLevel table
 
 gpw_wse_streambbo_wats_v1_7_6_20.sell = {}
@@ -11440,7 +11440,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.sell.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy: PriceLevel table
 
 gpw_wse_streambbo_wats_v1_7_6_20.buy = {}
@@ -11488,7 +11488,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.buy.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level Snapshot: BBO price levels and volumes
 
 gpw_wse_streambbo_wats_v1_7_6_20.price_level_snapshot = {}
@@ -11554,7 +11554,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.price_level_snapshot.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update: Updates IMP/IMV and BBO during an auction
 
 gpw_wse_streambbo_wats_v1_7_6_20.auction_update = {}
@@ -11628,7 +11628,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.auction_update.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary: Auction summary, including auction price and quantity
 
 gpw_wse_streambbo_wats_v1_7_6_20.auction_summary = {}
@@ -11682,7 +11682,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.auction_summary.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Presence Flags Index Portfolio Entry Presence Flags: Indicates presence of values within
 -- IndexPortfolioEntry fields
 
@@ -11731,7 +11731,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Portfolio Entry: The message contains information about a product providing the index
 -- portfolio
 
@@ -11806,7 +11806,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_portfolio_entry.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Identification Public Product Identification: PublicProductIdentification
 
 gpw_wse_streambbo_wats_v1_7_6_20.product_identification_public_product_identification = {}
@@ -11852,7 +11852,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.product_identification_public_product_identific
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Underlying
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_underlying = {}
@@ -11898,7 +11898,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_underlying.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Items: IndexUnderlying Array
 
 gpw_wse_streambbo_wats_v1_7_6_20.items = {}
@@ -11946,7 +11946,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.items.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Underlyings
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_underlyings = {}
@@ -11994,7 +11994,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_underlyings.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Presence Flags Index Params Presence Flags: Indicates presence of values within IndexParams
 -- fields
 
@@ -12050,7 +12050,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.presence_flags_index_params_presence_flags.diss
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Params: The metadata message for the given index
 
 gpw_wse_streambbo_wats_v1_7_6_20.index_params = {}
@@ -12148,7 +12148,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.index_params.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indexation Table Entry: Message describing an indexation table entry
 
 gpw_wse_streambbo_wats_v1_7_6_20.indexation_table_entry = {}
@@ -12198,7 +12198,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.indexation_table_entry.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Table Entry: Message describing an accrued interest table entry
 
 gpw_wse_streambbo_wats_v1_7_6_20.accrued_interest_table_entry = {}
@@ -12248,7 +12248,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.accrued_interest_table_entry.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: Definition of a financial instrument
 
 gpw_wse_streambbo_wats_v1_7_6_20.instrument = {}
@@ -12530,7 +12530,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.instrument.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Underlying: The message contains a list of underlyings not traded in WATS. It concerns
 -- underlyings for derivatives and structured products
 
@@ -12601,7 +12601,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.external_underlying.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Group: Message defining a collar group
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_group = {}
@@ -12659,7 +12659,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_group.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Structure: Messages defining the Trading Venue’s market structure
 
 gpw_wse_streambbo_wats_v1_7_6_20.market_structure = {}
@@ -12717,7 +12717,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.market_structure.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Schedule Entry: Trading phase definition
 
 gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_schedule_entry = {}
@@ -12803,7 +12803,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.trading_phase_schedule_entry.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Table Entry: Collar table definition
 
 gpw_wse_streambbo_wats_v1_7_6_20.collar_table_entry = {}
@@ -12877,7 +12877,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.collar_table_entry.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Entry: Tick size definition
 
 gpw_wse_streambbo_wats_v1_7_6_20.tick_table_entry = {}
@@ -12927,7 +12927,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.tick_table_entry.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calendar Exception: Upcoming calendar day exception
 
 gpw_wse_streambbo_wats_v1_7_6_20.calendar_exception = {}
@@ -12977,7 +12977,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.calendar_exception.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Week Plan: Trading week plan
 
 gpw_wse_streambbo_wats_v1_7_6_20.week_plan = {}
@@ -13025,7 +13025,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.week_plan.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 gpw_wse_streambbo_wats_v1_7_6_20.payload = {}
@@ -13075,7 +13075,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Every market data message opens with the same 42 byte header
 
 gpw_wse_streambbo_wats_v1_7_6_20.message_header = {}
@@ -13157,7 +13157,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 gpw_wse_streambbo_wats_v1_7_6_20.message = {}
@@ -13214,7 +13214,7 @@ gpw_wse_streambbo_wats_v1_7_6_20.message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gpw Wats Stream Packet
 
 gpw_wse_streambbo_wats_v1_7_6_20.packet = {}

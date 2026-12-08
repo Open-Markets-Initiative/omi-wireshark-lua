@@ -157,7 +157,7 @@ local tree = {
 -- Okx OkxDigital MarketData Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Ord Count
 
 okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count = {}
@@ -185,7 +185,7 @@ okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Px Mantissa
 
 okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa = {}
@@ -213,7 +213,7 @@ okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Sz Mantissa
 
 okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa = {}
@@ -241,7 +241,7 @@ okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ord Count
 
 okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count = {}
@@ -269,7 +269,7 @@ okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px Mantissa
 
 okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa = {}
@@ -297,7 +297,7 @@ okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Sz Mantissa
 
 okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa = {}
@@ -325,7 +325,7 @@ okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 okx_okxdigital_marketdata_sbe_v1_0.block_length = {}
@@ -353,7 +353,7 @@ okx_okxdigital_marketdata_sbe_v1_0.block_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count
 
 okx_okxdigital_marketdata_sbe_v1_0.count = {}
@@ -381,7 +381,7 @@ okx_okxdigital_marketdata_sbe_v1_0.count.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Id Code
 
 okx_okxdigital_marketdata_sbe_v1_0.inst_id_code = {}
@@ -409,7 +409,7 @@ okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 okx_okxdigital_marketdata_sbe_v1_0.num_in_group = {}
@@ -437,7 +437,7 @@ okx_okxdigital_marketdata_sbe_v1_0.num_in_group.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Count: Number of orders at the price level
 
 okx_okxdigital_marketdata_sbe_v1_0.ord_count = {}
@@ -465,7 +465,7 @@ okx_okxdigital_marketdata_sbe_v1_0.ord_count.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Out Time
 
 okx_okxdigital_marketdata_sbe_v1_0.out_time = {}
@@ -493,7 +493,7 @@ okx_okxdigital_marketdata_sbe_v1_0.out_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Seq Id
 
 okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id = {}
@@ -521,7 +521,7 @@ okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Px Exponent
 
 okx_okxdigital_marketdata_sbe_v1_0.px_exponent = {}
@@ -549,7 +549,7 @@ okx_okxdigital_marketdata_sbe_v1_0.px_exponent.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Px Mantissa
 
 okx_okxdigital_marketdata_sbe_v1_0.px_mantissa = {}
@@ -577,7 +577,7 @@ okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema the message belongs to
 
 okx_okxdigital_marketdata_sbe_v1_0.schema_id = {}
@@ -609,7 +609,7 @@ okx_okxdigital_marketdata_sbe_v1_0.schema_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Id
 
 okx_okxdigital_marketdata_sbe_v1_0.seq_id = {}
@@ -637,7 +637,7 @@ okx_okxdigital_marketdata_sbe_v1_0.seq_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 okx_okxdigital_marketdata_sbe_v1_0.side = {}
@@ -670,7 +670,7 @@ okx_okxdigital_marketdata_sbe_v1_0.side.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source
 
 okx_okxdigital_marketdata_sbe_v1_0.source = {}
@@ -703,7 +703,7 @@ okx_okxdigital_marketdata_sbe_v1_0.source.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sz Exponent
 
 okx_okxdigital_marketdata_sbe_v1_0.sz_exponent = {}
@@ -731,7 +731,7 @@ okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sz Mantissa
 
 okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa = {}
@@ -759,7 +759,7 @@ okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template id of the message
 
 okx_okxdigital_marketdata_sbe_v1_0.template_id = {}
@@ -797,7 +797,7 @@ okx_okxdigital_marketdata_sbe_v1_0.template_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 okx_okxdigital_marketdata_sbe_v1_0.trade_id = {}
@@ -825,7 +825,7 @@ okx_okxdigital_marketdata_sbe_v1_0.trade_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts Us
 
 okx_okxdigital_marketdata_sbe_v1_0.ts_us = {}
@@ -853,7 +853,7 @@ okx_okxdigital_marketdata_sbe_v1_0.ts_us.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 okx_okxdigital_marketdata_sbe_v1_0.version = {}
@@ -890,7 +890,7 @@ end
 -- Dissect Okx OkxDigital MarketData Sbe 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Depth Response Event Message Bids Group: bids
 
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_group = {}
@@ -946,7 +946,7 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size 16 Encoding
 
 okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding = {}
@@ -992,7 +992,7 @@ okx_okxdigital_marketdata_sbe_v1_0.group_size_16_encoding.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Depth Response Event Message Bids Groups: bids Block
 
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_groups = {}
@@ -1051,7 +1051,7 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_bids_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Depth Response Event Message Asks Group: asks
 
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_group = {}
@@ -1107,7 +1107,7 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Depth Response Event Message Asks Groups: asks Block
 
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_groups = {}
@@ -1166,7 +1166,7 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message_asks_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Depth Response Event Message
 
 okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message = {}
@@ -1243,7 +1243,7 @@ okx_okxdigital_marketdata_sbe_v1_0.snapshot_depth_response_event_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Channel Event Message
 
 okx_okxdigital_marketdata_sbe_v1_0.trades_channel_event_message = {}
@@ -1329,7 +1329,7 @@ okx_okxdigital_marketdata_sbe_v1_0.trades_channel_event_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Elp Exponent Update Event Message
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_exponent_update_event_message = {}
@@ -1395,7 +1395,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_exponent_update_event_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Elp Channel Event Message Bids Group: bids
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_group = {}
@@ -1451,7 +1451,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Elp Channel Event Message Bids Groups: bids Block
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_groups = {}
@@ -1510,7 +1510,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_bids_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Elp Channel Event Message Asks Group: asks
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_group = {}
@@ -1566,7 +1566,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Elp Channel Event Message Asks Groups: asks Block
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_groups = {}
@@ -1625,7 +1625,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message_asks_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Elp Channel Event Message
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message = {}
@@ -1712,7 +1712,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_elp_channel_event_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Exponent Update Event Message
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_exponent_update_event_message = {}
@@ -1778,7 +1778,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_exponent_update_event_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Channel Event Message Bids Group: bids
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_group = {}
@@ -1834,7 +1834,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Channel Event Message Bids Groups: bids Block
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_groups = {}
@@ -1893,7 +1893,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_bids_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Channel Event Message Asks Group: asks
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_group = {}
@@ -1949,7 +1949,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Channel Event Message Asks Groups: asks Block
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_groups = {}
@@ -2008,7 +2008,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message_asks_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Books L 2 Tbt Channel Event Message
 
 okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message = {}
@@ -2095,7 +2095,7 @@ okx_okxdigital_marketdata_sbe_v1_0.books_l_2_tbt_channel_event_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Tbt Channel Event Message
 
 okx_okxdigital_marketdata_sbe_v1_0.bbo_tbt_channel_event_message = {}
@@ -2181,7 +2181,7 @@ okx_okxdigital_marketdata_sbe_v1_0.bbo_tbt_channel_event_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 okx_okxdigital_marketdata_sbe_v1_0.payload = {}
@@ -2207,7 +2207,7 @@ okx_okxdigital_marketdata_sbe_v1_0.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Okx Sbe message header — block length, template id, schema id and version of the
 -- message root
 
@@ -2262,7 +2262,7 @@ okx_okxdigital_marketdata_sbe_v1_0.message_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message: Okx Sbe message
 
 okx_okxdigital_marketdata_sbe_v1_0.sbe_message = {}
@@ -2320,7 +2320,7 @@ okx_okxdigital_marketdata_sbe_v1_0.sbe_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Okx WebSocket binary frame payload: one Sbe message
 
 okx_okxdigital_marketdata_sbe_v1_0.frame = {}

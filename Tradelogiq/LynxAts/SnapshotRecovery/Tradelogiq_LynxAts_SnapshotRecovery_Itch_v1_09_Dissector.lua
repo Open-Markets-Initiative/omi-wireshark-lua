@@ -274,7 +274,7 @@ end
 -- Tradelogiq LynxAts SnapshotRecovery Itch 1.09 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number of the next Sequenced Message to be sent. Left
 -- padded with spaces
 
@@ -315,7 +315,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: Session ID of the session that is now logged into. Left padded with spaces
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_session = {}
@@ -340,7 +340,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.accepted_session.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Size: Indicates a board lot size
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.board_lot_size = {}
@@ -368,7 +368,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.board_lot_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of order
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.buy_sell_indicator = {}
@@ -401,7 +401,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.buy_sell_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying the packet the client sends
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_type = {}
@@ -436,7 +436,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Indicates currency for the symbol
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.currency = {}
@@ -466,7 +466,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.currency.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Description of Security
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.description = {}
@@ -491,7 +491,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.description.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Indicator: Dividend frequency of the security
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.dividend_indicator = {}
@@ -526,7 +526,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.dividend_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Start-Of-Messages opens the spin and End-Of-Messages closes it
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.event_code = {}
@@ -565,7 +565,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.event_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Broker Id: Firm number or '1' for anonymous orders
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.exec_broker_id = {}
@@ -593,7 +593,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.exec_broker_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Date of expiry in the format YYYYMMDD
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.expiry_date = {}
@@ -622,7 +622,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.expiry_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frequency: Dividend frequency of the security
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.frequency = {}
@@ -657,7 +657,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.frequency.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Internal instrument identifier for Omega ATS and Lynx ATS
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.instrument_id = {}
@@ -685,7 +685,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.instrument_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: Indicates the listing market of security
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.market = {}
@@ -722,7 +722,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.market.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.message_type = {}
@@ -758,7 +758,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: Unique reference number assigned to the new order.
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.order_reference_number = {}
@@ -786,7 +786,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.order_reference_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Number of bytes after this field until the next packet
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.packet_length = {}
@@ -814,7 +814,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.packet_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password, case-insensitive and padded on the right with spaces
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.password = {}
@@ -839,7 +839,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.password.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order.
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.price = {}
@@ -873,7 +873,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason the security is halted. Note: Field may be blank
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reason = {}
@@ -903,7 +903,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Why the login was rejected
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reject_reason_code = {}
@@ -936,7 +936,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reject_reason_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number the client wants to receive upon
 -- connection or 0 to start receiving the most recently generated message
 
@@ -977,7 +977,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies session to log onto. All blanks to log onto the currently active
 -- session
 
@@ -1003,7 +1003,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.requested_session.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_2 = {}
@@ -1031,7 +1031,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_2.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_3 = {}
@@ -1059,7 +1059,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_3.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 9: Reserved for future use
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_9 = {}
@@ -1087,7 +1087,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.reserved_9.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Instrument class of the security
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.security_type = {}
@@ -1123,7 +1123,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.security_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying the packet the server sends
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_type = {}
@@ -1158,7 +1158,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Total number of shares associated with the order being added to the book
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shares = {}
@@ -1186,7 +1186,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shares.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shortable: Indicates the short status of a security
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shortable = {}
@@ -1220,7 +1220,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.shortable.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol on Omega ATS and Lynx ATS
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock = {}
@@ -1245,7 +1245,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.timestamp = {}
@@ -1297,7 +1297,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: The current trading state for the issue
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.trading_state = {}
@@ -1330,7 +1330,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.trading_state.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Data defined by a higher protocol
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_message = {}
@@ -1351,7 +1351,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_message.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username, case-insensitive and padded on the right with spaces
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.username = {}
@@ -1381,7 +1381,7 @@ end
 -- Dissect Tradelogiq LynxAts SnapshotRecovery Itch 1.09
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Only open orders are sent in the spin; the spin will not contain any message
 -- for an order which is no longer in the book.
 
@@ -1456,7 +1456,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.add_order_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: If sequence 1 is used for the Sequenced Number field the
 -- reallocation server will return the symbol spin with the stock trading status messages before
 -- returning all open orders seen on the book.
@@ -1512,7 +1512,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_trading_action_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Stock Directory Message: The symbol spin carries the Extended Stock Directory of bonds,
 -- debentures, rights, notes and warrants alongside the Stock Directory.
 
@@ -1611,7 +1611,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.extended_stock_directory_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: A Requested Sequence Number of 1 returns the symbol spin, the Instrument
 -- Directory messages distributed early in the Tradelogiq start of day.
 
@@ -1690,7 +1690,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.stock_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The spin consists of a Start-Of-Messages event, Add Order messages and an
 -- End-Of-Messages event, after which the Reallocation Server disconnects.
 
@@ -1745,7 +1745,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.system_event_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.payload = {}
@@ -1769,7 +1769,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The higher-level protocol message carried by a Sequenced Data Packet
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_message = {}
@@ -1823,7 +1823,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets carry a higher-level protocol message; zero
 -- message bytes indicate no more messages available
 
@@ -1922,7 +1922,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.sequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The server should send a Server Heartbeat Packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -1942,7 +1942,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The server sends this packet in response to an invalid Login Request
 -- Packet from the client and closes the socket connection
 
@@ -1985,7 +1985,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_rejected_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The server sends a Login Accepted Packet in response to receiving a valid
 -- Login Request from the client
 
@@ -2039,7 +2039,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_accepted_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_payload = {}
@@ -2062,7 +2062,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Tradelogiq SoupTcp Server Packet Header
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_header = {}
@@ -2108,7 +2108,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Tcp Packet: Soup Tcp Packet sent by the server
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet = {}
@@ -2189,7 +2189,7 @@ local server_soup_tcp_packet_bytes_remaining = function(buffer, index, available
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Tradelogiq SoupTcp Packet sent by the server
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet = {}
@@ -2243,7 +2243,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.server_packet.dissect = function(
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout Request Packet to request the connection be
 -- terminated
 
@@ -2263,7 +2263,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.logout_request.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The client should send a Client Heartbeat Packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -2283,7 +2283,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -2339,7 +2339,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.unsequenced_data_packet.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The client must send a Login Request Packet immediately upon establishing a
 -- new TCP/IP socket connection
 
@@ -2394,7 +2394,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.login_request_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_payload = {}
@@ -2417,7 +2417,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Tradelogiq SoupTcp Client Packet Header
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_header = {}
@@ -2463,7 +2463,7 @@ tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Tcp Packet: Soup Tcp Packet sent by the client
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet = {}
@@ -2544,7 +2544,7 @@ local client_soup_tcp_packet_bytes_remaining = function(buffer, index, available
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Tradelogiq SoupTcp Packet sent by the client
 
 tradelogiq_lynxats_snapshotrecovery_itch_v1_09.client_packet = {}

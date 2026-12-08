@@ -283,7 +283,7 @@ end
 -- Jnx JnxEquities Pts Ouch 1.11 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -324,7 +324,7 @@ jnx_jnxequities_pts_ouch_v1_11.accepted_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 jnx_jnxequities_pts_ouch_v1_11.accepted_session = {}
@@ -349,7 +349,7 @@ jnx_jnxequities_pts_ouch_v1_11.accepted_session.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of order
 
 jnx_jnxequities_pts_ouch_v1_11.buy_sell_indicator = {}
@@ -384,7 +384,7 @@ jnx_jnxequities_pts_ouch_v1_11.buy_sell_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Capacity of firm placing order
 
 jnx_jnxequities_pts_ouch_v1_11.capacity = {}
@@ -417,7 +417,7 @@ jnx_jnxequities_pts_ouch_v1_11.capacity.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Margin Type: Cash margin type of order
 
 jnx_jnxequities_pts_ouch_v1_11.cash_margin_type = {}
@@ -453,7 +453,7 @@ jnx_jnxequities_pts_ouch_v1_11.cash_margin_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 jnx_jnxequities_pts_ouch_v1_11.client_packet_type = {}
@@ -489,7 +489,7 @@ jnx_jnxequities_pts_ouch_v1_11.client_packet_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Reference: Assigned by client Not validated
 
 jnx_jnxequities_pts_ouch_v1_11.client_reference = {}
@@ -514,7 +514,7 @@ jnx_jnxequities_pts_ouch_v1_11.client_reference.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 jnx_jnxequities_pts_ouch_v1_11.debug_text = {}
@@ -535,7 +535,7 @@ jnx_jnxequities_pts_ouch_v1_11.debug_text.dissect = function(buffer, offset, pac
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decrement Quantity: Number of shares decremented from order
 
 jnx_jnxequities_pts_ouch_v1_11.decrement_quantity = {}
@@ -563,7 +563,7 @@ jnx_jnxequities_pts_ouch_v1_11.decrement_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display: Order handling instruction
 
 jnx_jnxequities_pts_ouch_v1_11.display = {}
@@ -598,7 +598,7 @@ jnx_jnxequities_pts_ouch_v1_11.display.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Incremental number of shares executed
 
 jnx_jnxequities_pts_ouch_v1_11.executed_quantity = {}
@@ -626,7 +626,7 @@ jnx_jnxequities_pts_ouch_v1_11.executed_quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: Price at which the trade would have occurred
 
 jnx_jnxequities_pts_ouch_v1_11.execution_price = {}
@@ -660,7 +660,7 @@ jnx_jnxequities_pts_ouch_v1_11.execution_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Order Token: Must match current live order
 
 jnx_jnxequities_pts_ouch_v1_11.existing_order_token = {}
@@ -688,7 +688,7 @@ jnx_jnxequities_pts_ouch_v1_11.existing_order_token.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Order entry firm identifier
 
 jnx_jnxequities_pts_ouch_v1_11.firm_id = {}
@@ -716,7 +716,7 @@ jnx_jnxequities_pts_ouch_v1_11.firm_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Order book group identifier
 
 jnx_jnxequities_pts_ouch_v1_11.group = {}
@@ -748,7 +748,7 @@ jnx_jnxequities_pts_ouch_v1_11.group.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Identifies whether this would-be trade was a result of a liquidity provider
 -- providing or liquidity taker taking the liquidity
 
@@ -782,7 +782,7 @@ jnx_jnxequities_pts_ouch_v1_11.liquidity_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Reference number of the match unique within trading day
 
 jnx_jnxequities_pts_ouch_v1_11.match_number = {}
@@ -810,7 +810,7 @@ jnx_jnxequities_pts_ouch_v1_11.match_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: Minimum acceptable quantity to execute
 
 jnx_jnxequities_pts_ouch_v1_11.minimum_quantity = {}
@@ -838,7 +838,7 @@ jnx_jnxequities_pts_ouch_v1_11.minimum_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Reason: Reason order was reduced or canceled
 
 jnx_jnxequities_pts_ouch_v1_11.order_canceled_reason = {}
@@ -885,7 +885,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_canceled_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Classification: High-frequency trading order classification
 
 jnx_jnxequities_pts_ouch_v1_11.order_classification = {}
@@ -921,7 +921,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_classification.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Order reference number unique within trading day
 
 jnx_jnxequities_pts_ouch_v1_11.order_number = {}
@@ -949,7 +949,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Reason: Reason the order was rejected
 
 jnx_jnxequities_pts_ouch_v1_11.order_rejected_reason = {}
@@ -995,7 +995,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_rejected_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State: Order state upon acceptance
 
 jnx_jnxequities_pts_ouch_v1_11.order_state = {}
@@ -1028,7 +1028,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_state.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Token: Must be unique per Ouch account within a trading day and increase on each subsequent
 -- transaction
 
@@ -1057,7 +1057,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_token.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Id: 4 digit Quick code
 
 jnx_jnxequities_pts_ouch_v1_11.orderbook_id = {}
@@ -1085,7 +1085,7 @@ jnx_jnxequities_pts_ouch_v1_11.orderbook_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 jnx_jnxequities_pts_ouch_v1_11.packet_length = {}
@@ -1113,7 +1113,7 @@ jnx_jnxequities_pts_ouch_v1_11.packet_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 jnx_jnxequities_pts_ouch_v1_11.password = {}
@@ -1138,7 +1138,7 @@ jnx_jnxequities_pts_ouch_v1_11.password.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Order Token: Order token of replaced order
 
 jnx_jnxequities_pts_ouch_v1_11.previous_order_token = {}
@@ -1166,7 +1166,7 @@ jnx_jnxequities_pts_ouch_v1_11.previous_order_token.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price
 
 jnx_jnxequities_pts_ouch_v1_11.price = {}
@@ -1200,7 +1200,7 @@ jnx_jnxequities_pts_ouch_v1_11.price.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares
 
 jnx_jnxequities_pts_ouch_v1_11.quantity = {}
@@ -1228,7 +1228,7 @@ jnx_jnxequities_pts_ouch_v1_11.quantity.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Prevented From Trading: Number of shares that would have executed if the trade had
 -- occurred
 
@@ -1257,7 +1257,7 @@ jnx_jnxequities_pts_ouch_v1_11.quantity_prevented_from_trading.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 jnx_jnxequities_pts_ouch_v1_11.reject_reason_code = {}
@@ -1290,7 +1290,7 @@ jnx_jnxequities_pts_ouch_v1_11.reject_reason_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replacement Order Token: Must be unique per Ouch account within a trading day and increase on
 -- each subsequent transaction
 
@@ -1319,7 +1319,7 @@ jnx_jnxequities_pts_ouch_v1_11.replacement_order_token.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1360,7 +1360,7 @@ jnx_jnxequities_pts_ouch_v1_11.requested_sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1386,7 +1386,7 @@ jnx_jnxequities_pts_ouch_v1_11.requested_session.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 jnx_jnxequities_pts_ouch_v1_11.sequenced_message_type = {}
@@ -1424,7 +1424,7 @@ jnx_jnxequities_pts_ouch_v1_11.sequenced_message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 jnx_jnxequities_pts_ouch_v1_11.server_packet_type = {}
@@ -1461,7 +1461,7 @@ jnx_jnxequities_pts_ouch_v1_11.server_packet_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: System event code
 
 jnx_jnxequities_pts_ouch_v1_11.system_event = {}
@@ -1494,7 +1494,7 @@ jnx_jnxequities_pts_ouch_v1_11.system_event.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: How long the order remains in effect
 
 jnx_jnxequities_pts_ouch_v1_11.time_in_force = {}
@@ -1527,7 +1527,7 @@ jnx_jnxequities_pts_ouch_v1_11.time_in_force.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Number of nanoseconds past midnight of the current calendar date
 
 jnx_jnxequities_pts_ouch_v1_11.timestamp = {}
@@ -1586,7 +1586,7 @@ jnx_jnxequities_pts_ouch_v1_11.timestamp.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 jnx_jnxequities_pts_ouch_v1_11.unsequenced_message_type = {}
@@ -1620,7 +1620,7 @@ jnx_jnxequities_pts_ouch_v1_11.unsequenced_message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 jnx_jnxequities_pts_ouch_v1_11.username = {}
@@ -1650,7 +1650,7 @@ end
 -- Dissect Jnx JnxEquities Pts Ouch 1.11
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1670,7 +1670,7 @@ jnx_jnxequities_pts_ouch_v1_11.end_of_session.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1690,7 +1690,7 @@ jnx_jnxequities_pts_ouch_v1_11.server_heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Message: An Order Rejected Message may be sent in response to an Enter Order
 -- Message if the order cannot be accepted
 
@@ -1741,7 +1741,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_rejected_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An Order Executed Message denotes that all or part of an order has been
 -- executed
 
@@ -1804,7 +1804,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_executed_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Aiq Canceled Message: An Order AIQ Canceled Message denotes that an order has been canceled
 -- by Japannext PTS to prevent a self-trade
 
@@ -1871,7 +1871,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_aiq_canceled_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Message: An Order Canceled Message denotes that an order has been canceled
 
 jnx_jnxequities_pts_ouch_v1_11.order_canceled_message = {}
@@ -1925,7 +1925,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_canceled_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: An Order Replaced Message acknowledges the receipt and acceptance of a
 -- valid Replace Order Message
 
@@ -2016,7 +2016,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_replaced_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Message: An Order Accepted Message acknowledges the receipt and acceptance of a
 -- valid Enter Order Message
 
@@ -2123,7 +2123,7 @@ jnx_jnxequities_pts_ouch_v1_11.order_accepted_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: A System Event Message signals a Japannext PTS system-wide event
 
 jnx_jnxequities_pts_ouch_v1_11.system_event_message = {}
@@ -2169,7 +2169,7 @@ jnx_jnxequities_pts_ouch_v1_11.system_event_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2196,7 +2196,7 @@ jnx_jnxequities_pts_ouch_v1_11.sequenced_message.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2290,7 +2290,7 @@ jnx_jnxequities_pts_ouch_v1_11.sequenced_data_packet.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2333,7 +2333,7 @@ jnx_jnxequities_pts_ouch_v1_11.login_rejected_packet.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2387,7 +2387,7 @@ jnx_jnxequities_pts_ouch_v1_11.login_accepted_packet.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2443,7 +2443,7 @@ jnx_jnxequities_pts_ouch_v1_11.debug_packet.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 jnx_jnxequities_pts_ouch_v1_11.server_payload = {}
@@ -2468,7 +2468,7 @@ jnx_jnxequities_pts_ouch_v1_11.server_payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 jnx_jnxequities_pts_ouch_v1_11.server_packet_header = {}
@@ -2514,7 +2514,7 @@ jnx_jnxequities_pts_ouch_v1_11.server_packet_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 jnx_jnxequities_pts_ouch_v1_11.server_soup_bin_tcp_packet = {}
@@ -2595,7 +2595,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 jnx_jnxequities_pts_ouch_v1_11.server_packet = {}
@@ -2649,7 +2649,7 @@ jnx_jnxequities_pts_ouch_v1_11.server_packet.dissect = function(buffer, packet, 
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2669,7 +2669,7 @@ jnx_jnxequities_pts_ouch_v1_11.logout_request.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2689,7 +2689,7 @@ jnx_jnxequities_pts_ouch_v1_11.client_heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: A Cancel Order Message is used to request that an order be canceled
 
 jnx_jnxequities_pts_ouch_v1_11.cancel_order_message = {}
@@ -2735,7 +2735,7 @@ jnx_jnxequities_pts_ouch_v1_11.cancel_order_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: A Replace Order Message is used to modify an existing order
 
 jnx_jnxequities_pts_ouch_v1_11.replace_order_message = {}
@@ -2801,7 +2801,7 @@ jnx_jnxequities_pts_ouch_v1_11.replace_order_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message: An Enter Order Message is used to enter a new order into the Japannext PTS
 -- execution system
 
@@ -2896,7 +2896,7 @@ jnx_jnxequities_pts_ouch_v1_11.enter_order_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2919,7 +2919,7 @@ jnx_jnxequities_pts_ouch_v1_11.unsequenced_message.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -2975,7 +2975,7 @@ jnx_jnxequities_pts_ouch_v1_11.unsequenced_data_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3030,7 +3030,7 @@ jnx_jnxequities_pts_ouch_v1_11.login_request_packet.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 jnx_jnxequities_pts_ouch_v1_11.client_payload = {}
@@ -3054,7 +3054,7 @@ jnx_jnxequities_pts_ouch_v1_11.client_payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 jnx_jnxequities_pts_ouch_v1_11.client_packet_header = {}
@@ -3100,7 +3100,7 @@ jnx_jnxequities_pts_ouch_v1_11.client_packet_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 jnx_jnxequities_pts_ouch_v1_11.client_soup_bin_tcp_packet = {}
@@ -3181,7 +3181,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 jnx_jnxequities_pts_ouch_v1_11.client_packet = {}

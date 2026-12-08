@@ -254,7 +254,7 @@ end
 -- Nyse GlobalOtc Bbo Xdp 2.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The Ask price. Use the Price scale from the Symbol Index message.
 
 nyse_globalotc_bbo_xdp_v2_5.ask_price = {}
@@ -282,7 +282,7 @@ nyse_globalotc_bbo_xdp_v2_5.ask_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Volume: The aggregate size at the ask price.
 
 nyse_globalotc_bbo_xdp_v2_5.ask_volume = {}
@@ -310,7 +310,7 @@ nyse_globalotc_bbo_xdp_v2_5.ask_volume.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_globalotc_bbo_xdp_v2_5.begin_seq_num = {}
@@ -338,7 +338,7 @@ nyse_globalotc_bbo_xdp_v2_5.begin_seq_num.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The Bid price. Use the Price scale from the Symbol Index message.
 
 nyse_globalotc_bbo_xdp_v2_5.bid_price = {}
@@ -366,7 +366,7 @@ nyse_globalotc_bbo_xdp_v2_5.bid_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Volume: The aggregate size at the bid price.
 
 nyse_globalotc_bbo_xdp_v2_5.bid_volume = {}
@@ -394,7 +394,7 @@ nyse_globalotc_bbo_xdp_v2_5.bid_volume.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_globalotc_bbo_xdp_v2_5.channel_id = {}
@@ -422,7 +422,7 @@ nyse_globalotc_bbo_xdp_v2_5.channel_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update
 
 nyse_globalotc_bbo_xdp_v2_5.current_refresh_pkt = {}
@@ -450,7 +450,7 @@ nyse_globalotc_bbo_xdp_v2_5.current_refresh_pkt.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message.
 
@@ -493,7 +493,7 @@ nyse_globalotc_bbo_xdp_v2_5.delivery_flag.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_globalotc_bbo_xdp_v2_5.end_seq_num = {}
@@ -521,7 +521,7 @@ nyse_globalotc_bbo_xdp_v2_5.end_seq_num.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed
 
 nyse_globalotc_bbo_xdp_v2_5.exchange_code = {}
@@ -587,7 +587,7 @@ nyse_globalotc_bbo_xdp_v2_5.exchange_code.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: Halt condition indicator
 
 nyse_globalotc_bbo_xdp_v2_5.halt_condition = {}
@@ -662,7 +662,7 @@ nyse_globalotc_bbo_xdp_v2_5.halt_condition.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_globalotc_bbo_xdp_v2_5.id = {}
@@ -690,7 +690,7 @@ nyse_globalotc_bbo_xdp_v2_5.id.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -719,7 +719,7 @@ nyse_globalotc_bbo_xdp_v2_5.last_seq_num.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state of this symbol as of this symbol sequence number.
 
@@ -748,7 +748,7 @@ nyse_globalotc_bbo_xdp_v2_5.last_symbol_seq_num.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_globalotc_bbo_xdp_v2_5.lot_size = {}
@@ -776,7 +776,7 @@ nyse_globalotc_bbo_xdp_v2_5.lot_size.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market
 
 nyse_globalotc_bbo_xdp_v2_5.market_id = {}
@@ -815,7 +815,7 @@ nyse_globalotc_bbo_xdp_v2_5.market_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -854,7 +854,7 @@ nyse_globalotc_bbo_xdp_v2_5.market_state.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in this packet
 
 nyse_globalotc_bbo_xdp_v2_5.message_count = {}
@@ -882,7 +882,7 @@ nyse_globalotc_bbo_xdp_v2_5.message_count.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_globalotc_bbo_xdp_v2_5.message_size = {}
@@ -910,7 +910,7 @@ nyse_globalotc_bbo_xdp_v2_5.message_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_globalotc_bbo_xdp_v2_5.message_type = {}
@@ -955,7 +955,7 @@ nyse_globalotc_bbo_xdp_v2_5.message_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
 -- for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -984,7 +984,7 @@ nyse_globalotc_bbo_xdp_v2_5.mpv.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_globalotc_bbo_xdp_v2_5.nanoseconds = {}
@@ -1012,7 +1012,7 @@ nyse_globalotc_bbo_xdp_v2_5.nanoseconds.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol
 
 nyse_globalotc_bbo_xdp_v2_5.next_source_seq_num = {}
@@ -1040,7 +1040,7 @@ nyse_globalotc_bbo_xdp_v2_5.next_source_seq_num.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_globalotc_bbo_xdp_v2_5.packet_size = {}
@@ -1068,7 +1068,7 @@ nyse_globalotc_bbo_xdp_v2_5.packet_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day’s closing price for this security.
 
 nyse_globalotc_bbo_xdp_v2_5.prev_close_price = {}
@@ -1096,7 +1096,7 @@ nyse_globalotc_bbo_xdp_v2_5.prev_close_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day’s closing volume for the security.
 
 nyse_globalotc_bbo_xdp_v2_5.prev_close_volume = {}
@@ -1124,7 +1124,7 @@ nyse_globalotc_bbo_xdp_v2_5.prev_close_volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0
 
 nyse_globalotc_bbo_xdp_v2_5.price_1 = {}
@@ -1152,7 +1152,7 @@ nyse_globalotc_bbo_xdp_v2_5.price_1.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0
 
 nyse_globalotc_bbo_xdp_v2_5.price_2 = {}
@@ -1180,7 +1180,7 @@ nyse_globalotc_bbo_xdp_v2_5.price_2.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: All Penny, Penny/Nickel, Nickel/Dime
 
 nyse_globalotc_bbo_xdp_v2_5.price_resolution = {}
@@ -1208,7 +1208,7 @@ nyse_globalotc_bbo_xdp_v2_5.price_resolution.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_globalotc_bbo_xdp_v2_5.price_scale_code = {}
@@ -1246,7 +1246,7 @@ nyse_globalotc_bbo_xdp_v2_5.price_scale_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed’s client specification.
 
 nyse_globalotc_bbo_xdp_v2_5.product_id = {}
@@ -1274,7 +1274,7 @@ nyse_globalotc_bbo_xdp_v2_5.product_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Quote condition values. For Global OTC, only condition R is applicable.
 
 nyse_globalotc_bbo_xdp_v2_5.quote_condition = {}
@@ -1325,7 +1325,7 @@ nyse_globalotc_bbo_xdp_v2_5.quote_condition.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client.
 
 nyse_globalotc_bbo_xdp_v2_5.request_seq_num = {}
@@ -1353,7 +1353,7 @@ nyse_globalotc_bbo_xdp_v2_5.request_seq_num.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field is reserved for future use
 
 nyse_globalotc_bbo_xdp_v2_5.reserved_1 = {}
@@ -1381,7 +1381,7 @@ nyse_globalotc_bbo_xdp_v2_5.reserved_1.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use. Disregard any content.
 
 nyse_globalotc_bbo_xdp_v2_5.reserved_2 = {}
@@ -1409,7 +1409,7 @@ nyse_globalotc_bbo_xdp_v2_5.reserved_2.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_globalotc_bbo_xdp_v2_5.reserved_4 = {}
@@ -1437,7 +1437,7 @@ nyse_globalotc_bbo_xdp_v2_5.reserved_4.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information.
 
 nyse_globalotc_bbo_xdp_v2_5.retransmit_method = {}
@@ -1469,7 +1469,7 @@ nyse_globalotc_bbo_xdp_v2_5.retransmit_method.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted
 
 nyse_globalotc_bbo_xdp_v2_5.round_lot = {}
@@ -1507,7 +1507,7 @@ nyse_globalotc_bbo_xdp_v2_5.round_lot.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
 -- 1, 1970 00:00:00 UTC.
 
@@ -1536,7 +1536,7 @@ nyse_globalotc_bbo_xdp_v2_5.seconds.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_globalotc_bbo_xdp_v2_5.security_status = {}
@@ -1623,7 +1623,7 @@ nyse_globalotc_bbo_xdp_v2_5.security_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Arca, National and American
 
 nyse_globalotc_bbo_xdp_v2_5.security_type = {}
@@ -1710,7 +1710,7 @@ nyse_globalotc_bbo_xdp_v2_5.security_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The message sequence number of the first message in this packet
 
 nyse_globalotc_bbo_xdp_v2_5.sequence_number = {}
@@ -1738,7 +1738,7 @@ nyse_globalotc_bbo_xdp_v2_5.sequence_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_globalotc_bbo_xdp_v2_5.session_state = {}
@@ -1781,7 +1781,7 @@ nyse_globalotc_bbo_xdp_v2_5.session_state.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission . This field is up to 9
 -- characters, null terminated.
 
@@ -1823,7 +1823,7 @@ nyse_globalotc_bbo_xdp_v2_5.source_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -1864,7 +1864,7 @@ nyse_globalotc_bbo_xdp_v2_5.source_time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the SourceTime
 
 nyse_globalotc_bbo_xdp_v2_5.source_time_ns = {}
@@ -1892,7 +1892,7 @@ nyse_globalotc_bbo_xdp_v2_5.source_time_ns.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code. Valid
 
@@ -1931,7 +1931,7 @@ nyse_globalotc_bbo_xdp_v2_5.ssr_state.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2028,7 +2028,7 @@ nyse_globalotc_bbo_xdp_v2_5.ssr_triggering_exchange_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: This field is only populated when securityStatus = A and this security is
 -- listed on this exchange
 
@@ -2057,7 +2057,7 @@ nyse_globalotc_bbo_xdp_v2_5.ssr_triggering_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_globalotc_bbo_xdp_v2_5.status = {}
@@ -2095,7 +2095,7 @@ nyse_globalotc_bbo_xdp_v2_5.status.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_globalotc_bbo_xdp_v2_5.symbol = {}
@@ -2136,7 +2136,7 @@ nyse_globalotc_bbo_xdp_v2_5.symbol.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The unique ID of this symbol for all products within this market. This ID cannot be
 -- used to cross reference a security between markets.
 
@@ -2206,7 +2206,7 @@ nyse_globalotc_bbo_xdp_v2_5.symbol_index.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: Reserved for future use. Ignore any content. This usage will become standard
 -- across all products in future releases.
 
@@ -2235,7 +2235,7 @@ nyse_globalotc_bbo_xdp_v2_5.symbol_seq_num.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_globalotc_bbo_xdp_v2_5.system_id = {}
@@ -2263,7 +2263,7 @@ nyse_globalotc_bbo_xdp_v2_5.system_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Format : HHMMSSmmm (mmm = milliseconds)
 
 nyse_globalotc_bbo_xdp_v2_5.time = {}
@@ -2301,7 +2301,7 @@ nyse_globalotc_bbo_xdp_v2_5.time.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update
 
 nyse_globalotc_bbo_xdp_v2_5.total_refresh_pkts = {}
@@ -2329,7 +2329,7 @@ nyse_globalotc_bbo_xdp_v2_5.total_refresh_pkts.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session: Trading session value
 
 nyse_globalotc_bbo_xdp_v2_5.trading_session = {}
@@ -2357,7 +2357,7 @@ nyse_globalotc_bbo_xdp_v2_5.trading_session.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100
 
@@ -2386,7 +2386,7 @@ nyse_globalotc_bbo_xdp_v2_5.unit_of_trade.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Calculate
 
 nyse_globalotc_bbo_xdp_v2_5.ask_price_calculate = {}
@@ -2426,7 +2426,7 @@ nyse_globalotc_bbo_xdp_v2_5.ask_price_calculate.dissect = function(buffer, offse
   return nyse_globalotc_bbo_xdp_v2_5.ask_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Calculate
 
 nyse_globalotc_bbo_xdp_v2_5.bid_price_calculate = {}
@@ -2466,7 +2466,7 @@ nyse_globalotc_bbo_xdp_v2_5.bid_price_calculate.dissect = function(buffer, offse
   return nyse_globalotc_bbo_xdp_v2_5.bid_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price Calculate
 
 nyse_globalotc_bbo_xdp_v2_5.prev_close_price_calculate = {}
@@ -2507,7 +2507,7 @@ nyse_globalotc_bbo_xdp_v2_5.prev_close_price_calculate.dissect = function(buffer
   return nyse_globalotc_bbo_xdp_v2_5.prev_close_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1 Calculate
 
 nyse_globalotc_bbo_xdp_v2_5.price_1_calculate = {}
@@ -2547,7 +2547,7 @@ nyse_globalotc_bbo_xdp_v2_5.price_1_calculate.dissect = function(buffer, offset,
   return nyse_globalotc_bbo_xdp_v2_5.price_1.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2 Calculate
 
 nyse_globalotc_bbo_xdp_v2_5.price_2_calculate = {}
@@ -2587,7 +2587,7 @@ nyse_globalotc_bbo_xdp_v2_5.price_2_calculate.dissect = function(buffer, offset,
   return nyse_globalotc_bbo_xdp_v2_5.price_2.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_globalotc_bbo_xdp_v2_5.timestamp = {}
@@ -2642,7 +2642,7 @@ end
 -- Dissect Nyse GlobalOtc Bbo Xdp 2.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message: A quote message is sent when any event results in a new top of book value on
 -- either side of the market.
 
@@ -2721,7 +2721,7 @@ nyse_globalotc_bbo_xdp_v2_5.quote_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_globalotc_bbo_xdp_v2_5.full_refresh_header = {}
@@ -2767,7 +2767,7 @@ nyse_globalotc_bbo_xdp_v2_5.full_refresh_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels is of this type.
 
@@ -2836,7 +2836,7 @@ nyse_globalotc_bbo_xdp_v2_5.refresh_header_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -2946,7 +2946,7 @@ nyse_globalotc_bbo_xdp_v2_5.security_status_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Change Message: This message announces the start of a new trading session for a
 -- specified symbol.
 
@@ -3012,7 +3012,7 @@ nyse_globalotc_bbo_xdp_v2_5.trading_session_change_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an XDP Publisher,
 -- the publisher may send a full state refresh for every symbol affected. This kind of unrequested
 -- refresh is preceded by a Symbol Clear message. The client should react to receipt of a Symbol
@@ -3077,7 +3077,7 @@ nyse_globalotc_bbo_xdp_v2_5.symbol_clear_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
 -- to inform clients of unavailability of a range of messages (or part of a range) for which they
 -- may have requested a retransmission.
@@ -3133,7 +3133,7 @@ nyse_globalotc_bbo_xdp_v2_5.message_unavailable_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Retransmission Request message via TCP
 -- to the Request Controller. A Request Response message will be sent over the TCP connection back
@@ -3191,7 +3191,7 @@ nyse_globalotc_bbo_xdp_v2_5.refresh_request_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -3250,7 +3250,7 @@ nyse_globalotc_bbo_xdp_v2_5.symbol_index_mapping_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -3294,7 +3294,7 @@ nyse_globalotc_bbo_xdp_v2_5.heartbeat_response_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client’s request for retransmission, refresh or Symbol Mapping messages.
 
@@ -3361,7 +3361,7 @@ nyse_globalotc_bbo_xdp_v2_5.request_response_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller. A Request Response message will be sent over the TCP connection back to the
@@ -3423,7 +3423,7 @@ nyse_globalotc_bbo_xdp_v2_5.retransmission_request_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or XDP Publisher
 -- failover. It provides referential data for a single specified symbol.
@@ -3553,7 +3553,7 @@ nyse_globalotc_bbo_xdp_v2_5.symbol_index_mapping_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: This message is sent at the start of every second during periods
 -- of active data publication.
 
@@ -3611,7 +3611,7 @@ nyse_globalotc_bbo_xdp_v2_5.source_time_reference_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -3673,7 +3673,7 @@ nyse_globalotc_bbo_xdp_v2_5.sequence_number_reset_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_globalotc_bbo_xdp_v2_5.payload = {}
@@ -3706,7 +3706,7 @@ nyse_globalotc_bbo_xdp_v2_5.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nyse_globalotc_bbo_xdp_v2_5.message_header = {}
@@ -3752,7 +3752,7 @@ nyse_globalotc_bbo_xdp_v2_5.message_header.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nyse_globalotc_bbo_xdp_v2_5.message = {}
@@ -3818,7 +3818,7 @@ nyse_globalotc_bbo_xdp_v2_5.message.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_globalotc_bbo_xdp_v2_5.send_time = {}
@@ -3881,7 +3881,7 @@ nyse_globalotc_bbo_xdp_v2_5.send_time.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nyse_globalotc_bbo_xdp_v2_5.packet_header = {}
@@ -3939,7 +3939,7 @@ nyse_globalotc_bbo_xdp_v2_5.packet_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Xdp Udp Packet
 
 nyse_globalotc_bbo_xdp_v2_5.packet = {}

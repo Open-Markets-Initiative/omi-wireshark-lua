@@ -305,7 +305,7 @@ end
 -- Szse SzseSecurities TcpMarketData SzseBinary 1.17 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amounts Status: Status of the amount
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.amounts_status = {}
@@ -339,7 +339,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.amounts_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Beg Seq Num: The starting sequence number, effective when ResendType=1, indicating the area
 -- of record number
 
@@ -368,7 +368,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_beg_seq_num.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl End Seq Num: The ending sequence number. When ResendType=1 it indicates the area of record
 -- number. When ApplEndSeqNum=0 the Market Data GateWay sets it to the max value of this channel
 -- data record in memory on receiving the request
@@ -398,7 +398,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_end_seq_num.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Last Seq Num: Sequence number of the last market data message
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_last_seq_num = {}
@@ -426,7 +426,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_last_seq_num.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Num: Message sequence number, starting from 1
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_seq_num = {}
@@ -454,7 +454,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.appl_seq_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Value Trade: Auction value of matching deal
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_value_trade = {}
@@ -488,7 +488,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_value_trade.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Volume Trade: Auction Volume of matching deal
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_volume_trade = {}
@@ -522,7 +522,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.auction_volume_trade.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Appl Seq Num: Index of buy order, starting from 1, 0 stands for no related orders
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_appl_seq_num = {}
@@ -550,7 +550,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_appl_seq_num.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Exec Inst Type: Bid transaction method
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_exec_inst_type = {}
@@ -584,7 +584,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_exec_inst_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trans Type: Bid transaction type
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_trans_type = {}
@@ -618,7 +618,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.bid_trans_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Length: The length of a message body
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.body_length = {}
@@ -646,7 +646,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.body_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reason: Reasons of rejection
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_reason = {}
@@ -674,7 +674,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_reason.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Ref Id: Business Layer ID of the rejected message
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_ref_id = {}
@@ -699,7 +699,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_ref_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Text: Explanation of rejection reasons, may include Chinese characters
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_text = {}
@@ -724,7 +724,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_text.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel No: Channel code
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_no = {}
@@ -752,7 +752,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_no.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Checksum: The checksum of a message, the sum of every byte from the start of the message header
 -- through the end of the message body taken modulo 256
 
@@ -798,7 +798,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.checksum.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Event End Time: Ending time of the cooling-off period
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_end_time = {}
@@ -849,7 +849,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_end_time.dissec
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Event Start Time: Starting time of the cooling-off period
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_start_time = {}
@@ -900,7 +900,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_start_time.diss
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Confirm Id: Confirmed ID of a quote. When ConfirmID is null this is an indication of interest,
 -- otherwise a quote
 
@@ -926,7 +926,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.confirm_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contact Info: Contact information, may include Chinese characters
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contact_info = {}
@@ -951,7 +951,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contact_info.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contactor: Contact person, may include Chinese characters
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contactor = {}
@@ -976,7 +976,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.contactor.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Appl Ver Id: Binary protocol version, in the form n.xy; the communication version of this
 -- specification is 1.02
 
@@ -1002,7 +1002,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.default_appl_ver_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Channel: Ending remark of channel
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.end_of_channel = {}
@@ -1030,7 +1030,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.end_of_channel.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Type of Execution
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.exec_type = {}
@@ -1063,7 +1063,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.exec_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Days: Term, in days
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_days = {}
@@ -1091,7 +1091,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_days.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Type: Type of term
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_type = {}
@@ -1123,7 +1123,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.expiration_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status: Security status. Each byte displays one status, at most 8 concurrently
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.financial_status = {}
@@ -1153,7 +1153,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.financial_status.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: Announcement title, may include Chinese characters
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.headline = {}
@@ -1178,7 +1178,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.headline.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int: Interval of heartbeats, in seconds, provided to Market Data GateWay by Vendor
 -- Supplied System upon a logon
 
@@ -1207,7 +1207,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.heart_bt_int.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Price: High limit price, 0 means no high limit price
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.high_limit_price = {}
@@ -1241,7 +1241,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.high_limit_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Id
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_id = {}
@@ -1266,7 +1266,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Name
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_name = {}
@@ -1291,7 +1291,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_name.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Type
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_type = {}
@@ -1323,7 +1323,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.investor_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Order price
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_px = {}
@@ -1357,7 +1357,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_px.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Order volume
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_qty = {}
@@ -1391,7 +1391,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.last_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Price
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.low_limit_price = {}
@@ -1425,7 +1425,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.low_limit_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Margin Price: Marginal price. Reveals the marginal price of a bidding transaction won by multiple
 -- entities at a single price or at multiple prices; meaningless for other bidding transaction
 -- methods, fixed fill -999999999.9999
@@ -1461,7 +1461,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.margin_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Market code
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_id = {}
@@ -1490,7 +1490,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Market segment ID, reserved
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_segment_id = {}
@@ -1515,7 +1515,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.market_segment_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px: Price, carrying eighteen digits of which six are decimal
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_px = {}
@@ -1549,7 +1549,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_px.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size: Quantity
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_size = {}
@@ -1583,7 +1583,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_size.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Type of market data entries
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_type = {}
@@ -1650,7 +1650,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entry_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Price Level: Level of a bid or offer in the order book
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_price_level = {}
@@ -1678,7 +1678,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_price_level.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Stream Id: Category of market data
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_id = {}
@@ -1732,7 +1732,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Id: Transaction member's ID
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.member_id = {}
@@ -1757,7 +1757,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.member_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.memo = {}
@@ -1782,7 +1782,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.memo.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum number of transactions, applicable to Click Deal market data
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.min_qty = {}
@@ -1816,7 +1816,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.min_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of a message
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.msg_type = {}
@@ -1878,7 +1878,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.msg_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Id: Unique mark of the announcement. Empty strings indicate announcement summary, which will
 -- be sent repeatedly
 
@@ -1904,7 +1904,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.news_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Complex Event Times: Number of cooling-off periods of VCM. 1 means it is in the cooling-off
 -- period of VCM, followed by the starting and ending time of the period
 
@@ -1933,7 +1933,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_complex_event_times.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Entries: Number of market data entries
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_entries = {}
@@ -1961,7 +1961,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_entries.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Stream Id: Number of market data types
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_stream_id = {}
@@ -1989,7 +1989,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_md_stream_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Orders: Number of orders disclosed at this price level, 0 indicates it is not shown
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_orders = {}
@@ -2017,7 +2017,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_orders.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Sub Trading Phase Codes: Number of the trading phase subdivision
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_sub_trading_phase_codes = {}
@@ -2045,7 +2045,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_sub_trading_phase_codes.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Switch: Number of switch
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_switch = {}
@@ -2073,7 +2073,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.no_switch.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Trades: Number of trades
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.num_trades = {}
@@ -2101,7 +2101,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.num_trades.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: Number of total orders on this price level, 0 indicates it is not shown
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.number_of_orders = {}
@@ -2129,7 +2129,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.number_of_orders.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Appl Seq Num: Index of sell order, starting from 1, 0 stands for no related orders
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.offer_appl_seq_num = {}
@@ -2157,7 +2157,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.offer_appl_seq_num.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Type of order
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ord_type = {}
@@ -2191,7 +2191,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ord_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Quantity of orders
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_qty = {}
@@ -2225,7 +2225,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time: Originated time of data
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orig_time = {}
@@ -2276,7 +2276,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orig_time.dissect = function(
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.password = {}
@@ -2301,7 +2301,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.password.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Amt: Intraday remaining amount, fixed at 0.0000 when the amount is not available
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.pos_amt = {}
@@ -2335,7 +2335,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.pos_amt.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Px: Previous close price
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.prev_close_px = {}
@@ -2369,7 +2369,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.prev_close_px.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.price = {}
@@ -2403,7 +2403,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id: Quote message ID, applicable to click deal market data only
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.quote_id = {}
@@ -2428,7 +2428,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.quote_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data: Binary data, its length given by the leading RawDataLength
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data = {}
@@ -2449,7 +2449,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data Format: Format of binary data, such as TXT, PDF or DOC
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_format = {}
@@ -2474,7 +2474,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_format.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data Length: Length of binary data
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_length = {}
@@ -2502,7 +2502,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.raw_data_length.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type: Message type of the rejected message
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_msg_type = {}
@@ -2530,7 +2530,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_msg_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Num: Sequence number of the rejected message
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_seq_num = {}
@@ -2558,7 +2558,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.ref_seq_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Text: Only effective when the Market Data GateWay front-end processor returns to the
 -- Vendor Supplied System server. If the request is rejected the failure code is returned in this
 -- field
@@ -2585,7 +2585,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.reject_text.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Status: Re-transmitting status, only effective when the Market Data GateWay front-end
 -- processor returns to the Vendor Supplied System server
 
@@ -2621,7 +2621,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Type: Category of Re-transmission
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_type = {}
@@ -2654,7 +2654,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.resend_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: Bid session ID
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.secondary_order_id = {}
@@ -2679,7 +2679,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.secondary_order_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Security code
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id = {}
@@ -2704,7 +2704,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Source: Source of security code
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id_source = {}
@@ -2734,7 +2734,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_id_source.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Switch Status: Status of security switch
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_status = {}
@@ -2762,7 +2762,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_status.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Switch Type: Type of switch
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_type = {}
@@ -2822,7 +2822,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.security_switch_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Comp Id: ID number of the sender
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sender_comp_id = {}
@@ -2847,7 +2847,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sender_comp_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Status: Session status at a logout
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.session_status = {}
@@ -2891,7 +2891,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.session_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Period: Settlement period
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_period = {}
@@ -2919,7 +2919,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_period.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Type: Settlement type
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_type = {}
@@ -2952,7 +2952,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.settl_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of buy or sell
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.side = {}
@@ -2987,7 +2987,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.side.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Num: Number of stocks
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.stock_num = {}
@@ -3015,7 +3015,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.stock_num.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Trading Phase Code: Trading phase code corresponding to the trading type
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_code = {}
@@ -3040,7 +3040,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Comp Id: ID number of the receiver
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.target_comp_id = {}
@@ -3065,7 +3065,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.target_comp_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Further explanations of logout reasons
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.text = {}
@@ -3090,7 +3090,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.text.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Thredhold Amount: Daily initial amount
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.thredhold_amount = {}
@@ -3124,7 +3124,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.thredhold_amount.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Value Trade: Total value of trades
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_value_trade = {}
@@ -3158,7 +3158,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_value_trade.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Trade: Total volume of trades
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_volume_trade = {}
@@ -3192,7 +3192,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.total_volume_trade.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses End Time: Ending time of a trading session, reserved
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_end_time = {}
@@ -3243,7 +3243,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_end_time.dissect = f
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Start Time: Starting time of a trading session, reserved
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_start_time = {}
@@ -3294,7 +3294,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_start_time.dissect =
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status: Trading session status, reserved
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_status = {}
@@ -3322,7 +3322,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trad_ses_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_date = {}
@@ -3353,7 +3353,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Code
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trader_code = {}
@@ -3378,7 +3378,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trader_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Code: Trading phase code of the product. The No.0 digit carries the trading phase,
 -- S=start before the market opened, O=Opening call auction, T=Continuous bidding, B=Closed,
 -- C=Closing call auction, E=Closed market, H=Temporary trading halts, A=After-hours Dealing,
@@ -3407,7 +3407,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_phase_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_id = {}
@@ -3436,7 +3436,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id: Trading session sub-ID
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_sub_id = {}
@@ -3479,7 +3479,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_session_sub_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Type
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_type = {}
@@ -3515,7 +3515,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trading_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transac Time: Time of order
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transac_time = {}
@@ -3566,7 +3566,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transac_time.dissect = functi
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Num: The number of client users connected to this Vendor Supplied System at the current time
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.user_num = {}
@@ -3594,7 +3594,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.user_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version Code: Code of version
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.version_code = {}
@@ -3629,7 +3629,7 @@ end
 -- Dissect Szse SzseSecurities TcpMarketData SzseBinary 1.17
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Tail: Szse Mdgw Message Tail, defining the checksum of a message, transmitted without
 -- encryption
 
@@ -3672,7 +3672,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_tail.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Tick Data Of Bid Quotation Message: Transaction tick carrying market data category
 -- 416, spot bond trading bidding deal.
 
@@ -3775,7 +3775,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bid_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Tick Data Of Spot Bond Trading Quotation Message: Transaction tick carrying market
 -- data categories 412 spot bond trading negotiated deal, 413 click deal, 414 inquiry deal and 417
 -- large amount matching deal, for spot bond trading other than bid.
@@ -3867,7 +3867,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_spot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Tick Data Of Bond General Pledged Repo Message: Transaction tick carrying market data
 -- categories 021 bond general pledged repo matching deal and 411 spot bond trading matching deal.
 
@@ -3950,7 +3950,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_bond
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Tick Data Of Security Lending Message: Transaction tick carrying market data category
 -- 071, security lending.
 
@@ -4033,7 +4033,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_secu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Tick Data Of Negotiable Trade Message: Transaction tick carrying market data
 -- categories 051 indication of interest of negotiable trade and 052 quote of negotiable trade.
 
@@ -4116,7 +4116,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_of_nego
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Tick Data In Call Auction Message: Transaction tick carrying market data categories
 -- 011 for equities, funds and bonds in the call auction of the spot market, 021 pledge-style repo
 -- and 041 call auction in options. The sequence number of tick order and tick transaction data in
@@ -4201,7 +4201,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.transaction_tick_data_in_call
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Tick Data Of Bid Quotation Message: Order tick carrying market data category 416, spot bond
 -- trading bidding deal, covering the bid order and bid reservation.
 
@@ -4336,7 +4336,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_bid_quotat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Tick Data Of Spot Bond Trading Quotation Message: Order tick carrying market data
 -- categories 415 spot bond trading declaration of intent and 417 spot bond trading large amount
 -- matching deal, for spot bond trading other than bid.
@@ -4452,7 +4452,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Tick Data Of Spot Bond Trading Matching Deal Message: Order tick carrying market data
 -- categories 021 bond general pledged repo matching deal and 411 spot bond trading matching deal.
 
@@ -4531,7 +4531,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_spot_bond_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Tick Data Of Security Lending Message: Order tick carrying market data category 071,
 -- security lending.
 
@@ -4614,7 +4614,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_security_l
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Tick Data Of Negotiable Trade Message: Order tick carrying market data categories 051
 -- indication of interest of negotiable trade and 052 quote of negotiable trade.
 
@@ -4701,7 +4701,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_of_negotiable
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Tick Data In Call Auction Message: Order tick carrying market data categories 011 for
 -- equities, funds and bonds in the call auction of the spot market, 021 pledge-style repo and 041
 -- call auction in options.
@@ -4781,7 +4781,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.order_tick_data_in_call_aucti
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Md Entries: Market data entries carrying a price only
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_md_entries = {}
@@ -4833,7 +4833,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_md_entries.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Real Time Reference Net Value Of Funds Snapshot Message: Snapshot carrying market data category
 -- 930, real time reference net value of funds. PrevClosePx, NumTrades, TotalVolumeTrade and
 -- TotalValueTrade are fixed to 0 for this message.
@@ -4941,7 +4941,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_reference_net_value
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Indicator Snapshot Message: Snapshot carrying market data category 910, statistic
 -- indicators.
 
@@ -5024,7 +5024,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistic_indicator_snapshot_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Snapshot Message: Snapshot carrying market data categories 900 index and 920 CNI Indices
 -- snapshot data.
 
@@ -5131,7 +5131,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.index_snapshot_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Event Times: The starting and ending time of each cooling-off period of VCM
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_times = {}
@@ -5183,7 +5183,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.complex_event_times.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hk Stocks Md Entries: Market data entries carrying a price, a quantity and a book level
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.hk_stocks_md_entries = {}
@@ -5243,7 +5243,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.hk_stocks_md_entries.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Data Of Eligible Hk Stocks Message: Snapshot carrying market data category 630, real
 -- time market data of eligible Hong Kong stocks, including the cooling-off periods of the
 -- Volatility Control Mechanism.
@@ -5365,7 +5365,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_eligible_hk_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Md Entries: Market data entries carrying a price and a quantity only
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_md_entries = {}
@@ -5421,7 +5421,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.trade_md_entries.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Data Of After Hour Trading Message: Snapshot carrying market data category 370, snapshot
 -- of after-hour-trading.
 
@@ -5528,7 +5528,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Data Of After Hour Trading Block Trade Message: Snapshot carrying market data categories
 -- 060 after-hour-trading block trade with close price and 061 after-hour-trading block trade with
 -- volume weighted average price.
@@ -5636,7 +5636,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_after_hour_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Trading Phase Codes: One entry per trading phase subdivision, giving its code and trading
 -- type
 
@@ -5689,7 +5689,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.sub_trading_phase_codes.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orders: The individual order quantities disclosed at this price level
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orders = {}
@@ -5737,7 +5737,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.orders.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entries: Market data entries disclosing the order book, with the orders at each price level
 -- nested inside
 
@@ -5825,7 +5825,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_entries.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Data Of Spot Bond Trading Message: Snapshot carrying market data categories 020 bond
 -- general pledged repo matching deal, 030 bond distribution and 410 spot bond trading. Market data
 -- entries 0 and 1 are used only to reveal the order of matching transactions.
@@ -5958,7 +5958,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_spot_bond_tr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Data Of Cash Auction Message: Snapshot of the cash auction, carrying market data
 -- categories 010 for equities, funds and bonds and 040 for option auction. The call auction
 -- discloses the virtual matched price and quantity in the buy 1 and sell 1 levels, with the bid or
@@ -6068,7 +6068,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.snapshot_data_of_cash_auction
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcements Message: Carries an announcement file. An empty NewsID indicates an announcement
 -- summary, an aggregate list of the current announcement files in text format carried in RawData as
 -- repeated BulletNum, ID, NAME, SIZE and TIME lines; under the multicast distribution protocol the
@@ -6149,7 +6149,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.announcements_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Switch: One entry per security switch, giving its type and status
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.switch = {}
@@ -6201,7 +6201,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.switch.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Real Time Status Of Security Message: Released every 15 seconds, carrying the security status and
 -- the state of each business switch of one security.
 
@@ -6283,7 +6283,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_status_of_security_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Real Time Market Status Message: Released every 3 seconds, carrying the trading session state of
 -- a market and, for stock connect, the daily quota balance.
 
@@ -6370,7 +6370,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.real_time_market_status_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Message: Rejects an application layer message that satisfies the session layer
 -- rules but does not satisfy the rules of the business layer. It reports on an incorrect
 -- re-transmitted message or client user information reporting message declared by the user.
@@ -6430,7 +6430,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.business_reject_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Stream I Ds: One entry per market data type carried on the channel
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_i_ds = {}
@@ -6486,7 +6486,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.md_stream_i_ds.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Of Snapshot Data Channel Message: Each snapshot channel sends the statistic message of
 -- the snapshot channel every 15 seconds.
 
@@ -6553,7 +6553,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.statistics_of_snapshot_data_c
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client User Information Reporting Message: Vendor Supplied System reports the number of client
 -- users connected to it at the current time to the Market Data GateWay front-end processor at
 -- regular intervals. Only the Vendor Supplied System of a vendor sends this message.
@@ -6605,7 +6605,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.client_user_information_repor
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmitting Message: Vendor Supplied System sends a re-transmission message to Market Data
 -- GateWay, which returns the re-transmission data needed followed by a re-transmission message
 -- indicating completion, or the failure reason if it fails. Market Data GateWay handles multiple
@@ -6675,7 +6675,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.retransmitting_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Heartbeat Message: Sent on a market data channel every 3 seconds, carrying the sequence
 -- number of the last market data message on the channel.
 
@@ -6726,7 +6726,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.channel_heartbeat_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Heartbeat message checks the Tcp connection status between Market Data GateWay
 -- and Vendor Supplied System. When one party is at an idle period of data sending it sends a
 -- Heartbeat regularly to check the healthiness of the connection, so both sides transmit this
@@ -6748,7 +6748,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.heartbeat_message.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: When the connection request from Vendor Supplied System is not accepted, Market
 -- Data GateWay sends a logout message to refuse the logon request. Vendor Supplied System also
 -- sends a logout message voluntarily to disconnect, so both sides transmit this message type.
@@ -6796,7 +6796,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logout_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Logon message is the first message sent out to Market Data GateWay by Vendor
 -- Supplied System. Vendor Supplied System sets up a connection with Market Data GateWay through a
 -- logon message, and Market Data GateWay confirms the logon success through a logon message of its
@@ -6857,7 +6857,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.logon_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.payload = {}
@@ -6907,7 +6907,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Szse Mdgw Message Header, defining the type and body length of a message,
 -- transmitted without encryption
 
@@ -6954,7 +6954,7 @@ szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Szse Mdgw Session Message
 
 szse_szsesecurities_tcpmarketdata_szsebinary_v1_17.message = {}

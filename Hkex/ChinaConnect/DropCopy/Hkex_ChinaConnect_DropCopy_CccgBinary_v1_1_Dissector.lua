@@ -315,7 +315,7 @@ end
 -- Hkex ChinaConnect DropCopy CccgBinary 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Location ID: The location ID of the Submitting Broker
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.broker_location_id = {}
@@ -361,7 +361,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.broker_location_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Code: Code specifying the reason for the rejection of the business message:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_code = {}
@@ -395,7 +395,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reference ID: The value of the business-level “ID” field in the message being
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_reference_id = {}
@@ -441,7 +441,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_reference_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Checksum: CRC32C based checksum, polynomial 0x1EDC6F41, over the header and the body
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.checksum = {}
@@ -486,7 +486,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.checksum.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order ID: Client specified identifier of the order.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.client_order_id = {}
@@ -532,7 +532,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.client_order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comp ID: Comp ID assigned to the sender of the message
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.comp_id = {}
@@ -578,7 +578,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.comp_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Copy Message Indicator: Indicates if the message is a drop copy:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.copy_message_indicator = {}
@@ -610,7 +610,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.copy_message_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Broker ID: The Broker ID on the opposite side of the trade
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.counterparty_broker_id = {}
@@ -656,7 +656,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.counterparty_broker_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Quantity: Cumulative execution quantity
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.cumulative_quantity = {}
@@ -690,7 +690,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.cumulative_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last message expected to be resent.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.end_sequence_number = {}
@@ -718,7 +718,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.end_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason: Code to identify the reason for an Execution Report message with Exec
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_restatement_reason = {}
@@ -755,7 +755,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_restatement_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Execution Type that indicates the reason for the generation of the
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_type = {}
@@ -791,7 +791,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.exec_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution ID: Unique Execution ID assigned by the system for each Execution Report
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_id = {}
@@ -837,7 +837,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_price = {}
@@ -871,7 +871,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Quantity: Execution Size
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_quantity = {}
@@ -905,7 +905,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Fill: Indicates whether the sequence number is to be interpreted in a RESET
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.gap_fill = {}
@@ -938,7 +938,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.gap_fill.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Quantity: Open order quantity
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.leaves_quantity = {}
@@ -972,7 +972,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.leaves_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message including all the fields in the message (i.e. length
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.length = {}
@@ -1000,7 +1000,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text Data: Textual reason for the logout.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_data = {}
@@ -1021,7 +1021,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_data.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text Length: Length in bytes of Logout Text, the null character included
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_length = {}
@@ -1049,7 +1049,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lookup Reject Code: Code to identity the lookup request rejection:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_reject_code = {}
@@ -1085,7 +1085,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_reject_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type: Defines the lot type assigned to the order. The absence of this field
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lot_type = {}
@@ -1117,7 +1117,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lot_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Type: The point in the matching process at which this trade was matched:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.match_type = {}
@@ -1149,7 +1149,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.match_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price Levels: The maximum number of price levels to trade through
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.max_price_levels = {}
@@ -1177,7 +1177,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.max_price_levels.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Reject Code: Code specifying the reason for the session level rejection:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_reject_code = {}
@@ -1218,7 +1218,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_reject_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Defines the message type:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_type = {}
@@ -1260,7 +1260,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password: New password for Comp ID
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_password = {}
@@ -1306,7 +1306,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_password.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Sequence Number: Indicates the sequence number of the next message to be sent by the
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_sequence_number = {}
@@ -1334,7 +1334,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Expected Message Sequence: Indicates the next expected message sequence number by the party
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.next_expected_message_sequence = {}
@@ -1362,7 +1362,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.next_expected_message_sequence.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Designates the capacity of the firm placing the order
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_capacity = {}
@@ -1395,7 +1395,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_capacity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order ID: Order ID of the order
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_id = {}
@@ -1441,7 +1441,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Quantity: Total order quantity of the order
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_quantity = {}
@@ -1475,7 +1475,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_quantity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Code: Reject code indicating the reason for the order reject:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_reject_code = {}
@@ -1512,7 +1512,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_reject_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: Order status after applying the transaction that is being communicated:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_status = {}
@@ -1549,7 +1549,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order type applicable to the order.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_type = {}
@@ -1581,7 +1581,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Client Order ID: Client Order ID of the order being amended or cancelled
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.original_client_order_id = {}
@@ -1627,7 +1627,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.original_client_order_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password assigned to the Comp ID.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.password = {}
@@ -1673,7 +1673,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Effect: Indicates whether the resulting position after a trade should be an
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.position_effect = {}
@@ -1705,7 +1705,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.position_effect.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Possdup: Indicates possible retransmission of message with this sequence number:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possdup = {}
@@ -1733,7 +1733,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possdup.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Possresend: Indicates that message may contain information that has been sent
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possresend = {}
@@ -1761,7 +1761,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.possresend.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.price = {}
@@ -1795,7 +1795,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary IP: The IP of the primary service in case of successful lookup, in x.x.x.x
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_ip = {}
@@ -1841,7 +1841,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_ip.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Port: The port of the primary service in case of successful lookup
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_port = {}
@@ -1869,7 +1869,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_port.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Type: The type of protocol required by the client in order to connect to the
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.protocol_type = {}
@@ -1901,7 +1901,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.protocol_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Data: Textual description of the transaction that is being communicated
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_data = {}
@@ -1922,7 +1922,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_data.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Length: Length in bytes of Reason, the null character included
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_length = {}
@@ -1950,7 +1950,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Field Name: Name of the field (as per the data dictionary) which caused the rejection
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_field_name = {}
@@ -1996,7 +1996,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_field_name.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Message Type: Type of message rejected.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_message_type = {}
@@ -2024,7 +2024,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Sequence Number: Sequence number of the message which caused the rejection
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_sequence_number = {}
@@ -2052,7 +2052,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Test Request ID: Required if the Heat Beat is in response to a Test Request. The value
 -- in
 
@@ -2081,7 +2081,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_test_request_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary IP: The IP of the mirror service in case of successful lookup
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_ip = {}
@@ -2127,7 +2127,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_ip.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Port: The port of the mirror service in case of successful lookup
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_port = {}
@@ -2155,7 +2155,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_port.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: The market which is used to identify the security:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_exchange = {}
@@ -2201,7 +2201,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_exchange.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security ID: Instrument identifier value of security ID source type.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id = {}
@@ -2247,7 +2247,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security ID Source: Identifies the source of the security ID:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id_source = {}
@@ -2279,7 +2279,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id_source.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Message sequence number applicable to the message.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_number = {}
@@ -2307,7 +2307,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Status: Status of the Binary session. Required if the message is generated by the
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.session_status = {}
@@ -2349,7 +2349,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.session_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.side = {}
@@ -2383,7 +2383,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SPSA Investor ID: Investor ID as assigned by CCASS for a Special Segregated Account (SPSA).
 -- Limited to maximum 6
 
@@ -2430,7 +2430,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.spsa_investor_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Indicates the starting point of a message.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_of_message = {}
@@ -2458,7 +2458,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_of_message.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first message expected to be resent
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_sequence_number = {}
@@ -2486,7 +2486,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.start_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Indicates whether the Lookup Request was accepted or rejected by the
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.status = {}
@@ -2519,7 +2519,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Submitting Broker ID: The Broker ID of the user that is submitting the new order
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.submitting_broker_id = {}
@@ -2565,7 +2565,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.submitting_broker_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Message Indicator: The Test Message Indicator field will be used to indicate whether the
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_message_indicator = {}
@@ -2598,7 +2598,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_message_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request ID: A unique ID applicable to the Test Request.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_id = {}
@@ -2626,7 +2626,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Data: Free Text
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_data = {}
@@ -2647,7 +2647,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_data.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Length: Length in bytes of Text, the null character included
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_length = {}
@@ -2675,7 +2675,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TIF: Time qualifier of the order. Absence of this field is interpreted as Day (0).
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.tif = {}
@@ -2707,7 +2707,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.tif.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Indicates date of trading day (Format: YYYYMMDD)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_date = {}
@@ -2738,7 +2738,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Match ID: Identifier assigned to a trade by the matching system
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_match_id = {}
@@ -2784,7 +2784,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_match_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time at which the particular message was generated
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.transaction_time = {}
@@ -2827,7 +2827,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.transaction_time.dissect = function(b
   return offset + length, text
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Service: The type of service required by the client:
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.type_of_service = {}
@@ -2859,7 +2859,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.type_of_service.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unassigned Presence Bits: Bytes of the Body Fields Presence Map past the last position any
 -- message assigns
 
@@ -2893,7 +2893,7 @@ end
 -- Dissect Hkex ChinaConnect DropCopy CccgBinary 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Textual description of the transaction that is being communicated
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason = {}
@@ -2946,7 +2946,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reason.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free Text
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text = {}
@@ -2999,7 +2999,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.text.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message: Execution Report (10)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_report_message = {}
@@ -3741,7 +3741,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_report_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Message Reject Message: Business Message Reject (9)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_message_reject_message = {}
@@ -3903,7 +3903,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_message_reject_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sequence Reset (4)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_reset_message = {}
@@ -3985,7 +3985,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.sequence_reset_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Reject (3)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reject_message = {}
@@ -4147,7 +4147,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reject_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Request Message: Resend Request (2)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.resend_request_message = {}
@@ -4229,7 +4229,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.resend_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Message: Test Request (1)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_message = {}
@@ -4291,7 +4291,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.test_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Heartbeat (0)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.heartbeat_message = {}
@@ -4353,7 +4353,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.heartbeat_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Textual reason for the logout.
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text = {}
@@ -4406,7 +4406,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_text.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Logout (6)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_message = {}
@@ -4488,7 +4488,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logout_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Logon (5)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logon_message = {}
@@ -4650,7 +4650,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.logon_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lookup Response Message: Lookup Response (8)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_response_message = {}
@@ -4832,7 +4832,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lookup Request Message: Lookup Request (7)
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_request_message = {}
@@ -4914,7 +4914,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.lookup_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Body of the message, the one the Message Type names
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.payload = {}
@@ -4944,7 +4944,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 5: Byte 5 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -5039,7 +5039,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_5.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 4: Byte 4 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -5134,7 +5134,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_4.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 3: Byte 3 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -5229,7 +5229,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_3.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 2: Byte 2 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -5324,7 +5324,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_2.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 1: Byte 1 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -5419,7 +5419,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_1.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Field Presence Byte 0: Byte 0 of the Body Fields Presence Map, its most significant bit
 -- first
 
@@ -5514,7 +5514,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_field_presence_byte_0.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Fields Presence Map: Bitmap of the fields and repeating blocks present in the body of the
 -- message
 
@@ -5581,7 +5581,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.body_fields_presence_map.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Header of every message, all of whose fields are mandatory
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_header = {}
@@ -5651,7 +5651,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: One binary message: header, body and trailer
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message = {}
@@ -5735,7 +5735,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: HKEX CCCG Binary Drop Copy Protocol messages carried by a Tcp segment
 
 hkex_chinaconnect_dropcopy_cccgbinary_v1_1.packet = {}

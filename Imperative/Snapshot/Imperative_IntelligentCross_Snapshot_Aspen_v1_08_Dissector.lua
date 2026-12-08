@@ -194,7 +194,7 @@ end
 -- Imperative IntelligentCross Snapshot Aspen 1.08 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Type: Code identifying the TCPOut message sent by the client
 
 imperative_intelligentcross_snapshot_aspen_v1_08.client_message_type = {}
@@ -227,7 +227,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.client_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event: Event Values
 
 imperative_intelligentcross_snapshot_aspen_v1_08.event = {}
@@ -263,7 +263,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.event.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Market Issued Unique Execution ID
 
 imperative_intelligentcross_snapshot_aspen_v1_08.execution_id = {}
@@ -291,7 +291,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.execution_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Identifier: Unique code for feed
 
 imperative_intelligentcross_snapshot_aspen_v1_08.feed_identifier = {}
@@ -319,7 +319,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.feed_identifier.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Info: optional text
 
 imperative_intelligentcross_snapshot_aspen_v1_08.info = {}
@@ -344,7 +344,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.info.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message, this field included
 
 imperative_intelligentcross_snapshot_aspen_v1_08.length = {}
@@ -372,7 +372,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: Code identifying the primary listing market
 
 imperative_intelligentcross_snapshot_aspen_v1_08.listing_market = {}
@@ -412,7 +412,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.listing_market.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Sequence: Requested starting sequence, or with Successful Login the sequence number of the
 -- next Binary Data message, in ASCII; 0 starts at the latest message and a snapshot connection must
 -- specify 1
@@ -454,7 +454,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.login_sequence.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Day Identifier: Unique identifier for trading day
 
 imperative_intelligentcross_snapshot_aspen_v1_08.market_day_identifier = {}
@@ -494,7 +494,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.market_day_identifier.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the IQX message the Binary Data message carries
 
 imperative_intelligentcross_snapshot_aspen_v1_08.message_type = {}
@@ -534,7 +534,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.message_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Market Issued Unique Order ID
 
 imperative_intelligentcross_snapshot_aspen_v1_08.order_id = {}
@@ -562,7 +562,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pass: Password
 
 imperative_intelligentcross_snapshot_aspen_v1_08.pass = {}
@@ -587,7 +587,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.pass.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price -6 implied decimals
 
 imperative_intelligentcross_snapshot_aspen_v1_08.price = {}
@@ -621,7 +621,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Reject Reason
 
 imperative_intelligentcross_snapshot_aspen_v1_08.reason_code = {}
@@ -655,7 +655,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.reason_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 imperative_intelligentcross_snapshot_aspen_v1_08.reserved_1 = {}
@@ -683,7 +683,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.reserved_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use
 
 imperative_intelligentcross_snapshot_aspen_v1_08.reserved_2 = {}
@@ -708,7 +708,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.reserved_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 imperative_intelligentcross_snapshot_aspen_v1_08.reserved_4 = {}
@@ -733,7 +733,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.reserved_4.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: size of one round lot
 
 imperative_intelligentcross_snapshot_aspen_v1_08.round_lot_size = {}
@@ -761,7 +761,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.round_lot_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence number of the IQX multicast output feed corresponding to the last message
 -- sent, the previous message to this one, where this snapshot ends
 
@@ -790,7 +790,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.sequence.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Type: Code identifying the TCPOut message sent by the server
 
 imperative_intelligentcross_snapshot_aspen_v1_08.server_message_type = {}
@@ -825,7 +825,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.server_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Qty
 
 imperative_intelligentcross_snapshot_aspen_v1_08.shares = {}
@@ -853,7 +853,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.shares.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Canceled: Number of shares cancelled
 
 imperative_intelligentcross_snapshot_aspen_v1_08.shares_canceled = {}
@@ -881,7 +881,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.shares_canceled.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: 'B'/'S'
 
 imperative_intelligentcross_snapshot_aspen_v1_08.side = {}
@@ -914,7 +914,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State: State Values
 
 imperative_intelligentcross_snapshot_aspen_v1_08.state = {}
@@ -949,7 +949,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.state.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Stock Symbol
 
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol = {}
@@ -974,7 +974,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol Index
 
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol_id = {}
@@ -1002,7 +1002,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.symbol_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds Since Epoch (UTC)
 
 imperative_intelligentcross_snapshot_aspen_v1_08.timestamp = {}
@@ -1030,7 +1030,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.timestamp.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User: Username
 
 imperative_intelligentcross_snapshot_aspen_v1_08.user = {}
@@ -1060,7 +1060,7 @@ end
 -- Dissect Imperative IntelligentCross Snapshot Aspen 1.08
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent when a visible order is executed
 
 imperative_intelligentcross_snapshot_aspen_v1_08.order_executed_message = {}
@@ -1126,7 +1126,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_executed_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Updated Message: Order Updated
 
 imperative_intelligentcross_snapshot_aspen_v1_08.order_updated_message = {}
@@ -1184,7 +1184,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_updated_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel All Message: Order Cancel All
 
 imperative_intelligentcross_snapshot_aspen_v1_08.order_cancel_all_message = {}
@@ -1234,7 +1234,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_cancel_all_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Partial Cancel Message: Order Partial Cancel
 
 imperative_intelligentcross_snapshot_aspen_v1_08.order_partial_cancel_message = {}
@@ -1288,7 +1288,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.order_partial_cancel_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Add Message: New Order Add
 
 imperative_intelligentcross_snapshot_aspen_v1_08.new_order_add_message = {}
@@ -1358,7 +1358,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.new_order_add_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol State Message: Symbol State
 
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol_state_message = {}
@@ -1420,7 +1420,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.symbol_state_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Information Message: Symbol Information
 
 imperative_intelligentcross_snapshot_aspen_v1_08.symbol_information_message = {}
@@ -1482,7 +1482,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.symbol_information_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Event Message: This message appears on all quote channels and indicates the beginning of a
 -- spin message cycle
 
@@ -1533,7 +1533,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.market_event_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: Sent once the snapshot has completed
 
 imperative_intelligentcross_snapshot_aspen_v1_08.end_of_snapshot_message = {}
@@ -1575,7 +1575,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.end_of_snapshot_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 imperative_intelligentcross_snapshot_aspen_v1_08.payload = {}
@@ -1603,7 +1603,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Data Message: Carries one IQX feed message, or the End of Snapshot message, after its
 -- three byte header
 
@@ -1659,7 +1659,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.binary_data_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Message: Sent by the server when the login is rejected
 
 imperative_intelligentcross_snapshot_aspen_v1_08.login_reject_message = {}
@@ -1701,7 +1701,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.login_reject_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Successful Login Message: Sent by the server when the login succeeds
 
 imperative_intelligentcross_snapshot_aspen_v1_08.successful_login_message = {}
@@ -1751,7 +1751,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.successful_login_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 imperative_intelligentcross_snapshot_aspen_v1_08.server_payload = {}
@@ -1773,7 +1773,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.server_payload.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Header of a TCPOut message sent by the server
 
 imperative_intelligentcross_snapshot_aspen_v1_08.server_packet_header = {}
@@ -1819,7 +1819,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.server_packet_header.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: TCPOut message sent by the server
 
 imperative_intelligentcross_snapshot_aspen_v1_08.server_packet = {}
@@ -1845,7 +1845,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.server_packet.dissect = functio
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The client must login to the server before it will receive data
 
 imperative_intelligentcross_snapshot_aspen_v1_08.login_message = {}
@@ -1903,7 +1903,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.login_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 imperative_intelligentcross_snapshot_aspen_v1_08.client_payload = {}
@@ -1923,7 +1923,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.client_payload.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Header of a TCPOut message sent by the client
 
 imperative_intelligentcross_snapshot_aspen_v1_08.client_packet_header = {}
@@ -1969,7 +1969,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.client_packet_header.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: TCPOut message sent by the client
 
 imperative_intelligentcross_snapshot_aspen_v1_08.client_packet = {}

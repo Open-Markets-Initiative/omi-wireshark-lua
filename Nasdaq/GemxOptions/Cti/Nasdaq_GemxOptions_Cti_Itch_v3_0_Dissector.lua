@@ -341,7 +341,7 @@ end
 -- Nasdaq GemxOptions Cti Itch 3.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -382,7 +382,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.accepted_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_gemxoptions_cti_itch_v3_0.accepted_session = {}
@@ -407,7 +407,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.accepted_session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Account as specified in the order (FIX tag 1 Account)
 
 nasdaq_gemxoptions_cti_itch_v3_0.account = {}
@@ -432,7 +432,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.account.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Auction id for trades resulting from an auction (e.g. Complex Order Live Auction
 -- (Exposure/COLA), PIXL/PRISM/PIM Auction) or 0 if none
 
@@ -461,7 +461,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.auction_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction Type for trades resulting from an auction. Blank for Manual Trades.
 
 nasdaq_gemxoptions_cti_itch_v3_0.auction_type = {}
@@ -508,7 +508,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.auction_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker: Same side: Floor broker number/Executing Broker
 
 nasdaq_gemxoptions_cti_itch_v3_0.broker = {}
@@ -533,7 +533,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.broker.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Same side capacity
 
 nasdaq_gemxoptions_cti_itch_v3_0.capacity = {}
@@ -586,7 +586,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.capacity.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_gemxoptions_cti_itch_v3_0.client_packet_type = {}
@@ -622,7 +622,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.client_packet_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only: Y = Option is Closing Position Only (only MM origin orders can have open position
 -- in the series), N = Option is not Closing Position Only
 
@@ -656,7 +656,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.closing_only.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: Contra side: Floor broker number
 
 nasdaq_gemxoptions_cti_itch_v3_0.contra_broker = {}
@@ -684,7 +684,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contra_broker.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Capacity: Contra side capacity
 
 nasdaq_gemxoptions_cti_itch_v3_0.contra_capacity = {}
@@ -749,7 +749,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contra_capacity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Exchange Clearing Number: Contra side: Exchange assigned clearing number
 
 nasdaq_gemxoptions_cti_itch_v3_0.contra_exchange_clearing_number = {}
@@ -777,7 +777,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contra_exchange_clearing_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Exchange House: Contra side: Exchange assigned house number
 
 nasdaq_gemxoptions_cti_itch_v3_0.contra_exchange_house = {}
@@ -805,7 +805,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contra_exchange_house.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Give Up Occ Clearing Number: Contra side: OCC clearing number of the giving-up firm if OCC
 -- clearing number above is CMTA, otherwise 0
 
@@ -834,7 +834,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contra_give_up_occ_clearing_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Mpid: Contra side: NASDAQ assigned MPID for a stock leg
 
 nasdaq_gemxoptions_cti_itch_v3_0.contra_mpid = {}
@@ -859,7 +859,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contra_mpid.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Nscc: Contra side: NSCC clearing number for a stock leg
 
 nasdaq_gemxoptions_cti_itch_v3_0.contra_nscc = {}
@@ -887,7 +887,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contra_nscc.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Occ Clearing Number: Contra side: OCC clearing number or CMTA provided by firm
 
 nasdaq_gemxoptions_cti_itch_v3_0.contra_occ_clearing_number = {}
@@ -915,7 +915,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contra_occ_clearing_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Second Broker: Contra side: 2nd floor broker number
 
 nasdaq_gemxoptions_cti_itch_v3_0.contra_second_broker = {}
@@ -943,7 +943,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contra_second_broker.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Underlying Deliverable size
 
 nasdaq_gemxoptions_cti_itch_v3_0.contract_size = {}
@@ -971,7 +971,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.contract_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number. 0 for new trades. Used to identify version of the
 -- trade being corrected.
 
@@ -1000,7 +1000,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.correction_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Trade Group Id. Ties together all clearing trades of a given atomic transaction in the
 -- matching engine. 0 if cross id is not available.
 
@@ -1029,7 +1029,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.cross_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Current trading state for the option on the exchange: H = Halt in effect,
 -- T = Trading resumed
 
@@ -1063,7 +1063,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.current_trading_state.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Strategy Leg: Leg reference id of a complex order as sent by the customer or spaces
 
 nasdaq_gemxoptions_cti_itch_v3_0.customer_strategy_leg = {}
@@ -1098,7 +1098,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.customer_strategy_leg.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_gemxoptions_cti_itch_v3_0.debug_text = {}
@@ -1119,7 +1119,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.debug_text.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes
 
 nasdaq_gemxoptions_cti_itch_v3_0.event_code = {}
@@ -1157,7 +1157,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.event_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Clearing Number: Same side: Exchange assigned clearing number
 
 nasdaq_gemxoptions_cti_itch_v3_0.exchange_clearing_number = {}
@@ -1185,7 +1185,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.exchange_clearing_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange House: Same side: Exchange assigned house number
 
 nasdaq_gemxoptions_cti_itch_v3_0.exchange_house = {}
@@ -1213,7 +1213,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.exchange_house.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Suffix: Same side: Exchange assigned house suffix for market makers (badge suffix)
 
 nasdaq_gemxoptions_cti_itch_v3_0.exchange_suffix = {}
@@ -1241,7 +1241,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.exchange_suffix.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Broker
 
 nasdaq_gemxoptions_cti_itch_v3_0.executing_broker = {}
@@ -1266,7 +1266,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.executing_broker.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Market: Away execution market id for options, space for stock legs on PHLX/ISE/MRX and
 -- for trades that are not away. The document types this field Integer; its values are characters.
 
@@ -1359,7 +1359,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.execution_market.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Type: A = automatic, M = manual. A trade is automatic when it is assigned by the
 -- electronic matching engine; order bookings and QCCs originating from the Phlx floor are marked
 -- automatic.
@@ -1394,7 +1394,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.execution_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: Firm Identifier for the order or Quote
 
 nasdaq_gemxoptions_cti_itch_v3_0.firm = {}
@@ -1419,7 +1419,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.firm.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up Occ Clearing Number: Same side: OCC clearing number of the giving-up firm if OCC clearing
 -- number above is CMTA, otherwise 0
 
@@ -1448,7 +1448,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.give_up_occ_clearing_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity: See Liquidity Codes
 
 nasdaq_gemxoptions_cti_itch_v3_0.liquidity = {}
@@ -1548,7 +1548,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.liquidity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Execution Id of the trade
 
 nasdaq_gemxoptions_cti_itch_v3_0.match_id = {}
@@ -1576,7 +1576,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.match_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Same side: MPID for the Stock Leg
 
 nasdaq_gemxoptions_cti_itch_v3_0.mpid = {}
@@ -1601,7 +1601,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.mpid.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation for this option: E = penny Everywhere, S = Scaled, P = penny Pilot
 
 nasdaq_gemxoptions_cti_itch_v3_0.mpv = {}
@@ -1635,7 +1635,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.mpv.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Account: Same side: Sub or multi account. Stores the Market Maker badge (house + suffix)
 -- for On-Floor Market Maker orders with CMTA.
 
@@ -1661,7 +1661,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.multi_account.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of timestamp (0 to 999999999)
 
 nasdaq_gemxoptions_cti_itch_v3_0.nanoseconds = {}
@@ -1689,7 +1689,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.nanoseconds.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nscc: Same side: NSCC clearing number for a stock leg
 
 nasdaq_gemxoptions_cti_itch_v3_0.nscc = {}
@@ -1717,7 +1717,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.nscc.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occ Clearing Number: Same side: OCC clearing number or CMTA provided by firm
 
 nasdaq_gemxoptions_cti_itch_v3_0.occ_clearing_number = {}
@@ -1745,7 +1745,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.occ_clearing_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Indicator: Open/Close indicator from FIX/OTTO orders. Space for stock leg.
 
 nasdaq_gemxoptions_cti_itch_v3_0.open_close_indicator = {}
@@ -1773,7 +1773,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.open_close_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Closing Type: N = Normal hours, L = Late hours, W = WCO Early Closing at 12:00 Noon (PHLX
 -- only), E = Extended Close (ETH edition)
 
@@ -1807,7 +1807,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.option_closing_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option id assigned by exchange daily
 
 nasdaq_gemxoptions_cti_itch_v3_0.option_id = {}
@@ -1835,7 +1835,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.option_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Kind: C = Call, P = Put
 
 nasdaq_gemxoptions_cti_itch_v3_0.option_kind = {}
@@ -1873,7 +1873,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.option_kind.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Right padded FIX/OTTO order id or spaces. Populated with CLOrderID. Not populated when
 -- the origin source is FBMS FIX.
 
@@ -1909,7 +1909,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.order_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price: Price of the order/quote/sweep: fixed point with 4 decimal digits. 0 for MKT Orders
 -- (indicated by the MKT bit in Order Indicators) and for manual trades.
 
@@ -1944,7 +1944,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.order_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Size: Size of the order/quote/sweep or 0 for manual trades
 
 nasdaq_gemxoptions_cti_itch_v3_0.order_size = {}
@@ -1972,7 +1972,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.order_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin Market: Originating market of the order for market makers (FIX tag 207 Security Exchange);
 -- space when the capacity of this side of the trade is not O
 
@@ -2059,7 +2059,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.origin_market.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin Type: Origin of this side of the trade
 
 nasdaq_gemxoptions_cti_itch_v3_0.origin_type = {}
@@ -2154,7 +2154,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.origin_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_gemxoptions_cti_itch_v3_0.packet_length = {}
@@ -2182,7 +2182,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.packet_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_gemxoptions_cti_itch_v3_0.password = {}
@@ -2207,7 +2207,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.password.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Agent: Capacity for a stock leg: A = Agency Order, P = Principle, R = Riskless
 -- Principle, space = Not a stock leg
 
@@ -2249,7 +2249,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.principal_agent.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id: Quote id for quotes with ids (from SQF feed v6 and higher). Right padded 1 for quotes
 -- without ids, spaces if this side of the trade is not a quote. Binary.
 
@@ -2278,7 +2278,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.quote_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Correction Number: For corrected trades, correction number of prior trade. 0 if never
 -- corrected.
 
@@ -2307,7 +2307,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.ref_correction_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Match Id: For corrected trades, Execution Id of the prior trade
 
 nasdaq_gemxoptions_cti_itch_v3_0.ref_match_id = {}
@@ -2335,7 +2335,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.ref_match_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Trade Id: For corrected trades, trade id of prior trade. 0 if never corrected.
 
 nasdaq_gemxoptions_cti_itch_v3_0.ref_trade_id = {}
@@ -2363,7 +2363,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.ref_trade_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_gemxoptions_cti_itch_v3_0.reject_reason_code = {}
@@ -2396,7 +2396,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.reject_reason_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -2437,7 +2437,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.requested_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -2463,7 +2463,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.requested_session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 nasdaq_gemxoptions_cti_itch_v3_0.reserved_16 = {}
@@ -2491,7 +2491,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.reserved_16.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 nasdaq_gemxoptions_cti_itch_v3_0.reserved_4 = {}
@@ -2519,7 +2519,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.reserved_4.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: Reserved for future extension
 
 nasdaq_gemxoptions_cti_itch_v3_0.reserved_6 = {}
@@ -2547,7 +2547,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.reserved_6.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 nasdaq_gemxoptions_cti_itch_v3_0.reserved_8 = {}
@@ -2575,7 +2575,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.reserved_8.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Broker: Same side: 2nd floor broker number
 
 nasdaq_gemxoptions_cti_itch_v3_0.second_broker = {}
@@ -2603,7 +2603,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.second_broker.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use
 
 nasdaq_gemxoptions_cti_itch_v3_0.second_reserved_8 = {}
@@ -2631,7 +2631,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.second_reserved_8.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400)
 
 nasdaq_gemxoptions_cti_itch_v3_0.seconds = {}
@@ -2659,7 +2659,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.seconds.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option root symbol
 
 nasdaq_gemxoptions_cti_itch_v3_0.security_symbol = {}
@@ -2694,7 +2694,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.security_symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Type: S = Send (original transmission), P = Possible duplicate (unsolicited retransmission)
 
 nasdaq_gemxoptions_cti_itch_v3_0.send_type = {}
@@ -2727,7 +2727,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.send_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_gemxoptions_cti_itch_v3_0.sequenced_message_type = {}
@@ -2763,7 +2763,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.sequenced_message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_gemxoptions_cti_itch_v3_0.server_packet_type = {}
@@ -2800,7 +2800,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.server_packet_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell: Short sell for a stock leg: Y = Short Sale, N = Not a Short Sale, E = Short Sale
 -- Exempt, space = Not Applicable (Not a Stock Leg)
 
@@ -2842,7 +2842,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.short_sell.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Changed: Y = new trades and corrections that affected this side of the trade, N =
 -- corrections that affected only contra side
 
@@ -2876,7 +2876,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.side_changed.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sqf Sweep Id: Sweep id for order sweeps with ids (from SQF feed v6 and higher). Right padded 1
 -- for sweeps without ids, spaces if this side of the trade is not a sweep. Binary.
 
@@ -2905,7 +2905,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.sqf_sweep_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Complex order strategy id which this trade is associated with. Populated if either
 -- side of the trade involves a Complex Order, otherwise 0.
 
@@ -2934,7 +2934,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.strategy_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Leg: Leg reference (leg index starting from 0 in the Complex Order Strategy message) if
 -- either side of the trade involves a complex order or sweep
 
@@ -2963,7 +2963,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.strategy_leg.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price of the option: fixed point with 4 decimal digits
 
 nasdaq_gemxoptions_cti_itch_v3_0.strike_price = {}
@@ -2997,7 +2997,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.strike_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supplementary Id: Supplementary Id from FIX orders (FIX tag 58 Text)
 
 nasdaq_gemxoptions_cti_itch_v3_0.supplementary_id = {}
@@ -3022,7 +3022,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.supplementary_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use
 
 nasdaq_gemxoptions_cti_itch_v3_0.third_reserved_8 = {}
@@ -3050,7 +3050,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.third_reserved_8.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tif: Time In Force for the order/quote/sweep. FOK orders are returned with TIF = IOC.
 
 nasdaq_gemxoptions_cti_itch_v3_0.tif = {}
@@ -3097,7 +3097,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.tif.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Y = Tradable, N = Non-Tradable
 
 nasdaq_gemxoptions_cti_itch_v3_0.tradable = {}
@@ -3130,7 +3130,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.tradable.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Contracts
 
 nasdaq_gemxoptions_cti_itch_v3_0.trade_contracts = {}
@@ -3158,7 +3158,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.trade_contracts.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Clearing trade Id. Coupled with correction number and trade side uniquely identifies a
 -- clearing trade for a given day.
 
@@ -3187,7 +3187,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.trade_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Trade price: long, fixed point with 6 decimal digits
 
 nasdaq_gemxoptions_cti_itch_v3_0.trade_price = {}
@@ -3221,7 +3221,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.trade_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Side: B = Buy, S = Sell
 
 nasdaq_gemxoptions_cti_itch_v3_0.trade_side = {}
@@ -3254,7 +3254,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.trade_side.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Type: X = new trade, Y = trade correction, Z = trade cancel (if trade cancel messages
 -- are to be sent using this message)
 
@@ -3289,7 +3289,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.transaction_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying stock symbol (left justified, space filled). The document types
 -- this field Integer.
 
@@ -3315,7 +3315,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.underlying_symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -3337,7 +3337,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.unsequenced_message.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_gemxoptions_cti_itch_v3_0.unsequenced_message_type = {}
@@ -3365,7 +3365,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.unsequenced_message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_gemxoptions_cti_itch_v3_0.username = {}
@@ -3390,7 +3390,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.username.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: CTI version, decoded as Mn (major, minor): currently set to 30
 
 nasdaq_gemxoptions_cti_itch_v3_0.version = {}
@@ -3423,7 +3423,7 @@ end
 -- Dissect Nasdaq GemxOptions Cti Itch 3.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -3443,7 +3443,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.end_of_session.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3463,7 +3463,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.server_heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration: Expiration date of the option packed into 2 bytes: Bits 0-6 = Year (0-99), Bits 7-10
 -- = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit
 
@@ -3517,7 +3517,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.expiration.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Trade Message: By default CTI sends trade cancels using this message; alternatively a firm
 -- and connection block can be configured to send extended cancels with all the trade information
 -- using the Trade message with Transaction Type Z. 66 bytes.
@@ -3625,7 +3625,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.cancel_trade_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Indicators: Same side order indicators (2 bytes); bit 15 is the least significant bit.
 -- Directed/Preferenced, Post Only, ISE Directed and MKT Order indicators are not available for
 -- Manual Trades, Trade Correction and Cancels.
@@ -3703,7 +3703,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.order_indicators.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Date: Date when a FIX order is entered, packed into 2 bytes: Bits 0-6 = Year (0-99), Bits
 -- 7-10 = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit. 0 if the order
 -- is not a GTC or GTD order.
@@ -3758,7 +3758,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.order_date.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Flags: Same side clearing flags (2 bytes). Only Bit 0 is defined; numbered, as in the
 -- other 2 byte flag fields of this message, with bit 15 the least significant bit.
 
@@ -3807,7 +3807,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.clearing_flags.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Trade message symbol flags (2 bytes); bit 15 is the least significant bit. When
 -- available, only one of Bits 3, 4 and 5 will be set to 1 for an option.
 
@@ -3891,7 +3891,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.trade_flags.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Clearing trades and trade corrections, with contra side clearing information
 -- (trade cancels too when a firm and connection block is configured for extended cancels,
 -- Transaction Type Z). 337 bytes. Contra side clearing fields carry a Contra prefix.
@@ -4247,7 +4247,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.trade_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Action Message: Indicates the current trading status of an option within the
 -- exchange. A T (Trading resumed) message is sent for all options eligible for trading at the start
 -- of system hours; a security absent from the pre-opening spin should be treated as halted.
@@ -4323,7 +4323,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.security_trading_action_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Directory Message: At the start of each trading day, the exchange disseminates directory
 -- messages for all symbols trading on a given ring. Sent once per symbol, typically before the
 -- Start of System Hours System Event; intra-day updates are sent as they occur.
@@ -4427,7 +4427,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.options_directory_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message is used to signal a ring wide event.
 
 nasdaq_gemxoptions_cti_itch_v3_0.system_event_message = {}
@@ -4481,7 +4481,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.system_event_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -4506,7 +4506,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.sequenced_message.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -4600,7 +4600,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.sequenced_data_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -4643,7 +4643,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.login_rejected_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -4697,7 +4697,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.login_accepted_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -4753,7 +4753,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.debug_packet.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_gemxoptions_cti_itch_v3_0.server_payload = {}
@@ -4778,7 +4778,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.server_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_gemxoptions_cti_itch_v3_0.server_packet_header = {}
@@ -4824,7 +4824,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.server_packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_gemxoptions_cti_itch_v3_0.server_soup_bin_tcp_packet = {}
@@ -4905,7 +4905,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_gemxoptions_cti_itch_v3_0.server_packet = {}
@@ -4959,7 +4959,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.server_packet.dissect = function(buffer, packet
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -4979,7 +4979,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.logout_request.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4999,7 +4999,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.client_heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -5061,7 +5061,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.unsequenced_data_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -5116,7 +5116,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.login_request_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_gemxoptions_cti_itch_v3_0.client_payload = {}
@@ -5140,7 +5140,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.client_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_gemxoptions_cti_itch_v3_0.client_packet_header = {}
@@ -5186,7 +5186,7 @@ nasdaq_gemxoptions_cti_itch_v3_0.client_packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_gemxoptions_cti_itch_v3_0.client_soup_bin_tcp_packet = {}
@@ -5267,7 +5267,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_gemxoptions_cti_itch_v3_0.client_packet = {}

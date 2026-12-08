@@ -211,7 +211,7 @@ end
 -- Cboe TitaniumConsolidated TcpOneEquities CboeOne 1.4.19 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Block Size: Size of each ADAP Block message
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_block_size = {}
@@ -239,7 +239,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_block_size.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Blocks: Number of ADAP Block message to follow
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_blocks = {}
@@ -267,7 +267,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_blocks.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe Cumulative Executed Volume: Cumulative number of shares traded today across all applicable
 -- Cboe books.
 
@@ -296,7 +296,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.cboe_cumulative_execute
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Closing Price.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.closing_price = {}
@@ -330,7 +330,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.closing_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Ask Price: Cboe Consolidated best ask price.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_best_ask_price = {}
@@ -364,7 +364,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_best_ask_p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Ask Quantity: Cboe Consolidated number of sell-side shares available for this
 -- symbol.
 
@@ -393,7 +393,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_best_ask_q
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Bid Price: Cboe Consolidated best bid price.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_best_bid_price = {}
@@ -427,7 +427,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_best_bid_p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Bid Quantity: Cboe Consolidated number of buy-side shares available for this
 -- symbol.
 
@@ -456,7 +456,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_best_bid_q
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Quote Price: Cboe Consolidated best price.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_best_quote_price = {}
@@ -490,7 +490,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_best_quote
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Quote Quantity: Cboe Consolidated number of shares available for this symbol.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_quote_quantity = {}
@@ -518,7 +518,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.consolidated_quote_quan
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Source: C=CTA U=UTP
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.data_source = {}
@@ -551,7 +551,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.data_source.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.filler = {}
@@ -576,7 +576,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.filler.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Regular Hours Trade Price: Represents the first eligible regular-hours SIP trade. Uses the
 -- applicable CTA or UTP market-center designation. Coexists with all existing Opening Price
 -- messages. Excludes trades with SIP sale condition C, B, H, I, M, N, Q, R, T, U, V, 7, or 8.
@@ -612,7 +612,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.first_regular_hours_tra
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest trade price of the day.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.high_price = {}
@@ -646,7 +646,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.high_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Last trade price.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.last_price = {}
@@ -680,7 +680,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.last_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Quantity: Last trade quantity.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.last_quantity = {}
@@ -708,7 +708,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.last_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Timestamp: Timestamp of the last matching engine message that updated the quote
 -- information for this symbol in the Cboe One server's cache. Encoded as the number of nanoseconds
 -- since epoch.
@@ -738,7 +738,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.last_update_timestamp.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -767,7 +767,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest trade price of the day.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.low_price = {}
@@ -801,7 +801,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.low_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center: * = All Cboe Markets for this feed Y=BYX Z=BZX A=EDGA X=EDGX
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.market_center = {}
@@ -839,7 +839,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.market_center.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Execution Id: Market center specific execution identifier of this Execution.
 -- Execution ID is also referenced in the Trade Break message.
 
@@ -868,7 +868,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.market_center_execution
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status: N=Normal E=Excluded from Symbol Summary and ADAP updates I=Incomplete
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.market_status = {}
@@ -902,7 +902,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.market_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message_count = {}
@@ -930,7 +930,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message_count.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message_length = {}
@@ -958,7 +958,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message_length.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message_type = {}
@@ -1029,7 +1029,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Cumulative Volume: Cumulative number of shares traded today as reported to the CTA and
 -- UTP SIPs.
 
@@ -1064,7 +1064,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.national_cumulative_vol
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence: Sequence number of the next sequenced message expected by the user.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.next_sequence = {}
@@ -1092,7 +1092,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.next_sequence.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Indicator: O=Price is the Opening price C=Price is the Closing price F=First Regular
 -- Hours Trade (effective 11/30/26)
 
@@ -1127,7 +1127,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.open_close_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: Opening Price. 0 if the system has not received an opening price for the security.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.opening_price = {}
@@ -1161,7 +1161,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.opening_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.password = {}
@@ -1186,7 +1186,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.password.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Opening/Closing Price.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.price_long = {}
@@ -1220,7 +1220,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.price_long.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Price level to add/update for Market Center's ADAP book.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.price_short = {}
@@ -1254,7 +1254,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.price_short.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Quantity of shares at this price level in the Market Center's ADAP book. A value
 -- of zero implies deletion of this ADAP level.
 
@@ -1283,7 +1283,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.quantity_long.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Quantity of shares at this price level in the Market Center's ADAP book. A value
 -- of zero implies deletion of this ADAP level.
 
@@ -1312,7 +1312,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.quantity_short.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: 0=No price test in effect 1=Reg SHO price test restriction in effect
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.reg_sho_action = {}
@@ -1345,7 +1345,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.reg_sho_action.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.reserved_1 = {}
@@ -1373,7 +1373,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.reserved_1.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement: B=Buy Side RPI S=Sell Side RPI A=Buy & Sell RPI N=No RPI
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.retail_price_improvement = {}
@@ -1408,7 +1408,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.retail_price_improvemen
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence number that reflects that last update on the feed.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.sequence = {}
@@ -1436,7 +1436,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.sequence.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Indicator: R=Regular trading session P=Pre- or post-market session
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.session_indicator = {}
@@ -1469,7 +1469,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.session_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.session_sub_id = {}
@@ -1494,7 +1494,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.session_sub_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B=Buy Side S=Sell Side
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.side = {}
@@ -1527,7 +1527,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.side.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: B=Buy Side S=Sell Side
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.side_indicator = {}
@@ -1560,7 +1560,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.side_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Accepted or reason for reject
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.status = {}
@@ -1596,7 +1596,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.symbol = {}
@@ -1621,7 +1621,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.symbol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp of when the Market Status changed for the specified Market Center. Encoded
 -- as the number of nanoseconds since epoch.
 
@@ -1650,7 +1650,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.timestamp.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: A=Accepting Orders for Queuing E=Early Trading (BYX, BZX, and EDGA only)
 -- (Effective 02/01/27) H=Halted L=Late / Post-Market Trading (Effective 02/01/27) O=Overnight
 -- Trading (EDGX only) (Effective 02/01/27) P=Pre-Market Trading(Effective 02/01/27) Q=Quote-Only
@@ -1694,7 +1694,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.trading_status.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time the trade occurred on the specified Market Center. Encoded as the
 -- number of nanoseconds since epoch.
 
@@ -1723,7 +1723,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.transaction_time.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.unit = {}
@@ -1751,7 +1751,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.unit.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.username = {}
@@ -1781,7 +1781,7 @@ end
 -- Dissect Cboe TitaniumConsolidated TcpOneEquities CboeOne 1.4.19
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional End Of Day Summary Message: The Fractional End of Day Summary message is used to give
 -- a consolidated, high-level overview of a security for the day.
 
@@ -1856,7 +1856,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_end_of_day_s
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Closing Price Message: The Opening/Closing Price message is used to indicate the Opening
 -- or Closing price of a security on any of the Cboe markets and the primary listing market.
 
@@ -1915,7 +1915,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.opening_closing_price_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a security on a Cboe exchange.
 
@@ -1974,7 +1974,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.trading_status_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Trade Break Flags
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_trade_break_flags = {}
@@ -2022,7 +2022,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_trade_break_
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Trade Break Message: The Fractional Trade Break message is sent whenever an execution
 -- on a Cboe exchange is broken.
 
@@ -2089,7 +2089,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_trade_break_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Trade Flags
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_trade_flags = {}
@@ -2144,7 +2144,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_trade_flags.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Trade Message: Fractional Trade messages are sent when an order is executed in whole
 -- or in part on a Cboe exchange.
 
@@ -2219,7 +2219,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_trade_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpi Message: The Retail Price Improvement (RPI) message is a retail liquidity indicator that
 -- includes symbol and side, but not price and size.
 
@@ -2274,7 +2274,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.rpi_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Update Adap Block
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.long_update_adap_block = {}
@@ -2328,7 +2328,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.long_update_adap_block.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Update Adap Block
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.short_update_adap_block = {}
@@ -2382,7 +2382,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.short_update_adap_block
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Update: Branch
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_update = {}
@@ -2403,7 +2403,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_update.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Block
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_block = {}
@@ -2452,7 +2452,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_block.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Flags
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_flags = {}
@@ -2514,7 +2514,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_flags.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adap Message: Each ADAP message delivers one or more updates for a Symbol's ADAP book. Each ADAP
 -- message contains one or more ADAP Block messages.
 
@@ -2597,7 +2597,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.adap_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe Market Status Message: The Cboe Market Status message is disseminated to reflect a change in
 -- the status of a market.
 
@@ -2652,7 +2652,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.cboe_market_status_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Quote Update Message: The Best Quote Update message is used to update one side of the Cboe
 -- consolidated quote information for a symbol.
 
@@ -2711,7 +2711,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.best_quote_update_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Symbol Summary Flags
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_symbol_summary_flags = {}
@@ -2759,7 +2759,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_symbol_summa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Symbol Summary Message: The Fractional Symbol Summary message delivers the Cboe
 -- consolidated best bid/offer and total executed volume across all applicable Cboe One US
 -- Exchanges.
@@ -2835,7 +2835,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.fractional_symbol_summa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clear Quote Message: The Clear Quote message instructs feed recipients to clear all quotes and
 -- Summary and/or ADAP information for the specified symbol on the specified market(s).
 
@@ -2886,7 +2886,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.clear_quote_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: The Replay Complete message is sent to indicate that messages related to
 -- refreshing the state of the Cboe books have been delivered.
 
@@ -2929,7 +2929,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.replay_complete_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by the server to a user's process in
 -- response to a Login message.
 
@@ -2972,7 +2972,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.login_response_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe One Login Message: The Cboe One Login message is the first message sent to the server by a
 -- user's process after its connection to the server is established.
 
@@ -3031,7 +3031,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.cboe_one_login_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.payload = {}
@@ -3098,7 +3098,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.payload.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message_header = {}
@@ -3144,7 +3144,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message_header.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message = {}
@@ -3208,7 +3208,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.heartbeat = {}
@@ -3227,7 +3227,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.heartbeat.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.messages = {}
@@ -3255,7 +3255,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.messages.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.packet_header = {}
@@ -3309,7 +3309,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.packet_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_19.packet = {}

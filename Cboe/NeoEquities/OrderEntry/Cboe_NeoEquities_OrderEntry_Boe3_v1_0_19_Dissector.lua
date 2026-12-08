@@ -270,7 +270,7 @@ local tree = {
 -- Cboe NeoEquities OrderEntry Boe3 1.0.19 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Reflected back on Execution Reports associated with this order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.account = {}
@@ -316,7 +316,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.account.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anonymous: Anonymize this order when trade reporting (Y or N)
 
 cboe_neoequities_orderentry_boe3_v1_0_19.anonymous = {}
@@ -366,7 +366,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.anonymous.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Liquidity Indicator: Trade added or removed liquidity indicator
 
 cboe_neoequities_orderentry_boe3_v1_0_19.base_liquidity_indicator = {}
@@ -419,7 +419,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.base_liquidity_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basket Trade: Identification for order as part of a basket trade
 
 cboe_neoequities_orderentry_boe3_v1_0_19.basket_trade = {}
@@ -447,7 +447,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.basket_trade.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Id: Identifies the broker
 
 cboe_neoequities_orderentry_boe3_v1_0_19.broker_id = {}
@@ -475,7 +475,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.broker_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Lei: Non-PO IIROC Dealer Member (Correspondent Broker)
 
 cboe_neoequities_orderentry_boe3_v1_0_19.broker_lei = {}
@@ -521,7 +521,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.broker_lei.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Account: Account for Buy side of New Order Cross
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_account = {}
@@ -567,7 +567,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_account.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker Lei: BrokerLEI for Buy side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_broker_lei = {}
@@ -613,7 +613,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_broker_lei.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Customer Lei: CustomerLEI for Buy side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_customer_lei = {}
@@ -659,7 +659,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_customer_lei.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Jitney: Jitney for Buy side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_jitney = {}
@@ -687,7 +687,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_jitney.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Lei Algorithm Id: LEIAlgorithmID for Buy side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_algorithm_id = {}
@@ -733,7 +733,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_algorithm_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Lei Customer Account: LEICustomerAccount for Buy side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_customer_account = {}
@@ -779,7 +779,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_customer_account.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Lei Order Origin: LEIOrderOrigin for Buy side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_order_origin = {}
@@ -813,7 +813,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_order_origin.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Lei Routing Arrangemeant Indicator: LEIRoutingArrangementIndicator for Buy side (V1 typo)
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_routing_arrangemeant_indicator = {}
@@ -863,7 +863,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_routing_arrangemeant_indicator.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Lei Routing Arrangement Indicator: LEIRoutingArrangementIndicator for Buy side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_routing_arrangement_indicator = {}
@@ -913,7 +913,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_routing_arrangement_indicator.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Umir Account Type: UMIRAccountType for Buy side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_umir_account_type = {}
@@ -981,7 +981,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_umir_account_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Umir Regulation Id: UMIRRegulationID for Buy side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.buy_umir_regulation_id = {}
@@ -1031,7 +1031,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_umir_regulation_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bypass: Identifies an order as eligible to match against the displayed volume only
 
 cboe_neoequities_orderentry_boe3_v1_0_19.bypass = {}
@@ -1081,7 +1081,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.bypass.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orig On Reject: Define the treatment of the original order if a Modify Order request is
 -- rejected
 
@@ -1135,7 +1135,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cancel_orig_on_reject.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Reason for the cancellation
 
 cboe_neoequities_orderentry_boe3_v1_0_19.cancel_reason = {}
@@ -1230,7 +1230,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cancel_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Reason: Reason for the cancel rejection
 
 cboe_neoequities_orderentry_boe3_v1_0_19.cancel_reject_reason = {}
@@ -1325,7 +1325,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cancel_reject_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: Client order identifier
 
 cboe_neoequities_orderentry_boe3_v1_0_19.cl_ord_id = {}
@@ -1371,7 +1371,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cl_ord_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sequence: Last inbound (TPH to CFE) message sequence number processed by CFE on this port.
 
 cboe_neoequities_orderentry_boe3_v1_0_19.client_sequence = {}
@@ -1399,7 +1399,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.client_sequence.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: Broker ID of the contra party on this fill
 
 cboe_neoequities_orderentry_boe3_v1_0_19.contra_broker = {}
@@ -1427,7 +1427,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.contra_broker.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Price: Corrected price of a trade
 
 cboe_neoequities_orderentry_boe3_v1_0_19.corrected_price = {}
@@ -1461,7 +1461,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.corrected_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Size: Corrected size of a trade
 
 cboe_neoequities_orderentry_boe3_v1_0_19.corrected_size = {}
@@ -1489,7 +1489,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.corrected_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Cl Ord Id: Client order identifier for a New Order Cross
 
 cboe_neoequities_orderentry_boe3_v1_0_19.cross_cl_ord_id = {}
@@ -1535,7 +1535,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cross_cl_ord_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Side: Side for a New Order Cross
 
 cboe_neoequities_orderentry_boe3_v1_0_19.cross_side = {}
@@ -1585,7 +1585,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cross_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Identifies the type of cross being printed
 
 cboe_neoequities_orderentry_boe3_v1_0_19.cross_type = {}
@@ -1650,7 +1650,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cross_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Cumulative quantity filled on the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.cum_qty = {}
@@ -1678,7 +1678,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cum_qty.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Lei: LEI for clients eligible to obtain an LEI
 
 cboe_neoequities_orderentry_boe3_v1_0_19.customer_lei = {}
@@ -1724,7 +1724,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.customer_lei.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Indicator: Display visibility indicator
 
 cboe_neoequities_orderentry_boe3_v1_0_19.display_indicator = {}
@@ -1774,7 +1774,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.display_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Destination: Destination book of the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.ex_destination = {}
@@ -1833,7 +1833,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.ex_destination.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message Type: type of message
 
 cboe_neoequities_orderentry_boe3_v1_0_19.exchange_message_type = {}
@@ -1879,7 +1879,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.exchange_message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Day-unique id of execution message
 
 cboe_neoequities_orderentry_boe3_v1_0_19.exec_id = {}
@@ -1907,7 +1907,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.exec_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst: Execution Instruction for the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.exec_inst = {}
@@ -1966,7 +1966,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.exec_inst.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id: Refers to the ExecID of the message being cancelled or corrected
 
 cboe_neoequities_orderentry_boe3_v1_0_19.exec_ref_id = {}
@@ -1994,7 +1994,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.exec_ref_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Date: Specifies the date on which a GTD order will expire
 
 cboe_neoequities_orderentry_boe3_v1_0_19.expire_date = {}
@@ -2025,7 +2025,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.expire_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: Specifies the UTC Date/Time timestamp that the order expires
 
 cboe_neoequities_orderentry_boe3_v1_0_19.expire_time = {}
@@ -2053,7 +2053,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.expire_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fee Code: Fee code of the transaction
 
 cboe_neoequities_orderentry_boe3_v1_0_19.fee_code = {}
@@ -2099,7 +2099,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.fee_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message Type: type of message
 
 cboe_neoequities_orderentry_boe3_v1_0_19.firm_message_type = {}
@@ -2139,7 +2139,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.firm_message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fut Settl Date: Specific date of trade settlement
 
 cboe_neoequities_orderentry_boe3_v1_0_19.fut_settl_date = {}
@@ -2170,7 +2170,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.fut_settl_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Handling Inst: Handling instruction for the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.handling_inst = {}
@@ -2223,7 +2223,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.handling_inst.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Self Trade: Self-trade indicator
 
 cboe_neoequities_orderentry_boe3_v1_0_19.is_self_trade = {}
@@ -2273,7 +2273,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.is_self_trade.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Jitney: Broker on whose behalf this order is being submitted if different than the executing
 -- broker
 
@@ -2302,7 +2302,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.jitney.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of this fill
 
 cboe_neoequities_orderentry_boe3_v1_0_19.last_px = {}
@@ -2336,7 +2336,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.last_px.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares: Quantity of shares on this fill
 
 cboe_neoequities_orderentry_boe3_v1_0_19.last_shares = {}
@@ -2364,7 +2364,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.last_shares.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity of shares still open for further execution
 
 cboe_neoequities_orderentry_boe3_v1_0_19.leaves_qty = {}
@@ -2392,7 +2392,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.leaves_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lei Algorithm Id: Unique identifier for the end-client orders automatically generated on a
 -- predetermined basis
 
@@ -2439,7 +2439,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.lei_algorithm_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lei Customer Account: Account number for clients not eligible to obtain an LEI
 
 cboe_neoequities_orderentry_boe3_v1_0_19.lei_customer_account = {}
@@ -2485,7 +2485,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.lei_customer_account.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lei Order Origin: Identify the type of customer sending the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.lei_order_origin = {}
@@ -2519,7 +2519,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.lei_order_origin.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lei Routing Arrangement Indicator: Routing arrangement is in place
 
 cboe_neoequities_orderentry_boe3_v1_0_19.lei_routing_arrangement_indicator = {}
@@ -2569,7 +2569,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.lei_routing_arrangement_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted, or the reason for the rejection.
 
 cboe_neoequities_orderentry_boe3_v1_0_19.login_response_status = {}
@@ -2608,7 +2608,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.login_response_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Text: Human-readable text with additional information about the reason for
 -- rejection. ASCII NUL (0x00) filled on the right, if necessary.
 
@@ -2655,7 +2655,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.login_response_text.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: reason for the logout
 
 cboe_neoequities_orderentry_boe3_v1_0_19.logout_reason = {}
@@ -2689,7 +2689,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.logout_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason Text: Human-readable text with additional information about the reason for logout
 
 cboe_neoequities_orderentry_boe3_v1_0_19.logout_reason_text = {}
@@ -2735,7 +2735,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.logout_reason_text.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Priority: The type of priority used to match an order in a trade
 
 cboe_neoequities_orderentry_boe3_v1_0_19.matching_priority = {}
@@ -2769,7 +2769,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.matching_priority.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching State Participation: Indicates which order flow type a Passive Dark order elects to
 -- interact with
 
@@ -2823,7 +2823,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.matching_state_participation.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Unit: The matching unit which created this message. Matching units in BOE correspond to
 -- matching units on Multicast PITCH
 
@@ -2852,7 +2852,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.matching_unit.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor: Portion of OrderQty to display, used for iceberg orders
 
 cboe_neoequities_orderentry_boe3_v1_0_19.max_floor = {}
@@ -2880,7 +2880,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.max_floor.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes for the message, including this field but not including the two
 -- bytes of the StartOfMessage field
 
@@ -2909,7 +2909,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.message_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Reject Reason: Reason code for the rejection of a Modify Order message
 
 cboe_neoequities_orderentry_boe3_v1_0_19.modify_reject_reason = {}
@@ -3004,7 +3004,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.modify_reject_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ncib: Identifies Normal Course Issuer Bid orders
 
 cboe_neoequities_orderentry_boe3_v1_0_19.ncib = {}
@@ -3054,7 +3054,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.ncib.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Trade Feat: Defines how to prevent a self-trade
 
 cboe_neoequities_orderentry_boe3_v1_0_19.no_trade_feat = {}
@@ -3113,7 +3113,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.no_trade_feat.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Trade Key: Identifier for self-trade prevention
 
 cboe_neoequities_orderentry_boe3_v1_0_19.no_trade_key = {}
@@ -3159,7 +3159,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.no_trade_key.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Resident: Identifies an order as Non-Resident
 
 cboe_neoequities_orderentry_boe3_v1_0_19.non_resident = {}
@@ -3209,7 +3209,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.non_resident.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Units: The number (possibly 0) of unit/sequence pairs to follow, one per unit from
 -- which the TPH has received messages over this port. The value must be 0 or 1 since all BOEv3
 -- ports are associated to a single unit.
@@ -3239,7 +3239,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.number_of_units.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Order type
 
 cboe_neoequities_orderentry_boe3_v1_0_19.ord_type = {}
@@ -3298,7 +3298,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.ord_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: OrderID supplied by Cboe Canada on the order acknowledgement
 
 cboe_neoequities_orderentry_boe3_v1_0_19.order_id = {}
@@ -3326,7 +3326,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Number of shares for order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.order_qty = {}
@@ -3354,7 +3354,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: Reason code for the order rejection
 
 cboe_neoequities_orderentry_boe3_v1_0_19.order_reject_reason = {}
@@ -3449,7 +3449,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_reject_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: ClOrdID of the order being cancelled or replaced
 
 cboe_neoequities_orderentry_boe3_v1_0_19.orig_cl_ord_id = {}
@@ -3495,7 +3495,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.orig_cl_ord_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: The password associated with the SessionId and SessionSubId.
 
 cboe_neoequities_orderentry_boe3_v1_0_19.password = {}
@@ -3541,7 +3541,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.password.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Difference: Optional tag for use with Primary Peg orders
 
 cboe_neoequities_orderentry_boe3_v1_0_19.peg_difference = {}
@@ -3575,7 +3575,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.peg_difference.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit Price
 
 cboe_neoequities_orderentry_boe3_v1_0_19.price = {}
@@ -3609,7 +3609,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Trade: Broker executed a Principal trade indicator
 
 cboe_neoequities_orderentry_boe3_v1_0_19.principal_trade = {}
@@ -3659,7 +3659,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.principal_trade.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Program Trade: Identify this order as part of a program trade
 
 cboe_neoequities_orderentry_boe3_v1_0_19.program_trade = {}
@@ -3709,7 +3709,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.program_trade.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Unspecified Unit: Controls replay behavior for unknown units.
 
 cboe_neoequities_orderentry_boe3_v1_0_19.replay_unspecified_unit = {}
@@ -3743,7 +3743,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.replay_unspecified_unit.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved
 
 cboe_neoequities_orderentry_boe3_v1_0_19.reserved = {}
@@ -3771,7 +3771,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.reserved.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Field: Reserved header field
 
 cboe_neoequities_orderentry_boe3_v1_0_19.reserved_field = {}
@@ -3799,7 +3799,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.reserved_field.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restatement Reason: Reason for the restatement
 
 cboe_neoequities_orderentry_boe3_v1_0_19.restatement_reason = {}
@@ -3855,7 +3855,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.restatement_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routing Inst: Routing instruction for the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.routing_inst = {}
@@ -3905,7 +3905,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.routing_inst.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: Populated on a Self-Trade Prevention triggered cancel/restatement
 
 cboe_neoequities_orderentry_boe3_v1_0_19.secondary_order_id = {}
@@ -3933,7 +3933,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.secondary_order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Account: Account for Sell side of New Order Cross
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_account = {}
@@ -3979,7 +3979,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_account.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker Lei: BrokerLEI for Sell side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_broker_lei = {}
@@ -4025,7 +4025,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_broker_lei.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Customer Lei: CustomerLEI for Sell side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_customer_lei = {}
@@ -4071,7 +4071,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_customer_lei.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Jitney: Jitney for Sell side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_jitney = {}
@@ -4099,7 +4099,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_jitney.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Lei Algorithm Id: LEIAlgorithmID for Sell side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_algorithm_id = {}
@@ -4145,7 +4145,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_algorithm_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Lei Customer Account: LEICustomerAccount for Sell side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_customer_account = {}
@@ -4191,7 +4191,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_customer_account.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Lei Order Origin: LEIOrderOrigin for Sell side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_order_origin = {}
@@ -4225,7 +4225,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_order_origin.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Lei Routing Arrangement Indicator: LEIRoutingArrangementIndicator for Sell side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_routing_arrangement_indicator = {}
@@ -4275,7 +4275,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_routing_arrangement_indicator.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Umir Account Type: UMIRAccountType for Sell side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_umir_account_type = {}
@@ -4343,7 +4343,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_umir_account_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Umir Regulation Id: UMIRRegulationID for Sell side
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sell_umir_regulation_id = {}
@@ -4393,7 +4393,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_umir_regulation_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Last Received Sequence number for the unit.
 
 cboe_neoequities_orderentry_boe3_v1_0_19.sequence_number = {}
@@ -4421,7 +4421,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Session Id as supplied by CFE
 
 cboe_neoequities_orderentry_boe3_v1_0_19.session_id = {}
@@ -4467,7 +4467,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.session_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: Session Sub Id as supplied by CFE
 
 cboe_neoequities_orderentry_boe3_v1_0_19.session_sub_id = {}
@@ -4513,7 +4513,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.session_sub_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Indicates the settlement period
 
 cboe_neoequities_orderentry_boe3_v1_0_19.settlement_type = {}
@@ -4547,7 +4547,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.settlement_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Marking Exempt: Used by regulators to identify directional neutral accounts
 
 cboe_neoequities_orderentry_boe3_v1_0_19.short_marking_exempt = {}
@@ -4606,7 +4606,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.short_marking_exempt.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.side = {}
@@ -4659,7 +4659,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.side.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: B0 E3 (58288)
 
 cboe_neoequities_orderentry_boe3_v1_0_19.start_of_message = {}
@@ -4687,7 +4687,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.start_of_message.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px: The trigger price for Stop and Stop Limit orders
 
 cboe_neoequities_orderentry_boe3_v1_0_19.stop_px = {}
@@ -4721,7 +4721,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.stop_px.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol (upper case)
 
 cboe_neoequities_orderentry_boe3_v1_0_19.symbol = {}
@@ -4767,7 +4767,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Symbol (upper case)
 
 cboe_neoequities_orderentry_boe3_v1_0_19.symbol_short = {}
@@ -4813,7 +4813,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.symbol_short.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free format text string
 
 cboe_neoequities_orderentry_boe3_v1_0_19.text = {}
@@ -4859,7 +4859,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.text.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Time in force for the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.time_in_force = {}
@@ -4927,7 +4927,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.time_in_force.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Business date for the trade
 
 cboe_neoequities_orderentry_boe3_v1_0_19.trade_date = {}
@@ -4958,7 +4958,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.trade_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: Time of the transaction
 
 cboe_neoequities_orderentry_boe3_v1_0_19.transaction_time = {}
@@ -4986,7 +4986,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.transaction_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- True Min Qty: All fills must be at least of size TrueMinQty
 
 cboe_neoequities_orderentry_boe3_v1_0_19.true_min_qty = {}
@@ -5014,7 +5014,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.true_min_qty.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Umir Account Type: The capacity for the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.umir_account_type = {}
@@ -5082,7 +5082,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.umir_account_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Umir Regulation Id: Reported to feeds, does not affect order handling
 
 cboe_neoequities_orderentry_boe3_v1_0_19.umir_regulation_id = {}
@@ -5132,7 +5132,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.umir_regulation_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Umir User Id: Identifies the trader responsible for the order, also known as Trader ID
 
 cboe_neoequities_orderentry_boe3_v1_0_19.umir_user_id = {}
@@ -5178,7 +5178,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.umir_user_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Number: A unit number.
 
 cboe_neoequities_orderentry_boe3_v1_0_19.unit_number = {}
@@ -5206,7 +5206,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.unit_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wash Trade: Broker executed a Wash trade indicator
 
 cboe_neoequities_orderentry_boe3_v1_0_19.wash_trade = {}
@@ -5256,7 +5256,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.wash_trade.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price: The effective working price of the order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.working_price = {}
@@ -5295,7 +5295,7 @@ end
 -- Dissect Cboe NeoEquities OrderEntry Boe3 1.0.19
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Correct Ca Equities V 1: Trade Cancel or Correct notification that a trade has been
 -- busted or corrected
 
@@ -5398,7 +5398,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.trade_cancel_correct_ca_equities_v_1.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Done For Day Ca Equities V 1: Done For Day message representing orders persisted during the
 -- current day session to carry over to the next session
 
@@ -5453,7 +5453,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.done_for_day_ca_equities_v_1.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Carried Restatement Ca Equities V 1: Carried Restatement message used to indicate restoration of
 -- a multi-day GTC or GTD order at the start of a new business day
 
@@ -5660,7 +5660,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.carried_restatement_ca_equities_v_1.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Ca Equities V 1: Cancel Rejected message sent when a Cancel Order cancellation
 -- cannot occur
 
@@ -5719,7 +5719,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cancel_rejected_ca_equities_v_1.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Ca Equities V 1: Order Cancelled message
 
 cboe_neoequities_orderentry_boe3_v1_0_19.order_cancelled_ca_equities_v_1 = {}
@@ -5773,7 +5773,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_cancelled_ca_equities_v_1.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Ca Equities V 1: Order Execution message sent for each fill on an order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.order_execution_ca_equities_v_1 = {}
@@ -5899,7 +5899,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_execution_ca_equities_v_1.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Ca Equities V 1: Order Restated message sent when iceberg order reloads or when
 -- self-trade protection reduces an order
 
@@ -5990,7 +5990,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_restated_ca_equities_v_1.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Rejected Ca Equities V 1: Modify Rejected message sent in response to a Modify Order that
 -- cannot be modified
 
@@ -6053,7 +6053,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.modify_rejected_ca_equities_v_1.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Ca Equities V 1: Order Modified message sent in response to a Modify Order
 -- indicating successful modification
 
@@ -6184,7 +6184,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_modified_ca_equities_v_1.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Ca Equities V 1: Order Rejected message sent in response to a New Order or New
 -- Order Cross that must be rejected
 
@@ -6243,7 +6243,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_rejected_ca_equities_v_1.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgement Ca Equities V 1: Order Acknowledgement sent in response to a New Order
 -- message
 
@@ -6374,7 +6374,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_acknowledgement_ca_equities_v_1.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: Boe3 server sends a heartbeat to indicate the connection is alive; carries no
 -- payload
 
@@ -6394,7 +6394,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.server_heartbeat.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Response Message: A Logout Response is usually sent in response to a Logout Request
 
 cboe_neoequities_orderentry_boe3_v1_0_19.logout_response_message = {}
@@ -6440,7 +6440,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.logout_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete: Boe3 server signals that the replay of missed messages is complete; carries no
 -- payload
 
@@ -6460,7 +6460,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.replay_complete.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Sequence
 
 cboe_neoequities_orderentry_boe3_v1_0_19.unit_sequence = {}
@@ -6512,7 +6512,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.unit_sequence.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: A Login Response message is sent in response to a Login Request message
 
 cboe_neoequities_orderentry_boe3_v1_0_19.login_response_message = {}
@@ -6583,7 +6583,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.login_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message: Branch
 
 cboe_neoequities_orderentry_boe3_v1_0_19.exchange_message = {}
@@ -6617,7 +6617,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.exchange_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message Header: Message header of a packet sent by the exchange
 
 cboe_neoequities_orderentry_boe3_v1_0_19.exchange_message_header = {}
@@ -6683,7 +6683,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.exchange_message_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Packet: Binary Order Entry Tcp Packet sent by the exchange
 
 cboe_neoequities_orderentry_boe3_v1_0_19.exchange_packet = {}
@@ -6709,7 +6709,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.exchange_packet.dissect = function(buff
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Ca Equities V 2: New Order Cross V2 message with Anonymous flag
 
 cboe_neoequities_orderentry_boe3_v1_0_19.new_order_cross_ca_equities_v_2 = {}
@@ -6903,7 +6903,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.new_order_cross_ca_equities_v_2.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Ca Equities V 1: New Order Cross message for pre-arranged two-sided trades
 
 cboe_neoequities_orderentry_boe3_v1_0_19.new_order_cross_ca_equities_v_1 = {}
@@ -7085,7 +7085,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.new_order_cross_ca_equities_v_1.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Ca Equities V 1: Request to cancel a single order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.cancel_order_ca_equities_v_1 = {}
@@ -7131,7 +7131,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cancel_order_ca_equities_v_1.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Ca Equities V 1: Request to modify an existing order
 
 cboe_neoequities_orderentry_boe3_v1_0_19.modify_order_ca_equities_v_1 = {}
@@ -7249,7 +7249,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.modify_order_ca_equities_v_1.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Ca Equities V 2: New order V2 message for Cboe Canada Equities, adds PegDifference
 
 cboe_neoequities_orderentry_boe3_v1_0_19.new_order_ca_equities_v_2 = {}
@@ -7455,7 +7455,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.new_order_ca_equities_v_2.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Ca Equities V 1: New order message for Cboe Canada Equities
 
 cboe_neoequities_orderentry_boe3_v1_0_19.new_order_ca_equities_v_1 = {}
@@ -7657,7 +7657,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.new_order_ca_equities_v_1.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: Boe3 client sends a heartbeat to indicate the connection is alive; carries no
 -- payload
 
@@ -7677,7 +7677,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.client_heartbeat.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: Boe3 client requests session logout; server completes any in-flight messages then
 -- closes. Carries no payload
 
@@ -7697,7 +7697,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.logout_request.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: A Login Request message must be sent as the first message upon connection
 
 cboe_neoequities_orderentry_boe3_v1_0_19.login_request_message = {}
@@ -7773,7 +7773,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.login_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message: Branch
 
 cboe_neoequities_orderentry_boe3_v1_0_19.firm_message = {}
@@ -7801,7 +7801,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.firm_message.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message Header: Message header of a packet sent by the firm
 
 cboe_neoequities_orderentry_boe3_v1_0_19.firm_message_header = {}
@@ -7867,7 +7867,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.firm_message_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Packet: Binary Order Entry Tcp Packet sent by the firm
 
 cboe_neoequities_orderentry_boe3_v1_0_19.firm_packet = {}

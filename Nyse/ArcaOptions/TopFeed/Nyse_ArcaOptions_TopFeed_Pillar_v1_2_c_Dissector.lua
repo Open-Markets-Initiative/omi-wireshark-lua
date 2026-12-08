@@ -279,7 +279,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.conversation.current = nil
 -- Nyse ArcaOptions TopFeed Pillar 1.2.c Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Volume: Total quantity of customer orders at the Ask price
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.ask_customer_volume = {}
@@ -307,7 +307,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.ask_customer_volume.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The Ask price. Use the Price scale from the Series Index message.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.ask_price = {}
@@ -335,7 +335,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.ask_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Volume: Total quantity available at the above Ask price
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.ask_volume = {}
@@ -363,7 +363,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.ask_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Auction ID for CUBE/COA
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.auction_id = {}
@@ -391,7 +391,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.auction_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price: The price at which all eligible auction-only interest would
 -- trade, subject to auction collars.
 
@@ -420,7 +420,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.auction_interest_clearing_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Indicates whether the auction will run
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.auction_status = {}
@@ -454,7 +454,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.auction_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.auction_type = {}
@@ -499,7 +499,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.auction_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.begin_seq_num = {}
@@ -527,7 +527,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.begin_seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Volume: Total quantity of customer orders at the Bid price
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.bid_customer_volume = {}
@@ -555,7 +555,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.bid_customer_volume.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The Bid price. Use the Price scale from the Series Index message.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.bid_price = {}
@@ -583,7 +583,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.bid_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Volume: Total quantity available at the above Bid price.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.bid_volume = {}
@@ -611,7 +611,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.bid_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Customer or Firm capacity specified with the order. Values include:
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.capacity = {}
@@ -668,7 +668,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.capacity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.channel_id = {}
@@ -696,7 +696,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.channel_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close: The Last price of the series for the day. Use the Price scale from the series index
 -- mapping.
 
@@ -725,7 +725,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.close.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only Indicator
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.closing_only_indicator = {}
@@ -770,7 +770,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.closing_only_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price: The price at which all interest on the book can trade, including
 -- auction and imbalance offset interest, and disregarding auction collars.
 
@@ -799,7 +799,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.continuous_book_clearing_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: Number of Underlying shares per option contract
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.contract_multiplier = {}
@@ -827,7 +827,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.contract_multiplier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.current_refresh_pkt = {}
@@ -855,7 +855,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.current_refresh_pkt.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -898,7 +898,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.delivery_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.end_seq_num = {}
@@ -926,7 +926,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.end_seq_num.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.exchange_code = {}
@@ -989,7 +989,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.exchange_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: Halt condition indicator
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.halt_condition = {}
@@ -1076,7 +1076,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.halt_condition.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The Highest price of the series for the day. Use the Price scale from the series
 -- mapping index.
 
@@ -1105,7 +1105,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.high_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.id = {}
@@ -1133,7 +1133,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: The side of the TotalImbalanceQty
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.imbalance_side = {}
@@ -1181,7 +1181,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.imbalance_side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price: The price at which the highest number of contracts would trade, subject
 -- to auction collars. It includes the non-displayed quantity of Reserve Orders. See Information on
 -- Auctions for details.
@@ -1211,7 +1211,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.indicative_match_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -1240,7 +1240,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.last_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state of this symbol as of this symbol sequence number.
 
@@ -1269,7 +1269,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.last_symbol_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.lot_size = {}
@@ -1297,7 +1297,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.lot_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The Lowest price of the series for the day. Use the Price scale from the series
 -- mapping index.
 
@@ -1326,7 +1326,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.low_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar: Legal width offer for option
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.lower_collar = {}
@@ -1354,7 +1354,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.lower_collar.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.market_id = {}
@@ -1392,7 +1392,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.market_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: The total market order imbalance quantity at the Indicative Match Price.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.market_imbalance_qty = {}
@@ -1420,7 +1420,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.market_imbalance_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -1475,7 +1475,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.market_state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Option maturity date - YYMMDD
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.maturity_date = {}
@@ -1507,7 +1507,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.maturity_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.message_size = {}
@@ -1535,7 +1535,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.message_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.message_type = {}
@@ -1587,7 +1587,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.nanoseconds = {}
@@ -1615,7 +1615,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.nanoseconds.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.next_source_seq_num = {}
@@ -1643,7 +1643,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.next_source_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.number_msgs = {}
@@ -1671,7 +1671,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.number_msgs.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offical: Reserved for future use
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.offical = {}
@@ -1709,7 +1709,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.offical.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: The First price of the series for the day. Use the Price scale from the series mapping
 -- index.
 
@@ -1738,7 +1738,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.open.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening: Reserved for future use
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.opening = {}
@@ -1786,7 +1786,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.opening.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Symbol Root: Root symbol for options in OCC symbology
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.option_symbol_root = {}
@@ -1827,7 +1827,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.option_symbol_root.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Id: The original TradeID of the Trade being cancelled.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.original_trade_id = {}
@@ -1855,7 +1855,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.original_trade_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: The number of contracts paired off at the Indicative Match Price.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.paired_qty = {}
@@ -1883,7 +1883,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.paired_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: OCC Number for the Clearing firm specified with the order.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.participant = {}
@@ -1911,7 +1911,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.participant.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.pkt_size = {}
@@ -1939,7 +1939,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.pkt_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day’s closing price for this security.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.prev_close_price = {}
@@ -1967,7 +1967,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.prev_close_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day’s closing volume for the security.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.prev_close_volume = {}
@@ -1995,7 +1995,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.prev_close_volume.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the Trade. Use the Price scale from the series index mapping.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.price = {}
@@ -2023,7 +2023,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.price_1 = {}
@@ -2051,7 +2051,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.price_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.price_2 = {}
@@ -2079,7 +2079,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.price_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: All Penny, Penny/Nickel, Nickel/Dime
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.price_resolution = {}
@@ -2113,7 +2113,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.price_resolution.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.price_scale_code = {}
@@ -2147,7 +2147,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.price_scale_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed’s client specification.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.product_id = {}
@@ -2175,7 +2175,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.product_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Option Type
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.put_or_call = {}
@@ -2208,7 +2208,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.put_or_call.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.quote_condition = {}
@@ -2256,7 +2256,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.quote_condition.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.request_seq_num = {}
@@ -2284,7 +2284,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.request_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field is reserved for future use
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_1 = {}
@@ -2312,7 +2312,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_2 = {}
@@ -2340,7 +2340,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_3 = {}
@@ -2368,7 +2368,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_3.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_4 = {}
@@ -2396,7 +2396,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_4.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: Reserved for future use.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_6 = {}
@@ -2424,7 +2424,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.reserved_6.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.retransmit_method = {}
@@ -2452,7 +2452,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.retransmit_method.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Status: This status field is used for CUBE/COA (Type = C).
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.rfq_status = {}
@@ -2497,7 +2497,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.rfq_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.round_lot = {}
@@ -2542,7 +2542,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.round_lot.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 4: Reserved for future use
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.second_reserved_4 = {}
@@ -2570,7 +2570,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.second_reserved_4.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.seconds = {}
@@ -2598,7 +2598,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.seconds.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.security_status = {}
@@ -2679,7 +2679,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.security_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Arca, National and American
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.security_type = {}
@@ -2766,7 +2766,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.security_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.seq_num = {}
@@ -2794,7 +2794,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.seq_num.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series: Settlement related conditions. Valid values:
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.series = {}
@@ -2875,7 +2875,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.series.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Index: The unique ID of this series for all products within this market
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.series_index = {}
@@ -2903,7 +2903,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.series_index.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Seq Num: The unique ID of this message in the sequence of messages published for this
 -- specific series
 
@@ -2932,7 +2932,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.series_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Status: The new status that this series is transitioning to
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.series_status = {}
@@ -2992,7 +2992,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.series_status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Type: Identifies series type
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.series_type = {}
@@ -3026,7 +3026,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.series_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.session_state = {}
@@ -3054,7 +3054,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.session_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the RFQ
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.side = {}
@@ -3099,7 +3099,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.side.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission . This field is up to 9
 -- characters, null terminated.
 
@@ -3141,7 +3141,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.source_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -3182,7 +3182,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.source_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the SourceTime
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.source_time_ns = {}
@@ -3210,7 +3210,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.source_time_ns.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code. Valid
 
@@ -3256,7 +3256,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.ssr_state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -3362,7 +3362,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.ssr_triggering_exchange_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: This field is only populated when securityStatus = A and this security is
 -- listed on this exchange
 
@@ -3391,7 +3391,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.ssr_triggering_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.status = {}
@@ -3460,7 +3460,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.strike_price = {}
@@ -3501,7 +3501,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.strike_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.symbol = {}
@@ -3542,7 +3542,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.symbol.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The unique ID of this symbol for all products within this market. This ID cannot be
 -- used to cross reference a security between markets.
 
@@ -3571,7 +3571,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.symbol_index.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: The unique ID of this message in the sequence of messages published for this
 -- specific symbol.
 
@@ -3600,7 +3600,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.symbol_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.system_id = {}
@@ -3628,7 +3628,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.system_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Format : HHMMSSmmm (mmm = milliseconds)
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.time = {}
@@ -3666,7 +3666,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: The total imbalance quantity at the Indicative Match Price.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.total_imbalance_qty = {}
@@ -3694,7 +3694,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.total_imbalance_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Quantity
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.total_quantity = {}
@@ -3722,7 +3722,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.total_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.total_refresh_pkts = {}
@@ -3750,7 +3750,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.total_refresh_pkts.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: The cumulative volume for the outright series throughout the day.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.total_volume = {}
@@ -3778,7 +3778,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.total_volume.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier for this trade.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.trade_id = {}
@@ -3806,7 +3806,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.trade_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction: Settlement related conditions. Valid values:
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.transaction = {}
@@ -3857,7 +3857,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.transaction.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type: Order Type of CUBE/Bold/COA
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.type = {}
@@ -3911,7 +3911,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Index: Underlying stock mapping index
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.underlying_index = {}
@@ -3939,7 +3939,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.underlying_index.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying symbol for options in NYSE symbology
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.underlying_symbol = {}
@@ -3980,7 +3980,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.underlying_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar: Legal width bid for option
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.upper_collar = {}
@@ -4008,7 +4008,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.upper_collar.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The volume of the trade in contracts.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.volume = {}
@@ -4036,7 +4036,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price: RFQ Price
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.working_price = {}
@@ -4064,7 +4064,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.working_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.timestamp = {}
@@ -4119,7 +4119,7 @@ end
 -- Dissect Nyse ArcaOptions TopFeed Pillar 1.2.c
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Series Summary Message: The Series Summary message will provide the following trade
 -- statistics per series: high, low, open, close and total volume
 
@@ -4197,7 +4197,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.outright_series_summary_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Rfq Message: The Request for Series RFQ message is published for outright series.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.series_rfq_message = {}
@@ -4290,7 +4290,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.series_rfq_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Imbalance Message: Options Imbalance messages are published once a second during opening
 -- and reopening auctions to update price and volume information
 
@@ -4420,7 +4420,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.options_imbalance_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Condition
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.correction_condition = {}
@@ -4470,7 +4470,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.correction_condition.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Trade Correction Message: In the event that an earlier trade has been reported with one
 -- or multiple fields in error
 
@@ -4552,7 +4552,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.options_trade_correction_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Trade Cancel Message: In the event that an earlier trade has been reported in error, an
 -- Options Trade Cancel message is sent
 
@@ -4618,7 +4618,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.options_trade_cancel_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.trade_condition = {}
@@ -4676,7 +4676,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.trade_condition.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Trade Message: An Options Trade message is sent when there is an execution on the order
 -- book.
 
@@ -4754,7 +4754,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.options_trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Quote Message: An Options quote message is sent when any event results in a new top of
 -- book value on either side of the market
 
@@ -4841,7 +4841,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.options_quote_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Status Message: This message informs clients of changes in the status of a specific
 -- option outright series and complex series
 
@@ -4915,7 +4915,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.options_status_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Series Index Mapping Message: This message is published over the real-time data channels
 -- at system startup or in the context of a refresh sequence after a Matching Engine or PILLAR
 -- Publisher failover.
@@ -5015,7 +5015,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.outright_series_index_mapping_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.full_refresh_header = {}
@@ -5061,7 +5061,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.full_refresh_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels is of this type.
 
@@ -5130,7 +5130,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.refresh_header_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -5240,7 +5240,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.security_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an XDP Publisher,
 -- the publisher may send a full state refresh for every symbol affected. This kind of unrequested
 -- refresh is preceded by a Symbol Clear message. The client should react to receipt of a Symbol
@@ -5305,7 +5305,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.symbol_clear_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
 -- to inform clients of unavailability of a range of messages (or part of a range) for which they
 -- may have requested a retransmission.
@@ -5361,7 +5361,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.message_unavailable_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Retransmission Request message via TCP
 -- to the Request Controller. A Request Response message will be sent over the TCP connection back
@@ -5419,7 +5419,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.refresh_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -5478,7 +5478,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.symbol_index_mapping_request_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -5522,7 +5522,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.heartbeat_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client’s request for retransmission, refresh or Symbol Mapping messages.
 
@@ -5589,7 +5589,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.request_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller. A Request Response message will be sent over the TCP connection back to the
@@ -5651,7 +5651,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.retransmission_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or XDP Publisher
 -- failover. It provides referential data for a single specified symbol.
@@ -5755,7 +5755,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.symbol_index_mapping_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Reference Message: This message is sent at the start of every second during periods of
 -- active data publication
 
@@ -5817,7 +5817,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.time_reference_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -5879,7 +5879,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.sequence_number_reset_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.payload = {}
@@ -5919,7 +5919,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.message_header = {}
@@ -5965,7 +5965,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.message = {}
@@ -6035,7 +6035,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.heartbeat = {}
@@ -6054,7 +6054,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.messages = {}
@@ -6082,7 +6082,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.messages.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.send_time = {}
@@ -6145,7 +6145,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.send_time.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.packet_header = {}
@@ -6206,7 +6206,7 @@ nyse_arcaoptions_topfeed_pillar_v1_2_c.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_arcaoptions_topfeed_pillar_v1_2_c.packet = {}

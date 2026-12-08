@@ -296,7 +296,7 @@ end
 -- Nasdaq NtxOptions DepthOfMarket Glimpse 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -337,7 +337,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.accepted_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.accepted_session = {}
@@ -362,7 +362,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.accepted_session.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: The display ask price of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long = {}
@@ -396,7 +396,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: The display ask price of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short = {}
@@ -430,7 +430,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Reference Number: The ask reference number associated with the new quote
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number = {}
@@ -458,7 +458,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Long: The ask quantity of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long = {}
@@ -486,7 +486,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Short: The ask quantity of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short = {}
@@ -514,7 +514,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: The display bid price of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long = {}
@@ -548,7 +548,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: The display bid price of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short = {}
@@ -582,7 +582,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Reference Number: The bid reference number associated with the new quote
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number = {}
@@ -610,7 +610,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: The bid quantity of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long = {}
@@ -638,7 +638,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: The bid quantity of the new quote.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short = {}
@@ -666,7 +666,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type = {}
@@ -702,7 +702,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Type
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type = {}
@@ -735,7 +735,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state = {}
@@ -774,7 +774,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.debug_text = {}
@@ -795,7 +795,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.debug_text.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code = {}
@@ -833,7 +833,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Day of the Month of expiration (1-31)
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date = {}
@@ -861,7 +861,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month = {}
@@ -889,7 +889,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year = {}
@@ -917,7 +917,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price = {}
@@ -951,7 +951,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product = {}
@@ -979,7 +979,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Integer ID of the option, as defined in the Options Directory Message.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id = {}
@@ -1007,7 +1007,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Long Name
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_long_name = {}
@@ -1032,7 +1032,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_long_name.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.isin = {}
@@ -1057,7 +1057,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.isin.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id = {}
@@ -1085,7 +1085,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Side
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side = {}
@@ -1120,7 +1120,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mic = {}
@@ -1145,7 +1145,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mic.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv = {}
@@ -1179,7 +1179,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type = {}
@@ -1213,7 +1213,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity = {}
@@ -1241,7 +1241,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number = {}
@@ -1269,7 +1269,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length = {}
@@ -1297,7 +1297,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.password = {}
@@ -1322,7 +1322,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.password.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The display price of the new order being added to the book.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long = {}
@@ -1356,7 +1356,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation = {}
@@ -1384,7 +1384,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The display price of the new order being added to the book.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short = {}
@@ -1418,7 +1418,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rank
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank = {}
@@ -1446,7 +1446,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code = {}
@@ -1479,7 +1479,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1520,7 +1520,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.requested_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1546,7 +1546,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.requested_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.security_symbol = {}
@@ -1571,7 +1571,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.security_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Depth of Market Feed sequence number when the Glimpse snapshot was taken.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequence_number = {}
@@ -1596,7 +1596,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type = {}
@@ -1635,7 +1635,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type = {}
@@ -1672,7 +1672,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Id
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id = {}
@@ -1700,7 +1700,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp = {}
@@ -1759,7 +1759,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Internal system tracking number
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number = {}
@@ -1787,7 +1787,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable = {}
@@ -1820,7 +1820,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.trading_currency = {}
@@ -1845,7 +1845,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.trading_currency.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within the
 -- Exchange System.
 
@@ -1871,7 +1871,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.underlying_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1893,7 +1893,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type = {}
@@ -1921,7 +1921,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.username = {}
@@ -1946,7 +1946,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.username.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Long: The total quantity of the new order being added to the book
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long = {}
@@ -1974,7 +1974,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Notation
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation = {}
@@ -2002,7 +2002,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Short: The total quantity of the new order being added to the book
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_short = {}
@@ -2035,7 +2035,7 @@ end
 -- Dissect Nasdaq NtxOptions DepthOfMarket Glimpse 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2055,7 +2055,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.end_of_session.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2075,7 +2075,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Message: The Snapshot message reflects the Depth of Market sequence number at the time
 -- the GLIMPSE spin was requested.
 
@@ -2118,7 +2118,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.snapshot_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Long Form Message: An Add Quote Message indicates that a new quote has been accepted
 -- and was added to the displayable book.
 
@@ -2193,7 +2193,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.add_quote_long_form_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Short Form Message: An Add Quote Message indicates that a new quote has been accepted
 -- and was added to the displayable book.
 
@@ -2268,7 +2268,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.add_quote_short_form_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Form Message: An Add Order Message indicates that a new order has been accepted
 -- and was added to the displayable book.
 
@@ -2343,7 +2343,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.add_order_long_form_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Form Message: An Add Order Message indicates that a new order has been accepted
 -- and was added to the displayable book.
 
@@ -2418,7 +2418,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.add_order_short_form_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: The options system uses this administrative message to indicate the
 -- current trading status of an index or equity option within the options market.
 
@@ -2473,7 +2473,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.trading_action_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivative Directory Message: Derivative Directory Message for active options symbols.
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.derivative_directory_message = {}
@@ -2599,7 +2599,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.derivative_directory_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2650,7 +2650,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.system_event_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2678,7 +2678,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2772,7 +2772,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2815,7 +2815,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.login_rejected_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2869,7 +2869,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.login_accepted_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2925,7 +2925,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.debug_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_payload = {}
@@ -2950,7 +2950,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_header = {}
@@ -2996,7 +2996,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_soup_bin_tcp_packet = {}
@@ -3077,7 +3077,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet = {}
@@ -3131,7 +3131,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet.dissect = function(bu
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3151,7 +3151,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.logout_request.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3171,7 +3171,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3233,7 +3233,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3288,7 +3288,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.login_request_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_payload = {}
@@ -3312,7 +3312,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_header = {}
@@ -3358,7 +3358,7 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_soup_bin_tcp_packet = {}
@@ -3439,7 +3439,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet = {}

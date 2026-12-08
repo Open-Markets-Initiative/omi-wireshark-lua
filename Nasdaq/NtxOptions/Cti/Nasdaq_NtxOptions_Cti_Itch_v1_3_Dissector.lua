@@ -335,7 +335,7 @@ end
 -- Nasdaq NtxOptions Cti Itch 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -376,7 +376,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.accepted_sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_ntxoptions_cti_itch_v1_3.accepted_session = {}
@@ -401,7 +401,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.accepted_session.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Account as specified in the order (FIX tag 1 Account)
 
 nasdaq_ntxoptions_cti_itch_v1_3.account = {}
@@ -426,7 +426,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.account.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Auction id for trades resulting from an auction (e.g. Complex Order Live Auction
 -- (COLA), PIXL/PRISM Auction) or 0 if none
 
@@ -455,7 +455,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.auction_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction Type for trades resulting from an auction. Blank for Manual Trades, Trade
 -- Corrections and Cancels.
 
@@ -497,7 +497,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.auction_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker: Same side: Floor broker number
 
 nasdaq_ntxoptions_cti_itch_v1_3.broker = {}
@@ -525,7 +525,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.broker.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Same side capacity
 
 nasdaq_ntxoptions_cti_itch_v1_3.capacity = {}
@@ -563,7 +563,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.capacity.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type = {}
@@ -599,7 +599,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: Contra side: Floor broker number
 
 nasdaq_ntxoptions_cti_itch_v1_3.contra_broker = {}
@@ -627,7 +627,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_broker.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Capacity: Contra side capacity
 
 nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity = {}
@@ -680,7 +680,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Exchange Clearing Number: Contra side: Exchange assigned clearing number
 
 nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number = {}
@@ -708,7 +708,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Exchange House: Contra side: Exchange assigned house number
 
 nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house = {}
@@ -736,7 +736,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Give Up Occ Clearing Number: Contra side: OCC clearing number of the giving-up firm if OCC
 -- clearing number above is CMTA, otherwise 0
 
@@ -765,7 +765,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_give_up_occ_clearing_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Mpid: Contra side: NASDAQ assigned MPID number for a stock leg
 
 nasdaq_ntxoptions_cti_itch_v1_3.contra_mpid = {}
@@ -790,7 +790,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_mpid.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Nscc: Contra side: NSCC clearing number for a stock leg
 
 nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc = {}
@@ -818,7 +818,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Occ Clearing Number: Contra side: OCC clearing number or CMTA provided by firm
 
 nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number = {}
@@ -846,7 +846,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Second Broker: Contra side: 2nd floor broker number
 
 nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker = {}
@@ -874,7 +874,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number. 0 for new trades. Used to identify version of the
 -- trade being corrected; increments by 1 for each subsequent correction.
 
@@ -903,7 +903,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.correction_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Trade Group Id. Ties together all clearing trades of a given atomic transaction in the
 -- matching engine. 0 if cross id is not available.
 
@@ -932,7 +932,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.cross_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Current trading state for the option on the exchange: H = Halt in effect,
 -- T = Trading resumed
 
@@ -966,7 +966,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.current_trading_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Strategy Leg: Leg reference id of a complex order as sent by the customer or spaces
 
 nasdaq_ntxoptions_cti_itch_v1_3.customer_strategy_leg = {}
@@ -1001,7 +1001,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.customer_strategy_leg.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_ntxoptions_cti_itch_v1_3.debug_text = {}
@@ -1022,7 +1022,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.debug_text.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes
 
 nasdaq_ntxoptions_cti_itch_v1_3.event_code = {}
@@ -1060,7 +1060,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.event_code.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Clearing Number: Same side: Exchange assigned clearing number
 
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number = {}
@@ -1088,7 +1088,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange House: Same side: Exchange assigned house number
 
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_house = {}
@@ -1116,7 +1116,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.exchange_house.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Suffix: Same side: Exchange assigned house suffix for market makers (badge suffix)
 
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix = {}
@@ -1144,7 +1144,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Market: Away execution market id, space for trades that are not away
 
 nasdaq_ntxoptions_cti_itch_v1_3.execution_market = {}
@@ -1221,7 +1221,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.execution_market.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Type: A = automatic, M = manual. A trade is automatic when it is assigned by the
 -- electronic matching engine.
 
@@ -1255,7 +1255,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.execution_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: Firm for FIX/OTTO orders or spaces
 
 nasdaq_ntxoptions_cti_itch_v1_3.firm = {}
@@ -1280,7 +1280,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.firm.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up Occ Clearing Number: Same side: OCC clearing number of the giving-up firm if OCC clearing
 -- number above is CMTA, otherwise 0
 
@@ -1309,7 +1309,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.give_up_occ_clearing_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity: Liquidity indicator. Additional alphanumeric values may be added in the future and
 -- should be considered as potential valid values.
 
@@ -1348,7 +1348,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.liquidity.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Execution Id (0 for manual trades). Uniquely identifies an execution for a given day;
 -- can be used to match executions sent on SQF or other feeds.
 
@@ -1377,7 +1377,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.match_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Same side: NASDAQ assigned MPID number for a stock leg
 
 nasdaq_ntxoptions_cti_itch_v1_3.mpid = {}
@@ -1402,7 +1402,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.mpid.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation for this option: E = penny Everywhere, S = Scaled, P = penny Pilot
 
 nasdaq_ntxoptions_cti_itch_v1_3.mpv = {}
@@ -1436,7 +1436,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.mpv.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Account: Same side: Sub or multi account if provided in the order (FIX tag 440 Clearing
 -- Account)
 
@@ -1462,7 +1462,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.multi_account.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of timestamp (0 to 999999999)
 
 nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds = {}
@@ -1490,7 +1490,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nscc: Same side: NSCC clearing number for a stock leg
 
 nasdaq_ntxoptions_cti_itch_v1_3.nscc = {}
@@ -1518,7 +1518,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.nscc.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occ Clearing Number: Same side: OCC clearing number or CMTA provided by firm
 
 nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number = {}
@@ -1546,7 +1546,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Indicator: Open/Close indicator from FIX/OTTO orders. Space for stock leg.
 
 nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator = {}
@@ -1574,7 +1574,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Closing Type: N = Normal hours, L = Late hours, W = WCO Early Closing at 12:00 Noon (PHLX
 -- Only)
 
@@ -1608,7 +1608,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.option_closing_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option id assigned by exchange daily
 
 nasdaq_ntxoptions_cti_itch_v1_3.option_id = {}
@@ -1636,7 +1636,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.option_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Kind: C = Call, P = Put
 
 nasdaq_ntxoptions_cti_itch_v1_3.option_kind = {}
@@ -1674,7 +1674,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.option_kind.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Right padded FIX/OTTO order id or spaces
 
 nasdaq_ntxoptions_cti_itch_v1_3.order_id = {}
@@ -1709,7 +1709,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.order_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price: Price of the order/quote/sweep: fixed point with 4 decimal digits. 0 for MKT Orders
 -- (indicated by the MKT bit in Order Indicators) and for manual trades, trade corrections and
 -- cancels.
@@ -1745,7 +1745,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.order_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Size: Size of the order/quote/sweep or 0 for manual trades, trade corrections and cancels
 
 nasdaq_ntxoptions_cti_itch_v1_3.order_size = {}
@@ -1773,7 +1773,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.order_size.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin Market: Originating market of the order for market makers (FIX tag 207 Security Exchange);
 -- space when the capacity of this side of the trade is not O or A
 
@@ -1851,7 +1851,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.origin_market.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin Type: Origin of this side of the trade
 
 nasdaq_ntxoptions_cti_itch_v1_3.origin_type = {}
@@ -1910,7 +1910,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.origin_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_ntxoptions_cti_itch_v1_3.packet_length = {}
@@ -1938,7 +1938,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.packet_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_ntxoptions_cti_itch_v1_3.password = {}
@@ -1963,7 +1963,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.password.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Agent: Capacity for a stock leg: A = Agency Order, P = Principle, R = Riskless
 -- Principle, space = Not a stock leg
 
@@ -2005,7 +2005,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.principal_agent.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id: Quote id for quotes with ids (from SQF feed v6 and higher). Right padded 1 for quotes
 -- without ids, spaces if this side of the trade is not a quote. Binary.
 
@@ -2034,7 +2034,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.quote_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Correction Number: For corrected trades, correction number of prior trade. 0 if never
 -- corrected.
 
@@ -2063,7 +2063,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.ref_correction_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Trade Id: For corrected trades, trade id of prior trade. 0 if never corrected.
 
 nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id = {}
@@ -2091,7 +2091,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code = {}
@@ -2124,7 +2124,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -2165,7 +2165,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.requested_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -2191,7 +2191,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.requested_session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: Reserved for future extension
 
 nasdaq_ntxoptions_cti_itch_v1_3.reserved_6 = {}
@@ -2219,7 +2219,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.reserved_6.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future extension
 
 nasdaq_ntxoptions_cti_itch_v1_3.reserved_8 = {}
@@ -2247,7 +2247,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.reserved_8.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Broker: Same side: 2nd floor broker number
 
 nasdaq_ntxoptions_cti_itch_v1_3.second_broker = {}
@@ -2275,7 +2275,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.second_broker.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future extension
 
 nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8 = {}
@@ -2303,7 +2303,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds portion of timestamp: whole seconds after midnight US Eastern Time (0 to 86400)
 
 nasdaq_ntxoptions_cti_itch_v1_3.seconds = {}
@@ -2331,7 +2331,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.seconds.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option root symbol
 
 nasdaq_ntxoptions_cti_itch_v1_3.security_symbol = {}
@@ -2366,7 +2366,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.security_symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Type: S = Send (original transmission), P = Possible duplicate (unsolicited retransmission)
 
 nasdaq_ntxoptions_cti_itch_v1_3.send_type = {}
@@ -2399,7 +2399,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.send_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type = {}
@@ -2435,7 +2435,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type = {}
@@ -2472,7 +2472,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell: Short sell for a stock leg: Y = Short Sale, N = Not a Short Sale, E = Short Sale
 -- Exempt, space = Not Applicable (Not a Stock Leg)
 
@@ -2514,7 +2514,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.short_sell.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Changed: Y = new trades and corrections that affected this side of the trade, N =
 -- corrections that affected only contra side
 
@@ -2548,7 +2548,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.side_changed.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Connection source: 0 = Away trade Connection, 1-N = Local trade connection
 
 nasdaq_ntxoptions_cti_itch_v1_3.source = {}
@@ -2576,7 +2576,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.source.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Complex order strategy id which this trade is associated with. Populated if either
 -- side of the trade involves a Complex Order, otherwise 0.
 
@@ -2605,7 +2605,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.strategy_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Leg: Leg reference (leg index starting from 0 in the Complex Order Strategy message) if
 -- either side of the trade involves a complex order or sweep
 
@@ -2634,7 +2634,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.strategy_leg.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price of the option: fixed point with 4 decimal digits
 
 nasdaq_ntxoptions_cti_itch_v1_3.strike_price = {}
@@ -2668,7 +2668,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.strike_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supplementary Id: Supplementary Id from FIX orders (FIX tag 58 Text)
 
 nasdaq_ntxoptions_cti_itch_v1_3.supplementary_id = {}
@@ -2693,7 +2693,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.supplementary_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sweep Id: Sweep id for order sweeps with ids (from SQF feed v6 and higher). Right padded 1 for
 -- sweeps without ids, spaces if this side of the trade is not a sweep. Binary.
 
@@ -2722,7 +2722,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.sweep_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future extension
 
 nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8 = {}
@@ -2750,7 +2750,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tif: Time In Force for the order/quote/sweep
 
 nasdaq_ntxoptions_cti_itch_v1_3.tif = {}
@@ -2794,7 +2794,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.tif.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Y = Option is tradable, N = Option is not tradable
 
 nasdaq_ntxoptions_cti_itch_v1_3.tradable = {}
@@ -2827,7 +2827,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.tradable.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Contracts
 
 nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts = {}
@@ -2855,7 +2855,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Clearing trade Id. Coupled with correction number and trade side uniquely identifies a
 -- clearing trade for a given day.
 
@@ -2884,7 +2884,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Trade price: fixed point with 4 decimal digits
 
 nasdaq_ntxoptions_cti_itch_v1_3.trade_price = {}
@@ -2918,7 +2918,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Side: B = Buy, S = Sell
 
 nasdaq_ntxoptions_cti_itch_v1_3.trade_side = {}
@@ -2951,7 +2951,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Type: X = new trade, Y = trade correction, Z = trade cancel (if trade cancel messages
 -- are to be sent using this message)
 
@@ -2986,7 +2986,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.transaction_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying stock symbol (left justified, space filled)
 
 nasdaq_ntxoptions_cti_itch_v1_3.underlying_symbol = {}
@@ -3011,7 +3011,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.underlying_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -3033,7 +3033,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type = {}
@@ -3061,7 +3061,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_ntxoptions_cti_itch_v1_3.username = {}
@@ -3086,7 +3086,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.username.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: CTI version (currently set to 12, as printed)
 
 nasdaq_ntxoptions_cti_itch_v1_3.version = {}
@@ -3119,7 +3119,7 @@ end
 -- Dissect Nasdaq NtxOptions Cti Itch 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -3139,7 +3139,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.end_of_session.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3159,7 +3159,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.server_heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration: Expiration date of the option packed into 2 bytes: Bits 0-6 = Year (0-99), Bits 7-10
 -- = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit
 
@@ -3213,7 +3213,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.expiration.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Trade Message: By default CTI sends trade cancels using this message; alternatively a firm
 -- and connection block can be configured to send extended cancels with all the trade information
 -- using the Trade message with Transaction Type Z. 50 bytes.
@@ -3305,7 +3305,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.cancel_trade_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Indicators: Same side order indicators (2 bytes); bit 15 is the least significant bit.
 -- Directed, Post Only and MKT Order indicators are not available for Manual Trades, Trade
 -- Correction and Cancels.
@@ -3376,7 +3376,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.order_indicators.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Date: Date when a FIX order is received, packed into 2 bytes: Bits 0-6 = Year (0-99), Bits
 -- 7-10 = Month (1-12), Bits 11-15 = Day (1-31); bit 15 is the least significant bit. 0 if the order
 -- is not a FIX order.
@@ -3431,7 +3431,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.order_date.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Flags: Same side clearing flags (2 bytes). Only Bit 0 is defined; numbered, as in the
 -- other 2 byte flag fields of this message, with bit 15 the least significant bit.
 
@@ -3480,7 +3480,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.clearing_flags.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Trade message symbol flags (2 bytes); bit 15 is the least significant bit. When
 -- available, only one of Bits 3, 4 and 5 will be set to 1 for an option.
 
@@ -3564,7 +3564,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_flags.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Clearing trades and trade corrections, with contra side clearing information
 -- (trade cancels too when a firm and connection block is configured for extended cancels,
 -- Transaction Type Z). 310 bytes. Contra side clearing fields carry a Contra prefix.
@@ -3900,7 +3900,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Action Message: Indicates the current trading status of an option within the
 -- exchange. A T (Trading resumed) message is sent for all options eligible for trading at the start
 -- of system hours; a security absent from the pre-opening spin should be treated as halted. 26
@@ -3973,7 +3973,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.security_trading_action_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Directory Message: At the start of each trading day, the exchange disseminates directory
 -- messages for all symbols trading on a given ring. Sent once per symbol, typically before the
 -- Start of System Hours System Event; intra-day updates are sent as they occur. 42 bytes.
@@ -4061,7 +4061,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.options_directory_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message is used to signal a ring wide event. 11 bytes.
 
 nasdaq_ntxoptions_cti_itch_v1_3.system_event_message = {}
@@ -4115,7 +4115,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.system_event_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -4140,7 +4140,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -4234,7 +4234,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.sequenced_data_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -4277,7 +4277,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.login_rejected_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -4331,7 +4331,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.login_accepted_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -4387,7 +4387,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.debug_packet.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_ntxoptions_cti_itch_v1_3.server_payload = {}
@@ -4412,7 +4412,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.server_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_ntxoptions_cti_itch_v1_3.server_packet_header = {}
@@ -4458,7 +4458,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.server_packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_ntxoptions_cti_itch_v1_3.server_soup_bin_tcp_packet = {}
@@ -4539,7 +4539,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_ntxoptions_cti_itch_v1_3.server_packet = {}
@@ -4593,7 +4593,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.server_packet.dissect = function(buffer, packet,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -4613,7 +4613,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.logout_request.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4633,7 +4633,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.client_heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -4695,7 +4695,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_data_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -4750,7 +4750,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.login_request_packet.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_ntxoptions_cti_itch_v1_3.client_payload = {}
@@ -4774,7 +4774,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.client_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_ntxoptions_cti_itch_v1_3.client_packet_header = {}
@@ -4820,7 +4820,7 @@ nasdaq_ntxoptions_cti_itch_v1_3.client_packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_ntxoptions_cti_itch_v1_3.client_soup_bin_tcp_packet = {}
@@ -4901,7 +4901,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_ntxoptions_cti_itch_v1_3.client_packet = {}

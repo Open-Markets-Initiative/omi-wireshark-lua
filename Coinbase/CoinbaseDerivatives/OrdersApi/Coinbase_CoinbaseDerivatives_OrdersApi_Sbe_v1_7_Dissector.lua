@@ -248,7 +248,7 @@ end
 -- Coinbase CoinbaseDerivatives OrdersApi Sbe 1.7 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Account, a zero padded ascii string
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.account = {}
@@ -289,7 +289,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.account.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Qty
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.available_qty = {}
@@ -317,7 +317,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.available_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Exec Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.begin_exec_id = {}
@@ -345,7 +345,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.begin_exec_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the root of the message contained before repeating groups or
 -- variable-length fields
 
@@ -374,7 +374,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.block_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Reject Details: details
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_order_reject_details = {}
@@ -415,7 +415,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_order_reject_details.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Reject Reason: rejectReason
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_order_reject_reason = {}
@@ -449,7 +449,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_order_reject_reason.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_reason = {}
@@ -489,7 +489,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Count
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.canceled_count = {}
@@ -517,7 +517,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.canceled_count.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.client_order_id = {}
@@ -545,7 +545,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.client_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correlation Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.correlation_id = {}
@@ -573,7 +573,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.correlation_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Session Only
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.current_session_only = {}
@@ -606,7 +606,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.current_session_only.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Length
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.data_length = {}
@@ -634,7 +634,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.data_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Value
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.data_value = {}
@@ -655,7 +655,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.data_value.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Exec Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.end_exec_id = {}
@@ -683,7 +683,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.end_exec_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.error_message = {}
@@ -724,7 +724,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.error_message.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Resend Reject Details: details
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.event_resend_reject_details = {}
@@ -765,7 +765,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.event_resend_reject_details.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.exec_id = {}
@@ -793,7 +793,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.exec_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Price
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fill_price = {}
@@ -827,7 +827,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fill_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Qty
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fill_qty = {}
@@ -855,7 +855,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fill_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filled Vwap
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.filled_vwap = {}
@@ -889,7 +889,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.filled_vwap.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- From Sequence Number
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.from_sequence_number = {}
@@ -917,7 +917,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.from_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Fill Padding: padding
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.gap_fill_padding = {}
@@ -945,7 +945,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.gap_fill_padding.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Good Til Date
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.good_til_date = {}
@@ -978,7 +978,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.good_til_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Interval Seconds
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.heartbeat_interval_seconds = {}
@@ -1006,7 +1006,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.heartbeat_interval_seconds.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.instrument_id = {}
@@ -1034,7 +1034,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.instrument_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status: status
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.instrument_status = {}
@@ -1071,7 +1071,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.instrument_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Aggressor
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.is_aggressor = {}
@@ -1104,7 +1104,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.is_aggressor.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Last Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.is_last_message = {}
@@ -1137,7 +1137,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.is_last_message.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Exec Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_exec_id = {}
@@ -1165,7 +1165,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_exec_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Processed Fill Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_processed_fill_id = {}
@@ -1198,7 +1198,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_processed_fill_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Processed Seq No: Highest sequence number the sender has processed from the counterparty
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_processed_seq_no = {}
@@ -1226,7 +1226,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_processed_seq_no.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Fill Price
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.leg_1_fill_price = {}
@@ -1260,7 +1260,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.leg_1_fill_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Fill Price
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.leg_2_fill_price = {}
@@ -1294,7 +1294,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.leg_2_fill_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.limit_price = {}
@@ -1328,7 +1328,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.limit_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: reason
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logout_reason = {}
@@ -1369,7 +1369,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logout_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.match_id = {}
@@ -1397,7 +1397,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.match_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total message length in bytes including this header
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.message_length = {}
@@ -1425,7 +1425,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.message_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.min_qty = {}
@@ -1458,7 +1458,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.min_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Limit Price
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_limit_price = {}
@@ -1502,7 +1502,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_limit_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quantity
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_quantity = {}
@@ -1535,7 +1535,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Sequence Number
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_sequence_number = {}
@@ -1563,7 +1563,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Users Affected
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.num_users_affected = {}
@@ -1591,7 +1591,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.num_users_affected.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Only Current Session
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.only_current_session = {}
@@ -1624,7 +1624,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.only_current_session.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_id = {}
@@ -1652,7 +1652,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Optional: orderId
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_id_optional = {}
@@ -1685,7 +1685,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_id_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Details: details
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_reject_details = {}
@@ -1726,7 +1726,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_reject_details.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: rejectReason
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_reject_reason = {}
@@ -1762,7 +1762,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_reject_reason.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding: Tcp sbe alignment padding
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.padding = {}
@@ -1783,7 +1783,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.padding.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Logon password
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.password = {}
@@ -1824,7 +1824,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.password.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Id: Coinbase protocol identifier
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.protocol_id = {}
@@ -1856,7 +1856,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.protocol_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quantity with 0 decimal places
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.quantity = {}
@@ -1884,7 +1884,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Receive Time
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.receive_time = {}
@@ -1912,7 +1912,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.receive_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Time
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.request_time = {}
@@ -1940,7 +1940,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.request_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Trading Lock
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.request_trading_lock = {}
@@ -1973,7 +1973,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.request_trading_lock.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Reject Reason: rejectReason
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.resend_reject_reason = {}
@@ -2009,7 +2009,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.resend_reject_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resent Event Count
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.resent_event_count = {}
@@ -2037,7 +2037,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.resent_event_count.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved for future use
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.reserved = {}
@@ -2065,7 +2065,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.reserved.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Byte: reserved
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.reserved_byte = {}
@@ -2093,7 +2093,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.reserved_byte.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset Seq Num
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.reset_seq_num = {}
@@ -2126,7 +2126,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.reset_seq_num.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.schema_id = {}
@@ -2159,7 +2159,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.schema_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.security_type = {}
@@ -2192,7 +2192,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.security_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time Epoch Nanos: UTC timestamp of when the message was sent, nanoseconds since Unix epoch
 -- (January 1st, 1970, 00:00:00 GMT)
 
@@ -2221,7 +2221,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.send_time_epoch_nanos.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Outbound sequence number per session
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.sequence_number = {}
@@ -2249,7 +2249,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Time
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.server_time = {}
@@ -2277,7 +2277,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.server_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: 1 buy, -1 sell
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.side = {}
@@ -2310,7 +2310,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument symbol
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.symbol = {}
@@ -2351,7 +2351,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.template_id = {}
@@ -2420,7 +2420,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.template_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.time_in_force = {}
@@ -2458,7 +2458,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.time_in_force.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since epoch
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.timestamp = {}
@@ -2486,7 +2486,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.timestamp.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- To Sequence Number
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.to_sequence_number = {}
@@ -2514,7 +2514,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.to_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Filled
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.total_filled = {}
@@ -2542,7 +2542,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.total_filled.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader: Trader, a zero padded ascii string
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.trader = {}
@@ -2583,7 +2583,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.trader.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Instrument Status: status
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.trading_instrument_status = {}
@@ -2617,7 +2617,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.trading_instrument_status.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Lock Applied
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.trading_lock_applied = {}
@@ -2650,7 +2650,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.trading_lock_applied.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Logon username
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.username = {}
@@ -2691,7 +2691,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.username.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.version = {}
@@ -2731,7 +2731,7 @@ end
 -- Dissect Coinbase CoinbaseDerivatives OrdersApi Sbe 1.7
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Resend Reject Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.event_resend_reject_message = {}
@@ -2781,7 +2781,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.event_resend_reject_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Resend Complete Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.event_resend_complete_message = {}
@@ -2827,7 +2827,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.event_resend_complete_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Resend Request Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.event_resend_request_message = {}
@@ -2877,7 +2877,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.event_resend_request_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Exec Id Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_exec_id_message = {}
@@ -2927,7 +2927,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_exec_id_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Exec Id Request Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_exec_id_request_message = {}
@@ -2969,7 +2969,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.last_exec_id_request_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Filled Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.spread_order_filled_message = {}
@@ -3067,7 +3067,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.spread_order_filled_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Filled Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_filled_message = {}
@@ -3157,7 +3157,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_filled_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unlock Trading Reject Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.unlock_trading_reject_message = {}
@@ -3207,7 +3207,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.unlock_trading_reject_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unlock Trading Ack Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.unlock_trading_ack_message = {}
@@ -3257,7 +3257,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.unlock_trading_ack_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unlock Trading Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.unlock_trading_message = {}
@@ -3303,7 +3303,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.unlock_trading_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Order Reject Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.mass_cancel_order_reject_message = {}
@@ -3353,7 +3353,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.mass_cancel_order_reject_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Order Ack Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.mass_cancel_order_ack_message = {}
@@ -3415,7 +3415,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.mass_cancel_order_ack_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Order Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.mass_cancel_order_message = {}
@@ -3477,7 +3477,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.mass_cancel_order_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Reject Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_order_reject_message = {}
@@ -3539,7 +3539,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_order_reject_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_canceled_message = {}
@@ -3613,7 +3613,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_canceled_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_order_message = {}
@@ -3663,7 +3663,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.cancel_order_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_replaced_message = {}
@@ -3737,7 +3737,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_replaced_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_reject_message = {}
@@ -3799,7 +3799,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_reject_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Obsolete Stream Order Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.obsolete_stream_order_message = {}
@@ -3865,7 +3865,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.obsolete_stream_order_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.replace_order_message = {}
@@ -3931,7 +3931,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.replace_order_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entered Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_entered_message = {}
@@ -3993,7 +3993,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_entered_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Ioc Order Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_ioc_order_message = {}
@@ -4059,7 +4059,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_ioc_order_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Flags: NewOrderFlags bit set
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_order_flags = {}
@@ -4107,7 +4107,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_order_flags.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_order_message = {}
@@ -4177,7 +4177,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.new_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set Ack Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.set_ack_message = {}
@@ -4219,7 +4219,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.set_ack_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set Trader Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.set_trader_message = {}
@@ -4265,7 +4265,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.set_trader_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set Account Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.set_account_message = {}
@@ -4311,7 +4311,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.set_account_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.instrument_info_message = {}
@@ -4377,7 +4377,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.instrument_info_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info Request Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.instrument_info_request_message = {}
@@ -4419,7 +4419,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.instrument_info_request_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: data data struct
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.data = {}
@@ -4485,7 +4485,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.data.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pong Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.pong_message = {}
@@ -4552,7 +4552,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.pong_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ping Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.ping_message = {}
@@ -4609,7 +4609,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.ping_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Payload: Branch
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_payload = {}
@@ -4658,7 +4658,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Message: Message of sbe schema fairx.gateway.sbe.codec.order (schema id 1101)
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_message = {}
@@ -4714,7 +4714,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.order_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Fill Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.gap_fill_message = {}
@@ -4760,7 +4760,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.gap_fill_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Request Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.resend_request_message = {}
@@ -4806,7 +4806,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.resend_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.test_request_message = {}
@@ -4848,7 +4848,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.test_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.heartbeat_message = {}
@@ -4890,7 +4890,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.heartbeat_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logged Out Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logged_out_message = {}
@@ -4932,7 +4932,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logged_out_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logout_message = {}
@@ -4974,7 +4974,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logout_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Conf Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logon_conf_message = {}
@@ -5016,7 +5016,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logon_conf_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logon_message = {}
@@ -5066,7 +5066,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.logon_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Payload: Branch
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.session_payload = {}
@@ -5093,7 +5093,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.session_payload.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Message: Message of sbe schema fairx.gateway.sbe.codec.session (schema id 1100)
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.session_message = {}
@@ -5149,7 +5149,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.session_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.payload = {}
@@ -5170,7 +5170,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Flags: Uint8 bit set carrying the isResend indicator
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.session_flags = {}
@@ -5218,7 +5218,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.session_flags.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Coinbase Orders Api Sbe message header — FIX session fields plus standard SBE
 -- header
 
@@ -5301,7 +5301,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.message_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message: Coinbase Sbe Message
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.sbe_message = {}
@@ -5399,7 +5399,7 @@ local sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Coinbase Tcp Message Block
 
 coinbase_coinbasederivatives_ordersapi_sbe_v1_7.packet = {}

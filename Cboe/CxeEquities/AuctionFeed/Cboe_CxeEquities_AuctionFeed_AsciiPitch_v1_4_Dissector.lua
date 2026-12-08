@@ -239,7 +239,7 @@ end
 -- Cboe CxeEquities AuctionFeed AsciiPitch 1.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: O=Opening C=Closing H=Halt V=Volatility P=Periodic U=Cboe Closing Cross
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.auction_type = {}
@@ -267,7 +267,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.auction_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Includes Primary: P=Includes Primary N=Excludes Primary -=Not specified
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.includes_primary = {}
@@ -295,7 +295,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.includes_primary.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Price at which the auction would match if executed now.
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.indicative_price = {}
@@ -342,7 +342,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.indicative_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Shares: Number of shares at the Indicative Price.
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.indicative_shares = {}
@@ -382,7 +382,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.indicative_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outside Tolerance: O=Outside tolerance I=Inside tolerance -=Not specified
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance = {}
@@ -410,7 +410,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Code identifying this packet type
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.packet_type = {}
@@ -450,7 +450,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.packet_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.password = {}
@@ -475,7 +475,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.password.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Auction price.
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.price = {}
@@ -522,7 +522,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Reference price used in tie-breaker situations.
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.reference_price = {}
@@ -569,7 +569,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.reference_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code = {}
@@ -597,7 +597,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -623,7 +623,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.requested_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -649,7 +649,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.requested_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent. Left
 -- padded with spaces.
 
@@ -675,7 +675,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Single ASCII character identifying the sequenced message type
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type = {}
@@ -708,7 +708,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.session = {}
@@ -733,7 +733,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.session.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Cumulative number of shares executed during the auction.
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.shares = {}
@@ -773,7 +773,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.shares.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soup Lf: Terminating line feed character
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.soup_lf = {}
@@ -805,7 +805,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.soup_lf.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.symbol = {}
@@ -830,7 +830,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free form human readable text
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.text = {}
@@ -858,7 +858,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.text.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight London time, ASCII numeric, left-padded
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.timestamp = {}
@@ -929,7 +929,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Raw unsequenced message bytes
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.unsequenced_message = {}
@@ -950,7 +950,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.unsequenced_message.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.username = {}
@@ -980,7 +980,7 @@ end
 -- Dissect Cboe CxeEquities AuctionFeed AsciiPitch 1.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server. These messages are not sequenced and
 -- may be lost in the event of a socket failure.
@@ -1033,7 +1033,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.unsequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The Soup 2.0 client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server.
 
@@ -1088,7 +1088,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.login_request_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Disseminates the results of an auction in a Cboe auction-eligible
 -- security.
 
@@ -1143,7 +1143,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.auction_summary_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update Message: Disseminates indicative price and size information during auctions for
 -- Cboe auction-eligible securities.
 
@@ -1210,7 +1210,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.auction_update_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.sequenced_message = {}
@@ -1231,7 +1231,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.sequenced_message.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Header: Cboe Europe ASCII Soup sequenced message header
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_header = {}
@@ -1277,7 +1277,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_header.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol.
@@ -1337,7 +1337,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.sequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The Soup 2.0 server sends this packet in response to an invalid Login
 -- Request Packet from the client.
 
@@ -1380,7 +1380,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.login_rejected_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The Soup 2.0 server sends a Login Accepted Packet in response to receiving
 -- a valid Login Request from the client.
 
@@ -1427,7 +1427,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.login_accepted_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems.
 
@@ -1470,7 +1470,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.debug_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.payload = {}
@@ -1495,7 +1495,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Soup 2.0 Lf terminated record
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.frame = {}
@@ -1578,7 +1578,7 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Soup 2.0 Packet
 
 cboe_cxeequities_auctionfeed_asciipitch_v1_4.packet = {}

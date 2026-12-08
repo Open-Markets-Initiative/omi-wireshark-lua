@@ -360,7 +360,7 @@ end
 -- Box BoxOptions BinaryRetransmission BoxBinary 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: Ask price for option (or complex order instrument) – represents the Top of Book
 -- Price
 
@@ -395,7 +395,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: Best Ask price for the option instrument (including Legging Price)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short = {}
@@ -429,7 +429,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Public Customer Size Long: Aggregate size of Public Customer contracts at this Ask Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long = {}
@@ -457,7 +457,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Public Customer Size Short: Aggregate size of Public Customer contracts at this Ask Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short = {}
@@ -485,7 +485,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_shor
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Long: Total Ask Size eligible to trade at the Opening Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long = {}
@@ -513,7 +513,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Short: Aggregate size of contracts available at this Ask Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short = {}
@@ -541,7 +541,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Used with ProductId to uniquely identify trades which results from an Auction (PIP,
 -- Solicitation, Facilitation)
 
@@ -570,7 +570,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id Or Order Id: Auction ID: Auction unique sequential number unique per ProductID and per
 -- trading day. Order ID: Exposed order unique sequential number unique per ProductID and per
 -- trading day.
@@ -600,7 +600,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Defines the Trading state of the Instrument (refer to Section 5.4 for status
 -- definitions)
 
@@ -634,7 +634,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Bid price for option (or complex order instrument) – represents the Top of Book
 -- Price
 
@@ -669,7 +669,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Best Bid price for the option instrument (including Legging Price)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short = {}
@@ -703,7 +703,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Public Customer Size Long: Aggregate size of Public Customer contracts at this Bid Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long = {}
@@ -731,7 +731,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Public Customer Size Short: Aggregate size of Public Customer contracts at this Bid Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short = {}
@@ -759,7 +759,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_shor
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: Total Bid Size eligible to trade at the Opening Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long = {}
@@ -787,7 +787,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: Aggregate size of contracts available at this Bid Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short = {}
@@ -815,7 +815,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Header Filler: Zero-filled (0x00)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler = {}
@@ -843,7 +843,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Size: Size in bytes of entire transmission block including the Block Header
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size = {}
@@ -871,7 +871,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put Code
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code = {}
@@ -904,7 +904,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Symbol: Exchange defined Complex Instrument Symbology
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_instrument_symbol = {}
@@ -929,7 +929,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_instrument_symbol.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading Session: Identifies the current trading session.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session = {}
@@ -962,7 +962,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator: Identifies if Trade is a Public Customer
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator = {}
@@ -995,7 +995,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Size Long: Number of option contracts (or complex order instrument) represented by
 -- Public Customer orders on this side and at that Price.
 
@@ -1024,7 +1024,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Size Short: Number of option contracts represented by Public Customer orders on this
 -- side and at that Price.
 
@@ -1053,7 +1053,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Message Sequence Number: Ending Message Sequence number
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number = {}
@@ -1081,7 +1081,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Time: Auction or Exposition End time in nanoseconds. Contains the number of nanoseconds from
 -- Epoch 1/1/1970, 00:00:00 UTC
 
@@ -1110,7 +1110,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code = {}
@@ -1149,7 +1149,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Text
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text = {}
@@ -1177,7 +1177,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of instrument expiration from 01 to 31.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day = {}
@@ -1205,7 +1205,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Month of instrument expiration from 01 to 12.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month = {}
@@ -1233,7 +1233,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Year of instrument expiration
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year = {}
@@ -1261,7 +1261,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Zero-filled 0x00
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1 = {}
@@ -1289,7 +1289,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 11: Zero filled (0x00)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11 = {}
@@ -1317,7 +1317,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 12: Zero-filled (0x00)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12 = {}
@@ -1345,7 +1345,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Zero filled (0x00)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2 = {}
@@ -1373,7 +1373,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Zero-filled (0x00)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4 = {}
@@ -1401,7 +1401,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 5: Zero-filled 0x00
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5 = {}
@@ -1429,7 +1429,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 6: Zero filled 0x00
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6 = {}
@@ -1457,7 +1457,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 7: Zero filled 0x00
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7 = {}
@@ -1485,7 +1485,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 9: Zero-filled 0x00
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9 = {}
@@ -1513,7 +1513,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: May optionally contains the Identification of the Firm whose order is being exposed;
 -- zero-filled for Messages (100 and 105)
 
@@ -1542,7 +1542,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Group identification within the Trading Slice
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group = {}
@@ -1570,7 +1570,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.group.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Exchange code Identifying the instrument
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id = {}
@@ -1598,7 +1598,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Message Sequence Number: Sequence Number of the last Message transmitted so far for the
 -- above Line
 
@@ -1627,7 +1627,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Product Id: Unique Identifier for the Leg: Non-FLEX Option [Message Type 20] or FLEX Option
 -- [Message Type 21]
 
@@ -1656,7 +1656,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg Ratio of the Complex Instrument
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio = {}
@@ -1684,7 +1684,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line Name: Specific line name for which market data retransmission is being requested
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name = {}
@@ -1722,7 +1722,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Level: Market Depth Levels
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level = {}
@@ -1760,7 +1760,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market On Opening Ask Size: Total MOO (Market on Opening) Ask Size eligible to trade at the
 -- Opening Price
 
@@ -1789,7 +1789,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market On Opening Bid Size: Total MOO (Market on Opening) Bid Size eligible to trade at the
 -- Opening Price
 
@@ -1818,7 +1818,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Unique Identifier to link all trades resulting from a Complex Order match
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number = {}
@@ -1846,7 +1846,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Price Limit: Maximum price authorized for the complex order instrument
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit = {}
@@ -1880,7 +1880,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header Filler: Zero-filled (0x00)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler = {}
@@ -1908,7 +1908,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Size in bytes of the entire message including the Header
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length = {}
@@ -1936,7 +1936,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: The sequence number of the first message within the Block; sequencing is
 -- per Multicast Line and Trading Slice
 
@@ -1965,7 +1965,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Message Type (Refer to Section 3.1)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type = {}
@@ -2031,7 +2031,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type In Error: Message Type which caused the Error
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error = {}
@@ -2059,7 +2059,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Price Limit: Minimum price authorized for the complex order instrument
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit = {}
@@ -2093,7 +2093,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Ask Orders Long: Number of Ask orders at this Ask Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long = {}
@@ -2121,7 +2121,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Ask Orders Short: Number of Ask orders at this Ask Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short = {}
@@ -2149,7 +2149,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Bid Orders Long: Number of Bid orders at this Bid Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long = {}
@@ -2177,7 +2177,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Bid Orders Short: Number of Bid orders at this Bid Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short = {}
@@ -2205,7 +2205,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs of complex order instrument. Range from 2 to 16
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs = {}
@@ -2233,7 +2233,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Levels: Up to 7 levels. This is a repeating Block of 40 bytes for each Level.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels = {}
@@ -2261,7 +2261,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Lines: Number of lines (1 to 9)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines = {}
@@ -2289,7 +2289,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Messages In Block: Number of messages contained in this transmission block
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block = {}
@@ -2317,7 +2317,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders Long: Number of orders present at that Price for the above Side.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long = {}
@@ -2345,7 +2345,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders Short: Number of orders present at that Price for the above Side.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short = {}
@@ -2373,7 +2373,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: Opening Price for the above Option Instrument
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price = {}
@@ -2407,7 +2407,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Type
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type = {}
@@ -2440,7 +2440,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type = {}
@@ -2476,7 +2476,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: As provided by BOX (for future use)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.password = {}
@@ -2504,7 +2504,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.password.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Posting Action
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action = {}
@@ -2537,7 +2537,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Best Price of the option or complex order instrument – including Implied or Legging.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long = {}
@@ -2571,7 +2571,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Best Price of the option (including Legging Price if any).
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short = {}
@@ -2605,7 +2605,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: System-wide unique identifier for the instrument
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id = {}
@@ -2633,7 +2633,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Customer Ask Size: Total Public Customer Ask Size eligible to trade at the Opening Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size = {}
@@ -2661,7 +2661,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Customer Bid Size: Total Public Customer Bid Size eligible to trade at the Opening Price
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size = {}
@@ -2689,7 +2689,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quoting Width: Maximum Quote Width (in $) allowed for this Group.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width = {}
@@ -2723,7 +2723,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quoting Width Type
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type = {}
@@ -2756,7 +2756,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Timestamp: The number of nano seconds from epoch 1/1/1970, 00:00:00 UTC, the Reference
 -- Timestamp for all messages within that Binary Block
 
@@ -2797,7 +2797,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Symbol: Root symbol of the Standard or Adjusted series Option / FLEX Option
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.root_symbol = {}
@@ -2822,7 +2822,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.root_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Opening Time: Opening Time in Nanoseconds (if Opening Type is 1:Scheduled) otherwise
 -- will be zero-filled. Time is number of nano seconds from epoch 1/1/1970, 00:00:00 UTC.
 
@@ -2858,7 +2858,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Filler 4: Zero-filled (0x00)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4 = {}
@@ -2886,7 +2886,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.side = {}
@@ -2919,7 +2919,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.side.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Long: Number of option (or complex order instrument) contracts represented at that Price.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long = {}
@@ -2947,7 +2947,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Short: Number of option contracts represented at that Price.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short = {}
@@ -2975,7 +2975,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Message Sequence Number: Starting Message Sequence number
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number = {}
@@ -3003,7 +3003,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Defines the Trading state of the Instrument (refer to Section 5.4 for status definitions)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.status = {}
@@ -3044,7 +3044,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price of the Option
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price = {}
@@ -3078,7 +3078,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Increment Indicator: Defined in Tick Table (refer to Section 5.1)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator = {}
@@ -3112,7 +3112,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Time in nanoseconds of the Heartbeat. Time is number of nano seconds from epoch 1/1/1970,
 -- 00:00:00 UTC
 
@@ -3141,7 +3141,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset From Reference Time: The number of nanoseconds from the Reference Timestamp of the
 -- Block Header
 
@@ -3170,7 +3170,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_ti
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Ask Orders: Total Number of orders on the Ask side eligible to trade at the
 -- Opening Price
 
@@ -3199,7 +3199,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Bid Orders: Total Number of orders on the Bid side eligible to trade at the
 -- Opening Price
 
@@ -3228,7 +3228,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Indicator Opra Code: Trade indicators use the OPRA Code. Refer to Section 5.2 for
 -- description of Trade Indicator
 
@@ -3274,7 +3274,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Unique Trade Identifier for this Product ID
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number = {}
@@ -3302,7 +3302,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price at which the trade took place (or trade cancel)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price = {}
@@ -3336,7 +3336,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume: Number of contracts of the trade (or trade cancel)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume = {}
@@ -3364,7 +3364,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type: Defined the type of auction or exposition.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.type = {}
@@ -3399,7 +3399,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying symbol represented by the Root Symbol of the option
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.underlying_symbol = {}
@@ -3424,7 +3424,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.underlying_symbol.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unique Group Id: System-wide unique identifier of an Option Group related to an Underlying
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id = {}
@@ -3452,7 +3452,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User: As provided by BOX (for future use)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.user = {}
@@ -3480,7 +3480,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.user.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Time
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_time = {}
@@ -3535,7 +3535,7 @@ end
 -- Dissect Box BoxOptions BinaryRetransmission BoxBinary 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Trading Eligibility: Group Trading Eligibility, Bit 0 first
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility = {}
@@ -3583,7 +3583,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.dis
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The trading status of Options on a given Underlying.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trading_status_message = {}
@@ -3677,7 +3677,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trading_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Exposition Message: Complex Order Exposition
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_exposition_message = {}
@@ -3771,7 +3771,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_exposition_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Auction Message: Complex Order Auction
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_auction_message = {}
@@ -3865,7 +3865,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_auction_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Exposition Message: Option Exposition
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_exposition_message = {}
@@ -3959,7 +3959,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_exposition_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Auction Message: Option Auction
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_auction_message = {}
@@ -4053,7 +4053,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_auction_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Trade Cancel Message: Complex Order Trade Cancel
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_cancel_message = {}
@@ -4139,7 +4139,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_cancel_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Trade Message: Complex Order Trade
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_message = {}
@@ -4225,7 +4225,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Trade Cancel Message: Option Trade Cancel
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_cancel_message = {}
@@ -4311,7 +4311,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_cancel_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Trade Message: Option Trade
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_message = {}
@@ -4397,7 +4397,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Request For Quote Message: This message is sent out to Data Recipients to request a quote
 -- on a given Product ID.
 
@@ -4444,7 +4444,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_request_for_quote_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Indicator Bitfield: Quote Indicator Bitfield, Bit 0 first
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield = {}
@@ -4538,7 +4538,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.diss
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option 1 Sided Quote Short Message: Option 1-Sided Quote Short
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_short_message = {}
@@ -4616,7 +4616,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_short_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex 1 Sided Quote Long Message: Complex 1-Sided Quote Long
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_1_sided_quote_long_message = {}
@@ -4702,7 +4702,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_1_sided_quote_long_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option 1 Sided Quote Long Message: Option 1-Sided Quote Long
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_long_message = {}
@@ -4788,7 +4788,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_long_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option 2 Sided Quote Short Message: Option 2-Sided Quote - Short
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_short_message = {}
@@ -4878,7 +4878,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_short_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex 2 Sided Quote Long Message: Complex 2-Sided Quote - Long
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_2_sided_quote_long_message = {}
@@ -4984,7 +4984,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_2_sided_quote_long_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option 2 Sided Quote Long Message: Option 2-Sided Quote - Long
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_long_message = {}
@@ -5090,7 +5090,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_long_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Level Bitfield: Market Level Bitfield, Bit 0 first
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield = {}
@@ -5184,7 +5184,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Depth Short Level
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_short_level = {}
@@ -5268,7 +5268,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_short_level.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Market Depth Short Message: Market Depth (MD) Short message is applicable to Options only
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_short_message = {}
@@ -5343,7 +5343,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_short_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Depth Long Level
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_long_level = {}
@@ -5427,7 +5427,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_depth_long_level.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Market Depth Long Message: Complex Market Depth Long
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_market_depth_long_message = {}
@@ -5502,7 +5502,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_market_depth_long_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Market Depth Long Message: Option Market Depth Long
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_long_message = {}
@@ -5577,7 +5577,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_long_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Bit Field: Opening Price Bit field (58), Bit 0 first
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field = {}
@@ -5646,7 +5646,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.disse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Opening Price Message: This message is used to disseminate the Opening Price on an Option
 -- instrument.
 
@@ -5741,7 +5741,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_opening_price_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg = {}
@@ -5793,7 +5793,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.leg.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Flex Instrument Message: Complex Instrument with FLEX Legs
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_flex_instrument_message = {}
@@ -5893,7 +5893,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_flex_instrument_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Non Flex Instrument Message: Complex Instrument with Non-FLEX Legs
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_non_flex_instrument_message = {}
@@ -5993,7 +5993,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_non_flex_instrument_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Option Instrument Message: FLEX Option Instrument
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.flex_option_instrument_message = {}
@@ -6095,7 +6095,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.flex_option_instrument_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Flex Option Instrument Message: Non-FLEX Option Instrument
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.non_flex_option_instrument_message = {}
@@ -6197,7 +6197,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.non_flex_option_instrument_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Message: This message will be sent to indicate an error.
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message = {}
@@ -6255,7 +6255,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmission Message: This message will be sent to indicate that the day's transmission is
 -- complete.
 
@@ -6275,7 +6275,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.end_of_transmission_message.d
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: The Heartbeat message is sent out if no messages are sent by BOX for more than
 -- one second after the broadcast has started.
 
@@ -6318,7 +6318,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.heartbeat_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.line = {}
@@ -6378,7 +6378,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.line.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Line Status Message: Indicates the last message number sent for each line of that
 -- trading slice.
 
@@ -6444,7 +6444,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_line_status_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission End Message: This message is to inform Data Recipients about the End of a
 -- Retransmission.
 
@@ -6464,7 +6464,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_end_message.di
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Begin Message: This message is to inform Data Recipients about the beginning of a
 -- Retransmission.
 
@@ -6484,7 +6484,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_begin_message.
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: This message is used by Data Recipient to request retransmission
 -- of messages by Retransmission Request Types.
 
@@ -6543,7 +6543,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Acknowledgement Message: This message acknowledges the successful logout of Data Recipient
 -- from the TCP Retransmission Service.
 
@@ -6563,7 +6563,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_acknowledgement_messag
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: This message is used by Data Recipients to logout from the TCP Retransmission
 -- Service.
 
@@ -6583,7 +6583,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Acknowledgement Message: On successful login, BOX returns an acknowledgement to the Data
 -- Recipient.
 
@@ -6603,7 +6603,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.login_acknowledgement_message
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: This message is used by Data Recipients to login to the TCP Retransmission
 -- Service.
 
@@ -6650,7 +6650,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.login_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.payload = {}
@@ -6704,7 +6704,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message Header of every Technical and Business message (3.1.3)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header = {}
@@ -6762,7 +6762,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: A binary message: its 8 byte header and a payload the message type selects
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message = {}
@@ -6822,7 +6822,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Content Bit Field: Bit field which indicates the type of business messages contained within
 -- this transmission Block (2.4.2), Bit 0 first
 
@@ -6969,7 +6969,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.disse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Block Header: Binary Messages Block Header: 32 bytes (2.4.1)
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.binary_block_header = {}
@@ -7046,7 +7046,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.binary_block_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block: A Binary Block Header followed by its messages
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block = {}
@@ -7154,7 +7154,7 @@ local block_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Box Binary Market Data Tcp Packet
 
 box_boxoptions_binaryretransmission_boxbinary_v1_0.packet = {}

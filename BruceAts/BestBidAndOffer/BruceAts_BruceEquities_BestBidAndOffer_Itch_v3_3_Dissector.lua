@@ -151,7 +151,7 @@ end
 -- BruceAts BruceEquities BestBidAndOffer Itch 3.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Flags whether the issue is treated by BRUCE as a live/production symbol or a test
 -- symbol
 
@@ -185,7 +185,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.authenticity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: The current best bid price for the buy orders posted in BRUCE
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.best_bid_price = {}
@@ -219,7 +219,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.best_bid_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Aggregated number of shares available for buy orders posted on the BRUCE Best Bid
 -- Price
 
@@ -248,7 +248,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.best_bid_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price: The current best offer price for the sell orders posted in BRUCE
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.best_offer_price = {}
@@ -282,7 +282,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.best_offer_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Aggregated number of shares available for sell orders posted on the BRUCE Best
 -- Offer Price
 
@@ -311,7 +311,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.best_offer_size.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the type of event for which the message is being generated.
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.event_code = {}
@@ -348,7 +348,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.event_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market for the issue
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.market_category = {}
@@ -398,7 +398,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.market_category.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.message_count = {}
@@ -426,7 +426,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.message_count.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.message_length = {}
@@ -454,7 +454,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.message_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.message_type = {}
@@ -490,7 +490,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.message_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -525,7 +525,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.reg_sho_action.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the number of shares that represent a round lot for the issue
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.round_lot_size = {}
@@ -553,7 +553,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.round_lot_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.sequence_number = {}
@@ -581,7 +581,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.session = {}
@@ -622,7 +622,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.session.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: The security symbol for the issue, in Nasdaq symbology.
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.stock = {}
@@ -647,7 +647,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.stock.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Locate: Always 0
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.stock_locate = {}
@@ -675,7 +675,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.stock_locate.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.timestamp = {}
@@ -703,7 +703,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.timestamp.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: The current trading state for the issue.
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.trading_state = {}
@@ -741,7 +741,7 @@ end
 -- Dissect BruceAts BruceEquities BestBidAndOffer Itch 3.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Message: BBBO will broadcast a real-time update every time that the system's best bid
 -- and offer quote is updated during the trading day.
 
@@ -808,7 +808,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.quotation_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: For all exchange-listed issues, Bruce
 -- ATS relays the Reg SHO Short Sale Price Test Restricted Indicator message when it receives an
 -- update from the primary listing exchange.
@@ -864,7 +864,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.reg_sho_short_sale_price_test_r
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Bruce ATS uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -919,7 +919,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.stock_trading_action_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Bruce disseminates stock directory
 -- messages for all active symbols in its trading system.
 
@@ -982,7 +982,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.stock_directory_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The System Event message is used to communicate key market or data feed
 -- control events.
 
@@ -1033,7 +1033,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.system_event_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.payload = {}
@@ -1057,7 +1057,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.message_header = {}
@@ -1103,7 +1103,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.message_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.message = {}
@@ -1173,7 +1173,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.end_of_session = {}
@@ -1192,7 +1192,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.end_of_session.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.heartbeat = {}
@@ -1211,7 +1211,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.heartbeat.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.messages = {}
@@ -1243,7 +1243,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.messages.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.packet_header = {}
@@ -1296,7 +1296,7 @@ bruceats_bruceequities_bestbidandoffer_itch_v3_3.packet_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 bruceats_bruceequities_bestbidandoffer_itch_v3_3.packet = {}

@@ -175,7 +175,7 @@ end
 -- Nasdaq PsxEquities Bbo Itch 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in NASDAQ systems in a
 -- live/production, test, or demo state. Please note that firms should only show live issues and
 -- quoting participants on public quotation displays.
@@ -210,7 +210,7 @@ nasdaq_psxequities_bbo_itch_v2_1.authenticity.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Security Class: Indicates the primary listing market for the stock.
 
 nasdaq_psxequities_bbo_itch_v2_1.bbo_security_class = {}
@@ -247,7 +247,7 @@ nasdaq_psxequities_bbo_itch_v2_1.bbo_security_class.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: The highest price for market buy order(s) in the PSX system.
 
 nasdaq_psxequities_bbo_itch_v2_1.best_bid_price = {}
@@ -281,7 +281,7 @@ nasdaq_psxequities_bbo_itch_v2_1.best_bid_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Denotes the aggregated number of shares available for display within the PSX
 -- market center system at the PSX best bid Price.
 
@@ -310,7 +310,7 @@ nasdaq_psxequities_bbo_itch_v2_1.best_bid_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price: The lowest price for market sell order(s) in the PSX system.
 
 nasdaq_psxequities_bbo_itch_v2_1.best_offer_price = {}
@@ -344,7 +344,7 @@ nasdaq_psxequities_bbo_itch_v2_1.best_offer_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Denotes the aggregated number of shares available for display within the PSX
 -- market center system at the PSX best Offer Price.
 
@@ -373,7 +373,7 @@ nasdaq_psxequities_bbo_itch_v2_1.best_offer_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_psxequities_bbo_itch_v2_1.breached_level = {}
@@ -407,7 +407,7 @@ nasdaq_psxequities_bbo_itch_v2_1.breached_level.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the issue.
 
 nasdaq_psxequities_bbo_itch_v2_1.current_trading_state = {}
@@ -442,7 +442,7 @@ nasdaq_psxequities_bbo_itch_v2_1.current_trading_state.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product (ETP)
 
 nasdaq_psxequities_bbo_itch_v2_1.etp_flag = {}
@@ -480,7 +480,7 @@ nasdaq_psxequities_bbo_itch_v2_1.etp_flag.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Leverage Factor is rounded to the nearest integer below, e.g. leverage
 -- factor 1 would represent leverage factors of 1 to 1.99. This field is used for LULD Tier I price
 -- band calculation purposes. ETP Leverage Factor currently not supported for Non-Nasdaq listed
@@ -511,7 +511,7 @@ nasdaq_psxequities_bbo_itch_v2_1.etp_leverage_factor.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the type of event for which the message is being generated
 
 nasdaq_psxequities_bbo_itch_v2_1.event_code = {}
@@ -548,7 +548,7 @@ nasdaq_psxequities_bbo_itch_v2_1.event_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For NASDAQ-listed issues, this field indicates when a firm is not in
 -- compliance with NASDAQ continued listing requirements.
 
@@ -611,7 +611,7 @@ nasdaq_psxequities_bbo_itch_v2_1.financial_status_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 -- Example: An ETP Leverage Factor of 3 and an Inverse value of ‘Y’ indicates the ETP will decrease
 -- by a value of 3.
@@ -646,7 +646,7 @@ nasdaq_psxequities_bbo_itch_v2_1.inverse_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the NASDAQ security is set up for IPO release. This field is intended to
 -- help NASDAQ market participant firms comply with FINRA Rule 5131(b).
 
@@ -685,7 +685,7 @@ nasdaq_psxequities_bbo_itch_v2_1.ipo_flag.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by NASDAQ. See
 -- Appendix for allowable values.
 
@@ -714,7 +714,7 @@ nasdaq_psxequities_bbo_itch_v2_1.issue_classification.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by NASDAQ. See
 -- Appendix for allowable values.
 
@@ -740,7 +740,7 @@ nasdaq_psxequities_bbo_itch_v2_1.issue_sub_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_psxequities_bbo_itch_v2_1.level_1 = {}
@@ -774,7 +774,7 @@ nasdaq_psxequities_bbo_itch_v2_1.level_1.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_psxequities_bbo_itch_v2_1.level_2 = {}
@@ -808,7 +808,7 @@ nasdaq_psxequities_bbo_itch_v2_1.level_2.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_psxequities_bbo_itch_v2_1.level_3 = {}
@@ -842,7 +842,7 @@ nasdaq_psxequities_bbo_itch_v2_1.level_3.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -881,7 +881,7 @@ nasdaq_psxequities_bbo_itch_v2_1.luld_reference_price_tier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue
 
 nasdaq_psxequities_bbo_itch_v2_1.market_category = {}
@@ -937,7 +937,7 @@ nasdaq_psxequities_bbo_itch_v2_1.market_category.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code
 
 nasdaq_psxequities_bbo_itch_v2_1.market_code = {}
@@ -971,7 +971,7 @@ nasdaq_psxequities_bbo_itch_v2_1.market_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_psxequities_bbo_itch_v2_1.message_count = {}
@@ -999,7 +999,7 @@ nasdaq_psxequities_bbo_itch_v2_1.message_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_psxequities_bbo_itch_v2_1.message_length = {}
@@ -1027,7 +1027,7 @@ nasdaq_psxequities_bbo_itch_v2_1.message_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_psxequities_bbo_itch_v2_1.message_type = {}
@@ -1066,7 +1066,7 @@ nasdaq_psxequities_bbo_itch_v2_1.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Indicates the current operational halting status of the identified
 -- market
 
@@ -1100,7 +1100,7 @@ nasdaq_psxequities_bbo_itch_v2_1.operational_halt_action.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reflects the Market Ops or MarketWatch code for the trading state change.
 
 nasdaq_psxequities_bbo_itch_v2_1.reason = {}
@@ -1125,7 +1125,7 @@ nasdaq_psxequities_bbo_itch_v2_1.reason.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination
 
@@ -1160,7 +1160,7 @@ nasdaq_psxequities_bbo_itch_v2_1.reg_sho_action.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue
 
 nasdaq_psxequities_bbo_itch_v2_1.round_lot_size = {}
@@ -1188,7 +1188,7 @@ nasdaq_psxequities_bbo_itch_v2_1.round_lot_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if NASDAQ system limits order entry for issue
 
 nasdaq_psxequities_bbo_itch_v2_1.round_lots_only = {}
@@ -1221,7 +1221,7 @@ nasdaq_psxequities_bbo_itch_v2_1.round_lots_only.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Class: Indicates the primary listing market for the issue.
 
 nasdaq_psxequities_bbo_itch_v2_1.security_class = {}
@@ -1258,7 +1258,7 @@ nasdaq_psxequities_bbo_itch_v2_1.security_class.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_psxequities_bbo_itch_v2_1.sequence_number = {}
@@ -1286,7 +1286,7 @@ nasdaq_psxequities_bbo_itch_v2_1.sequence_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_psxequities_bbo_itch_v2_1.session = {}
@@ -1327,7 +1327,7 @@ nasdaq_psxequities_bbo_itch_v2_1.session.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -1366,7 +1366,7 @@ nasdaq_psxequities_bbo_itch_v2_1.short_sale_threshold_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the NASDAQ execution system.
 
 nasdaq_psxequities_bbo_itch_v2_1.stock = {}
@@ -1391,7 +1391,7 @@ nasdaq_psxequities_bbo_itch_v2_1.stock.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 nasdaq_psxequities_bbo_itch_v2_1.timestamp = {}
@@ -1450,7 +1450,7 @@ nasdaq_psxequities_bbo_itch_v2_1.timestamp.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: NASDAQ internal tracking number
 
 nasdaq_psxequities_bbo_itch_v2_1.tracking_number = {}
@@ -1483,7 +1483,7 @@ end
 -- Dissect Nasdaq PsxEquities Bbo Itch 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Message: PSX BBO will broadcast a real-time update every time that the exchange’s best
 -- bid and offer quote is updated during the trading day.
 
@@ -1554,7 +1554,7 @@ nasdaq_psxequities_bbo_itch_v2_1.quotation_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: Nasdaq uses this administrative message to indicate the current trading
 -- status of the three market centers operated by Nasdaq.
 
@@ -1613,7 +1613,7 @@ nasdaq_psxequities_bbo_itch_v2_1.operational_halt_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Message: Informs data recipients when a MWCB has breached one of the established
 -- levels
 
@@ -1664,7 +1664,7 @@ nasdaq_psxequities_bbo_itch_v2_1.mwcb_status_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -1723,7 +1723,7 @@ nasdaq_psxequities_bbo_itch_v2_1.mwcb_decline_level_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Nasdaq processes orders based on the
 -- most Reg SHO Restriction status value.
 
@@ -1778,7 +1778,7 @@ nasdaq_psxequities_bbo_itch_v2_1.reg_sho_short_sale_price_test_restricted_indica
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Nasdaq uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -1841,7 +1841,7 @@ nasdaq_psxequities_bbo_itch_v2_1.stock_trading_action_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: Market data vendors should process this message to populate the
 -- Financial Status Indicator (required display field) and the Market Category (recommended display
 -- field) for Nasdaq-listed issues.
@@ -1945,7 +1945,7 @@ nasdaq_psxequities_bbo_itch_v2_1.stock_directory_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Used to signal key market or data feed control events
 
 nasdaq_psxequities_bbo_itch_v2_1.system_event_message = {}
@@ -1995,7 +1995,7 @@ nasdaq_psxequities_bbo_itch_v2_1.system_event_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_psxequities_bbo_itch_v2_1.payload = {}
@@ -2022,7 +2022,7 @@ nasdaq_psxequities_bbo_itch_v2_1.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_psxequities_bbo_itch_v2_1.message_header = {}
@@ -2068,7 +2068,7 @@ nasdaq_psxequities_bbo_itch_v2_1.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_psxequities_bbo_itch_v2_1.message = {}
@@ -2138,7 +2138,7 @@ nasdaq_psxequities_bbo_itch_v2_1.message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_psxequities_bbo_itch_v2_1.end_of_session = {}
@@ -2157,7 +2157,7 @@ nasdaq_psxequities_bbo_itch_v2_1.end_of_session.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_psxequities_bbo_itch_v2_1.heartbeat = {}
@@ -2176,7 +2176,7 @@ nasdaq_psxequities_bbo_itch_v2_1.heartbeat.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_psxequities_bbo_itch_v2_1.messages = {}
@@ -2208,7 +2208,7 @@ nasdaq_psxequities_bbo_itch_v2_1.messages.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_psxequities_bbo_itch_v2_1.packet_header = {}
@@ -2261,7 +2261,7 @@ nasdaq_psxequities_bbo_itch_v2_1.packet_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_psxequities_bbo_itch_v2_1.packet = {}

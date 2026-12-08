@@ -82,7 +82,7 @@ local tree = {
 -- Cboe Pitch SequencedUnitHeader Udp 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -111,7 +111,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_pitch_sequencedunitheader_udp_v1_0.message_count = {}
@@ -139,7 +139,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_pitch_sequencedunitheader_udp_v1_0.message_length = {}
@@ -167,7 +167,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_pitch_sequencedunitheader_udp_v1_0.message_type = {}
@@ -195,7 +195,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Raw message bytes
 
 cboe_pitch_sequencedunitheader_udp_v1_0.payload = {}
@@ -216,7 +216,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.payload.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_pitch_sequencedunitheader_udp_v1_0.sequence = {}
@@ -244,7 +244,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.sequence.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_pitch_sequencedunitheader_udp_v1_0.unit = {}
@@ -277,7 +277,7 @@ end
 -- Dissect Cboe Pitch SequencedUnitHeader Udp 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_pitch_sequencedunitheader_udp_v1_0.message_header = {}
@@ -323,7 +323,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_pitch_sequencedunitheader_udp_v1_0.message = {}
@@ -390,7 +390,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_pitch_sequencedunitheader_udp_v1_0.heartbeat = {}
@@ -409,7 +409,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_pitch_sequencedunitheader_udp_v1_0.messages = {}
@@ -437,7 +437,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.messages.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_pitch_sequencedunitheader_udp_v1_0.packet_header = {}
@@ -491,7 +491,7 @@ cboe_pitch_sequencedunitheader_udp_v1_0.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_pitch_sequencedunitheader_udp_v1_0.packet = {}

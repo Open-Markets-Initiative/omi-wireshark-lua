@@ -311,7 +311,7 @@ end
 -- Aix AixMarket GeniumInet Glimpse 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -352,7 +352,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.accepted_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.accepted_session = {}
@@ -377,7 +377,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.accepted_session.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Indicates the number of securities that represents an odd lot for the order book.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size = {}
@@ -405,7 +405,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type = {}
@@ -441,7 +441,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 aix_aixmarket_geniuminet_glimpse_v1_0.debug_text = {}
@@ -462,7 +462,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.debug_text.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Date of expiration.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date = {}
@@ -493,7 +493,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Financial product type.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.financial_product = {}
@@ -540,7 +540,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.financial_product.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code identifying security.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.isin = {}
@@ -565,7 +565,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.isin.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human-readable long name of security.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.long_name = {}
@@ -590,7 +590,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.long_name.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type: Lot type.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.lot_type = {}
@@ -622,7 +622,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.lot_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds = {}
@@ -650,7 +650,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value: Nominal value.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value = {}
@@ -678,7 +678,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value: This value defines the number of decimals in Nominal Value.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value = {}
@@ -719,7 +719,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: This value defines the number of decimals used in price for this
 -- order book.
 
@@ -748,7 +748,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Strike Price: Number of decimals used in Strike Price for this order book.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price = {}
@@ -789,7 +789,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size: Indicates the number of securities that represents an odd lot for the order book.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size = {}
@@ -817,7 +817,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Attributes: Order attributes.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes = {}
@@ -849,7 +849,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Denotes the primary identifier of an order book.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id = {}
@@ -914,7 +914,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The identifier assigned to the new order.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.order_id = {}
@@ -942,7 +942,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.order_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 aix_aixmarket_geniuminet_glimpse_v1_0.packet_length = {}
@@ -970,7 +970,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.packet_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 aix_aixmarket_geniuminet_glimpse_v1_0.password = {}
@@ -995,7 +995,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.password.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.price = {}
@@ -1028,7 +1028,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.price_from = {}
@@ -1061,7 +1061,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.price_from.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.price_to = {}
@@ -1097,7 +1097,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.price_to.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Option type.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call = {}
@@ -1131,7 +1131,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The visible quantity of the order.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.quantity = {}
@@ -1159,7 +1159,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Sequence Number: Transaction-based and sequential number starting from 1.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number = {}
@@ -1187,7 +1187,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Time: Ranking timestamp - Nanosecond
 
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_time = {}
@@ -1215,7 +1215,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.ranking_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Type: Specify what ranking type should be used.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type = {}
@@ -1247,7 +1247,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code = {}
@@ -1280,7 +1280,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1321,7 +1321,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.requested_sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1347,7 +1347,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.requested_session.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1 = {}
@@ -1375,7 +1375,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the quantity that represents a round lot for the issue
 
 aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size = {}
@@ -1403,7 +1403,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
 
 aix_aixmarket_geniuminet_glimpse_v1_0.second = {}
@@ -1443,7 +1443,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.second.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: AIX ITCH SoupBinTCP sequence number when the snapshot was taken.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.sequence_number = {}
@@ -1468,7 +1468,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type = {}
@@ -1506,7 +1506,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type = {}
@@ -1543,7 +1543,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction: Specify Short Sell status and what Short Sell validation rule that should
 -- be used.
 
@@ -1578,7 +1578,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.short_sale_restriction.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: "B" = buy order. "S" = sell order.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.side = {}
@@ -1611,7 +1611,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of Order book State
 
 aix_aixmarket_geniuminet_glimpse_v1_0.state_name = {}
@@ -1636,7 +1636,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.state_name.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 aix_aixmarket_geniuminet_glimpse_v1_0.strike_price = {}
@@ -1669,7 +1669,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.strike_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security short name.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.symbol = {}
@@ -1694,7 +1694,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the given price range.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.tick_size = {}
@@ -1722,7 +1722,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.tick_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency: Trading currency.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.trading_currency = {}
@@ -1747,7 +1747,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.trading_currency.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Order Book Id: Order book ID of underlying instrument.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id = {}
@@ -1775,7 +1775,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1797,7 +1797,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type = {}
@@ -1825,7 +1825,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 aix_aixmarket_geniuminet_glimpse_v1_0.username = {}
@@ -1850,7 +1850,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.username.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 aix_aixmarket_geniuminet_glimpse_v1_0.timestamp = {}
@@ -1900,7 +1900,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.timestamp.dissect = function(buffer, offse
   return aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Nominal Value
 
 aix_aixmarket_geniuminet_glimpse_v1_0.scaled_nominal_value = {}
@@ -1969,7 +1969,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.scaled_nominal_value.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 aix_aixmarket_geniuminet_glimpse_v1_0.scaled_price = {}
@@ -2036,7 +2036,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.scaled_price.dissect = function(buffer, of
   return aix_aixmarket_geniuminet_glimpse_v1_0.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price From
 
 aix_aixmarket_geniuminet_glimpse_v1_0.scaled_price_from = {}
@@ -2103,7 +2103,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.scaled_price_from.dissect = function(buffe
   return aix_aixmarket_geniuminet_glimpse_v1_0.price_from.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price To
 
 aix_aixmarket_geniuminet_glimpse_v1_0.scaled_price_to = {}
@@ -2177,7 +2177,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.scaled_price_to.dissect = function(buffer,
   return aix_aixmarket_geniuminet_glimpse_v1_0.price_to.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price
 
 aix_aixmarket_geniuminet_glimpse_v1_0.scaled_strike_price = {}
@@ -2254,7 +2254,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.scaled_strike_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Size
 
 aix_aixmarket_geniuminet_glimpse_v1_0.scaled_tick_size = {}
@@ -2316,7 +2316,7 @@ end
 -- Dissect Aix AixMarket GeniumInet Glimpse 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2336,7 +2336,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.end_of_session.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2356,7 +2356,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.server_heartbeat.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: The end of snapshot message returns the current ITCH sequence number to
 -- be used when connecting to the ITCH feed.
 
@@ -2399,7 +2399,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.end_of_snapshot_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An Add Order Message indicates that a new order has been accepted by the AIX
 -- Trading system and was added to the displayable book.
 
@@ -2478,7 +2478,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.add_order_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: The Order book state message relays information on state changes.
 
 aix_aixmarket_geniuminet_glimpse_v1_0.order_book_state_message = {}
@@ -2528,7 +2528,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.order_book_state_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Status Message: A Short Sell Status Message indicates the short sell rules of an order
 -- book.
 
@@ -2579,7 +2579,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.short_sell_status_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry Message: This message contains information on a tick size for a price
 -- range.
 
@@ -2638,7 +2638,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.tick_size_table_entry_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory Message: Order book directory messages are disseminated for all active
 -- securities, including halted securities, in the AIX Trading system.
 
@@ -2771,7 +2771,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.order_book_directory_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: This message is sent every second for which at least one message is being
 -- generated.
 
@@ -2821,7 +2821,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.seconds_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2848,7 +2848,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2942,7 +2942,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_data_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2985,7 +2985,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.login_rejected_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -3039,7 +3039,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.login_accepted_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3095,7 +3095,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.debug_packet.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 aix_aixmarket_geniuminet_glimpse_v1_0.server_payload = {}
@@ -3120,7 +3120,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.server_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_header = {}
@@ -3166,7 +3166,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 aix_aixmarket_geniuminet_glimpse_v1_0.server_soup_bin_tcp_packet = {}
@@ -3247,7 +3247,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 aix_aixmarket_geniuminet_glimpse_v1_0.server_packet = {}
@@ -3303,7 +3303,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.server_packet.dissect = function(buffer, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3323,7 +3323,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.logout_request.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3343,7 +3343,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.client_heartbeat.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3405,7 +3405,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_data_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3460,7 +3460,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.login_request_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 aix_aixmarket_geniuminet_glimpse_v1_0.client_payload = {}
@@ -3484,7 +3484,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.client_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_header = {}
@@ -3530,7 +3530,7 @@ aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 aix_aixmarket_geniuminet_glimpse_v1_0.client_soup_bin_tcp_packet = {}
@@ -3611,7 +3611,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 aix_aixmarket_geniuminet_glimpse_v1_0.client_packet = {}

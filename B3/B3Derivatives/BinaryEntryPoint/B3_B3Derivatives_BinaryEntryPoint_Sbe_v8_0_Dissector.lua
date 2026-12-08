@@ -394,7 +394,7 @@ end
 -- B3 B3Derivatives BinaryEntryPoint Sbe 8.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.account = {}
@@ -427,7 +427,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.account.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.account_type = {}
@@ -465,7 +465,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.account_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Indicator
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.aggressor_indicator = {}
@@ -498,7 +498,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.aggressor_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Account
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_account = {}
@@ -526,7 +526,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_account.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_id = {}
@@ -554,7 +554,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc No Orders Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_no_orders_type = {}
@@ -596,7 +596,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_no_orders_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Qty
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_qty = {}
@@ -624,7 +624,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Rej Code
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_rej_code = {}
@@ -657,7 +657,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_rej_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Report Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_report_id = {}
@@ -685,7 +685,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_report_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Report Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_report_type = {}
@@ -727,7 +727,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_report_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Status
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_status = {}
@@ -772,7 +772,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Trans Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_trans_type = {}
@@ -817,7 +817,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_trans_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_type = {}
@@ -859,7 +859,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.alloc_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.asset = {}
@@ -905,7 +905,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.asset.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.block_length = {}
@@ -933,7 +933,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.block_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reason
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.business_reject_reason = {}
@@ -961,7 +961,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.business_reject_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Ref Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.business_reject_ref_id = {}
@@ -994,7 +994,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.business_reject_ref_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel On Disconnect Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cancel_on_disconnect_type = {}
@@ -1029,7 +1029,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cancel_on_disconnect_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cl_ord_id = {}
@@ -1057,7 +1057,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cl_ord_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id Optional: clOrdID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cl_ord_id_optional = {}
@@ -1090,7 +1090,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cl_ord_id_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Business Date
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.clearing_business_date = {}
@@ -1118,7 +1118,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.clearing_business_date.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client App Name Data: Client system information.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_name_data = {}
@@ -1139,7 +1139,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_name_data.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client App Name Length: Length of client system information.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_name_length = {}
@@ -1167,7 +1167,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_name_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client App Version Data: Client system information.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_version_data = {}
@@ -1188,7 +1188,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_version_data.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client App Version Length: Length of client system information.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_version_length = {}
@@ -1216,7 +1216,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_version_length.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Ip Data: Client system information.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_ip_data = {}
@@ -1237,7 +1237,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_ip_data.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Ip Length: Length of client system information.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_ip_length = {}
@@ -1265,7 +1265,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_ip_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cod Timeout Window
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cod_timeout_window = {}
@@ -1293,7 +1293,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cod_timeout_window.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.contra_broker = {}
@@ -1321,7 +1321,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.contra_broker.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contrary Instruction Indicator
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.contrary_instruction_indicator = {}
@@ -1354,7 +1354,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.contrary_instruction_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.count = {}
@@ -1382,7 +1382,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credentials Data: Credentials data in ASCII.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.credentials_data = {}
@@ -1403,7 +1403,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.credentials_data.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credentials Length: Length of credentials data.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.credentials_length = {}
@@ -1431,7 +1431,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.credentials_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cross_id = {}
@@ -1459,7 +1459,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cross_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id Optional: crossID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cross_id_optional = {}
@@ -1492,7 +1492,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cross_id_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crossed Indicator
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.crossed_indicator = {}
@@ -1533,7 +1533,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.crossed_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cum_qty = {}
@@ -1561,7 +1561,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cum_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Session Ver Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.current_session_ver_id = {}
@@ -1594,7 +1594,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.current_session_ver_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custodian
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.custodian = {}
@@ -1627,7 +1627,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.custodian.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custody Account
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.custody_account = {}
@@ -1660,7 +1660,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.custody_account.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custody Allocation Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.custody_allocation_type = {}
@@ -1693,7 +1693,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.custody_allocation_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Response To
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cxl_rej_response_to = {}
@@ -1727,7 +1727,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cxl_rej_response_to.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Days To Settlement
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.days_to_settlement = {}
@@ -1755,7 +1755,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.days_to_settlement.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Days To Settlement Optional: daysToSettlement
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.days_to_settlement_optional = {}
@@ -1788,7 +1788,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.days_to_settlement_optional.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Desk Id Data: Trading desk identification in ASCII format.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.desk_id_data = {}
@@ -1809,7 +1809,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.desk_id_data.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Desk Id Length: Length of trading desk identification.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.desk_id_length = {}
@@ -1837,7 +1837,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.desk_id_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Document
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.document = {}
@@ -1870,7 +1870,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.document.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type: Identifier of the encoding used in the message payload
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.encoding_type = {}
@@ -1902,7 +1902,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.encoding_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entering Firm
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.entering_firm = {}
@@ -1930,7 +1930,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.entering_firm.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entering Firm Optional: enteringFirm
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.entering_firm_optional = {}
@@ -1963,7 +1963,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.entering_firm_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entering Trader
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.entering_trader = {}
@@ -2004,7 +2004,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.entering_trader.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establishment Reject Code
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.establishment_reject_code = {}
@@ -2050,7 +2050,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.establishment_reject_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.exec_id = {}
@@ -2078,7 +2078,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.exec_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.exec_ref_id = {}
@@ -2111,7 +2111,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.exec_ref_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.exec_restatement_reason = {}
@@ -2194,7 +2194,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.exec_restatement_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.exec_type = {}
@@ -2239,7 +2239,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.exec_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execute Underlying Trade
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.execute_underlying_trade = {}
@@ -2292,7 +2292,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.execute_underlying_trade.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Trader
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.executing_trader = {}
@@ -2333,7 +2333,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.executing_trader.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Trader Optional: executingTrader
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.executing_trader_optional = {}
@@ -2379,7 +2379,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.executing_trader_optional.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Date
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.expire_date = {}
@@ -2412,7 +2412,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.expire_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.fixed_rate = {}
@@ -2446,7 +2446,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.fixed_rate.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Rate Optional: fixedRate
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.fixed_rate_optional = {}
@@ -2490,7 +2490,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.fixed_rate_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- From Seq No
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.from_seq_no = {}
@@ -2518,7 +2518,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.from_seq_no.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Individual Alloc Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.individual_alloc_id = {}
@@ -2546,7 +2546,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.individual_alloc_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Keep Alive Interval
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.keep_alive_interval = {}
@@ -2574,7 +2574,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.keep_alive_interval.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Incoming Seq No
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.last_incoming_seq_no = {}
@@ -2602,7 +2602,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.last_incoming_seq_no.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Incoming Seq No Optional: lastIncomingSeqNo
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.last_incoming_seq_no_optional = {}
@@ -2635,7 +2635,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.last_incoming_seq_no_optional.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.last_px = {}
@@ -2669,7 +2669,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.last_px.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.last_qty = {}
@@ -2697,7 +2697,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.last_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.leaves_qty = {}
@@ -2725,7 +2725,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.leaves_qty.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of quantity for this individual leg relative to the entire multileg
 -- security.
 
@@ -2760,7 +2760,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.leg_ratio_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of this individual leg (multileg security). See Side (54) field for
 -- description and values.
 
@@ -2814,7 +2814,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.leg_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Multileg instrument's individual security’s Symbol. See Symbol (55) field for
 -- description.
 
@@ -2856,7 +2856,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.leg_symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Qty
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.long_qty = {}
@@ -2884,7 +2884,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.long_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Qty Optional: Long Quantity.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.long_qty_optional = {}
@@ -2917,7 +2917,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.long_qty_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.market_segment_id = {}
@@ -2945,7 +2945,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.market_segment_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id Optional: marketSegmentID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.market_segment_id_optional = {}
@@ -2978,7 +2978,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.market_segment_id_optional.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Received Time
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.market_segment_received_time = {}
@@ -3013,7 +3013,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.market_segment_received_time.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Reject Reason
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_reject_reason = {}
@@ -3054,7 +3054,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_reject_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Report Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_report_id = {}
@@ -3082,7 +3082,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_report_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Report Id Optional: massActionReportID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_report_id_optional = {}
@@ -3115,7 +3115,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_report_id_optional.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Response
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_response = {}
@@ -3160,7 +3160,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_response.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Scope
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_scope = {}
@@ -3195,7 +3195,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_scope.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_type = {}
@@ -3229,7 +3229,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_action_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Restatement Reason: execRestatementReason
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_cancel_restatement_reason = {}
@@ -3267,7 +3267,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.mass_cancel_restatement_reason.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.max_floor = {}
@@ -3300,7 +3300,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.max_floor.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo Data: Free ASCII format text field defined by client.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.memo_data = {}
@@ -3321,7 +3321,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.memo_data.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo Length: Length of free format text field defined by client.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.memo_length = {}
@@ -3349,7 +3349,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.memo_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Overall message length including framing and SBE headers
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.message_length = {}
@@ -3377,7 +3377,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.min_qty = {}
@@ -3410,7 +3410,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.min_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Protection Reset
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.mm_protection_reset = {}
@@ -3443,7 +3443,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.mm_protection_reset.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.msg_seq_num = {}
@@ -3471,7 +3471,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.msg_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Reporting Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.multi_leg_reporting_type = {}
@@ -3527,7 +3527,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.multi_leg_reporting_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Reject Code
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.negotiation_reject_code = {}
@@ -3571,7 +3571,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.negotiation_reject_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq No
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.next_seq_no = {}
@@ -3599,7 +3599,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.next_seq_no.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.num_in_group = {}
@@ -3627,7 +3627,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.num_in_group.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 1 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_1_padding_1 = {}
@@ -3655,7 +3655,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_1_padding_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 100 Padding 4: 4 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_100_padding_4 = {}
@@ -3683,7 +3683,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_100_padding_4.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 118 Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_118_padding_2 = {}
@@ -3711,7 +3711,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_118_padding_2.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 119 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_119_padding_1 = {}
@@ -3739,7 +3739,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_119_padding_1.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 18 Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_18_padding_2 = {}
@@ -3767,7 +3767,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_18_padding_2.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 19 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_19_padding_1 = {}
@@ -3795,7 +3795,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_19_padding_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 2 Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_2_padding_2 = {}
@@ -3823,7 +3823,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_2_padding_2.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 21 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_21_padding_1 = {}
@@ -3851,7 +3851,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_21_padding_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 25 Padding 3: 3 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_25_padding_3 = {}
@@ -3879,7 +3879,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_25_padding_3.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 31 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_31_padding_1 = {}
@@ -3907,7 +3907,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_31_padding_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 33 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_33_padding_1 = {}
@@ -3935,7 +3935,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_33_padding_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 49 Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_49_padding_1 = {}
@@ -3963,7 +3963,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_49_padding_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offset 54 Padding 2: 2 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_54_padding_2 = {}
@@ -3991,7 +3991,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.offset_54_padding_2.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Onbehalf Firm
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.onbehalf_firm = {}
@@ -4024,7 +4024,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.onbehalf_firm.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Rej Reason
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.ord_rej_reason = {}
@@ -4541,7 +4541,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.ord_rej_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.ord_status = {}
@@ -4607,7 +4607,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.ord_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Category
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_category = {}
@@ -4675,7 +4675,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_id = {}
@@ -4703,7 +4703,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Optional: orderID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_id_optional = {}
@@ -4736,7 +4736,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_id_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_qty = {}
@@ -4764,7 +4764,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty Optional: orderQty
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_qty_optional = {}
@@ -4797,7 +4797,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_qty_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrdTagId
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.ordtagid = {}
@@ -4830,7 +4830,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.ordtagid.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrdType
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.ordtype = {}
@@ -4890,7 +4890,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.ordtype.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Pos Req Ref Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.orig_pos_req_ref_id = {}
@@ -4923,7 +4923,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.orig_pos_req_ref_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.origclordid = {}
@@ -4956,7 +4956,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.origclordid.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.padding = {}
@@ -4994,7 +4994,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.padding.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 1: 1 bytes padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.padding_1 = {}
@@ -5022,7 +5022,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.padding_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding char 2: padding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.padding_char_2 = {}
@@ -5063,7 +5063,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.padding_char_2.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Maint Action
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_action = {}
@@ -5108,7 +5108,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Maint Result
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_result = {}
@@ -5141,7 +5141,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_result.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Maint Rpt Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_rpt_id = {}
@@ -5169,7 +5169,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_rpt_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Maint Rpt Ref Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_rpt_ref_id = {}
@@ -5202,7 +5202,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_rpt_ref_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Maint Status
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_status = {}
@@ -5253,7 +5253,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_maint_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Req Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_req_id = {}
@@ -5281,7 +5281,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_req_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Req Id Optional: posReqID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_req_id_optional = {}
@@ -5314,7 +5314,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_req_id_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Trans Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_trans_type = {}
@@ -5348,7 +5348,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_trans_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Type: Used to identify the type of quantity.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_type = {}
@@ -5405,7 +5405,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.pos_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Poss Resend
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.poss_resend = {}
@@ -5433,7 +5433,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.poss_resend.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prefix
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.prefix = {}
@@ -5466,7 +5466,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.prefix.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.price = {}
@@ -5500,7 +5500,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Optional: price
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.price_optional = {}
@@ -5544,7 +5544,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.price_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protection Price
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.protection_price = {}
@@ -5588,7 +5588,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.protection_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quantity = {}
@@ -5616,7 +5616,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_id = {}
@@ -5644,7 +5644,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id Optional: quoteID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_id_optional = {}
@@ -5677,7 +5677,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_id_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject Reason
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_reject_reason = {}
@@ -5796,7 +5796,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_reject_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id Data
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_req_id_data = {}
@@ -5817,7 +5817,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_req_id_data.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id Length
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_req_id_length = {}
@@ -5845,7 +5845,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_req_id_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Reject Reason
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_request_reject_reason = {}
@@ -5878,7 +5878,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_request_reject_reason.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_status = {}
@@ -5916,7 +5916,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status Response To
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_status_response_to = {}
@@ -5975,7 +5975,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_status_response_to.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.ref_msg_type = {}
@@ -6045,7 +6045,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.ref_msg_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Num
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.ref_seq_num = {}
@@ -6073,7 +6073,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.ref_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Timestamp
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.request_timestamp = {}
@@ -6101,7 +6101,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.request_timestamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Reject Code
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.retransmit_reject_code = {}
@@ -6141,7 +6141,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.retransmit_reject_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routing Instruction
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.routing_instruction = {}
@@ -6185,7 +6185,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.routing_instruction.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.schema_id = {}
@@ -6217,7 +6217,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.schema_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Exec Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.secondary_exec_id = {}
@@ -6250,7 +6250,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.secondary_exec_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.secondary_order_id = {}
@@ -6278,7 +6278,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.secondary_order_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id Optional: secondaryOrderID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.secondary_order_id_optional = {}
@@ -6311,7 +6311,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.secondary_order_id_optional.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_id = {}
@@ -6339,7 +6339,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Optional: securityID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_id_optional = {}
@@ -6372,7 +6372,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_id_optional.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Req Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_req_id = {}
@@ -6400,7 +6400,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_req_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Response Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_response_id = {}
@@ -6428,7 +6428,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_response_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Response Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_response_type = {}
@@ -6462,7 +6462,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_response_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Strategy Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_strategy_type = {}
@@ -6508,7 +6508,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_strategy_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Prevention Instruction
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.self_trade_prevention_instruction = {}
@@ -6543,7 +6543,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.self_trade_prevention_instruction.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Location
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.sender_location = {}
@@ -6584,7 +6584,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.sender_location.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.sending_time = {}
@@ -6619,7 +6619,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.sending_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.session_id = {}
@@ -6647,7 +6647,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.session_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Ver Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.session_ver_id = {}
@@ -6675,7 +6675,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.session_ver_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Type
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.settl_type = {}
@@ -6723,7 +6723,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.settl_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Type Optional: settlType
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.settl_type_optional = {}
@@ -6779,7 +6779,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.settl_type_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Qty: Short Quantity.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.short_qty = {}
@@ -6812,7 +6812,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.short_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.side = {}
@@ -6857,7 +6857,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: side
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.side_optional = {}
@@ -6910,7 +6910,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.side_optional.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple OrdType: ordType
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.simple_ordtype = {}
@@ -6955,7 +6955,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.simple_ordtype.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Cancel Restatement Reason: execRestatementReason
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.single_cancel_restatement_reason = {}
@@ -6990,7 +6990,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.single_cancel_restatement_reason.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.stop_px = {}
@@ -7034,7 +7034,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.stop_px.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.symbol = {}
@@ -7075,7 +7075,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.template_id = {}
@@ -7145,7 +7145,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.template_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Termination Code
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.termination_code = {}
@@ -7195,7 +7195,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.termination_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Data: Free ASCII format text string generated by exchange.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.text_data = {}
@@ -7216,7 +7216,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.text_data.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Length: Length of free format text string generated by exchange.
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.text_length = {}
@@ -7244,7 +7244,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.text_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Amount
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.threshold_amount = {}
@@ -7288,7 +7288,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.threshold_amount.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.time_in_force = {}
@@ -7348,7 +7348,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.time_in_force.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force Optional: timeInForce
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.time_in_force_optional = {}
@@ -7416,7 +7416,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.time_in_force_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force Simple: timeInForce
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.time_in_force_simple = {}
@@ -7464,7 +7464,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.time_in_force_simple.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.timestamp = {}
@@ -7492,7 +7492,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot No Related Sym
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.tot_no_related_sym = {}
@@ -7525,7 +7525,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.tot_no_related_sym.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.trade_date = {}
@@ -7553,7 +7553,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.trade_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date Optional: tradeDate
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.trade_date_optional = {}
@@ -7586,7 +7586,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.trade_date_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.trade_id = {}
@@ -7614,7 +7614,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id Optional: tradeID
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.trade_id_optional = {}
@@ -7647,7 +7647,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.trade_id_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.transact_time = {}
@@ -7675,7 +7675,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.transact_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.version = {}
@@ -7707,7 +7707,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.version.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Indicator
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.working_indicator = {}
@@ -7745,7 +7745,7 @@ end
 -- Dissect B3 B3Derivatives BinaryEntryPoint Sbe 8.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: text data struct
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.text = {}
@@ -7818,7 +7818,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.text.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Id: SimpleNewOrderMessage
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.investor_id = {}
@@ -7872,7 +7872,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.investor_id.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outbound Business Header
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.outbound_business_header = {}
@@ -7930,7 +7930,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.outbound_business_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Action Report Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_mass_action_report_message = {}
@@ -8056,7 +8056,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_mass_action_report_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Business Header
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.inbound_business_header = {}
@@ -8114,7 +8114,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.inbound_business_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Action Request Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_mass_action_request_message = {}
@@ -8200,7 +8200,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_mass_action_request_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Report Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.allocation_report_message = {}
@@ -8298,7 +8298,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.allocation_report_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo: memo data struct
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.memo = {}
@@ -8371,7 +8371,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.memo.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Desk Id: deskID data struct
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.desk_id = {}
@@ -8444,7 +8444,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.desk_id.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Instruction Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.allocation_instruction_message = {}
@@ -8566,7 +8566,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.allocation_instruction_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Positions Group: noPositions
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.positions_group = {}
@@ -8622,7 +8622,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.positions_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.group_size_encoding = {}
@@ -8668,7 +8668,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.group_size_encoding.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Positions Groups: noPositions Block
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.positions_groups = {}
@@ -8727,7 +8727,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.positions_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Maintenance Report Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.position_maintenance_report_message = {}
@@ -8874,7 +8874,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.position_maintenance_report_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Maintenance Request Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.position_maintenance_request_message = {}
@@ -8981,7 +8981,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.position_maintenance_request_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Maintenance Cancel Request Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.position_maintenance_cancel_request_message = {}
@@ -9047,7 +9047,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.position_maintenance_cancel_request_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id: quoteReqID data struct
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_req_id = {}
@@ -9120,7 +9120,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_req_id.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sides Group: noSides
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.sides_group = {}
@@ -9172,7 +9172,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.sides_group.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sides Groups: noSides Block
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.sides_groups = {}
@@ -9231,7 +9231,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.sides_groups.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bidirectional Business Header
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.bidirectional_business_header = {}
@@ -9293,7 +9293,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.bidirectional_business_header.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Reject Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_request_reject_message = {}
@@ -9435,7 +9435,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_request_reject_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_cancel_message = {}
@@ -9527,7 +9527,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_cancel_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_message = {}
@@ -9659,7 +9659,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status Report Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_status_report_message = {}
@@ -9821,7 +9821,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_status_report_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_request_message = {}
@@ -9958,7 +9958,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.quote_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Response Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_definition_response_message = {}
@@ -10040,7 +10040,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_definition_response_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs Group: noLegs
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.legs_group = {}
@@ -10104,7 +10104,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.legs_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs Groups: noLegs Block
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.legs_groups = {}
@@ -10163,7 +10163,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.legs_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Request Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_definition_request_message = {}
@@ -10230,7 +10230,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.security_definition_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Message Reject Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.business_message_reject_message = {}
@@ -10316,7 +10316,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.business_message_reject_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Forward Message: ExecutionReport_ForwardMessage
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_forward_message = {}
@@ -10497,7 +10497,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_forward_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Reject Message: ExecutionReport_RejectMessage
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_reject_message = {}
@@ -10664,7 +10664,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_reject_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Message: ExecutionReport_TradeMessage
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_trade_message = {}
@@ -10860,7 +10860,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_trade_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Cancel Message: ExecutionReport_CancelMessage
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_cancel_message = {}
@@ -11046,7 +11046,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_cancel_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Modify Message: ExecutionReport_ModifyMessage
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_modify_message = {}
@@ -11228,7 +11228,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_modify_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report New Message: ExecutionReport_NewMessage
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_new_message = {}
@@ -11400,7 +11400,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.execution_report_new_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Sides Group: noSides
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cross_sides_group = {}
@@ -11468,7 +11468,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cross_sides_group.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Sides Groups: noSides Block
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.cross_sides_groups = {}
@@ -11527,7 +11527,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.cross_sides_groups.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.new_order_cross_message = {}
@@ -11638,7 +11638,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.new_order_cross_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_cancel_request_message = {}
@@ -11758,7 +11758,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_cancel_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custodian Info: NewOrderSingleMessage
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.custodian_info = {}
@@ -11808,7 +11808,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.custodian_info.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Request Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_cancel_replace_request_message = {}
@@ -11985,7 +11985,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.order_cancel_replace_request_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.new_order_single_message = {}
@@ -12147,7 +12147,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.new_order_single_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Modify Order Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.simple_modify_order_message = {}
@@ -12284,7 +12284,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.simple_modify_order_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple New Order Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.simple_new_order_message = {}
@@ -12411,7 +12411,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.simple_new_order_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Reject Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.retransmit_reject_message = {}
@@ -12461,7 +12461,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.retransmit_reject_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.retransmission_message = {}
@@ -12515,7 +12515,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.retransmission_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Request Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.retransmit_request_message = {}
@@ -12569,7 +12569,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.retransmit_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.sequence_message = {}
@@ -12611,7 +12611,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.sequence_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Applied Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.not_applied_message = {}
@@ -12657,7 +12657,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.not_applied_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Terminate Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.terminate_message = {}
@@ -12707,7 +12707,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.terminate_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establish Reject Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.establish_reject_message = {}
@@ -12773,7 +12773,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.establish_reject_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establish Ack Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.establish_ack_message = {}
@@ -12835,7 +12835,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.establish_ack_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credentials: credentials data struct
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.credentials = {}
@@ -12908,7 +12908,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.credentials.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establish Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.establish_message = {}
@@ -12999,7 +12999,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.establish_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiate Reject Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.negotiate_reject_message = {}
@@ -13069,7 +13069,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.negotiate_reject_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiate Response Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.negotiate_response_message = {}
@@ -13123,7 +13123,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.negotiate_response_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client App Version: clientAppVersion data struct
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_version = {}
@@ -13196,7 +13196,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_version.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client App Name: clientAppName data struct
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_name = {}
@@ -13269,7 +13269,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_app_name.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Ip: clientIP data struct
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_ip = {}
@@ -13342,7 +13342,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.client_ip.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiate Message
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.negotiate_message = {}
@@ -13429,7 +13429,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.negotiate_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.payload = {}
@@ -13487,7 +13487,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: B3 Sbe message header — message identifiers and length of message root
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.message_header = {}
@@ -13541,7 +13541,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Open Framing Header
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.simple_open_framing_header = {}
@@ -13587,7 +13587,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_0.simple_open_framing_header.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Open Frame
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.simple_open_frame = {}
@@ -13671,7 +13671,7 @@ local simple_open_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Simple Open Frame Packet
 
 b3_b3derivatives_binaryentrypoint_sbe_v8_0.packet = {}

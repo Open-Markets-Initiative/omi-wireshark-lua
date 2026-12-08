@@ -192,7 +192,7 @@ end
 -- Gpw Wse Quotes Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Ask Price for Quote or BBO (To be calculated with the ScaleCode) Specific values: '0'
 -- - Limit Deletion 'FF FF FF FE ' - Market Order or Market To Limit Order
 
@@ -221,7 +221,7 @@ gpw_wse_quotes_xdp_v6_8.ask_price.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Total number of shares requested in sell orders at the ask price
 
 gpw_wse_quotes_xdp_v6_8.ask_size = {}
@@ -249,7 +249,7 @@ gpw_wse_quotes_xdp_v6_8.ask_size.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid Price for Quote or BBO (To be calculated with the ScaleCode) Specific values: '0'
 -- - Limit Deletion 'FF FF FF FE ' - Market Order or Market To Limit Order
 
@@ -278,7 +278,7 @@ gpw_wse_quotes_xdp_v6_8.bid_price.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Total number of securities requested in buy orders at the bid price
 
 gpw_wse_quotes_xdp_v6_8.bid_size = {}
@@ -306,7 +306,7 @@ gpw_wse_quotes_xdp_v6_8.bid_size.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
 -- is ZliB compressed
 
@@ -343,7 +343,7 @@ gpw_wse_quotes_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Indicates the Firm ID who issued the indication of interest if the IOI is not anonymous
 
 gpw_wse_quotes_xdp_v6_8.firm_id = {}
@@ -368,7 +368,7 @@ gpw_wse_quotes_xdp_v6_8.firm_id.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Qty: Optional, IOI quantity
 
 gpw_wse_quotes_xdp_v6_8.ioi_qty = {}
@@ -396,7 +396,7 @@ gpw_wse_quotes_xdp_v6_8.ioi_qty.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Trans Type: Indicates the IOI type
 
 gpw_wse_quotes_xdp_v6_8.ioi_trans_type = {}
@@ -430,7 +430,7 @@ gpw_wse_quotes_xdp_v6_8.ioi_trans_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioiutpid: IOI identifier: uniqueness is guaranteed for the day for all instruments
 
 gpw_wse_quotes_xdp_v6_8.ioiutpid = {}
@@ -458,7 +458,7 @@ gpw_wse_quotes_xdp_v6_8.ioiutpid.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Length of the message body, excluding the 2 byte MsgSize field
 
 gpw_wse_quotes_xdp_v6_8.message_size = {}
@@ -486,7 +486,7 @@ gpw_wse_quotes_xdp_v6_8.message_size.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 gpw_wse_quotes_xdp_v6_8.message_type = {}
@@ -519,7 +519,7 @@ gpw_wse_quotes_xdp_v6_8.message_type.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Ask Orders: Number of sell orders at the ask price
 
 gpw_wse_quotes_xdp_v6_8.number_ask_orders = {}
@@ -547,7 +547,7 @@ gpw_wse_quotes_xdp_v6_8.number_ask_orders.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Bid Orders: Number of buy orders at the bid price Set to 1 when QuoteNumber is equal to 0
 -- (Market Summary)
 
@@ -576,7 +576,7 @@ gpw_wse_quotes_xdp_v6_8.number_bid_orders.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msg Entries: The number of messages that are contained within the packet
 
 gpw_wse_quotes_xdp_v6_8.number_msg_entries = {}
@@ -604,7 +604,7 @@ gpw_wse_quotes_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet including the 16 byte packet header
 
 gpw_wse_quotes_xdp_v6_8.packet_length = {}
@@ -632,7 +632,7 @@ gpw_wse_quotes_xdp_v6_8.packet_length.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
 -- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
 -- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
@@ -663,7 +663,7 @@ gpw_wse_quotes_xdp_v6_8.packet_sequence_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
 -- value, 501 for Market Data messages, for every feed the document specifies
 
@@ -696,7 +696,7 @@ gpw_wse_quotes_xdp_v6_8.packet_type.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Optional, IOI price, to be calculated with PriceScaleCode
 
 gpw_wse_quotes_xdp_v6_8.price = {}
@@ -724,7 +724,7 @@ gpw_wse_quotes_xdp_v6_8.price.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Applicable to all prices in the message
 
 gpw_wse_quotes_xdp_v6_8.price_scale_code = {}
@@ -752,7 +752,7 @@ gpw_wse_quotes_xdp_v6_8.price_scale_code.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Liquidity provider presence indicator, only provided for instruments traded on a
 -- LP quote driven book
 
@@ -807,7 +807,7 @@ gpw_wse_quotes_xdp_v6_8.quote_condition.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Link Id: Not used
 
 gpw_wse_quotes_xdp_v6_8.quote_link_id = {}
@@ -835,7 +835,7 @@ gpw_wse_quotes_xdp_v6_8.quote_link_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Number: Indicates the level in the order book for the given aggregate quote, derived from
 -- it's price value
 
@@ -864,7 +864,7 @@ gpw_wse_quotes_xdp_v6_8.quote_number.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: For future use
 
 gpw_wse_quotes_xdp_v6_8.reserved_1 = {}
@@ -892,7 +892,7 @@ gpw_wse_quotes_xdp_v6_8.reserved_1.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: For future use
 
 gpw_wse_quotes_xdp_v6_8.reserved_3 = {}
@@ -920,7 +920,7 @@ gpw_wse_quotes_xdp_v6_8.reserved_3.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
 -- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
 -- trait represents, so the field carries no epoch and a reader resolves the absolute time against
@@ -951,7 +951,7 @@ gpw_wse_quotes_xdp_v6_8.send_time.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
 -- values are described in the XDP CDE Configuration document, a companion this specification does
 -- not reproduce, so no value set is declared here
@@ -981,7 +981,7 @@ gpw_wse_quotes_xdp_v6_8.service_id.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: Optional, settlement date (YYYYMMDD)
 
 gpw_wse_quotes_xdp_v6_8.settlement_date = {}
@@ -1010,7 +1010,7 @@ gpw_wse_quotes_xdp_v6_8.settlement_date.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the IOI
 
 gpw_wse_quotes_xdp_v6_8.side = {}
@@ -1044,7 +1044,7 @@ gpw_wse_quotes_xdp_v6_8.side.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Seq Num: This field specifies the sequence number assigned by the source system to this
 -- message
 
@@ -1073,7 +1073,7 @@ gpw_wse_quotes_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: This field specifies the message generation time
 
 gpw_wse_quotes_xdp_v6_8.source_time = {}
@@ -1125,7 +1125,7 @@ gpw_wse_quotes_xdp_v6_8.source_time.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Micro Secs: Number of micro seconds
 
 gpw_wse_quotes_xdp_v6_8.source_time_micro_secs = {}
@@ -1153,7 +1153,7 @@ gpw_wse_quotes_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: UTP-MD proprietary identification of the instrument
 
 gpw_wse_quotes_xdp_v6_8.symbol_index = {}
@@ -1181,7 +1181,7 @@ gpw_wse_quotes_xdp_v6_8.symbol_index.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: The ID of the originating Exchange/System of the message
 
 gpw_wse_quotes_xdp_v6_8.system_id = {}
@@ -1215,7 +1215,7 @@ gpw_wse_quotes_xdp_v6_8.system_id.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free text
 
 gpw_wse_quotes_xdp_v6_8.text = {}
@@ -1240,7 +1240,7 @@ gpw_wse_quotes_xdp_v6_8.text.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: IOI trade type
 
 gpw_wse_quotes_xdp_v6_8.trade_type = {}
@@ -1273,7 +1273,7 @@ gpw_wse_quotes_xdp_v6_8.trade_type.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Ask Price
 
 gpw_wse_quotes_xdp_v6_8.type_of_ask_price = {}
@@ -1306,7 +1306,7 @@ gpw_wse_quotes_xdp_v6_8.type_of_ask_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Bid Price
 
 gpw_wse_quotes_xdp_v6_8.type_of_bid_price = {}
@@ -1339,7 +1339,7 @@ gpw_wse_quotes_xdp_v6_8.type_of_bid_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Validity Time: Optional, indicates the IOI end of validity time (HHMMSS)
 
 gpw_wse_quotes_xdp_v6_8.validity_time = {}
@@ -1376,7 +1376,7 @@ end
 -- Dissect Gpw Wse Quotes Xdp 6.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indication Of Interest Message: The Indication of Interest message disseminates an indication of
 -- interest for a given instrument to all participants
 
@@ -1487,7 +1487,7 @@ gpw_wse_quotes_xdp_v6_8.indication_of_interest_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotes And Bbo 5 Message: A Quotes & BBO5 message indicates the modification of one or more of
 -- the N best limits (N being the number of limits disseminated for the given exchange 1 ) for an
 -- instrument and, during the Pre-Opening phase, the modification of the "market summary" for the
@@ -1604,7 +1604,7 @@ gpw_wse_quotes_xdp_v6_8.quotes_and_bbo_5_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 gpw_wse_quotes_xdp_v6_8.payload = {}
@@ -1625,7 +1625,7 @@ gpw_wse_quotes_xdp_v6_8.payload.dissect = function(buffer, offset, packet, paren
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 gpw_wse_quotes_xdp_v6_8.message_header = {}
@@ -1671,7 +1671,7 @@ gpw_wse_quotes_xdp_v6_8.message_header.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 gpw_wse_quotes_xdp_v6_8.message = {}
@@ -1737,7 +1737,7 @@ gpw_wse_quotes_xdp_v6_8.message.dissect = function(buffer, offset, packet, paren
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
 
 gpw_wse_quotes_xdp_v6_8.message_buffer = {}
@@ -1818,7 +1818,7 @@ gpw_wse_quotes_xdp_v6_8.message_buffer.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: All messages are preceded by a common packet header format, which section 1.1
 -- states for every Market Information message
 
@@ -1885,7 +1885,7 @@ gpw_wse_quotes_xdp_v6_8.packet_header.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gpw Xdp Udp Packet
 
 gpw_wse_quotes_xdp_v6_8.packet = {}

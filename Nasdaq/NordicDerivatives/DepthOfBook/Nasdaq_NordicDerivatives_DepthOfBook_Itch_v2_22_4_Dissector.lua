@@ -258,7 +258,7 @@ end
 -- Nasdaq NordicDerivatives DepthOfBook Itch 2.22.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Ask Quantity At Equilibrium Price: Quantity at equilibrium price on the ask side
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price = {}
@@ -286,7 +286,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Bid Quantity At Equilibrium Price: Quantity at equilibrium price on the bid side
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price = {}
@@ -314,7 +314,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Indicates the number of securities that represents an odd lot for the order book
 -- (the document repeats the Odd Lot Size wording for this block lot field). NOTE: A value of 0
 -- indicates that this lot type is undefined for the order book
@@ -344,7 +344,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price = {}
@@ -377,7 +377,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: The system supports the following event codes on a daily basis: O = Start of
 -- Messages. Outside of time stamp messages, the start of day message is the first message sent in
 -- any trading day. C = End of Messages. This is always the last message sent in any trading day
@@ -412,7 +412,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exceptional Market: Values: Y = Yes, exceptional market is active. N = No, exceptional market is
 -- not active
 
@@ -446,7 +446,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The quantity being executed
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity = {}
@@ -474,7 +474,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Financial product of the order book
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product = {}
@@ -522,7 +522,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code identifying security
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.isin = {}
@@ -547,7 +547,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.isin.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Ratio: Leg ratio
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio = {}
@@ -575,7 +575,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Side: Leg side. Values: B = As Defined, C = Opposite
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side = {}
@@ -608,7 +608,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Symbol: Leg Symbol
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_symbol = {}
@@ -633,7 +633,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Ratio: Leg ratio
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio = {}
@@ -661,7 +661,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Side: Leg side. Values: B = As Defined, C = Opposite
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side = {}
@@ -694,7 +694,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Symbol: Leg Symbol
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_symbol = {}
@@ -719,7 +719,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Ratio: Leg ratio
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio = {}
@@ -747,7 +747,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Side: Leg side. Values: B = As Defined, C = Opposite
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side = {}
@@ -780,7 +780,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3 Symbol: Leg Symbol
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_symbol = {}
@@ -805,7 +805,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Ratio: Leg ratio
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio = {}
@@ -833,7 +833,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Side: Leg side. Values: B = As Defined, C = Opposite
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side = {}
@@ -866,7 +866,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4 Symbol: Leg Symbol
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_symbol = {}
@@ -891,7 +891,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human-readable long name of security
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.long_name = {}
@@ -916,7 +916,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.long_name.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type: Lot Type. Values: 0 = Undefined, 1 = Odd Lot, 2 = Round Lot, 3 = Block Lot, 4 = All or
 -- None Lot
 
@@ -953,7 +953,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Assigned by the system to each match executed
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id = {}
@@ -981,7 +981,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count = {}
@@ -1009,7 +1009,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length = {}
@@ -1037,7 +1037,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type = {}
@@ -1085,7 +1085,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Timestamp - Nanoseconds. Nanoseconds portion of the timestamp
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds = {}
@@ -1113,7 +1113,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Book Position: New Rank within order book. See Appendix A, How to Build an Order Book
 -- View
 
@@ -1142,7 +1142,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value = {}
@@ -1170,7 +1170,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value = {}
@@ -1198,7 +1198,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: Number of decimals used in price for this order book. NOTE: A value
 -- of 256 means that the instrument is traded in fractions (each fraction is 1/256)
 
@@ -1227,7 +1227,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occurred At Cross: Values: Y = Yes, trade occurred at the cross. N = No, trade occurred at
 -- continuous market
 
@@ -1261,7 +1261,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size: Indicates the number of securities that represent an odd lot for the order book.
 -- NOTE: A value of 0 indicates that this lot type is undefined for the order book
 
@@ -1290,7 +1290,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Denotes the primary identifier of an order book. NOTE: Expired Order book IDs may
 -- be reused for new instruments
 
@@ -1319,7 +1319,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Rank within order book. See Appendix A, How to Build an Order Book View
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position = {}
@@ -1347,7 +1347,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The identifier assigned to the new order. NOTE: The number is only unique per Order
 -- book and side
 
@@ -1376,7 +1376,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Market participant identifier associated with the entered order
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id = {}
@@ -1401,7 +1401,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Counterparty: Participant ID, counterparty. NOTE: Will be set to blank (space) for
 -- anonymous markets
 
@@ -1437,7 +1437,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_counterparty.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Owner: Participant ID, owner. NOTE: Will be set to blank (space) for anonymous
 -- markets
 
@@ -1473,7 +1473,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_owner.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order. See Data Types for field processing notes
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price = {}
@@ -1506,7 +1506,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from = {}
@@ -1534,7 +1534,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry. Zero (0) means infinity
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to = {}
@@ -1562,7 +1562,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the trade should be included in trade tickers and volume calculations.
 -- Values: N = non-printable, Y = printable
 
@@ -1596,7 +1596,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The visible quantity of the order. NOTE: Orders with an undisclosed quantity will have
 -- this field set to 0
 
@@ -1625,7 +1625,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1 = {}
@@ -1653,7 +1653,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 A: Reserved
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a = {}
@@ -1681,7 +1681,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4 B: Reserved
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b = {}
@@ -1709,7 +1709,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 5: Reserved
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5 = {}
@@ -1737,7 +1737,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7: Reserved
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7 = {}
@@ -1765,7 +1765,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8 A: Reserved
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a = {}
@@ -1793,7 +1793,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8 B: Reserved
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b = {}
@@ -1821,7 +1821,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the quantity that represents a round lot for the issue
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size = {}
@@ -1849,7 +1849,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC)
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second = {}
@@ -1889,7 +1889,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number = {}
@@ -1917,7 +1917,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.session = {}
@@ -1958,7 +1958,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The type of order. Values: B = buy order, S = sell order
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side = {}
@@ -1999,7 +1999,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of Order Book State
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.state_name = {}
@@ -2024,7 +2024,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.state_name.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stressed Market: Values: Y = Yes, stressed market is active. N = No, stressed market is not
 -- active
 
@@ -2058,7 +2058,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security short name
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.symbol = {}
@@ -2083,7 +2083,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the given price range
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size = {}
@@ -2111,7 +2111,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price = {}
@@ -2139,7 +2139,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trading_currency = {}
@@ -2164,7 +2164,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trading_currency.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.timestamp = {}
@@ -2219,7 +2219,7 @@ end
 -- Dissect Nasdaq NordicDerivatives DepthOfBook Itch 2.22.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Message: Used to publish Quote Requests from clients
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quote_request_message = {}
@@ -2297,7 +2297,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quote_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price Update: Used when auctions occur. The message provides the changes in
 -- equilibrium price. If any Price field has bit 31 set (the highest bit, MIN_INT) while all other
 -- bits are zero (decimal -2147483648), this means that no price is available
@@ -2389,7 +2389,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price_update.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Provides execution details for normal match events involving non-displayable order
 -- types, and is also used to publish individual cross trades
 
@@ -2468,7 +2468,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Sent whenever an order on the book is being deleted. Order Deletes are also
 -- sent when an order with an undisclosed quantity is fully filled, when orders are suspended due to
 -- connection loss, and for all existing orders prior to an auction where market by order
@@ -2525,7 +2525,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_delete_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Attributes: Additional order attributes. Applicable types may be defined by the
 -- marketplace. The field is a bit map, multiple values may be set simultaneously; 0 = Not
 -- applicable
@@ -2641,7 +2641,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: Sent whenever an existing order on the book has been modified through an
 -- alter action. The Side, Order book ID and attribution (if any) remain the same as the original
 -- order. NOTE: The Order Replace Message is not used, it remains in the ITCH specification for
@@ -2714,7 +2714,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_replace_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: Sent in the relatively rare event that an order on the book is
 -- executed in whole or in part with a price different than the initial display price. Combination
 -- orders on the book that execute are always represented by this message, with the Printable flag
@@ -2799,7 +2799,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_with_price_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent whenever an order on the book is executed in whole or in part.
 -- Multiple Order Executed Messages on the same order are cumulative
 
@@ -2870,7 +2870,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_executed_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order With Mpid Attribution: Add Order Message. Indicates that a new order has been accepted
 -- by the Genium INET Trading system and was added to the displayable book. Generated for attributed
 -- orders and quotations
@@ -2950,7 +2950,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_with_mpid_attributio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order No Mpid Attribution: Add Order Message. Indicates that a new order has been accepted by
 -- the Genium INET Trading system and was added to the displayable book. Generated for unattributed
 -- orders
@@ -3026,7 +3026,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.add_order_no_mpid_attribution.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exceptional Market Message: The Exceptional Market Message is sent whenever the Exceptional
 -- Market state has changed
 
@@ -3077,7 +3077,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stressed Market Message: The Stressed Market Message is sent whenever the Stressed Market state
 -- has changed
 
@@ -3128,7 +3128,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: The Order book state message relays information on state changes
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_state_message = {}
@@ -3178,7 +3178,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_state_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event
 
@@ -3225,7 +3225,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.system_event_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry: Contains information on a tick size for a price range. Together, all Tick
 -- Size messages with the same order book ID form a complete Tick Size Table. The number of decimals
 -- in prices are given by the Order Book Directory message for this order book
@@ -3285,7 +3285,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size_table_entry.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Directory: Specialized directory message used when Combination order books
 -- are traded in the marketplace. It represents both standard combinations defined by the exchange
 -- and tailor-made combinations created by members. Intra-day transmissions may occur when new
@@ -3426,7 +3426,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.combination_order_book_directo
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory: At the start of each trading day, Order book directory messages are
 -- disseminated for all active securities, including halted securities, in the Genium INET Trading
 -- system. Intra-day transmissions of this message may occur when new order books are added to the
@@ -3520,7 +3520,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_directory.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: This message is sent every second for which at least one ITCH message is being
 -- generated. The message contains the number of seconds since the start of 1970-01-01 00:00:00 UTC,
 -- also called Unix Time
@@ -3571,7 +3571,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.seconds_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.payload = {}
@@ -3607,7 +3607,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_header = {}
@@ -3653,7 +3653,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message = {}
@@ -3723,7 +3723,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.end_of_session = {}
@@ -3742,7 +3742,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.end_of_session.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.heartbeat = {}
@@ -3761,7 +3761,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.messages = {}
@@ -3793,7 +3793,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.messages.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_header = {}
@@ -3846,7 +3846,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.packet = {}

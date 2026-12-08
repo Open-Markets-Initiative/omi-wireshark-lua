@@ -342,7 +342,7 @@ end
 -- Nasdaq GemxOptions DepthOfMarket Itch 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -383,7 +383,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.accepted_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.accepted_session = {}
@@ -408,7 +408,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.accepted_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: The display ask price of the new quote.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_price_long = {}
@@ -442,7 +442,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_price_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: The display ask price of the new quote.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_price_short = {}
@@ -476,7 +476,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_price_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Reference Number: The ask reference number associated with the new quote
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_reference_number = {}
@@ -504,7 +504,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_reference_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Long: The ask quantity of the new quote.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_size_long = {}
@@ -532,7 +532,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_size_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Short: The ask quantity of the new quote.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_size_short = {}
@@ -560,7 +560,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.ask_size_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Uniquely identifies the Auction for the trading day.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.auction_id = {}
@@ -588,7 +588,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.auction_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.auction_type = {}
@@ -621,7 +621,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.auction_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: The display bid price of the new quote.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_price_long = {}
@@ -655,7 +655,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_price_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: The display bid price of the new quote.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_price_short = {}
@@ -689,7 +689,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_price_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Reference Number: The bid reference number associated with the new quote
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_reference_number = {}
@@ -717,7 +717,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_reference_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: The bid quantity of the new quote.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_size_long = {}
@@ -745,7 +745,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_size_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: The bid quantity of the new quote.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_size_short = {}
@@ -773,7 +773,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.bid_size_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Volume: Volume to be removed from the display size of the order as the result of a
 -- cancellation.
 
@@ -802,7 +802,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.cancelled_volume.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Reason
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.change_reason = {}
@@ -836,7 +836,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.change_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.client_packet_type = {}
@@ -872,7 +872,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.client_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Type
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.closing_type = {}
@@ -906,7 +906,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.closing_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Number: Trade Group Id. Ties together all trades of a given atomic transaction in the
 -- matching engine.
 
@@ -935,7 +935,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.cross_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.cross_type = {}
@@ -975,7 +975,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.cross_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.current_trading_state = {}
@@ -1014,7 +1014,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.current_trading_state.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.debug_text = {}
@@ -1035,7 +1035,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.debug_text.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Number: Sequence number once the replay is complete.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.end_of_replay_sequence_number = {}
@@ -1060,7 +1060,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.end_of_replay_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.event_code = {}
@@ -1099,7 +1099,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.event_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Volume: The total quantity executed
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.executed_volume = {}
@@ -1127,7 +1127,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.executed_volume.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.expiration_day = {}
@@ -1155,7 +1155,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.expiration_day.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.expiration_month = {}
@@ -1183,7 +1183,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.expiration_month.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.expiration_year = {}
@@ -1211,7 +1211,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.expiration_year.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.explicit_strike_price = {}
@@ -1245,7 +1245,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.explicit_strike_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Volume: Imbalance volume for opening auction. Will be 0 for other auctions
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.imbalance_volume = {}
@@ -1273,7 +1273,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.imbalance_volume.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Integer ID of the option, as defined in the Options Directory Message.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.instrument_id = {}
@@ -1301,7 +1301,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.instrument_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Execution Id. Identifies the component of an execution. Unique for a given day.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.match_number = {}
@@ -1329,7 +1329,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.match_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.message_count = {}
@@ -1357,7 +1357,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.message_length = {}
@@ -1385,7 +1385,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.message_type = {}
@@ -1435,7 +1435,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.mpv = {}
@@ -1469,7 +1469,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.mpv.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Reference Number: The new reference number associated with the new order
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.new_reference_number = {}
@@ -1497,7 +1497,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.new_reference_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.option_type = {}
@@ -1531,7 +1531,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.option_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.order_capacity = {}
@@ -1581,7 +1581,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.order_capacity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.order_reference_number = {}
@@ -1609,7 +1609,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.order_reference_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Ask Reference Number: The original ask reference number that is replaced
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.original_ask_reference_number = {}
@@ -1637,7 +1637,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.original_ask_reference_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Bid Reference Number: The original bid reference number associated with the order being
 -- replaced.
 
@@ -1666,7 +1666,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.original_bid_reference_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.packet_length = {}
@@ -1694,7 +1694,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.packet_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Quantity: The total amount that are eligible to be matched at the Current Reference Price.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.paired_quantity = {}
@@ -1722,7 +1722,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.paired_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.password = {}
@@ -1747,7 +1747,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Imbalance Price: Price in fixed point format with 6 whole number places followed by 4
 -- decimal digits.
 
@@ -1782,7 +1782,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.price_imbalance_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The display price of the new order being added to the book.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.price_long = {}
@@ -1816,7 +1816,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.price_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The display price of the new order being added to the book.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.price_short = {}
@@ -1850,7 +1850,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.price_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.printable = {}
@@ -1883,7 +1883,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.printable.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.reject_reason_code = {}
@@ -1916,7 +1916,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.reject_reason_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1957,7 +1957,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.requested_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1983,7 +1983,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.requested_session.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.reserved_16 = {}
@@ -2011,7 +2011,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.reserved_16.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.reserved_4 = {}
@@ -2039,7 +2039,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.reserved_4.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.security_symbol = {}
@@ -2064,7 +2064,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.security_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.sequence_number = {}
@@ -2092,7 +2092,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.sequenced_message_type = {}
@@ -2143,7 +2143,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.sequenced_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_packet_type = {}
@@ -2180,7 +2180,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.session = {}
@@ -2221,7 +2221,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.side = {}
@@ -2256,7 +2256,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Imbalance Direction: Indicates the market side of the imbalance in case of Opening or the
 -- direction of the auction in case of Auction
 
@@ -2290,7 +2290,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.side_imbalance_direction.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Complex Strategy ID in case of a leg execution. Not supported on ISE or MRX Options
 -- at this time. Always set to '0'.
 
@@ -2319,7 +2319,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.strategy_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.timestamp = {}
@@ -2378,7 +2378,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Internal system tracking number
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.tracking_number = {}
@@ -2406,7 +2406,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.tracking_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.tradable = {}
@@ -2439,7 +2439,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.tradable.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: The Trade Condition as defined in the OPRA specification.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.trade_condition = {}
@@ -2467,7 +2467,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.trade_condition.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.trade_type = {}
@@ -2499,7 +2499,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.trade_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within the
 -- Exchange System.
 
@@ -2525,7 +2525,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.underlying_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2547,7 +2547,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.unsequenced_message.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.unsequenced_message_type = {}
@@ -2575,7 +2575,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.unsequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.username = {}
@@ -2600,7 +2600,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.username.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Long: The total quantity of the new order being added to the book
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.volume_long = {}
@@ -2628,7 +2628,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.volume_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Short: The total quantity of the new order being added to the book
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.volume_short = {}
@@ -2661,7 +2661,7 @@ end
 -- Dissect Nasdaq GemxOptions DepthOfMarket Itch 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Order Imbalance Message: This message is used to announce opening and re-opening auctions
 -- only.
 
@@ -2740,7 +2740,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.net_order_imbalance_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: This Options Trade Message is designed to provide execution details for normal
 -- match events involving non-displayable order types.
 
@@ -2839,7 +2839,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Delete Message: The message is sent when a single quote is being cancelled.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.quote_delete_message = {}
@@ -2897,7 +2897,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.quote_delete_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Replace Long Form Message: This message is sent whenever a quote on the book is replaced.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.quote_replace_long_form_message = {}
@@ -2979,7 +2979,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.quote_replace_long_form_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Replace Short Form Message: This message is sent whenever a quote on the book is replaced.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.quote_replace_short_form_message = {}
@@ -3061,7 +3061,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.quote_replace_short_form_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Message: This message is sent whenever an order or a side of a quote is being
 -- updated for price and (or) contracts.
 
@@ -3128,7 +3128,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.single_side_update_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Delete Message: The message is sent when an order or a side of a quote is being
 -- cancelled. All remaining contracts are no longer accessible so the side should be removed from
 -- the book.
@@ -3184,7 +3184,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.single_side_delete_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Long Form Message: This message is sent whenever an order or one side of a
 -- quote on the book is replaced.
 
@@ -3251,7 +3251,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.single_side_replace_long_form_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Short Form Message: This message is sent whenever an order or one side of a
 -- quote on the book is replaced.
 
@@ -3318,7 +3318,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.single_side_replace_short_form_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of a partial cancellation.
 
@@ -3377,7 +3377,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.order_cancel_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Executed With Price Message: This message is sent whenever an incoming Side order is
 -- executed against the book in whole or in part at a price different from the initial display
 -- price.
@@ -3465,7 +3465,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.single_side_executed_with_price_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Executed Message: This message is sent whenever a Side order is executed in whole or
 -- in part.
 
@@ -3544,7 +3544,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.single_side_executed_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Long Form Message: An Add Quote Message indicates that a new quote has been accepted
 -- and was added to the displayable book.
 
@@ -3619,7 +3619,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.add_quote_long_form_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Short Form Message: An Add Quote Message indicates that a new quote has been accepted
 -- and was added to the displayable book.
 
@@ -3694,7 +3694,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.add_quote_short_form_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Form Message: An Add Order Message indicates that a new order has been accepted
 -- and was added to the displayable book.
 
@@ -3773,7 +3773,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.add_order_long_form_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Form Message: An Add Order Message indicates that a new order has been accepted
 -- and was added to the displayable book.
 
@@ -3852,7 +3852,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.add_order_short_form_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: The options system uses this administrative message to indicate the
 -- current trading status of an index or equity option within the options market.
 
@@ -3907,7 +3907,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.trading_action_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivative Directory Message: Derivative Directory Message for active options symbols.
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.derivative_directory_message = {}
@@ -4005,7 +4005,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.derivative_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -4056,7 +4056,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.system_event_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Payload: Branch
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.udp_payload = {}
@@ -4094,7 +4094,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.udp_payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.message_header = {}
@@ -4140,7 +4140,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.message = {}
@@ -4210,7 +4210,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.end_of_session = {}
@@ -4229,7 +4229,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.heartbeat = {}
@@ -4248,7 +4248,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.messages = {}
@@ -4280,7 +4280,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.messages.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.packet_header = {}
@@ -4333,7 +4333,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.packet = {}
@@ -4359,7 +4359,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.packet.dissect = function(buffer, pac
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -4379,7 +4379,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.end_of_session_packet.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4399,7 +4399,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_heartbeat_packet.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Message: The End of replay Sequence message reflects the sequence number
 -- at the time replay of existing messages is complete.
 
@@ -4442,7 +4442,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.end_of_replay_sequence_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -4482,7 +4482,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.sequenced_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -4576,7 +4576,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.sequenced_data_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -4619,7 +4619,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.login_rejected_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -4673,7 +4673,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.login_accepted_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -4729,7 +4729,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.debug_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_payload = {}
@@ -4754,7 +4754,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_packet_header = {}
@@ -4800,7 +4800,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_soup_bin_tcp_packet = {}
@@ -4881,7 +4881,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_packet = {}
@@ -4935,7 +4935,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.server_packet.dissect = function(buff
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -4955,7 +4955,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.logout_request_packet.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4975,7 +4975,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.client_heartbeat_packet.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -5037,7 +5037,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.unsequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -5092,7 +5092,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.login_request_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.client_payload = {}
@@ -5116,7 +5116,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.client_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.client_packet_header = {}
@@ -5162,7 +5162,7 @@ nasdaq_gemxoptions_depthofmarket_itch_v2_1.client_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.client_soup_bin_tcp_packet = {}
@@ -5243,7 +5243,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_gemxoptions_depthofmarket_itch_v2_1.client_packet = {}

@@ -298,7 +298,7 @@ end
 -- Biva BivaEquities TotalView Glimpse 1.12 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -339,7 +339,7 @@ biva_bivaequities_totalview_glimpse_v1_12.accepted_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 biva_bivaequities_totalview_glimpse_v1_12.accepted_session = {}
@@ -364,7 +364,7 @@ biva_bivaequities_totalview_glimpse_v1_12.accepted_session.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid: The current best buy price
 
 biva_bivaequities_totalview_glimpse_v1_12.best_bid = {}
@@ -392,7 +392,7 @@ biva_bivaequities_totalview_glimpse_v1_12.best_bid.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer: The current best sell price
 
 biva_bivaequities_totalview_glimpse_v1_12.best_offer = {}
@@ -420,7 +420,7 @@ biva_bivaequities_totalview_glimpse_v1_12.best_offer.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 biva_bivaequities_totalview_glimpse_v1_12.client_packet_type = {}
@@ -456,7 +456,7 @@ biva_bivaequities_totalview_glimpse_v1_12.client_packet_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Cross type code
 
 biva_bivaequities_totalview_glimpse_v1_12.cross_type = {}
@@ -489,7 +489,7 @@ biva_bivaequities_totalview_glimpse_v1_12.cross_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency
 
 biva_bivaequities_totalview_glimpse_v1_12.currency = {}
@@ -514,7 +514,7 @@ biva_bivaequities_totalview_glimpse_v1_12.currency.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 biva_bivaequities_totalview_glimpse_v1_12.debug_text = {}
@@ -535,7 +535,7 @@ biva_bivaequities_totalview_glimpse_v1_12.debug_text.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Or Maturity Date: Yyyymmdd, 0 represents no delisting date
 
 biva_bivaequities_totalview_glimpse_v1_12.delisting_or_maturity_date = {}
@@ -566,7 +566,7 @@ biva_bivaequities_totalview_glimpse_v1_12.delisting_or_maturity_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Time: Hhmmss, ignore if delisting date is 0
 
 biva_bivaequities_totalview_glimpse_v1_12.delisting_time = {}
@@ -598,7 +598,7 @@ biva_bivaequities_totalview_glimpse_v1_12.delisting_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 biva_bivaequities_totalview_glimpse_v1_12.event_code = {}
@@ -639,7 +639,7 @@ biva_bivaequities_totalview_glimpse_v1_12.event_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Id for symbol grouping Board level only
 
 biva_bivaequities_totalview_glimpse_v1_12.group = {}
@@ -674,7 +674,7 @@ biva_bivaequities_totalview_glimpse_v1_12.group.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: The instrument name
 
 biva_bivaequities_totalview_glimpse_v1_12.instrument = {}
@@ -699,7 +699,7 @@ biva_bivaequities_totalview_glimpse_v1_12.instrument.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: Isin code
 
 biva_bivaequities_totalview_glimpse_v1_12.isin = {}
@@ -724,7 +724,7 @@ biva_bivaequities_totalview_glimpse_v1_12.isin.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Exchange: Identifies the security listing exchange
 
 biva_bivaequities_totalview_glimpse_v1_12.listing_exchange = {}
@@ -749,7 +749,7 @@ biva_bivaequities_totalview_glimpse_v1_12.listing_exchange.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Type: Regular or Sub-Rm securities
 
 biva_bivaequities_totalview_glimpse_v1_12.listing_type = {}
@@ -782,7 +782,7 @@ biva_bivaequities_totalview_glimpse_v1_12.listing_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity
 
 biva_bivaequities_totalview_glimpse_v1_12.minimum_quantity = {}
@@ -810,7 +810,7 @@ biva_bivaequities_totalview_glimpse_v1_12.minimum_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds since last Time Stamp seconds message
 
 biva_bivaequities_totalview_glimpse_v1_12.nanoseconds = {}
@@ -838,7 +838,7 @@ biva_bivaequities_totalview_glimpse_v1_12.nanoseconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Unique reference number assigned to the new order, zero indicates a reference price
 -- update
 
@@ -867,7 +867,7 @@ biva_bivaequities_totalview_glimpse_v1_12.order_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Verb: Buy or Sell, blank if reference price update
 
 biva_bivaequities_totalview_glimpse_v1_12.order_verb = {}
@@ -910,7 +910,7 @@ biva_bivaequities_totalview_glimpse_v1_12.order_verb.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook: Used to identify if the event applies to a single orderbook within the Group
 
 biva_bivaequities_totalview_glimpse_v1_12.orderbook = {}
@@ -938,7 +938,7 @@ biva_bivaequities_totalview_glimpse_v1_12.orderbook.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 biva_bivaequities_totalview_glimpse_v1_12.packet_length = {}
@@ -966,7 +966,7 @@ biva_bivaequities_totalview_glimpse_v1_12.packet_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Code: Company participant code
 
 biva_bivaequities_totalview_glimpse_v1_12.participant_code = {}
@@ -991,7 +991,7 @@ biva_bivaequities_totalview_glimpse_v1_12.participant_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Unique identifier for the market participant
 
 biva_bivaequities_totalview_glimpse_v1_12.participant_id = {}
@@ -1019,7 +1019,7 @@ biva_bivaequities_totalview_glimpse_v1_12.participant_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 biva_bivaequities_totalview_glimpse_v1_12.password = {}
@@ -1044,7 +1044,7 @@ biva_bivaequities_totalview_glimpse_v1_12.password.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the new order, 0x7FFFFFFF for a market order
 
 biva_bivaequities_totalview_glimpse_v1_12.price = {}
@@ -1072,7 +1072,7 @@ biva_bivaequities_totalview_glimpse_v1_12.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals
 
 biva_bivaequities_totalview_glimpse_v1_12.price_decimals = {}
@@ -1100,7 +1100,7 @@ biva_bivaequities_totalview_glimpse_v1_12.price_decimals.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of price for this tick size
 
 biva_bivaequities_totalview_glimpse_v1_12.price_start = {}
@@ -1128,7 +1128,7 @@ biva_bivaequities_totalview_glimpse_v1_12.price_start.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size
 
 biva_bivaequities_totalview_glimpse_v1_12.price_tick_size = {}
@@ -1156,7 +1156,7 @@ biva_bivaequities_totalview_glimpse_v1_12.price_tick_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price tick size table cross reference
 
 biva_bivaequities_totalview_glimpse_v1_12.price_tick_size_table_id = {}
@@ -1184,7 +1184,7 @@ biva_bivaequities_totalview_glimpse_v1_12.price_tick_size_table_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Reference price type
 
 biva_bivaequities_totalview_glimpse_v1_12.price_type = {}
@@ -1219,7 +1219,7 @@ biva_bivaequities_totalview_glimpse_v1_12.price_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total quantity of the order being added to the book
 
 biva_bivaequities_totalview_glimpse_v1_12.quantity = {}
@@ -1247,7 +1247,7 @@ biva_bivaequities_totalview_glimpse_v1_12.quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Decimals
 
 biva_bivaequities_totalview_glimpse_v1_12.quantity_decimals = {}
@@ -1275,7 +1275,7 @@ biva_bivaequities_totalview_glimpse_v1_12.quantity_decimals.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Start: Start of quantity for this tick size
 
 biva_bivaequities_totalview_glimpse_v1_12.quantity_start = {}
@@ -1303,7 +1303,7 @@ biva_bivaequities_totalview_glimpse_v1_12.quantity_start.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size
 
 biva_bivaequities_totalview_glimpse_v1_12.quantity_tick_size = {}
@@ -1331,7 +1331,7 @@ biva_bivaequities_totalview_glimpse_v1_12.quantity_tick_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Table Id: Quantity tick size table cross reference
 
 biva_bivaequities_totalview_glimpse_v1_12.quantity_tick_size_table_id = {}
@@ -1359,7 +1359,7 @@ biva_bivaequities_totalview_glimpse_v1_12.quantity_tick_size_table_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Basis: Quotation basis indicator, blank if not set
 
 biva_bivaequities_totalview_glimpse_v1_12.quotation_basis = {}
@@ -1394,7 +1394,7 @@ biva_bivaequities_totalview_glimpse_v1_12.quotation_basis.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The reference price, 0x7FFFFFFF when unavailable
 
 biva_bivaequities_totalview_glimpse_v1_12.reference_price = {}
@@ -1422,7 +1422,7 @@ biva_bivaequities_totalview_glimpse_v1_12.reference_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Reason
 
 biva_bivaequities_totalview_glimpse_v1_12.reference_price_reason = {}
@@ -1454,7 +1454,7 @@ biva_bivaequities_totalview_glimpse_v1_12.reference_price_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 biva_bivaequities_totalview_glimpse_v1_12.reject_reason_code = {}
@@ -1487,7 +1487,7 @@ biva_bivaequities_totalview_glimpse_v1_12.reject_reason_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1528,7 +1528,7 @@ biva_bivaequities_totalview_glimpse_v1_12.requested_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1554,7 +1554,7 @@ biva_bivaequities_totalview_glimpse_v1_12.requested_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Code: Security code
 
 biva_bivaequities_totalview_glimpse_v1_12.sec_code = {}
@@ -1579,7 +1579,7 @@ biva_bivaequities_totalview_glimpse_v1_12.sec_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight of the first day of the system cycle
 
 biva_bivaequities_totalview_glimpse_v1_12.second = {}
@@ -1617,7 +1617,7 @@ biva_bivaequities_totalview_glimpse_v1_12.second.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The Itch Total View sequence number when the Glimpse snapshot was taken
 
 biva_bivaequities_totalview_glimpse_v1_12.sequence_number = {}
@@ -1645,7 +1645,7 @@ biva_bivaequities_totalview_glimpse_v1_12.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 biva_bivaequities_totalview_glimpse_v1_12.sequenced_message_type = {}
@@ -1687,7 +1687,7 @@ biva_bivaequities_totalview_glimpse_v1_12.sequenced_message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 biva_bivaequities_totalview_glimpse_v1_12.server_packet_type = {}
@@ -1724,7 +1724,7 @@ biva_bivaequities_totalview_glimpse_v1_12.server_packet_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Price: The current opening price for this orderbook
 
 biva_bivaequities_totalview_glimpse_v1_12.theoretical_opening_price = {}
@@ -1752,7 +1752,7 @@ biva_bivaequities_totalview_glimpse_v1_12.theoretical_opening_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Quantity: Total quantity eligible to be matched at the current Theoretical
 -- Opening Price
 
@@ -1781,7 +1781,7 @@ biva_bivaequities_totalview_glimpse_v1_12.theoretical_opening_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Id: Indicates the Tick Size Table id
 
 biva_bivaequities_totalview_glimpse_v1_12.tick_size_table_id = {}
@@ -1809,7 +1809,7 @@ biva_bivaequities_totalview_glimpse_v1_12.tick_size_table_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Reason
 
 biva_bivaequities_totalview_glimpse_v1_12.trading_action_reason = {}
@@ -1852,7 +1852,7 @@ biva_bivaequities_totalview_glimpse_v1_12.trading_action_reason.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state for orderbook
 
 biva_bivaequities_totalview_glimpse_v1_12.trading_state = {}
@@ -1885,7 +1885,7 @@ biva_bivaequities_totalview_glimpse_v1_12.trading_state.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover Ratio: High, Medium or Low, blank if Opel-W
 
 biva_bivaequities_totalview_glimpse_v1_12.turnover_ratio = {}
@@ -1928,7 +1928,7 @@ biva_bivaequities_totalview_glimpse_v1_12.turnover_ratio.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1950,7 +1950,7 @@ biva_bivaequities_totalview_glimpse_v1_12.unsequenced_message.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 biva_bivaequities_totalview_glimpse_v1_12.unsequenced_message_type = {}
@@ -1978,7 +1978,7 @@ biva_bivaequities_totalview_glimpse_v1_12.unsequenced_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 biva_bivaequities_totalview_glimpse_v1_12.username = {}
@@ -2003,7 +2003,7 @@ biva_bivaequities_totalview_glimpse_v1_12.username.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 biva_bivaequities_totalview_glimpse_v1_12.timestamp = {}
@@ -2077,7 +2077,7 @@ end
 -- Dissect Biva BivaEquities TotalView Glimpse 1.12
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2097,7 +2097,7 @@ biva_bivaequities_totalview_glimpse_v1_12.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2117,7 +2117,7 @@ biva_bivaequities_totalview_glimpse_v1_12.server_heartbeat.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Glimpse Snapshot Message
 
 biva_bivaequities_totalview_glimpse_v1_12.glimpse_snapshot_message = {}
@@ -2159,7 +2159,7 @@ biva_bivaequities_totalview_glimpse_v1_12.glimpse_snapshot_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price Quantity Message
 
 biva_bivaequities_totalview_glimpse_v1_12.indicative_price_quantity_message = {}
@@ -2225,7 +2225,7 @@ biva_bivaequities_totalview_glimpse_v1_12.indicative_price_quantity_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message
 
 biva_bivaequities_totalview_glimpse_v1_12.add_order_message = {}
@@ -2291,7 +2291,7 @@ biva_bivaequities_totalview_glimpse_v1_12.add_order_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Reference Price Message
 
 biva_bivaequities_totalview_glimpse_v1_12.orderbook_reference_price_message = {}
@@ -2349,7 +2349,7 @@ biva_bivaequities_totalview_glimpse_v1_12.orderbook_reference_price_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Trading Action Message: Trading action message
 
 biva_bivaequities_totalview_glimpse_v1_12.orderbook_trading_action_message = {}
@@ -2403,7 +2403,7 @@ biva_bivaequities_totalview_glimpse_v1_12.orderbook_trading_action_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Directory Message: Participant directory
 
 biva_bivaequities_totalview_glimpse_v1_12.participant_directory_message = {}
@@ -2453,7 +2453,7 @@ biva_bivaequities_totalview_glimpse_v1_12.participant_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Orderbook directory
 
 biva_bivaequities_totalview_glimpse_v1_12.orderbook_directory_message = {}
@@ -2563,7 +2563,7 @@ biva_bivaequities_totalview_glimpse_v1_12.orderbook_directory_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Message: Orderbook quantity tick table
 
 biva_bivaequities_totalview_glimpse_v1_12.quantity_tick_size_message = {}
@@ -2617,7 +2617,7 @@ biva_bivaequities_totalview_glimpse_v1_12.quantity_tick_size_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: Orderbook price tick table
 
 biva_bivaequities_totalview_glimpse_v1_12.price_tick_size_message = {}
@@ -2671,7 +2671,7 @@ biva_bivaequities_totalview_glimpse_v1_12.price_tick_size_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message
 
 biva_bivaequities_totalview_glimpse_v1_12.system_event_message = {}
@@ -2725,7 +2725,7 @@ biva_bivaequities_totalview_glimpse_v1_12.system_event_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp Seconds Message: Itch timestamp, number of seconds since midnight of the system start
 
 biva_bivaequities_totalview_glimpse_v1_12.time_stamp_seconds_message = {}
@@ -2774,7 +2774,7 @@ biva_bivaequities_totalview_glimpse_v1_12.time_stamp_seconds_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2805,7 +2805,7 @@ biva_bivaequities_totalview_glimpse_v1_12.sequenced_message.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2899,7 +2899,7 @@ biva_bivaequities_totalview_glimpse_v1_12.sequenced_data_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2942,7 +2942,7 @@ biva_bivaequities_totalview_glimpse_v1_12.login_rejected_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2996,7 +2996,7 @@ biva_bivaequities_totalview_glimpse_v1_12.login_accepted_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3052,7 +3052,7 @@ biva_bivaequities_totalview_glimpse_v1_12.debug_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 biva_bivaequities_totalview_glimpse_v1_12.server_payload = {}
@@ -3077,7 +3077,7 @@ biva_bivaequities_totalview_glimpse_v1_12.server_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 biva_bivaequities_totalview_glimpse_v1_12.server_packet_header = {}
@@ -3123,7 +3123,7 @@ biva_bivaequities_totalview_glimpse_v1_12.server_packet_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 biva_bivaequities_totalview_glimpse_v1_12.server_soup_bin_tcp_packet = {}
@@ -3204,7 +3204,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 biva_bivaequities_totalview_glimpse_v1_12.server_packet = {}
@@ -3260,7 +3260,7 @@ biva_bivaequities_totalview_glimpse_v1_12.server_packet.dissect = function(buffe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3280,7 +3280,7 @@ biva_bivaequities_totalview_glimpse_v1_12.logout_request.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3300,7 +3300,7 @@ biva_bivaequities_totalview_glimpse_v1_12.client_heartbeat.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3362,7 +3362,7 @@ biva_bivaequities_totalview_glimpse_v1_12.unsequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3417,7 +3417,7 @@ biva_bivaequities_totalview_glimpse_v1_12.login_request_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 biva_bivaequities_totalview_glimpse_v1_12.client_payload = {}
@@ -3441,7 +3441,7 @@ biva_bivaequities_totalview_glimpse_v1_12.client_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 biva_bivaequities_totalview_glimpse_v1_12.client_packet_header = {}
@@ -3487,7 +3487,7 @@ biva_bivaequities_totalview_glimpse_v1_12.client_packet_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 biva_bivaequities_totalview_glimpse_v1_12.client_soup_bin_tcp_packet = {}
@@ -3568,7 +3568,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 biva_bivaequities_totalview_glimpse_v1_12.client_packet = {}

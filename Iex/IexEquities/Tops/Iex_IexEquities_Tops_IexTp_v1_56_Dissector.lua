@@ -165,7 +165,7 @@ end
 -- Iex IexEquities Tops IexTp 1.56 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Best quoted ask price
 
 iex_iexequities_tops_iextp_v1_56.ask_price = {}
@@ -199,7 +199,7 @@ iex_iexequities_tops_iextp_v1_56.ask_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Aggregate quoted best ask size
 
 iex_iexequities_tops_iextp_v1_56.ask_size = {}
@@ -227,7 +227,7 @@ iex_iexequities_tops_iextp_v1_56.ask_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Best quoted bid price
 
 iex_iexequities_tops_iextp_v1_56.bid_price = {}
@@ -261,7 +261,7 @@ iex_iexequities_tops_iextp_v1_56.bid_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Aggregate quoted best bid size
 
 iex_iexequities_tops_iextp_v1_56.bid_size = {}
@@ -289,7 +289,7 @@ iex_iexequities_tops_iextp_v1_56.bid_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Identifies the stream of bytes sequenced messages
 
 iex_iexequities_tops_iextp_v1_56.channel_id = {}
@@ -317,7 +317,7 @@ iex_iexequities_tops_iextp_v1_56.channel_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Message Sequence Number: Sequence of the first message in the segment
 
 iex_iexequities_tops_iextp_v1_56.first_message_sequence_number = {}
@@ -345,7 +345,7 @@ iex_iexequities_tops_iextp_v1_56.first_message_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in the payload
 
 iex_iexequities_tops_iextp_v1_56.message_count = {}
@@ -373,7 +373,7 @@ iex_iexequities_tops_iextp_v1_56.message_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message
 
 iex_iexequities_tops_iextp_v1_56.message_length = {}
@@ -401,7 +401,7 @@ iex_iexequities_tops_iextp_v1_56.message_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Protocol Id: Unique identifier of the higher layer protocol
 
 iex_iexequities_tops_iextp_v1_56.message_protocol_id = {}
@@ -433,7 +433,7 @@ iex_iexequities_tops_iextp_v1_56.message_protocol_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 iex_iexequities_tops_iextp_v1_56.message_type = {}
@@ -467,7 +467,7 @@ iex_iexequities_tops_iextp_v1_56.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload Length: Byte length of the payload
 
 iex_iexequities_tops_iextp_v1_56.payload_length = {}
@@ -495,7 +495,7 @@ iex_iexequities_tops_iextp_v1_56.payload_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Trade price
 
 iex_iexequities_tops_iextp_v1_56.price = {}
@@ -529,7 +529,7 @@ iex_iexequities_tops_iextp_v1_56.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved byte
 
 iex_iexequities_tops_iextp_v1_56.reserved = {}
@@ -557,7 +557,7 @@ iex_iexequities_tops_iextp_v1_56.reserved.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved bytes
 
 iex_iexequities_tops_iextp_v1_56.reserved_4 = {}
@@ -585,7 +585,7 @@ iex_iexequities_tops_iextp_v1_56.reserved_4.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time of segment
 
 iex_iexequities_tops_iextp_v1_56.send_time = {}
@@ -613,7 +613,7 @@ iex_iexequities_tops_iextp_v1_56.send_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Identifies the session
 
 iex_iexequities_tops_iextp_v1_56.session_id = {}
@@ -641,7 +641,7 @@ iex_iexequities_tops_iextp_v1_56.session_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Trade volume
 
 iex_iexequities_tops_iextp_v1_56.size = {}
@@ -669,7 +669,7 @@ iex_iexequities_tops_iextp_v1_56.size.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Offset: Byte offset of the data stream
 
 iex_iexequities_tops_iextp_v1_56.stream_offset = {}
@@ -697,7 +697,7 @@ iex_iexequities_tops_iextp_v1_56.stream_offset.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security identifier
 
 iex_iexequities_tops_iextp_v1_56.symbol = {}
@@ -722,7 +722,7 @@ iex_iexequities_tops_iextp_v1_56.symbol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time stamp of the system event
 
 iex_iexequities_tops_iextp_v1_56.timestamp = {}
@@ -750,7 +750,7 @@ iex_iexequities_tops_iextp_v1_56.timestamp.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: IEX Generated Identifier. Trade ID is also
 
 iex_iexequities_tops_iextp_v1_56.trade_id = {}
@@ -778,7 +778,7 @@ iex_iexequities_tops_iextp_v1_56.trade_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of transport specification
 
 iex_iexequities_tops_iextp_v1_56.version = {}
@@ -815,7 +815,7 @@ end
 -- Dissect Iex IexEquities Tops IexTp 1.56
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Flags
 
 iex_iexequities_tops_iextp_v1_56.sale_condition_flags = {}
@@ -884,7 +884,7 @@ iex_iexequities_tops_iextp_v1_56.sale_condition_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: Trade Break Messages are sent when an execution on IEX is broken on that
 -- same trading day
 
@@ -955,7 +955,7 @@ iex_iexequities_tops_iextp_v1_56.trade_break_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: Trade Report Messages are sent when an order on the IEX Order Book is
 -- executed in whole or in part
 
@@ -1026,7 +1026,7 @@ iex_iexequities_tops_iextp_v1_56.trade_report_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Flags
 
 iex_iexequities_tops_iextp_v1_56.quote_update_flags = {}
@@ -1081,7 +1081,7 @@ iex_iexequities_tops_iextp_v1_56.quote_update_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Message: Tops broadcasts a real-time Quote Update Message each time IEX's best bid
 -- or offer quotation is updated during the trading day
 
@@ -1148,7 +1148,7 @@ iex_iexequities_tops_iextp_v1_56.quote_update_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Branch
 
 iex_iexequities_tops_iextp_v1_56.message_data = {}
@@ -1170,7 +1170,7 @@ iex_iexequities_tops_iextp_v1_56.message_data.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: IexTp message header
 
 iex_iexequities_tops_iextp_v1_56.message_header = {}
@@ -1216,7 +1216,7 @@ iex_iexequities_tops_iextp_v1_56.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: IexTp message
 
 iex_iexequities_tops_iextp_v1_56.message = {}
@@ -1286,7 +1286,7 @@ iex_iexequities_tops_iextp_v1_56.message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: IexTp heartbeat packet
 
 iex_iexequities_tops_iextp_v1_56.heartbeat = {}
@@ -1305,7 +1305,7 @@ iex_iexequities_tops_iextp_v1_56.heartbeat.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 iex_iexequities_tops_iextp_v1_56.messages = {}
@@ -1336,7 +1336,7 @@ iex_iexequities_tops_iextp_v1_56.messages.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iextp Header: IexTp packet header
 
 iex_iexequities_tops_iextp_v1_56.iextp_header = {}
@@ -1421,7 +1421,7 @@ iex_iexequities_tops_iextp_v1_56.iextp_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: IexTp Udp Packet
 
 iex_iexequities_tops_iextp_v1_56.packet = {}

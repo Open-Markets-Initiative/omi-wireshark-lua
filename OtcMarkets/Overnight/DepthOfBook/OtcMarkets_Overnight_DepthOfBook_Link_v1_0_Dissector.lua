@@ -187,7 +187,7 @@ local tree = {
 -- OtcMarkets Overnight DepthOfBook Link 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Class: Asset class.
 
 otcmarkets_overnight_depthofbook_link_v1_0.asset_class = {}
@@ -220,7 +220,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.asset_class.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Inside Closing Price: The calculated closing price without Day / extended Day orders,
 -- bounded by the inside. The long value represents the price scaled by 1,000,000 (6 decimal
 -- places).
@@ -256,7 +256,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.current_inside_closing_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Inside Imbalance Quantity: Number of marketable OC and IO shares that would be left
 -- unmatched at the Current Inside Closing Price.
 
@@ -285,7 +285,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.current_inside_imbalance_quantity.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Inside Imbalance Side: Buy or sell side of the Current Inside Imbalance Quantity.
 
 otcmarkets_overnight_depthofbook_link_v1_0.current_inside_imbalance_side = {}
@@ -320,7 +320,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.current_inside_imbalance_side.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Inside Paired Shares: Number of OC and IO shares that would be matched at the Current
 -- Inside Closing Price.
 
@@ -349,7 +349,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.current_inside_paired_shares.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated: Deprecated.
 
 otcmarkets_overnight_depthofbook_link_v1_0.deprecated = {}
@@ -377,7 +377,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.deprecated.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares executed.
 
 otcmarkets_overnight_depthofbook_link_v1_0.executed_quantity = {}
@@ -405,7 +405,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.executed_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: System generated day-unique execution identifier of this execution.
 
 otcmarkets_overnight_depthofbook_link_v1_0.execution_id = {}
@@ -433,7 +433,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.execution_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Firm's MPID.
 
 otcmarkets_overnight_depthofbook_link_v1_0.firm_id = {}
@@ -461,7 +461,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.firm_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Closing Price: The calculated closing price. The long value represents the price scaled by
 -- 1,000,000 (6 decimal places).
 
@@ -496,7 +496,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.full_closing_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Milli: Milliseconds from UTC epoch.
 
 otcmarkets_overnight_depthofbook_link_v1_0.last_update_milli = {}
@@ -524,7 +524,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.last_update_milli.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in packet
 
 otcmarkets_overnight_depthofbook_link_v1_0.message_count = {}
@@ -552,7 +552,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Size of message in bytes
 
 otcmarkets_overnight_depthofbook_link_v1_0.message_size = {}
@@ -580,7 +580,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.message_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 otcmarkets_overnight_depthofbook_link_v1_0.message_type = {}
@@ -623,7 +623,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Shares Unmatched: Indicates if any MOC shares are left unmatched.
 
 otcmarkets_overnight_depthofbook_link_v1_0.moc_shares_unmatched = {}
@@ -657,7 +657,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.moc_shares_unmatched.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: Sequence Number that you should use when recovery starts. If set to 0,
 -- sequence number will not reset. Only set when Recovery Type is 'S'.
 
@@ -686,7 +686,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.next_sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ocio Only Closing Price: The calculated closing price without Day / extended Day orders. The long
 -- value represents the price scaled by 1,000,000 (6 decimal places).
 
@@ -721,7 +721,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.ocio_only_closing_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Flags: TBD.
 
 otcmarkets_overnight_depthofbook_link_v1_0.order_flags = {}
@@ -749,7 +749,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.order_flags.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order. The Order ID consists of 14
 -- alphanumeric characters; use the first 12 characters and convert them from base-36 to a 64-bit
 -- integer.
@@ -779,7 +779,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Milli: Milliseconds since local time midnight (EST/EDT)
 
 otcmarkets_overnight_depthofbook_link_v1_0.packet_milli = {}
@@ -838,7 +838,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.packet_milli.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: Size of packet in bytes
 
 otcmarkets_overnight_depthofbook_link_v1_0.packet_size = {}
@@ -866,7 +866,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.packet_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The limit order price. The long value represents the price scaled by 1,000,000 (6 decimal
 -- places).
 
@@ -901,7 +901,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares being added to the book.
 
 otcmarkets_overnight_depthofbook_link_v1_0.quantity = {}
@@ -929,7 +929,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Start Time: Expected time recovery spin will start.
 
 otcmarkets_overnight_depthofbook_link_v1_0.recovery_start_time = {}
@@ -957,7 +957,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.recovery_start_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Type: Recovery event type.
 
 otcmarkets_overnight_depthofbook_link_v1_0.recovery_type = {}
@@ -990,7 +990,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.recovery_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares remaining after the execution. Will be zero if fully filled.
 
 otcmarkets_overnight_depthofbook_link_v1_0.remaining_quantity = {}
@@ -1018,7 +1018,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.remaining_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reporting Status: Reporting status of the security.
 
 otcmarkets_overnight_depthofbook_link_v1_0.reporting_status = {}
@@ -1059,7 +1059,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.reporting_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Binary Long 8: Reserved.
 
 otcmarkets_overnight_depthofbook_link_v1_0.reserved_binary_long_8 = {}
@@ -1087,7 +1087,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.reserved_binary_long_8.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Action: Security action.
 
 otcmarkets_overnight_depthofbook_link_v1_0.security_action = {}
@@ -1122,7 +1122,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.security_action.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Unique security ID issued by OTC Markets.
 
 otcmarkets_overnight_depthofbook_link_v1_0.security_id = {}
@@ -1150,7 +1150,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.security_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: Security trading status.
 
 otcmarkets_overnight_depthofbook_link_v1_0.security_status = {}
@@ -1189,7 +1189,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.security_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Channel specific Sequence number of packet
 
 otcmarkets_overnight_depthofbook_link_v1_0.seq_num = {}
@@ -1217,7 +1217,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.seq_num.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Time: "Time" in the PDF, renamed to disambiguate from the 4-byte midnight "Time" field
 -- used in other messages. Milliseconds since UTC epoch.
 
@@ -1246,7 +1246,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.session_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: "B" = Buy Order, "S" = Sell Order.
 
 otcmarkets_overnight_depthofbook_link_v1_0.side_indicator = {}
@@ -1279,7 +1279,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.side_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin End Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_overnight_depthofbook_link_v1_0.spin_end_time_milli = {}
@@ -1307,7 +1307,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.spin_end_time_milli.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Last Seq Num: Ignore, not used.
 
 otcmarkets_overnight_depthofbook_link_v1_0.spin_last_seq_num = {}
@@ -1335,7 +1335,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.spin_last_seq_num.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Msg Ct: Total messages in spin.
 
 otcmarkets_overnight_depthofbook_link_v1_0.spin_msg_ct = {}
@@ -1363,7 +1363,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.spin_msg_ct.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Start Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_overnight_depthofbook_link_v1_0.spin_start_time_milli = {}
@@ -1391,7 +1391,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.spin_start_time_milli.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Type: Spin type.
 
 otcmarkets_overnight_depthofbook_link_v1_0.spin_type = {}
@@ -1423,7 +1423,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.spin_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Ticker symbol.
 
 otcmarkets_overnight_depthofbook_link_v1_0.symbol = {}
@@ -1451,7 +1451,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tier: The market tier assigned by OTC Markets Group.
 
 otcmarkets_overnight_depthofbook_link_v1_0.tier = {}
@@ -1491,7 +1491,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.tier.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Milliseconds from midnight.
 
 otcmarkets_overnight_depthofbook_link_v1_0.time = {}
@@ -1550,7 +1550,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session: Trading session indicator.
 
 otcmarkets_overnight_depthofbook_link_v1_0.trading_session = {}
@@ -1584,7 +1584,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.trading_session.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsolicited: "Y" = Unsolicited, "N" = Not Unsolicited.
 
 otcmarkets_overnight_depthofbook_link_v1_0.unsolicited = {}
@@ -1622,7 +1622,7 @@ end
 -- Dissect OtcMarkets Overnight DepthOfBook Link 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Recovery Event Message: In case of a catastrophic issue at the exchange, the system sends
 -- a System Recovery Event. The first event (type 'S') instructs clients to prepare and reset
 -- caches; clients must clean all cached state. A second event (type 'B') indicates recovery begins,
@@ -1679,7 +1679,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.system_recovery_event_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: This message appears on all channels. This message is not available in the
 -- Overnight TradingSession.
 
@@ -1754,7 +1754,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.imbalance_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: This message appears on the DOB channel. A Trade message will be published when
 -- non-displayed quantity of a previously published reserve order executes or when an order executes
 -- that is less than Min Quote Size and does not currently have an active Order Add message.
@@ -1822,7 +1822,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution With Price Message: This message appears on the DOB channel. An Order Executed
 -- with Price message will be published when all or some of the displayed quantity of a previously
 -- published order executes at a price different than the published price.
@@ -1886,7 +1886,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.order_execution_with_price_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message: This message appears on the DOB channel. An Order Executed message will
 -- be published when all or some of the displayed quantity of a previously published order executes
 -- at the published price.
@@ -1946,7 +1946,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.order_execution_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: This message appears on the DOB channel. Indicates an existing order has
 -- been deleted from the book.
 
@@ -1993,7 +1993,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.order_delete_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Update Message: This message appears on the DOB channel. Indicates an existing order has
 -- been modified.
 
@@ -2052,7 +2052,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.order_update_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: This message appears on the DOB channel. Indicates a new order added to the
 -- book.
 
@@ -2127,7 +2127,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.order_add_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Flags: This flag notes security level attributes and is only included in the Security
 -- Message.
 
@@ -2204,7 +2204,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.security_flags.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Message: The Security Message appears on all channels and provides basic security
 -- attribute information for all OTC equity securities.
 
@@ -2279,7 +2279,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.security_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Message: This message appears on all channels and is sent out at the start of
 -- each Overnight OTC IDQS trading session: Order Acceptance at 7:00 PM, Market Open at 8:00 PM,
 -- Market Close at 7:45 AM. The message can also be sent mid-day if a technical outage caused a
@@ -2328,7 +2328,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.trading_session_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Spin Message: This message appears on all channels and indicates the end of a spin message
 -- cycle. It will be followed by a Spin Response Message, with status 'E'.
 
@@ -2383,7 +2383,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.end_of_spin_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Spin Message: After a Spin Response Message, with status 'S', this message appears on
 -- all channels and indicates the beginning of a spin message cycle.
 
@@ -2434,7 +2434,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.start_of_spin_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 otcmarkets_overnight_depthofbook_link_v1_0.payload = {}
@@ -2465,7 +2465,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Otc Udp Message Header
 
 otcmarkets_overnight_depthofbook_link_v1_0.message_header = {}
@@ -2511,7 +2511,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 otcmarkets_overnight_depthofbook_link_v1_0.message = {}
@@ -2581,7 +2581,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Packet: Otc Markets heartbeat, a packet header with no messages behind it
 
 otcmarkets_overnight_depthofbook_link_v1_0.heartbeat_packet = {}
@@ -2600,7 +2600,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.heartbeat_packet.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: Branch
 
 otcmarkets_overnight_depthofbook_link_v1_0.message_block = {}
@@ -2628,7 +2628,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.message_block.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flag: Packet Flags
 
 otcmarkets_overnight_depthofbook_link_v1_0.packet_flag = {}
@@ -2697,7 +2697,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.packet_flag.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 otcmarkets_overnight_depthofbook_link_v1_0.packet_header = {}
@@ -2758,7 +2758,7 @@ otcmarkets_overnight_depthofbook_link_v1_0.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Otc Udp Packet
 
 otcmarkets_overnight_depthofbook_link_v1_0.packet = {}

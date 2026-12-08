@@ -346,7 +346,7 @@ end
 -- Nasdaq NsmEquities Rash AsciiRash 1.1.2016 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -387,7 +387,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.accepted_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.accepted_session = {}
@@ -412,7 +412,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.accepted_session.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Reason: The reason the trade was broken. See Broken Trade Reasons.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason = {}
@@ -447,7 +447,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: The reason the order was reduced or canceled. See Cancel Order Reasons.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason = {}
@@ -487,7 +487,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity Rule 80 A Indicator: Capacity code.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator = {}
@@ -515,7 +515,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type = {}
@@ -551,7 +551,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Cross type.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type = {}
@@ -587,7 +587,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Terminal Id Sender Sub Id: Client initiated; pass-thru. Must be left-justified.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.cust_terminal_id_sender_sub_id = {}
@@ -612,7 +612,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.cust_terminal_id_sender_sub_id.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Type: Indicates if the order is a retail designated order (optional field).
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type = {}
@@ -645,7 +645,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.debug_text = {}
@@ -666,7 +666,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.debug_text.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discretion Peg Difference: Amount; 6.4 (implied decimal). If peg type is set to N, specify 0.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference = {}
@@ -713,7 +713,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discretion Peg Difference Sign: + or -. If peg type is set to N, specify +.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign = {}
@@ -746,7 +746,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discretion Peg Type: Discretion peg type.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type = {}
@@ -782,7 +782,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discretion Price: Discretion Price for Discretionary Order. If set to 0, this order does not have
 -- discretion.
 
@@ -830,7 +830,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display: Display instruction; see the Display values.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.display = {}
@@ -872,7 +872,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.display.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code = {}
@@ -905,7 +905,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Client Id: MPID.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.firm_client_id = {}
@@ -930,7 +930,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.firm_client_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inter Market Sweep Eligibility: Inter-market sweep eligibility.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility = {}
@@ -963,7 +963,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity: See Liquidity Flags.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity = {}
@@ -1031,7 +1031,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Assigned to each match executed. Each match consists of one buy and one sell; the
 -- matching buy and sell executions share the same match number.
 
@@ -1072,7 +1072,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.match_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor: Shares to display. If zero this field will default to the order quantity. Use the
 -- display field to specify a hidden order.
 
@@ -1113,7 +1113,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.max_floor.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum fill amount allowed.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.min_qty = {}
@@ -1153,7 +1153,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.min_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The day-unique Order Reference Number assigned by the system to this
 -- order.
 
@@ -1194,7 +1194,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.order_reference_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Token: The order Token field as entered.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.order_token = {}
@@ -1219,7 +1219,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.order_token.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Token Client Order Id: Token must be day unique for each RASH port account.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.order_token_client_order_id = {}
@@ -1244,7 +1244,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.order_token_client_order_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length = {}
@@ -1272,7 +1272,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.password = {}
@@ -1297,7 +1297,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.password.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Difference: Amount; 6.4 (implied decimal). If peg type is set to N, specify 0.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference = {}
@@ -1344,7 +1344,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Difference Sign: + or -. If peg type is set to N, specify +.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign = {}
@@ -1377,7 +1377,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Type: Peg type.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type = {}
@@ -1414,7 +1414,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price, 6 whole and 4 implied decimal digits.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.price = {}
@@ -1461,7 +1461,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Random Reserve: Shares to do random reserve with.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.random_reserve = {}
@@ -1501,7 +1501,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.random_reserve.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The reference price associated with the execution.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price = {}
@@ -1548,7 +1548,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Type: Reference price type.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type = {}
@@ -1580,7 +1580,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: See Rejected Order Reasons.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason = {}
@@ -1659,7 +1659,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code = {}
@@ -1692,7 +1692,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1733,7 +1733,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.requested_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1759,7 +1759,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.requested_session.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Route Dest Exec Broker: Target ID: a routing strategy or a directed order destination code.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.route_dest_exec_broker = {}
@@ -1831,7 +1831,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.route_dest_exec_broker.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Code identifying the RASH outbound message type
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type = {}
@@ -1871,7 +1871,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type = {}
@@ -1908,7 +1908,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Specify zero to cancel the order; otherwise the new intended order size.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.shares = {}
@@ -1948,7 +1948,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.shares.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Order Qty: Total number of shares entered. Must be greater than zero.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.shares_order_qty = {}
@@ -1988,7 +1988,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.shares_order_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B/S/T/E: Buy, Sell, Short, Short Exempt. For sell short and sell short exempt, the
 -- subscriber affirms the ability to borrow securities in good deliverable form for delivery within
 -- three business days.
@@ -2025,7 +2025,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.side.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Symbol: Stock symbol.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.stock_symbol = {}
@@ -2050,7 +2050,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.stock_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: The number of seconds that this order should live before being automatically
 -- canceled; special values (0 = Immediate or Cancel, 99998 = Market Day, 99999 = system day and the
 -- others the document lists) are listed in section 2.1.1.
@@ -2092,7 +2092,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.time_in_force.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight Eastern, 8 ascii digits right justified and zero filled
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.timestamp = {}
@@ -2170,7 +2170,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Reason: Trade correction reason.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason = {}
@@ -2202,7 +2202,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type = {}
@@ -2236,7 +2236,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.username = {}
@@ -2266,7 +2266,7 @@ end
 -- Dissect Nasdaq NsmEquities Rash AsciiRash 1.1.2016
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2286,7 +2286,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.end_of_session.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2306,7 +2306,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: A Trade Correction Message informs you that there has been a change to
 -- an execution.
 
@@ -2369,7 +2369,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed With Reference Price Message: Informs you that all or part of an order has been
 -- executed, with the reference price associated with the execution.
 
@@ -2436,7 +2436,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.executed_with_reference_price_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: A Broken Trade Message informs you that an execution has been broken. The
 -- trade is no longer good and will not clear.
 
@@ -2487,7 +2487,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Order Message: An Executed Order Message informs you that all or part of an order has
 -- been executed.
 
@@ -2546,7 +2546,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.executed_order_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Message: A Rejected Order Message may be sent in response to an Enter Order
 -- Message if the order cannot be accepted at this time. The Token of a rejected order cannot be
 -- re-used.
@@ -2594,7 +2594,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.rejected_order_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Order Message: A Canceled Order Message informs you that an order has been reduced or
 -- canceled. Canceled shares reflect the number of shares that are out.
 
@@ -2645,7 +2645,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.canceled_order_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Order Message With Cross Functionality: Similar to the regular Accepted Order Message,
 -- with the additional information provided upon order entry using the Enter Order Message with
 -- Cross Functionality.
@@ -2781,7 +2781,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.accepted_order_message_with_cross_fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Order Message: An Accepted Order Message acknowledges the receipt of a valid Enter Order
 -- Message. The data fields from the Enter Order Message are echoed back; the accepted values may
 -- differ from the entered values for some fields.
@@ -2909,7 +2909,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.accepted_order_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages signal events that affect the entire system.
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.system_event_message = {}
@@ -2951,7 +2951,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.system_event_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2980,7 +2980,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Header: Time Stamp and type carried ahead of every RASH outbound sequenced
 -- message
 
@@ -3027,7 +3027,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -3124,7 +3124,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -3167,7 +3167,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.login_rejected_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -3221,7 +3221,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.login_accepted_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3277,7 +3277,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.debug_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_payload = {}
@@ -3302,7 +3302,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_header = {}
@@ -3348,7 +3348,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_soup_bin_tcp_packet = {}
@@ -3429,7 +3429,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Rash Packet sent by the server
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet = {}
@@ -3483,7 +3483,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet.dissect = function(buf
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3503,7 +3503,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.logout_request.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3523,7 +3523,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: Requests that an order be canceled. A Shares field of zero cancels the
 -- entire balance of the order; otherwise Shares is the new intended order size.
 
@@ -3570,7 +3570,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_order_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message With Cross Functionality: Enters orders in much the same way as the Enter
 -- Order Message, with a few additional fields. Notably, the Cross Type Flag allows you to specify
 -- that an order begins participation in a cross.
@@ -3706,7 +3706,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.enter_order_message_with_cross_funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message: The Enter Order Message lets you enter a new order. Each new order must have
 -- a Token that is unique to the day and that logical RASH Port account. If you send a valid order,
 -- you should receive an Accepted Order Message.
@@ -3834,7 +3834,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.enter_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -3857,7 +3857,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3913,7 +3913,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3968,7 +3968,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.login_request_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_payload = {}
@@ -3992,7 +3992,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_header = {}
@@ -4038,7 +4038,7 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_soup_bin_tcp_packet = {}
@@ -4119,7 +4119,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Rash Packet sent by the client
 
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet = {}

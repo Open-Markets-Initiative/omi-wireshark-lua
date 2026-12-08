@@ -414,7 +414,7 @@ end
 -- Nasdaq IseOptions Otto Ouch 2.1.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -455,7 +455,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.accepted_sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.accepted_session = {}
@@ -480,7 +480,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.accepted_session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Qty: Quantity being allocated to the specified clearing configuration
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.alloc_qty = {}
@@ -508,7 +508,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.alloc_qty.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alo Inst
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.alo_inst = {}
@@ -541,7 +541,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.alo_inst.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Alloc Pct: Order Allocation percentage 0 <= n <= 40. 0 for Simple and Complex
 -- Solicitation.
 
@@ -570,7 +570,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.auction_alloc_pct.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Event: U-Auction Update
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.auction_event = {}
@@ -604,7 +604,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.auction_event.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Identifies the Auction being responded. 0 if this order is not an auction response.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.auction_id = {}
@@ -632,7 +632,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.auction_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: See Auction Type Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.auction_type = {}
@@ -671,7 +671,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.auction_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Response Price: Best response price; 0 if not disclosed. Note, BestResponsePrice of 0 is
 -- valid for Exposure auctions if BestResponseSize is not 0
 
@@ -706,7 +706,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.best_response_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Response Size: Aggregated quantity at Best response price; 0 if not disclosed
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.best_response_size = {}
@@ -734,7 +734,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.best_response_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: See Cancel Reason
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.cancel_reason = {}
@@ -777,7 +777,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.cancel_reason.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: See Order Capacity Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.capacity = {}
@@ -833,7 +833,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.capacity.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: See Client Order Id
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.cl_ord_id = {}
@@ -858,7 +858,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.cl_ord_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Request Id: Client's identifier of the request. It is echoed back with either Mass Cancel
 -- Response or Reject
 
@@ -894,7 +894,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.cl_request_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account: Sub-account/MM Identifier at the registered exchange- all four characters will
 -- be provided to OCC
 
@@ -920,7 +920,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.clearing_account.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.client_packet_type = {}
@@ -956,7 +956,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.client_packet_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only: open position in the series
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.closing_only = {}
@@ -989,7 +989,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.closing_only.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Type
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.closing_type = {}
@@ -1023,7 +1023,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.closing_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.cmta = {}
@@ -1051,7 +1051,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.cmta.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Capacity: See Order Capacity Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_capacity = {}
@@ -1107,7 +1107,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_capacity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cl Ord Id: See Client Order Id
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_cl_ord_id = {}
@@ -1132,7 +1132,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_cl_ord_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Clearing Account: Sub-account/MM Identifier at the registered exchange - all four
 -- characters will be provided to OCC
 
@@ -1158,7 +1158,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_clearing_account.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cmta: CMTA
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_cmta = {}
@@ -1186,7 +1186,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_cmta.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cust Acct: Account on the customer system (pass-through)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_cust_acct = {}
@@ -1211,7 +1211,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_cust_acct.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Occ Account: OCC # to use for clearing (give up)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_occ_account = {}
@@ -1239,7 +1239,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_occ_account.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Id: Day-unique Order identifier assigned by exchange
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_order_id = {}
@@ -1267,7 +1267,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_order_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Type
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_order_type = {}
@@ -1300,7 +1300,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_order_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Position Effect Mask: See Position Effect Mask Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_position_effect_mask = {}
@@ -1328,7 +1328,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_position_effect_mask.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Price: Limit price. Should be set to 0 if Order Type = M.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_price = {}
@@ -1362,7 +1362,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Quantity: Number of contracts
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_quantity = {}
@@ -1390,7 +1390,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Stock Capacity
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_stock_capacity = {}
@@ -1431,7 +1431,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_stock_capacity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Stock Leg Mpid: Give-up for the stock leg
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contra_stock_leg_mpid = {}
@@ -1456,7 +1456,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_stock_leg_mpid.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Stock Leg Short Sale: If this is a multi-leg order for a stock combo where stock leg is on
 -- the Sell side StockLegShortSale may be set to H or E. In all other cases value N should be used.
 
@@ -1491,7 +1491,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contra_stock_leg_short_sale.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Underlying Deliverable size
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.contract_size = {}
@@ -1519,7 +1519,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.contract_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: CrossId of the trade being modified
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.cross_id = {}
@@ -1547,7 +1547,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.cross_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: See Auction Type Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.cross_type = {}
@@ -1581,7 +1581,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.cross_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Acct: Account on the customer system (pass-through)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.cust_acct = {}
@@ -1606,7 +1606,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.cust_acct.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.debug_text = {}
@@ -1627,7 +1627,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.debug_text.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosure Mask: See Disclosure Mask Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.disclosure_mask = {}
@@ -1655,7 +1655,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.disclosure_mask.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display High Qty: If DisplayMethod = Random
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.display_high_qty = {}
@@ -1683,7 +1683,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.display_high_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Low Qty: If DisplayMethod = Random
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.display_low_qty = {}
@@ -1711,7 +1711,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.display_low_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Method
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.display_method = {}
@@ -1745,7 +1745,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.display_method.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Initial Display Quantity
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.display_qty = {}
@@ -1773,7 +1773,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.display_qty.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display When
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.display_when = {}
@@ -1807,7 +1807,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.display_when.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Time: Agreed upon time for the stopped price. UTC time in milliseconds.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.effective_time = {}
@@ -1835,7 +1835,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.effective_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.event_code = {}
@@ -1874,7 +1874,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.event_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Source
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.event_source = {}
@@ -1911,7 +1911,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.event_source.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Flag
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.exec_flag = {}
@@ -1944,7 +1944,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.exec_flag.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expir Day: Expiration Day (1-31)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.expir_day = {}
@@ -1972,7 +1972,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.expir_day.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expir Mon: Expiration Month (1-12)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.expir_mon = {}
@@ -2000,7 +2000,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.expir_mon.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expir Year: Expiration Year (less 2000)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.expir_year = {}
@@ -2028,7 +2028,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.expir_year.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Firm ID (e.g. ABCD, 123A)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.firm_id = {}
@@ -2063,7 +2063,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.firm_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument ID, as specified by Option Directory notifications
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.instrument_id = {}
@@ -2091,7 +2091,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.instrument_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.instrument_type = {}
@@ -2126,7 +2126,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.instrument_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iso
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.iso = {}
@@ -2159,7 +2159,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.iso.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kill Action
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.kill_action = {}
@@ -2193,7 +2193,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.kill_action.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Id: 0-based LegId within complex instrument identified by the InstrumentId field. Only
 -- meaningful for OrdExecType C or D.
 
@@ -2222,7 +2222,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.leg_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument Id: Leg Instrument ID. Only populated for OrdExecType=C. Zero otherwise.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.leg_instrument_id = {}
@@ -2250,7 +2250,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.leg_instrument_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: 1 <= n <= 9,999
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.leg_ratio = {}
@@ -2278,7 +2278,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.leg_ratio.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.leg_side = {}
@@ -2311,7 +2311,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.leg_side.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Type
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.leg_type = {}
@@ -2344,7 +2344,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.leg_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Ind: See Liquidity (Maker/Taker) Field Codes
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.liquidity_ind = {}
@@ -2432,7 +2432,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.liquidity_ind.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: MatchId of the trade to be modified
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.match_id = {}
@@ -2460,7 +2460,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.match_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: 0 or Quantity
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.min_qty = {}
@@ -2488,7 +2488,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.min_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.mpv = {}
@@ -2522,7 +2522,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.mpv.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Canceled: Number of order canceled
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.num_canceled = {}
@@ -2550,7 +2550,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.num_canceled.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Legs: Number or legs (2-10)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.num_legs = {}
@@ -2578,7 +2578,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.num_legs.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Pending: Number of order where cancelation is pending due to paused instrument state
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.num_pending = {}
@@ -2606,7 +2606,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.num_pending.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Splits: Number of parties this trade is being split into (1 <= n <= 10)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.num_splits = {}
@@ -2634,7 +2634,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.num_splits.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occ Account: OCC # to use for clearing (give up)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.occ_account = {}
@@ -2662,7 +2662,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.occ_account.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Closed = "C" Carry Forward = Blank Space
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.open_close = {}
@@ -2700,7 +2700,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.open_close.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.option_type = {}
@@ -2733,7 +2733,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.option_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Exec Type: Instrument ID, as specified by Instrument Directory notifications.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.ord_exec_type = {}
@@ -2768,7 +2768,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.ord_exec_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: See Order Capacity Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.order_capacity = {}
@@ -2824,7 +2824,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.order_capacity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-unique Order identifier assigned by exchange
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.order_id = {}
@@ -2852,7 +2852,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.order_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.order_type = {}
@@ -2886,7 +2886,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.order_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: Client Order Identifier of the order to be replaced. If no open order with such
 -- identifier is found, request is rejected.
 
@@ -2912,7 +2912,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.orig_cl_ord_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Order Id: Exchange ID of the replaced order
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.orig_order_id = {}
@@ -2940,7 +2940,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.orig_order_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.packet_length = {}
@@ -2968,7 +2968,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.packet_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.password = {}
@@ -2993,7 +2993,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.password.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Msg Type: Type of the message placed in pending state
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.pending_msg_type = {}
@@ -3021,7 +3021,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.pending_msg_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Reason
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.pending_reason = {}
@@ -3053,7 +3053,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.pending_reason.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Effect Mask: See Position Effect Mask Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.position_effect_mask = {}
@@ -3081,7 +3081,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.position_effect_mask.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Preferred Party: IFI of the preferred Market Maker. Blank if none.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.preferred_party = {}
@@ -3116,7 +3116,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.preferred_party.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price. Should be set to 0 if Order Type = M.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.price = {}
@@ -3150,7 +3150,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Protection
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.price_protection = {}
@@ -3183,7 +3183,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.price_protection.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Capacity: See Order Capacity Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_capacity = {}
@@ -3239,7 +3239,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_capacity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Cl Ord Id: See Client Order Id
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_cl_ord_id = {}
@@ -3264,7 +3264,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_cl_ord_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Clearing Account: Sub-account/MM Identifier at the registered exchange - all four
 -- characters will be provided to OCC
 
@@ -3290,7 +3290,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_clearing_account.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Cmta: CMTA
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_cmta = {}
@@ -3318,7 +3318,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_cmta.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Cust Acct: Account on the customer system (pass-through)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_cust_acct = {}
@@ -3343,7 +3343,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_cust_acct.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Occ Account: OCC # to use for clearing (give up)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_occ_account = {}
@@ -3371,7 +3371,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_occ_account.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Order Id: Day-unique Order identifier assigned by exchange
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_order_id = {}
@@ -3399,7 +3399,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Position Effect Mask: See Position Effect Mask Field
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_position_effect_mask = {}
@@ -3427,7 +3427,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_position_effect_mask.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Price: Limit price. Primary Side of a Cross order cannot be Market.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_price = {}
@@ -3461,7 +3461,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Quantity: Number of contracts
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_quantity = {}
@@ -3489,7 +3489,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Stock Capacity
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_stock_capacity = {}
@@ -3530,7 +3530,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_stock_capacity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Stock Leg Mpid: Give-up for the stock leg
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.primary_stock_leg_mpid = {}
@@ -3555,7 +3555,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_stock_leg_mpid.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Stock Leg Short Sale: If this is a multi-leg order for a stock combo where stock leg is
 -- to sell StockLegShortSale may be set to H or E. In all other cases value N should be used.
 
@@ -3590,7 +3590,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.primary_stock_leg_short_sale.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Product (Underlying) ID, as specified by Option Directory notifications. Must be
 -- populated if Scope=P and UnderlyingSymbol not populated.
 
@@ -3619,7 +3619,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.product_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Name: Product (Underlying) name; must be provided if ProductID = 0
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.product_name = {}
@@ -3644,7 +3644,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.product_name.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of contracts
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.quantity = {}
@@ -3672,7 +3672,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.quantity.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Number of contracts
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.quantity_short = {}
@@ -3700,7 +3700,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.quantity_short.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Match Id: For TransType=C indicates MatchId of the original trade. 0(zero) for TransType=A,B
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.ref_match_id = {}
@@ -3728,7 +3728,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.ref_match_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Reason for the reject
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.reject_code = {}
@@ -3816,7 +3816,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.reject_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Msg Type: Type of the message being rejected
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.reject_msg_type = {}
@@ -3844,7 +3844,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.reject_msg_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.reject_reason_code = {}
@@ -3877,7 +3877,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.reject_reason_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -3918,7 +3918,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.requested_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -3944,7 +3944,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.requested_session.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This instruction is reserved and will only be accepted when blank space is provided
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.reserved_1 = {}
@@ -3972,7 +3972,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.reserved_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope: Scope of the deletion request: InstrumentType (requires ProductID). InstrumentID must be
 -- set to 0. InstrumentID (requires InstrumentID). ProductID must be set to 0. ProductId and
 -- InstrumentId must be set to zero(0).
@@ -4008,7 +4008,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.scope.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: This instruction is reserved and will only be accepted when blank space is
 -- provided
 
@@ -4037,7 +4037,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.second_reserved_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Industry assigned security symbol for the option contract
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.security_symbol = {}
@@ -4062,7 +4062,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.security_symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.sequenced_message_type = {}
@@ -4112,7 +4112,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.sequenced_message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.server_packet_type = {}
@@ -4149,7 +4149,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.server_packet_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.side = {}
@@ -4184,7 +4184,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.side.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Capacity: "(space) = Not Applicable
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.stock_capacity = {}
@@ -4225,7 +4225,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.stock_capacity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Leg Mpid: Give-up for the stock leg
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.stock_leg_mpid = {}
@@ -4250,7 +4250,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.stock_leg_mpid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Leg Short Sale: If this is a multi-leg order for a stock combo where stock leg is on the
 -- Sell side StockLegShortSale may be set to H or E. In all other cases value N should be used.
 
@@ -4285,7 +4285,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.stock_leg_short_sale.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Venue: See Stock Execution Venues
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.stock_venue = {}
@@ -4321,7 +4321,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.stock_venue.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.strike_price = {}
@@ -4355,7 +4355,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.strike_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription: A list of notification types to be included in the current session. This field can
 -- contain 0 or more types and should be padded with spaces on the right: S=Simple Instrument
 -- Directory, s=Complex Instrument Directory, H=Instrument Trading Action, A=Auction Notification,
@@ -4383,7 +4383,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.subscription.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Partition: For future use
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.system_partition = {}
@@ -4411,7 +4411,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.system_partition.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Firm Id: Firm ID being targeted by the Kill Switch Request
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.target_firm_id = {}
@@ -4436,7 +4436,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.target_firm_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tif: See Time in Force Field (TIF)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.tif = {}
@@ -4470,7 +4470,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.tif.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.timestamp = {}
@@ -4529,7 +4529,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.timestamp.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.tradable = {}
@@ -4562,7 +4562,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.tradable.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: to be Trading unless notified as Halted by this message.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.trading_state = {}
@@ -4595,7 +4595,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.trading_state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trans Type
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.trans_type = {}
@@ -4629,7 +4629,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.trans_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique underlying stock symbol for the option symbol. Must be
 -- populated if Scope = P and ProductID not populated.
 
@@ -4655,7 +4655,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.underlying_symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.unsequenced_message_type = {}
@@ -4696,7 +4696,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.unsequenced_message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.username = {}
@@ -4726,7 +4726,7 @@ end
 -- Dissect Nasdaq IseOptions Otto Ouch 2.1.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -4746,7 +4746,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.end_of_session_packet.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4766,7 +4766,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.server_heartbeat_packet.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Response Message: A Pending Response is sent when a request cannot be immediately, fully
 -- processed or validated, and indicates that the final status of the request is not yet known.
 
@@ -4829,7 +4829,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.pending_response_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Reject is sent in response to a Request that is deemed invalid. Reject message
 -- contains error code explaining the reason for rejection
 
@@ -4884,7 +4884,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.reject_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Response Message: Subscription Response is sent after a valid Subscription Request
 -- has been processed.
 
@@ -4935,7 +4935,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.subscription_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Trade Response Message: Modify Trade Response is sent when a valid Modify Trade Request is
 -- accepted.
 
@@ -5002,7 +5002,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.modify_trade_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Complex Instrument Response Message: Add Complex Instrument Response is sent out when new or
 -- existing complex strategy requested via Add Complex Instrument Request is successfully created.
 
@@ -5057,7 +5057,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.add_complex_instrument_response_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response Message: Mass Cancel Response is sent out upon completion of processing of a
 -- valid Mass Cancel Request.
 
@@ -5116,7 +5116,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.mass_cancel_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Kill Switch Notification Message: The Member Kill Switch Notification informs of:
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.member_kill_switch_notification_message = {}
@@ -5174,7 +5174,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.member_kill_switch_notification_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Order Accepted Message: This message acknowledges the receipt and acceptance of a valid New
 -- Cross Order.
 
@@ -5361,7 +5361,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.cross_order_accepted_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Details Message: A Trade Details message contains additional details, specifically clearing
 -- information. This message is sent out with a nominal delay after Order Executed message.
 
@@ -5512,7 +5512,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.trade_details_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed Message informs you that all or part of an order has been
 -- executed. This message is used for simple as well as complex instruments.
 
@@ -5615,7 +5615,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.order_executed_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Message: An Order Canceled Message informs you that an order has been fully
 -- canceled. This could be acknowledging a Cancel Order Message, or it could be the result of the
 -- order being canceled automatically by the system.
@@ -5675,7 +5675,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.order_canceled_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: This message acknowledges the receipt and acceptance of a valid Replace
 -- Order Message. Like Order Accepted Message, Order Replaced Message always comes before any Order
 -- Executed Messages or Order Canceled Messages for the replacement.
@@ -5791,7 +5791,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.order_replaced_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Short Form Message: This message is used to acknowledge a valid order submitted
 -- via New Order (Short Form).
 
@@ -5898,7 +5898,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.order_accepted_short_form_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Long Form Message: This message is used to acknowledge a valid order submitted via
 -- New Order (Long Form).
 
@@ -6073,7 +6073,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.order_accepted_long_form_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: Auction Notification message announces that a new Auction has
 -- started in the market for Nasdaq ISE, MRX or GEMX.
 
@@ -6180,7 +6180,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.auction_notification_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Action Message: This message notifies of changes to the trading status of an
 -- instrument.
 
@@ -6235,7 +6235,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.instrument_trading_action_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Directory Legs: Leg Definitions (2-10)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.complex_directory_legs = {}
@@ -6299,7 +6299,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.complex_directory_legs.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Directory Message: This message is sent whenever new complex strategy is
 -- created on the system. - InstrumentId of a complex strategy is unique for the trading day across
 -- both simple and complex instruments.
@@ -6377,7 +6377,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.complex_instrument_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Instrument Directory Message: At the start of each trading day and during intra-day market
 -- state changes, the system disseminates directory messages for all symbols trading on the system.
 
@@ -6480,7 +6480,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.simple_instrument_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event message informs of a market or a session-level event.
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.system_event_message = {}
@@ -6526,7 +6526,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.system_event_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -6565,7 +6565,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.sequenced_message.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -6659,7 +6659,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.sequenced_data_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -6702,7 +6702,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.login_rejected_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -6756,7 +6756,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.login_accepted_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -6812,7 +6812,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.debug_packet.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.server_payload = {}
@@ -6837,7 +6837,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.server_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.server_packet_header = {}
@@ -6883,7 +6883,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.server_packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.server_soup_bin_tcp_packet = {}
@@ -6964,7 +6964,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.server_packet = {}
@@ -7018,7 +7018,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.server_packet.dissect = function(buffer, pack
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -7038,7 +7038,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.logout_request_packet.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -7058,7 +7058,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.client_heartbeat_packet.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Request Message: OTTO protocol specifies a number of notification message types that
 -- can be sent to the client optionally.
 
@@ -7109,7 +7109,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.subscription_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Kill Switch Request Message: The Member Kill Switch Request is used to block ability to
 -- enter new orders, alter existing orders, delete orders, and create complex instruments on MRX.
 
@@ -7164,7 +7164,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.member_kill_switch_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Splits: Trade Splits [1..10]
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.trade_splits = {}
@@ -7244,7 +7244,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.trade_splits.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Trade Message: The Modify Trade request is used to change clearing information on an
 -- existing trade as well as split a trade into multiple components with different clearing
 -- assignments.
@@ -7342,7 +7342,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.modify_trade_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Legs: Leg Definitions (2-10)
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.complex_instrument_legs = {}
@@ -7402,7 +7402,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.complex_instrument_legs.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Complex Instrument Message: This is a variable length message where length is controlled by
 -- the number of legs in the instrument.
 
@@ -7479,7 +7479,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.add_complex_instrument_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Cross Order Message: Cross Order message allows specifying two opposite sides to trade
 -- against each other. The primary side of the order is exposed in an auction if CrossType is set to
 -- A (Auction).
@@ -7659,7 +7659,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.new_cross_order_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Message: This message is used to mass-delete multiple open orders based on the
 -- specified Scope. - If message contains invalid fields request is rejected.
 
@@ -7726,7 +7726,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.mass_cancel_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: The order to be deleted is identified by the ClOrdId field. If the order
 -- cannot be deleted, or cannot be found, the request is rejected.
 
@@ -7773,7 +7773,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.cancel_order_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: Replace Order message is used to modify an existing order for both simple
 -- and complex instruments.
 
@@ -7840,7 +7840,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.replace_order_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Short Form Message: Short format of the New Order request is a compact message (less
 -- than 50 bytes) with limited flexibility:
 
@@ -7943,7 +7943,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.new_order_short_form_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Long Form Message: Long form of the New Order request provides full flexibility of
 -- configuring order attributes:
 
@@ -8118,7 +8118,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.new_order_long_form_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -8148,7 +8148,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.unsequenced_message.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -8204,7 +8204,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.unsequenced_data_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -8259,7 +8259,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.login_request_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.client_payload = {}
@@ -8283,7 +8283,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.client_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.client_packet_header = {}
@@ -8329,7 +8329,7 @@ nasdaq_iseoptions_otto_ouch_v2_1_6.client_packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.client_soup_bin_tcp_packet = {}
@@ -8410,7 +8410,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_iseoptions_otto_ouch_v2_1_6.client_packet = {}

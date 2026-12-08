@@ -259,7 +259,7 @@ end
 -- Lseg Millennium Level2 Mitch 11.9 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Identity of firm that submitted the order.
 
 lseg_millennium_level2_mitch_v11_9.attribution = {}
@@ -284,7 +284,7 @@ lseg_millennium_level2_mitch_v11_9.attribution.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type
 
 lseg_millennium_level2_mitch_v11_9.auction_type = {}
@@ -322,7 +322,7 @@ lseg_millennium_level2_mitch_v11_9.auction_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type
 
 lseg_millennium_level2_mitch_v11_9.book_type = {}
@@ -356,7 +356,7 @@ lseg_millennium_level2_mitch_v11_9.book_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Limit Price: Best bid price. Will contain zero if there are no visible limit orders on the
 -- buy side
 
@@ -391,7 +391,7 @@ lseg_millennium_level2_mitch_v11_9.buy_limit_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Limit Size: Cumulative visible size at best bid price. Will contain zero if there are no
 -- visible limit orders on the buy side
 
@@ -420,7 +420,7 @@ lseg_millennium_level2_mitch_v11_9.buy_limit_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The type of the Cross/BTF Order.
 
 lseg_millennium_level2_mitch_v11_9.cross_type = {}
@@ -464,7 +464,7 @@ lseg_millennium_level2_mitch_v11_9.cross_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: ISO Currency Code
 
 lseg_millennium_level2_mitch_v11_9.currency = {}
@@ -489,7 +489,7 @@ lseg_millennium_level2_mitch_v11_9.currency.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity: Displayed quantity of the order after the execution.
 
 lseg_millennium_level2_mitch_v11_9.display_quantity = {}
@@ -517,7 +517,7 @@ lseg_millennium_level2_mitch_v11_9.display_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 lseg_millennium_level2_mitch_v11_9.event_code = {}
@@ -550,7 +550,7 @@ lseg_millennium_level2_mitch_v11_9.event_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Quantity executed.
 
 lseg_millennium_level2_mitch_v11_9.executed_quantity = {}
@@ -578,7 +578,7 @@ lseg_millennium_level2_mitch_v11_9.executed_quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument's symbol.
 
 lseg_millennium_level2_mitch_v11_9.instrument_id = {}
@@ -606,7 +606,7 @@ lseg_millennium_level2_mitch_v11_9.instrument_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: Instrument identification number
 
 lseg_millennium_level2_mitch_v11_9.isin = {}
@@ -631,7 +631,7 @@ lseg_millennium_level2_mitch_v11_9.isin.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_millennium_level2_mitch_v11_9.length = {}
@@ -659,7 +659,7 @@ lseg_millennium_level2_mitch_v11_9.length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_millennium_level2_mitch_v11_9.market_data_group = {}
@@ -687,7 +687,7 @@ lseg_millennium_level2_mitch_v11_9.market_data_group.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_millennium_level2_mitch_v11_9.message_count = {}
@@ -715,7 +715,7 @@ lseg_millennium_level2_mitch_v11_9.message_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_millennium_level2_mitch_v11_9.message_length = {}
@@ -743,7 +743,7 @@ lseg_millennium_level2_mitch_v11_9.message_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_millennium_level2_mitch_v11_9.message_type = {}
@@ -820,7 +820,7 @@ lseg_millennium_level2_mitch_v11_9.message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanosecond: Nanoseconds since last message, accurate to the nearest microsecond.
 
 lseg_millennium_level2_mitch_v11_9.nanosecond = {}
@@ -848,7 +848,7 @@ lseg_millennium_level2_mitch_v11_9.nanosecond.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. Will only be stamped if the session change was not
 -- in the original schedule e.g. AESP auction call or unscheduled session.
 
@@ -877,7 +877,7 @@ lseg_millennium_level2_mitch_v11_9.new_end_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Price: New limit price of the order.
 
 lseg_millennium_level2_mitch_v11_9.new_price = {}
@@ -911,7 +911,7 @@ lseg_millennium_level2_mitch_v11_9.new_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quantity: New displayed quantity of the order.
 
 lseg_millennium_level2_mitch_v11_9.new_quantity = {}
@@ -939,7 +939,7 @@ lseg_millennium_level2_mitch_v11_9.new_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Price Indicator
 
 lseg_millennium_level2_mitch_v11_9.open_close_price_indicator = {}
@@ -977,7 +977,7 @@ lseg_millennium_level2_mitch_v11_9.open_close_price_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 lseg_millennium_level2_mitch_v11_9.order_id = {}
@@ -1005,7 +1005,7 @@ lseg_millennium_level2_mitch_v11_9.order_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Quantity: Quantity that will be matched at the indicative price.
 
 lseg_millennium_level2_mitch_v11_9.paired_quantity = {}
@@ -1033,7 +1033,7 @@ lseg_millennium_level2_mitch_v11_9.paired_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Close Price: Previous Close Price of instrument
 
 lseg_millennium_level2_mitch_v11_9.previous_close_price = {}
@@ -1067,7 +1067,7 @@ lseg_millennium_level2_mitch_v11_9.previous_close_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order.
 
 lseg_millennium_level2_mitch_v11_9.price = {}
@@ -1101,7 +1101,7 @@ lseg_millennium_level2_mitch_v11_9.price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable
 
 lseg_millennium_level2_mitch_v11_9.printable = {}
@@ -1134,7 +1134,7 @@ lseg_millennium_level2_mitch_v11_9.printable.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Displayed quantity of the order.
 
 lseg_millennium_level2_mitch_v11_9.quantity = {}
@@ -1162,7 +1162,7 @@ lseg_millennium_level2_mitch_v11_9.quantity.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for the manual session change or the trading halt.
 
 lseg_millennium_level2_mitch_v11_9.reason = {}
@@ -1187,7 +1187,7 @@ lseg_millennium_level2_mitch_v11_9.reason.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved field
 
 lseg_millennium_level2_mitch_v11_9.reserved_1 = {}
@@ -1215,7 +1215,7 @@ lseg_millennium_level2_mitch_v11_9.reserved_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved field
 
 lseg_millennium_level2_mitch_v11_9.reserved_10 = {}
@@ -1243,7 +1243,7 @@ lseg_millennium_level2_mitch_v11_9.reserved_10.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved field
 
 lseg_millennium_level2_mitch_v11_9.reserved_4 = {}
@@ -1271,7 +1271,7 @@ lseg_millennium_level2_mitch_v11_9.reserved_4.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved A: Reserved field
 
 lseg_millennium_level2_mitch_v11_9.reserved_a = {}
@@ -1299,7 +1299,7 @@ lseg_millennium_level2_mitch_v11_9.reserved_a.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved B: Reserved field
 
 lseg_millennium_level2_mitch_v11_9.reserved_b = {}
@@ -1327,7 +1327,7 @@ lseg_millennium_level2_mitch_v11_9.reserved_b.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Byte: Reserved field
 
 lseg_millennium_level2_mitch_v11_9.reserved_byte = {}
@@ -1355,7 +1355,7 @@ lseg_millennium_level2_mitch_v11_9.reserved_byte.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since midnight. Midnight will be in terms of the local time for the
 -- server (i.e. not UTC).
 
@@ -1394,7 +1394,7 @@ lseg_millennium_level2_mitch_v11_9.seconds.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sedol: Instrument identification number
 
 lseg_millennium_level2_mitch_v11_9.sedol = {}
@@ -1419,7 +1419,7 @@ lseg_millennium_level2_mitch_v11_9.sedol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_millennium_level2_mitch_v11_9.segment = {}
@@ -1444,7 +1444,7 @@ lseg_millennium_level2_mitch_v11_9.segment.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Limit Price: Best offer price. Will contain zero if there are no visible limit orders on the
 -- sell side
 
@@ -1479,7 +1479,7 @@ lseg_millennium_level2_mitch_v11_9.sell_limit_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Limit Size: Cumulative visible size at best offer price. Will contain zero if there are no
 -- visible limit orders on the sell side
 
@@ -1508,7 +1508,7 @@ lseg_millennium_level2_mitch_v11_9.sell_limit_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_millennium_level2_mitch_v11_9.sequence_number = {}
@@ -1536,7 +1536,7 @@ lseg_millennium_level2_mitch_v11_9.sequence_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason
 
 lseg_millennium_level2_mitch_v11_9.session_change_reason = {}
@@ -1573,7 +1573,7 @@ lseg_millennium_level2_mitch_v11_9.session_change_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 lseg_millennium_level2_mitch_v11_9.side = {}
@@ -1606,7 +1606,7 @@ lseg_millennium_level2_mitch_v11_9.side.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Type
 
 lseg_millennium_level2_mitch_v11_9.statistic_type = {}
@@ -1639,7 +1639,7 @@ lseg_millennium_level2_mitch_v11_9.statistic_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Book
 
 lseg_millennium_level2_mitch_v11_9.sub_book = {}
@@ -1672,7 +1672,7 @@ lseg_millennium_level2_mitch_v11_9.sub_book.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status: This field will contain a space if the instrument is active.
 
 lseg_millennium_level2_mitch_v11_9.symbol_status = {}
@@ -1713,7 +1713,7 @@ lseg_millennium_level2_mitch_v11_9.symbol_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Match Id: Unique identifier of the trade.
 
 lseg_millennium_level2_mitch_v11_9.trade_match_id = {}
@@ -1741,7 +1741,7 @@ lseg_millennium_level2_mitch_v11_9.trade_match_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 lseg_millennium_level2_mitch_v11_9.trading_status = {}
@@ -1830,7 +1830,7 @@ lseg_millennium_level2_mitch_v11_9.trading_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Reserved for future use
 
 lseg_millennium_level2_mitch_v11_9.underlying = {}
@@ -1855,7 +1855,7 @@ lseg_millennium_level2_mitch_v11_9.underlying.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 lseg_millennium_level2_mitch_v11_9.timestamp = {}
@@ -1929,7 +1929,7 @@ end
 -- Dissect Lseg Millennium Level2 Mitch 11.9
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Message: Used to disseminate top of book changes when the instrument is in a
 -- scheduled level 1 only auction.
 
@@ -1992,7 +1992,7 @@ lseg_millennium_level2_mitch_v11_9.top_of_book_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Reserved: Reserved for future use
 
 lseg_millennium_level2_mitch_v11_9.statistics_reserved = {}
@@ -2035,7 +2035,7 @@ lseg_millennium_level2_mitch_v11_9.statistics_reserved.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: Used to disseminate official Opening and Closing prices
 
 lseg_millennium_level2_mitch_v11_9.statistics_message = {}
@@ -2113,7 +2113,7 @@ lseg_millennium_level2_mitch_v11_9.statistics_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Info Message: 9 Used to disseminate the indicative auction price and the tradable
 -- quantity and imbalance at this price.
 
@@ -2204,7 +2204,7 @@ lseg_millennium_level2_mitch_v11_9.auction_info_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Mod Flags: Indicates a trade cancellation or amendment
 
 lseg_millennium_level2_mitch_v11_9.pt_mod_flags = {}
@@ -2259,7 +2259,7 @@ lseg_millennium_level2_mitch_v11_9.pt_mod_flags.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message: Sent to report details of an auction
 
 lseg_millennium_level2_mitch_v11_9.auction_trade_message = {}
@@ -2341,7 +2341,7 @@ lseg_millennium_level2_mitch_v11_9.auction_trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent if a non-display order is fully or partially filled.
 
 lseg_millennium_level2_mitch_v11_9.trade_message = {}
@@ -2427,7 +2427,7 @@ lseg_millennium_level2_mitch_v11_9.trade_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Size Message: Sent if a displayed order is fully or partially filled at
 -- a price that is different from its displayed price.
 
@@ -2494,7 +2494,7 @@ lseg_millennium_level2_mitch_v11_9.order_executed_with_price_size_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Indicates that the displayed portion of an order is fully or partially
 -- filled at its displayed price.
 
@@ -2549,7 +2549,7 @@ lseg_millennium_level2_mitch_v11_9.order_executed_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Flags
 
 lseg_millennium_level2_mitch_v11_9.order_book_clear_flags = {}
@@ -2611,7 +2611,7 @@ lseg_millennium_level2_mitch_v11_9.order_book_clear_flags.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
 -- for the specified instrument.
 
@@ -2678,7 +2678,7 @@ lseg_millennium_level2_mitch_v11_9.order_book_clear_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Flags
 
 lseg_millennium_level2_mitch_v11_9.order_modified_flags = {}
@@ -2736,7 +2736,7 @@ lseg_millennium_level2_mitch_v11_9.order_modified_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Message: Indicates that the displayed quantity or price of a displayed order has
 -- been updated.
 
@@ -2795,7 +2795,7 @@ lseg_millennium_level2_mitch_v11_9.order_modified_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Flags
 
 lseg_millennium_level2_mitch_v11_9.order_deleted_flags = {}
@@ -2846,7 +2846,7 @@ lseg_millennium_level2_mitch_v11_9.order_deleted_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message: Sent to indicate that the remainder of a displayed order is cancelled.
 
 lseg_millennium_level2_mitch_v11_9.order_deleted_message = {}
@@ -2900,7 +2900,7 @@ lseg_millennium_level2_mitch_v11_9.order_deleted_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Attributed Order Flags
 
 lseg_millennium_level2_mitch_v11_9.add_attributed_order_flags = {}
@@ -2958,7 +2958,7 @@ lseg_millennium_level2_mitch_v11_9.add_attributed_order_flags.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Attributed Order Message: Indicates that a named order is added to the order book.
 
 lseg_millennium_level2_mitch_v11_9.add_attributed_order_message = {}
@@ -3044,7 +3044,7 @@ lseg_millennium_level2_mitch_v11_9.add_attributed_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Flags
 
 lseg_millennium_level2_mitch_v11_9.add_order_flags = {}
@@ -3113,7 +3113,7 @@ lseg_millennium_level2_mitch_v11_9.add_order_flags.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Sent to indicate that an anonymous limit or market order is added to the order
 -- book.
 
@@ -3204,7 +3204,7 @@ lseg_millennium_level2_mitch_v11_9.add_order_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Flags
 
 lseg_millennium_level2_mitch_v11_9.symbol_status_flags = {}
@@ -3255,7 +3255,7 @@ lseg_millennium_level2_mitch_v11_9.symbol_status_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Message: Indicates the trading session (pre-opening, regular trading, etc.) that
 -- currently applies to an instrument.
 
@@ -3342,7 +3342,7 @@ lseg_millennium_level2_mitch_v11_9.symbol_status_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Directory Message: Used to disseminate information (symbol, segment, ISIN, underlying,
 -- etc.) on each instrument
 
@@ -3449,7 +3449,7 @@ lseg_millennium_level2_mitch_v11_9.symbol_directory_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_millennium_level2_mitch_v11_9.system_event_message = {}
@@ -3495,7 +3495,7 @@ lseg_millennium_level2_mitch_v11_9.system_event_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: Sent by the server for every second for which at least one application message is
 -- generated.
 
@@ -3545,7 +3545,7 @@ lseg_millennium_level2_mitch_v11_9.time_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_millennium_level2_mitch_v11_9.payload = {}
@@ -3620,7 +3620,7 @@ lseg_millennium_level2_mitch_v11_9.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mitch Udp Message Header
 
 lseg_millennium_level2_mitch_v11_9.message_header = {}
@@ -3666,7 +3666,7 @@ lseg_millennium_level2_mitch_v11_9.message_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 lseg_millennium_level2_mitch_v11_9.message = {}
@@ -3732,7 +3732,7 @@ lseg_millennium_level2_mitch_v11_9.message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header
 
 lseg_millennium_level2_mitch_v11_9.unit_header = {}
@@ -3786,7 +3786,7 @@ lseg_millennium_level2_mitch_v11_9.unit_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Mitch Udp Packet
 
 lseg_millennium_level2_mitch_v11_9.packet = {}

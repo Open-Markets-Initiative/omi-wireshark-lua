@@ -247,7 +247,7 @@ end
 -- Jpx TseEquities IssueBasicInformation Flex 19.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- All Orders Prohibition: Indicates the prohibition status for all orders including modification
 -- and cancel orders.
 
@@ -283,7 +283,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.all_orders_prohibition.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Applicable Business Day: Indicates the business day which the issue information applies.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.applicable_business_day = {}
@@ -312,7 +312,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.applicable_business_day.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 1: Indicates whether this is a constituent issue of TOPIX Core30.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1 = {}
@@ -347,7 +347,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 11: Indicates whether this is a constituent issue of TSE Growth Market 250 Index.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11 = {}
@@ -382,7 +382,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 12 To 15: Unused. Space is set.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_12_to_15 = {}
@@ -407,7 +407,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_12_to_15.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 16: Indicates whether this is a constituent issue of REIT, general.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16 = {}
@@ -442,7 +442,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 17 To 19: Unused. Space is set.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_17_to_19 = {}
@@ -467,7 +467,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_17_to_19.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 2: Indicates whether this is a constituent issue of TOPIX Large70.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2 = {}
@@ -502,7 +502,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 20: Unused. Space is set.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20 = {}
@@ -530,7 +530,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 3: Indicates whether this is a constituent issue of TOPIX 100.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3 = {}
@@ -565,7 +565,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 4: Indicates whether this is a constituent issue of Mid400.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4 = {}
@@ -600,7 +600,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 5: Indicates whether this is a constituent issue of TOPIX 500.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5 = {}
@@ -635,7 +635,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 6: Indicates whether this is a constituent issue of TOPIX Small.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6 = {}
@@ -670,7 +670,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 7: Indicates whether this is a constituent issue of TOPIX 1000.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7 = {}
@@ -705,7 +705,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arbitrary 8 To 10: Unused. Space is set.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_8_to_10 = {}
@@ -730,7 +730,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_8_to_10.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price Price Of The Middle Of The Book: Indicates the Base Price/Price of the Middle of the
 -- Book.
 
@@ -764,7 +764,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_price_of_the_middle_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Based Business Day: Indicates the applicable business day.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.based_business_day = {}
@@ -793,7 +793,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.based_business_day.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blank Issue Code: Issue Code layout for a Control, Index or Statistics Message, which 5.3.3 (7)
 -- sets to spaces. The twelve bytes are on the wire either way, so they are read rather than
 -- skipped.
@@ -820,7 +820,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.blank_issue_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Proper Name Code: Proper Name Code.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.cb_proper_name_code = {}
@@ -845,7 +845,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.cb_proper_name_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Reserved Code: Reserved Code.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code = {}
@@ -886,7 +886,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Space: Space.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.cb_space = {}
@@ -911,7 +911,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.cb_space.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Medium Classification: Medium Classification of a Control Message. Indicates details and
 -- other information.
 
@@ -949,7 +949,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.control_medium_classification.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Dividend Ex Right Flag: Indicates the Ex-dividend / Ex-right flag.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.ex_dividend_ex_right_flag = {}
@@ -988,7 +988,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.ex_dividend_ex_right_flag.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: Exchange the information belongs to. This section is a space in Control Message.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code = {}
@@ -1035,7 +1035,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Medium Classification: Medium Classification of a Index Message. Indicates details and
 -- other information.
 
@@ -1065,7 +1065,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.index_medium_classification.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Code: Indicates the Industry code.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.industry_code = {}
@@ -1127,7 +1127,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.industry_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Flag: Indicates the ISIN flag.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag = {}
@@ -1162,7 +1162,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Basic Medium Classification: Medium Classification of a Issue Basic Message. Indicates
 -- details and other information.
 
@@ -1193,7 +1193,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.issue_basic_medium_classificati
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification Large Classification: Large Classification of the Issue Classification Code.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.issue_classification_large_classification = {}
@@ -1235,7 +1235,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.issue_classification_large_clas
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification Medium Classification: Medium Classification of the Issue Classification
 -- Code. Its meaning depends on the Large Classification: under 01 Stock-Related, 11 Prime Market
 -- (Domestic Stock) through 23 TOKYO PRO Market (Foreign Stock); under 02 CB-Related, 11 CB / 13 SW
@@ -1273,7 +1273,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.issue_classification_medium_cla
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Multicast Group Number: Indicates the Multicast Group Number for issues.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.issue_multicast_group_number = {}
@@ -1298,7 +1298,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.issue_multicast_group_number.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Name: Indicates the issue name. (Chinese characters) The S-JIS code will be used.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.issue_name = {}
@@ -1323,7 +1323,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.issue_name.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Realtime Medium Classification: Medium Classification of a Issue Realtime Message.
 -- Indicates details and other information.
 
@@ -1355,7 +1355,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.issue_realtime_medium_classific
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Loan Margin Flag: Indicates the Loan・margin flag.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag = {}
@@ -1389,7 +1389,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Limit Orders: Indicates the prohibited ordering for the order price of a new order.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders = {}
@@ -1427,7 +1427,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total Length: Control Code (DC1 and DC2) + Service Header Section + User Data
 -- Section (including DC3). Right-align the data, suppress space in the leading space.
 
@@ -1468,7 +1468,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.message_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type Large Classification: Large Classification indicates Message Type.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classification = {}
@@ -1504,7 +1504,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classificati
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multicast Group Number: Multicast group number, set in the first to third byte of the Message
 -- Serial No.
 
@@ -1545,7 +1545,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.multicast_group_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Listing Flag: Indicates the New listing flag.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag = {}
@@ -1580,7 +1580,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Security Code: Indicates the New security code that is defined by the Securities
 -- Identification code committee.
 
@@ -1606,7 +1606,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.new_security_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Tick Size Table: Indicates the Number of Tick Size Table.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.number_of_tick_size_table = {}
@@ -1631,7 +1631,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.number_of_tick_size_table.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Medium Classification: Medium Classification of a Message Type whose Large Classification
 -- 5.3.3 (3) does not list. The two bytes are on the wire either way, so they are read rather than
 -- skipped.
@@ -1658,7 +1658,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.other_medium_classification.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Indicates the Base Price.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.price = {}
@@ -1705,7 +1705,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Proprietary Brokerage: Indicates the prohibited ordering for the proprietary / brokerage
 -- classification of a new order.
 
@@ -1744,7 +1744,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.proprietary_brokerage.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This item is reserved.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1 = {}
@@ -1772,7 +1772,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 11: This item will be reserved.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_11 = {}
@@ -1797,7 +1797,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_11.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: This item is reserved.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_2 = {}
@@ -1822,7 +1822,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: This item is reserved.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_4 = {}
@@ -1847,7 +1847,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_4.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 5: This item is reserved.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_5 = {}
@@ -1872,7 +1872,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_5.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities To Be Delisted Under Supervision Classification: Indicates the Securities to be
 -- delisted / under supervision classification.
 
@@ -1914,7 +1914,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.securities_to_be_delisted_under
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type Etc Identification Code: Indicates the security type, etc., code.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.security_type_etc_identification_code = {}
@@ -2013,7 +2013,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.security_type_etc_identificatio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Separation Between Service Header And Data Section: Control Code DC2 (0x12), Separation between
 -- Service Header and Data Section
 
@@ -2042,7 +2042,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.separation_between_service_head
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Separation Of Tag: Control Code DC3 (0x13) between tags, or DC1 (0x11) on the tag that ends the
 -- message
 
@@ -2076,7 +2076,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.separation_of_tag.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Numbered in sequence, beginning with 00000001. Space is set in the case of
 -- Backup Information, All-Day Information or Issue Basic Information, and the requested serial
 -- number which was used for the UDP message is set in Retransmission.
@@ -2118,7 +2118,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Serial No: Indicates the applicable serial number, which will be allocated in sequence from the
 -- first to the last issues.
 
@@ -2144,7 +2144,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.serial_no.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Distinction: Indicates the session in which the new information is generated. Set in
 -- Issue Real-time Message (FLEX Standard, ToSTNeT) and Index Message; for Issue Basic Message,
 -- Statistics Message and Control Message, spaces is set.
@@ -2184,7 +2184,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.session_distinction.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling Price Restriction Applied Flag At The Regular Distribution: Indicates the issue
 -- that applied the Short Selling Price Restriction at the regular distribution on the applicable
 -- business day.
@@ -2221,7 +2221,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_price_restriction
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the prohibited ordering for the side of a new order.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.side = {}
@@ -2262,7 +2262,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign: Indicates the Sign of the Base Price.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.sign = {}
@@ -2297,7 +2297,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.sign.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start End Flag: Indicates the flag for identifying the distinction between Start and End.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag = {}
@@ -2335,7 +2335,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Control Code DC1 (0x11), Start of a message
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message = {}
@@ -2363,7 +2363,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Medium Classification: Medium Classification of a Statistics Message. Indicates
 -- details and other information.
 
@@ -2393,7 +2393,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.statistics_medium_classificatio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Proper Name Code: Proper Name Code.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.stock_proper_name_code = {}
@@ -2418,7 +2418,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.stock_proper_name_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Reserved Code: Reserved Code. Space is set on the reserved code of a Mother Stock.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code = {}
@@ -2446,7 +2446,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Space: Space.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.stock_space = {}
@@ -2471,7 +2471,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.stock_space.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tag ID: Tag ID is numbered using 1 to 9 and A to Z. Different tags are used for different
 -- information classifications.
 
@@ -2504,7 +2504,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.tag_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Mode Flag: Indicates the flag for identifying the distinction between Real and Test
 -- Operation.
 
@@ -2538,7 +2538,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.test_mode_flag.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Indicates the time.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.time = {}
@@ -2579,7 +2579,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Symbol: Time Symbol.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.time_symbol = {}
@@ -2604,7 +2604,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.time_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Flag: Indicates the Unit Flag.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag = {}
@@ -2651,7 +2651,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trading: Indicates unit of trading.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.unit_of_trading = {}
@@ -2676,7 +2676,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.unit_of_trading.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- When Issued Transaction Flag: Indicates the When-issued transaction issue.
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.when_issued_transaction_flag = {}
@@ -2716,7 +2716,7 @@ end
 -- Dissect Jpx TseEquities IssueBasicInformation Flex 19.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: In this tag, the Test Mode Flag and the Start/End Flag that are used in a
 -- Control Message will be set. This tag appears as part of a Control Message (Communication
 -- Control, Health Check Control, Stock Base Price Information Control, CB Base Price Information
@@ -2773,7 +2773,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.control_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multicast Group Number Information Message: In this tag, Multicast Group Number with which the
 -- issue is output is set. This tag appears as part of an Issue Realtime Message.
 
@@ -2828,7 +2828,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.multicast_group_number_informat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price Minimum: Limit Price (Minimum)
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.limit_price_minimum = {}
@@ -2878,7 +2878,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.limit_price_minimum.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price Maximum: Limit Price (Maximum)
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.limit_price_maximum = {}
@@ -2928,7 +2928,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.limit_price_maximum.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.base_price = {}
@@ -2978,7 +2978,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.base_price.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price Information Message: In this Tag, the below items for the next business day or the day
 -- are set. This tag appears as part of an issue basic message.
 
@@ -3053,7 +3053,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_information_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling Prohibition
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_prohibition = {}
@@ -3099,7 +3099,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_prohibition.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Margin Transactions Prohibition
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.margin_transactions_prohibition = {}
@@ -3149,7 +3149,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.margin_transactions_prohibition
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Orders Prohibition
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.new_orders_prohibition = {}
@@ -3203,7 +3203,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.new_orders_prohibition.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Prohibition Status At The Regular Distribution: Order Prohibition Status (at the regular
 -- distribution)
 
@@ -3258,7 +3258,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.order_prohibition_status_at_the
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Constituent Issue
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.index_constituent_issue = {}
@@ -3348,7 +3348,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.index_constituent_issue.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Information Message: In this tag, the new security code, etc., of each issue will be set.
 -- This tag appears as part of an issue basic message.
 
@@ -3467,7 +3467,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.issue_information_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.payload = {}
@@ -3490,7 +3490,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tag Information: One tag: its two character Tag ID, its data, and the control code that closes it
 -- (DC3 between tags, DC1 at the end of the message)
 
@@ -3551,7 +3551,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.tag_information.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CB Issue Code: Issue Code layout used when Issue Classification Large Classification is 02
 -- CB-Related. The figure carries no label of its own in 5.3.3 (7). FLEX Issue Code is set with
 -- right-align.
@@ -3607,7 +3607,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.cb_issue_code.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Issue Code: Issue Code layout a. Stocks, used when Issue Classification Large
 -- Classification is 01 Stock-Related. FLEX Issue Code is set with right-align.
 
@@ -3658,7 +3658,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.stock_issue_code.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Code: Branch
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.issue_code = {}
@@ -3683,7 +3683,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.issue_code.dissect = function(b
   return jpx_tseequities_issuebasicinformation_flex_v19_5.blank_issue_code.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Set in issue realtime message and issue basic message. In the case of
 -- Control, Index and Statistics Message, space is set.
 
@@ -3730,7 +3730,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.issue_classification.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type Medium Classification: Branch
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_medium_classification = {}
@@ -3758,7 +3758,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_medium_classificat
   return jpx_tseequities_issuebasicinformation_flex_v19_5.other_medium_classification.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Large Classification indicates Message Type, and Medium Classification indicates
 -- details and other information
 
@@ -3805,7 +3805,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.message_type.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Serial No: Numbered from 1 on each Multicast Group, with the multicast group number in
 -- the first to third byte
 
@@ -3852,7 +3852,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.message_serial_no.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Header: Jpx Flex 39 byte service header, common to all message types
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.service_header = {}
@@ -3921,7 +3921,7 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.service_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: One Flex user message per datagram: DC1, Service Header, DC2, then the tags
 
 jpx_tseequities_issuebasicinformation_flex_v19_5.udp_packet = {}

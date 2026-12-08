@@ -195,7 +195,7 @@ end
 -- Nse NseCm Mtbt Tbt 6.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Id: Day Unique Order Reference Number for Buy-Side Order
 
 nse_nsecm_mtbt_tbt_v6_8.buy_order_id = {}
@@ -223,7 +223,7 @@ nse_nsecm_mtbt_tbt_v6_8.buy_order_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sequence No: Last sent data sequence no. of the Stream
 
 nse_nsecm_mtbt_tbt_v6_8.last_sequence_no = {}
@@ -251,7 +251,7 @@ nse_nsecm_mtbt_tbt_v6_8.last_sequence_no.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total size of the packet including Stream Header and Stream Data [2, Short]
 
 nse_nsecm_mtbt_tbt_v6_8.message_length = {}
@@ -279,7 +279,7 @@ nse_nsecm_mtbt_tbt_v6_8.message_length.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: cMsgType. Code identifying message type [1, Char]
 
 nse_nsecm_mtbt_tbt_v6_8.message_type = {}
@@ -320,7 +320,7 @@ nse_nsecm_mtbt_tbt_v6_8.message_type.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day Unique Order Reference Number
 
 nse_nsecm_mtbt_tbt_v6_8.order_id = {}
@@ -348,7 +348,7 @@ nse_nsecm_mtbt_tbt_v6_8.order_id.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order Type Values
 
 nse_nsecm_mtbt_tbt_v6_8.order_type = {}
@@ -381,7 +381,7 @@ nse_nsecm_mtbt_tbt_v6_8.order_type.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order (In Paise)
 
 nse_nsecm_mtbt_tbt_v6_8.price = {}
@@ -415,7 +415,7 @@ nse_nsecm_mtbt_tbt_v6_8.price.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quantity of the order
 
 nse_nsecm_mtbt_tbt_v6_8.quantity = {}
@@ -443,7 +443,7 @@ nse_nsecm_mtbt_tbt_v6_8.quantity.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Id: Day Unique Order Reference Number for Sell-Side Order
 
 nse_nsecm_mtbt_tbt_v6_8.sell_order_id = {}
@@ -471,7 +471,7 @@ nse_nsecm_mtbt_tbt_v6_8.sell_order_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the packet for this Stream Id. For Equity Derivative (FO)
 -- segment, this field is unsigned int [4, Uint]
 
@@ -500,7 +500,7 @@ nse_nsecm_mtbt_tbt_v6_8.sequence_number.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Identifies a particular stream [2, Short]
 
 nse_nsecm_mtbt_tbt_v6_8.stream_id = {}
@@ -528,7 +528,7 @@ nse_nsecm_mtbt_tbt_v6_8.stream_id.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time in nanoseconds from 01-Jan-1980 00:00:00
 
 nse_nsecm_mtbt_tbt_v6_8.timestamp = {}
@@ -566,7 +566,7 @@ nse_nsecm_mtbt_tbt_v6_8.timestamp.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Unique Contract Identifier
 
 nse_nsecm_mtbt_tbt_v6_8.token = {}
@@ -594,7 +594,7 @@ nse_nsecm_mtbt_tbt_v6_8.token.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Trade Price (In Paise)
 
 nse_nsecm_mtbt_tbt_v6_8.trade_price = {}
@@ -628,7 +628,7 @@ nse_nsecm_mtbt_tbt_v6_8.trade_price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Quantity
 
 nse_nsecm_mtbt_tbt_v6_8.trade_quantity = {}
@@ -661,7 +661,7 @@ end
 -- Dissect Nse NseCm Mtbt Tbt 6.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Heartbeat message will be sent when there is no data available for a few
 -- seconds. Only applicable for UDP TBT multicast channels.
 
@@ -704,7 +704,7 @@ nse_nsecm_mtbt_tbt_v6_8.heartbeat_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: For CM and FO segment only. This message is sent whenever a Trade gets
 -- cancelled.
 
@@ -767,7 +767,7 @@ nse_nsecm_mtbt_tbt_v6_8.trade_cancel_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Trade Message: FO and CD segments only. This message is sent whenever a spread order in
 -- the order book gets executed fully or partially.
 
@@ -830,7 +830,7 @@ nse_nsecm_mtbt_tbt_v6_8.spread_trade_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Cancellation Message: FO and CD segments only. For every spread order cancellation
 -- request, this message is sent.
 
@@ -893,7 +893,7 @@ nse_nsecm_mtbt_tbt_v6_8.spread_order_cancellation_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Modification Message: FO and CD segments only. For every spread order modification
 -- request, this message is sent.
 
@@ -956,7 +956,7 @@ nse_nsecm_mtbt_tbt_v6_8.spread_order_modification_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Spread Order Message: FO and CD segments only. For every new spread order request, this
 -- message is sent.
 
@@ -1019,7 +1019,7 @@ nse_nsecm_mtbt_tbt_v6_8.new_spread_order_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: This message is sent whenever an order in the order book gets executed fully or
 -- partially.
 
@@ -1082,7 +1082,7 @@ nse_nsecm_mtbt_tbt_v6_8.trade_message.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Message: For every order cancellation request, this message is sent.
 
 nse_nsecm_mtbt_tbt_v6_8.order_cancellation_message = {}
@@ -1144,7 +1144,7 @@ nse_nsecm_mtbt_tbt_v6_8.order_cancellation_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modification Message: For every order modification request, this message is sent.
 
 nse_nsecm_mtbt_tbt_v6_8.order_modification_message = {}
@@ -1206,7 +1206,7 @@ nse_nsecm_mtbt_tbt_v6_8.order_modification_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: For every new order request, this message is sent.
 
 nse_nsecm_mtbt_tbt_v6_8.new_order_message = {}
@@ -1268,7 +1268,7 @@ nse_nsecm_mtbt_tbt_v6_8.new_order_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nse_nsecm_mtbt_tbt_v6_8.payload = {}
@@ -1297,7 +1297,7 @@ nse_nsecm_mtbt_tbt_v6_8.payload.dissect = function(buffer, offset, packet, paren
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: STREAM_DATA. First field is always Message Type and must be read/interpreted first.
 
 nse_nsecm_mtbt_tbt_v6_8.message = {}
@@ -1370,7 +1370,7 @@ nse_nsecm_mtbt_tbt_v6_8.message.dissect = function(buffer, offset, packet, paren
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Header: STREAM_HEADER
 
 nse_nsecm_mtbt_tbt_v6_8.stream_header = {}
@@ -1420,7 +1420,7 @@ nse_nsecm_mtbt_tbt_v6_8.stream_header.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Mtbt Udp Packet. One STREAM_DATA message per packet.
 
 nse_nsecm_mtbt_tbt_v6_8.packet = {}

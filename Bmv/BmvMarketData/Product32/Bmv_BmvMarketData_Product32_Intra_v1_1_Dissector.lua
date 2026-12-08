@@ -172,7 +172,7 @@ end
 -- Bmv BmvMarketData Product32 Intra 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime: Date and time the packet is created
 
 bmv_bmvmarketdata_product32_intra_v1_1.datetime = {}
@@ -200,7 +200,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.datetime.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Es Basis Points: Effective Spread expressed in basis points
 
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points = {}
@@ -234,7 +234,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Es Basis Points Ask: Ask effective spread expressed in basis points
 
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask = {}
@@ -268,7 +268,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Es Basis Points Bid: Bid effective spread expressed in basis points
 
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid = {}
@@ -302,7 +302,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Es Mxn: Effective Spread expressed in monetary units (MXN)
 
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn = {}
@@ -336,7 +336,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_mxn.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Es Mxn Ask: Ask effective spread expressed in monetary units (MXN)
 
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask = {}
@@ -370,7 +370,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Es Mxn Bid: Bid effective spread expressed in monetary units (MXN)
 
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid = {}
@@ -404,7 +404,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices: See Indices Samples Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product32_intra_v1_1.indices = {}
@@ -429,7 +429,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.indices.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Number: Unique code during instruments life
 
 bmv_bmvmarketdata_product32_intra_v1_1.instrument_number = {}
@@ -457,7 +457,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.instrument_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instruments: Number of instruments where Stock Exchange (origin) has quotes on both sides, bid
 -- and ask
 
@@ -486,7 +486,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.instruments.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Packet length, including header and all attached messages
 
 bmv_bmvmarketdata_product32_intra_v1_1.length = {}
@@ -514,7 +514,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: L-Local / G-Global / T-ETF’s / F-REIT’s
 
 bmv_bmvmarketdata_product32_intra_v1_1.market = {}
@@ -549,7 +549,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.market.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: See Market Data Groups Catalog
 
 bmv_bmvmarketdata_product32_intra_v1_1.market_data_group = {}
@@ -616,7 +616,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.market_data_group.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Indicates message length contained in this message block
 
 bmv_bmvmarketdata_product32_intra_v1_1.message_length = {}
@@ -644,7 +644,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.message_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the message
 
 bmv_bmvmarketdata_product32_intra_v1_1.message_type = {}
@@ -685,7 +685,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin: M-BMV I-BIVA
 
 bmv_bmvmarketdata_product32_intra_v1_1.origin = {}
@@ -719,7 +719,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.origin.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_product32_intra_v1_1.sector = {}
@@ -747,7 +747,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.sector.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message attached to header
 
 bmv_bmvmarketdata_product32_intra_v1_1.sequence_number = {}
@@ -775,7 +775,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Current session identifier
 
 bmv_bmvmarketdata_product32_intra_v1_1.session = {}
@@ -803,7 +803,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.session.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T Best Ask: Time proportion of the session, having the best ask
 
 bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask = {}
@@ -837,7 +837,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T Best Bid: Time proportion of the session, having the best bid
 
 bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid = {}
@@ -871,7 +871,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T Tie Best Ask: Time proportion of the session with a tie on the best ask
 
 bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask = {}
@@ -905,7 +905,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T Tie Best Bid: Time proportion of the session with a tie on the best bid
 
 bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid = {}
@@ -939,7 +939,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T Without Best Ask: Time proportion of the session without having the best ask
 
 bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask = {}
@@ -973,7 +973,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T Without Best Bid: Time proportion of the session without having the best bid
 
 bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid = {}
@@ -1007,7 +1007,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Time proportion of the session in which the Stock Exchange (origin) maintains quotes on
 -- both sides, bid and ask
 
@@ -1042,7 +1042,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Best Spread: Time proportion in which the Stock Exchange (origin) had the best spread
 
 bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread = {}
@@ -1076,7 +1076,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Tie Best Spread: Time proportion in which the Stock Exchange (origin) tied at the best
 -- spread
 
@@ -1111,7 +1111,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Without Best Spread: Time proportion of the session in which the Stock Exchange (origin) did
 -- not have the best spread
 
@@ -1146,7 +1146,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Messages: Number of messages after the header
 
 bmv_bmvmarketdata_product32_intra_v1_1.total_messages = {}
@@ -1179,7 +1179,7 @@ end
 -- Dissect Bmv BmvMarketData Product32 Intra 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotes Quality Message: Time proportion in which an Exchange maintains quotes on both sides, bid
 -- and ask.
 
@@ -1246,7 +1246,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.quotes_quality_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Leaderboard Message: Measures time proportion that a stock Exchange maintains the best bid
 -- and (or) ask throughout the session.
 
@@ -1329,7 +1329,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.price_leaderboard_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Quality Message: Quality of the quoted spread throughout the session.
 
 bmv_bmvmarketdata_product32_intra_v1_1.spread_quality_message = {}
@@ -1399,7 +1399,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.spread_quality_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Spread Message: Transaction cost analysis benchmark.
 
 bmv_bmvmarketdata_product32_intra_v1_1.effective_spread_message = {}
@@ -1481,7 +1481,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.effective_spread_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bmv_bmvmarketdata_product32_intra_v1_1.payload = {}
@@ -1508,7 +1508,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message length and message type
 
 bmv_bmvmarketdata_product32_intra_v1_1.message_header = {}
@@ -1554,7 +1554,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: BMV INTRA Multicast message block
 
 bmv_bmvmarketdata_product32_intra_v1_1.message_block = {}
@@ -1620,7 +1620,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.message_block.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- INTRA Multicast Header: BMV INTRA Multicast Header
 
 bmv_bmvmarketdata_product32_intra_v1_1.intra_multicast_header = {}
@@ -1682,7 +1682,7 @@ bmv_bmvmarketdata_product32_intra_v1_1.intra_multicast_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bmv INTRA Multicast Udp Packet
 
 bmv_bmvmarketdata_product32_intra_v1_1.packet = {}

@@ -237,7 +237,7 @@ local tree = {
 -- Memx MemxOptions RiskControl Sbe 1.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allow Iso Orders
 
 memx_memxoptions_riskcontrol_sbe_v1_6.allow_iso_orders = {}
@@ -270,7 +270,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.allow_iso_orders.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allow Orders
 
 memx_memxoptions_riskcontrol_sbe_v1_6.allow_orders = {}
@@ -303,7 +303,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.allow_orders.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Message Type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.block_length = {}
@@ -331,7 +331,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.block_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Id
 
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_id = {}
@@ -359,7 +359,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.breach_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Id Optional: BreachID
 
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_id_optional = {}
@@ -392,7 +392,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.breach_id_optional.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ClOrdId
 
 memx_memxoptions_riskcontrol_sbe_v1_6.clordid = {}
@@ -433,7 +433,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.clordid.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ClOrdId Optional: ClOrdID
 
 memx_memxoptions_riskcontrol_sbe_v1_6.clordid_optional = {}
@@ -479,7 +479,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.clordid_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count
 
 memx_memxoptions_riskcontrol_sbe_v1_6.count = {}
@@ -507,7 +507,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.count.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efid
 
 memx_memxoptions_riskcontrol_sbe_v1_6.efid = {}
@@ -548,7 +548,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.efid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efid Optional: EFID
 
 memx_memxoptions_riskcontrol_sbe_v1_6.efid_optional = {}
@@ -594,7 +594,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.efid_optional.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 memx_memxoptions_riskcontrol_sbe_v1_6.last_px = {}
@@ -628,7 +628,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.last_px.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty
 
 memx_memxoptions_riskcontrol_sbe_v1_6.last_qty = {}
@@ -656,7 +656,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.last_qty.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Latest Percentage
 
 memx_memxoptions_riskcontrol_sbe_v1_6.latest_percentage = {}
@@ -684,7 +684,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.latest_percentage.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Code: The code for the rejection type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.login_reject_code = {}
@@ -719,7 +719,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.login_reject_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Contracts
 
 memx_memxoptions_riskcontrol_sbe_v1_6.max_contracts = {}
@@ -747,7 +747,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_contracts.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Dup Orders
 
 memx_memxoptions_riskcontrol_sbe_v1_6.max_dup_orders = {}
@@ -775,7 +775,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_dup_orders.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Notional In Dollars
 
 memx_memxoptions_riskcontrol_sbe_v1_6.max_notional_in_dollars = {}
@@ -803,7 +803,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_notional_in_dollars.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Order Msgs
 
 memx_memxoptions_riskcontrol_sbe_v1_6.max_order_msgs = {}
@@ -831,7 +831,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_order_msgs.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Sequence Number: The maximum sequence number currently published on this stream
 
 memx_memxoptions_riskcontrol_sbe_v1_6.max_sequence_number = {}
@@ -859,7 +859,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.max_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages which were sent in the replay
 
 memx_memxoptions_riskcontrol_sbe_v1_6.message_count = {}
@@ -887,7 +887,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.message_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total bytes following the header (does not include this header)
 
 memx_memxoptions_riskcontrol_sbe_v1_6.message_length = {}
@@ -915,7 +915,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.message_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.message_type = {}
@@ -963,7 +963,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: The first requested sequence number
 
 memx_memxoptions_riskcontrol_sbe_v1_6.next_sequence_number = {}
@@ -991,7 +991,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.next_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs Sent
 
 memx_memxoptions_riskcontrol_sbe_v1_6.number_msgs_sent = {}
@@ -1019,7 +1019,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.number_msgs_sent.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Security Id
 
 memx_memxoptions_riskcontrol_sbe_v1_6.option_security_id = {}
@@ -1060,7 +1060,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.option_security_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 memx_memxoptions_riskcontrol_sbe_v1_6.order_id = {}
@@ -1088,7 +1088,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.order_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Message Count: The number of messages to be delivered in this replay
 
 memx_memxoptions_riskcontrol_sbe_v1_6.pending_message_count = {}
@@ -1116,7 +1116,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.pending_message_count.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percent
 
 memx_memxoptions_riskcontrol_sbe_v1_6.percent = {}
@@ -1144,7 +1144,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.percent.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Period In Milli Seconds
 
 memx_memxoptions_riskcontrol_sbe_v1_6.period_in_milli_seconds = {}
@@ -1172,7 +1172,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.period_in_milli_seconds.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price In Dollars
 
 memx_memxoptions_riskcontrol_sbe_v1_6.price_in_dollars = {}
@@ -1200,7 +1200,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.price_in_dollars.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 memx_memxoptions_riskcontrol_sbe_v1_6.quantity = {}
@@ -1228,7 +1228,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason
 
 memx_memxoptions_riskcontrol_sbe_v1_6.reject_reason = {}
@@ -1309,7 +1309,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.reject_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Reject Code: The code for the rejection type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_reject_code = {}
@@ -1344,7 +1344,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_reject_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Group Id
 
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_group_id = {}
@@ -1377,7 +1377,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_group_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_type = {}
@@ -1424,7 +1424,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rule Type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.rule_type = {}
@@ -1471,7 +1471,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.rule_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 memx_memxoptions_riskcontrol_sbe_v1_6.schema_id = {}
@@ -1503,7 +1503,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.schema_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Cancels
 
 memx_memxoptions_riskcontrol_sbe_v1_6.send_cancels = {}
@@ -1541,7 +1541,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.send_cancels.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 memx_memxoptions_riskcontrol_sbe_v1_6.sending_time = {}
@@ -1569,7 +1569,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.sending_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The identifier for the session for which data is desired
 
 memx_memxoptions_riskcontrol_sbe_v1_6.session_id = {}
@@ -1597,7 +1597,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.session_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 memx_memxoptions_riskcontrol_sbe_v1_6.side = {}
@@ -1642,7 +1642,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Reject Code: The code for the rejection type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_reject_code = {}
@@ -1676,7 +1676,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_reject_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supported Request Mode: The request mode that this connection supports
 
 memx_memxoptions_riskcontrol_sbe_v1_6.supported_request_mode = {}
@@ -1710,7 +1710,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.supported_request_mode.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 memx_memxoptions_riskcontrol_sbe_v1_6.template_id = {}
@@ -1790,7 +1790,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.template_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Quantity
 
 memx_memxoptions_riskcontrol_sbe_v1_6.threshold_quantity = {}
@@ -1818,7 +1818,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.threshold_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Login Token
 
 memx_memxoptions_riskcontrol_sbe_v1_6.token = {}
@@ -1846,7 +1846,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.token.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Type: Login Token type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.token_type = {}
@@ -1874,7 +1874,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.token_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Affected Orders
 
 memx_memxoptions_riskcontrol_sbe_v1_6.total_affected_orders = {}
@@ -1902,7 +1902,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.total_affected_orders.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Executions
 
 memx_memxoptions_riskcontrol_sbe_v1_6.total_executions = {}
@@ -1930,7 +1930,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.total_executions.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sequence Count: The count of messages that were sent on this stream
 
 memx_memxoptions_riskcontrol_sbe_v1_6.total_sequence_count = {}
@@ -1958,7 +1958,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.total_sequence_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 memx_memxoptions_riskcontrol_sbe_v1_6.transact_time = {}
@@ -1986,7 +1986,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.transact_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id
 
 memx_memxoptions_riskcontrol_sbe_v1_6.trd_match_id = {}
@@ -2014,7 +2014,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.trd_match_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unacked Quantity
 
 memx_memxoptions_riskcontrol_sbe_v1_6.unacked_quantity = {}
@@ -2042,7 +2042,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.unacked_quantity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlier
 
 memx_memxoptions_riskcontrol_sbe_v1_6.underlier = {}
@@ -2083,7 +2083,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.underlier.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlier Optional: Underlier
 
 memx_memxoptions_riskcontrol_sbe_v1_6.underlier_optional = {}
@@ -2129,7 +2129,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.underlier_optional.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Use Order Price In Dup Check
 
 memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check = {}
@@ -2162,7 +2162,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Use Order Price In Dup Check Optional: UseOrderPriceInDupCheck
 
 memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check_optional = {}
@@ -2200,7 +2200,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.use_order_price_in_dup_check_optional.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.version = {}
@@ -2232,7 +2232,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.version.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume
 
 memx_memxoptions_riskcontrol_sbe_v1_6.volume = {}
@@ -2265,7 +2265,7 @@ end
 -- Dissect Memx MemxOptions RiskControl Sbe 1.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Order Rate Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_state_message = {}
@@ -2327,7 +2327,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_state_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Duplicate Order Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_state_message = {}
@@ -2393,7 +2393,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_state_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Market Order Net Notional Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_state_message = {}
@@ -2451,7 +2451,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_sta
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Net Notional Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_state_message = {}
@@ -2509,7 +2509,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_state_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Market Order Gross Notional Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_state_message = {}
@@ -2567,7 +2567,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_s
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Gross Notional Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_state_message = {}
@@ -2625,7 +2625,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_state_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Cleared Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_cleared_message = {}
@@ -2671,7 +2671,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.breach_cleared_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Clear Rej Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.breach_clear_rej_message = {}
@@ -2721,7 +2721,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.breach_clear_rej_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Cp Breach Trigger Rej Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_rej_message = {}
@@ -2779,7 +2779,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_rej_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Settings Query Rej Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_rej_message = {}
@@ -2825,7 +2825,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_rej_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Settings Query Done Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_done_message = {}
@@ -2871,7 +2871,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_done_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Order Max Contracts Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_threshold_state_message = {}
@@ -2929,7 +2929,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_threshold_state
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Order Max Notional Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_threshold_state_message = {}
@@ -2987,7 +2987,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_threshold_state_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Order Allow Orders In Crossed Market State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_state_message = {}
@@ -3045,7 +3045,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_marke
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Order Allow Iso Orders State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_state_message = {}
@@ -3103,7 +3103,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_state_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Passive Risk Threshold Notification Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.passive_risk_threshold_notification_message = {}
@@ -3169,7 +3169,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.passive_risk_threshold_notification_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Threshold Update Rej Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_threshold_update_rej_message = {}
@@ -3219,7 +3219,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_threshold_update_rej_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Cp Breach Trigger Done Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_done_message = {}
@@ -3281,7 +3281,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_done_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Cp Breach Trigger Pending Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_pending_message = {}
@@ -3339,7 +3339,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_pending_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Breach Count Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_state_message = {}
@@ -3401,7 +3401,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_state_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Percent Outstanding Contracts Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_state_message = {}
@@ -3459,7 +3459,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Total Executions Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_state_message = {}
@@ -3521,7 +3521,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_state_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Executed Notional Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_state_message = {}
@@ -3583,7 +3583,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_state_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Volume Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_state_message = {}
@@ -3645,7 +3645,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_state_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Risk Quantity Update Notification Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_quantity_update_notification_message = {}
@@ -3727,7 +3727,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_quantity_update_notification_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Risk Acknowledge Rej Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledge_rej_message = {}
@@ -3785,7 +3785,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledge_rej_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Risk Acknowledged Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledged_message = {}
@@ -3843,7 +3843,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledged_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Risk Threshold Change Rej Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_rej_message = {}
@@ -3901,7 +3901,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_rej_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Risk Threshold State Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_state_message = {}
@@ -3959,7 +3959,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_state_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Message body sent by Memx to the firm
 
 memx_memxoptions_riskcontrol_sbe_v1_6.server_payload = {}
@@ -4007,7 +4007,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.server_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 memx_memxoptions_riskcontrol_sbe_v1_6.sbe_header = {}
@@ -4061,7 +4061,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.sbe_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sbe Message: Sbe message sent by Memx to the firm
 
 memx_memxoptions_riskcontrol_sbe_v1_6.server_sbe_message = {}
@@ -4119,7 +4119,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.server_sbe_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Memx Tcp sequenced message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.sequenced_message = {}
@@ -4166,7 +4166,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.sequenced_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Complete Message: Memx Tcp Stream Complete Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_complete_message = {}
@@ -4208,7 +4208,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_complete_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Rejected Message: Memx Tcp Stream Rejected Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_rejected_message = {}
@@ -4250,7 +4250,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_rejected_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Begin Message: Memx Tcp Stream Begin Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_begin_message = {}
@@ -4296,7 +4296,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_begin_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: Memx Tcp Replay Complete Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_complete_message = {}
@@ -4338,7 +4338,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_complete_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Rejected Message: Memx Tcp Replay Rejected Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_rejected_message = {}
@@ -4380,7 +4380,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_rejected_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Begin Message: Memx Tcp Replay Begin Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_begin_message = {}
@@ -4426,7 +4426,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_begin_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session Message: Memx Tcp Start of Session Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.start_of_session_message = {}
@@ -4468,7 +4468,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.start_of_session_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: Memx Tcp Login Rejected Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.login_rejected_message = {}
@@ -4510,7 +4510,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.login_rejected_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: Memx Tcp Login Accepted Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.login_accepted_message = {}
@@ -4552,7 +4552,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.login_accepted_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by Memx to the firm, dispatched on the message type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.server_data = {}
@@ -4581,7 +4581,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.server_data.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Tcp Common Header
 
 memx_memxoptions_riskcontrol_sbe_v1_6.common_header = {}
@@ -4627,7 +4627,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.common_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Memx Tcp packet sent by Memx to the firm
 
 memx_memxoptions_riskcontrol_sbe_v1_6.server_packet = {}
@@ -4653,7 +4653,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.server_packet.dissect = function(buffer, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Order Rate Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_change_req_message = {}
@@ -4715,7 +4715,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_order_rate_threshold_change_req_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Duplicate Order Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_change_req_message = {}
@@ -4781,7 +4781,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_duplicate_order_threshold_change_req_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Market Order Net Notional Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_change_req_message = {}
@@ -4839,7 +4839,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_net_notional_threshold_cha
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Net Notional Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_change_req_message = {}
@@ -4897,7 +4897,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_net_notional_threshold_change_req_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Market Order Gross Notional Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_change_req_message = {}
@@ -4955,7 +4955,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_market_order_gross_notional_threshold_c
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Gross Notional Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_change_req_message = {}
@@ -5013,7 +5013,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_gross_notional_threshold_change_req_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Order Max Contracts Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_change_req_message = {}
@@ -5071,7 +5071,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_contracts_change_req_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Order Max Notional Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_change_req_message = {}
@@ -5129,7 +5129,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_max_notional_change_req_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Order Allow Orders In Crossed Market Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_market_change_req_message = {}
@@ -5187,7 +5187,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_orders_in_crossed_marke
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Order Allow Iso Orders Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_change_req_message = {}
@@ -5245,7 +5245,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.single_order_allow_iso_orders_change_req_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Clear Breach Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_clear_breach_req_message = {}
@@ -5291,7 +5291,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_clear_breach_req_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Cp Breach Trigger Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_req_message = {}
@@ -5349,7 +5349,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.manual_cp_breach_trigger_req_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Breach Count Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_change_req_message = {}
@@ -5411,7 +5411,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_breach_count_threshold_change_req_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Percent Outstanding Contracts Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold_change_req_message = {}
@@ -5469,7 +5469,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_percent_outstanding_contracts_threshold
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Total Executions Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_change_req_message = {}
@@ -5531,7 +5531,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_total_executions_threshold_change_req_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Executed Notional Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_change_req_message = {}
@@ -5593,7 +5593,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_executed_notional_threshold_change_req_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Volume Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_change_req_message = {}
@@ -5655,7 +5655,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.cp_volume_threshold_change_req_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Risk Acknowledgement Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledgement_req_message = {}
@@ -5709,7 +5709,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_acknowledgement_req_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Risk Threshold Change Req Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_req_message = {}
@@ -5763,7 +5763,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.active_risk_threshold_change_req_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Settings Query Message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_message = {}
@@ -5805,7 +5805,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.risk_settings_query_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Message body sent by the firm to Memx
 
 memx_memxoptions_riskcontrol_sbe_v1_6.client_payload = {}
@@ -5844,7 +5844,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.client_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sbe Message: Sbe message sent by the firm to Memx
 
 memx_memxoptions_riskcontrol_sbe_v1_6.client_sbe_message = {}
@@ -5902,7 +5902,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.client_sbe_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Memx Tcp unsequenced message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.unsequenced_message = {}
@@ -5949,7 +5949,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.unsequenced_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Request Message: Memx Tcp Stream Request message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.stream_request_message = {}
@@ -5995,7 +5995,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.stream_request_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay All Request Message: Memx Tcp Replay All Request message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_all_request_message = {}
@@ -6037,7 +6037,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_all_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Memx Tcp Replay Request message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.replay_request_message = {}
@@ -6087,7 +6087,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.replay_request_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Memx Tcp Login message
 
 memx_memxoptions_riskcontrol_sbe_v1_6.login_request_message = {}
@@ -6133,7 +6133,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.login_request_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data: Session message body sent by the firm to Memx, dispatched on the message type
 
 memx_memxoptions_riskcontrol_sbe_v1_6.client_data = {}
@@ -6157,7 +6157,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.client_data.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Memx Tcp packet sent by the firm to Memx
 
 memx_memxoptions_riskcontrol_sbe_v1_6.client_packet = {}

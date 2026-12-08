@@ -179,7 +179,7 @@ end
 -- Cboe CxaEquities MulticastDepthOfBook Pitch 1.0.12 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.auction_type = {}
@@ -213,7 +213,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.auction_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Shares: Number of shares on buy side eligible to trade at the auction indicative price.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.buy_shares = {}
@@ -241,7 +241,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.buy_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Quantity: Number of shares cancelled.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.cancelled_quantity = {}
@@ -269,7 +269,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.cancelled_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Id: Order Id of the contra order that matched with this order.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.contra_order_id = {}
@@ -297,7 +297,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.contra_order_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Pid: Contra Participant ID (right padded with spaces). Blank (spaces) if not attributed.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.contra_pid = {}
@@ -332,7 +332,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.contra_pid.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares executed.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.executed_quantity = {}
@@ -360,7 +360,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.executed_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: CXA generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the Trade Break message.
 
@@ -389,7 +389,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.execution_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Type: Type of auction execution.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.execution_type = {}
@@ -423,7 +423,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.execution_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Indicative Auction Price at which the continuous book would match.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.indicative_price = {}
@@ -457,7 +457,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.indicative_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -486,7 +486,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id Code: Market Identifier Code (right padded with spaces).
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.market_id_code = {}
@@ -519,7 +519,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.market_id_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message_count = {}
@@ -547,7 +547,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message_count.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message_length = {}
@@ -575,7 +575,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message_length.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message_type = {}
@@ -646,7 +646,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order. Order Ids received on PITCH may be
 -- compared to those received on order acknowledgements in FIX or BOE by converting the decimal
 -- value to a base 36 value.
@@ -676,7 +676,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pid: Participant ID (right padded with spaces). Blank (spaces) if not attributed.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.pid = {}
@@ -711,7 +711,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.pid.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the order.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.price = {}
@@ -745,7 +745,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares being added to the book. For undisclosed orders, the number of shares
 -- is zero.
 
@@ -774,7 +774,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved (undefined).
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.reserved_1 = {}
@@ -802,7 +802,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.reserved_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved (undefined).
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.reserved_4 = {}
@@ -830,7 +830,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.reserved_4.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Shares: Number of shares on sell side eligible to trade at the auction indicative price.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.sell_shares = {}
@@ -858,7 +858,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.sell_shares.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.sequence = {}
@@ -886,7 +886,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.sequence.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Cumulative number of shares executed during the auction.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.shares = {}
@@ -914,7 +914,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.shares.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Side of the order.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.side_indicator = {}
@@ -947,7 +947,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.side_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol (right padded with spaces).
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.symbol = {}
@@ -972,7 +972,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since epoch.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.timestamp = {}
@@ -1000,7 +1000,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.timestamp.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Designation: Trade designation. Valid only for on-exchange executions, space otherwise.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trade_designation = {}
@@ -1047,7 +1047,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trade_designation.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Type: Trade report type. Valid only for off-exchange trade reports, space otherwise.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trade_report_type = {}
@@ -1103,7 +1103,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trade_report_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Transaction Time: Nanosecond timestamp of the off-exchange trade as specified in the Trade
 -- Report submitted by the trading participant. Valid only for off-exchange trade reports, zero
 -- otherwise.
@@ -1133,7 +1133,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trade_transaction_time.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Trade type. Auction executions of Undisclosed orders will include one of O, C, or H.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trade_type = {}
@@ -1180,7 +1180,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trade_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the session for the symbol.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trading_status = {}
@@ -1220,7 +1220,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trading_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.unit = {}
@@ -1248,7 +1248,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.unit.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: The calculated value.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.value = {}
@@ -1282,7 +1282,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.value.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Category: Category of the calculated value.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.value_category = {}
@@ -1317,7 +1317,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.value_category.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Timestamp: Timestamp when the calculated value was generated in nanoseconds since epoch.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.value_timestamp = {}
@@ -1350,7 +1350,7 @@ end
 -- Dissect Cboe CxaEquities MulticastDepthOfBook Pitch 1.0.12
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Sent at the completion of the Auction per symbol and includes the
 -- Auction Price and Shares executed. If there is no overlapping order book at the time of the
 -- auction, no auction trades will result, but the Auction Summary message will still be
@@ -1415,7 +1415,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.auction_summary_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update Message: Sent during Pre-Open and Pre-Close trading states when a symbol has an
 -- order update relating to an overlapping order book (where the best bid price is greater than or
 -- equal to the best ask price). Includes the potential number of shares and the indicative auction
@@ -1485,7 +1485,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.auction_update_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: Sent for each unit when the unit shuts down. No additional sequenced
 -- messages will be delivered for this unit, but heartbeats from the unit may be received.
 
@@ -1528,7 +1528,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.end_of_session_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculated Value Message: Sent when CXA calculates market values for a specified symbol or when a
 -- calculated market value is reported to CXA. The specified symbol may not trade on CXA, but
 -- instead could represent index or iNAV values reported to CXA from third parties as indicated by
@@ -1590,7 +1590,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.calculated_value_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: Sent whenever an execution on CXA or off-exchange trade reported to CXA is
 -- cancelled. A trade correction is performed by sending a Trade Break message followed by a new
 -- Trade message with the corrected size and price. Applications that simply build a CXA book can
@@ -1639,7 +1639,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trade_break_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: Trade flags.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.flags = {}
@@ -1690,7 +1690,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.flags.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Provides information about executions of non-displayed and undisclosed orders
 -- (including auction executions of undisclosed orders), on the CXA book or executions that occur
 -- off-exchange and reported to CXA. Trade messages for on-exchange electronic executions are
@@ -1788,7 +1788,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trade_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: Sent whenever a booked order is cancelled or leaves the order book. The
 -- Order Id refers to the Order Id of the original Add Order message.
 
@@ -1835,7 +1835,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.delete_order_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: Sent whenever an open order is visibly modified. The Order Id refers to the
 -- Order Id of the original Add Order message. Modify Order messages that appear to be "no ops"
 -- (i.e., they do not appear to modify any relevant fields) will still lose priority.
@@ -1895,7 +1895,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.modify_order_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Message: Sent when a visible order on the CXA book is partially reduced.
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.reduce_size_message = {}
@@ -1945,7 +1945,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.reduce_size_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed At Price Message: Used to update lit orders that have fully or partially executed
 -- in an auction. There is one Order Executed at Price message per auction trade, which includes the
 -- order IDs of both resting orders matched in the trade. Each message is followed by either a
@@ -2023,7 +2023,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.order_executed_at_price_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent when a visible order on the CXA book is executed in whole or in
 -- part. The execution price equals the order price found in the original Add Order message or the
 -- order price in the latest Modify Order message referencing the Order Id.
@@ -2091,7 +2091,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.order_executed_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Represents a newly accepted visible or undisclosed order on the CXA book.
 -- Includes a day-specific Order Id assigned by CXA to the order.
 
@@ -2162,7 +2162,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.add_order_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: Indicates the current trading status of a security. A Trading Status
 -- message will be sent whenever trading status changes for a security.
 
@@ -2221,7 +2221,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.trading_status_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: Instructs feed recipients to clear all orders for the CXA book in the unit
 -- specified in the Sequenced Unit Header. Distributed in rare recovery events such as a datacentre
 -- fail-over.
@@ -2265,7 +2265,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.unit_clear_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.payload = {}
@@ -2332,7 +2332,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message_header = {}
@@ -2378,7 +2378,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message = {}
@@ -2448,7 +2448,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.heartbeat = {}
@@ -2467,7 +2467,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.messages = {}
@@ -2495,7 +2495,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.messages.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.packet_header = {}
@@ -2552,7 +2552,7 @@ cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_cxaequities_multicastdepthofbook_pitch_v1_0_12.packet = {}

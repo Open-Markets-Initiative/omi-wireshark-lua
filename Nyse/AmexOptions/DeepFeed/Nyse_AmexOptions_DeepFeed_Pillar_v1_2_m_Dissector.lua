@@ -334,7 +334,7 @@ end
 -- Nyse AmexOptions DeepFeed Pillar 1.2.m Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Auction ID for CUBE/COA
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_id = {}
@@ -362,7 +362,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price: The price at which all eligible auction-only interest would
 -- trade, subject to auction collars.
 
@@ -391,7 +391,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Indicates the Auction Status.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_status = {}
@@ -425,7 +425,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of Auction.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_type = {}
@@ -473,7 +473,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.begin_seq_num = {}
@@ -501,7 +501,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.begin_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Customer or Firm capacity specified with the order. Only valid for BOLD (Type = B).
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.capacity = {}
@@ -561,7 +561,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.capacity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.channel_id = {}
@@ -589,7 +589,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.channel_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close: The Last price of the series for the day. Use the Price scale from the series index
 -- mapping.
 
@@ -618,7 +618,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.close.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only Indicator: Closing Only Indicator.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.closing_only_indicator = {}
@@ -663,7 +663,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.closing_only_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price: The price at which all interest on the book can trade, including
 -- auction and imbalance offset interest, and disregarding auction collars.
 
@@ -692,7 +692,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: Number of Underlying shares per option contract
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.contract_multiplier = {}
@@ -720,7 +720,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.contract_multiplier.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Unique identifier for this Cross Trade.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.cross_id = {}
@@ -748,7 +748,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.cross_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Reason for the crossing from the opening and re-opening auction.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.cross_type = {}
@@ -796,7 +796,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.cross_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt = {}
@@ -824,7 +824,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Indicator: Capacity of the order.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.cust_indicator = {}
@@ -872,7 +872,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.cust_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -915,7 +915,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.delivery_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.end_seq_num = {}
@@ -943,7 +943,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.end_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eth Eligible: The Outright series for the underlying symbol is eligible for Extended Trading
 -- Sessions. 0 - Not eligible, 1 - Eligible.
 
@@ -977,7 +977,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.eth_eligible.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.exchange_code = {}
@@ -1046,7 +1046,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.exchange_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: The market participant's firm ID (always space). ' ' - (space or 0x20)
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.firm_id = {}
@@ -1071,7 +1071,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.firm_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: Halt condition.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.halt_condition = {}
@@ -1161,7 +1161,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.halt_condition.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The Highest price of the series for the day. Use the Price scale from the series
 -- index mapping.
 
@@ -1190,7 +1190,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.high_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.id = {}
@@ -1218,7 +1218,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: The side of the TotalImbalanceQty.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.imbalance_side = {}
@@ -1266,7 +1266,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.imbalance_side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price: The price at which the highest number of contracts would trade, subject
 -- to auction collars.
 
@@ -1295,7 +1295,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.indicative_match_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -1324,7 +1324,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.last_seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state as of this symbol sequence number.
 
@@ -1353,7 +1353,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Late Close Eligible: The Outright series for the underlying symbol is eligible for a later Core
 -- session close. 0 - Not eligible, 1 - Eligible.
 
@@ -1387,7 +1387,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.late_close_eligible.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: Leg Ratio. This field will repeat for each leg.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty = {}
@@ -1415,7 +1415,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type: Leg Security Type. This field will repeat for each leg.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.leg_security_type = {}
@@ -1463,7 +1463,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.leg_security_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Leg side. This field will repeat for each leg.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.leg_side = {}
@@ -1508,7 +1508,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.leg_side.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.lot_size = {}
@@ -1536,7 +1536,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.lot_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The Lowest price of the series for the day. Use the Price scale from the series index
 -- mapping.
 
@@ -1565,7 +1565,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.low_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar: Legal width offer for option
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.lower_collar = {}
@@ -1593,7 +1593,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.lower_collar.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.market_id = {}
@@ -1631,7 +1631,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.market_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: The total market order imbalance quantity at the Indicative Match Price.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty = {}
@@ -1659,7 +1659,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.market_state = {}
@@ -1713,7 +1713,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.market_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Option maturity date - YYMMDD
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.maturity_date = {}
@@ -1745,7 +1745,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.maturity_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.message_size = {}
@@ -1773,7 +1773,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.message_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.message_type = {}
@@ -1831,7 +1831,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum trade price increment for this security on the Pillar equity markets, in 100ths
 -- of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only
 -- populated for the Top and Deep feeds, not for the Complex feed.
@@ -1861,7 +1861,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.mpv.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.nanoseconds = {}
@@ -1889,7 +1889,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.nanoseconds.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Id: The new Order ID of the replacement order
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.new_order_id = {}
@@ -1917,7 +1917,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.new_order_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.next_source_seq_num = {}
@@ -1945,7 +1945,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.next_source_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Legs: Number of legs in complex symbol. 2 - 12
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.no_of_legs = {}
@@ -1973,7 +1973,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.no_of_legs.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Displayed Trade Trade Cond 1: Settlement related conditions.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.non_displayed_trade_trade_cond_1 = {}
@@ -2066,7 +2066,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.non_displayed_trade_trade_cond_1.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.number_msgs = {}
@@ -2094,7 +2094,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.number_msgs.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: The First price of the series for the day. Use the Price scale from the series index
 -- mapping.
 
@@ -2123,7 +2123,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.open.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Symbol Root: Root symbol for options in OCC symbology (EX. BRKB)
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.option_symbol_root = {}
@@ -2164,7 +2164,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.option_symbol_root.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Status Halt Condition: Halt condition for option series.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.options_status_halt_condition = {}
@@ -2209,7 +2209,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_status_halt_condition.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Status Market State: The current Market State.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.options_status_market_state = {}
@@ -2263,7 +2263,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_status_market_state.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The unique ID assigned by the matching engine to this order.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.order_id = {}
@@ -2291,7 +2291,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.order_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: The number of contracts paired off at the Indicative Match Price.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.paired_qty = {}
@@ -2319,7 +2319,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.paired_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: OCC Number for the Clearing firm specified with the order. '0' - (0x00) indicates
 -- OCC Number was not specified. Only valid for BOLD (Type = B).
 
@@ -2348,7 +2348,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.participant.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.pkt_size = {}
@@ -2376,7 +2376,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.pkt_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Change: Defaulted to '0'. If the price didn't change, order keeps position. If price
 -- changed, order loses position.
 
@@ -2405,7 +2405,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.position_change.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day's closing price for this security.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.prev_close_price = {}
@@ -2433,7 +2433,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.prev_close_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day's closing volume for the security.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.prev_close_volume = {}
@@ -2461,7 +2461,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.prev_close_volume.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The order price. Use with the Price Scale from the series index mapping.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.price = {}
@@ -2489,7 +2489,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0. SSR Triggering Trade Price or Indication Low Price depending on
 -- Security Status.
 
@@ -2518,7 +2518,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.price_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0. Indication High Price if securityStatus = G or I.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.price_2 = {}
@@ -2546,7 +2546,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.price_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: Price resolution.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.price_resolution = {}
@@ -2580,7 +2580,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.price_resolution.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.price_scale_code = {}
@@ -2614,7 +2614,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.price_scale_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Price type indicator.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.price_type = {}
@@ -2647,7 +2647,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.price_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable Flag: Indicates whether trade is included in total volume.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.printable_flag = {}
@@ -2680,7 +2680,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.printable_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.product_id = {}
@@ -2708,7 +2708,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.product_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Put or Call indicator.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.put_or_call = {}
@@ -2741,7 +2741,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.put_or_call.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.request_seq_num = {}
@@ -2769,7 +2769,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.request_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.reserved_1 = {}
@@ -2797,7 +2797,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for Future use
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.reserved_2 = {}
@@ -2825,7 +2825,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.reserved_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.reserved_3 = {}
@@ -2853,7 +2853,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.reserved_3.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.reserved_4 = {}
@@ -2881,7 +2881,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.reserved_4.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information. 0 -
 -- deliver via UDP
 
@@ -2914,7 +2914,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.retransmit_method.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Side: Side of the RFQ.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.rfq_side = {}
@@ -2959,7 +2959,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.rfq_side.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Status: Status field for CUBE/COA
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.rfq_status = {}
@@ -3004,7 +3004,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.rfq_status.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.round_lot = {}
@@ -3049,7 +3049,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.round_lot.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 4: Reserved for future use
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.second_reserved_4 = {}
@@ -3077,7 +3077,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.second_reserved_4.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.seconds = {}
@@ -3105,7 +3105,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.seconds.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.security_status = {}
@@ -3189,7 +3189,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.security_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Pillar markets.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.security_type = {}
@@ -3276,7 +3276,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.security_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.seq_num = {}
@@ -3304,7 +3304,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.seq_num.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Index: The unique ID of this series within this market.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.series_index = {}
@@ -3373,7 +3373,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.series_index.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Seq Num: The sequence number of this message in the set of all messages for this series
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.series_seq_num = {}
@@ -3401,7 +3401,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.series_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Status: The new status that this series is transitioning to.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.series_status = {}
@@ -3470,7 +3470,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.series_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Type: Identifies series type.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.series_type = {}
@@ -3505,7 +3505,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.series_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x20.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.session_state = {}
@@ -3543,7 +3543,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.session_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side of the order (Buy/Sell).
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.side = {}
@@ -3588,7 +3588,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
 -- NULL.
 
@@ -3630,7 +3630,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.source_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -3671,7 +3671,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.source_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset (UTC Time) from the Time Reference message.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.source_time_ns = {}
@@ -3699,7 +3699,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.source_time_ns.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.ssr_state = {}
@@ -3744,7 +3744,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.ssr_state.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: Only populated when securityStatus = A and this security is listed on
 -- this exchange. Otherwise defaulted to space (0x20).
 
@@ -3856,7 +3856,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.ssr_triggering_exchange_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: Default value is 0. Only populated when securityStatus = A and this
 -- security is listed on this exchange.
 
@@ -3885,7 +3885,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.ssr_triggering_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.status = {}
@@ -3951,7 +3951,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price. ASCII 0-9 with optional decimal point. EG:51.75, 123 (Option only)
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.strike_price = {}
@@ -3992,7 +3992,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.strike_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.symbol = {}
@@ -4033,7 +4033,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The unique ID of this symbol for all products within this market.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.symbol_index = {}
@@ -4061,7 +4061,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.symbol_index.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: Reserved for future use. Ignore any content.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.symbol_seq_num = {}
@@ -4089,7 +4089,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.symbol_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.system_id = {}
@@ -4117,7 +4117,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.system_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Default value is 0. Format: HHMMSSmmm. SSR Trigger Time if securityStatus = A.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.time = {}
@@ -4155,7 +4155,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: The total imbalance quantity at the Indicative Match Price.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty = {}
@@ -4183,7 +4183,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Quantity
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.total_quantity = {}
@@ -4211,7 +4211,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.total_quantity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts = {}
@@ -4239,7 +4239,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: The cumulative volume for the series throughout the day.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.total_volume = {}
@@ -4267,7 +4267,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.total_volume.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 1: Settlement related conditions.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.trade_cond_1 = {}
@@ -4351,7 +4351,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.trade_cond_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique ID assigned by the matching engine to this execution.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.trade_id = {}
@@ -4379,7 +4379,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.trade_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type: Order Type of CUBE/BOLD/COA
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.type = {}
@@ -4436,7 +4436,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Index: Underlying stock mapping index
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.underlying_index = {}
@@ -4464,7 +4464,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.underlying_index.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying symbol for options in NYSE symbology (EX. BRK B)
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.underlying_symbol = {}
@@ -4505,7 +4505,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.underlying_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: The Unit of Trade in shares for this security on the Pillar equity markets. Valid
 -- values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex
 -- feed.
@@ -4535,7 +4535,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.unit_of_trade.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar: Legal width bid for option
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.upper_collar = {}
@@ -4563,7 +4563,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.upper_collar.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The order quantity in contracts
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.volume = {}
@@ -4591,7 +4591,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price: RFQ Price
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.working_price = {}
@@ -4619,7 +4619,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.working_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price Calculate
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price_calculate = {}
@@ -4659,7 +4659,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price_calculat
   return nyse_amexoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price Calculate
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price_calculate = {}
@@ -4699,7 +4699,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price_calculate
   return nyse_amexoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Calculate
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.high_price_calculate = {}
@@ -4739,7 +4739,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.high_price_calculate.dissect = function(
   return nyse_amexoptions_deepfeed_pillar_v1_2_m.high_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price Calculate
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.indicative_match_price_calculate = {}
@@ -4779,7 +4779,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.indicative_match_price_calculate.dissect
   return nyse_amexoptions_deepfeed_pillar_v1_2_m.indicative_match_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Calculate
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.low_price_calculate = {}
@@ -4819,7 +4819,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.low_price_calculate.dissect = function(b
   return nyse_amexoptions_deepfeed_pillar_v1_2_m.low_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Calculate
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.price_calculate = {}
@@ -4859,7 +4859,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.price_calculate.dissect = function(buffe
   return nyse_amexoptions_deepfeed_pillar_v1_2_m.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.timestamp = {}
@@ -4909,7 +4909,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.timestamp.dissect = function(buffer, off
   return nyse_amexoptions_deepfeed_pillar_v1_2_m.source_time_ns.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price Calculate
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.working_price_calculate = {}
@@ -4954,7 +4954,7 @@ end
 -- Dissect Nyse AmexOptions DeepFeed Pillar 1.2.m
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Outright Series Summary Message: Published every 60 seconds on a separate multicast
 -- channel. Provides high, low, open, close and total volume per series.
 
@@ -5032,7 +5032,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_outright_series_summary_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Trade Cancel Message: Published when an earlier trade has been reported in error.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.options_trade_cancel_message = {}
@@ -5086,7 +5086,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_trade_cancel_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Cross Trade Message: Published on completion of a crossing from the opening and
 -- re-opening auction, showing the bulk volume that traded in the auction.
 
@@ -5153,7 +5153,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_cross_trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Non Displayed Trade Message: Published as a result of a match between two non-displayed
 -- orders.
 
@@ -5236,7 +5236,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_non_displayed_trade_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Series Rfq Message: Published for outright series. Generated by the matching engine to
 -- solicit interest in an auction or order.
 
@@ -5330,7 +5330,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_series_rfq_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Add Order Refresh Message: Sent as part of a refresh response for every order currently
 -- resting on the book.
 
@@ -5424,7 +5424,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_add_order_refresh_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Imbalance Message: Published every 5 seconds, during opening and re-opening auctions to
 -- update price and volume information.
 
@@ -5554,7 +5554,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_imbalance_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Replace Order Message: Published when a cancel/replace order is received. The resting
 -- order is replaced with a new order containing the same outright or complex series, side and
 -- attribution, a new Order ID, and the price and size specified.
@@ -5638,7 +5638,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_replace_order_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Order Execution Message: Sent when an order is partially or fully executed.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.options_order_execution_message = {}
@@ -5728,7 +5728,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_order_execution_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Delete Order Message: Published when an order is taken off of the book for any reason
 -- except for full execution.
 
@@ -5791,7 +5791,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_delete_order_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Modify Order Message: Sent when the price or volume of an order is changed due to an
 -- event other than a cancel-replace, or full or partial execution.
 
@@ -5866,7 +5866,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_modify_order_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Add Order Message: Published when a new visible order has been received and added to the
 -- book.
 
@@ -5949,7 +5949,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_add_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds.
 
@@ -5992,7 +5992,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.heartbeat_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: Sent immediately via TCP/IP in response to the client's request for
 -- retransmission, refresh or Symbol Mapping messages.
 
@@ -6059,7 +6059,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.request_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: Sent over the Retransmission multicast channels to inform clients of
 -- unavailability of a range of messages.
 
@@ -6114,7 +6114,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.message_unavailable_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: Sent by clients via TCP/IP requesting the Symbol Index
 -- Mapping messages for one or all symbols in a specified channel.
 
@@ -6173,7 +6173,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.symbol_index_mapping_request_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Sent by clients via TCP/IP to request a refresh of the state of one or
 -- all symbols in a specific channel.
 
@@ -6228,7 +6228,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.refresh_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.full_refresh_header = {}
@@ -6274,7 +6274,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.full_refresh_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels.
 
@@ -6343,7 +6343,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.refresh_header_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Sent by clients via TCP/IP to request retransmission of missed
 -- messages.
 
@@ -6402,7 +6402,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.retransmission_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Series Index Mapping Leg
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.complex_series_index_mapping_leg = {}
@@ -6462,7 +6462,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.complex_series_index_mapping_leg.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Series Index Mapping Message: Published over the real-time data channels at system
 -- startup or in the context of a refresh sequence. Provides referential data for a single specified
 -- options complex series.
@@ -6535,7 +6535,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.complex_series_index_mapping_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Status Message: Informs clients of changes in the status of a specific option outright
 -- series and complex series, such as Trading Halts.
 
@@ -6609,7 +6609,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.options_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Series Index Mapping Message: Published over the real-time data channels at system
 -- startup or in the context of a refresh sequence. Provides referential data for a single specified
 -- options outright series.
@@ -6720,7 +6720,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.outright_series_index_mapping_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: Informs clients of changes in the status of a specific security or
 -- underlying symbol, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -6830,7 +6830,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.security_status_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery, the publisher may send a full state
 -- refresh for every symbol or series affected, preceded by a Symbol Clear message.
 
@@ -6892,7 +6892,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.symbol_clear_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: Published over the real-time data channels at system startup or in
 -- the context of a refresh sequence. Provides referential data for a single specified symbol or
 -- underlying symbol.
@@ -7004,7 +7004,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.symbol_index_mapping_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: Sent at the start of every second during periods of active data
 -- publication.
 
@@ -7062,7 +7062,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.source_time_reference_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: Sent to reset the Message Sequence Number at start of day, or in
 -- response to failure recoveries.
 
@@ -7124,7 +7124,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.sequence_number_reset_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.payload = {}
@@ -7170,7 +7170,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.message_header = {}
@@ -7216,7 +7216,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.message = {}
@@ -7286,7 +7286,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.heartbeat = {}
@@ -7305,7 +7305,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.messages = {}
@@ -7333,7 +7333,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.messages.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.send_time = {}
@@ -7396,7 +7396,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.send_time.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.packet_header = {}
@@ -7457,7 +7457,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_amexoptions_deepfeed_pillar_v1_2_m.packet = {}

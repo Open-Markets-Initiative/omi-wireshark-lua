@@ -376,7 +376,7 @@ end
 -- Lseg TradeEcho Mifid2PostTradeRecovery Gtp 28.2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agency Cross Indicator: Agency cross indicator short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.agency_cross_indicator = {}
@@ -426,7 +426,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.agency_cross_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo Transaction Flag: ALGO when the trade is an algorithmic trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.algo_transaction_flag = {}
@@ -461,7 +461,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.algo_transaction_flag.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Indicator: Algorithmic indicator short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.algorithmic_indicator = {}
@@ -511,7 +511,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.algorithmic_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amendment Flag: AMND when the trade is an amendment.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.amendment_flag = {}
@@ -546,7 +546,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.amendment_flag.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Apa Received Date And Time: Date and time when the transaction was received by an APA.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.apa_received_date_and_time = {}
@@ -581,7 +581,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.apa_received_date_and_time.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.auction_type = {}
@@ -624,7 +624,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.auction_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Daily Turnover Adt: Average Daily Turnover as reported by the Source Venue.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.average_daily_turnover_adt = {}
@@ -655,7 +655,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.average_daily_turnover_adt.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Transaction Flag: BENC when the trade is a benchmark trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.benchmark_transaction_flag = {}
@@ -690,7 +690,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.benchmark_transaction_flag.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Ask Price: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.best_closing_ask_price = {}
@@ -721,7 +721,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.best_closing_ask_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Ask Size: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.best_closing_ask_size = {}
@@ -755,7 +755,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.best_closing_ask_size.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Bid Price: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.best_closing_bid_price = {}
@@ -786,7 +786,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.best_closing_bid_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Bid Size: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.best_closing_bid_size = {}
@@ -820,7 +820,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.best_closing_bid_size.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancellation Flag: CANC when the trade is a cancellation.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.cancellation_flag = {}
@@ -855,7 +855,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.cancellation_flag.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Indicator: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.closing_price_indicator = {}
@@ -898,7 +898,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.closing_price_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contingent Transaction Flag: CONT when the trade is a contingent trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.contingent_transaction_flag = {}
@@ -933,7 +933,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.contingent_transaction_flag.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages to follow, not including any Replay and Recovery Complete messages.
 -- This will be zero if Status is not 'A'.
 
@@ -962,7 +962,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency Code as per ISO 4217. For additional currencies supported refer to the
 -- Additional Field Values section of this document.
 
@@ -998,7 +998,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.currency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Da Full Details Flag: FULA for full details of an earlier daily aggregated trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.da_full_details_flag = {}
@@ -1033,7 +1033,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.da_full_details_flag.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Aggregated Transaction Flag: DATF when the trade is a daily aggregated trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.daily_aggregated_transaction_flag = {}
@@ -1068,7 +1068,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.daily_aggregated_transaction_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Enrichment Type: Deferral or enrichment type short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.deferral_enrichment_type = {}
@@ -1151,7 +1151,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.deferral_enrichment_type.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duplicative Indicator: Duplicative indicator short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.duplicative_indicator = {}
@@ -1207,7 +1207,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.duplicative_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.dynamic_circuit_breaker_tolerances = {}
@@ -1238,7 +1238,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.dynamic_circuit_breaker_toler
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Reference Price: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.dynamic_reference_price = {}
@@ -1269,7 +1269,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.dynamic_reference_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Date Of The Contract: Start date of the contract. Blank if not applicable.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.effective_date_of_the_contract = {}
@@ -1307,7 +1307,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.effective_date_of_the_contrac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emission Allowance Type: Emission Allowance Type. Blank if not applicable.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.emission_allowance_type = {}
@@ -1358,7 +1358,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.emission_allowance_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esma Standard Deferral Flags: ESMA standard deferral flag.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.esma_standard_deferral_flags = {}
@@ -1415,7 +1415,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.esma_standard_deferral_flags.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Esma Supplementary Deferral Flags: ESMA supplementary deferral flag.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.esma_supplementary_deferral_flags = {}
@@ -1463,7 +1463,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.esma_supplementary_deferral_f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Session transition event.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.event_code = {}
@@ -1519,7 +1519,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.event_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange For Physicals Flag: Package or exchange for physicals trade, TPAC or XFPH.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.exchange_for_physicals_flag = {}
@@ -1561,7 +1561,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.exchange_for_physicals_flag.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fa Full Details Flag: FULJ for full details of an earlier four weeks aggregation trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.fa_full_details_flag = {}
@@ -1596,7 +1596,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.fa_full_details_flag.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Trade High: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.fifty_two_week_trade_high = {}
@@ -1627,7 +1627,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.fifty_two_week_trade_high.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Trade Low: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.fifty_two_week_trade_low = {}
@@ -1658,7 +1658,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.fifty_two_week_trade_low.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Four Weeks Aggregation Flag: FWAF when the trade is a four weeks aggregation trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.four_weeks_aggregation_flag = {}
@@ -1693,7 +1693,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.four_weeks_aggregation_flag.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Id: Group/Segment ID if Request Level is 1. Blank if not.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.group_id = {}
@@ -1728,7 +1728,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.group_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iau Paired Size: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.iau_paired_size = {}
@@ -1762,7 +1762,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.iau_paired_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iau Price: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.iau_price = {}
@@ -1793,7 +1793,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.iau_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.imbalance_direction = {}
@@ -1836,7 +1836,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.imbalance_direction.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Quantity: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.imbalance_quantity = {}
@@ -1870,7 +1870,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.imbalance_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier if Request Level is 0. Blank if not.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.instrument = {}
@@ -1898,7 +1898,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.instrument.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code: Instrument identification number (UPI or ISIN code).
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.instrument_identification_code = {}
@@ -1933,7 +1933,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.instrument_identification_cod
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code Type: Type of the instrument identification code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.instrument_identification_code_type = {}
@@ -1975,7 +1975,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.instrument_identification_cod
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of an instrument.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.isin = {}
@@ -2010,7 +2010,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.isin.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.last_trade_price = {}
@@ -2041,7 +2041,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.last_trade_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Quantity: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.last_trade_quantity = {}
@@ -2075,7 +2075,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.last_trade_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Time: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.last_trade_time = {}
@@ -2103,7 +2103,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.last_trade_time.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ld Full Details Flag: FULF for full details of an earlier limited details trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.ld_full_details_flag = {}
@@ -2138,7 +2138,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.ld_full_details_flag.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lei Of Clearing House: Clearing house which the transaction will be cleared through. Blank if not
 -- applicable.
 
@@ -2174,7 +2174,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.lei_of_clearing_house.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.length = {}
@@ -2202,7 +2202,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limited Details Flag: LMTF when the trade is a limited details trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.limited_details_flag = {}
@@ -2237,7 +2237,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.limited_details_flag.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status of the login request.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.login_status = {}
@@ -2302,7 +2302,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.login_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Closing Price Flag: CLSE for a benchmark transaction executed at the market closing price.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.market_closing_price_flag = {}
@@ -2337,7 +2337,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.market_closing_price_flag.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.market_data_group = {}
@@ -2365,7 +2365,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.market_data_group.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Mechanism: Market mechanism on which the transaction was executed.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.market_mechanism = {}
@@ -2436,7 +2436,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.market_mechanism.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matched Principal Trade Flag: MTCH when the trade is a matched principal trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.matched_principal_trade_flag = {}
@@ -2471,7 +2471,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.matched_principal_trade_flag.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date Of The Contract: Termination date of the financial instrument's contract. Blank if
 -- not applicable.
 
@@ -2510,7 +2510,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.maturity_date_of_the_contract
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message_count = {}
@@ -2538,7 +2538,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message_count.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message_length = {}
@@ -2566,7 +2566,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message_type = {}
@@ -2625,7 +2625,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missing Price Price Conditions: Missing Price (ESMA) / Price Conditions (FCA), PNDG or NOAP.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.missing_price_price_conditions = {}
@@ -2667,7 +2667,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.missing_price_price_condition
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Indicator: Modification indicator short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.modification_indicator = {}
@@ -2720,7 +2720,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.modification_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Indicator: Negotiation indicator short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.negotiation_indicator = {}
@@ -2785,7 +2785,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.negotiation_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Trade Flag: NEGO when the trade is a negotiation trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.negotiation_trade_flag = {}
@@ -2820,7 +2820,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.negotiation_trade_flag.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.new_end_time = {}
@@ -2859,7 +2859,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.new_end_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Price Contribution To Discovery: TNCP when the trade does not contribute to the price
 -- discovery process.
 
@@ -2895,7 +2895,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.non_price_contribution_to_dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Price Forming Transactions Flag: NPFT when the trade is a non-price forming trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.non_price_forming_transactions_flag = {}
@@ -2930,7 +2930,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.non_price_forming_transaction
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notation Of The Quantity In Measurement Unit: Indication of measurement units used to represent
 -- the value in the Quantity in Measurement Unit.
 
@@ -2966,7 +2966,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.notation_of_the_quantity_in_m
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Notional value relevant to the security, limited to a precision of
 -- {DECIMAL-19/18}.
 
@@ -3014,7 +3014,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.notional_amount.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency: Major currency in which the notional amount is denominated.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.notional_currency = {}
@@ -3049,7 +3049,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.notional_currency.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nt Large In Scale Flag: NTLS for a negotiated trade larger than LIS brought onto a venue.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.nt_large_in_scale_flag = {}
@@ -3084,7 +3084,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.nt_large_in_scale_flag.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nt Liquidity Flag: Negotiated trade liquidity indication, NLIQ or OILQ.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.nt_liquidity_flag = {}
@@ -3126,7 +3126,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.nt_liquidity_flag.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nt Pre Trade Transparency Flag: NETW for a negotiated trade with a pre trade transparency waiver.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.nt_pre_trade_transparency_flag = {}
@@ -3161,7 +3161,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.nt_pre_trade_transparency_fla
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nt Price Conditions Flag: PRIC when the negotiated trade is subject to conditions other than the
 -- current market price.
 
@@ -3197,7 +3197,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.nt_price_conditions_flag.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Count of all trades for the day.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.number_of_trades = {}
@@ -3225,7 +3225,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.number_of_trades.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.number_of_trades_on_book_only = {}
@@ -3253,7 +3253,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.number_of_trades_on_book_only
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Automated Indicator: Off book automated indicator.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.off_book_automated_indicator = {}
@@ -3306,7 +3306,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.off_book_automated_indicator.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Closing Price: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.official_closing_price = {}
@@ -3337,7 +3337,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.official_closing_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Opening Price: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.official_opening_price = {}
@@ -3368,7 +3368,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.official_opening_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Indicator: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.opening_price_indicator = {}
@@ -3411,7 +3411,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.opening_price_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book type the status applies to.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.order_book_type = {}
@@ -3443,7 +3443,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.order_book_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Portfolio Transaction Flag: PORT when the trade is a portfolio trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.portfolio_transaction_flag = {}
@@ -3478,7 +3478,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.portfolio_transaction_flag.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Trade Deferral Reason: Post trade deferral reason short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.post_trade_deferral_reason = {}
@@ -3561,7 +3561,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.post_trade_deferral_reason.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The trade price, limited to a precision of {DECIMAL-19/18}. Will be set to default value
 -- (20 spaces) if there is a pending price (PNDG). In case of transactions under ESMA jurisdiction,
 -- will be set to default value (20 spaces) if price is not available (NOAP).
@@ -3610,7 +3610,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Band Tolerances: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.price_band_tolerances = {}
@@ -3641,7 +3641,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.price_band_tolerances.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Formation Indicator: Price formation indicator short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.price_formation_indicator = {}
@@ -3700,7 +3700,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.price_formation_indicator.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Major Currency Price Currency: Major currency in which the price is expressed (applicable
 -- if the price is expressed as monetary value). Currency Code as per ISO 4217. Price Major Currency
 -- (FCA 2017/587) / Price Currency (ESMA, FCA 2017/583).
@@ -3737,7 +3737,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.price_major_currency_price_cu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation: Indicates if the price is expressed in monetary value, in percentage or yield.
 -- Will be set to default value (4 spaces) if not available.
 
@@ -3786,7 +3786,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.price_notation.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Deferral Reason Flag: Post trade deferral reason, SIZE or LRGS.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.pt_deferral_reason_flag = {}
@@ -3828,7 +3828,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.pt_deferral_reason_flag.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Illiquid Flag: ILQD when publication is deferred for an illiquid instrument.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.pt_illiquid_flag = {}
@@ -3863,7 +3863,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.pt_illiquid_flag.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Date And Time: Date and time when the transaction was published.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.publication_date_and_time = {}
@@ -3898,7 +3898,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.publication_date_and_time.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The number of units of the financial instrument or the number of derivative contracts
 -- in the trade, limited to a precision of {DECIMAL-19/18}. Will be set to default value (20 spaces)
 -- if quantity is not available. In case of transactions under FCA jurisdiction, will be set to
@@ -3948,7 +3948,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity In Measurement Unit: The Quantity in Measurement Unit, limited to a precision of IEEE
 -- 754 Double Standard.
 
@@ -3996,7 +3996,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.quantity_in_measurement_unit.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Status: Status of the recovery request.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.recovery_status = {}
@@ -4061,7 +4061,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.recovery_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Type: The type of messages to be replayed.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.recovery_type = {}
@@ -4099,7 +4099,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.recovery_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Indicator: Reference price indicator short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reference_price_indicator = {}
@@ -4179,7 +4179,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reference_price_indicator.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Transaction Flag: RFPT when the trade is a reference price trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reference_price_transaction_flag = {}
@@ -4214,7 +4214,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reference_price_transaction_f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: The value set in this will be echoed back in the corresponding Recovery Response and
 -- Recovery Complete. The system will not validate uniqueness of the set value.
 
@@ -4243,7 +4243,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.request_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Level: Defines the level of the request.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.request_level = {}
@@ -4277,7 +4277,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.request_level.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Order Book Type: Only considered if the Request Level is 0. If specified, only data
 -- related to the specified order book type is provided. If not specified, data for all available
 -- book types for the instrument are provided. For Recovery Type = 3 (Statistics) this has to be set
@@ -4313,7 +4313,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.request_order_book_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reserved_1 = {}
@@ -4341,7 +4341,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reserved_12 = {}
@@ -4369,7 +4369,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reserved_12.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reserved_4 = {}
@@ -4397,7 +4397,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reserved_4.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reserved_8 = {}
@@ -4425,7 +4425,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.second_reserved_1 = {}
@@ -4453,7 +4453,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.second_reserved_1.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 4: Reserved for future use.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.second_reserved_4 = {}
@@ -4481,7 +4481,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.second_reserved_4.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.second_reserved_8 = {}
@@ -4509,7 +4509,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.second_reserved_8.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.security_exchange = {}
@@ -4544,7 +4544,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.security_exchange.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.segment = {}
@@ -4579,7 +4579,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.segment.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Only valid if Recovery Type = 2 (Trades). If specified, the trades reported with
 -- an equal or higher sequence number will be sent.
 
@@ -4608,7 +4608,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason for the session change.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.session_change_reason = {}
@@ -4640,7 +4640,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.session_change_reason.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Venue from which market data is received for the instrument.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.source_venue = {}
@@ -4672,7 +4672,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.source_venue.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Dividend Flag: SDIV when the trade is a special dividend trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.special_dividend_flag = {}
@@ -4707,7 +4707,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.special_dividend_flag.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Dividend Indicator: Special dividend indicator short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.special_dividend_indicator = {}
@@ -4757,7 +4757,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.special_dividend_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread: The spread on the floating leg, limited to a precision of IEEE 754 Double Standard. Blank
 -- if not applicable.
 
@@ -4805,7 +4805,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.spread.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.static_circuit_breaker_tolerances = {}
@@ -4836,7 +4836,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.static_circuit_breaker_tolera
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Reference Price: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.static_reference_price = {}
@@ -4867,7 +4867,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.static_reference_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Country Trading Venue Of Execution: Identification of the third-country trading venue where
 -- the transaction was executed.
 
@@ -4903,7 +4903,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.third_country_trading_venue_o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 4: Reserved for future use.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.third_reserved_4 = {}
@@ -4931,7 +4931,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.third_reserved_4.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.third_reserved_8 = {}
@@ -4959,7 +4959,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.third_reserved_8.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.tick_id = {}
@@ -4994,7 +4994,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.tick_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.timestamp = {}
@@ -5022,7 +5022,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.timestamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Transactions: Total Number of Transactions of aggregated trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.total_number_of_transactions = {}
@@ -5050,7 +5050,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.total_number_of_transactions.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_high = {}
@@ -5081,7 +5081,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_high.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High Off Book: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_high_off_book = {}
@@ -5112,7 +5112,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_high_off_book.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High On Book Only: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_high_on_book_only = {}
@@ -5143,7 +5143,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_high_on_book_only.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_low = {}
@@ -5174,7 +5174,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_low.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low Off Book: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_low_off_book = {}
@@ -5205,7 +5205,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_low_off_book.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low On Book Only: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_low_on_book_only = {}
@@ -5236,7 +5236,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_low_on_book_only.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Id: Unique Identifier generated for each trade report publication. A distinct
 -- identifier will be assigned for every life cycle events (new, amend and cancel).
 
@@ -5272,7 +5272,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trade_report_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date And Time: Date and time when the transaction was executed or agreed upon. If a trade
 -- is cancelled or amended, this field will contain the trading date and time of the original trade.
 -- Blank for aggregated publications: DATF, FWAF, AGFW.
@@ -5309,7 +5309,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trading_date_and_time.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mode: Trading mode in which the transaction was executed.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trading_mode = {}
@@ -5386,7 +5386,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trading_mode.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
 -- at the end of individual order book snapshots during a trading session. Blank if not applicable.
 
@@ -5443,7 +5443,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trading_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System: Type of trading system on which the transaction was executed. Blank if not
 -- specified in the underlying trade report or Venue of Execution is populated with SINT or XOFF.
 
@@ -5501,7 +5501,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.trading_system.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category: Transaction category short code.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.transaction_category = {}
@@ -5560,7 +5560,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.transaction_category.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Identification Code: A unique trade identifier. This identifier will be same across
 -- the trade life cycle (new, amend, cancel). The value will be right aligned.
 
@@ -5596,7 +5596,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.transaction_identification_co
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction To Be Cleared: Identifies if the firm intends to clear the transaction. ESMA field
 -- for derivatives. Blank if not applicable.
 
@@ -5647,7 +5647,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.transaction_to_be_cleared.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.turnover = {}
@@ -5678,7 +5678,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.turnover.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover On Book Only: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.turnover_on_book_only = {}
@@ -5709,7 +5709,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.turnover_on_book_only.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upfront Payment: The upfront payment exchanged as part of CDS transactions, limited to a
 -- precision of {DECIMAL-19/18}. Blank if not applicable.
 
@@ -5757,7 +5757,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.upfront_payment.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.username = {}
@@ -5792,7 +5792,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.username.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Book Definition Id: Book Definition ID sent by the venue.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.venue_book_definition_id = {}
@@ -5825,7 +5825,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.venue_book_definition_id.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.venue_instrument_id = {}
@@ -5860,7 +5860,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.venue_instrument_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution: Identification of the venue where the transaction was executed. XOFF = OTC,
 -- SINT = Systematic Internaliser, or the MIC corresponding to the relevant RM/MTF/OTF.
 
@@ -5896,7 +5896,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.venue_of_execution.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Publication: Identification of the regulatory regime under which the transaction was
 -- published. The value sent by the source venue is passed on. ECHO = UK APA Regulation, ECEU = EU
 -- APA Regulation, or the MIC corresponding to the relevant RM/MTF/OTF.
@@ -5933,7 +5933,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.venue_of_publication.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Type: Type sent by the venue.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.venue_type = {}
@@ -5968,7 +5968,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.venue_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vo Full Details Flag: FULV for full details of an earlier volume omission trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.vo_full_details_flag = {}
@@ -6003,7 +6003,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.vo_full_details_flag.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Cumulative volume of all trades for the trading day.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.volume = {}
@@ -6037,7 +6037,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.volume.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Omission Flag: VOLO when the trade is a volume omission trade.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.volume_omission_flag = {}
@@ -6072,7 +6072,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.volume_omission_flag.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.volume_on_book_only = {}
@@ -6106,7 +6106,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.volume_on_book_only.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.vwap = {}
@@ -6137,7 +6137,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.vwap.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap On Book Only: Not Applicable to TRADEcho
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.vwap_on_book_only = {}
@@ -6173,7 +6173,7 @@ end
 -- Dissect Lseg TradeEcho Mifid2PostTradeRecovery Gtp 28.2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Ii Trade Report Message: Sent to report the MiFID compliant details of a privately
 -- negotiated trade
 
@@ -6560,7 +6560,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.mifid_ii_trade_report_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Snapshot Message: A snapshot of an instrument's statistics that is used for recovery
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.statistics_snapshot_message = {}
@@ -6762,7 +6762,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.statistics_snapshot_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Should a specific instrument be subject to individual status change,
 -- such as suspension or halt, this will be communicated by the instrument status message
 
@@ -6829,7 +6829,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.instrument_status_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order-book types that are allowed for the instrument
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.allowed_book_types = {}
@@ -6880,7 +6880,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.allowed_book_types.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Used to disseminate a limited set of data for all configured
 -- instrument types on the real-time channels
 
@@ -7031,7 +7031,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.instrument_directory_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Broadcast at the start and end of day on TRADEcho. Session transition is
 -- advertised via one system event message for all instruments allocated to the same multicast
 -- channel
@@ -7083,7 +7083,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.system_event_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
 -- servicing a message replay or a recovery request.
 
@@ -7130,7 +7130,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.replay_and_recovery_complete_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Response Message: Used by the server to respond to a snapshot request on the recovery
 -- channel.
 
@@ -7185,7 +7185,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.recovery_response_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Used by the server to accept or reject a login request to the replay or
 -- recovery channel.
 
@@ -7228,7 +7228,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.login_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Request Message: Used by the client to request data on the recovery channel.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.recovery_request_message = {}
@@ -7298,7 +7298,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.recovery_request_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Used by the client to log in to the replay or recovery channel.
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.login_request_message = {}
@@ -7340,7 +7340,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.login_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.payload = {}
@@ -7391,7 +7391,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Tcp Message Header
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message_header = {}
@@ -7437,7 +7437,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Gtp Tcp Message
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message = {}
@@ -7503,7 +7503,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header: Gtp Tcp Unit Header
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.unit_header = {}
@@ -7557,7 +7557,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.unit_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.tcp_unit = {}
@@ -7670,7 +7670,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Tcp Packet
 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v28_2_1.packet = {}

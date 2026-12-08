@@ -218,7 +218,7 @@ end
 -- Tmx Tsx QuantumFeedLevel1 Xmt 2.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Required Poss Dup
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup = {}
@@ -252,7 +252,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Id: Admin ID for short window (1 to 255). Note: 0 is not allowed as a value.
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id = {}
@@ -280,7 +280,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Contains The Ask Price For The Symbol
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price = {}
@@ -324,7 +324,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Contains The Ask Size Volume For The Symbol
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size = {}
@@ -357,7 +357,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Contains The Bid Price For The Symbol
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price = {}
@@ -401,7 +401,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Contains The Bid Size Volume For The Symbol
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size = {}
@@ -434,7 +434,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot: Contains The Board Lot Size
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot = {}
@@ -467,7 +467,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker Number: An Exchange Assigned Public Number Uniquely Identifying A Partici Pating
 -- Organization Associated With A Buy Order
 
@@ -501,7 +501,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_broker_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Maximum Quantity: The Maximum Quantity Of A Mutual Fund Allowed To Purchase
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity = {}
@@ -534,7 +534,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Minimum Quantity: The Minimum Quantity Of A Mutual Fund Required To Purchase
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity = {}
@@ -567,7 +567,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bypass: An Indicator For Bypass Crosses Which Can Be Printed Outside Of The Protected Nbbo And
 -- Are Not Subject To Cross Interference
 
@@ -601,7 +601,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.bypass.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculated Closing Price: The Price At Which Moc Orders Will Trade At Closing It Is Published
 -- Only When Outside Acceptable Limits Set By The Exchange Triggering An Extension To The Moc Limit
 -- Order Entry Session
@@ -647,7 +647,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comment: A Text Field Corresponding To A Reason Code Entered When A Stock Is Halted Or The
 -- Initiator Of A Delayed Opening On A Stock Or When There Is A Change To The Rt Oddlot Trader On A
 -- Stock As Well This Is A System Produced Text Field To Describe The Disabling Of The Moc Session
@@ -675,7 +675,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.comment.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Type Of Crosses Originating From A Participating Organization Between Managed
 -- Accounts That Have The Same Manager
 
@@ -729,7 +729,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.cross_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: The Currency Associated With A Reported Price
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency = {}
@@ -762,7 +762,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cusip: Clearing And Settlement Registration Number
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.cusip = {}
@@ -787,7 +787,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.cusip.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Face Value: The Face Value Of A Debenture
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value = {}
@@ -831,7 +831,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Indicative Closing Price: The Calculated Closing Price That Will Maximize The Number Of
 -- Shares Matched Based On Closing Interest Only Moc Loc This Calculation Excludes Continuous Market
 -- Orders
@@ -877,7 +877,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hb Interval: Heartbeat interval in milliseconds (1 to 65536).
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval = {}
@@ -905,7 +905,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Reference Price: The Price That Establishes If A Given Limit Priced Market On Close Loc
 -- Order Can Contribute To The Moc Imbalance All Loc Orders That Are Priced Equal To Or More
 -- Aggressively Than This Price Will Contribute To The Moc Imbalance
@@ -951,7 +951,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: Indicates Which Side Has An Imbalance Volume For Market On Close
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side = {}
@@ -989,7 +989,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Volume: Identifies The Volume Of Shares Of The Imbalance Side For Market On Close
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume = {}
@@ -1022,7 +1022,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Conditional: Indicates A Firm Up Conditional To Firm Up Conditional Execution
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional = {}
@@ -1055,7 +1055,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Dark: Indicates The Passive Side Of The Trade Is Dark
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark = {}
@@ -1088,7 +1088,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Mid Only: Indicates A Dark Contra Midpoint Only Plus To Contra Midpoint Only Plus Execution
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only = {}
@@ -1121,7 +1121,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Price: Last Sale Price Of A Stock
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price = {}
@@ -1165,7 +1165,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: The Market On Which A Security Is Listed
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market = {}
@@ -1203,7 +1203,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Imbalance Side: Side Buy Or Sell Of The Market Order Imbalance Volume
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side = {}
@@ -1241,7 +1241,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Imbalance Volume: Indicates The Share Imbalance When Considering Moc Orders Only
 -- Note This Will Not Change From Freeze Period As Moc Orders Are Not Allowed After This Time
 
@@ -1275,7 +1275,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message from Header to Body inclusive
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length = {}
@@ -1303,7 +1303,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Eligible: Identifies Whether The Stock Is Eligible To Trade In The Market On Close Session
 -- Each Trading Day
 
@@ -1337,7 +1337,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_eligible.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of this message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length = {}
@@ -1365,7 +1365,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type = {}
@@ -1403,7 +1403,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Version: Message version number
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version = {}
@@ -1431,7 +1431,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Indicative Closing Price: The Calculated Closing Price That Will Maximize The Number Of
 -- Shares Matched Based On On Close Orders Moc Loc And Visible Continuous Market Orders Effectively
 -- This Is The Price At Which The Closing Print Would Occur At The Time Of Publication
@@ -1477,7 +1477,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Body
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body = {}
@@ -1505,7 +1505,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Trade: Indicates Whether The Trade Occurred At The Opening Or Was The First Board Lot
 -- Trade Of The Day Note That This Field Is Set To Y On Auction Trades That Occur When A Symbol Is
 -- Un Halted And On Closing Trades
@@ -1540,7 +1540,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.opening_trade.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Volume: The Number Of Moc And Loc Shares That Can Be Matched At The Reference Price
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume = {}
@@ -1573,7 +1573,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The Price In A Valid Currency
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.price = {}
@@ -1617,7 +1617,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Variation: This Field Indicates The Absolute Value Of The Percentage Of Deviation Of The
 -- Near Indicative Closing Price From The Reference Price
 
@@ -1662,7 +1662,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Type: The Product Type For A Symbol
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type = {}
@@ -1699,7 +1699,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Name
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name = {}
@@ -1731,7 +1731,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: Protocol major version number
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_version = {}
@@ -1771,7 +1771,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_version.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resume Trade Time: The Time At Which A Halted Stock Will Resume Trading
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time = {}
@@ -1809,7 +1809,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker Number: An Exchange Assigned Number Uniquely Identifying A Partici Pating
 -- Organization Associated With A Sell Order
 
@@ -1843,7 +1843,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_broker_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Maximum Quantity: The Maximum Quantity Of A Mutual Fund Allowed To Sell
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity = {}
@@ -1876,7 +1876,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Minimum Quantity: The Minimum Quantity Of A Mutual Fund Required To Sell
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity = {}
@@ -1909,7 +1909,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence 0: Reserved for future expansion, Value is 0
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0 = {}
@@ -1941,7 +1941,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence 1: Sequence per Stream Id of the Business message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1 = {}
@@ -1969,7 +1969,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Constant Session Id
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id = {}
@@ -1997,7 +1997,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Terms: Settlement Terms Associated With The Order
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms = {}
@@ -2044,7 +2044,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: Source Id of the Business message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id = {}
@@ -2079,7 +2079,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Frame
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame = {}
@@ -2111,7 +2111,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Group: An Identifier Of The Stock Group
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group = {}
@@ -2144,7 +2144,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock State: The State Of The Stock
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_state = {}
@@ -2180,7 +2180,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_state.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Stream Id per Source Id of the Business message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id = {}
@@ -2208,7 +2208,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: A Unique Alphanumeric Identifier For A Security
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.symbol = {}
@@ -2233,7 +2233,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.symbol.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Symbol: Indicates The Symbol Is A Test Symbol
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol = {}
@@ -2266,7 +2266,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Effective Date Of The Trade Will Be Filled Only When The Effective Date Is Different
 -- From The Current Date
 
@@ -2303,7 +2303,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: A Unique Identifier Per Stock Assigned To Each Trade
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number = {}
@@ -2336,7 +2336,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time Stamp: The Time At Which The Trade Occurred Manually Set When A Trade Is Added
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp = {}
@@ -2373,7 +2373,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System Time Stamp: The Time At Which The Event Being Reported Occurred In The Trading
 -- Engine
 
@@ -2409,7 +2409,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trading_system_time_stamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The Quantity Of Shares For An Order Or Trade
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume = {}
@@ -2442,7 +2442,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume Weighted Average Price Based On Trades Occurring In The Continuous Market For Moc
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap = {}
@@ -2491,7 +2491,7 @@ end
 -- Dissect Tmx Tsx QuantumFeedLevel1 Xmt 2.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.quote_message = {}
@@ -2549,7 +2549,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.quote_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Status Message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_status_message = {}
@@ -2623,7 +2623,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_status_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Imbalance Message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_imbalance_message = {}
@@ -2705,7 +2705,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_imbalance_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancelled Message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_cancelled_message = {}
@@ -2787,7 +2787,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_cancelled_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_report_message = {}
@@ -2897,7 +2897,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_report_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Message
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.symbol_status_message = {}
@@ -2999,7 +2999,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.symbol_status_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Message: Branch
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.business_message = {}
@@ -3024,7 +3024,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.business_message.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Header: Xmt Business Header
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.business_header = {}
@@ -3082,7 +3082,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.business_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Message: Xmt Body Header
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.body_message = {}
@@ -3142,7 +3142,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.body_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Header: Xmt Body Header
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.body_header = {}
@@ -3188,7 +3188,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.body_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body: Xmt Body
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.body = {}
@@ -3257,7 +3257,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.body.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Bodies
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.business_bodies = {}
@@ -3315,7 +3315,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.business_bodies.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Body
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_body = {}
@@ -3375,7 +3375,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_body.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Body
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.heartbeat_body = {}
@@ -3441,7 +3441,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.heartbeat_body.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Body: Branch
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.packet_body = {}
@@ -3463,7 +3463,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.packet_body.dissect = function(buffer, offset
   return tmx_tsx_quantumfeedlevel1_xmt_v2_6.business_bodies.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame Header: Xmt Udp Packet Frame Header
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.frame_header = {}
@@ -3529,7 +3529,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.frame_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Xmt Udp Packet
 
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.packet = {}

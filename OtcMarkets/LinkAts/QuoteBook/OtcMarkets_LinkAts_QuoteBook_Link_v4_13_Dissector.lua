@@ -211,7 +211,7 @@ local tree = {
 -- OtcMarkets LinkAts QuoteBook Link 4.13 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Ask price, 6 decimal places assumed.
 
 otcmarkets_linkats_quotebook_link_v4_13.ask_price = {}
@@ -245,7 +245,7 @@ otcmarkets_linkats_quotebook_link_v4_13.ask_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Qap: Specifies the access fee or rebate for the offer. Positive values (1 to 30) indicate a
 -- rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access
 -- fee.
@@ -275,7 +275,7 @@ otcmarkets_linkats_quotebook_link_v4_13.ask_qap.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Unsigned Integer 4: Number of shares on the ask.
 
 otcmarkets_linkats_quotebook_link_v4_13.ask_size_unsigned_integer_4 = {}
@@ -303,7 +303,7 @@ otcmarkets_linkats_quotebook_link_v4_13.ask_size_unsigned_integer_4.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Unsigned Integer 8: Number of shares, 8 decimal places assumed.
 
 otcmarkets_linkats_quotebook_link_v4_13.ask_size_unsigned_integer_8 = {}
@@ -337,7 +337,7 @@ otcmarkets_linkats_quotebook_link_v4_13.ask_size_unsigned_integer_8.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_quotebook_link_v4_13.ask_time_milli = {}
@@ -365,7 +365,7 @@ otcmarkets_linkats_quotebook_link_v4_13.ask_time_milli.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Class: Asset class of the security.
 
 otcmarkets_linkats_quotebook_link_v4_13.asset_class = {}
@@ -398,7 +398,7 @@ otcmarkets_linkats_quotebook_link_v4_13.asset_class.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid price, 6 decimal places assumed.
 
 otcmarkets_linkats_quotebook_link_v4_13.bid_price = {}
@@ -432,7 +432,7 @@ otcmarkets_linkats_quotebook_link_v4_13.bid_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Qap: Specifies the access fee or rebate for the bid. Positive values (1 to 30) indicate a
 -- rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access
 -- fee.
@@ -462,7 +462,7 @@ otcmarkets_linkats_quotebook_link_v4_13.bid_qap.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Unsigned Integer 4: Number of shares on the bid.
 
 otcmarkets_linkats_quotebook_link_v4_13.bid_size_unsigned_integer_4 = {}
@@ -490,7 +490,7 @@ otcmarkets_linkats_quotebook_link_v4_13.bid_size_unsigned_integer_4.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Unsigned Integer 8: Number of shares, 8 decimal places assumed.
 
 otcmarkets_linkats_quotebook_link_v4_13.bid_size_unsigned_integer_8 = {}
@@ -524,7 +524,7 @@ otcmarkets_linkats_quotebook_link_v4_13.bid_size_unsigned_integer_8.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_quotebook_link_v4_13.bid_time_milli = {}
@@ -552,7 +552,7 @@ otcmarkets_linkats_quotebook_link_v4_13.bid_time_milli.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Seq Num: Monotonically increasing message sequence number at the channel level.
 
 otcmarkets_linkats_quotebook_link_v4_13.channel_seq_num = {}
@@ -580,7 +580,7 @@ otcmarkets_linkats_quotebook_link_v4_13.channel_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Ask Price: Ask price, 6 decimal places assumed.
 
 otcmarkets_linkats_quotebook_link_v4_13.fractional_ask_price = {}
@@ -614,7 +614,7 @@ otcmarkets_linkats_quotebook_link_v4_13.fractional_ask_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Bid Price: Bid price, 6 decimal places assumed.
 
 otcmarkets_linkats_quotebook_link_v4_13.fractional_bid_price = {}
@@ -648,7 +648,7 @@ otcmarkets_linkats_quotebook_link_v4_13.fractional_bid_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Price: Price with 6 decimal places assumed.
 
 otcmarkets_linkats_quotebook_link_v4_13.fractional_price = {}
@@ -682,7 +682,7 @@ otcmarkets_linkats_quotebook_link_v4_13.fractional_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_quotebook_link_v4_13.last_update_milli = {}
@@ -710,7 +710,7 @@ otcmarkets_linkats_quotebook_link_v4_13.last_update_milli.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close: Anticipated market close time in milliseconds since UTC epoch.
 
 otcmarkets_linkats_quotebook_link_v4_13.market_close = {}
@@ -738,7 +738,7 @@ otcmarkets_linkats_quotebook_link_v4_13.market_close.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close Time Milli: Market close time in milliseconds since UTC epoch midnight.
 
 otcmarkets_linkats_quotebook_link_v4_13.market_close_time_milli = {}
@@ -766,7 +766,7 @@ otcmarkets_linkats_quotebook_link_v4_13.market_close_time_milli.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Msg Ct: Total day message count.
 
 otcmarkets_linkats_quotebook_link_v4_13.market_msg_ct = {}
@@ -794,7 +794,7 @@ otcmarkets_linkats_quotebook_link_v4_13.market_msg_ct.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Open: Market open time in milliseconds since UTC epoch.
 
 otcmarkets_linkats_quotebook_link_v4_13.market_open = {}
@@ -822,7 +822,7 @@ otcmarkets_linkats_quotebook_link_v4_13.market_open.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in packet
 
 otcmarkets_linkats_quotebook_link_v4_13.message_count = {}
@@ -850,7 +850,7 @@ otcmarkets_linkats_quotebook_link_v4_13.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Size of message in bytes
 
 otcmarkets_linkats_quotebook_link_v4_13.message_size = {}
@@ -878,7 +878,7 @@ otcmarkets_linkats_quotebook_link_v4_13.message_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 otcmarkets_linkats_quotebook_link_v4_13.message_type = {}
@@ -919,7 +919,7 @@ otcmarkets_linkats_quotebook_link_v4_13.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Notional Value: Notional value below which quotes and trade messages cannot be entered.
 
 otcmarkets_linkats_quotebook_link_v4_13.min_notional_value = {}
@@ -947,7 +947,7 @@ otcmarkets_linkats_quotebook_link_v4_13.min_notional_value.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Quote Size: Minimum size that can be entered on a quote. Zero means any size can be entered,
 -- even fractions below 1.
 
@@ -976,7 +976,7 @@ otcmarkets_linkats_quotebook_link_v4_13.min_quote_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Market Participant ID owning the quote (always 4 characters).
 
 otcmarkets_linkats_quotebook_link_v4_13.mpid = {}
@@ -1004,7 +1004,7 @@ otcmarkets_linkats_quotebook_link_v4_13.mpid.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Milli: Milliseconds since local time midnight (EST/EDT)
 
 otcmarkets_linkats_quotebook_link_v4_13.packet_milli = {}
@@ -1063,7 +1063,7 @@ otcmarkets_linkats_quotebook_link_v4_13.packet_milli.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: Size of packet in bytes
 
 otcmarkets_linkats_quotebook_link_v4_13.packet_size = {}
@@ -1091,7 +1091,7 @@ otcmarkets_linkats_quotebook_link_v4_13.packet_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price with 6 decimal places assumed.
 
 otcmarkets_linkats_quotebook_link_v4_13.price = {}
@@ -1125,7 +1125,7 @@ otcmarkets_linkats_quotebook_link_v4_13.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qap: Specifies the access fee or rebate for the bid/offer. Positive values (1 to 30) indicate a
 -- rebate, negative values (-1 to -30) indicate an access fee, and 0 indicates no rebate or access
 -- fee.
@@ -1155,7 +1155,7 @@ otcmarkets_linkats_quotebook_link_v4_13.qap.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Action: Quote action indicator.
 
 otcmarkets_linkats_quotebook_link_v4_13.quote_action = {}
@@ -1183,7 +1183,7 @@ otcmarkets_linkats_quotebook_link_v4_13.quote_action.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id: Unique Quote ID.
 
 otcmarkets_linkats_quotebook_link_v4_13.quote_id = {}
@@ -1211,7 +1211,7 @@ otcmarkets_linkats_quotebook_link_v4_13.quote_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reference Id: Numeric value (0 to 64,999) assigned by the quote owner for correlation
 -- purposes (FIX Tag 9670).
 
@@ -1240,7 +1240,7 @@ otcmarkets_linkats_quotebook_link_v4_13.quote_reference_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_quotebook_link_v4_13.quote_time_milli = {}
@@ -1268,7 +1268,7 @@ otcmarkets_linkats_quotebook_link_v4_13.quote_time_milli.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reporting Status: Reporting status of the issuer.
 
 otcmarkets_linkats_quotebook_link_v4_13.reporting_status = {}
@@ -1310,7 +1310,7 @@ otcmarkets_linkats_quotebook_link_v4_13.reporting_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Action: Security action indicator.
 
 otcmarkets_linkats_quotebook_link_v4_13.security_action = {}
@@ -1345,7 +1345,7 @@ otcmarkets_linkats_quotebook_link_v4_13.security_action.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Unique security ID issued by OTC Markets.
 
 otcmarkets_linkats_quotebook_link_v4_13.security_id = {}
@@ -1373,7 +1373,7 @@ otcmarkets_linkats_quotebook_link_v4_13.security_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: Current security status.
 
 otcmarkets_linkats_quotebook_link_v4_13.security_status = {}
@@ -1411,7 +1411,7 @@ otcmarkets_linkats_quotebook_link_v4_13.security_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Channel specific Sequence number of packet
 
 otcmarkets_linkats_quotebook_link_v4_13.seq_num = {}
@@ -1439,7 +1439,7 @@ otcmarkets_linkats_quotebook_link_v4_13.seq_num.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Unsigned Integer 4: Number of shares.
 
 otcmarkets_linkats_quotebook_link_v4_13.size_unsigned_integer_4 = {}
@@ -1467,7 +1467,7 @@ otcmarkets_linkats_quotebook_link_v4_13.size_unsigned_integer_4.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Unsigned Integer 8: Number of shares, 8 decimal places assumed.
 
 otcmarkets_linkats_quotebook_link_v4_13.size_unsigned_integer_8 = {}
@@ -1501,7 +1501,7 @@ otcmarkets_linkats_quotebook_link_v4_13.size_unsigned_integer_8.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin End Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_quotebook_link_v4_13.spin_end_time_milli = {}
@@ -1529,7 +1529,7 @@ otcmarkets_linkats_quotebook_link_v4_13.spin_end_time_milli.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Last Seq Num: Last sequence number applied to this spin.
 
 otcmarkets_linkats_quotebook_link_v4_13.spin_last_seq_num = {}
@@ -1557,7 +1557,7 @@ otcmarkets_linkats_quotebook_link_v4_13.spin_last_seq_num.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Msg Ct: Total number of messages in the spin.
 
 otcmarkets_linkats_quotebook_link_v4_13.spin_msg_ct = {}
@@ -1585,7 +1585,7 @@ otcmarkets_linkats_quotebook_link_v4_13.spin_msg_ct.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Start Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_quotebook_link_v4_13.spin_start_time_milli = {}
@@ -1613,7 +1613,7 @@ otcmarkets_linkats_quotebook_link_v4_13.spin_start_time_milli.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Type
 
 otcmarkets_linkats_quotebook_link_v4_13.spin_type = {}
@@ -1647,7 +1647,7 @@ otcmarkets_linkats_quotebook_link_v4_13.spin_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the
 -- SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier.
 
@@ -1676,7 +1676,7 @@ otcmarkets_linkats_quotebook_link_v4_13.symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tier: Market tier assigned by OTC Markets Group.
 
 otcmarkets_linkats_quotebook_link_v4_13.tier = {}
@@ -1725,7 +1725,7 @@ end
 -- Dissect OtcMarkets LinkAts QuoteBook Link 4.13
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Flags: Notes security level attributes
 
 otcmarkets_linkats_quotebook_link_v4_13.security_flags = {}
@@ -1819,7 +1819,7 @@ otcmarkets_linkats_quotebook_link_v4_13.security_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Security Message: The Security Message is included in all the quote channels and
 -- provides basic security attribute information.
 
@@ -1906,7 +1906,7 @@ otcmarkets_linkats_quotebook_link_v4_13.fractional_security_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Quote Flags: Extended Quote Information
 
 otcmarkets_linkats_quotebook_link_v4_13.extended_quote_flags = {}
@@ -1982,7 +1982,7 @@ otcmarkets_linkats_quotebook_link_v4_13.extended_quote_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Flags: Quote Information
 
 otcmarkets_linkats_quotebook_link_v4_13.quote_flags = {}
@@ -2076,7 +2076,7 @@ otcmarkets_linkats_quotebook_link_v4_13.quote_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Quote Update Message: Quote update information for the Quote Book channel and the
 -- Quote Book with Global OTC data channel.
 
@@ -2151,7 +2151,7 @@ otcmarkets_linkats_quotebook_link_v4_13.fractional_quote_update_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Quote Message: This message is sent on the Quote Book channel and the Quote Book with
 -- Global OTC data channel.
 
@@ -2254,7 +2254,7 @@ otcmarkets_linkats_quotebook_link_v4_13.fractional_quote_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Message: Quote update information for the Quote Book channel and the Quote Book with
 -- Global OTC data channel.
 
@@ -2329,7 +2329,7 @@ otcmarkets_linkats_quotebook_link_v4_13.quote_update_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message: This message is sent on the Quote Book channel and the Quote Book with Global OTC
 -- data channel.
 
@@ -2432,7 +2432,7 @@ otcmarkets_linkats_quotebook_link_v4_13.quote_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Message: The Security Message is included in all quote channels and provides basic
 -- security attribute information.
 
@@ -2511,7 +2511,7 @@ otcmarkets_linkats_quotebook_link_v4_13.security_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close Message: This message is sent out at 5 PM on all channels. The message can also be
 -- sent mid-day if a technical outage causes a temporary closure of the market.
 
@@ -2562,7 +2562,7 @@ otcmarkets_linkats_quotebook_link_v4_13.market_close_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Open Message: This message is sent out at 6 AM on all channels. The message can also be
 -- sent mid-day if a technical outage caused a temporary closure of the market.
 
@@ -2613,7 +2613,7 @@ otcmarkets_linkats_quotebook_link_v4_13.market_open_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Spin Message: This message appears on all quote channels and indicates the end of a spin
 -- message cycle.
 
@@ -2672,7 +2672,7 @@ otcmarkets_linkats_quotebook_link_v4_13.end_of_spin_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Spin Message: This message appears on all quote channels and indicates the beginning of
 -- a spin message cycle.
 
@@ -2727,7 +2727,7 @@ otcmarkets_linkats_quotebook_link_v4_13.start_of_spin_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 otcmarkets_linkats_quotebook_link_v4_13.payload = {}
@@ -2756,7 +2756,7 @@ otcmarkets_linkats_quotebook_link_v4_13.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Otc Udp Message Header
 
 otcmarkets_linkats_quotebook_link_v4_13.message_header = {}
@@ -2802,7 +2802,7 @@ otcmarkets_linkats_quotebook_link_v4_13.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 otcmarkets_linkats_quotebook_link_v4_13.message = {}
@@ -2872,7 +2872,7 @@ otcmarkets_linkats_quotebook_link_v4_13.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Packet: Otc Markets heartbeat, a packet header with no messages behind it
 
 otcmarkets_linkats_quotebook_link_v4_13.heartbeat_packet = {}
@@ -2891,7 +2891,7 @@ otcmarkets_linkats_quotebook_link_v4_13.heartbeat_packet.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: Branch
 
 otcmarkets_linkats_quotebook_link_v4_13.message_block = {}
@@ -2919,7 +2919,7 @@ otcmarkets_linkats_quotebook_link_v4_13.message_block.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flag: Packet Flags
 
 otcmarkets_linkats_quotebook_link_v4_13.packet_flag = {}
@@ -2988,7 +2988,7 @@ otcmarkets_linkats_quotebook_link_v4_13.packet_flag.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 otcmarkets_linkats_quotebook_link_v4_13.packet_header = {}
@@ -3049,7 +3049,7 @@ otcmarkets_linkats_quotebook_link_v4_13.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Otc Udp Packet
 
 otcmarkets_linkats_quotebook_link_v4_13.packet = {}

@@ -222,7 +222,7 @@ end
 -- Nyse AmexOptions ComplexFeed Xdp 1.3.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Volume: Total quantity of ‘Customer’ orders available at the above Ask price.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.ask_customer_volume = {}
@@ -250,7 +250,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.ask_customer_volume.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Best Ask price*. Should be used with the Price Scale Code from the Underlying Index
 -- Mapping message.
 
@@ -279,7 +279,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.ask_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Volume: Total quantity available at the above Ask price.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.ask_volume = {}
@@ -307,7 +307,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.ask_volume.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Volume: Total quantity of ‘Customer’ orders available at the above Bid price.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.bid_customer_volume = {}
@@ -335,7 +335,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.bid_customer_volume.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Best Bid price*. Should be used with the Price Scale Code from the Underlying Index
 -- Mapping message.
 
@@ -364,7 +364,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.bid_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Volume: Total quantity available at the above Bid price.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.bid_volume = {}
@@ -392,7 +392,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.bid_volume.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Multicast channel ID of the symbols being provided.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.channel_id = {}
@@ -420,7 +420,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.channel_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Index: The unique ID of the symbol in the Complex Index msg
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_index = {}
@@ -448,7 +448,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_index.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Symbol: Complex Symbol. This is an alpha numeric symbol which can be used for a unique
 -- strategy until one of the legs expire.
 
@@ -490,7 +490,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message.
 
@@ -528,7 +528,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.delivery_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: Not applicable
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.halt_condition = {}
@@ -566,7 +566,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.halt_condition.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: Leg ratio
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.leg_ratio_qty = {}
@@ -594,7 +594,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.leg_ratio_qty.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.leg_security_type = {}
@@ -639,7 +639,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.leg_security_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Identifies originating market
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.market_id = {}
@@ -679,7 +679,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.market_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in this packet
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.message_count = {}
@@ -707,7 +707,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Size of the message body in bytes including this field.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.message_size = {}
@@ -735,7 +735,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.message_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.message_type = {}
@@ -776,7 +776,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.nanoseconds = {}
@@ -804,7 +804,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.nanoseconds.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Legs: Number of legs in complex symbol: 1 – 5
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.no_of_legs = {}
@@ -832,7 +832,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.no_of_legs.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.packet_size = {}
@@ -860,7 +860,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.packet_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The net amount of money made by the Seller* (the price of the Sell legs minus the price of
 -- the Buy legs).
 
@@ -889,7 +889,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed’s client specification.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.product_id = {}
@@ -917,7 +917,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.product_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: QuoteCondition value
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.quote_condition = {}
@@ -968,7 +968,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.quote_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Filler
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.reserved_1 = {}
@@ -996,7 +996,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Filler
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.reserved_2 = {}
@@ -1024,7 +1024,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.reserved_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
 -- 1, 1970 00:00:00 UTC.
 
@@ -1053,7 +1053,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.seconds.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: SecurityStatus value
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.security_status = {}
@@ -1104,7 +1104,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.security_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The message sequence number of the first message in this packet
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.sequence_number = {}
@@ -1132,7 +1132,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the RFQ
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.side = {}
@@ -1177,7 +1177,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Ns: The nanosecond offset from the SourceTime.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.source_ns = {}
@@ -1205,7 +1205,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.source_ns.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -1246,7 +1246,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.source_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the SourceTime.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.source_time_ns = {}
@@ -1274,7 +1274,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.source_time_ns.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Identifies Stream on which this symbol will be updated
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.stream_id = {}
@@ -1302,7 +1302,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.stream_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: Series index if Security type is Option. Underlying index if Security type is
 -- Equity
 
@@ -1331,7 +1331,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.symbol_index.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: Sequence number of messages for the complex symbol.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.symbol_seq_num = {}
@@ -1359,7 +1359,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.symbol_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: Identifies Trading unit (TU)
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.system_id = {}
@@ -1387,7 +1387,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.system_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 1: TradeCond1 value
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.trade_cond_1 = {}
@@ -1438,7 +1438,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.trade_cond_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 2: (blank) n/a for complex symbols
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.trade_cond_2 = {}
@@ -1476,7 +1476,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.trade_cond_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: n/a for complex symbols
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.trade_id = {}
@@ -1504,7 +1504,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.trade_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume 2: Total quantity
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.volume_2 = {}
@@ -1532,7 +1532,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.volume_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume 4: Volume of the trade in actual number of contracts
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.volume_4 = {}
@@ -1560,7 +1560,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.volume_4.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.timestamp = {}
@@ -1615,7 +1615,7 @@ end
 -- Dissect Nyse AmexOptions ComplexFeed Xdp 1.3.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -1685,7 +1685,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.sequence_number_reset_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id Message: In all multicast channels, a Stream ID Message is sent immediately after each
 -- packet header to uniquely identify the source or Stream ID of the data in the packet.
 
@@ -1736,7 +1736,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.stream_id_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Definition
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.leg_definition = {}
@@ -1796,7 +1796,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.leg_definition.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Symbol Definition Message: The Complex Symbol Definition message provides a description
 -- of the legs in a Complex symbol, and specifies its Complex symbol ID, which is unique for its
 -- stream. If the same symbol ID appears in a different stream, it represents a different Complex
@@ -1903,7 +1903,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_symbol_definition_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complex Trade Message: The Refresh Complex Trade message is sent in the event no Complex
 -- Trade messages are published for the symbol for 2 consecutive minutes.
 
@@ -1993,7 +1993,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.refresh_complex_trade_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complex Quote Message: The Refresh Complex Quote message is sent in the event no quote
 -- messages are published for the symbol for 2 consecutive minutes.
 
@@ -2099,7 +2099,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.refresh_complex_quote_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Status Message: The Complex Status message is used to inform the subscribers of changes
 -- in symbol status of a complex symbol.
 
@@ -2177,7 +2177,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Cube Rfq Message
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_cube_rfq_message = {}
@@ -2258,7 +2258,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_cube_rfq_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Crossing Rfq Message: The Complex Crossing RFQ (Request for Quote) message is sent out in
 -- the event of a COA auction on a complex order.
 
@@ -2340,7 +2340,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_crossing_rfq_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Trade Message: The Complex Trade message is used to publish all complex Last Sales.
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_trade_message = {}
@@ -2429,7 +2429,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_trade_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Quote Message: The Complex Quote message is a two-sided message providing best bid and
 -- offer limits of orders on complex symbols with aggregated volumes at each limit.
 
@@ -2535,7 +2535,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.complex_quote_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.payload = {}
@@ -2564,7 +2564,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.message_header = {}
@@ -2610,7 +2610,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.message = {}
@@ -2676,7 +2676,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.send_time = {}
@@ -2739,7 +2739,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.send_time.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.packet_header = {}
@@ -2797,7 +2797,7 @@ nyse_amexoptions_complexfeed_xdp_v1_3_a.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Xdp Udp Packet
 
 nyse_amexoptions_complexfeed_xdp_v1_3_a.packet = {}

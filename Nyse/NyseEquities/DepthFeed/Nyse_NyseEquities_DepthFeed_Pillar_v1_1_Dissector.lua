@@ -251,7 +251,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.conversation.current = nil
 -- Nyse NyseEquities DepthFeed Pillar 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price: For non-NYSE markets, the price at which all eligible
 -- auction-only interest would trade, subject to auction collars.
 
@@ -280,7 +280,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.auction_interest_clearing_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Indicates whether the auction will run
 
 nyse_nyseequities_depthfeed_pillar_v1_1.auction_status = {}
@@ -315,7 +315,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.auction_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Time: Projected Auction Time (hhmm)
 
 nyse_nyseequities_depthfeed_pillar_v1_1.auction_time = {}
@@ -346,7 +346,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.auction_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type indicator
 
 nyse_nyseequities_depthfeed_pillar_v1_1.auction_type = {}
@@ -403,7 +403,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.auction_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.channel_id = {}
@@ -431,7 +431,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.channel_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price: For non-NYSE markets, the price at which all interest on the book
 -- can trade, including auction and imbalance offset interest, and disregarding auction collars.
 
@@ -460,7 +460,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.continuous_book_clearing_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -503,7 +503,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.delivery_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.exchange_code = {}
@@ -566,7 +566,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.exchange_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze Status: Freeze status is the Imbalance Freeze status.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.freeze_status = {}
@@ -599,7 +599,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.freeze_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: The halt or other condition associated with the security status change.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.halt_condition = {}
@@ -689,7 +689,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.halt_condition.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: The side of the TotalImbalanceQty
 
 nyse_nyseequities_depthfeed_pillar_v1_1.imbalance_side = {}
@@ -737,7 +737,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.imbalance_side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price: For non-NYSE markets, the price at which the highest number of shares
 -- would trade, subject to auction collars.
 
@@ -766,7 +766,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.indicative_match_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.lot_size = {}
@@ -794,7 +794,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.lot_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar: If the IndicativeMatchPrice is not strictly between the UpperCollar and the
 -- LowerCollar, special auction rules apply.
 
@@ -823,7 +823,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.lower_collar.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: The ID of the Originating Market.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.market_id = {}
@@ -862,7 +862,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.market_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: The total market order imbalance quantity at the Indicative Match Price.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.market_imbalance_qty = {}
@@ -890,7 +890,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.market_imbalance_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -945,7 +945,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.market_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_nyseequities_depthfeed_pillar_v1_1.message_size = {}
@@ -973,7 +973,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.message_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_nyseequities_depthfeed_pillar_v1_1.message_type = {}
@@ -1010,7 +1010,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
 -- for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -1039,7 +1039,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.mpv.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_nyseequities_depthfeed_pillar_v1_1.nanoseconds = {}
@@ -1067,7 +1067,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.nanoseconds.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.next_source_seq_num = {}
@@ -1095,7 +1095,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.next_source_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Extensions: Number of times the halt period has been extended
 
 nyse_nyseequities_depthfeed_pillar_v1_1.num_extensions = {}
@@ -1123,7 +1123,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.num_extensions.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_nyseequities_depthfeed_pillar_v1_1.number_msgs = {}
@@ -1151,7 +1151,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.number_msgs.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: Number of orders at a price point for the specified exchange
 
 nyse_nyseequities_depthfeed_pillar_v1_1.number_of_orders = {}
@@ -1179,7 +1179,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.number_of_orders.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: For non-NYSE markets, the number of shares paired off at the Indicative Match Price;
 -- for NYSE, at the Reference Price.
 
@@ -1208,7 +1208,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.paired_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participants: Indicates the number of times the following fields will be repeated for a given
 -- price/side grouping: Market ID, Number of Orders, Volume
 
@@ -1237,7 +1237,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.participants.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_nyseequities_depthfeed_pillar_v1_1.pkt_size = {}
@@ -1265,7 +1265,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.pkt_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day's closing price for this security.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.prev_close_price = {}
@@ -1293,7 +1293,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.prev_close_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day's closing volume for the security.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.prev_close_volume = {}
@@ -1321,7 +1321,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.prev_close_volume.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The order price. Use with the Price Scale from the symbol-mapping index.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.price = {}
@@ -1349,7 +1349,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
 -- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
 -- the Indication Low Price.
@@ -1379,7 +1379,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.price_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
 -- Price.
 
@@ -1408,7 +1408,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.price_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.price_resolution = {}
@@ -1442,7 +1442,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.price_resolution.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.price_scale_code = {}
@@ -1470,7 +1470,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.price_scale_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.product_id = {}
@@ -1498,7 +1498,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.product_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The Reference Price is the notional likely price of the auction trade.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.reference_price = {}
@@ -1526,7 +1526,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.reference_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field is reserved for future use.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.reserved_1 = {}
@@ -1554,7 +1554,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use. Disregard any content.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.reserved_2 = {}
@@ -1582,7 +1582,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.reserved_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted: Y - Yes, N - No.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.round_lot = {}
@@ -1627,7 +1627,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.round_lot.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_nyseequities_depthfeed_pillar_v1_1.seconds = {}
@@ -1655,7 +1655,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.seconds.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.security_status = {}
@@ -1736,7 +1736,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.security_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Pillar-powered markets.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.security_type = {}
@@ -1823,7 +1823,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.security_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_nyseequities_depthfeed_pillar_v1_1.seq_num = {}
@@ -1851,7 +1851,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.seq_num.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.session_state = {}
@@ -1894,7 +1894,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.session_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side of the book (Buy/Sell).
 
 nyse_nyseequities_depthfeed_pillar_v1_1.side = {}
@@ -1939,7 +1939,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Significant Imbalance: Indicates whether the current Imbalance is significant.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.significant_imbalance = {}
@@ -1984,7 +1984,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.significant_imbalance.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in secs since 1/1/1970
 -- 00:00:00 UTC
 
@@ -2025,7 +2025,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.source_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the Source Time
 
 nyse_nyseequities_depthfeed_pillar_v1_1.source_time_ns = {}
@@ -2053,7 +2053,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.source_time_ns.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Filing Price: For NYSE non-Regulatory imbalances, if a Sell Short Restriction is in effect,
 -- the price at which Sell Short interest will be filed.
 
@@ -2082,7 +2082,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.ssr_filing_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code.
 
@@ -2128,7 +2128,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.ssr_state.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2234,7 +2234,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.ssr_triggering_exchange_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
 -- and this security is listed on this exchange.
 
@@ -2263,7 +2263,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.ssr_triggering_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.symbol = {}
@@ -2304,7 +2304,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID of the symbol in the Symbol Index msg
 
 nyse_nyseequities_depthfeed_pillar_v1_1.symbol_index = {}
@@ -2376,7 +2376,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.symbol_index.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: The sequence number of this message in the set of all messages for this symbol
 
 nyse_nyseequities_depthfeed_pillar_v1_1.symbol_seq_num = {}
@@ -2404,7 +2404,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.symbol_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_nyseequities_depthfeed_pillar_v1_1.system_id = {}
@@ -2432,7 +2432,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.system_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
 -- security is listed on this exchange, then this field is the SSR Trigger Time.
 
@@ -2471,7 +2471,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: For non-NYSE markets, the total imbalance quantity at the Indicative Match
 -- Price; for NYSE, at the Reference Price.
 
@@ -2500,7 +2500,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.total_imbalance_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100.
 
@@ -2529,7 +2529,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.unit_of_trade.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Qty: For NYSE only, during the Closing Auction, the number of unpaired shares priced at
 -- or better than the Reference Price.
 
@@ -2558,7 +2558,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.unpaired_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Side: For NYSE only, the side of the Unpaired Qty
 
 nyse_nyseequities_depthfeed_pillar_v1_1.unpaired_side = {}
@@ -2606,7 +2606,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.unpaired_side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Count: Indicates the number of times the following group fields will be repeated in the
 -- message: Price, Side, Participants
 
@@ -2635,7 +2635,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.update_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar: If the IndicativeMatchPrice is not strictly between the UpperCollar and the
 -- LowerCollar, special auction rules apply.
 
@@ -2664,7 +2664,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.upper_collar.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Total interest quantity in shares at a price point for the specified exchange
 
 nyse_nyseequities_depthfeed_pillar_v1_1.volume = {}
@@ -2692,7 +2692,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price Calculate
 
 nyse_nyseequities_depthfeed_pillar_v1_1.auction_interest_clearing_price_calculate = {}
@@ -2732,7 +2732,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.auction_interest_clearing_price_calculat
   return nyse_nyseequities_depthfeed_pillar_v1_1.auction_interest_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price Calculate
 
 nyse_nyseequities_depthfeed_pillar_v1_1.continuous_book_clearing_price_calculate = {}
@@ -2772,7 +2772,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.continuous_book_clearing_price_calculate
   return nyse_nyseequities_depthfeed_pillar_v1_1.continuous_book_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price Calculate
 
 nyse_nyseequities_depthfeed_pillar_v1_1.indicative_match_price_calculate = {}
@@ -2812,7 +2812,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.indicative_match_price_calculate.dissect
   return nyse_nyseequities_depthfeed_pillar_v1_1.indicative_match_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar Calculate
 
 nyse_nyseequities_depthfeed_pillar_v1_1.lower_collar_calculate = {}
@@ -2852,7 +2852,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.lower_collar_calculate.dissect = functio
   return nyse_nyseequities_depthfeed_pillar_v1_1.lower_collar.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Calculate
 
 nyse_nyseequities_depthfeed_pillar_v1_1.price_calculate = {}
@@ -2892,7 +2892,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.price_calculate.dissect = function(buffe
   return nyse_nyseequities_depthfeed_pillar_v1_1.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Calculate
 
 nyse_nyseequities_depthfeed_pillar_v1_1.reference_price_calculate = {}
@@ -2932,7 +2932,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.reference_price_calculate.dissect = func
   return nyse_nyseequities_depthfeed_pillar_v1_1.reference_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_nyseequities_depthfeed_pillar_v1_1.timestamp = {}
@@ -2982,7 +2982,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.timestamp.dissect = function(buffer, off
   return nyse_nyseequities_depthfeed_pillar_v1_1.source_time_ns.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SSR Filing Price Calculate
 
 nyse_nyseequities_depthfeed_pillar_v1_1.ssr_filing_price_calculate = {}
@@ -3022,7 +3022,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.ssr_filing_price_calculate.dissect = fun
   return nyse_nyseequities_depthfeed_pillar_v1_1.ssr_filing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar Calculate
 
 nyse_nyseequities_depthfeed_pillar_v1_1.upper_collar_calculate = {}
@@ -3067,7 +3067,7 @@ end
 -- Dissect Nyse NyseEquities DepthFeed Pillar 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: Imbalance messages are published once a second during auctions to update price
 -- and volume information.
 
@@ -3205,7 +3205,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.imbalance_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Exchange-specific information at a price point, repeating Participants times
 
 nyse_nyseequities_depthfeed_pillar_v1_1.participant = {}
@@ -3261,7 +3261,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.participant.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Point: Price point group repeating UpdateCount times
 
 nyse_nyseequities_depthfeed_pillar_v1_1.price_point = {}
@@ -3346,7 +3346,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.price_point.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Message: The Delta Message is published each time there is a change to the aggregate
 -- limit-order book quantity across the ten best price points on the buy and/or sell side for NYSE
 -- Group.
@@ -3445,7 +3445,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.delta_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -3559,7 +3559,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.security_status_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an Pillar
 -- Publisher, the publisher may send a full state refresh for every symbol affected. This
 -- unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of
@@ -3628,7 +3628,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.symbol_clear_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
 -- Publisher failover. It provides referential data for a single specified symbol.
@@ -3751,7 +3751,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.symbol_index_mapping_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -3813,7 +3813,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.sequence_number_reset_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nyseequities_depthfeed_pillar_v1_1.payload = {}
@@ -3838,7 +3838,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_nyseequities_depthfeed_pillar_v1_1.message_header = {}
@@ -3884,7 +3884,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_nyseequities_depthfeed_pillar_v1_1.message = {}
@@ -3954,7 +3954,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_nyseequities_depthfeed_pillar_v1_1.heartbeat = {}
@@ -3973,7 +3973,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_nyseequities_depthfeed_pillar_v1_1.messages = {}
@@ -4001,7 +4001,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.messages.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_nyseequities_depthfeed_pillar_v1_1.send_time = {}
@@ -4064,7 +4064,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.send_time.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_nyseequities_depthfeed_pillar_v1_1.packet_header = {}
@@ -4125,7 +4125,7 @@ nyse_nyseequities_depthfeed_pillar_v1_1.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_nyseequities_depthfeed_pillar_v1_1.packet = {}

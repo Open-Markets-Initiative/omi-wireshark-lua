@@ -221,7 +221,7 @@ end
 -- Miax OnyxFutures DepthOfMarket Mach 1.0.b Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side: Side of the trade that was the Aggressor
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side = {}
@@ -255,7 +255,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anticipated Opening Price
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price = {}
@@ -299,7 +299,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Id: Provided in the Add Order message
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id = {}
@@ -327,7 +327,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number = {}
@@ -355,7 +355,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: The currency in which all Futures Instruments of the Futures Product will trade
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.currency = {}
@@ -387,7 +387,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.currency.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dom Version: Protocol Version
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.dom_version = {}
@@ -412,7 +412,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.dom_version.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.exchange = {}
@@ -441,7 +441,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.exchange.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Price: The Upper Band of the Daily Trading Limit of a Futures Product
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price = {}
@@ -475,7 +475,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Unique ID assigned by MIAX Futures Onyx for
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id = {}
@@ -503,7 +503,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id Source: Indicates whether the Instrument ID has been assigned by the exchange or
 -- from an external industry source
 
@@ -536,7 +536,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id_source.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: ‘F’ = Futures
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type = {}
@@ -568,7 +568,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio for the specified instrument
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio = {}
@@ -596,7 +596,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Price: The Lower Band of the Daily Trading Limit of a Futures Product
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price = {}
@@ -630,7 +630,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state = {}
@@ -665,7 +665,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Algorithm: The allocation model used by the MIAX Futures Onyx Trading Platform for the
 -- Product
 
@@ -698,7 +698,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.match_algorithm.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year: Maturity Month-Year is the expiration date of a Simple Instrument
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year = {}
@@ -726,7 +726,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Size: Maximum Order Size
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size = {}
@@ -754,7 +754,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type = {}
@@ -799,7 +799,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Size: Minimum Order Size
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size = {}
@@ -827,7 +827,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of strategy legs
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs = {}
@@ -855,7 +855,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Quantity: The amount of aggregate open contracts in a Simple Instrument
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity = {}
@@ -883,7 +883,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Match Quantity: Opening Matched Quantity
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity = {}
@@ -911,7 +911,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Matching engine assigned Order ID.
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id = {}
@@ -939,7 +939,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side: Side of order.
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side = {}
@@ -972,7 +972,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order type.
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type = {}
@@ -1006,7 +1006,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet, including the header and application data
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length = {}
@@ -1034,7 +1034,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Mach protocol packet type
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type = {}
@@ -1069,7 +1069,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.price = {}
@@ -1103,7 +1103,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Group Code
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.product_group_code = {}
@@ -1128,7 +1128,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.product_group_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16 = {}
@@ -1156,7 +1156,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8 = {}
@@ -1184,7 +1184,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Id: Provided in the Add Order message
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id = {}
@@ -1212,7 +1212,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this data packet
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number = {}
@@ -1240,7 +1240,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Current trading session identifier
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id = {}
@@ -1268,7 +1268,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number = {}
@@ -1296,7 +1296,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Currency: The Currency in which the Product settles
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency = {}
@@ -1328,7 +1328,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price: The previous day’s Settlement Price
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price = {}
@@ -1362,7 +1362,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Type: Daily or Final Settlement Price Indicator
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type = {}
@@ -1395,7 +1395,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Type Calc Method: Actual or Theoretical Settlement Price Indicator
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method = {}
@@ -1428,7 +1428,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Open order size
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.size = {}
@@ -1456,7 +1456,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Type
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type = {}
@@ -1490,7 +1490,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status = {}
@@ -1525,7 +1525,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick: Order Entry Price Tick of the Product
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.tick = {}
@@ -1559,7 +1559,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.tick.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Matching Engine time
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.timestamp = {}
@@ -1587,7 +1587,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: The aggregate amount of volume that has traded from the prior Trading Day
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume = {}
@@ -1615,7 +1615,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date = {}
@@ -1643,7 +1643,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique ID assigned by the Matching Engine.
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id = {}
@@ -1671,7 +1671,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Collar Variation: The Dollar Value or Percentage Value used in the calculation of
 -- theTrading Collar
 
@@ -1706,7 +1706,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Collar Variation Type
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type = {}
@@ -1739,7 +1739,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status = {}
@@ -1776,7 +1776,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset: Underlying Asset Code
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset = {}
@@ -1801,7 +1801,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Type: Underlying Asset Type of this instrument
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type = {}
@@ -1834,7 +1834,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure: Individual unit of the Deliverable of the Underlying Asset associated with the
 -- Futures Contract
 
@@ -1865,7 +1865,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.unit_of_measure.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Quantity: The quantity of the Underlying Asset that is required for the
 -- Deliverable associated with the Futures Contract
 
@@ -1899,7 +1899,7 @@ end
 -- Dissect Miax OnyxFutures DepthOfMarket Mach 1.0.b
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session packet, closing the session it names
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.end_of_session = {}
@@ -1918,7 +1918,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach start of session packet, opening the session it names
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.start_of_session = {}
@@ -1937,7 +1937,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.start_of_session.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet, sent when no message has been for a second
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.heartbeat = {}
@@ -1956,7 +1956,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: used to publish cancellation of a Simple Instrument trade which was
 -- previously published via an Order Execution Message
 
@@ -2023,7 +2023,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_cancel_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message: Used when a Simple or Complex order on the book executes in whole or in
 -- part
 
@@ -2102,7 +2102,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.order_execution_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: used to indicate that an order has been removed from the MIAX Futures Onyx
 -- book
 
@@ -2153,7 +2153,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.delete_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Flags
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags = {}
@@ -2201,7 +2201,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_order_message = {}
@@ -2263,7 +2263,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Used when an order is added to the MIAX Futures Onyx book
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.add_order_message = {}
@@ -2329,7 +2329,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.add_order_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Clear Message: Used to indicate that the MIAX Futures Onyx book for a Simple or
 -- Complex instrument has been cleared of all orders
 
@@ -2376,7 +2376,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_clear_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Update Message: used to publish a Total Volume Update for each Simple Instrument at
 -- the end of the last Trading Session
 
@@ -2431,7 +2431,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume_update_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Update Message: Used to publish an Open Interest Update for each Simple Instrument
 -- once after the end of the last Trading Session
 
@@ -2486,7 +2486,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_update_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Update Message: Used to publish a Settlement Price Update and will be
 -- disseminated for each Simple Instrument as the Settlement Price is calculated for the Futures
 -- Instrument
@@ -2550,7 +2550,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_update_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anticipated Opening Price Message: used to publish Anticipated Opening Price Messages for each
 -- Simple Instrument and Complex Instrument before the start of trading
 
@@ -2605,7 +2605,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Status Notification Message: Used to notify firms of changes to the trading
 -- status of a particular Simple or Complex instrument
 
@@ -2660,7 +2660,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_trading_status_notificatio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.system_state_message = {}
@@ -2714,7 +2714,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.system_state_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Leg: Complex Strategy Number of Legs
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_leg = {}
@@ -2778,7 +2778,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_leg.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Definition Message: Used to disseminate all Complex Instruments traded on MIAX
 -- Futures Onyx for the current trading session
 
@@ -2939,7 +2939,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.complex_instrument_definition_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Instrument Definition Message: used to disseminate all Simple Instruments traded on MIAX
 -- FuturesOnyx for the current trading session
 
@@ -3086,7 +3086,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.simple_instrument_definition_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.data = {}
@@ -3119,7 +3119,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.data.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.application_message = {}
@@ -3174,7 +3174,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.application_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.payload = {}
@@ -3197,7 +3197,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.mach_packet_header = {}
@@ -3251,7 +3251,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.mach_packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.mach_message = {}
@@ -3311,7 +3311,7 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.mach_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet
 
 miax_onyxfutures_depthofmarket_mach_v1_0_b.packet = {}

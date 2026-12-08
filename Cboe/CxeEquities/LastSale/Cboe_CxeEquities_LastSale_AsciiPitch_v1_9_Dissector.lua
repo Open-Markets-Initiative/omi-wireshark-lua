@@ -211,7 +211,7 @@ end
 -- Cboe CxeEquities LastSale AsciiPitch 1.9 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agency Cross Trade: Corresponds to MMT v3 Level 3.3
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.agency_cross_trade = {}
@@ -236,7 +236,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.agency_cross_trade.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Indicator: Corresponds to MMT v3 Level 3.9
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.algorithmic_indicator = {}
@@ -261,7 +261,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.algorithmic_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Indicator: Corresponds to MMT v4.1 Level 3.5
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.benchmark_indicator = {}
@@ -286,7 +286,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.benchmark_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Reference Indicator: Corresponds to MMT v3 Level 3.5
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.benchmark_reference_indicator = {}
@@ -311,7 +311,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.benchmark_reference_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contingent Flag: Corresponds to MMT v3 Level 3.12
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.contingent_flag = {}
@@ -336,7 +336,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.contingent_flag.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Illiquid Instrument: Corresponds to MMT v4.1 Level 4.3
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.deferral_illiquid_instrument = {}
@@ -361,7 +361,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.deferral_illiquid_instrument.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Or Enrichment Type: Corresponds to MMT v4.1 Level 4.2
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.deferral_or_enrichment_type = {}
@@ -386,7 +386,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.deferral_or_enrichment_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Size Specific: Corresponds to MMT v4.1 Level 4.4
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.deferral_size_specific = {}
@@ -411,7 +411,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.deferral_size_specific.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duplicative Across Jurisdiction: Corresponds to MMT v4.1 Level 5.2
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.duplicative_across_jurisdiction = {}
@@ -436,7 +436,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.duplicative_across_jurisdiction.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duplicative Indicator: Corresponds to MMT v3 Level 5
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.duplicative_indicator = {}
@@ -461,7 +461,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.duplicative_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duplicative Within Jurisdiction: Corresponds to MMT v4.1 Level 5.1
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.duplicative_within_jurisdiction = {}
@@ -486,7 +486,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.duplicative_within_jurisdiction.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: Number of shares executed
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.executed_shares = {}
@@ -526,7 +526,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.executed_shares.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Venue: ISO 10383 segment MIC, and SINT for Systematic internalisers, XOFF for OTC
 -- trades
 
@@ -552,7 +552,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.execution_venue.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give Up Flag: Corresponds to MMT v3 Level 3.13
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.give_up_flag = {}
@@ -577,7 +577,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.give_up_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intra Group Indicator: Corresponds to MMT v4.1 Level 5.3
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.intra_group_indicator = {}
@@ -602,7 +602,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.intra_group_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Jurisdiction: Corresponds to venue where the trade was executed
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.jurisdiction = {}
@@ -627,7 +627,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.jurisdiction.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Mechanism: Corresponds to MMT v4.1 Level 1 “LB” = Central Limit Order Book “QB” = Quote
 -- Driven Market “DB” = Dark Order Book “OB” = Oﬀ Book (including Voice or Messaging Trading) “PA” =
 -- Periodic Auction “RQ” = Request for Quotes “AH” = Any Other, Including Hybrid (original ESMA
@@ -657,7 +657,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.market_mechanism.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Indicator: Corresponds to MMT v3 Level 3.4
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.modification_indicator = {}
@@ -682,7 +682,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.modification_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Flag: Corresponds to MMT v3 Level 3.2
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.negotiation_flag = {}
@@ -707,7 +707,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.negotiation_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Value of the trade, in the major currency. Price times Executed Shares
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.notional_amount = {}
@@ -747,7 +747,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.notional_amount.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency: ISO 3-letter Currency code representing the major currency in which the
 -- notional amount is denominated.
 
@@ -773,7 +773,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.notional_currency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Automated: Corresponds to MMT v4.1 Level 3.7
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.off_book_automated = {}
@@ -798,7 +798,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.off_book_automated.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Code identifying this packet type
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type = {}
@@ -838,7 +838,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.password = {}
@@ -863,7 +863,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.password.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Portfolio Flag: Corresponds to MMT v3 Level 3.11
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.portfolio_flag = {}
@@ -888,7 +888,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.portfolio_flag.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Trade Deferral Reason: Corresponds to MMT v3 Level 4.1
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.post_trade_deferral_reason = {}
@@ -913,7 +913,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.post_trade_deferral_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Transparency Waiver: Corresponds to MMT v3 Level 3.10
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.pre_trade_transparency_waiver = {}
@@ -938,7 +938,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.pre_trade_transparency_waiver.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the trade. This may be zero if the price is pending, as denoted by the “Price
 -- Discovery Process” field
 
@@ -979,7 +979,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Currency: ISO 3-letter Currency code
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.price_currency = {}
@@ -1004,7 +1004,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.price_currency.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Discovery Process: Corresponds to MMT v3 Level 3.8
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.price_discovery_process = {}
@@ -1029,7 +1029,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.price_discovery_process.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.price_notation = {}
@@ -1054,7 +1054,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.price_notation.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Date Time: Date and time the trade was published
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time = {}
@@ -1082,7 +1082,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code = {}
@@ -1110,7 +1110,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1136,7 +1136,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.requested_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1162,7 +1162,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.requested_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent. Left
 -- padded with spaces.
 
@@ -1188,7 +1188,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Alphanumeric
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type = {}
@@ -1221,7 +1221,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.session = {}
@@ -1246,7 +1246,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soup Lf: Terminating line feed character
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf = {}
@@ -1278,7 +1278,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Dividend: Corresponds to MMT v3 Level 3.6
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.special_dividend = {}
@@ -1303,7 +1303,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.special_dividend.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: ISIN Code that identifies the financial instrument
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.symbol = {}
@@ -1328,7 +1328,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free form human readable text
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.text = {}
@@ -1356,7 +1356,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.text.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Country Trading Venue: When populated, indicates the trade was executed on a venue not
 -- deemed equivalent under ESMA Opinion on determining third-country trading venues for the purpose
 -- of transparency under Mifid II/Mifir. The column contains the venue MIC, and the execution venue
@@ -1384,7 +1384,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.third_country_trading_venue.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.timestamp = {}
@@ -1462,7 +1462,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.timestamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Cboe generated day-unique execution/trade identifier
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id = {}
@@ -1490,7 +1490,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date Time: Date and time the trade occurred
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time = {}
@@ -1518,7 +1518,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mode: Corresponds to MMT v4.1 Level 2
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.trading_mode = {}
@@ -1543,7 +1543,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.trading_mode.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category: Corresponds to MMT v3 Level 3.1
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.transaction_category = {}
@@ -1568,7 +1568,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.transaction_category.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction To Be Cleared: Code to identify whether the transaction will be cleared. “TRUE” =
 -- Transaction to be cleared “FALSE” = Transaction not to be cleared
 
@@ -1594,7 +1594,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.transaction_to_be_cleared.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Raw unsequenced message bytes
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.unsequenced_message = {}
@@ -1615,7 +1615,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.unsequenced_message.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.username = {}
@@ -1645,7 +1645,7 @@ end
 -- Dissect Cboe CxeEquities LastSale AsciiPitch 1.9
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server. These messages are not sequenced and
 -- may be lost in the event of a socket failure.
@@ -1698,7 +1698,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.unsequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The Soup 2.0 client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server.
 
@@ -1753,7 +1753,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.login_request_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Europe Message New: Last Sale Europe Messages are sent when an order on a Cboe order
 -- book is executed in whole or in part, or when a reported trade is submitted to Cboe
 
@@ -1936,7 +1936,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.last_sale_europe_message_new.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Europe Message: Last Sale Europe Messages are sent when an order on a Cboe order book
 -- is executed in whole or in part, or when a reported trade is submitted to Cboe
 
@@ -2051,7 +2051,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.last_sale_europe_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message = {}
@@ -2072,7 +2072,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Header
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_header = {}
@@ -2118,7 +2118,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol.
@@ -2178,7 +2178,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_data_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The Soup 2.0 server sends this packet in response to an invalid Login
 -- Request Packet from the client.
 
@@ -2221,7 +2221,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.login_rejected_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The Soup 2.0 server sends a Login Accepted Packet in response to receiving
 -- a valid Login Request from the client.
 
@@ -2268,7 +2268,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.login_accepted_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems.
 
@@ -2311,7 +2311,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.debug_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.payload = {}
@@ -2336,7 +2336,7 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Soup 2.0 Lf terminated record
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.frame = {}
@@ -2419,7 +2419,7 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Soup 2.0 Packet
 
 cboe_cxeequities_lastsale_asciipitch_v1_9.packet = {}

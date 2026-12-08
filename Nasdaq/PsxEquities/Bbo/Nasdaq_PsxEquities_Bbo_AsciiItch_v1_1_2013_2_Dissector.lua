@@ -225,7 +225,7 @@ end
 -- Nasdaq PsxEquities Bbo AsciiItch 1.1.2013.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the issue.
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.current_trading_state = {}
@@ -260,7 +260,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.current_trading_state.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the type of event for which the message is being generated.
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.event_code = {}
@@ -300,7 +300,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.event_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For NASDAQ-listed issues, this field indicates when a firm is not in
 -- compliance with NASDAQ continued listing requirements.
 
@@ -354,7 +354,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.financial_status_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol: Denotes the security symbol for the issue for which the directory message is being
 -- generated.
 
@@ -380,7 +380,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.issue_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Denotes the listing market for the issue.
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.market_category = {}
@@ -433,7 +433,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.market_category.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_count = {}
@@ -461,7 +461,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_length = {}
@@ -489,7 +489,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_type = {}
@@ -525,7 +525,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Psx Best Bid Price: Denotes the PSX best bid price, the highest price for market buy order(s) in
 -- the PSX system. Price format is $$$$$$dddd.
 
@@ -573,7 +573,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.psx_best_bid_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Psx Best Bid Size: Denotes the aggregated number of shares available for display within the PSX
 -- market center system at the PSX best bid Price.
 
@@ -614,7 +614,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.psx_best_bid_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Psx Best Offer Price: Denotes the PSX exchange's best offer price, the lowest price for market
 -- sell order(s) in the PSX system. Price format is $$$$$$dddd.
 
@@ -662,7 +662,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.psx_best_offer_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Psx Best Offer Size: Denotes the aggregated number of shares available for display within the PSX
 -- market center system at the PSX Best Offer Price.
 
@@ -703,7 +703,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.psx_best_offer_size.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reflects the Market Ops or MarketWatch code for the trading state change.
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.reason = {}
@@ -831,7 +831,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -866,7 +866,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.reg_sho_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Class: Indicates the primary listing market for the issue.
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.security_class = {}
@@ -902,7 +902,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.security_class.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence Number of the first message to follow this header
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.sequence_number = {}
@@ -930,7 +930,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session the payload relates to
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.session = {}
@@ -955,7 +955,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.session.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Stock symbol right padded with spaces.
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.stock = {}
@@ -980,7 +980,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.stock.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight Eastern the message was generated
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.timestamp = {}
@@ -1063,7 +1063,7 @@ end
 -- Dissect Nasdaq PsxEquities Bbo AsciiItch 1.1.2013.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Message: PSX BBO will broadcast a real-time update every time that the exchange's best
 -- bid and offer quote is updated during the trading day.
 
@@ -1126,7 +1126,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.quotation_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Denotes the Reg SHO Short Sale Price
 -- Test Restriction (Rule 201) status for an issue: a full pre-opening spin for NASDAQ-listed issues
 -- and intraday status changes.
@@ -1174,7 +1174,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.reg_sho_short_sale_price_test_restr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: NASDAQ OMX uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -1229,7 +1229,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.stock_trading_action_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, NASDAQ PSX disseminates stock
 -- directory messages for all active symbols in its market center system.
 
@@ -1280,7 +1280,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.stock_directory_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The System Event message is used to signal key market or data feed control
 -- events.
 
@@ -1323,7 +1323,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.system_event_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.payload = {}
@@ -1347,7 +1347,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_header = {}
@@ -1393,7 +1393,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Mold Udp message data
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_data = {}
@@ -1450,7 +1450,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_data.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp end of session
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.end_of_session = {}
@@ -1469,7 +1469,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.end_of_session.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_body = {}
@@ -1490,7 +1490,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_body.dissect = function(buf
   return nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message_data.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message = {}
@@ -1557,7 +1557,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp heartbeat
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.heartbeat = {}
@@ -1576,7 +1576,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.heartbeat.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.messages = {}
@@ -1617,7 +1617,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.messages.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.packet_header = {}
@@ -1670,7 +1670,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Udp Packet
 
 nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.packet = {}

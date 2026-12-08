@@ -165,7 +165,7 @@ end
 -- Bmv BmvMarketData Product13 Intra 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Component: See Indices Components Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product13_intra_v1_1.component = {}
@@ -190,7 +190,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.component.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime: Date and time the packet is created
 
 bmv_bmvmarketdata_product13_intra_v1_1.datetime = {}
@@ -218,7 +218,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.datetime.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ending Time: Recess official ending time. Only used when an official recess or automatic recess
 -- occurred.
 
@@ -247,7 +247,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.ending_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See the table of System Event Codes Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product13_intra_v1_1.event_code = {}
@@ -299,7 +299,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.event_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices: Indices value
 
 bmv_bmvmarketdata_product13_intra_v1_1.indices = {}
@@ -333,7 +333,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.indices.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Hour: Time Indices was calculated
 
 bmv_bmvmarketdata_product13_intra_v1_1.indices_hour = {}
@@ -361,7 +361,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.indices_hour.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Status: See Indices Status Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product13_intra_v1_1.indices_status = {}
@@ -396,7 +396,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.indices_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Number: Always zero
 
 bmv_bmvmarketdata_product13_intra_v1_1.instrument_number = {}
@@ -424,7 +424,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.instrument_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Packet length, including header and all attached messages
 
 bmv_bmvmarketdata_product13_intra_v1_1.length = {}
@@ -452,7 +452,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: See the table of Markets Catalog (only used when there is an official recess) on the
 -- Connections and Appendix document
 
@@ -524,7 +524,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.market.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: See Market Data Groups Catalog
 
 bmv_bmvmarketdata_product13_intra_v1_1.market_data_group = {}
@@ -591,7 +591,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.market_data_group.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Indicates message length contained in this message block
 
 bmv_bmvmarketdata_product13_intra_v1_1.message_length = {}
@@ -619,7 +619,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.message_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the message
 
 bmv_bmvmarketdata_product13_intra_v1_1.message_type = {}
@@ -654,7 +654,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage: Percentage points
 
 bmv_bmvmarketdata_product13_intra_v1_1.percentage = {}
@@ -688,7 +688,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.percentage.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_product13_intra_v1_1.sector = {}
@@ -716,7 +716,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.sector.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Recess’s official sending time. Only used when official recess has occurred.
 
 bmv_bmvmarketdata_product13_intra_v1_1.sending_time = {}
@@ -744,7 +744,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.sending_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message attached to header
 
 bmv_bmvmarketdata_product13_intra_v1_1.sequence_number = {}
@@ -772,7 +772,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Current session identifier
 
 bmv_bmvmarketdata_product13_intra_v1_1.session = {}
@@ -800,7 +800,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.session.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Messages: Number of messages after the header
 
 bmv_bmvmarketdata_product13_intra_v1_1.total_messages = {}
@@ -828,7 +828,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.total_messages.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trend: See Trend Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product13_intra_v1_1.trend = {}
@@ -869,7 +869,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.trend.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation: Variation points
 
 bmv_bmvmarketdata_product13_intra_v1_1.variation = {}
@@ -903,7 +903,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.variation.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Traded volume in the sample
 
 bmv_bmvmarketdata_product13_intra_v1_1.volume = {}
@@ -936,7 +936,7 @@ end
 -- Dissect Bmv BmvMarketData Product13 Intra 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Indices Message: Information about the MSE Indices.
 
 bmv_bmvmarketdata_product13_intra_v1_1.general_indices_message = {}
@@ -1010,7 +1010,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.general_indices_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Events System Message: The system of events message is used to inform that an event has occurred,
 -- which needs to be of public domain.
 
@@ -1069,7 +1069,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.events_system_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bmv_bmvmarketdata_product13_intra_v1_1.payload = {}
@@ -1088,7 +1088,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message length and message type
 
 bmv_bmvmarketdata_product13_intra_v1_1.message_header = {}
@@ -1134,7 +1134,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: BMV INTRA Multicast message block
 
 bmv_bmvmarketdata_product13_intra_v1_1.message_block = {}
@@ -1200,7 +1200,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.message_block.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- INTRA Multicast Header: BMV INTRA Multicast Header
 
 bmv_bmvmarketdata_product13_intra_v1_1.intra_multicast_header = {}
@@ -1262,7 +1262,7 @@ bmv_bmvmarketdata_product13_intra_v1_1.intra_multicast_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bmv INTRA Multicast Udp Packet
 
 bmv_bmvmarketdata_product13_intra_v1_1.packet = {}

@@ -250,7 +250,7 @@ local tree = {
 -- Moex Spectra OptInfoReplay Simba 9.12.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Contract Id
 
 moex_spectra_optinforeplay_simba_v9_12_0.base_contract_id = {}
@@ -278,7 +278,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.base_contract_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Contract Id Optional: BaseContractID
 
 moex_spectra_optinforeplay_simba_v9_12_0.base_contract_id_optional = {}
@@ -311,7 +311,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.base_contract_id_optional.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 moex_spectra_optinforeplay_simba_v9_12_0.block_length = {}
@@ -339,7 +339,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.block_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code
 
 moex_spectra_optinforeplay_simba_v9_12_0.cfi_code = {}
@@ -380,7 +380,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.cfi_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Settl Price
 
 moex_spectra_optinforeplay_simba_v9_12_0.clearing_settl_price = {}
@@ -424,7 +424,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.clearing_settl_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clr Sess Begin
 
 moex_spectra_optinforeplay_simba_v9_12_0.clr_sess_begin = {}
@@ -475,7 +475,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.clr_sess_begin.dissect = function(buffe
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier
 
 moex_spectra_optinforeplay_simba_v9_12_0.contract_multiplier = {}
@@ -509,7 +509,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.contract_multiplier.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency
 
 moex_spectra_optinforeplay_simba_v9_12_0.currency = {}
@@ -550,7 +550,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.currency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivative Contract Multiplier
 
 moex_spectra_optinforeplay_simba_v9_12_0.derivative_contract_multiplier = {}
@@ -583,7 +583,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.derivative_contract_multiplier.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Date: Date of event
 
 moex_spectra_optinforeplay_simba_v9_12_0.event_date = {}
@@ -614,7 +614,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.event_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time: Time of event
 
 moex_spectra_optinforeplay_simba_v9_12_0.event_time = {}
@@ -665,7 +665,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.event_time.dissect = function(buffer, o
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type: Code to represent the type of event
 
 moex_spectra_optinforeplay_simba_v9_12_0.event_type = {}
@@ -693,7 +693,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.event_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Trading Session Id Int 32 Null Optional: ExchangeTradingSessionID
 
 moex_spectra_optinforeplay_simba_v9_12_0.exchange_trading_session_id_int_32_null_optional = {}
@@ -726,7 +726,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.exchange_trading_session_id_int_32_null
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Spot Discount
 
 moex_spectra_optinforeplay_simba_v9_12_0.fixed_spot_discount = {}
@@ -754,7 +754,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.fixed_spot_discount.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Mask
 
 moex_spectra_optinforeplay_simba_v9_12_0.group_mask = {}
@@ -782,7 +782,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.group_mask.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Mask Optional: GroupMask
 
 moex_spectra_optinforeplay_simba_v9_12_0.group_mask_optional = {}
@@ -815,7 +815,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.group_mask_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Type
 
 moex_spectra_optinforeplay_simba_v9_12_0.halt_type = {}
@@ -855,7 +855,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.halt_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Px
 
 moex_spectra_optinforeplay_simba_v9_12_0.high_limit_px = {}
@@ -899,7 +899,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.high_limit_px.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Px Weekend
 
 moex_spectra_optinforeplay_simba_v9_12_0.high_limit_px_weekend = {}
@@ -943,7 +943,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.high_limit_px_weekend.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Margin On Buy
 
 moex_spectra_optinforeplay_simba_v9_12_0.initial_margin_on_buy = {}
@@ -987,7 +987,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.initial_margin_on_buy.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Margin On Sell
 
 moex_spectra_optinforeplay_simba_v9_12_0.initial_margin_on_sell = {}
@@ -1031,7 +1031,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.initial_margin_on_sell.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Margin Syntetic
 
 moex_spectra_optinforeplay_simba_v9_12_0.initial_margin_syntetic = {}
@@ -1075,7 +1075,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.initial_margin_syntetic.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instr Attrib Type: Code to represent the type of instrument attribute
 
 moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_type = {}
@@ -1103,7 +1103,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instr Attrib Value: Attribute value appropriate to tag 87-InstrAttribType
 
 moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_value = {}
@@ -1144,7 +1144,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.instr_attrib_value.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate 2 Risk Down
 
 moex_spectra_optinforeplay_simba_v9_12_0.interest_rate_2_risk_down = {}
@@ -1172,7 +1172,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.interest_rate_2_risk_down.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate 2 Risk Up
 
 moex_spectra_optinforeplay_simba_v9_12_0.interest_rate_2_risk_up = {}
@@ -1200,7 +1200,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.interest_rate_2_risk_up.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate Risk Down
 
 moex_spectra_optinforeplay_simba_v9_12_0.interest_rate_risk_down = {}
@@ -1228,7 +1228,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.interest_rate_risk_down.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate Risk Up
 
 moex_spectra_optinforeplay_simba_v9_12_0.interest_rate_risk_up = {}
@@ -1256,7 +1256,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.interest_rate_risk_up.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of quantity for this individual leg relative to the entire multileg
 -- security
 
@@ -1285,7 +1285,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.leg_ratio_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id: Multileg instrument's individual security's SecurityID
 
 moex_spectra_optinforeplay_simba_v9_12_0.leg_security_id = {}
@@ -1313,7 +1313,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.leg_security_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Multileg instrument's individual security's Symbol
 
 moex_spectra_optinforeplay_simba_v9_12_0.leg_symbol = {}
@@ -1354,7 +1354,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.leg_symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Px
 
 moex_spectra_optinforeplay_simba_v9_12_0.low_limit_px = {}
@@ -1398,7 +1398,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.low_limit_px.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Px Weekend
 
 moex_spectra_optinforeplay_simba_v9_12_0.low_limit_px_weekend = {}
@@ -1442,7 +1442,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.low_limit_px_weekend.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Depth: Order-book depth
 
 moex_spectra_optinforeplay_simba_v9_12_0.market_depth = {}
@@ -1475,7 +1475,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.market_depth.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id
 
 moex_spectra_optinforeplay_simba_v9_12_0.market_segment_id = {}
@@ -1517,7 +1517,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.market_segment_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Book Type: Order-book type
 
 moex_spectra_optinforeplay_simba_v9_12_0.md_book_type = {}
@@ -1550,7 +1550,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.md_book_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Feed Type: Feed type
 
 moex_spectra_optinforeplay_simba_v9_12_0.md_feed_type = {}
@@ -1591,7 +1591,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.md_feed_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment
 
 moex_spectra_optinforeplay_simba_v9_12_0.min_price_increment = {}
@@ -1635,7 +1635,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.min_price_increment.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Amount
 
 moex_spectra_optinforeplay_simba_v9_12_0.min_price_increment_amount = {}
@@ -1679,7 +1679,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.min_price_increment_amount.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Amount Curr
 
 moex_spectra_optinforeplay_simba_v9_12_0.min_price_increment_amount_curr = {}
@@ -1723,7 +1723,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.min_price_increment_amount_curr.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 moex_spectra_optinforeplay_simba_v9_12_0.msg_seq_num = {}
@@ -1751,7 +1751,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.msg_seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size
 
 moex_spectra_optinforeplay_simba_v9_12_0.msg_size = {}
@@ -1779,7 +1779,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.msg_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negative Prices
 
 moex_spectra_optinforeplay_simba_v9_12_0.negative_prices = {}
@@ -1812,7 +1812,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.negative_prices.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No
 
 moex_spectra_optinforeplay_simba_v9_12_0.new_seq_no = {}
@@ -1840,7 +1840,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.new_seq_no.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group uint 8: numInGroup
 
 moex_spectra_optinforeplay_simba_v9_12_0.num_in_group_uint_8 = {}
@@ -1868,7 +1868,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.num_in_group_uint_8.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Projected Spot Discount
 
 moex_spectra_optinforeplay_simba_v9_12_0.projected_spot_discount = {}
@@ -1896,7 +1896,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.projected_spot_discount.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation List Data
 
 moex_spectra_optinforeplay_simba_v9_12_0.quotation_list_data = {}
@@ -1917,7 +1917,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.quotation_list_data.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation List Length
 
 moex_spectra_optinforeplay_simba_v9_12_0.quotation_list_length = {}
@@ -1945,7 +1945,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.quotation_list_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Free Rate
 
 moex_spectra_optinforeplay_simba_v9_12_0.risk_free_rate = {}
@@ -1973,7 +1973,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.risk_free_rate.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Free Rate 2
 
 moex_spectra_optinforeplay_simba_v9_12_0.risk_free_rate_2 = {}
@@ -2001,7 +2001,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.risk_free_rate_2.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Message schema identifier
 
 moex_spectra_optinforeplay_simba_v9_12_0.schema_id = {}
@@ -2033,7 +2033,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.schema_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Section Id
 
 moex_spectra_optinforeplay_simba_v9_12_0.section_id = {}
@@ -2068,7 +2068,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.section_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Section Id Optional: SectionID
 
 moex_spectra_optinforeplay_simba_v9_12_0.section_id_optional = {}
@@ -2112,7 +2112,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.section_id_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_alt_id = {}
@@ -2153,7 +2153,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_alt_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id Source
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_alt_id_source = {}
@@ -2198,7 +2198,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_alt_id_source.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc Data
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_desc_data = {}
@@ -2219,7 +2219,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_desc_data.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc Length
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_desc_length = {}
@@ -2247,7 +2247,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_desc_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group Id
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_group_id = {}
@@ -2280,7 +2280,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_group_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_id = {}
@@ -2308,7 +2308,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_trading_status = {}
@@ -2350,7 +2350,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_trading_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_type = {}
@@ -2391,7 +2391,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 moex_spectra_optinforeplay_simba_v9_12_0.sending_time = {}
@@ -2419,7 +2419,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.sending_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Currency
 
 moex_spectra_optinforeplay_simba_v9_12_0.settl_currency = {}
@@ -2460,7 +2460,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.settl_currency.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Price
 
 moex_spectra_optinforeplay_simba_v9_12_0.settl_price = {}
@@ -2504,7 +2504,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.settl_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Price Open
 
 moex_spectra_optinforeplay_simba_v9_12_0.settl_price_open = {}
@@ -2548,7 +2548,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.settl_price_open.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Sess Begin
 
 moex_spectra_optinforeplay_simba_v9_12_0.settl_sess_begin = {}
@@ -2599,7 +2599,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.settl_sess_begin.dissect = function(buf
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Change Time: TransactTime
 
 moex_spectra_optinforeplay_simba_v9_12_0.status_change_time = {}
@@ -2627,7 +2627,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.status_change_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 moex_spectra_optinforeplay_simba_v9_12_0.strike_price = {}
@@ -2671,7 +2671,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.strike_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 moex_spectra_optinforeplay_simba_v9_12_0.symbol = {}
@@ -2712,7 +2712,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Message template identifier
 
 moex_spectra_optinforeplay_simba_v9_12_0.template_id = {}
@@ -2761,7 +2761,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.template_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theor Price
 
 moex_spectra_optinforeplay_simba_v9_12_0.theor_price = {}
@@ -2805,7 +2805,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.theor_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theor Price Limit
 
 moex_spectra_optinforeplay_simba_v9_12_0.theor_price_limit = {}
@@ -2849,7 +2849,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.theor_price_limit.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Reports
 
 moex_spectra_optinforeplay_simba_v9_12_0.tot_num_reports = {}
@@ -2877,7 +2877,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.tot_num_reports.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Close Time
 
 moex_spectra_optinforeplay_simba_v9_12_0.trad_ses_close_time = {}
@@ -2928,7 +2928,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trad_ses_close_time.dissect = function(
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Event
 
 moex_spectra_optinforeplay_simba_v9_12_0.trad_ses_event = {}
@@ -2962,7 +2962,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trad_ses_event.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Open Time
 
 moex_spectra_optinforeplay_simba_v9_12_0.trad_ses_open_time = {}
@@ -3013,7 +3013,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trad_ses_open_time.dissect = function(b
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status
 
 moex_spectra_optinforeplay_simba_v9_12_0.trad_ses_status = {}
@@ -3048,7 +3048,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trad_ses_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Mode Id
 
 moex_spectra_optinforeplay_simba_v9_12_0.trade_mode_id = {}
@@ -3076,7 +3076,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trade_mode_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Mode Mask
 
 moex_spectra_optinforeplay_simba_v9_12_0.trade_mode_mask = {}
@@ -3109,7 +3109,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trade_mode_mask.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Period Id
 
 moex_spectra_optinforeplay_simba_v9_12_0.trade_period_id = {}
@@ -3137,7 +3137,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trade_period_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 moex_spectra_optinforeplay_simba_v9_12_0.trading_session_id = {}
@@ -3172,7 +3172,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trading_session_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Board: Underlying board code
 
 moex_spectra_optinforeplay_simba_v9_12_0.underlying_board = {}
@@ -3213,7 +3213,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.underlying_board.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Currency
 
 moex_spectra_optinforeplay_simba_v9_12_0.underlying_currency = {}
@@ -3254,7 +3254,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.underlying_currency.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Future Id: ID of the base futures instrument, applicable to options only
 
 moex_spectra_optinforeplay_simba_v9_12_0.underlying_future_id = {}
@@ -3287,7 +3287,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.underlying_future_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Qty
 
 moex_spectra_optinforeplay_simba_v9_12_0.underlying_qty = {}
@@ -3331,7 +3331,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.underlying_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Id: Futures instrument ID
 
 moex_spectra_optinforeplay_simba_v9_12_0.underlying_security_id = {}
@@ -3364,7 +3364,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.underlying_security_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying asset code
 
 moex_spectra_optinforeplay_simba_v9_12_0.underlying_symbol = {}
@@ -3405,7 +3405,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.underlying_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valuation Method
 
 moex_spectra_optinforeplay_simba_v9_12_0.valuation_method = {}
@@ -3446,7 +3446,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.valuation_method.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Message schema version
 
 moex_spectra_optinforeplay_simba_v9_12_0.version = {}
@@ -3478,7 +3478,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.version.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility
 
 moex_spectra_optinforeplay_simba_v9_12_0.volatility = {}
@@ -3527,7 +3527,7 @@ end
 -- Dissect Moex Spectra OptInfoReplay Simba 9.12.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group Status Message
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_group_status_message = {}
@@ -3597,7 +3597,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_group_status_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message
 
 moex_spectra_optinforeplay_simba_v9_12_0.trading_session_status_message = {}
@@ -3675,7 +3675,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trading_session_status_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation List: QuotationList data struct
 
 moex_spectra_optinforeplay_simba_v9_12_0.quotation_list = {}
@@ -3748,7 +3748,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.quotation_list.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc: SecurityDesc data struct
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_desc = {}
@@ -3821,7 +3821,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_desc.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Events Group: NoEvents
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_group = {}
@@ -3877,7 +3877,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_g
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size
 
 moex_spectra_optinforeplay_simba_v9_12_0.group_size = {}
@@ -3923,7 +3923,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.group_size.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Events Groups: NoEvents Block
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_groups = {}
@@ -3982,7 +3982,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_events_g
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Instr Attrib Group: NoInstrAttrib
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_group = {}
@@ -4034,7 +4034,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_at
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Instr Attrib Groups: NoInstrAttrib Block
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_attrib_groups = {}
@@ -4093,7 +4093,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_instr_at
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Legs Group: NoLegs
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_group = {}
@@ -4149,7 +4149,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_gro
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Legs Groups: NoLegs Block
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_groups = {}
@@ -4208,7 +4208,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_legs_gro
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Underlyings Group: NoUnderlyings
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_group = {}
@@ -4268,7 +4268,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Underlyings Groups: NoUnderlyings Block
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyings_groups = {}
@@ -4327,7 +4327,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_underlyi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Md Feed Types Group: NoMDFeedTypes
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_group = {}
@@ -4383,7 +4383,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message No Md Feed Types Groups: NoMDFeedTypes Block
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_types_groups = {}
@@ -4442,7 +4442,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message_no_md_feed_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Period Access: TradePeriodAccessSet bit set
 
 moex_spectra_optinforeplay_simba_v9_12_0.trade_period_access = {}
@@ -4511,7 +4511,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.trade_period_access.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: FlagsSet bit set
 
 moex_spectra_optinforeplay_simba_v9_12_0.flags = {}
@@ -4596,7 +4596,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.flags.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message
 
 moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message = {}
@@ -4923,7 +4923,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.security_definition_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message
 
 moex_spectra_optinforeplay_simba_v9_12_0.sequence_reset_message = {}
@@ -4965,7 +4965,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.sequence_reset_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 moex_spectra_optinforeplay_simba_v9_12_0.heartbeat_message = {}
@@ -4984,7 +4984,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.heartbeat_message.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 moex_spectra_optinforeplay_simba_v9_12_0.payload = {}
@@ -5008,7 +5008,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Root block length, message template id, message schema id and schema version
 
 moex_spectra_optinforeplay_simba_v9_12_0.sbe_header = {}
@@ -5062,7 +5062,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.sbe_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Moex Simba Market Data Message
 
 moex_spectra_optinforeplay_simba_v9_12_0.message = {}
@@ -5120,7 +5120,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Flags: MsgFlagsSet bit set
 
 moex_spectra_optinforeplay_simba_v9_12_0.msg_flags = {}
@@ -5196,7 +5196,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.msg_flags.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: MarketDataDummyMessage
 
 moex_spectra_optinforeplay_simba_v9_12_0.market_data_packet_header = {}
@@ -5250,7 +5250,7 @@ moex_spectra_optinforeplay_simba_v9_12_0.market_data_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Moex Simba Snapshot Packet
 
 moex_spectra_optinforeplay_simba_v9_12_0.udp_packet = {}

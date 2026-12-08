@@ -254,7 +254,7 @@ end
 -- Cboe BzxOptions MulticastDepthOfBook Pitch 2.41.87 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Offset: Nanosecond offset from last timestamp.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_end_offset = {}
@@ -282,7 +282,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_end_offset.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Day specific identifier assigned to this auction.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_id = {}
@@ -310,7 +310,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Uncollared VMIM price computed on the queuing book only.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_only_price = {}
@@ -344,7 +344,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_only_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V =
 -- Volatility Opening.
 
@@ -384,7 +384,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Contracts: Cumulative Buy contracts at the Reference Price and above.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.buy_contracts = {}
@@ -412,7 +412,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.buy_contracts.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Long: Number of shares/contracts canceled.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.canceled_quantity_long = {}
@@ -440,7 +440,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.canceled_quantity_long.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Short: Number of shares/contracts canceled.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.canceled_quantity_short = {}
@@ -468,7 +468,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.canceled_quantity_short.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: Options Only. Optional user specified value attributed to this quote. Space filled
 -- otherwise.
 
@@ -504,7 +504,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.client_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Bid Price: Bid Price of the prevailing Composite Market.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.composite_market_bid_price = {}
@@ -538,7 +538,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.composite_market_bid_price.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Offer Price: Offer Price of the prevailing Composite Market.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.composite_market_offer_price = {}
@@ -572,7 +572,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.composite_market_offer_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts: Number of contracts available in the auction.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.contracts = {}
@@ -600,7 +600,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.contracts.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator: BZX/C1/EDGX Options Only (space filled on C2 Options and all equities
 -- markets). N = Non-Customer, C = Customer, R = Retail Priority order (EDGX Equities only).
 
@@ -645,7 +645,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.customer_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares/contracts executed.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.executed_quantity = {}
@@ -673,7 +673,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.executed_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the Trade Break message.
 
@@ -702,7 +702,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.execution_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expanded Symbol: Symbol right padded with spaces.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.expanded_symbol = {}
@@ -727,7 +727,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.expanded_symbol.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.feed_symbol = {}
@@ -752,7 +752,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.feed_symbol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gth Trading Status: C1 Only. H = Halted, Q = Quote-Only, R = Opening Rotation, T = Trading.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.gth_trading_status = {}
@@ -787,7 +787,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.gth_trading_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Collared VMIM price computed on the combined queueing book and the continuous
 -- book. Equal to Reference Price for options that do not have a GTH trading session.
 
@@ -822,7 +822,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.indicative_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -851,7 +851,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Strike Price: SOQ lower strike price.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.lower_strike_price = {}
@@ -885,7 +885,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.lower_strike_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message_count = {}
@@ -913,7 +913,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message_count.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message_length = {}
@@ -941,7 +941,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message_length.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message_type = {}
@@ -1057,7 +1057,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier: Width multiplier.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.multiplier = {}
@@ -1091,7 +1091,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.multiplier.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Condition: O = Would open, Q = Need quote to open, B = Need more buyers (C1 Only), S =
 -- Need more sellers (C1 Only), C = Crossed Composite Market.
 
@@ -1128,7 +1128,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.opening_condition.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.order_id = {}
@@ -1156,7 +1156,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol: OSI Symbol.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.osi_symbol = {}
@@ -1181,7 +1181,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.osi_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Optionally specified. If specified, MPID (equities) or Executing Firm ID
 -- (options) of firm attributed to this quote. Alternatively "RTAL" for retail specified orders
 -- (equities). Space filled otherwise.
@@ -1218,7 +1218,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.participant_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The limit order price.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.price_long = {}
@@ -1252,7 +1252,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.price_long.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The limit order price.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.price_short = {}
@@ -1286,7 +1286,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.price_short.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Number of shares/contracts being added to the book (may be less than the number
 -- entered).
 
@@ -1315,7 +1315,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.quantity_long.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Number of shares/contracts being added to the book (may be less than the number
 -- entered).
 
@@ -1344,7 +1344,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.quantity_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Collared VMIM price computed on the queuing book only.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reference_price = {}
@@ -1378,7 +1378,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reference_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares/contracts remaining after the execution.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.remaining_quantity = {}
@@ -1406,7 +1406,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reserved_1 = {}
@@ -1434,7 +1434,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reserved_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reserved_2 = {}
@@ -1462,7 +1462,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reserved_2.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 5: Options Only. Reserved.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reserved_5 = {}
@@ -1490,7 +1490,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reserved_5.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.second_reserved_1 = {}
@@ -1518,7 +1518,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.second_reserved_1.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Contracts: Cumulative Sell contracts at the Reference Price and below.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.sell_contracts = {}
@@ -1546,7 +1546,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.sell_contracts.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.sequence = {}
@@ -1574,7 +1574,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.sequence.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Contracts: Cumulative number of shares/contracts executed during the auction or CMC
 -- matching.
 
@@ -1603,7 +1603,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.shares_contracts.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B or S.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.side = {}
@@ -1636,7 +1636,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.side.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: B = Buy Order, S = Sell Order.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.side_indicator = {}
@@ -1669,7 +1669,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.side_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soq Identifier: Dissemination symbol of the final SOQ right padded with spaces.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.soq_identifier = {}
@@ -1694,7 +1694,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.soq_identifier.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Symbol: Stock Symbol right padded with spaces.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.stock_symbol = {}
@@ -1719,7 +1719,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.stock_symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.symbol = {}
@@ -1744,7 +1744,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: N = Normal, C = Closing Only.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.symbol_condition = {}
@@ -1777,7 +1777,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.symbol_condition.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
 -- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds. On Daylight
 -- Saving Time transition days, Time reflects wall clock seconds and does not adjust for the UTC
@@ -1821,7 +1821,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.time_offset = {}
@@ -1849,7 +1849,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.time_offset.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Options Only (byte not sent in Equities). See Options Trade Condition Codes on
 -- page 180 section for details about new codes.
 
@@ -1905,7 +1905,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.trade_condition.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, R = Opening Rotation, T =
 -- RTH Trading.
 
@@ -1942,7 +1942,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.trading_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.underlying = {}
@@ -1967,7 +1967,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.underlying.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.unit = {}
@@ -1995,7 +1995,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.unit.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Strike Price: SOQ upper strike price.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.upper_strike_price = {}
@@ -2029,7 +2029,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.upper_strike_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Type: R = Regular, V = Volatility.
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.width_type = {}
@@ -2063,7 +2063,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.width_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Time
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_end_time = {}
@@ -2132,7 +2132,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_end_time.dissect = f
   return cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_end_offset.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.timestamp = {}
@@ -2206,7 +2206,7 @@ end
 -- Dissect Cboe BzxOptions MulticastDepthOfBook Pitch 2.41.87
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Constituent Symbol Mapping Message: C1 Only. The Constituent Symbol Mapping message is only
 -- available on the C1 Exchange. This message is used to communicate which options series (if any)
 -- are Constituent Series in a Volatility Settlement Special Opening Quote (SOQ). The message is
@@ -2270,7 +2270,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.constituent_symbol_mapping_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soq Strike Range Update Message: C1 Only. The SOQ Strike Range Update message is only available
 -- on the C1 Exchange. This message disseminates the minimum and maximum strike prices of the strike
 -- price range used to calculate the Special Opening Quote (SOQ) on a Volatility Settlement date. In
@@ -2329,7 +2329,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.soq_strike_range_update_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message: C1 and EDGX Options Only. Auction Trade messages are used to disseminate
 -- executions resulting from an options auction.
 
@@ -2388,7 +2388,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_trade_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Cancel Message: C1 and EDGX Options Only. Auction Cancel messages are used to disseminate
 -- the cancelation of an earlier Auction Notification message as a result of a user cancelation of
 -- the original order, a user modification request to change the price or increase the original
@@ -2441,7 +2441,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_cancel_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: C1 and EDGX Options Only. Auction Notification messages are used to
 -- disseminate order details of an auction. Auctions will be available for a defined period of time
 -- known as the exposure period.
@@ -2525,7 +2525,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_notification_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
 -- auction of a Cboe listed security on BZX, the results of an Opening or Re-Opening of any options
 -- series on C1, and for Periodic Auctions on BYX. Auction Summary messages are also used in support
@@ -2587,7 +2587,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.auction_summary_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Auction Update Message: Options Only. Options Auction Update messages are used to
 -- disseminate price and size information and Composite Market bid and offer prices during Opening
 -- and Re-Opening (halt) auctions on the Cboe Options Exchange. Options Auction Update messages are
@@ -2674,7 +2674,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.options_auction_update_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Update Message: Options Only. The Width Update message is used to communicate opening quote
 -- width multiplier. This message will be sent in the event that the exchange decides to change the
 -- quote width multiplier on a per underlying basis. For complete details on the opening collars see
@@ -2731,7 +2731,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.width_update_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a security. A Trading Status message will be sent whenever a security's trading status
 -- changes. A Trading Status message will be sent for all securities as they transition through
@@ -2814,7 +2814,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.trading_status_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: Options Only. A Symbol Mapping message is used to map the 6 character
 -- multicast feed symbol field to an OSI symbol and Underlying. These messages are not sequenced
 -- (sequence = 0) and are sent continuously through the day at variable rates as bandwidth allows.
@@ -2872,7 +2872,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.symbol_mapping_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
 -- down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit
 -- may be received.
@@ -2916,7 +2916,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.end_of_session_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution on Cboe is broken.
 -- Trade breaks are rare and only affect applications that rely upon Cboe execution-based data.
 -- Applications that simply build a Cboe book can ignore Trade Break messages.
@@ -2964,7 +2964,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.trade_break_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Expanded Message: The expanded version of the Trade message has been made available to
 -- accommodate larger symbol sizes possible through the ISRA plan.
 
@@ -3035,7 +3035,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.trade_expanded_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Short Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers. The Short variant uses a
 -- Binary Short Price and 2-byte Quantity.
@@ -3107,7 +3107,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.trade_short_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Long Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers. In options a Trade
 -- message can also be sent when an auction executes against a non-displayed order, such as a contra
@@ -3183,7 +3183,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.trade_long_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: The Delete Order message is sent whenever a booked order is cancelled or
 -- leaves the order book. The Order Id refers to the Order Id of the original Add Order message. An
 -- order that is deleted from the book may return to the book later under certain circumstances.
@@ -3233,7 +3233,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.delete_order_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Flags: Modify Flags bit field used in Modify Order messages. Bit 0 indicates whether the
 -- order is aggregated in the Cboe SIP quote; Bit 1 indicates whether priority is maintained or
 -- reset.
@@ -3290,7 +3290,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.modify_flags.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -3349,7 +3349,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.modify_order_short_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Long Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message. Note that Modify
 -- Order messages that appear to be "No Ops" (i.e. they do not appear to modify any relevant fields)
@@ -3410,7 +3410,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.modify_order_long_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Short Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced.
 
@@ -3461,7 +3461,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reduce_size_short_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Long Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced.
 
@@ -3512,7 +3512,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.reduce_size_long_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed At Price Size Message: Order Executed at Price/Size messages are sent when a
 -- visible order on the Cboe book is executed in whole or in part at a different price than the
 -- limit price on the original Add Order message or the limit order price in the latest Modify Order
@@ -3585,7 +3585,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.order_executed_at_price_size
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed messages are sent when a visible order on the Cboe book is
 -- executed in whole or in part. The execution price equals the limit order price found in the
 -- original Add Order message or the limit order price in the latest Modify Order message
@@ -3646,7 +3646,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.order_executed_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Flags: Add Flags bit field used in Add Order messages. Bit 3 indicates AON (All or None)
 -- status (Options only).
 
@@ -3698,7 +3698,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.add_flags.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Expanded Message: The expanded version of the Add Order message has been made available
 -- to accommodate larger symbol sizes possible through the ISRA plan.
 
@@ -3785,7 +3785,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.add_order_expanded_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book. It includes a day-specific Order Id assigned by Cboe to the order.
 
@@ -3852,7 +3852,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.add_order_short_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book. It includes a day-specific Order Id assigned by Cboe to the order.
 
@@ -3919,7 +3919,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.add_order_long_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction End Message: Options Only. The Transaction End message indicates that a transaction
 -- indicated by a previous Transaction Begin message has completed. Transaction End messages do not
 -- alter the book and can be ignored if messages are being used solely to build a book.
@@ -3963,7 +3963,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.transaction_end_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Begin Message: Options Only. The Transaction Begin message indicates any subsequent
 -- messages, up to the accompanying Transaction End message, are all part of the same transaction
 -- block. All PITCH messages corresponding to such an event would be included between a Transaction
@@ -4011,7 +4011,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.transaction_begin_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
 -- Cboe book in the unit specified in the Sequenced Unit Header message. For Equities only, this
 -- message will be sent at startup each day. It would also be distributed in certain recovery events
@@ -4056,7 +4056,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.unit_clear_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
 -- given clock second. If there is no PITCH event for a given clock second, then no Time message is
 -- sent for that second. The Time field is the number of seconds relative to midnight Eastern Time.
@@ -4110,7 +4110,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.time_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.payload = {}
@@ -4237,7 +4237,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message_header = {}
@@ -4283,7 +4283,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message = {}
@@ -4353,7 +4353,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.heartbeat = {}
@@ -4372,7 +4372,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.messages = {}
@@ -4400,7 +4400,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.messages.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.packet_header = {}
@@ -4457,7 +4457,7 @@ cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_bzxoptions_multicastdepthofbook_pitch_v2_41_87.packet = {}

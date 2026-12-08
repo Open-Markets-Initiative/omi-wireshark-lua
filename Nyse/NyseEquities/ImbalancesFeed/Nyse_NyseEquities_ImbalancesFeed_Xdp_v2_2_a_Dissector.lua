@@ -269,7 +269,7 @@ end
 -- Nyse NyseEquities ImbalancesFeed Xdp 2.2.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Indicates whether the auction will run
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.auction_status = {}
@@ -304,7 +304,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.auction_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Time: Projected Auction Time (hhmm)
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.auction_time = {}
@@ -335,7 +335,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.auction_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of auction
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.auction_type = {}
@@ -392,7 +392,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.auction_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.begin_seq_num = {}
@@ -420,7 +420,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.begin_seq_num.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.channel_id = {}
@@ -448,7 +448,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.channel_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only Clearing Price
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.closing_only_clearing_price = {}
@@ -476,7 +476,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.closing_only_clearing_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.continuous_book_clearing_price = {}
@@ -504,7 +504,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.continuous_book_clearing_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.current_refresh_pkt = {}
@@ -532,7 +532,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.current_refresh_pkt.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message.
 
@@ -575,7 +575,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.delivery_flag.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.end_seq_num = {}
@@ -603,7 +603,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.end_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.exchange_code = {}
@@ -641,7 +641,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.exchange_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze Status
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.freeze_status = {}
@@ -674,7 +674,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.freeze_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: Halt condition indicator
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.halt_condition = {}
@@ -712,7 +712,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.halt_condition.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: The side of the TotalImbalanceQty
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.imbalance_side = {}
@@ -760,7 +760,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.imbalance_side.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price: For Pillar-powered markets, the price that has the highest executable
 -- volume of auction-eligible shares, subject to auction collars.
 
@@ -789,7 +789,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.indicative_match_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -818,7 +818,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.last_seq_num.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state of this symbol as of this symbol sequence number.
 
@@ -847,7 +847,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.last_symbol_seq_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.lot_size = {}
@@ -875,7 +875,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.lot_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar: If the IndicativeMatchPrice is not strictly between the UpperCollar and the
 -- LowerCollar, special auction rules apply.
 
@@ -904,7 +904,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.lower_collar.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.market_id = {}
@@ -932,7 +932,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.market_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: For Pillar-powered markets, the total market order imbalance quantity at
 -- the Indicative Match Price. For NYSE, unused and defaulted to 0.
 
@@ -961,7 +961,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.market_imbalance_qty.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -1000,7 +1000,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.market_state.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in this packet
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message_count = {}
@@ -1028,7 +1028,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message_size = {}
@@ -1056,7 +1056,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message_type = {}
@@ -1099,7 +1099,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
 -- for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -1128,7 +1128,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.mpv.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.nanoseconds = {}
@@ -1156,7 +1156,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.nanoseconds.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.next_source_seq_num = {}
@@ -1184,7 +1184,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.next_source_seq_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Extensions: Number of times the halt period has been extended
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.num_extensions = {}
@@ -1212,7 +1212,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.num_extensions.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.packet_size = {}
@@ -1240,7 +1240,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.packet_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: For Pillar-powered markets, the number of shares paired off at the Indicative Match
 -- Price. For NYSE, the number of shares paired off at the Reference Price, truncated to the nearest
 -- round lot quantity.
@@ -1270,7 +1270,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.paired_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day’s closing price for this security.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.prev_close_price = {}
@@ -1298,7 +1298,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.prev_close_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day’s closing volume for the security.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.prev_close_volume = {}
@@ -1326,7 +1326,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.prev_close_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_1 = {}
@@ -1354,7 +1354,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_2 = {}
@@ -1382,7 +1382,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: All Penny, Penny/Nickel, Nickel/Dime
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_resolution = {}
@@ -1410,7 +1410,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_resolution.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_scale_code = {}
@@ -1448,7 +1448,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_scale_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed’s client specification.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.product_id = {}
@@ -1476,7 +1476,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.product_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: See Information on Auctions for details
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reference_price = {}
@@ -1504,7 +1504,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reference_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.request_seq_num = {}
@@ -1532,7 +1532,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.request_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field is reserved for future use
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reserved_1 = {}
@@ -1560,7 +1560,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reserved_1.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use. Disregard any content.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reserved_2 = {}
@@ -1588,7 +1588,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reserved_2.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reserved_4 = {}
@@ -1616,7 +1616,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reserved_4.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.retransmit_method = {}
@@ -1644,7 +1644,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.retransmit_method.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.round_lot = {}
@@ -1682,7 +1682,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.round_lot.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: The time when this packet was published to the multicast channel, in seconds since Jan
 -- 1, 1970 00:00:00 UTC.
 
@@ -1711,7 +1711,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.seconds.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.security_status = {}
@@ -1749,7 +1749,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.security_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Arca, National and American
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.security_type = {}
@@ -1787,7 +1787,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.security_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The message sequence number of the first message in this packet
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.sequence_number = {}
@@ -1815,7 +1815,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.session_state = {}
@@ -1858,7 +1858,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.session_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Significant Imbalance: For Auction Types=C or P in NYSE-listed symbols. Using historical closing
 -- data for each symbol,NYSE will set this indicator if the Continuous Book Clearing Price is more
 -- than a ‘significant’ range away from the Reference Price.
@@ -1905,7 +1905,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.significant_imbalance.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission . This field is up to 9
 -- characters, null terminated.
 
@@ -1947,7 +1947,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.source_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -1988,7 +1988,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.source_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the SourceTime
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.source_time_ns = {}
@@ -2016,7 +2016,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.source_time_ns.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Filing Price: For NYSE, the price at which Sell Short interest in the opening auction will be
 -- filed if a Sell Short Restriction is in effect for the security.
 
@@ -2045,7 +2045,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.ssr_filing_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code. Valid
 
@@ -2084,7 +2084,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.ssr_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2123,7 +2123,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.ssr_triggering_exchange_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: This field is only populated when securityStatus = A and this security is
 -- listed on this exchange
 
@@ -2152,7 +2152,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.ssr_triggering_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.status = {}
@@ -2190,7 +2190,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.status.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.symbol = {}
@@ -2231,7 +2231,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The unique ID of this symbol for all products within this market. This ID cannot be
 -- used to cross reference a security between markets.
 
@@ -2301,7 +2301,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.symbol_index.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: The unique ID of this message in the sequence of messages published for this
 -- specific symbol.
 
@@ -2330,7 +2330,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.symbol_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.system_id = {}
@@ -2358,7 +2358,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.system_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Format : HHMMSSmmm (mmm = milliseconds)
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.time = {}
@@ -2396,7 +2396,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: For Pillar-powered markets, the total imbalance quantity at the Indicative
 -- Match Price.For NYSE, the total imbalance quantity at the Reference Price, truncated to the round
 -- lot.
@@ -2426,7 +2426,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.total_imbalance_qty.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.total_refresh_pkts = {}
@@ -2454,7 +2454,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.total_refresh_pkts.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100
 
@@ -2483,7 +2483,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.unit_of_trade.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Qty: For NYSE only, during the ClosingAuction,the number of unpaired shares priced at or
 -- better than the Reference Price. For non-NYSE markets,0.
 
@@ -2512,7 +2512,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.unpaired_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Side: The side of the Unpaired Qty
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.unpaired_side = {}
@@ -2560,7 +2560,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.unpaired_side.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar: If the IndicativeMatchPrice is not strictly between the UpperCollar and the
 -- LowerCollar, special auction rules apply.
 
@@ -2589,7 +2589,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.upper_collar.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only Clearing Price Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.closing_only_clearing_price_calculate = {}
@@ -2629,7 +2629,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.closing_only_clearing_price_calculat
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.closing_only_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.continuous_book_clearing_price_calculate = {}
@@ -2669,7 +2669,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.continuous_book_clearing_price_calcu
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.continuous_book_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.indicative_match_price_calculate = {}
@@ -2709,7 +2709,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.indicative_match_price_calculate.dis
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.indicative_match_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.lower_collar_calculate = {}
@@ -2749,7 +2749,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.lower_collar_calculate.dissect = fun
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.lower_collar.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.prev_close_price_calculate = {}
@@ -2790,7 +2790,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.prev_close_price_calculate.dissect =
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.prev_close_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1 Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_1_calculate = {}
@@ -2830,7 +2830,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_1_calculate.dissect = function
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_1.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2 Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_2_calculate = {}
@@ -2870,7 +2870,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_2_calculate.dissect = function
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.price_2.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reference_price_calculate = {}
@@ -2910,7 +2910,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reference_price_calculate.dissect = 
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.reference_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.timestamp = {}
@@ -2960,7 +2960,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.timestamp.dissect = function(buffer,
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.source_time_ns.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SSR Filing Price Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.ssr_filing_price_calculate = {}
@@ -3000,7 +3000,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.ssr_filing_price_calculate.dissect =
   return nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.ssr_filing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar Calculate
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.upper_collar_calculate = {}
@@ -3045,7 +3045,7 @@ end
 -- Dissect Nyse NyseEquities ImbalancesFeed Xdp 2.2.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: Imbalance messages are sent periodically during auctions to update price and
 -- volume information. If there is no change to the calculated fields, no message will be generated.
 
@@ -3183,7 +3183,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.imbalance_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.full_refresh_header = {}
@@ -3229,7 +3229,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.full_refresh_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels is of this type.
 
@@ -3298,7 +3298,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.refresh_header_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -3408,7 +3408,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.security_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an XDP Publisher,
 -- the publisher may send a full state refresh for every symbol affected. This kind of unrequested
 -- refresh is preceded by a Symbol Clear message. The client should react to receipt of a Symbol
@@ -3473,7 +3473,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.symbol_clear_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
 -- to inform clients of unavailability of a range of messages (or part of a range) for which they
 -- may have requested a retransmission.
@@ -3529,7 +3529,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message_unavailable_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Retransmission Request message via TCP
 -- to the Request Controller. A Request Response message will be sent over the TCP connection back
@@ -3587,7 +3587,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.refresh_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -3646,7 +3646,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.symbol_index_mapping_request_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -3690,7 +3690,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.heartbeat_response_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client’s request for retransmission, refresh or Symbol Mapping messages.
 
@@ -3757,7 +3757,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.request_response_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller. A Request Response message will be sent over the TCP connection back to the
@@ -3819,7 +3819,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.retransmission_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or XDP Publisher
 -- failover. It provides referential data for a single specified symbol.
@@ -3949,7 +3949,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.symbol_index_mapping_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -4011,7 +4011,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.sequence_number_reset_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.payload = {}
@@ -4042,7 +4042,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message_header = {}
@@ -4088,7 +4088,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message = {}
@@ -4154,7 +4154,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.send_time = {}
@@ -4217,7 +4217,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.send_time.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.packet_header = {}
@@ -4275,7 +4275,7 @@ nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Xdp Udp Packet
 
 nyse_nyseequities_imbalancesfeed_xdp_v2_2_a.packet = {}

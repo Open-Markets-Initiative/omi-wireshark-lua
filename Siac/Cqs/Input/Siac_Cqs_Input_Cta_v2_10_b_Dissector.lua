@@ -277,7 +277,7 @@ end
 -- Siac Cqs Input Cta 2.10.b Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Lower Threshold Price: Latest lower threshold price of the Auction Collar. Implied
 -- 6 decimal places. Optional set to zero
 
@@ -312,7 +312,7 @@ siac_cqs_input_cta_v2_10_b.auction_collar_lower_threshold_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Reference Price: Price used by the exchange to establish the Auction Collar.
 -- Implied 6 decimal places. Optional set to zero
 
@@ -347,7 +347,7 @@ siac_cqs_input_cta_v2_10_b.auction_collar_reference_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Upper Threshold Price: Latest upper threshold price of the Auction Collar. Implied
 -- 6 decimal places. Optional set to zero
 
@@ -382,7 +382,7 @@ siac_cqs_input_cta_v2_10_b.auction_collar_upper_threshold_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Checksum: Lower 2 bytes of the 4-byte sum of all bytes in the block, excluding this Block
 -- Checksum field
 
@@ -428,7 +428,7 @@ siac_cqs_input_cta_v2_10_b.block_checksum.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Pad Byte: Binary zero pad byte present when the block would otherwise be an odd number of
 -- bytes
 
@@ -457,7 +457,7 @@ siac_cqs_input_cta_v2_10_b.block_pad_byte.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Separator: Fixed 2-byte sequence 0xA5 0x5A that precedes every block. Not included in Block
 -- Size.
 
@@ -486,7 +486,7 @@ siac_cqs_input_cta_v2_10_b.block_separator.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Sequence Number: Sequential block sequence number; rolls over after 4,294,967,295
 
 siac_cqs_input_cta_v2_10_b.block_sequence_number = {}
@@ -514,7 +514,7 @@ siac_cqs_input_cta_v2_10_b.block_sequence_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Size: Size in bytes of the entire transmission block
 
 siac_cqs_input_cta_v2_10_b.block_size = {}
@@ -542,7 +542,7 @@ siac_cqs_input_cta_v2_10_b.block_size.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Volume: Reported imbalance of buy orders without matching sell orders for the security for a
 -- Participant. Optional set to zero
 
@@ -571,7 +571,7 @@ siac_cqs_input_cta_v2_10_b.buy_volume.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clear Prior Odd Lot Quotes: Identifies whether to clear all previously reported odd lot bids
 -- and/or offers for the Participant
 
@@ -613,7 +613,7 @@ siac_cqs_input_cta_v2_10_b.clear_prior_odd_lot_quotes.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count Of Odd Lot Bid Appendages: Number of odd lot bid appendages on a quote message. Optional
 -- set to zero. Bid appendages are populated before any offer appendage
 
@@ -642,7 +642,7 @@ siac_cqs_input_cta_v2_10_b.count_of_odd_lot_bid_appendages.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count Of Odd Lot Offer Appendages: Number of odd lot offer appendages on a quote message.
 -- Optional set to zero. Offer appendages are populated after any odd lot bid appendages
 
@@ -671,7 +671,7 @@ siac_cqs_input_cta_v2_10_b.count_of_odd_lot_offer_appendages.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Block Sequence Number: Next expected Participant Block Sequence Number returned by CQS in
 -- a Sequence Information and Message Count Response
 
@@ -700,7 +700,7 @@ siac_cqs_input_cta_v2_10_b.current_block_sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: All ASCII characters starting with hex 0 and ending hex FF, in sequential order
 
 siac_cqs_input_cta_v2_10_b.data = {}
@@ -725,7 +725,7 @@ siac_cqs_input_cta_v2_10_b.data.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Error code indicating the first error encountered while validating the rejected
 -- Participant input message
 
@@ -754,7 +754,7 @@ siac_cqs_input_cta_v2_10_b.error_code.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Bbo Indicator: For FINRA ADF, represents the FINRA BBO state of the FINRA ADF quote
 
 siac_cqs_input_cta_v2_10_b.finra_bbo_indicator = {}
@@ -792,7 +792,7 @@ siac_cqs_input_cta_v2_10_b.finra_bbo_indicator.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Bid Market Maker Id: FINRA ADF provided Market Maker ID that had the FINRA Best Bid
 -- (FBBO). Left justified, space-filled
 
@@ -818,7 +818,7 @@ siac_cqs_input_cta_v2_10_b.finra_best_bid_market_maker_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Bid Price: FINRA ADF provided Best Bid Price that is the FINRA Best Bid (FBBO).
 -- Implied 6 decimal places. Optional set to zero
 
@@ -853,7 +853,7 @@ siac_cqs_input_cta_v2_10_b.finra_best_bid_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Bid Quote Condition: FINRA ADF provided Quote Condition associated with the FINRA Best
 -- Bid Price. Space-filled when not applicable
 
@@ -882,7 +882,7 @@ siac_cqs_input_cta_v2_10_b.finra_best_bid_quote_condition.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Bid Size: FINRA ADF provided Best Bid Size in shares. Optional set to zero
 
 siac_cqs_input_cta_v2_10_b.finra_best_bid_size = {}
@@ -910,7 +910,7 @@ siac_cqs_input_cta_v2_10_b.finra_best_bid_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Offer Market Maker Id: FINRA ADF provided Market Maker ID that had the FINRA Best
 -- Offer (FBBO). Left justified, space-filled
 
@@ -936,7 +936,7 @@ siac_cqs_input_cta_v2_10_b.finra_best_offer_market_maker_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Offer Price: FINRA ADF provided Best Offer Price that is the FINRA Best Offer (FBBO).
 -- Implied 6 decimal places. Optional set to zero
 
@@ -971,7 +971,7 @@ siac_cqs_input_cta_v2_10_b.finra_best_offer_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Offer Quote Condition: FINRA ADF provided Quote Condition associated with the FINRA
 -- Best Offer Price. Space-filled when not applicable
 
@@ -1000,7 +1000,7 @@ siac_cqs_input_cta_v2_10_b.finra_best_offer_quote_condition.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Offer Size: FINRA ADF provided Best Offer Size in shares. Optional set to zero
 
 siac_cqs_input_cta_v2_10_b.finra_best_offer_size = {}
@@ -1028,7 +1028,7 @@ siac_cqs_input_cta_v2_10_b.finra_best_offer_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Market Maker Id: FINRA Market Maker ID of the quoting participant on FINRA's Alternative
 -- Display Facility, or the FINRA ADF Identifier FNRA. Left justified, space-filled
 
@@ -1054,7 +1054,7 @@ siac_cqs_input_cta_v2_10_b.finra_market_maker_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason: Reason for a Trading Halt
 
 siac_cqs_input_cta_v2_10_b.halt_reason = {}
@@ -1134,7 +1134,7 @@ siac_cqs_input_cta_v2_10_b.halt_reason.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Indication Price Upper Limit Price Band: High Indication Price for trading range or, when
 -- paired with LULD Trading Pause, the Upper Limit Price Band. Implied 6 decimal places. Optional
 -- set to zero
@@ -1170,7 +1170,7 @@ siac_cqs_input_cta_v2_10_b.high_indication_price_upper_limit_price_band.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Identifies the instrument type relevant to the quote
 
 siac_cqs_input_cta_v2_10_b.instrument_type = {}
@@ -1205,7 +1205,7 @@ siac_cqs_input_cta_v2_10_b.instrument_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Participant Reference Number: Last Participant Reference Number received by CQS on the
 -- individual line
 
@@ -1234,7 +1234,7 @@ siac_cqs_input_cta_v2_10_b.last_participant_reference_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Opening Reopening Luld Reference Price: Last price for a security; when Security
 -- Status is set to LULD Reference Price, contains the Opening (Reopening) LULD Reference Price
 -- reported by the listing exchange. Implied 6 decimal places. Optional set to zero
@@ -1270,7 +1270,7 @@ siac_cqs_input_cta_v2_10_b.last_price_opening_reopening_luld_reference_price.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Indication Price Lower Limit Price Band: Low Indication Price for trading range or, when
 -- paired with LULD Trading Pause, the Lower Limit Price Band. Implied 6 decimal places. Optional
 -- set to zero
@@ -1306,7 +1306,7 @@ siac_cqs_input_cta_v2_10_b.low_indication_price_lower_limit_price_band.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Condition: Identifies the market condition of a quote for a security (Normal, Crossed, or
 -- Locked)
 
@@ -1345,7 +1345,7 @@ siac_cqs_input_cta_v2_10_b.market_condition.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category: Message classification (Administrative, Control, Index, Market Status, Prior
 -- Day, Trade)
 
@@ -1381,7 +1381,7 @@ siac_cqs_input_cta_v2_10_b.message_category.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Count of messages received on the individual line since startup. Excludes Line
 -- Integrity and Sequence Information and Message Count Inquiry messages
 
@@ -1410,7 +1410,7 @@ siac_cqs_input_cta_v2_10_b.message_count.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message ID: Identifies the individual message within the block, beginning with one (1) and
 -- incremented for subsequent messages within a block
 
@@ -1439,7 +1439,7 @@ siac_cqs_input_cta_v2_10_b.message_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total message length inclusive of the Message Header and Message Body
 
 siac_cqs_input_cta_v2_10_b.message_length = {}
@@ -1467,7 +1467,7 @@ siac_cqs_input_cta_v2_10_b.message_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Together with Message Category identifies the message
 
 siac_cqs_input_cta_v2_10_b.message_type = {}
@@ -1495,7 +1495,7 @@ siac_cqs_input_cta_v2_10_b.message_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages In Block: Number of messages contained in the block data
 
 siac_cqs_input_cta_v2_10_b.messages_in_block = {}
@@ -1523,7 +1523,7 @@ siac_cqs_input_cta_v2_10_b.messages_in_block.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanosecond portion of the timestamp
 
 siac_cqs_input_cta_v2_10_b.nanoseconds = {}
@@ -1551,7 +1551,7 @@ siac_cqs_input_cta_v2_10_b.nanoseconds.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Extensions: Number of manual or automatic extensions the applicable auction has
 -- received. Optional set to zero
 
@@ -1580,7 +1580,7 @@ siac_cqs_input_cta_v2_10_b.number_of_extensions.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Finra Market Maker Id: Identifier of the FINRA ADF Market Maker associated with the
 -- respective FINRA odd lot bid or offer. Left justified, space-filled
 
@@ -1606,7 +1606,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_finra_market_maker_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Quote Appendage Type: Identifies the type of Odd Lot Quote appendage on a Partial Reject
 -- Message (Short, Long, or Extended)
 
@@ -1641,7 +1641,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_quote_appendage_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Quote Price: Price associated with an odd lot bid or offer. Implied 6 decimal places
 
 siac_cqs_input_cta_v2_10_b.odd_lot_quote_price = {}
@@ -1675,7 +1675,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_quote_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Quote Price 2: Price associated with an odd lot bid or offer (short form). Implied 2
 -- decimal places
 
@@ -1710,7 +1710,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_quote_price_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Quote Size: Size associated with an odd lot bid or offer in shares. Set to zero indicates
 -- removal of a previously reported odd lot at this price
 
@@ -1739,7 +1739,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_quote_size.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant ID: Identifies the Participant or Processor that generated the message
 
 siac_cqs_input_cta_v2_10_b.participant_id = {}
@@ -1767,7 +1767,7 @@ siac_cqs_input_cta_v2_10_b.participant_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Reference Number: Unique reference number per Participant ID, Trade Reporting
 -- Facility, and Security Symbol; encodes a 6-byte ASCII Regional Reference Number in the low 6
 -- bytes with the upper 2 bytes set to binary zero
@@ -1797,7 +1797,7 @@ siac_cqs_input_cta_v2_10_b.participant_reference_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Block Sequence Number: Block Sequence Number prior to the gap that triggered the Warning
 
 siac_cqs_input_cta_v2_10_b.previous_block_sequence_number = {}
@@ -1825,7 +1825,7 @@ siac_cqs_input_cta_v2_10_b.previous_block_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Participant Reference Number: Participant Reference Number prior to the gap that
 -- triggered the Warning
 
@@ -1854,7 +1854,7 @@ siac_cqs_input_cta_v2_10_b.previous_participant_reference_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Denotes a particular condition applicable to the quote. Used to determine
 -- whether a quote qualifies for the Best Bid and Best Offer calculation
 
@@ -1899,7 +1899,7 @@ siac_cqs_input_cta_v2_10_b.quote_condition.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved for Future Use (TBD), space filled
 
 siac_cqs_input_cta_v2_10_b.reserved = {}
@@ -1927,7 +1927,7 @@ siac_cqs_input_cta_v2_10_b.reserved.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 62: Reserved for future use (TBD)
 
 siac_cqs_input_cta_v2_10_b.reserved_62 = {}
@@ -1955,7 +1955,7 @@ siac_cqs_input_cta_v2_10_b.reserved_62.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use (TBD)
 
 siac_cqs_input_cta_v2_10_b.reserved_8 = {}
@@ -1983,7 +1983,7 @@ siac_cqs_input_cta_v2_10_b.reserved_8.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Interest Indicator: Identifies Retail Price Improvement (RPI) interest priced better than
 -- the Protected BBO
 
@@ -2025,7 +2025,7 @@ siac_cqs_input_cta_v2_10_b.retail_interest_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Bid Price: Round Lot bid price. Implied 6 decimal places
 
 siac_cqs_input_cta_v2_10_b.round_lot_bid_price = {}
@@ -2059,7 +2059,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_bid_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Bid Price Short: Round Lot bid price (Short form). Implied 2 decimal places
 
 siac_cqs_input_cta_v2_10_b.round_lot_bid_price_short = {}
@@ -2093,7 +2093,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_bid_price_short.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Bid Size: Round Lot bid size in shares
 
 siac_cqs_input_cta_v2_10_b.round_lot_bid_size = {}
@@ -2121,7 +2121,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_bid_size.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Bid Size Short: Round Lot bid size (Short form)
 
 siac_cqs_input_cta_v2_10_b.round_lot_bid_size_short = {}
@@ -2149,7 +2149,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_bid_size_short.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Offer Price: Round Lot offer price. Implied 6 decimal places
 
 siac_cqs_input_cta_v2_10_b.round_lot_offer_price = {}
@@ -2183,7 +2183,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_offer_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Offer Price Short: Round Lot offer price (Short form). Implied 2 decimal places
 
 siac_cqs_input_cta_v2_10_b.round_lot_offer_price_short = {}
@@ -2217,7 +2217,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_offer_price_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Offer Size: Round Lot offer size in shares
 
 siac_cqs_input_cta_v2_10_b.round_lot_offer_size = {}
@@ -2245,7 +2245,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_offer_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Offer Size Short: Round Lot offer size (Short form)
 
 siac_cqs_input_cta_v2_10_b.round_lot_offer_size_short = {}
@@ -2273,7 +2273,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_offer_size_short.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since Unix epoch 1/1/1970 00:00:00 UTC
 
 siac_cqs_input_cta_v2_10_b.seconds = {}
@@ -2301,7 +2301,7 @@ siac_cqs_input_cta_v2_10_b.seconds.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: Trading action on the Trading Status (Category T Type S) message
 
 siac_cqs_input_cta_v2_10_b.security_status = {}
@@ -2369,7 +2369,7 @@ siac_cqs_input_cta_v2_10_b.security_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Left justified, space-filled. Root symbol may be 1 to 6 characters with
 -- remaining characters available for possible suffixes
 
@@ -2395,7 +2395,7 @@ siac_cqs_input_cta_v2_10_b.security_symbol.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol Begin Range: Left justified, space-filled. Contains the alphabetic range for the
 -- first symbol
 
@@ -2421,7 +2421,7 @@ siac_cqs_input_cta_v2_10_b.security_symbol_begin_range.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol End Range: Left justified, space-filled. Contains the alphabetic range for the
 -- last symbol
 
@@ -2447,7 +2447,7 @@ siac_cqs_input_cta_v2_10_b.security_symbol_end_range.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol Short: Left justified, space-filled. Short form security symbol used in Short
 -- Quote messages
 
@@ -2473,7 +2473,7 @@ siac_cqs_input_cta_v2_10_b.security_symbol_short.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Volume: Reported imbalance of sell orders without matching buy orders for the security for a
 -- Participant
 
@@ -2502,7 +2502,7 @@ siac_cqs_input_cta_v2_10_b.sell_volume.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Condition: Identifies the settlement condition for a security
 
 siac_cqs_input_cta_v2_10_b.settlement_condition = {}
@@ -2540,7 +2540,7 @@ siac_cqs_input_cta_v2_10_b.settlement_condition.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction Indicator: Identifies whether or not a Short Sale Restriction is in effect
 
 siac_cqs_input_cta_v2_10_b.short_sale_restriction_indicator = {}
@@ -2581,7 +2581,7 @@ siac_cqs_input_cta_v2_10_b.short_sale_restriction_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Id: Unique identifier for each Trading Status Message; used to eliminate duplicate
 -- Trading Status messages received over CQS and CTS input lines
 
@@ -2610,7 +2610,7 @@ siac_cqs_input_cta_v2_10_b.trading_status_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Designates the Cta binary protocol version
 
 siac_cqs_input_cta_v2_10_b.version = {}
@@ -2643,7 +2643,7 @@ end
 -- Dissect Siac Cqs Input Cta 2.10.b
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: Allows a Participant that is the listing exchange to notify CQS of
 -- Trading Halts, Resumes, Indications, Imbalances, Short Sale Restriction Indicators and LULD
 -- Reference Prices. Bidirectional. Supported on both CQS and CTS input lines for redundancy.
@@ -2727,7 +2727,7 @@ siac_cqs_input_cta_v2_10_b.trading_status_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Offer Extended Quote Appendage: Repeating Odd Lot Extended Quote Appendage for the offer
 -- side, including FINRA Market Maker ID
 
@@ -2784,7 +2784,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_offer_extended_quote_appendage.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Bid Extended Quote Appendage: Repeating Odd Lot Extended Quote Appendage for the bid
 -- side, including FINRA Market Maker ID
 
@@ -2841,7 +2841,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_bid_extended_quote_appendage.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Finra Adf Quote Message: Used only by FINRA ADF to report odd lot bids and offers via
 -- optional repeatable Odd Lot Extended Quote Appendages.
 
@@ -2922,7 +2922,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_finra_adf_quote_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Offer Long Quote Appendage: Repeating Odd Lot Long Quote Appendage for the offer side
 
 siac_cqs_input_cta_v2_10_b.odd_lot_offer_long_quote_appendage = {}
@@ -2974,7 +2974,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_offer_long_quote_appendage.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Bid Long Quote Appendage: Repeating Odd Lot Long Quote Appendage for the bid side
 
 siac_cqs_input_cta_v2_10_b.odd_lot_bid_long_quote_appendage = {}
@@ -3026,7 +3026,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_bid_long_quote_appendage.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Long Quote Message: Reports odd lot bids and offers via optional repeatable Odd Lot Long
 -- Quote Appendages. Used when there is no round lot update.
 
@@ -3107,7 +3107,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_long_quote_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Offer Short Quote Appendage: Repeating Odd Lot Short Quote Appendage for the offer side
 
 siac_cqs_input_cta_v2_10_b.odd_lot_offer_short_quote_appendage = {}
@@ -3159,7 +3159,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_offer_short_quote_appendage.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Bid Short Quote Appendage: Repeating Odd Lot Short Quote Appendage for the bid side
 
 siac_cqs_input_cta_v2_10_b.odd_lot_bid_short_quote_appendage = {}
@@ -3211,7 +3211,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_bid_short_quote_appendage.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Short Quote Message: Reports odd lot bids and offers via optional repeatable Odd Lot
 -- Short Quote Appendages. Used when there is no round lot update.
 
@@ -3292,7 +3292,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_short_quote_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 2
 
 siac_cqs_input_cta_v2_10_b.timestamp_2 = {}
@@ -3361,7 +3361,7 @@ siac_cqs_input_cta_v2_10_b.timestamp_2.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Finra Adf Quote Message: Used only by FINRA ADF to identify the FINRA Best Bid and Best
 -- Offer for Market Makers inclusive of changes to any existing FINRA BBO. Odd lot quotes can be
 -- included via optional Odd Lot Extended Quote Appendages.
@@ -3533,7 +3533,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_finra_adf_quote_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Long Quote Message: Reports round lot quotes for a symbol using Long Quote format. May
 -- be used by FINRA ADF for round lot quotes when no FINRA BBO exists or no FINRA BBO change. Odd
 -- lot bids and/or offers can be included via optional Odd Lot Long Quote Appendages.
@@ -3670,7 +3670,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_long_quote_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Short Quote Message: Reports round lot quotes for a symbol when the quote meets Short
 -- Quote criteria. Odd lot bids and/or offers can be included via optional Odd Lot Short Quote
 -- Appendages.
@@ -3772,7 +3772,7 @@ siac_cqs_input_cta_v2_10_b.round_lot_short_quote_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status Message: Transmitted when a Participant in a CTA eligible security requires
 -- Auction Information. Initial Auction Collar is published after the LULD Trading Pause.
 
@@ -3843,7 +3843,7 @@ siac_cqs_input_cta_v2_10_b.auction_status_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Message: Generated by CQS or a Participant to exercise the line and verify transmission
 -- integrity. Transmitted as the only message in a block.
 
@@ -3886,7 +3886,7 @@ siac_cqs_input_cta_v2_10_b.test_message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message: Sent by CQS to a Participant to indicate that the Participant should not
 -- transmit any further messages to CQS. Consists of the Message Header only.
 
@@ -3906,7 +3906,7 @@ siac_cqs_input_cta_v2_10_b.end_of_day_message.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line Integrity Message: Consists of the Message Header only. Bidirectional. Used for line
 -- keepalive; Block Sequence Number is not incremented for Participant-to-CQS Line Integrity
 -- messages.
@@ -3927,7 +3927,7 @@ siac_cqs_input_cta_v2_10_b.line_integrity_message.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Refresh Request Message: Generated by CQS to a Participant in case of a CQS failure where
 -- CQS may inadvertently lose quotes previously reported by the Participant. Provides start and end
 -- symbol ranges for affected symbols.
@@ -3983,7 +3983,7 @@ siac_cqs_input_cta_v2_10_b.odd_lot_refresh_request_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Open Message: Transmitted by FINRA to CQS to indicate the Open state of FINRA Market
 -- Maker(s). Consists of the Message Header only.
 
@@ -4003,7 +4003,7 @@ siac_cqs_input_cta_v2_10_b.finra_open_message.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Information And Message Count Response Message: Generated by CQS to a Participant in
 -- response to a Sequence Information and Message Count Inquiry message. Transmitted in a separate
 -- block.
@@ -4055,7 +4055,7 @@ siac_cqs_input_cta_v2_10_b.sequence_information_and_message_count_response_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Information And Message Count Inquiry Message: Sent by Participants and the CQS
 -- processor to synchronize message sequence numbers. Consists of the Message Header only. Block
 -- Sequence Number must be set to Zero.
@@ -4076,7 +4076,7 @@ siac_cqs_input_cta_v2_10_b.sequence_information_and_message_count_inquiry_messag
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Close Message: Transmitted by FINRA to CQS to indicate the Close state of FINRA Market
 -- Maker(s). Consists of the Message Header only.
 
@@ -4096,7 +4096,7 @@ siac_cqs_input_cta_v2_10_b.finra_close_message.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: Sent by CQS to a Participant to indicate CQS' readiness to accept data
 -- transmission. Consists of the Message Header only.
 
@@ -4116,7 +4116,7 @@ siac_cqs_input_cta_v2_10_b.start_of_day_message.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warning Message: Sent from CQS to a Participant in response to a Block Sequence Number Gap. The
 -- block will still be processed by CQS.
 
@@ -4163,7 +4163,7 @@ siac_cqs_input_cta_v2_10_b.warning_message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Reject Odd Lot Offer Extended Quote Appendage: Partial Reject Odd Lot Extended Quote
 -- Appendage for the offer side, applicable when Odd Lot Quote Appendage Type = E
 
@@ -4220,7 +4220,7 @@ siac_cqs_input_cta_v2_10_b.partial_reject_odd_lot_offer_extended_quote_appendage
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Reject Odd Lot Bid Extended Quote Appendage: Partial Reject Odd Lot Extended Quote
 -- Appendage for the bid side, applicable when Odd Lot Quote Appendage Type = E
 
@@ -4277,7 +4277,7 @@ siac_cqs_input_cta_v2_10_b.partial_reject_odd_lot_bid_extended_quote_appendage.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Reject Odd Lot Offer Long Quote Appendage: Partial Reject Odd Lot Long Quote Appendage
 -- for the offer side, applicable when Odd Lot Quote Appendage Type = L
 
@@ -4330,7 +4330,7 @@ siac_cqs_input_cta_v2_10_b.partial_reject_odd_lot_offer_long_quote_appendage.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Reject Odd Lot Bid Long Quote Appendage: Partial Reject Odd Lot Long Quote Appendage for
 -- the bid side, applicable when Odd Lot Quote Appendage Type = L
 
@@ -4383,7 +4383,7 @@ siac_cqs_input_cta_v2_10_b.partial_reject_odd_lot_bid_long_quote_appendage.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Reject Odd Lot Offer Short Quote Appendage: Partial Reject Odd Lot Short Quote Appendage
 -- for the offer side, applicable when Odd Lot Quote Appendage Type = S
 
@@ -4436,7 +4436,7 @@ siac_cqs_input_cta_v2_10_b.partial_reject_odd_lot_offer_short_quote_appendage.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Reject Odd Lot Bid Short Quote Appendage: Partial Reject Odd Lot Short Quote Appendage
 -- for the bid side, applicable when Odd Lot Quote Appendage Type = S
 
@@ -4489,7 +4489,7 @@ siac_cqs_input_cta_v2_10_b.partial_reject_odd_lot_bid_short_quote_appendage.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Rejection Message: Used for input quote messages containing multiple odd lot quotes when
 -- some quotes were successfully processed before an error caused the remaining quotes to be
 -- rejected. Identifies non-processed odd lot quotes via Odd Lot Quote Appendages.
@@ -4700,7 +4700,7 @@ siac_cqs_input_cta_v2_10_b.partial_rejection_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejection Message: Used for all errors to notify a Participant that CQS has found an error in the
 -- Block Header, Message Header or Message body of a Participant Input message.
 
@@ -4755,7 +4755,7 @@ siac_cqs_input_cta_v2_10_b.rejection_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Payload: Branch
 
 siac_cqs_input_cta_v2_10_b.message_payload = {}
@@ -4846,7 +4846,7 @@ siac_cqs_input_cta_v2_10_b.message_payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 1: Participant-provided timestamp
 
 siac_cqs_input_cta_v2_10_b.timestamp_1 = {}
@@ -4909,7 +4909,7 @@ siac_cqs_input_cta_v2_10_b.timestamp_1.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Cta participant input message header (26 bytes)
 
 siac_cqs_input_cta_v2_10_b.message_header = {}
@@ -4983,7 +4983,7 @@ siac_cqs_input_cta_v2_10_b.message_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Cta participant input message
 
 siac_cqs_input_cta_v2_10_b.message = {}
@@ -5046,7 +5046,7 @@ siac_cqs_input_cta_v2_10_b.message.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Header: Cta participant input block header
 
 siac_cqs_input_cta_v2_10_b.block_header = {}
@@ -5104,7 +5104,7 @@ siac_cqs_input_cta_v2_10_b.block_header.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Cta Tcp Participant Input Block
 
 siac_cqs_input_cta_v2_10_b.packet = {}

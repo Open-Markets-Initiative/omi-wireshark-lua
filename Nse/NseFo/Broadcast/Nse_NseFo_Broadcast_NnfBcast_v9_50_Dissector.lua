@@ -648,7 +648,7 @@ end
 -- Nse NseFo Broadcast NnfBcast 9.50 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Code: Action code indicating the action taken
 
 nse_nsefo_broadcast_nnfbcast_v9_50.action_code = {}
@@ -679,7 +679,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.action_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alpha Char: First two characters of Symbol when the message carries one
 
 nse_nsefo_broadcast_nnfbcast_v9_50.alpha_char = {}
@@ -714,7 +714,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.alpha_char.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Instrument: Instrument of the underlying asset
 
 nse_nsefo_broadcast_nnfbcast_v9_50.asset_instrument = {}
@@ -739,7 +739,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.asset_instrument.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Name: Name of the underlying asset
 
 nse_nsefo_broadcast_nnfbcast_v9_50.asset_name = {}
@@ -764,7 +764,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.asset_name.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Token: Token of the underlying asset
 
 nse_nsefo_broadcast_nnfbcast_v9_50.asset_token = {}
@@ -792,7 +792,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.asset_token.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Number
 
 nse_nsefo_broadcast_nnfbcast_v9_50.auction_number = {}
@@ -820,7 +820,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.auction_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Price: Price of the auction
 
 nse_nsefo_broadcast_nnfbcast_v9_50.auction_price = {}
@@ -854,7 +854,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.auction_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Quantity: Quantity of the auction
 
 nse_nsefo_broadcast_nnfbcast_v9_50.auction_quantity = {}
@@ -882,7 +882,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.auction_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Status of the auction
 
 nse_nsefo_broadcast_nnfbcast_v9_50.auction_status = {}
@@ -918,7 +918,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.auction_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Trade Price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.average_trade_price = {}
@@ -952,7 +952,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.average_trade_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price: Base price of the security
 
 nse_nsefo_broadcast_nnfbcast_v9_50.base_price = {}
@@ -986,7 +986,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.base_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bb Buy Sell Flag: Buy or sell side
 
 nse_nsefo_broadcast_nnfbcast_v9_50.bb_buy_sell_flag = {}
@@ -1014,7 +1014,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.bb_buy_sell_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bb Total Buy Flag: Buy side best price flag
 
 nse_nsefo_broadcast_nnfbcast_v9_50.bb_total_buy_flag = {}
@@ -1042,7 +1042,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.bb_total_buy_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bb Total Sell Flag: Sell side best price flag
 
 nse_nsefo_broadcast_nnfbcast_v9_50.bb_total_sell_flag = {}
@@ -1070,7 +1070,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.bb_total_sell_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bc Seq No: Broadcast sequence number, used to detect a gap in the stream
 
 nse_nsefo_broadcast_nnfbcast_v9_50.bc_seq_no = {}
@@ -1098,7 +1098,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.bc_seq_no.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bcast Market Type: Market the broadcast belongs to, 2 for Futures and Options
 
 nse_nsefo_broadcast_nnfbcast_v9_50.bcast_market_type = {}
@@ -1126,7 +1126,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.bcast_market_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bcast Reserved: Ignored, the header begins at the ninth byte
 
 nse_nsefo_broadcast_nnfbcast_v9_50.bcast_reserved = {}
@@ -1154,7 +1154,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.bcast_reserved.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Quantity: Regular lot quantity
 
 nse_nsefo_broadcast_nnfbcast_v9_50.board_lot_quantity = {}
@@ -1182,7 +1182,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.board_lot_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Closure End Date: End of book closure
 
 nse_nsefo_broadcast_nnfbcast_v9_50.book_closure_end_date = {}
@@ -1210,7 +1210,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.book_closure_end_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Closure Start Date: Start of book closure
 
 nse_nsefo_broadcast_nnfbcast_v9_50.book_closure_start_date = {}
@@ -1238,7 +1238,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.book_closure_start_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type: Book the orders belong to
 
 nse_nsefo_broadcast_nnfbcast_v9_50.book_type = {}
@@ -1276,7 +1276,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.book_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Number: Branch number of the trader's branch
 
 nse_nsefo_broadcast_nnfbcast_v9_50.branch_number = {}
@@ -1304,7 +1304,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.branch_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broadcast Message: Text of the broadcast message
 
 nse_nsefo_broadcast_nnfbcast_v9_50.broadcast_message = {}
@@ -1329,7 +1329,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.broadcast_message.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broadcast Message Length: Length of the broadcast message text
 
 nse_nsefo_broadcast_nnfbcast_v9_50.broadcast_message_length = {}
@@ -1357,7 +1357,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.broadcast_message_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Code: Trading member whose limit was exceeded
 
 nse_nsefo_broadcast_nnfbcast_v9_50.broker_code = {}
@@ -1382,7 +1382,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.broker_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Number: Trading member Id of the broker
 
 nse_nsefo_broadcast_nnfbcast_v9_50.broker_number = {}
@@ -1417,7 +1417,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.broker_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Price: Best buy price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.buy_price = {}
@@ -1451,7 +1451,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.buy_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Volume Long: Quantity at the best buy price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.buy_volume_long = {}
@@ -1479,7 +1479,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.buy_volume_long.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Volume Short: Quantity at the best buy price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.buy_volume_short = {}
@@ -1507,7 +1507,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.buy_volume_short.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ca Level: Corporate action level
 
 nse_nsefo_broadcast_nnfbcast_v9_50.ca_level = {}
@@ -1535,7 +1535,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.ca_level.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Index: Closing value
 
 nse_nsefo_broadcast_nnfbcast_v9_50.closing_index = {}
@@ -1563,7 +1563,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.closing_index.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.closing_price = {}
@@ -1597,7 +1597,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.closing_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Competitor Period
 
 nse_nsefo_broadcast_nnfbcast_v9_50.competitor_period = {}
@@ -1625,7 +1625,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.competitor_period.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compression Length: Length after compression, zero when the data is uncompressed
 
 nse_nsefo_broadcast_nnfbcast_v9_50.compression_length = {}
@@ -1653,7 +1653,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.compression_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counter Broker Code: Counter party trading member
 
 nse_nsefo_broadcast_nnfbcast_v9_50.counter_broker_code = {}
@@ -1678,7 +1678,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.counter_broker_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating: Credit rating of the security
 
 nse_nsefo_broadcast_nnfbcast_v9_50.credit_rating = {}
@@ -1703,7 +1703,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.credit_rating.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Oi Long: Current open interest
 
 nse_nsefo_broadcast_nnfbcast_v9_50.current_oi_long = {}
@@ -1731,7 +1731,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.current_oi_long.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Oi Short: Current open interest
 
 nse_nsefo_broadcast_nnfbcast_v9_50.current_oi_short = {}
@@ -1759,7 +1759,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.current_oi_short.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Hi Oi Long: Highest open interest of the day
 
 nse_nsefo_broadcast_nnfbcast_v9_50.day_hi_oi_long = {}
@@ -1787,7 +1787,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.day_hi_oi_long.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Hi Oi Short: Highest open interest of the day
 
 nse_nsefo_broadcast_nnfbcast_v9_50.day_hi_oi_short = {}
@@ -1815,7 +1815,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.day_hi_oi_short.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day High Price Diff Range: Day high price difference range
 
 nse_nsefo_broadcast_nnfbcast_v9_50.day_high_price_diff_range = {}
@@ -1843,7 +1843,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.day_high_price_diff_range.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day High Price Difference: Highest price difference of the day
 
 nse_nsefo_broadcast_nnfbcast_v9_50.day_high_price_difference = {}
@@ -1877,7 +1877,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.day_high_price_difference.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Lo Oi Long: Lowest open interest of the day
 
 nse_nsefo_broadcast_nnfbcast_v9_50.day_lo_oi_long = {}
@@ -1905,7 +1905,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.day_lo_oi_long.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Lo Oi Short: Lowest open interest of the day
 
 nse_nsefo_broadcast_nnfbcast_v9_50.day_lo_oi_short = {}
@@ -1933,7 +1933,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.day_lo_oi_short.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Low Price Diff Range: Day low price difference range
 
 nse_nsefo_broadcast_nnfbcast_v9_50.day_low_price_diff_range = {}
@@ -1961,7 +1961,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.day_low_price_diff_range.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Low Price Difference: Lowest price difference of the day
 
 nse_nsefo_broadcast_nnfbcast_v9_50.day_low_price_difference = {}
@@ -1995,7 +1995,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.day_low_price_difference.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Settlement Period Auction: Default settlement period for the auction market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.default_settlement_period_auction = {}
@@ -2023,7 +2023,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.default_settlement_period_auction.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Settlement Period Normal: Default settlement period for the normal market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.default_settlement_period_normal = {}
@@ -2051,7 +2051,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.default_settlement_period_normal.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Settlement Period Spot: Default settlement period for the spot market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.default_settlement_period_spot = {}
@@ -2079,7 +2079,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.default_settlement_period_spot.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Flag: Whether the record is deleted
 
 nse_nsefo_broadcast_nnfbcast_v9_50.delete_flag = {}
@@ -2122,7 +2122,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.delete_flag.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Quantity Percent Allowed: Minimum disclosed quantity percentage allowed
 
 nse_nsefo_broadcast_nnfbcast_v9_50.disclosed_quantity_percent_allowed = {}
@@ -2150,7 +2150,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.disclosed_quantity_percent_allowed.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Zero on broadcast messages
 
 nse_nsefo_broadcast_nnfbcast_v9_50.error_code = {}
@@ -2178,7 +2178,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.error_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Market Status Auction: Status of the auction market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.ex_market_status_auction = {}
@@ -2214,7 +2214,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.ex_market_status_auction.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Market Status Normal: Status of the normal market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.ex_market_status_normal = {}
@@ -2250,7 +2250,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.ex_market_status_normal.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Market Status Oddlot: Status of the odd lot market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.ex_market_status_oddlot = {}
@@ -2286,7 +2286,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.ex_market_status_oddlot.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Market Status Spot: Status of the spot market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.ex_market_status_spot = {}
@@ -2322,7 +2322,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.ex_market_status_spot.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise End Date: End of the exercise period
 
 nse_nsefo_broadcast_nnfbcast_v9_50.exercise_end_date = {}
@@ -2350,7 +2350,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.exercise_end_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Start Date: Start of the exercise period
 
 nse_nsefo_broadcast_nnfbcast_v9_50.exercise_start_date = {}
@@ -2378,7 +2378,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.exercise_start_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Date the contract expires
 
 nse_nsefo_broadcast_nnfbcast_v9_50.expiry_date = {}
@@ -2415,7 +2415,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.expiry_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expulsion Date: Date the security was expelled
 
 nse_nsefo_broadcast_nnfbcast_v9_50.expulsion_date = {}
@@ -2443,7 +2443,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.expulsion_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extrinsic Value
 
 nse_nsefo_broadcast_nnfbcast_v9_50.extrinsic_value = {}
@@ -2471,7 +2471,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.extrinsic_value.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Price: Price the trade occurred at
 
 nse_nsefo_broadcast_nnfbcast_v9_50.fill_price = {}
@@ -2505,7 +2505,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.fill_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Volume: Quantity traded
 
 nse_nsefo_broadcast_nnfbcast_v9_50.fill_volume = {}
@@ -2533,7 +2533,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.fill_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler
 
 nse_nsefo_broadcast_nnfbcast_v9_50.filler = {}
@@ -2561,7 +2561,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.filler.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Padding, documented as Byte but eight bytes wide
 
 nse_nsefo_broadcast_nnfbcast_v9_50.filler_2 = {}
@@ -2589,7 +2589,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.filler_2.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final: Whether this is the final message
 
 nse_nsefo_broadcast_nnfbcast_v9_50.final = {}
@@ -2617,7 +2617,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.final.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze Quantity: Quantity above which an order freezes
 
 nse_nsefo_broadcast_nnfbcast_v9_50.freeze_quantity = {}
@@ -2645,7 +2645,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.freeze_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Exec Band: Upper execution band
 
 nse_nsefo_broadcast_nnfbcast_v9_50.high_exec_band = {}
@@ -2679,7 +2679,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.high_exec_band.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Index Value: Highest value of the day
 
 nse_nsefo_broadcast_nnfbcast_v9_50.high_index_value = {}
@@ -2707,7 +2707,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.high_index_value.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.high_price = {}
@@ -2741,7 +2741,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.high_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Range: Highest price allowed
 
 nse_nsefo_broadcast_nnfbcast_v9_50.high_price_range = {}
@@ -2775,7 +2775,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.high_price_range.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Qty At Iop: Imbalance quantity at the indicative open price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.imbalance_qty_at_iop = {}
@@ -2803,7 +2803,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.imbalance_qty_at_iop.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Name: Name of the index
 
 nse_nsefo_broadcast_nnfbcast_v9_50.index_name = {}
@@ -2828,7 +2828,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.index_name.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value: Current value of the index
 
 nse_nsefo_broadcast_nnfbcast_v9_50.index_value = {}
@@ -2856,7 +2856,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.index_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Name: Name of the industry
 
 nse_nsefo_broadcast_nnfbcast_v9_50.industry_name = {}
@@ -2881,7 +2881,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.industry_name.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initiator Price: Price offered by the initiator
 
 nse_nsefo_broadcast_nnfbcast_v9_50.initiator_price = {}
@@ -2915,7 +2915,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.initiator_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initiator Quantity: Quantity offered by the initiator
 
 nse_nsefo_broadcast_nnfbcast_v9_50.initiator_quantity = {}
@@ -2943,7 +2943,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.initiator_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initiator Type: Type of the auction initiator
 
 nse_nsefo_broadcast_nnfbcast_v9_50.initiator_type = {}
@@ -2971,7 +2971,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.initiator_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Description: Description of the instrument
 
 nse_nsefo_broadcast_nnfbcast_v9_50.instrument_description = {}
@@ -2996,7 +2996,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.instrument_description.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Identifier of the instrument
 
 nse_nsefo_broadcast_nnfbcast_v9_50.instrument_id = {}
@@ -3024,7 +3024,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.instrument_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name: Name of the instrument
 
 nse_nsefo_broadcast_nnfbcast_v9_50.instrument_name = {}
@@ -3049,7 +3049,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.instrument_name.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Update Time: Time the record was last updated
 
 nse_nsefo_broadcast_nnfbcast_v9_50.instrument_update_time = {}
@@ -3086,7 +3086,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.instrument_update_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Payment Date: Date interest is paid
 
 nse_nsefo_broadcast_nnfbcast_v9_50.interest_payment_date = {}
@@ -3114,7 +3114,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.interest_payment_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intrinsic Value
 
 nse_nsefo_broadcast_nnfbcast_v9_50.intrinsic_value = {}
@@ -3142,7 +3142,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.intrinsic_value.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Maturity Date: Date the issue matures
 
 nse_nsefo_broadcast_nnfbcast_v9_50.issue_maturity_date = {}
@@ -3170,7 +3170,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.issue_maturity_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Rate
 
 nse_nsefo_broadcast_nnfbcast_v9_50.issue_rate = {}
@@ -3198,7 +3198,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.issue_rate.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Start Date: Date the issue starts
 
 nse_nsefo_broadcast_nnfbcast_v9_50.issue_start_date = {}
@@ -3226,7 +3226,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.issue_start_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Capital: Issued capital of the security
 
 nse_nsefo_broadcast_nnfbcast_v9_50.issued_capital = {}
@@ -3254,7 +3254,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.issued_capital.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Active Time: Time the spread was last active
 
 nse_nsefo_broadcast_nnfbcast_v9_50.last_active_time = {}
@@ -3291,7 +3291,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.last_active_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price: Price of the last trade
 
 nse_nsefo_broadcast_nnfbcast_v9_50.last_trade_price = {}
@@ -3325,7 +3325,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.last_trade_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Quantity: Quantity of the last trade
 
 nse_nsefo_broadcast_nnfbcast_v9_50.last_trade_quantity = {}
@@ -3353,7 +3353,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.last_trade_quantity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Time: Time of the last trade
 
 nse_nsefo_broadcast_nnfbcast_v9_50.last_trade_time = {}
@@ -3381,7 +3381,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.last_trade_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Price: Price of the last trade
 
 nse_nsefo_broadcast_nnfbcast_v9_50.last_traded_price = {}
@@ -3415,7 +3415,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.last_traded_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Price Difference
 
 nse_nsefo_broadcast_nnfbcast_v9_50.last_traded_price_difference = {}
@@ -3449,7 +3449,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.last_traded_price_difference.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Time: Time the record was last updated
 
 nse_nsefo_broadcast_nnfbcast_v9_50.last_update_time = {}
@@ -3486,7 +3486,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.last_update_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Date: Date the security was listed
 
 nse_nsefo_broadcast_nnfbcast_v9_50.listing_date = {}
@@ -3514,7 +3514,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.listing_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Local Update Date Time: Time the record was last updated
 
 nse_nsefo_broadcast_nnfbcast_v9_50.local_update_date_time = {}
@@ -3542,7 +3542,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.local_update_date_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Log Time: Time the message was generated by the trading system
 
 nse_nsefo_broadcast_nnfbcast_v9_50.log_time = {}
@@ -3579,7 +3579,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.log_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Exec Band: Lower execution band
 
 nse_nsefo_broadcast_nnfbcast_v9_50.low_exec_band = {}
@@ -3613,7 +3613,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.low_exec_band.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Index Value: Lowest value of the day
 
 nse_nsefo_broadcast_nnfbcast_v9_50.low_index_value = {}
@@ -3641,7 +3641,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.low_index_value.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.low_price = {}
@@ -3675,7 +3675,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.low_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Range: Lowest price allowed
 
 nse_nsefo_broadcast_nnfbcast_v9_50.low_price_range = {}
@@ -3709,7 +3709,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.low_price_range.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Margin Percentage
 
 nse_nsefo_broadcast_nnfbcast_v9_50.margin_percentage = {}
@@ -3737,7 +3737,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.margin_percentage.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Capitalisation
 
 nse_nsefo_broadcast_nnfbcast_v9_50.market_capitalisation = {}
@@ -3765,7 +3765,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_capitalisation.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Index: Current market index
 
 nse_nsefo_broadcast_nnfbcast_v9_50.market_index = {}
@@ -3793,7 +3793,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_index.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Auction: Status of the auction market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.market_status_auction = {}
@@ -3829,7 +3829,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_status_auction.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Normal: Status of the normal market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.market_status_normal = {}
@@ -3865,7 +3865,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_status_normal.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Oddlot: Status of the odd lot market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.market_status_oddlot = {}
@@ -3901,7 +3901,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_status_oddlot.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Spot: Status of the spot market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.market_status_spot = {}
@@ -3937,7 +3937,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_status_spot.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Type: Market the contract trades in
 
 nse_nsefo_broadcast_nnfbcast_v9_50.market_type = {}
@@ -3972,7 +3972,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Gtc Days: Maximum number of days a Gtc order may live
 
 nse_nsefo_broadcast_nnfbcast_v9_50.maximum_gtc_days = {}
@@ -4000,7 +4000,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.maximum_gtc_days.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbp Buy: Number of buy levels carried
 
 nse_nsefo_broadcast_nnfbcast_v9_50.mbp_buy = {}
@@ -4028,7 +4028,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.mbp_buy.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbp Sell: Number of sell levels carried
 
 nse_nsefo_broadcast_nnfbcast_v9_50.mbp_sell = {}
@@ -4056,7 +4056,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.mbp_sell.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the entire message including the broadcast header
 
 nse_nsefo_broadcast_nnfbcast_v9_50.message_length = {}
@@ -4084,7 +4084,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.message_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Fill Qty: Minimum quantity that must be filled
 
 nse_nsefo_broadcast_nnfbcast_v9_50.min_fill_qty = {}
@@ -4112,7 +4112,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.min_fill_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Lot Quantity
 
 nse_nsefo_broadcast_nnfbcast_v9_50.minimum_lot_quantity = {}
@@ -4140,7 +4140,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.minimum_lot_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of price protection records
 
 nse_nsefo_broadcast_nnfbcast_v9_50.msg_count = {}
@@ -4168,7 +4168,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.msg_count.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name: Name of the security
 
 nse_nsefo_broadcast_nnfbcast_v9_50.name = {}
@@ -4193,7 +4193,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.name.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change Indicator: Direction of the net price change
 
 nse_nsefo_broadcast_nnfbcast_v9_50.net_change_indicator = {}
@@ -4231,7 +4231,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.net_change_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Id: Identifies the segment, 2 for Equity Derivative
 
 nse_nsefo_broadcast_nnfbcast_v9_50.net_id = {}
@@ -4256,7 +4256,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.net_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Price Change From Closing Price: Net price change from the closing price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.net_price_change_from_closing_price = {}
@@ -4290,7 +4290,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.net_price_change_from_closing_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Delivery End Date: End of the no delivery period
 
 nse_nsefo_broadcast_nnfbcast_v9_50.no_delivery_end_date = {}
@@ -4318,7 +4318,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.no_delivery_end_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Delivery Start Date: Start of the no delivery period
 
 nse_nsefo_broadcast_nnfbcast_v9_50.no_delivery_start_date = {}
@@ -4346,7 +4346,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.no_delivery_start_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Downmoves: Number of downward moves
 
 nse_nsefo_broadcast_nnfbcast_v9_50.no_of_downmoves = {}
@@ -4374,7 +4374,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.no_of_downmoves.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Orders: Number of orders at this price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.no_of_orders = {}
@@ -4402,7 +4402,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.no_of_orders.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Records: Number of contract records
 
 nse_nsefo_broadcast_nnfbcast_v9_50.no_of_records = {}
@@ -4430,7 +4430,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.no_of_records.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Recs: Number of industry index records
 
 nse_nsefo_broadcast_nnfbcast_v9_50.no_of_recs = {}
@@ -4458,7 +4458,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.no_of_recs.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Upmoves: Number of upward moves
 
 nse_nsefo_broadcast_nnfbcast_v9_50.no_of_upmoves = {}
@@ -4486,7 +4486,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.no_of_upmoves.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Orders: Number of orders at this level
 
 nse_nsefo_broadcast_nnfbcast_v9_50.no_orders = {}
@@ -4514,7 +4514,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.no_orders.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: Number of orders at this price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.number_of_orders = {}
@@ -4542,7 +4542,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.number_of_orders.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Packets: Number of packets sequentially packed in this datagram
 
 nse_nsefo_broadcast_nnfbcast_v9_50.number_of_packets = {}
@@ -4570,7 +4570,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.number_of_packets.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Records: Number of token and eligibility records
 
 nse_nsefo_broadcast_nnfbcast_v9_50.number_of_records = {}
@@ -4598,7 +4598,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.number_of_records.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Token: Previous token number
 
 nse_nsefo_broadcast_nnfbcast_v9_50.old_token = {}
@@ -4626,7 +4626,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.old_token.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Op High Price Diff Range: Operating high price difference range
 
 nse_nsefo_broadcast_nnfbcast_v9_50.op_high_price_diff_range = {}
@@ -4654,7 +4654,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.op_high_price_diff_range.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Op Low Price Diff Range: Operating low price difference range
 
 nse_nsefo_broadcast_nnfbcast_v9_50.op_low_price_diff_range = {}
@@ -4682,7 +4682,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.op_low_price_diff_range.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Long: Open interest
 
 nse_nsefo_broadcast_nnfbcast_v9_50.open_interest_long = {}
@@ -4710,7 +4710,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.open_interest_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Short: Open interest
 
 nse_nsefo_broadcast_nnfbcast_v9_50.open_interest_short = {}
@@ -4738,7 +4738,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.open_interest_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: Opening price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.open_price = {}
@@ -4772,7 +4772,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.open_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Difference: Opening price difference
 
 nse_nsefo_broadcast_nnfbcast_v9_50.open_price_difference = {}
@@ -4806,7 +4806,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.open_price_difference.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Index: Opening value
 
 nse_nsefo_broadcast_nnfbcast_v9_50.opening_index = {}
@@ -4834,7 +4834,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.opening_index.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: Price at which the security opened
 
 nse_nsefo_broadcast_nnfbcast_v9_50.opening_price = {}
@@ -4868,7 +4868,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.opening_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Whether the option is a call or a put
 
 nse_nsefo_broadcast_nnfbcast_v9_50.option_type = {}
@@ -4899,7 +4899,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.option_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Identifier of the participant
 
 nse_nsefo_broadcast_nnfbcast_v9_50.participant_id = {}
@@ -4924,7 +4924,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.participant_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Name: Name of the participant
 
 nse_nsefo_broadcast_nnfbcast_v9_50.participant_name = {}
@@ -4949,7 +4949,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.participant_name.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Status: Status of the participant
 
 nse_nsefo_broadcast_nnfbcast_v9_50.participant_status = {}
@@ -4982,7 +4982,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.participant_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Update Date Time: Time the record was last updated
 
 nse_nsefo_broadcast_nnfbcast_v9_50.participant_update_date_time = {}
@@ -5010,7 +5010,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.participant_update_date_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percent Change: Percentage change
 
 nse_nsefo_broadcast_nnfbcast_v9_50.percent_change = {}
@@ -5038,7 +5038,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.percent_change.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Permitted To Trade: Whether the security may be traded
 
 nse_nsefo_broadcast_nnfbcast_v9_50.permitted_to_trade = {}
@@ -5072,7 +5072,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.permitted_to_trade.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pl Market Status Auction: Status of the auction market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.pl_market_status_auction = {}
@@ -5108,7 +5108,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.pl_market_status_auction.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pl Market Status Normal: Status of the normal market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.pl_market_status_normal = {}
@@ -5144,7 +5144,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.pl_market_status_normal.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pl Market Status Oddlot: Status of the odd lot market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.pl_market_status_oddlot = {}
@@ -5180,7 +5180,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.pl_market_status_oddlot.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pl Market Status Spot: Status of the spot market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.pl_market_status_spot = {}
@@ -5216,7 +5216,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.pl_market_status_spot.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order
 
 nse_nsefo_broadcast_nnfbcast_v9_50.price = {}
@@ -5250,7 +5250,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qty: Quantity of the order
 
 nse_nsefo_broadcast_nnfbcast_v9_50.qty = {}
@@ -5278,7 +5278,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.qty.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Quantity at this price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.quantity_long = {}
@@ -5306,7 +5306,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.quantity_long.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Quantity at this price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.quantity_short = {}
@@ -5334,7 +5334,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.quantity_short.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Re Admission Date: Date the security was re admitted
 
 nse_nsefo_broadcast_nnfbcast_v9_50.re_admission_date = {}
@@ -5362,7 +5362,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.re_admission_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Date
 
 nse_nsefo_broadcast_nnfbcast_v9_50.record_date = {}
@@ -5390,7 +5390,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.record_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Settlement price of the first leg, the base of the price difference ranges
 
 nse_nsefo_broadcast_nnfbcast_v9_50.reference_price = {}
@@ -5424,7 +5424,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.reference_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remark
 
 nse_nsefo_broadcast_nnfbcast_v9_50.remark = {}
@@ -5449,7 +5449,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.remark.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 0: Reserved
 
 nse_nsefo_broadcast_nnfbcast_v9_50.reserved_0 = {}
@@ -5477,7 +5477,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.reserved_0.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 nse_nsefo_broadcast_nnfbcast_v9_50.reserved_1 = {}
@@ -5505,7 +5505,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.reserved_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 14: Reserved
 
 nse_nsefo_broadcast_nnfbcast_v9_50.reserved_14 = {}
@@ -5533,7 +5533,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.reserved_14.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 18: Reserved
 
 nse_nsefo_broadcast_nnfbcast_v9_50.reserved_18 = {}
@@ -5561,7 +5561,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.reserved_18.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 19: Reserved
 
 nse_nsefo_broadcast_nnfbcast_v9_50.reserved_19 = {}
@@ -5589,7 +5589,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.reserved_19.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 nse_nsefo_broadcast_nnfbcast_v9_50.reserved_2 = {}
@@ -5617,7 +5617,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.reserved_2.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 26: Reserved
 
 nse_nsefo_broadcast_nnfbcast_v9_50.reserved_26 = {}
@@ -5645,7 +5645,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.reserved_26.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Free Interest Rate
 
 nse_nsefo_broadcast_nnfbcast_v9_50.risk_free_interest_rate = {}
@@ -5673,7 +5673,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.risk_free_interest_rate.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved
 
 nse_nsefo_broadcast_nnfbcast_v9_50.second_reserved_1 = {}
@@ -5701,7 +5701,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.second_reserved_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Price: Best sell price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.sell_price = {}
@@ -5735,7 +5735,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.sell_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Volume Long: Quantity at the best sell price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.sell_volume_long = {}
@@ -5763,7 +5763,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.sell_volume_long.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Volume Short: Quantity at the best sell price
 
 nse_nsefo_broadcast_nnfbcast_v9_50.sell_volume_short = {}
@@ -5791,7 +5791,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.sell_volume_short.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series: Series of the security
 
 nse_nsefo_broadcast_nnfbcast_v9_50.series = {}
@@ -5816,7 +5816,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.series.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snap Quote Time
 
 nse_nsefo_broadcast_nnfbcast_v9_50.snap_quote_time = {}
@@ -5844,7 +5844,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.snap_quote_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Solicitor Period
 
 nse_nsefo_broadcast_nnfbcast_v9_50.solicitor_period = {}
@@ -5872,7 +5872,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.solicitor_period.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Status of the security in this market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.status = {}
@@ -5909,7 +5909,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.status.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price of an option
 
 nse_nsefo_broadcast_nnfbcast_v9_50.strike_price = {}
@@ -5943,7 +5943,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.strike_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol of the security
 
 nse_nsefo_broadcast_nnfbcast_v9_50.symbol = {}
@@ -5968,7 +5968,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.symbol.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size
 
 nse_nsefo_broadcast_nnfbcast_v9_50.tick_size = {}
@@ -5996,7 +5996,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.tick_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp 2: Time the message reached the gateway
 
 nse_nsefo_broadcast_nnfbcast_v9_50.time_stamp_2 = {}
@@ -6021,7 +6021,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.time_stamp_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Token number of the security
 
 nse_nsefo_broadcast_nnfbcast_v9_50.token = {}
@@ -6049,7 +6049,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.token.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token 1: Token number of the first leg
 
 nse_nsefo_broadcast_nnfbcast_v9_50.token_1 = {}
@@ -6077,7 +6077,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.token_1.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token 2: Token number of the second leg
 
 nse_nsefo_broadcast_nnfbcast_v9_50.token_2 = {}
@@ -6105,7 +6105,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.token_2.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token No: Token number of the asset
 
 nse_nsefo_broadcast_nnfbcast_v9_50.token_no = {}
@@ -6133,7 +6133,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.token_no.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Number: Token number of the contract
 
 nse_nsefo_broadcast_nnfbcast_v9_50.token_number = {}
@@ -6161,7 +6161,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.token_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Buy Quantity Double: Total quantity on the buy side
 
 nse_nsefo_broadcast_nnfbcast_v9_50.total_buy_quantity_double = {}
@@ -6189,7 +6189,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.total_buy_quantity_double.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Buy Quantity Long: Total quantity on the buy side
 
 nse_nsefo_broadcast_nnfbcast_v9_50.total_buy_quantity_long = {}
@@ -6217,7 +6217,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.total_buy_quantity_long.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Order Volume Buy: Total quantity on the buy side
 
 nse_nsefo_broadcast_nnfbcast_v9_50.total_order_volume_buy = {}
@@ -6245,7 +6245,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.total_order_volume_buy.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Order Volume Sell: Total quantity on the sell side
 
 nse_nsefo_broadcast_nnfbcast_v9_50.total_order_volume_sell = {}
@@ -6273,7 +6273,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.total_order_volume_sell.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sell Quantity Double: Total quantity on the sell side
 
 nse_nsefo_broadcast_nnfbcast_v9_50.total_sell_quantity_double = {}
@@ -6301,7 +6301,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.total_sell_quantity_double.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sell Quantity Long: Total quantity on the sell side
 
 nse_nsefo_broadcast_nnfbcast_v9_50.total_sell_quantity_long = {}
@@ -6329,7 +6329,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.total_sell_quantity_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Traded Value: Total value traded
 
 nse_nsefo_broadcast_nnfbcast_v9_50.total_traded_value = {}
@@ -6357,7 +6357,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.total_traded_value.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Number of the trade
 
 nse_nsefo_broadcast_nnfbcast_v9_50.trade_number = {}
@@ -6385,7 +6385,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.trade_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price of the trade
 
 nse_nsefo_broadcast_nnfbcast_v9_50.trade_price = {}
@@ -6419,7 +6419,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.trade_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume: Quantity of the trade
 
 nse_nsefo_broadcast_nnfbcast_v9_50.trade_volume = {}
@@ -6447,7 +6447,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.trade_volume.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Volume Long: Quantity traded
 
 nse_nsefo_broadcast_nnfbcast_v9_50.traded_volume_long = {}
@@ -6475,7 +6475,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.traded_volume_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Volume Short: Quantity traded
 
 nse_nsefo_broadcast_nnfbcast_v9_50.traded_volume_short = {}
@@ -6503,7 +6503,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.traded_volume_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: User Id that entered the order
 
 nse_nsefo_broadcast_nnfbcast_v9_50.trader_id = {}
@@ -6531,7 +6531,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.trader_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the contract
 
 nse_nsefo_broadcast_nnfbcast_v9_50.trading_status = {}
@@ -6567,7 +6567,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.trading_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Code: Type of broadcast message
 
 nse_nsefo_broadcast_nnfbcast_v9_50.transaction_code = {}
@@ -6633,7 +6633,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.transaction_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Portfolio: Whether the portfolio is to be updated
 
 nse_nsefo_broadcast_nnfbcast_v9_50.update_portfolio = {}
@@ -6661,7 +6661,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.update_portfolio.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vol Trd Today Excd Indc: Whether the traded volume exceeded the field width
 
 nse_nsefo_broadcast_nnfbcast_v9_50.vol_trd_today_excd_indc = {}
@@ -6689,7 +6689,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.vol_trd_today_excd_indc.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Freeze Percent: Volume freeze percentage
 
 nse_nsefo_broadcast_nnfbcast_v9_50.volume_freeze_percent = {}
@@ -6717,7 +6717,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.volume_freeze_percent.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Long: Quantity at this level
 
 nse_nsefo_broadcast_nnfbcast_v9_50.volume_long = {}
@@ -6745,7 +6745,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.volume_long.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Short: Quantity at this level
 
 nse_nsefo_broadcast_nnfbcast_v9_50.volume_short = {}
@@ -6773,7 +6773,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.volume_short.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Traded Today Long: Quantity traded today
 
 nse_nsefo_broadcast_nnfbcast_v9_50.volume_traded_today_long = {}
@@ -6801,7 +6801,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.volume_traded_today_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Traded Today Short: Quantity traded today
 
 nse_nsefo_broadcast_nnfbcast_v9_50.volume_traded_today_short = {}
@@ -6829,7 +6829,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.volume_traded_today_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warning Percent: Warning percentage
 
 nse_nsefo_broadcast_nnfbcast_v9_50.warning_percent = {}
@@ -6857,7 +6857,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.warning_percent.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warning Quantity: Quantity above which a warning is raised
 
 nse_nsefo_broadcast_nnfbcast_v9_50.warning_quantity = {}
@@ -6885,7 +6885,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.warning_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warning Type: Type of warning raised
 
 nse_nsefo_broadcast_nnfbcast_v9_50.warning_type = {}
@@ -6918,7 +6918,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.warning_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yearly High: Highest value of the year
 
 nse_nsefo_broadcast_nnfbcast_v9_50.yearly_high = {}
@@ -6946,7 +6946,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.yearly_high.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yearly Low: Lowest value of the year
 
 nse_nsefo_broadcast_nnfbcast_v9_50.yearly_low = {}
@@ -6979,7 +6979,7 @@ end
 -- Dissect Nse NseFo Broadcast NnfBcast 9.50
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Stock Eligible Indicators: Order attributes the security is eligible for
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_stock_eligible_indicators = {}
@@ -7041,7 +7041,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_stock_eligible_indicators.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Pl Market Status: ST_PL_MARKET_STATUS
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_pl_market_status = {}
@@ -7095,7 +7095,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_pl_market_status.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Ex Market Status: ST_EX_MARKET_STATUS
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_ex_market_status = {}
@@ -7149,7 +7149,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_ex_market_status.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Market Status: ST_MARKET_STATUS
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_market_status = {}
@@ -7203,7 +7203,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_market_status.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Information Broadcast Message: Broadcast when a global operating parameter or the status
 -- of a market changes
 
@@ -7334,7 +7334,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.system_information_broadcast_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Spd Eligibility: Whether the spread combination is allowed to trade
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_spd_eligibility = {}
@@ -7382,7 +7382,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_spd_eligibility.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Info 2
 
 nse_nsefo_broadcast_nnfbcast_v9_50.sec_info_2 = {}
@@ -7448,7 +7448,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.sec_info_2.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Info 1
 
 nse_nsefo_broadcast_nnfbcast_v9_50.sec_info_1 = {}
@@ -7514,7 +7514,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.sec_info_1.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Combination Master Change Message: Broadcasts a change to the spread combination master,
 -- and periodically the combinations changed during the day
 
@@ -7613,7 +7613,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.spread_combination_master_change_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Circuit Check Message: Pulse sent when there has been no data on the broadcast circuit for a
 -- stipulated period
 
@@ -7633,7 +7633,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.circuit_check_message.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Bcast Destination: Destinations the broadcast is intended for
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_bcast_destination = {}
@@ -7702,7 +7702,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_bcast_destination.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Info: SEC_INFO
 
 nse_nsefo_broadcast_nnfbcast_v9_50.sec_info = {}
@@ -7768,7 +7768,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.sec_info.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Body
 
 nse_nsefo_broadcast_nnfbcast_v9_50.market_status_body = {}
@@ -7830,7 +7830,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_status_body.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Message: Broadcast when a market opens, closes, enters post close, pre opens or
 -- ends pre open. Transaction Code names which
 
@@ -7873,7 +7873,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_status_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover Limit Exceeded Body
 
 nse_nsefo_broadcast_nnfbcast_v9_50.turnover_limit_exceeded_body = {}
@@ -7975,7 +7975,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.turnover_limit_exceeded_body.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover Exceeded Message: Broadcast when a broker's turnover limit is exceeded or the broker is
 -- reactivated
 
@@ -8018,7 +8018,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.turnover_exceeded_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token And Ref Price: TOKEN_AND_REF_PRICE
 
 nse_nsefo_broadcast_nnfbcast_v9_50.token_and_ref_price = {}
@@ -8074,7 +8074,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.token_and_ref_price.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cas Reference Price Message: Broadcasts the call auction reference price for a set of contracts
 
 nse_nsefo_broadcast_nnfbcast_v9_50.cas_reference_price_message = {}
@@ -8122,7 +8122,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.cas_reference_price_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price Protection Range Detail: LIMIT_PRICE_PROTECTION_RANGE_DETAIL
 
 nse_nsefo_broadcast_nnfbcast_v9_50.limit_price_protection_range_detail = {}
@@ -8178,7 +8178,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.limit_price_protection_range_detail.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price Protection Range Data: LIMIT_PRICE_PROTECTION_RANGE_DATA
 
 nse_nsefo_broadcast_nnfbcast_v9_50.limit_price_protection_range_data = {}
@@ -8226,7 +8226,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.limit_price_protection_range_data.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price Protection Range Message: Broadcasts the execution price bands for a set of contracts
 
 nse_nsefo_broadcast_nnfbcast_v9_50.limit_price_protection_range_message = {}
@@ -8268,7 +8268,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.limit_price_protection_range_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhncd Open Interest: ENHNCD_OPEN_INTEREST
 
 nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_open_interest = {}
@@ -8320,7 +8320,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_open_interest.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Asset Open Interest Message: Broadcasts the open interest of each asset with a wider
 -- field
 
@@ -8365,7 +8365,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhanced_asset_open_interest_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Open Interest: ASSET_OPEN_INTEREST
 
 nse_nsefo_broadcast_nnfbcast_v9_50.asset_open_interest = {}
@@ -8417,7 +8417,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.asset_open_interest.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Open Interest Message: Broadcasts the open interest of each asset
 
 nse_nsefo_broadcast_nnfbcast_v9_50.asset_open_interest_message = {}
@@ -8461,7 +8461,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.asset_open_interest_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Order Volume
 
 nse_nsefo_broadcast_nnfbcast_v9_50.total_order_volume = {}
@@ -8507,7 +8507,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.total_order_volume.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhncd Mbp Sells: Enhncd_MbpSells
 
 nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_mbp_sells = {}
@@ -8563,7 +8563,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_mbp_sells.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhncd Mbp Buys: Enhncd_MbpBuys
 
 nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_mbp_buys = {}
@@ -8619,7 +8619,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_mbp_buys.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Spread Market By Price Delta Message: Broadcasts the spread book with wider volume
 -- fields
 
@@ -8722,7 +8722,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhanced_spread_market_by_price_delta_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbp Sells
 
 nse_nsefo_broadcast_nnfbcast_v9_50.mbp_sells = {}
@@ -8778,7 +8778,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.mbp_sells.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbp Buys
 
 nse_nsefo_broadcast_nnfbcast_v9_50.mbp_buys = {}
@@ -8834,7 +8834,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.mbp_buys.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Market By Price Delta Message: Broadcasts the price aggregated book of a spread
 -- combination
 
@@ -8937,7 +8937,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.spread_market_by_price_delta_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Indices: INDUSTRY_INDICES
 
 nse_nsefo_broadcast_nnfbcast_v9_50.industry_indices = {}
@@ -8989,7 +8989,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.industry_indices.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Index Update Message: Broadcasts the value of each industry index
 
 nse_nsefo_broadcast_nnfbcast_v9_50.industry_index_update_message = {}
@@ -9037,7 +9037,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.industry_index_update_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ms Indices: MS_INDICES
 
 nse_nsefo_broadcast_nnfbcast_v9_50.ms_indices = {}
@@ -9141,7 +9141,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.ms_indices.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Message: Broadcasts the value of each market index
 
 nse_nsefo_broadcast_nnfbcast_v9_50.indices_message = {}
@@ -9189,7 +9189,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.indices_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Indicator: Side and last trade direction indicators
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_indicator = {}
@@ -9258,7 +9258,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_indicator.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Mkt Wise Info: ST_MKT_WISE_INFO
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_mkt_wise_info = {}
@@ -9330,7 +9330,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_mkt_wise_info.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Enhncd Market Watch Bcast: ST_ENHNCD_MARKET_WATCH_BCAST
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_enhncd_market_watch_bcast = {}
@@ -9388,7 +9388,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_enhncd_market_watch_bcast.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Market Watch Round Robin Message: Broadcasts the market watch for five contracts in
 -- rotation
 
@@ -9437,7 +9437,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhanced_market_watch_round_robin_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Enhncd Mkt Wise Info: ST_ENHNCD_MKT_WISE_INFO
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_enhncd_mkt_wise_info = {}
@@ -9509,7 +9509,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_enhncd_mkt_wise_info.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Market Watch Bcast: ST_MARKET_WATCH_BCAST
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_market_watch_bcast = {}
@@ -9567,7 +9567,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_market_watch_bcast.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Watch Round Robin Message: Broadcasts the market watch for four contracts in rotation
 
 nse_nsefo_broadcast_nnfbcast_v9_50.market_watch_round_robin_message = {}
@@ -9615,7 +9615,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_watch_round_robin_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Enhncd Ticker Index Info: ST_ENHNCD_TICKER_INDEX_INFO
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_enhncd_ticker_index_info = {}
@@ -9687,7 +9687,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_enhncd_ticker_index_info.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Ticker And Market Index Message: Broadcasts the ticker with wider open interest fields
 
 nse_nsefo_broadcast_nnfbcast_v9_50.enhanced_ticker_and_market_index_message = {}
@@ -9735,7 +9735,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhanced_ticker_and_market_index_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Ticker Index Info: ST_TICKER_INDEX_INFO
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_ticker_index_info = {}
@@ -9807,7 +9807,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_ticker_index_info.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ticker And Market Index Message: Broadcasts the last trade of each contract as a ticker
 
 nse_nsefo_broadcast_nnfbcast_v9_50.ticker_and_market_index_message = {}
@@ -9855,7 +9855,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.ticker_and_market_index_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhncd Mbp Information: ENHNCD_MBP_INFORMATION
 
 nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_mbp_information = {}
@@ -9915,7 +9915,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_mbp_information.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhncd Interactive Only Mbp Data: ENHNCD_INTERACTIVE_ONLY_MBP_DATA
 
 nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_interactive_only_mbp_data = {}
@@ -10061,7 +10061,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhncd_interactive_only_mbp_data.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Only Market By Price Message: Broadcasts the price aggregated order book for two
 -- contracts with wider quantity fields
 
@@ -10110,7 +10110,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.enhanced_only_market_by_price_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbp Information: MBP_INFORMATION
 
 nse_nsefo_broadcast_nnfbcast_v9_50.mbp_information = {}
@@ -10170,7 +10170,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.mbp_information.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interactive Only Mbp Data: INTERACTIVE_ONLY_MBP_DATA
 
 nse_nsefo_broadcast_nnfbcast_v9_50.interactive_only_mbp_data = {}
@@ -10328,7 +10328,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.interactive_only_mbp_data.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Only Market By Price Message: Broadcasts the price aggregated order book for two contracts
 
 nse_nsefo_broadcast_nnfbcast_v9_50.only_market_by_price_message = {}
@@ -10376,7 +10376,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.only_market_by_price_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Mbp Info: ST_MBP_INFO
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_mbp_info = {}
@@ -10432,7 +10432,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_mbp_info.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Mbo Mbp Terms: Terms attached to an order in the book
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_mbo_mbp_terms = {}
@@ -10487,7 +10487,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_mbo_mbp_terms.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Mbo Info: ST_MBO_INFO
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_mbo_info = {}
@@ -10551,7 +10551,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_mbo_info.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Interactive Mbo Data: ST_INTERACTIVE_MBO_DATA
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_interactive_mbo_data = {}
@@ -10663,7 +10663,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_interactive_mbo_data.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market By Order And Market By Price Message: Broadcasts the order book of a contract, order by
 -- order and aggregated by price
 
@@ -10740,7 +10740,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.market_by_order_and_market_by_price_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Sec Status Per Market: ST_SEC_STATUS_PER_MARKET
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_sec_status_per_market = {}
@@ -10788,7 +10788,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_sec_status_per_market.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token And Eligibility: TOKEN_AND_ELIGIBILITY
 
 nse_nsefo_broadcast_nnfbcast_v9_50.token_and_eligibility = {}
@@ -10842,7 +10842,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.token_and_eligibility.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Change Message: Broadcasts the status of securities across markets, and in pre
 -- open
 
@@ -10891,7 +10891,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.security_status_change_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Master Change Message: Broadcasts a change to the participant master
 
 nse_nsefo_broadcast_nnfbcast_v9_50.participant_master_change_message = {}
@@ -10949,7 +10949,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.participant_master_change_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Master Change Message: Broadcasts a change to the instrument master
 
 nse_nsefo_broadcast_nnfbcast_v9_50.instrument_master_change_message = {}
@@ -11007,7 +11007,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.instrument_master_change_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Purpose: Purpose flags of the security
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_purpose = {}
@@ -11135,7 +11135,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_purpose.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Eligibility Indicators: Order attributes the security is eligible for
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_eligibility_indicators = {}
@@ -11197,7 +11197,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_eligibility_indicators.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Eligibility Flags: Whether the security is eligible in this market
 
 nse_nsefo_broadcast_nnfbcast_v9_50.security_eligibility_flags = {}
@@ -11245,7 +11245,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.security_eligibility_flags.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Sec Eligibility Per Mkt: ST_SEC_ELIGIBILITY_PER_MKT
 
 nse_nsefo_broadcast_nnfbcast_v9_50.st_sec_eligibility_per_mkt = {}
@@ -11305,7 +11305,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.st_sec_eligibility_per_mkt.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Master Change Message: Broadcasts a change to the security master, and periodically the
 -- securities changed during the day
 
@@ -11522,7 +11522,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.security_master_change_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Open Price Message: Carries the open price of a security once it opens
 
 nse_nsefo_broadcast_nnfbcast_v9_50.security_open_price_message = {}
@@ -11576,7 +11576,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.security_open_price_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broadcast Journal Vct Message: Carries a general message broadcast to the trading terminals
 
 nse_nsefo_broadcast_nnfbcast_v9_50.broadcast_journal_vct_message = {}
@@ -11646,7 +11646,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.broadcast_journal_vct_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Payload: Branch
 
 nse_nsefo_broadcast_nnfbcast_v9_50.message_payload = {}
@@ -11700,7 +11700,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.message_payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bcast Header: BCAST_HEADER
 
 nse_nsefo_broadcast_nnfbcast_v9_50.bcast_header = {}
@@ -11806,7 +11806,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.bcast_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broadcast Data: Broadcast data, inflated first when it arrives compressed
 
 nse_nsefo_broadcast_nnfbcast_v9_50.broadcast_data = {}
@@ -11878,7 +11878,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.broadcast_data.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packed Packet: One sequentially packed broadcast packet
 
 nse_nsefo_broadcast_nnfbcast_v9_50.packed_packet = {}
@@ -11952,7 +11952,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.packed_packet.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bcast Pack Data: BcastPackData sequential packing envelope
 
 nse_nsefo_broadcast_nnfbcast_v9_50.bcast_pack_data = {}
@@ -12014,7 +12014,7 @@ nse_nsefo_broadcast_nnfbcast_v9_50.bcast_pack_data.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: NnfBcast Udp datagram
 
 nse_nsefo_broadcast_nnfbcast_v9_50.packet = {}

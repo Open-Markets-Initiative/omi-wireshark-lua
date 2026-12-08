@@ -271,7 +271,7 @@ end
 -- Nasdaq NsmEquities TotalView Glimpse 4.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -312,7 +312,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.accepted_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.accepted_session = {}
@@ -337,7 +337,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.accepted_session.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: NASDAQ market participant identifier associated with the entered order.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.attribution = {}
@@ -362,7 +362,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.attribution.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of order being added.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.buy_sell_indicator = {}
@@ -395,7 +395,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.buy_sell_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.client_packet_type = {}
@@ -431,7 +431,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.client_packet_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.debug_text = {}
@@ -452,7 +452,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.debug_text.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes below.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.event_code = {}
@@ -492,7 +492,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.event_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For NASDAQ-listed issues, this field indicates when a firm is not in
 -- compliance with NASDAQ continued listing requirements.
 
@@ -532,7 +532,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.financial_status_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Itch Sequence Number: NASDAQ TotalView-ITCH 4.0 sequence number when the NASDAQ GLIMPSE 4.0
 -- snapshot was taken.
 
@@ -573,7 +573,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.itch_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.market_category = {}
@@ -608,7 +608,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.market_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.order_reference_number = {}
@@ -636,7 +636,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.order_reference_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.packet_length = {}
@@ -664,7 +664,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.packet_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.password = {}
@@ -689,7 +689,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.password.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order. Refer to Data Types for field processing notes.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.price = {}
@@ -723,7 +723,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Trading Action reason.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.reason = {}
@@ -748,7 +748,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.reason.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.reject_reason_code = {}
@@ -781,7 +781,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.reject_reason_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -822,7 +822,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.requested_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -848,7 +848,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.requested_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.reserved = {}
@@ -876,7 +876,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.reserved.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the number of shares that represent a round lot for the issue.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.round_lot_size = {}
@@ -904,7 +904,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.round_lot_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if NASDAQ system limits order entry for issue.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.round_lots_only = {}
@@ -937,7 +937,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.round_lots_only.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.second = {}
@@ -965,7 +965,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.second.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.sequenced_message_type = {}
@@ -993,7 +993,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.sequenced_message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.server_packet_type = {}
@@ -1030,7 +1030,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.server_packet_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: The total number of shares associated with the order being added to the book.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.shares = {}
@@ -1058,7 +1058,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.shares.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: The security symbol for which the order is being added.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.stock = {}
@@ -1083,7 +1083,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.stock.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Nanoseconds: Nanoseconds portion of the timestamp.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.timestamp_nanoseconds = {}
@@ -1111,7 +1111,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.timestamp_nanoseconds.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Indicates the current trading state for the stock.
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.trading_state = {}
@@ -1147,7 +1147,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.trading_state.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1169,7 +1169,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.unsequenced_message.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.unsequenced_message_type = {}
@@ -1197,7 +1197,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.unsequenced_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.username = {}
@@ -1227,7 +1227,7 @@ end
 -- Dissect Nasdaq NsmEquities TotalView Glimpse 4.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1247,7 +1247,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1267,7 +1267,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.server_heartbeat.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: The Snapshot message reflects the NASDAQ TotalView-ITCH 4.0 sequence
 -- number at the time that the NASDAQ GLIMPSE 4.0 spin was requested.
 
@@ -1310,7 +1310,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.end_of_snapshot_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: NASDAQ uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -1373,7 +1373,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.stock_trading_action_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each GLIMPSE transmission, NASDAQ will disseminate stock
 -- directory messages for all symbols in NASDAQ execution system for the current trading day.
 
@@ -1436,7 +1436,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.stock_directory_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Mpid Attribution Message: Add Order with MPID Attribution Message. This message will be
 -- generated for attributed orders and quotations accepted by the NASDAQ system.
 
@@ -1503,7 +1503,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.add_order_mpid_attribution_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Add Order - No MPID Attribution Message. This message will be generated for
 -- unattributed orders accepted by the NASDAQ system.
 
@@ -1566,7 +1566,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.add_order_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: NASDAQ GLIMPSE product is designed to support the same system event
 -- messages as the NASDAQ TotalView-ITCH feed. On GLIMPSE, NASDAQ will send out system event
 -- messages for those events that occurred up to the time of the GLIMPSE snapshot request.
@@ -1614,7 +1614,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.system_event_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Seconds Message: Reflects the number of seconds past midnight that the Timestamp
 -- message was generated. A Timestamp - Second message will be disseminated for every second for
 -- which there is at least one payload message.
@@ -1658,7 +1658,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.timestamp_seconds_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -1685,7 +1685,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.sequenced_message.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -1779,7 +1779,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.sequenced_data_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -1822,7 +1822,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.login_rejected_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -1876,7 +1876,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.login_accepted_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -1932,7 +1932,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.debug_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.server_payload = {}
@@ -1957,7 +1957,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.server_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.server_packet_header = {}
@@ -2003,7 +2003,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.server_packet_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.server_soup_bin_tcp_packet = {}
@@ -2084,7 +2084,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.server_packet = {}
@@ -2138,7 +2138,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.server_packet.dissect = function(buffe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2158,7 +2158,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.logout_request.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2178,7 +2178,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.client_heartbeat.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -2240,7 +2240,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.unsequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -2295,7 +2295,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.login_request_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.client_payload = {}
@@ -2319,7 +2319,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.client_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.client_packet_header = {}
@@ -2365,7 +2365,7 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.client_packet_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.client_soup_bin_tcp_packet = {}
@@ -2446,7 +2446,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nsmequities_totalview_glimpse_v4_0.client_packet = {}

@@ -75,7 +75,7 @@ local tree = {
 -- CixAts CixAspen Rerequest Aspen 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages requested
 
 cixats_cixaspen_rerequest_aspen_v1_1.count = {}
@@ -103,7 +103,7 @@ cixats_cixaspen_rerequest_aspen_v1_1.count.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Identifier: Must match Feed Identifier of rerequest server
 
 cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier = {}
@@ -140,7 +140,7 @@ cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Day Identifier: Must match current Market Day Identifier
 
 cixats_cixaspen_rerequest_aspen_v1_1.market_day_identifier = {}
@@ -180,7 +180,7 @@ cixats_cixaspen_rerequest_aspen_v1_1.market_day_identifier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence number for the first requested message
 
 cixats_cixaspen_rerequest_aspen_v1_1.sequence = {}
@@ -213,7 +213,7 @@ end
 -- Dissect CixAts CixAspen Rerequest Aspen 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rerequest Header: Aspen Udp rerequest header
 
 cixats_cixaspen_rerequest_aspen_v1_1.rerequest_header = {}
@@ -267,7 +267,7 @@ cixats_cixaspen_rerequest_aspen_v1_1.rerequest_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aspen Udp Rerequest Packet
 
 cixats_cixaspen_rerequest_aspen_v1_1.packet = {}

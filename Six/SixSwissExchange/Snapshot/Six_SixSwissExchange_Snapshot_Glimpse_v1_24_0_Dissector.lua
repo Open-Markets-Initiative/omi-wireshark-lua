@@ -303,7 +303,7 @@ end
 -- Six SixSwissExchange Snapshot Glimpse 1.24.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -344,7 +344,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_session = {}
@@ -369,7 +369,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.accepted_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid: The current best buy price
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid = {}
@@ -402,7 +402,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer: The current best sell price
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer = {}
@@ -435,7 +435,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Condition: Shows the SIX Swiss Exchange book condition
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition = {}
@@ -477,7 +477,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type = {}
@@ -513,7 +513,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Cross type code
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type = {}
@@ -547,7 +547,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.currency = {}
@@ -572,7 +572,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.currency.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_text = {}
@@ -593,7 +593,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: YYYYMMDD; 0 represents no delisting date
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date = {}
@@ -629,7 +629,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Time: HHMMSS; ignore if delisting date is 0
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time = {}
@@ -661,7 +661,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code = {}
@@ -732,7 +732,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Id for symbol grouping (board level only); left blank if at system level
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.group = {}
@@ -757,7 +757,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.group.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.isin = {}
@@ -782,7 +782,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.isin.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity = {}
@@ -810,7 +810,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: The day unique reference number assigned to the new order
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number = {}
@@ -838,7 +838,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price: The price of the new order
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price = {}
@@ -871,7 +871,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Quantity: The total quantity of the order being added to the book; zero indicates a
 -- reference price update
 
@@ -900,7 +900,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Verb: Buy or Sell; blank if reference price update
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb = {}
@@ -938,7 +938,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook: Identifies whether the event applies to a single Orderbook within the Group; 0 if the
 -- event applies at Group level
 
@@ -1011,7 +1011,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length = {}
@@ -1039,7 +1039,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.password = {}
@@ -1064,7 +1064,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.password.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals = {}
@@ -1092,7 +1092,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of Price for this Tick Size
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start = {}
@@ -1120,7 +1120,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size = {}
@@ -1148,7 +1148,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Table Id: Indicates the Tick Size Table Id
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id = {}
@@ -1176,7 +1176,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Indicates U ('per unit' price type) or P (price as percentage)
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type = {}
@@ -1209,7 +1209,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qod Price Decimals: Price Decimals for QOD book; 0x7FFFFFFF if the security has no QOD book
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals = {}
@@ -1242,7 +1242,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Start: Start of Quantity for this Tick Size
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start = {}
@@ -1270,7 +1270,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size = {}
@@ -1298,7 +1298,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Table Id: Indicates the Tick Size Table Id
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id = {}
@@ -1326,7 +1326,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Exchange: MIC of the primary listing venue of the security; spaces unless an ETF
 -- multi-currency security trades in QOD
 
@@ -1352,7 +1352,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.reference_exchange.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code = {}
@@ -1385,7 +1385,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1426,7 +1426,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1452,7 +1452,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.requested_session.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight Central European Time (CET) or Central European Summer
 -- Time (CEST)
 
@@ -1491,7 +1491,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.second.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: MIC of the SIX trading venue of the security
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.security_exchange = {}
@@ -1516,7 +1516,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.security_exchange.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence number that must be used in the Login Request (Requested Sequence
 -- Number) when reconnecting to the IMI real-time feed
 
@@ -1545,7 +1545,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type = {}
@@ -1585,7 +1585,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type = {}
@@ -1622,7 +1622,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Price: The current theoretical opening price for this Orderbook
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price = {}
@@ -1655,7 +1655,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Quantity: The total quantity eligible to be matched at the current
 -- Theoretical Opening Price
 
@@ -1684,7 +1684,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since last Time Stamp Seconds Message
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp = {}
@@ -1712,7 +1712,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state for Orderbook
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state = {}
@@ -1753,7 +1753,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1775,7 +1775,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type = {}
@@ -1803,7 +1803,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.username = {}
@@ -1828,7 +1828,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.username.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Bid
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_bid = {}
@@ -1878,7 +1878,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_bid.dissect = function
   return six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Offer
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_offer = {}
@@ -1928,7 +1928,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_best_offer.dissect = functi
   return six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Order Price
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_order_price = {}
@@ -1978,7 +1978,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_order_price.dissect = funct
   return six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Theoretical Opening Price
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_theoretical_opening_price = {}
@@ -2028,7 +2028,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.scaled_theoretical_opening_price.d
   return six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.event_time = {}
@@ -2102,7 +2102,7 @@ end
 -- Dissect Six SixSwissExchange Snapshot Glimpse 1.24.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2122,7 +2122,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.end_of_session.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2142,7 +2142,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Glimpse Snapshot Message: The last message of the GLIMPSE snapshot
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.glimpse_snapshot_message = {}
@@ -2184,7 +2184,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.glimpse_snapshot_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price Quantity Message: Sent during non-automatic matching periods telling the users
 -- what would happen if the book was uncrossed now
 
@@ -2251,7 +2251,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.indicative_price_quantity_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: A new order has been accepted and added to the book; an Order Number and
 -- Quantity of zero carries the reference price
 
@@ -2314,7 +2314,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.add_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Trading Action Message: Sent as a result of an Orderbook state or condition change
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_trading_action_message = {}
@@ -2368,7 +2368,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_trading_action_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Provides the basic reference data for the active Orderbooks for a
 -- specific OBM partition
 
@@ -2478,7 +2478,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook_directory_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: Shows the Price Tick (Category) of a Security
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size_message = {}
@@ -2532,7 +2532,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Message: Shows the Quantity Tick (Category) of a Security
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size_message = {}
@@ -2586,7 +2586,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent as a result of trade events at the system, group and Orderbook level
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.system_event_message = {}
@@ -2640,7 +2640,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.system_event_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp Seconds Message: Timestamp of seconds since midnight, used in combination with the
 -- nanoseconds timestamp of each message
 
@@ -2690,7 +2690,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.time_stamp_seconds_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2719,7 +2719,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2813,7 +2813,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2856,7 +2856,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.login_rejected_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2910,7 +2910,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.login_accepted_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2966,7 +2966,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.debug_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_payload = {}
@@ -2991,7 +2991,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_header = {}
@@ -3037,7 +3037,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_soup_bin_tcp_packet = {}
@@ -3118,7 +3118,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet = {}
@@ -3174,7 +3174,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet.dissect = function(b
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3194,7 +3194,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.logout_request.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3214,7 +3214,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3276,7 +3276,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_data_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3331,7 +3331,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.login_request_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_payload = {}
@@ -3355,7 +3355,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_header = {}
@@ -3401,7 +3401,7 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_soup_bin_tcp_packet = {}
@@ -3482,7 +3482,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet = {}

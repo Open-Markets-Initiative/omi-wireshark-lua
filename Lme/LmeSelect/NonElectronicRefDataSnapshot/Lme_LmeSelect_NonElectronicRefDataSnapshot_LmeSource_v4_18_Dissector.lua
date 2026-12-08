@@ -180,7 +180,7 @@ end
 -- Lme LmeSelect NonElectronicRefDataSnapshot LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Days To Expiry: Numeric indicator of the number of Business Days to Expiry used as a
 -- measure of how far the instrument is down the curve. Null if Contract Type is Option.
 
@@ -214,7 +214,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.business_days_to_expi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code: The instrument classification according to ISO 10962.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.cfi_code = {}
@@ -249,7 +249,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.cfi_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Code: Contract to which the instrument belongs.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_code = {}
@@ -274,7 +274,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Type: Constant contract type.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_type = {}
@@ -307,7 +307,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.contract_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Expiry date, as YYYYMMDD.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.expiry_date = {}
@@ -343,7 +343,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.expiry_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Filler aligning the sequence number to a four byte boundary
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.filler = {}
@@ -371,7 +371,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.filler.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Unique Instrument Identifier.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_id = {}
@@ -404,7 +404,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_id.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Instrument Type.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_type = {}
@@ -437,7 +437,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code. Not applicable if the Instrument belongs to an algorithmic test contract.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.isin = {}
@@ -472,7 +472,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.isin.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Sequence number in the real-time channel with which the refresh is synchronised.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_seq_num = {}
@@ -500,7 +500,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_seq_num.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date: Last Trading Date, as YYYYMMDD.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_trading_date = {}
@@ -531,7 +531,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.last_trading_date.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Buy Sell: Leg direction.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_buy_sell = {}
@@ -564,7 +564,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_buy_sell.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Delta Hedge Price: Underlying price for a futures leg in a delta hedge custom strategy, null
 -- otherwise. Implicit six decimal place format.
 
@@ -609,7 +609,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_delta_hedge_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Number: An identifier for each leg in the strategy, starting from one and incrementing by one
 -- for each leg.
 
@@ -638,7 +638,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio of the strategy leg, in implicit three decimal place format. Where the
 -- strategy type code is nine it represents the delta value for each delta hedge leg.
 
@@ -673,7 +673,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_ratio.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Tradable Instrument Id: TradableInstrumentID of the strategy leg.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_tradable_instrument_id = {}
@@ -701,7 +701,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.leg_tradable_instrume
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Market Code.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.market_code = {}
@@ -730,7 +730,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.market_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Code: A string identifier for the individual market segment to which the tradable
 -- instrument belongs.
 
@@ -756,7 +756,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.market_segment_code.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_count = {}
@@ -784,7 +784,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_count.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Message length, including this field
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_size = {}
@@ -812,7 +812,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of message, selecting the payload that follows the message header
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_type = {}
@@ -848,7 +848,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.msg_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name: Instrument name.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.name = {}
@@ -873,7 +873,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.name.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.new_seq_no = {}
@@ -901,7 +901,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.new_seq_no.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Strike Relative Position: ATM Strike is zero, ITM relative positions are positive and OTM
 -- positions are negative. Null if Contract Type is Future or Instrument Type is Strategy.
 
@@ -935,7 +935,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.option_strike_relativ
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Call or Put. Space if Contract Type is Future.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.option_type = {}
@@ -978,7 +978,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.option_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order High: Highest 3M bid price for the current Ring session, in implicit six decimal place
 -- format.
 
@@ -1013,7 +1013,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_high.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Low: Lowest 3M ask price for the current Ring session, in implicit six decimal place
 -- format.
 
@@ -1048,7 +1048,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_low.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet, including this field
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.pkt_size = {}
@@ -1076,7 +1076,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.pkt_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Code: The price code that specifies the type of TaS or TaR instrument. Not applicable for
 -- non Trade at Reference tradable instruments.
 
@@ -1112,7 +1112,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.price_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: Product code. This identifies the metal.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.product_code = {}
@@ -1137,7 +1137,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.product_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prompt Date Label: Prompt Date Label. Not applicable for a strategy.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.prompt_date_label = {}
@@ -1172,7 +1172,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.prompt_date_label.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prompt Type: Identifies whether the prompt is a single or a rolling prompt. Not applicable for a
 -- strategy.
 
@@ -1216,7 +1216,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.prompt_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Count: The number of records in this message.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.record_count = {}
@@ -1244,7 +1244,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.record_count.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Records: Number of remaining records to be published. When the value of
 -- RemainingRecords equals RecordCount this is the last message.
 
@@ -1273,7 +1273,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.remaining_records.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ring Session: This identifies the ring trading session.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.ring_session = {}
@@ -1339,7 +1339,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.ring_session.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
 -- to the nearest microsecond
 
@@ -1368,7 +1368,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.send_time.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.seq_num = {}
@@ -1396,7 +1396,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: Settlement Date, as YYYYMMDD. Null for a rolling prompt or strategy.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.settlement_date = {}
@@ -1432,7 +1432,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.settlement_date.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Leg Count: Number of strategy legs.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_leg_count = {}
@@ -1460,7 +1460,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_leg_count.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type Code: Strategy Type. Null for an outright.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_type_code = {}
@@ -1493,7 +1493,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strategy_type_code.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Option Exercise Price, in implicit six decimal place format. Null for futures.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strike_price = {}
@@ -1537,7 +1537,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.strike_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Id: Tick Size ID.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tick_size_id = {}
@@ -1565,7 +1565,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tick_size_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Event: The time at which the transaction occurred.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.time_of_event = {}
@@ -1593,7 +1593,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.time_of_event.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable Instrument Id: Tradable instrument ID.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_id = {}
@@ -1621,7 +1621,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade At Reference: A flag to indicate that the instrument is a TaS or TaR type.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trade_at_reference = {}
@@ -1654,7 +1654,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trade_at_reference.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency: The currency code according to ISO 4217.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_currency = {}
@@ -1679,7 +1679,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_currency.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Venue: Trading venue.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_venue = {}
@@ -1710,7 +1710,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.trading_venue.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Instrument Id: A reference to the underlying Instrument. Null otherwise.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_instrument_id = {}
@@ -1743,7 +1743,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.underlying_instrument
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Tradable Instrument Id: Underlying Tradable Instrument ID. Null when no underlying
 -- Tradable Instrument exists or the Tradable Instrument is a strategy.
 
@@ -1782,7 +1782,7 @@ end
 -- Dissect Lme LmeSelect NonElectronicRefDataSnapshot LmeSource 4.18
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complete Message: Published to mark the end of a refresh cycle.
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.refresh_complete_message = {}
@@ -1824,7 +1824,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.refresh_complete_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Statistics Intraday Message: Generated at the end of each Ring trading session for
 -- instruments that have traded. Two messages are published, one for each high price and low price.
 -- If no price has been received the field is set to null.
@@ -1888,7 +1888,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.order_statistics_intr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Definition Legs: One strategy leg record of a tradable instrument definition, counted by
 -- RecordCount rather than by StrategyLegCount: the specification's length formula gives the repeat
 -- as the value of Record Count, StrategyLegCount being the number of legs the whole strategy has
@@ -1954,7 +1954,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.definition_legs.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable Instrument Definition Message: Describes an individual outright, strategy or Trade at
 -- Reference tradable instrument on the Ring or Inter Office venue. An option tradable instrument is
 -- published only once on the day of creation and is published at the start of day on the next
@@ -2153,7 +2153,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.tradable_instrument_d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Message: Describes a futures outright prompt date or option call or put
 -- strike.
 
@@ -2228,7 +2228,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.instrument_definition
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
 -- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
 -- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
@@ -2273,7 +2273,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.sequence_reset_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.payload = {}
@@ -2297,7 +2297,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.payload.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: LMEsource message header, giving the size of the message and its type
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message_header = {}
@@ -2343,7 +2343,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message_header.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: LMEsource application messages carried by this packet; a message is never fragmented
 -- across packets
 
@@ -2407,7 +2407,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
 -- carries, the sequence number of the first of them and the time the packet was sent
 
@@ -2466,7 +2466,7 @@ lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.packet_header.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
 
 lme_lmeselect_nonelectronicrefdatasnapshot_lmesource_v4_18.packet = {}

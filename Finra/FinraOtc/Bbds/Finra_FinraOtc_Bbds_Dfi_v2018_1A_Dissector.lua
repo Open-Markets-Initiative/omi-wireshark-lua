@@ -176,7 +176,7 @@ end
 -- Finra FinraOtc Bbds Dfi 2018.1A Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Indicates the current trading status for the stated issue
 
 finra_finraotc_bbds_dfi_v2018_1a.action = {}
@@ -210,7 +210,7 @@ finra_finraotc_bbds_dfi_v2018_1a.action.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Type
 
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type = {}
@@ -243,7 +243,7 @@ finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The Ask price is the price at which the quoting participant is willing to sell (offer)
 -- the security for at any given time
 
@@ -284,7 +284,7 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Denominator: The Ask Price Denominator denotes the whole dollar and decimal digit
 -- composition of the Ask Price field
 
@@ -313,7 +313,7 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: The Ask Size represents the amount of shares available at the quoting participant’s Ask
 -- Price in the given security
 
@@ -354,7 +354,7 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The Bid Price is the price at which the OTCBB quoting participant is willing to buy
 -- the security for at a given time
 
@@ -395,7 +395,7 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Denominator: The Bid Price Denominator field denotes the whole dollar and decimal digit
 -- composition of the Bid Price field
 
@@ -424,7 +424,7 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: The Bid Size represents the amount of shares available at the quoting participant’s Bid
 -- Price in the given security
 
@@ -465,7 +465,7 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Soh: start of messages
 
 finra_finraotc_bbds_dfi_v2018_1a.block_soh = {}
@@ -497,7 +497,7 @@ finra_finraotc_bbds_dfi_v2018_1a.block_soh.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Type
 
 finra_finraotc_bbds_dfi_v2018_1a.control_message_type = {}
@@ -537,7 +537,7 @@ finra_finraotc_bbds_dfi_v2018_1a.control_message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: This field indicates the currency in which the trade transaction was reported
 
 finra_finraotc_bbds_dfi_v2018_1a.currency = {}
@@ -562,7 +562,7 @@ finra_finraotc_bbds_dfi_v2018_1a.currency.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: The day of the month the transaction occurred
 
 finra_finraotc_bbds_dfi_v2018_1a.day = {}
@@ -624,7 +624,7 @@ finra_finraotc_bbds_dfi_v2018_1a.day.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hour: The hour of the day the transaction occurred in military time
 
 finra_finraotc_bbds_dfi_v2018_1a.hour = {}
@@ -679,7 +679,7 @@ finra_finraotc_bbds_dfi_v2018_1a.hour.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Appendage Indicator: The Inside Appendage Indicator field indicates how the Inside quote
 -- for the OTCBB issue is impacted by the current Market Participant update
 
@@ -726,7 +726,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_appendage_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Ask Price: The Inside Ask Price indicates the best ask price available in the OTCBB system
 -- for the issue
 
@@ -767,7 +767,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Ask Price Denominator: The Inside Ask Price Denominator field denotes the whole dollar and
 -- decimal digit composition of the Inside Ask Price field
 
@@ -796,7 +796,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Ask Size: This Inside Ask Size field indicates the largest size (in round lots) quoted by
 -- an OTCBB market participant at the Inside Price in the issue.
 
@@ -837,7 +837,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Bid Price: The Inside Bid Price indicates the best (highest) bid price available in the
 -- OTCBB system for the issue
 
@@ -878,7 +878,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Bid Price Denominator: The Inside Bid Price Denominator field denotes the whole dollar and
 -- decimal digit composition of the Inside Bid Price field
 
@@ -907,7 +907,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Bid Size: This Inside Bid Size field indicates the largest size (in round lots) quoted by
 -- an OTCBB market participant at the Inside Price in the issue.
 
@@ -948,7 +948,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Quote Condition: This Function field denotes if the original trade report is being
 -- cancelled or was reported in error
 
@@ -982,7 +982,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Originator Id: This field indicates the market center or system that originated the
 -- message that follows
 
@@ -1017,7 +1017,7 @@ finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Identifier: The Market Participant Identifier (MPID) field indicates the
 -- identifier assigned by FINRA to the OTCBB Market Participant that is responsible for generating a
 -- quotation message
@@ -1047,7 +1047,7 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Location Id: The Market Participant Location ID field identifies the branch or
 -- trading desk at Market Maker firm or ECN responsible for entering and maintaining quote in the
 -- give OTCBB issue
@@ -1077,7 +1077,7 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Quote Condition: The Market Participant Quote Condition field indicates the
 -- current quotation state for a Market Participant in a given OTCBB issue
 
@@ -1114,7 +1114,7 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Status: This alphanumeric field indicates the current status for the Market
 -- Participant position for the issue
 
@@ -1151,7 +1151,7 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category
 
 finra_finraotc_bbds_dfi_v2018_1a.message_category = {}
@@ -1185,7 +1185,7 @@ finra_finraotc_bbds_dfi_v2018_1a.message_category.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Separator
 
 finra_finraotc_bbds_dfi_v2018_1a.message_separator = {}
@@ -1218,7 +1218,7 @@ finra_finraotc_bbds_dfi_v2018_1a.message_separator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: Message Sequence Number, at the beginning of each operational cycle,
 -- this number will be set to 00000000 of each data channel
 
@@ -1259,7 +1259,7 @@ finra_finraotc_bbds_dfi_v2018_1a.message_sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minute: The minute of the hour the transaction occurred.
 
 finra_finraotc_bbds_dfi_v2018_1a.minute = {}
@@ -1350,7 +1350,7 @@ finra_finraotc_bbds_dfi_v2018_1a.minute.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: The month the transaction occurred
 
 finra_finraotc_bbds_dfi_v2018_1a.month = {}
@@ -1393,7 +1393,7 @@ finra_finraotc_bbds_dfi_v2018_1a.month.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otcbb Symbol: This alphanumeric field indicates the issue symbol for the OTCBB security being
 -- quoted
 
@@ -1419,7 +1419,7 @@ finra_finraotc_bbds_dfi_v2018_1a.otcbb_symbol.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otcbb Type: This alphanumeric field indicates if the OTCBB issue being quoted is eligible for
 -- real-time or indicative updates
 
@@ -1448,7 +1448,7 @@ finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Message Type
 
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type = {}
@@ -1480,7 +1480,7 @@ finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: The Reason Code indicates the reason for the current trading action status.
 
 finra_finraotc_bbds_dfi_v2018_1a.reason_code = {}
@@ -1551,7 +1551,7 @@ finra_finraotc_bbds_dfi_v2018_1a.reason_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field will be space filled
 
 finra_finraotc_bbds_dfi_v2018_1a.reserved_1 = {}
@@ -1579,7 +1579,7 @@ finra_finraotc_bbds_dfi_v2018_1a.reserved_1.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Requester: This field indicates if the message is an original transmission or
 -- retransmission
 
@@ -1605,7 +1605,7 @@ finra_finraotc_bbds_dfi_v2018_1a.retransmission_requester.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: The second of the minute the transaction occurred
 
 finra_finraotc_bbds_dfi_v2018_1a.second = {}
@@ -1696,7 +1696,7 @@ finra_finraotc_bbds_dfi_v2018_1a.second.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Identifier: This field indicates the market session of the message
 
 finra_finraotc_bbds_dfi_v2018_1a.session_identifier = {}
@@ -1729,7 +1729,7 @@ finra_finraotc_bbds_dfi_v2018_1a.session_identifier.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Symbol: This alphanumeric field indicates the issue symbol for the OTCBB security that is
 -- impacted by the FINRA Trading Action
 
@@ -1755,7 +1755,7 @@ finra_finraotc_bbds_dfi_v2018_1a.stock_symbol.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free-form text is used to notify data feed subscribers of corporate actions or special
 -- trading situations
 
@@ -1798,7 +1798,7 @@ finra_finraotc_bbds_dfi_v2018_1a.text.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsolicited Indicator: The Unsolicited Indicator field indicates if the Market Participant is
 -- entering an unsolicited quote in a given security
 
@@ -1840,7 +1840,7 @@ finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wanted Indicator: The Offer Wanted/Bid Wanted Indicator field indicates a special, unpriced OTCBB
 -- quotation from a market participant
 
@@ -1876,7 +1876,7 @@ finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: The year the transaction occurred
 
 finra_finraotc_bbds_dfi_v2018_1a.year = {}
@@ -1921,7 +1921,7 @@ end
 -- Dissect Finra FinraOtc Bbds Dfi 2018.1A
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime
 
 finra_finraotc_bbds_dfi_v2018_1a.datetime = {}
@@ -1995,7 +1995,7 @@ finra_finraotc_bbds_dfi_v2018_1a.datetime.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 finra_finraotc_bbds_dfi_v2018_1a.message_header = {}
@@ -2061,7 +2061,7 @@ finra_finraotc_bbds_dfi_v2018_1a.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Trade Reporting Message: The End of Trade Reporting Control Message signals that the ORF
 -- system is closed for market participant trade transactions
 
@@ -2104,7 +2104,7 @@ finra_finraotc_bbds_dfi_v2018_1a.end_of_trade_reporting_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: The Sequence Number Reset Message forces the resetting of the
 -- Sequence Number. The Sequence Number will either be reset to zero or to a number greater than the
 -- last number previously transmitted
@@ -2148,7 +2148,7 @@ finra_finraotc_bbds_dfi_v2018_1a.sequence_number_reset_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line Integrity Message: The Line Integrity Control Message will be transmitted at approximately
 -- one-minute intervals to verify the operational integrity of the TDDS message transmission, and
 -- will be intermixed with other messages
@@ -2192,7 +2192,7 @@ finra_finraotc_bbds_dfi_v2018_1a.line_integrity_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmissions Message: The End of Transmissions Message signals that there will be no
 -- further transmissions of data sent through the TDDS line.
 
@@ -2235,7 +2235,7 @@ finra_finraotc_bbds_dfi_v2018_1a.end_of_transmissions_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Retransmission Requests Message: This message signals that no further retransmission
 -- requests will be honored. The End of Retransmission Requests message will be sent three times, at
 -- one-minute intervals
@@ -2279,7 +2279,7 @@ finra_finraotc_bbds_dfi_v2018_1a.end_of_retransmission_requests_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Close Message: The Session Close Control Message signals the closing of FINRA’s
 -- market systems for the session indicated in the Message Header
 
@@ -2322,7 +2322,7 @@ finra_finraotc_bbds_dfi_v2018_1a.market_session_close_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Open Message: The Market Session Open Control Message signifies the opening of
 -- FINRA’s market systems for the session indicated in the Message Header
 
@@ -2365,7 +2365,7 @@ finra_finraotc_bbds_dfi_v2018_1a.market_session_open_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message: The End of Day control message signals the end of active message
 -- dissemination for the TDDS operational cycle
 
@@ -2408,7 +2408,7 @@ finra_finraotc_bbds_dfi_v2018_1a.end_of_day_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: The Start of Day control message signifies the beginning of each
 -- operational cycle for TDDS processing
 
@@ -2451,7 +2451,7 @@ finra_finraotc_bbds_dfi_v2018_1a.start_of_day_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Payload: Branch
 
 finra_finraotc_bbds_dfi_v2018_1a.control_message_payload = {}
@@ -2479,7 +2479,7 @@ finra_finraotc_bbds_dfi_v2018_1a.control_message_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: Control Messages Header
 
 finra_finraotc_bbds_dfi_v2018_1a.control_message = {}
@@ -2534,7 +2534,7 @@ finra_finraotc_bbds_dfi_v2018_1a.control_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Datetime
 
 finra_finraotc_bbds_dfi_v2018_1a.action_datetime = {}
@@ -2611,7 +2611,7 @@ finra_finraotc_bbds_dfi_v2018_1a.action_datetime.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: FINRA will disseminate this message to inform customers of trading
 -- actions, such as halts or trading resumptions which affect individual OTCBB or Other OTC
 -- securities
@@ -2671,7 +2671,7 @@ finra_finraotc_bbds_dfi_v2018_1a.trading_action_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Administrative Message: A variable length, free-form text message format will be used on
 -- an as-needed basis
 
@@ -2724,7 +2724,7 @@ finra_finraotc_bbds_dfi_v2018_1a.general_administrative_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Payload: Branch
 
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message_payload = {}
@@ -2745,7 +2745,7 @@ finra_finraotc_bbds_dfi_v2018_1a.administrative_message_payload.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message: Administrative Messages Header
 
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message = {}
@@ -2800,7 +2800,7 @@ finra_finraotc_bbds_dfi_v2018_1a.administrative_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inside Appendage
 
 finra_finraotc_bbds_dfi_v2018_1a.inside_appendage = {}
@@ -2866,7 +2866,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_appendage.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Quote Update Message: The following message format will be used to disseminate
 -- the best-priced quotation for all OTCBB quoting participants and the Inside Quote in each issue
 
@@ -3019,7 +3019,7 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_update_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Message Payload: Branch
 
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message_payload = {}
@@ -3039,7 +3039,7 @@ finra_finraotc_bbds_dfi_v2018_1a.quotation_message_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Message: Quotation Messages Header
 
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message = {}
@@ -3094,7 +3094,7 @@ finra_finraotc_bbds_dfi_v2018_1a.quotation_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 finra_finraotc_bbds_dfi_v2018_1a.payload = {}
@@ -3116,7 +3116,7 @@ finra_finraotc_bbds_dfi_v2018_1a.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 finra_finraotc_bbds_dfi_v2018_1a.message = {}
@@ -3176,7 +3176,7 @@ finra_finraotc_bbds_dfi_v2018_1a.message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Dfi Udp Packet
 
 finra_finraotc_bbds_dfi_v2018_1a.packet = {}

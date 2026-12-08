@@ -357,7 +357,7 @@ end
 -- Nasdaq Utp Input Utp 4.0.c Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next sequenced message to be sent,
 -- left padded with spaces
 
@@ -398,7 +398,7 @@ nasdaq_utp_input_utp_v4_0_c.accepted_sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into, left padded with spaces
 
 nasdaq_utp_input_utp_v4_0_c.accepted_session = {}
@@ -423,7 +423,7 @@ nasdaq_utp_input_utp_v4_0_c.accepted_session.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Trading Action Code (H/Q/T/P)
 
 nasdaq_utp_input_utp_v4_0_c.action = {}
@@ -461,7 +461,7 @@ nasdaq_utp_input_utp_v4_0_c.action.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Sequence: Trading Action Sequence Number — per-symbol sequence
 
 nasdaq_utp_input_utp_v4_0_c.action_sequence = {}
@@ -489,7 +489,7 @@ nasdaq_utp_input_utp_v4_0_c.action_sequence.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Time: Time Action occurred (may be prior day)
 
 nasdaq_utp_input_utp_v4_0_c.action_time = {}
@@ -517,7 +517,7 @@ nasdaq_utp_input_utp_v4_0_c.action_time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Long: Ask Price (long form, implied 6 decimal precision)
 
 nasdaq_utp_input_utp_v4_0_c.ask_long = {}
@@ -551,7 +551,7 @@ nasdaq_utp_input_utp_v4_0_c.ask_long.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Short: Ask Price (short form, implied 2 decimal precision)
 
 nasdaq_utp_input_utp_v4_0_c.ask_short = {}
@@ -585,7 +585,7 @@ nasdaq_utp_input_utp_v4_0_c.ask_short.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Long: Ask Size (long form)
 
 nasdaq_utp_input_utp_v4_0_c.ask_size_long = {}
@@ -613,7 +613,7 @@ nasdaq_utp_input_utp_v4_0_c.ask_size_long.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Short: Ask Size (short form)
 
 nasdaq_utp_input_utp_v4_0_c.ask_size_short = {}
@@ -641,7 +641,7 @@ nasdaq_utp_input_utp_v4_0_c.ask_size_short.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Ask: Best Ask Price
 
 nasdaq_utp_input_utp_v4_0_c.bbo_ask = {}
@@ -675,7 +675,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_ask.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Ask Mpid: Best Ask Market Participant
 
 nasdaq_utp_input_utp_v4_0_c.bbo_ask_mpid = {}
@@ -700,7 +700,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_ask_mpid.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Ask Price: ADF Best Protected Ask Price
 
 nasdaq_utp_input_utp_v4_0_c.bbo_ask_price = {}
@@ -734,7 +734,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_ask_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Ask Size: Best Ask Size
 
 nasdaq_utp_input_utp_v4_0_c.bbo_ask_size = {}
@@ -762,7 +762,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_ask_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Bid: Best Bid Price
 
 nasdaq_utp_input_utp_v4_0_c.bbo_bid = {}
@@ -796,7 +796,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_bid.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Bid Mpid: Best Bid Market Participant
 
 nasdaq_utp_input_utp_v4_0_c.bbo_bid_mpid = {}
@@ -821,7 +821,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_bid_mpid.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Bid Price: ADF Best Protected Bid Price
 
 nasdaq_utp_input_utp_v4_0_c.bbo_bid_price = {}
@@ -855,7 +855,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_bid_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Bid Size: Best Bid Size
 
 nasdaq_utp_input_utp_v4_0_c.bbo_bid_size = {}
@@ -883,7 +883,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_bid_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Cond: BBO Quote Condition
 
 nasdaq_utp_input_utp_v4_0_c.bbo_cond = {}
@@ -923,7 +923,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_cond.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Indicator: FINRA BBO Indicator
 
 nasdaq_utp_input_utp_v4_0_c.bbo_indicator = {}
@@ -956,7 +956,7 @@ nasdaq_utp_input_utp_v4_0_c.bbo_indicator.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Long: Bid Price (long form, implied 6 decimal precision)
 
 nasdaq_utp_input_utp_v4_0_c.bid_long = {}
@@ -990,7 +990,7 @@ nasdaq_utp_input_utp_v4_0_c.bid_long.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Short: Bid Price (short form, implied 2 decimal precision)
 
 nasdaq_utp_input_utp_v4_0_c.bid_short = {}
@@ -1024,7 +1024,7 @@ nasdaq_utp_input_utp_v4_0_c.bid_short.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: Bid Size (long form)
 
 nasdaq_utp_input_utp_v4_0_c.bid_size_long = {}
@@ -1052,7 +1052,7 @@ nasdaq_utp_input_utp_v4_0_c.bid_size_long.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: Bid Size (short form)
 
 nasdaq_utp_input_utp_v4_0_c.bid_size_short = {}
@@ -1080,7 +1080,7 @@ nasdaq_utp_input_utp_v4_0_c.bid_size_short.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Type: Trade Cancellation Type (C=Cancel, E=Error)
 
 nasdaq_utp_input_utp_v4_0_c.cancel_type = {}
@@ -1113,7 +1113,7 @@ nasdaq_utp_input_utp_v4_0_c.cancel_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying the SoupBinTCP packet type sent by the client
 
 nasdaq_utp_input_utp_v4_0_c.client_packet_type = {}
@@ -1149,7 +1149,7 @@ nasdaq_utp_input_utp_v4_0_c.client_packet_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Down Price
 
 nasdaq_utp_input_utp_v4_0_c.collar_down_price = {}
@@ -1183,7 +1183,7 @@ nasdaq_utp_input_utp_v4_0_c.collar_down_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Extension: Collar Extension Indicator
 
 nasdaq_utp_input_utp_v4_0_c.collar_extension = {}
@@ -1211,7 +1211,7 @@ nasdaq_utp_input_utp_v4_0_c.collar_extension.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Reference Price: Reference price used to set collar
 
 nasdaq_utp_input_utp_v4_0_c.collar_reference_price = {}
@@ -1245,7 +1245,7 @@ nasdaq_utp_input_utp_v4_0_c.collar_reference_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Up Price
 
 nasdaq_utp_input_utp_v4_0_c.collar_up_price = {}
@@ -1279,7 +1279,7 @@ nasdaq_utp_input_utp_v4_0_c.collar_up_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cond: Quote Condition code
 
 nasdaq_utp_input_utp_v4_0_c.cond = {}
@@ -1324,7 +1324,7 @@ nasdaq_utp_input_utp_v4_0_c.cond.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free-form human-readable text
 
 nasdaq_utp_input_utp_v4_0_c.debug_text = {}
@@ -1345,7 +1345,7 @@ nasdaq_utp_input_utp_v4_0_c.debug_text.dissect = function(buffer, offset, packet
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Sequence: Message Sequence Number, consecutive positive integers starting at 1
 
 nasdaq_utp_input_utp_v4_0_c.feed_sequence = {}
@@ -1373,7 +1373,7 @@ nasdaq_utp_input_utp_v4_0_c.feed_sequence.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Security: First Security symbol in range
 
 nasdaq_utp_input_utp_v4_0_c.first_security = {}
@@ -1398,7 +1398,7 @@ nasdaq_utp_input_utp_v4_0_c.first_security.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Administrative Messages Message Type
 
 nasdaq_utp_input_utp_v4_0_c.inbound_administrative_messages_message_type = {}
@@ -1426,7 +1426,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_administrative_messages_message_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Control Messages Message Type
 
 nasdaq_utp_input_utp_v4_0_c.inbound_control_messages_message_type = {}
@@ -1454,7 +1454,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_control_messages_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Quote Messages Message Type
 
 nasdaq_utp_input_utp_v4_0_c.inbound_quote_messages_message_type = {}
@@ -1482,7 +1482,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_quote_messages_message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Trade Messages Message Type
 
 nasdaq_utp_input_utp_v4_0_c.inbound_trade_messages_message_type = {}
@@ -1510,7 +1510,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_trade_messages_message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Security: Last Security symbol in range
 
 nasdaq_utp_input_utp_v4_0_c.last_security = {}
@@ -1535,7 +1535,7 @@ nasdaq_utp_input_utp_v4_0_c.last_security.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category: UTP message category. Uppercase letters (A/C/Q/T) denote inbound messages
 -- (Participant → SIP); lowercase letters (a/c) denote return messages (SIP → Participant)
 
@@ -1564,7 +1564,7 @@ nasdaq_utp_input_utp_v4_0_c.message_category.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: FINRA Market Participant identifier
 
 nasdaq_utp_input_utp_v4_0_c.mpid = {}
@@ -1589,7 +1589,7 @@ nasdaq_utp_input_utp_v4_0_c.mpid.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Price: Trade Price (new)
 
 nasdaq_utp_input_utp_v4_0_c.new_price = {}
@@ -1623,7 +1623,7 @@ nasdaq_utp_input_utp_v4_0_c.new_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Ssday: Seller Sales Day (new)
 
 nasdaq_utp_input_utp_v4_0_c.new_ssday = {}
@@ -1651,7 +1651,7 @@ nasdaq_utp_input_utp_v4_0_c.new_ssday.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Trcond: Sale Condition (new)
 
 nasdaq_utp_input_utp_v4_0_c.new_trcond = {}
@@ -1676,7 +1676,7 @@ nasdaq_utp_input_utp_v4_0_c.new_trcond.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Tt Exempt: Trade Through Exempt Flag (new)
 
 nasdaq_utp_input_utp_v4_0_c.new_tt_exempt = {}
@@ -1704,7 +1704,7 @@ nasdaq_utp_input_utp_v4_0_c.new_tt_exempt.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Volume: Trade volume (new)
 
 nasdaq_utp_input_utp_v4_0_c.new_volume = {}
@@ -1732,7 +1732,7 @@ nasdaq_utp_input_utp_v4_0_c.new_volume.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Volume Fractional: Corrected Trade volume (implied 6 decimals)
 
 nasdaq_utp_input_utp_v4_0_c.new_volume_fractional = {}
@@ -1766,7 +1766,7 @@ nasdaq_utp_input_utp_v4_0_c.new_volume_fractional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Action Sequence: Next Expected Action Sequence
 
 nasdaq_utp_input_utp_v4_0_c.next_action_sequence = {}
@@ -1794,7 +1794,7 @@ nasdaq_utp_input_utp_v4_0_c.next_action_sequence.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Trade Id: Next Expected Trade Id (0 for Quote lines)
 
 nasdaq_utp_input_utp_v4_0_c.next_trade_id = {}
@@ -1822,7 +1822,7 @@ nasdaq_utp_input_utp_v4_0_c.next_trade_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ol Ask Level Count: Number of Odd Lot Ask Levels Attached
 
 nasdaq_utp_input_utp_v4_0_c.ol_ask_level_count = {}
@@ -1850,7 +1850,7 @@ nasdaq_utp_input_utp_v4_0_c.ol_ask_level_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ol Attachmen Type: Odd Lot Attachment Type (2=Short form, 3=Long form, 5=ADF MPID form)
 
 nasdaq_utp_input_utp_v4_0_c.ol_attachmen_type = {}
@@ -1884,7 +1884,7 @@ nasdaq_utp_input_utp_v4_0_c.ol_attachmen_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ol Attachment Count: Number of Odd Lot Price Level Attachments that follow
 
 nasdaq_utp_input_utp_v4_0_c.ol_attachment_count = {}
@@ -1912,7 +1912,7 @@ nasdaq_utp_input_utp_v4_0_c.ol_attachment_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ol Bid Level Count: Number of Odd Lot Bid Levels Attached
 
 nasdaq_utp_input_utp_v4_0_c.ol_bid_level_count = {}
@@ -1940,7 +1940,7 @@ nasdaq_utp_input_utp_v4_0_c.ol_bid_level_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ol Price Long: olPrice
 
 nasdaq_utp_input_utp_v4_0_c.ol_price_long = {}
@@ -1974,7 +1974,7 @@ nasdaq_utp_input_utp_v4_0_c.ol_price_long.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ol Price Short: olPrice
 
 nasdaq_utp_input_utp_v4_0_c.ol_price_short = {}
@@ -2008,7 +2008,7 @@ nasdaq_utp_input_utp_v4_0_c.ol_price_short.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ol Side
 
 nasdaq_utp_input_utp_v4_0_c.ol_side = {}
@@ -2041,7 +2041,7 @@ nasdaq_utp_input_utp_v4_0_c.ol_side.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ol Size
 
 nasdaq_utp_input_utp_v4_0_c.ol_size = {}
@@ -2069,7 +2069,7 @@ nasdaq_utp_input_utp_v4_0_c.ol_size.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig: Originating Participant
 
 nasdaq_utp_input_utp_v4_0_c.orig = {}
@@ -2122,7 +2122,7 @@ nasdaq_utp_input_utp_v4_0_c.orig.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Price: Original Trade Price
 
 nasdaq_utp_input_utp_v4_0_c.orig_price = {}
@@ -2156,7 +2156,7 @@ nasdaq_utp_input_utp_v4_0_c.orig_price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Side: Original Side of execution
 
 nasdaq_utp_input_utp_v4_0_c.orig_side = {}
@@ -2184,7 +2184,7 @@ nasdaq_utp_input_utp_v4_0_c.orig_side.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Ssday: Original Seller Sales Day
 
 nasdaq_utp_input_utp_v4_0_c.orig_ssday = {}
@@ -2212,7 +2212,7 @@ nasdaq_utp_input_utp_v4_0_c.orig_ssday.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Trade Id: Original Trade Id of trade being acted on
 
 nasdaq_utp_input_utp_v4_0_c.orig_trade_id = {}
@@ -2240,7 +2240,7 @@ nasdaq_utp_input_utp_v4_0_c.orig_trade_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Trcond: Original Sale Condition
 
 nasdaq_utp_input_utp_v4_0_c.orig_trcond = {}
@@ -2265,7 +2265,7 @@ nasdaq_utp_input_utp_v4_0_c.orig_trcond.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Tt Exempt: Original Trade Through Exempt Flag
 
 nasdaq_utp_input_utp_v4_0_c.orig_tt_exempt = {}
@@ -2293,7 +2293,7 @@ nasdaq_utp_input_utp_v4_0_c.orig_tt_exempt.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Volume: Original Trade Volume
 
 nasdaq_utp_input_utp_v4_0_c.orig_volume = {}
@@ -2321,7 +2321,7 @@ nasdaq_utp_input_utp_v4_0_c.orig_volume.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Volume Fractional: Original Trade Volume (implied 6 decimals)
 
 nasdaq_utp_input_utp_v4_0_c.orig_volume_fractional = {}
@@ -2355,7 +2355,7 @@ nasdaq_utp_input_utp_v4_0_c.orig_volume_fractional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the SoupBinTCP packet not including this field
 
 nasdaq_utp_input_utp_v4_0_c.packet_length = {}
@@ -2383,7 +2383,7 @@ nasdaq_utp_input_utp_v4_0_c.packet_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Part Token: Participant Token, pass-through value
 
 nasdaq_utp_input_utp_v4_0_c.part_token = {}
@@ -2411,7 +2411,7 @@ nasdaq_utp_input_utp_v4_0_c.part_token.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: The SoupBinTCP login password, padded on the right with spaces
 
 nasdaq_utp_input_utp_v4_0_c.password = {}
@@ -2436,7 +2436,7 @@ nasdaq_utp_input_utp_v4_0_c.password.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Trade Price
 
 nasdaq_utp_input_utp_v4_0_c.price = {}
@@ -2470,7 +2470,7 @@ nasdaq_utp_input_utp_v4_0_c.price.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for the Trading Action
 
 nasdaq_utp_input_utp_v4_0_c.reason = {}
@@ -2495,7 +2495,7 @@ nasdaq_utp_input_utp_v4_0_c.reason.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Error Code for the First Diagnosed Error
 
 nasdaq_utp_input_utp_v4_0_c.reject_code = {}
@@ -2563,7 +2563,7 @@ nasdaq_utp_input_utp_v4_0_c.reject_code.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: One-byte code indicating why the login was rejected
 
 nasdaq_utp_input_utp_v4_0_c.reject_reason_code = {}
@@ -2591,7 +2591,7 @@ nasdaq_utp_input_utp_v4_0_c.reject_reason_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: The next sequence number in ASCII the client wants to receive, or 0
 -- for the most recently generated message
 
@@ -2632,7 +2632,7 @@ nasdaq_utp_input_utp_v4_0_c.requested_sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: The requested session ID, or all spaces to log into the currently active
 -- session
 
@@ -2658,7 +2658,7 @@ nasdaq_utp_input_utp_v4_0_c.requested_session.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Administrative Messages Message Type
 
 nasdaq_utp_input_utp_v4_0_c.return_administrative_messages_message_type = {}
@@ -2686,7 +2686,7 @@ nasdaq_utp_input_utp_v4_0_c.return_administrative_messages_message_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Control Messages Message Type
 
 nasdaq_utp_input_utp_v4_0_c.return_control_messages_message_type = {}
@@ -2714,7 +2714,7 @@ nasdaq_utp_input_utp_v4_0_c.return_control_messages_message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reversal: Reversal Indicator (Y/N)
 
 nasdaq_utp_input_utp_v4_0_c.reversal = {}
@@ -2747,7 +2747,7 @@ nasdaq_utp_input_utp_v4_0_c.reversal.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rii: Retail Interest Indicator code
 
 nasdaq_utp_input_utp_v4_0_c.rii = {}
@@ -2788,7 +2788,7 @@ nasdaq_utp_input_utp_v4_0_c.rii.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying the SoupBinTCP packet type sent by the server
 
 nasdaq_utp_input_utp_v4_0_c.server_packet_type = {}
@@ -2825,7 +2825,7 @@ nasdaq_utp_input_utp_v4_0_c.server_packet_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of execution
 
 nasdaq_utp_input_utp_v4_0_c.side = {}
@@ -2860,7 +2860,7 @@ nasdaq_utp_input_utp_v4_0_c.side.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sip State: Present SIP State (N=Before SOD, S=After SOD, E=After EOD)
 
 nasdaq_utp_input_utp_v4_0_c.sip_state = {}
@@ -2894,7 +2894,7 @@ nasdaq_utp_input_utp_v4_0_c.sip_state.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sip Time: SIP Timestamp
 
 nasdaq_utp_input_utp_v4_0_c.sip_time = {}
@@ -2922,7 +2922,7 @@ nasdaq_utp_input_utp_v4_0_c.sip_time.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssday: Seller Sales Day
 
 nasdaq_utp_input_utp_v4_0_c.ssday = {}
@@ -2950,7 +2950,7 @@ nasdaq_utp_input_utp_v4_0_c.ssday.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Security Identifier (long form)
 
 nasdaq_utp_input_utp_v4_0_c.symbol_long = {}
@@ -2975,7 +2975,7 @@ nasdaq_utp_input_utp_v4_0_c.symbol_long.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Security Identifier (short form, 5 chars)
 
 nasdaq_utp_input_utp_v4_0_c.symbol_short = {}
@@ -3000,7 +3000,7 @@ nasdaq_utp_input_utp_v4_0_c.symbol_short.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol State: Symbol Trading Status (H=Halt, Q=Quotation, T=Trading, P=Volatility Pause)
 
 nasdaq_utp_input_utp_v4_0_c.symbol_state = {}
@@ -3035,7 +3035,7 @@ nasdaq_utp_input_utp_v4_0_c.symbol_state.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Syntax Violation: Syntax Violation Flag (Y/N)
 
 nasdaq_utp_input_utp_v4_0_c.syntax_violation = {}
@@ -3068,7 +3068,7 @@ nasdaq_utp_input_utp_v4_0_c.syntax_violation.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Text body (length contained in textLen, max 300)
 
 nasdaq_utp_input_utp_v4_0_c.text = {}
@@ -3096,7 +3096,7 @@ nasdaq_utp_input_utp_v4_0_c.text.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Len: Text Length
 
 nasdaq_utp_input_utp_v4_0_c.text_len = {}
@@ -3124,7 +3124,7 @@ nasdaq_utp_input_utp_v4_0_c.text_len.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 1: Participant-provided timestamp, nanoseconds since Epoch
 
 nasdaq_utp_input_utp_v4_0_c.timestamp_1 = {}
@@ -3152,7 +3152,7 @@ nasdaq_utp_input_utp_v4_0_c.timestamp_1.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 2: FINRA-provided timestamp
 
 nasdaq_utp_input_utp_v4_0_c.timestamp_2 = {}
@@ -3180,7 +3180,7 @@ nasdaq_utp_input_utp_v4_0_c.timestamp_2.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Trade Identifier — per-symbol sequence starting at 1
 
 nasdaq_utp_input_utp_v4_0_c.trade_id = {}
@@ -3208,7 +3208,7 @@ nasdaq_utp_input_utp_v4_0_c.trade_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Time of trade (may be prior day, nanoseconds since Epoch)
 
 nasdaq_utp_input_utp_v4_0_c.trade_time = {}
@@ -3236,7 +3236,7 @@ nasdaq_utp_input_utp_v4_0_c.trade_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trcond: Sale Condition (4-byte positional)
 
 nasdaq_utp_input_utp_v4_0_c.trcond = {}
@@ -3261,7 +3261,7 @@ nasdaq_utp_input_utp_v4_0_c.trcond.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tt Exempt: Trade Through Exempt Flag
 
 nasdaq_utp_input_utp_v4_0_c.tt_exempt = {}
@@ -3296,7 +3296,7 @@ nasdaq_utp_input_utp_v4_0_c.tt_exempt.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: The SoupBinTCP login username, padded on the right with spaces
 
 nasdaq_utp_input_utp_v4_0_c.username = {}
@@ -3321,7 +3321,7 @@ nasdaq_utp_input_utp_v4_0_c.username.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: UTP Participant Input protocol version, a one-byte alpha field ("1")
 
 nasdaq_utp_input_utp_v4_0_c.version = {}
@@ -3349,7 +3349,7 @@ nasdaq_utp_input_utp_v4_0_c.version.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Trade Volume
 
 nasdaq_utp_input_utp_v4_0_c.volume = {}
@@ -3377,7 +3377,7 @@ nasdaq_utp_input_utp_v4_0_c.volume.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Fractional: Trade Volume (implied 6 decimals)
 
 nasdaq_utp_input_utp_v4_0_c.volume_fractional = {}
@@ -3411,7 +3411,7 @@ nasdaq_utp_input_utp_v4_0_c.volume_fractional.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warning Code: Warning Code (typically 101 for excess odd-lot levels)
 
 nasdaq_utp_input_utp_v4_0_c.warning_code = {}
@@ -3444,7 +3444,7 @@ end
 -- Dissect Nasdaq Utp Input Utp 4.0.c
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP End of Session Packet
 
 nasdaq_utp_input_utp_v4_0_c.end_of_session_packet = {}
@@ -3463,7 +3463,7 @@ nasdaq_utp_input_utp_v4_0_c.end_of_session_packet.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP Server Heartbeat Packet
 
 nasdaq_utp_input_utp_v4_0_c.server_heartbeat_packet = {}
@@ -3482,7 +3482,7 @@ nasdaq_utp_input_utp_v4_0_c.server_heartbeat_packet.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: SoupBinTCP Login Rejected Packet
 
 nasdaq_utp_input_utp_v4_0_c.login_rejected_packet = {}
@@ -3524,7 +3524,7 @@ nasdaq_utp_input_utp_v4_0_c.login_rejected_packet.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: SoupBinTCP Login Accepted Packet
 
 nasdaq_utp_input_utp_v4_0_c.login_accepted_packet = {}
@@ -3570,7 +3570,7 @@ nasdaq_utp_input_utp_v4_0_c.login_accepted_packet.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: SoupBinTCP Debug Packet (free-form text)
 
 nasdaq_utp_input_utp_v4_0_c.debug_packet = {}
@@ -3625,7 +3625,7 @@ nasdaq_utp_input_utp_v4_0_c.debug_packet.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol State Inquiry Response Message: Symbol State Inquiry Response Message (cS). Sent
 -- unsequenced in response to a CS inquiry. Carries next expected tradeId, next actionSequence, and
 -- the symbolState.
@@ -3689,7 +3689,7 @@ nasdaq_utp_input_utp_v4_0_c.symbol_state_inquiry_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Inquiry Response Message: Sequence Inquiry Response Message (cC). Sent unsequenced in
 -- response to a CC inquiry. Carries the next expected feedSequence, last partToken received, and
 -- the present SIP state.
@@ -3749,7 +3749,7 @@ nasdaq_utp_input_utp_v4_0_c.sequence_inquiry_response_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message: End Of Day Message (cF). SIP signals it has no further data or control
 -- messages for the day and is shutting down.
 
@@ -3796,7 +3796,7 @@ nasdaq_utp_input_utp_v4_0_c.end_of_day_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: Start Of Day Message (cE). SIP signals it is open and ready to receive
 -- messages from participants.
 
@@ -3843,7 +3843,7 @@ nasdaq_utp_input_utp_v4_0_c.start_of_day_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Control Messages Message Payload: Branch
 
 nasdaq_utp_input_utp_v4_0_c.return_control_messages_message_payload = {}
@@ -3866,7 +3866,7 @@ nasdaq_utp_input_utp_v4_0_c.return_control_messages_message_payload.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Control Messages Message: Return Control Messages Sip→ Participant Message Category C
 -- Lowercase
 
@@ -3922,7 +3922,7 @@ nasdaq_utp_input_utp_v4_0_c.return_control_messages_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adf Mpid Return Price Level Attachment: ADF MPID return price level attachment of the Participant
 -- Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form.
 
@@ -3983,7 +3983,7 @@ nasdaq_utp_input_utp_v4_0_c.adf_mpid_return_price_level_attachment.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Return Price Level Attachment: Long-form return price level attachment of the
 -- Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this
 -- form.
@@ -4041,7 +4041,7 @@ nasdaq_utp_input_utp_v4_0_c.long_form_return_price_level_attachment.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Form Return Price Level Attachment: Short-form return price level attachment of the
 -- Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this
 -- form.
@@ -4099,7 +4099,7 @@ nasdaq_utp_input_utp_v4_0_c.short_form_return_price_level_attachment.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Input Warning Message: Participant Input Warning Message (aW). Sent when an inbound
 -- quote message would exceed odd-lot price-level limits. Carries the unprocessed price levels as an
 -- array of olAttachmentCount attachments whose form is selected by olAttachmenType (2=Short,
@@ -4250,7 +4250,7 @@ nasdaq_utp_input_utp_v4_0_c.participant_input_warning_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Acknowledgement Message: Sequence Acknowledgement Message (aK). SIP positively
 -- acknowledges receipt of an inbound message when the port is configured for acknowledgements.
 
@@ -4305,7 +4305,7 @@ nasdaq_utp_input_utp_v4_0_c.sequence_acknowledgement_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Reject Message (aR). SIP returns this message when an inbound message is
 -- rejected. syntaxViolation 'Y' indicates a syntax error and the port will be disconnected.
 
@@ -4368,7 +4368,7 @@ nasdaq_utp_input_utp_v4_0_c.reject_message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Market Closed Message: Return Market Closed Message (aY). SIP confirms market is closed.
 
 nasdaq_utp_input_utp_v4_0_c.return_market_closed_message = {}
@@ -4414,7 +4414,7 @@ nasdaq_utp_input_utp_v4_0_c.return_market_closed_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Market Open Message: Return Market Open Message (aX). SIP confirms market is open.
 
 nasdaq_utp_input_utp_v4_0_c.return_market_open_message = {}
@@ -4460,7 +4460,7 @@ nasdaq_utp_input_utp_v4_0_c.return_market_open_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Market Center Trading Action Acknowledgement Message: Market Center Trading Action
 -- Acknowledgement Message (aJ). Acknowledges a Market Center Trading Action (AJ).
 
@@ -4519,7 +4519,7 @@ nasdaq_utp_input_utp_v4_0_c.return_market_center_trading_action_acknowledgement_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return General Administrative Message: Return General Administrative Message (aA). SIP returns
 -- free-form text to the participant. Originator Id is SU.
 
@@ -4574,7 +4574,7 @@ nasdaq_utp_input_utp_v4_0_c.return_general_administrative_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Administrative Messages Message Payload: Branch
 
 nasdaq_utp_input_utp_v4_0_c.return_administrative_messages_message_payload = {}
@@ -4600,7 +4600,7 @@ nasdaq_utp_input_utp_v4_0_c.return_administrative_messages_message_payload.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Administrative Messages Message: Return Administrative Messages Sip→ Participant Message
 -- Category A Lowercase
 
@@ -4656,7 +4656,7 @@ nasdaq_utp_input_utp_v4_0_c.return_administrative_messages_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Participant Reporting Message: End Of Participant Reporting Message (CG). Participant
 -- signals it has finished reporting for the session.
 
@@ -4711,7 +4711,7 @@ nasdaq_utp_input_utp_v4_0_c.end_of_participant_reporting_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol State Inquiry Message: Symbol State Inquiry Message (CS). Participant requests current
 -- per-symbol state from SIP.
 
@@ -4770,7 +4770,7 @@ nasdaq_utp_input_utp_v4_0_c.symbol_state_inquiry_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Inquiry Message: Sequence Inquiry Message (CC). Participant requests current expected
 -- sequence number from SIP.
 
@@ -4825,7 +4825,7 @@ nasdaq_utp_input_utp_v4_0_c.sequence_inquiry_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Control Messages Message Payload: Branch
 
 nasdaq_utp_input_utp_v4_0_c.inbound_control_messages_message_payload = {}
@@ -4847,7 +4847,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_control_messages_message_payload.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Control Messages Message: Inbound Control Messages Participant→ Sip— Sequence And Symbol
 -- State Inquiries
 
@@ -4903,7 +4903,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_control_messages_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Message: Auction Collar Message (AE). Listing market provides new Price Protection
 -- Limits used during LULD trading pauses (and during extended operational hours).
 
@@ -4982,7 +4982,7 @@ nasdaq_utp_input_utp_v4_0_c.auction_collar_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Closed Message: Market Closed Message (AY). Indicates the trading session is ready to
 -- close.
 
@@ -5037,7 +5037,7 @@ nasdaq_utp_input_utp_v4_0_c.market_closed_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Open Message: Market Open Message (AX). Indicates participant quotes should be marked as
 -- opened.
 
@@ -5092,7 +5092,7 @@ nasdaq_utp_input_utp_v4_0_c.market_open_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T 1 Adjusted Closing Price Message: T1 Adjusted Closing Price Message (AN). Listing market
 -- provides closing price for LULD calculations.
 
@@ -5155,7 +5155,7 @@ nasdaq_utp_input_utp_v4_0_c.t_1_adjusted_closing_price_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Reference Midpoint Price Message: Opening Reference Midpoint Price Message (AM). Listing
 -- market provides midpoint reference price for LULD calculations.
 
@@ -5218,7 +5218,7 @@ nasdaq_utp_input_utp_v4_0_c.opening_reference_midpoint_price_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Reg SHO Short Sale Price Test
 -- Restricted Indicator Message (AV). Notifies that a security has breached the short sale price
 -- test threshold.
@@ -5282,7 +5282,7 @@ nasdaq_utp_input_utp_v4_0_c.reg_sho_short_sale_price_test_restricted_indicator_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Mass Trading Action Message: Market Center Mass Trading Action Message (AU).
 -- Applies action across a range of securities. No acknowledgement is returned.
 
@@ -5353,7 +5353,7 @@ nasdaq_utp_input_utp_v4_0_c.market_center_mass_trading_action_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Trading Action Message: Market Center Trading Action Message (AJ).
 -- Participant-specific trading halt on the participant's own market only.
 
@@ -5420,7 +5420,7 @@ nasdaq_utp_input_utp_v4_0_c.market_center_trading_action_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: Trading Action Message (AO). Listing market notifies SIP of halts and
 -- other trading state events.
 
@@ -5495,7 +5495,7 @@ nasdaq_utp_input_utp_v4_0_c.trading_action_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Administrative Message: General Administrative Message (AA). Delivers free-form text
 -- information that does not fit other admin categories. Variable-length text field with length in
 -- textLen.
@@ -5559,7 +5559,7 @@ nasdaq_utp_input_utp_v4_0_c.general_administrative_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Administrative Messages Message Payload: Branch
 
 nasdaq_utp_input_utp_v4_0_c.inbound_administrative_messages_message_payload = {}
@@ -5588,7 +5588,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_administrative_messages_message_payload.diss
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Administrative Messages Message: Inbound Administrative Messages Participant→ Sip
 
 nasdaq_utp_input_utp_v4_0_c.inbound_administrative_messages_message = {}
@@ -5643,7 +5643,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_administrative_messages_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional As Of Trade Report Message: Fractional As/Of Trade Report Message (TQ).
 
 nasdaq_utp_input_utp_v4_0_c.fractional_as_of_trade_report_message = {}
@@ -5737,7 +5737,7 @@ nasdaq_utp_input_utp_v4_0_c.fractional_as_of_trade_report_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Trade Correction Message: Fractional Trade Correction Message (TP).
 
 nasdaq_utp_input_utp_v4_0_c.fractional_trade_correction_message = {}
@@ -5851,7 +5851,7 @@ nasdaq_utp_input_utp_v4_0_c.fractional_trade_correction_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Trade Cancel Error Message: Fractional Trade Cancel/Error Message (TO).
 
 nasdaq_utp_input_utp_v4_0_c.fractional_trade_cancel_error_message = {}
@@ -5945,7 +5945,7 @@ nasdaq_utp_input_utp_v4_0_c.fractional_trade_cancel_error_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Regular Trade Report Message: Fractional Regular Trade Report Message (TK). Last sale
 -- report with implied 6-decimal fractional volume.
 
@@ -6036,7 +6036,7 @@ nasdaq_utp_input_utp_v4_0_c.fractional_regular_trade_report_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Trade Report Message: As/Of Trade Report Message (TH). Reports a trade from a prior session
 -- date.
 
@@ -6131,7 +6131,7 @@ nasdaq_utp_input_utp_v4_0_c.as_of_trade_report_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: Trade Correction Message (TJ). Corrects a previously delivered trade
 -- with new values.
 
@@ -6246,7 +6246,7 @@ nasdaq_utp_input_utp_v4_0_c.trade_correction_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error Message: Trade Cancel/Error Message (TI). Cancels or errors a previously
 -- delivered trade.
 
@@ -6341,7 +6341,7 @@ nasdaq_utp_input_utp_v4_0_c.trade_cancel_error_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regular Trade Report Message: Regular Trade Report Message (TE). Carries whole-share last sale
 -- reports from an Exchange to the SIP.
 
@@ -6432,7 +6432,7 @@ nasdaq_utp_input_utp_v4_0_c.regular_trade_report_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Trade Messages Message Payload: Branch
 
 nasdaq_utp_input_utp_v4_0_c.inbound_trade_messages_message_payload = {}
@@ -6459,7 +6459,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_trade_messages_message_payload.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Trade Messages Message: Inbound Trade Messages Participant→ Sip Trade Line Only Message
 -- Category T Uppercase
 
@@ -6515,7 +6515,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_trade_messages_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Ask Adf Form Attachment: ADF-form Odd Lot Quote Attachment for the ask side, including
 -- FINRA mpid attribution. Repeats olAskLevelCount times.
 
@@ -6572,7 +6572,7 @@ nasdaq_utp_input_utp_v4_0_c.odd_lot_ask_adf_form_attachment.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Bid Adf Form Attachment: ADF-form Odd Lot Quote Attachment for the bid side, including
 -- FINRA mpid attribution. Repeats olBidLevelCount times.
 
@@ -6629,7 +6629,7 @@ nasdaq_utp_input_utp_v4_0_c.odd_lot_bid_adf_form_attachment.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Adf Combined Quote Message With Bbo: FINRA ADF Combined Quote Message with BBO (QR).
 
 nasdaq_utp_input_utp_v4_0_c.finra_adf_combined_quote_message_with_bbo = {}
@@ -6799,7 +6799,7 @@ nasdaq_utp_input_utp_v4_0_c.finra_adf_combined_quote_message_with_bbo.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Adf Odd Lot Quotation Message: ADF Odd Lot Quotation Message (QH).
 
 nasdaq_utp_input_utp_v4_0_c.finra_adf_odd_lot_quotation_message = {}
@@ -6899,7 +6899,7 @@ nasdaq_utp_input_utp_v4_0_c.finra_adf_odd_lot_quotation_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Protected Quote Message Without Bbo Info Message: FINRA BBO Quote Message without BBO Info
 -- (QF).
 
@@ -6990,7 +6990,7 @@ nasdaq_utp_input_utp_v4_0_c.finra_protected_quote_message_without_bbo_info_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Protected Quote Message With Bbo Info Message: FINRA BBO Quote Message w BBO Info (QG).
 
 nasdaq_utp_input_utp_v4_0_c.finra_protected_quote_message_with_bbo_info_message = {}
@@ -7104,7 +7104,7 @@ nasdaq_utp_input_utp_v4_0_c.finra_protected_quote_message_with_bbo_info_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Ask Long Form Attachment: Long-form Odd Lot Quote Attachment for the ask side. Repeats
 -- olAskLevelCount times.
 
@@ -7157,7 +7157,7 @@ nasdaq_utp_input_utp_v4_0_c.odd_lot_ask_long_form_attachment.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Bid Long Form Attachment: Long-form Odd Lot Quote Attachment for the bid side. Repeats
 -- olBidLevelCount times.
 
@@ -7210,7 +7210,7 @@ nasdaq_utp_input_utp_v4_0_c.odd_lot_bid_long_form_attachment.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Combined Quote Message Long Form Message: Long-format Exchange Combined Quotation
 -- Message (QK).
 
@@ -7336,7 +7336,7 @@ nasdaq_utp_input_utp_v4_0_c.exchange_combined_quote_message_long_form_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Ask Short Form Attachment: Short-form Odd Lot Quote Attachment for the ask side. Repeats
 -- olAskLevelCount times.
 
@@ -7389,7 +7389,7 @@ nasdaq_utp_input_utp_v4_0_c.odd_lot_ask_short_form_attachment.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Bid Short Form Attachment: Short-form Odd Lot Quote Attachment for the bid side. Repeats
 -- olBidLevelCount times.
 
@@ -7442,7 +7442,7 @@ nasdaq_utp_input_utp_v4_0_c.odd_lot_bid_short_form_attachment.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Combined Quote Message Short Form Message: Short-format Exchange Combined Quotation
 -- Message (QP).
 
@@ -7568,7 +7568,7 @@ nasdaq_utp_input_utp_v4_0_c.exchange_combined_quote_message_short_form_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Odd Lot Quote Message Long Form Message: Long-format Exchange Odd-Lot Message (QJ).
 
 nasdaq_utp_input_utp_v4_0_c.exchange_odd_lot_quote_message_long_form_message = {}
@@ -7663,7 +7663,7 @@ nasdaq_utp_input_utp_v4_0_c.exchange_odd_lot_quote_message_long_form_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Odd Lot Quote Message Short Form Message: Short-format Exchange Odd-Lot Message (QO).
 -- Carries odd-lot price levels via repeating Short-Form Odd Lot Quote Attachments.
 
@@ -7759,7 +7759,7 @@ nasdaq_utp_input_utp_v4_0_c.exchange_odd_lot_quote_message_short_form_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protected Exchange Quote Message Long Form Message: Long-format Exchange Quotation Message (QL).
 
 nasdaq_utp_input_utp_v4_0_c.protected_exchange_quote_message_long_form_message = {}
@@ -7841,7 +7841,7 @@ nasdaq_utp_input_utp_v4_0_c.protected_exchange_quote_message_long_form_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protected Exchange Quote Message Short Form Message: Short-format Exchange Quotation Message
 -- (QQ). Transmits Bid and Ask price and size from an Exchange to the SIP.
 
@@ -7924,7 +7924,7 @@ nasdaq_utp_input_utp_v4_0_c.protected_exchange_quote_message_short_form_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Quote Messages Message Payload: Branch
 
 nasdaq_utp_input_utp_v4_0_c.inbound_quote_messages_message_payload = {}
@@ -7953,7 +7953,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_quote_messages_message_payload.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inbound Quote Messages Message: Inbound Quote Messages Participant→ Sip Quote Line Only Message
 -- Category Q Uppercase
 
@@ -8009,7 +8009,7 @@ nasdaq_utp_input_utp_v4_0_c.inbound_quote_messages_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category Payload: Branch
 
 nasdaq_utp_input_utp_v4_0_c.category_payload = {}
@@ -8034,7 +8034,7 @@ nasdaq_utp_input_utp_v4_0_c.category_payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: UTP Participant Input message header — fixed Version + Message Category prefix
 -- common to inbound and return messages
 
@@ -8081,7 +8081,7 @@ nasdaq_utp_input_utp_v4_0_c.message_header.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: SoupBinTCP Sequenced Data Packet wrapping a UTP Participant Input
 -- application message
 
@@ -8139,7 +8139,7 @@ nasdaq_utp_input_utp_v4_0_c.sequenced_data_packet.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Tcp Payload: Branch
 
 nasdaq_utp_input_utp_v4_0_c.server_tcp_payload = {}
@@ -8164,7 +8164,7 @@ nasdaq_utp_input_utp_v4_0_c.server_tcp_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Tcp Packet Header: Packet header of a packet sent by the server
 
 nasdaq_utp_input_utp_v4_0_c.server_tcp_packet_header = {}
@@ -8210,7 +8210,7 @@ nasdaq_utp_input_utp_v4_0_c.server_tcp_packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP packet carrying UTP Participant Input messages sent by the server
 
 nasdaq_utp_input_utp_v4_0_c.server_packet = {}
@@ -8242,7 +8242,7 @@ nasdaq_utp_input_utp_v4_0_c.server_packet.dissect = function(buffer, packet, par
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP Logout Request Packet
 
 nasdaq_utp_input_utp_v4_0_c.logout_request_packet = {}
@@ -8261,7 +8261,7 @@ nasdaq_utp_input_utp_v4_0_c.logout_request_packet.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP Client Heartbeat Packet
 
 nasdaq_utp_input_utp_v4_0_c.client_heartbeat_packet = {}
@@ -8280,7 +8280,7 @@ nasdaq_utp_input_utp_v4_0_c.client_heartbeat_packet.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: SoupBinTCP Login Request Packet sent by the client to begin a session
 
 nasdaq_utp_input_utp_v4_0_c.login_request_packet = {}
@@ -8334,7 +8334,7 @@ nasdaq_utp_input_utp_v4_0_c.login_request_packet.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: SoupBinTCP Unsequenced Data Packet wrapping a UTP Participant Input
 -- inquiry message
 
@@ -8392,7 +8392,7 @@ nasdaq_utp_input_utp_v4_0_c.unsequenced_data_packet.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Tcp Payload: Branch
 
 nasdaq_utp_input_utp_v4_0_c.client_tcp_payload = {}
@@ -8416,7 +8416,7 @@ nasdaq_utp_input_utp_v4_0_c.client_tcp_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Tcp Packet Header: Packet header of a packet sent by the client
 
 nasdaq_utp_input_utp_v4_0_c.client_tcp_packet_header = {}
@@ -8462,7 +8462,7 @@ nasdaq_utp_input_utp_v4_0_c.client_tcp_packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP packet carrying UTP Participant Input messages sent by the client
 
 nasdaq_utp_input_utp_v4_0_c.client_packet = {}

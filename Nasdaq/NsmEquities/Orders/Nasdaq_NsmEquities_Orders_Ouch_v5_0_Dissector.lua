@@ -371,7 +371,7 @@ end
 -- Nasdaq NsmEquities Orders Ouch 5.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -412,7 +412,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.accepted_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nsmequities_orders_ouch_v5_0.accepted_session = {}
@@ -437,7 +437,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.accepted_session.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field = {}
@@ -469,7 +469,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field = {}
@@ -501,7 +501,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aiq Canceled Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field = {}
@@ -533,7 +533,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aiq Group Id: Specified to enable self match prevention at a more granular level within a given
 -- matching level
 
@@ -562,7 +562,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_group_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aiq Strategy: AIQ strategy used on the cancelled order.
 
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy = {}
@@ -615,7 +615,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appendage Length: The length of the remaining Optional Appendage field.
 
 nasdaq_nsmequities_orders_ouch_v5_0.appendage_length = {}
@@ -643,7 +643,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.appendage_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Weight Indicator
 
 nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator = {}
@@ -693,7 +693,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field = {}
@@ -725,7 +725,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Reason: The reason the trade was broken.
 
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason = {}
@@ -760,7 +760,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field = {}
@@ -792,7 +792,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Reason: Reason the order was reduced or canceled.
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason = {}
@@ -837,7 +837,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Pending Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field = {}
@@ -869,7 +869,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field = {}
@@ -901,7 +901,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Message Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field = {}
@@ -933,7 +933,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity
 
 nasdaq_nsmequities_orders_ouch_v5_0.capacity = {}
@@ -968,7 +968,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.capacity.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type = {}
@@ -1004,7 +1004,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ClOrdId: Customer order identifier. ClOrdID will not be checked for day-uniqueness for each OUCH
 -- account.
 
@@ -1030,7 +1030,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.clordid.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type
 
 nasdaq_nsmequities_orders_ouch_v5_0.cross_type = {}
@@ -1069,7 +1069,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cross_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Type
 
 nasdaq_nsmequities_orders_ouch_v5_0.customer_type = {}
@@ -1102,7 +1102,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.customer_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nsmequities_orders_ouch_v5_0.debug_text = {}
@@ -1123,7 +1123,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.debug_text.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decrement Shares: The number of shares just decremented from the order. This number is
 -- incremental, not cumulative.
 
@@ -1152,7 +1152,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.decrement_shares.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disable Order Entry Request Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field = {}
@@ -1184,7 +1184,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disable Order Entry Response Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field = {}
@@ -1216,7 +1216,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discretion Peg Offset: Offset amount for the pegged value of the Discretionary Price.
 
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset = {}
@@ -1250,7 +1250,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discretion Price: Discretion price for Discretionary Order.
 
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_price = {}
@@ -1284,7 +1284,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.discretion_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discretion Price Type
 
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type = {}
@@ -1319,7 +1319,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display
 
 nasdaq_nsmequities_orders_ouch_v5_0.display = {}
@@ -1354,7 +1354,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.display.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Price: Used in the Order Restated Message only. Represents an update of an order's
 -- displayed price.
 
@@ -1389,7 +1389,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.display_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity: Used in the Order Restated Message only. Represents an update of an order's
 -- displayed quantity (i.e. an order with reserves).
 
@@ -1418,7 +1418,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.display_quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enable Order Entry Request Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field = {}
@@ -1450,7 +1450,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enable Order Entry Response Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field = {}
@@ -1482,7 +1482,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field = {}
@@ -1533,7 +1533,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 nasdaq_nsmequities_orders_ouch_v5_0.event_code = {}
@@ -1566,7 +1566,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.event_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: Price at which the trade would have occurred
 
 nasdaq_nsmequities_orders_ouch_v5_0.execution_price = {}
@@ -1600,7 +1600,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.execution_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: Seconds to live. Must be less than 86400 (number of seconds in a day)
 
 nasdaq_nsmequities_orders_ouch_v5_0.expire_time = {}
@@ -1628,7 +1628,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.expire_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: This field should contain all caps. Firm identifier for the order entry firm. One logical
 -- OUCH account can potentially enter orders for multiple firms in a Service Bureau configuration.
 
@@ -1664,7 +1664,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.firm.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Id: Customer Group ID – identifies specific entity
 
 nasdaq_nsmequities_orders_ouch_v5_0.group_id = {}
@@ -1692,7 +1692,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.group_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Handle Inst
 
 nasdaq_nsmequities_orders_ouch_v5_0.handle_inst = {}
@@ -1739,7 +1739,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inter Market Sweep Eligibility
 
 nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility = {}
@@ -1772,7 +1772,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Flag: Liquidity flag the order would have received.
 
 nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag = {}
@@ -1832,7 +1832,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Broker: Broker code from which the locate has been acquired for short sale orders
 
 nasdaq_nsmequities_orders_ouch_v5_0.locate_broker = {}
@@ -1857,7 +1857,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.locate_broker.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field = {}
@@ -1891,7 +1891,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field = {}
@@ -1925,7 +1925,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Assigned by the exchange to identify the trade. Both the buy and the sell
 -- executions participating in the trade will share the same match number.
 
@@ -1954,7 +1954,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.match_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor: Represents the portion of your order that you wish to have displayed.
 
 nasdaq_nsmequities_orders_ouch_v5_0.max_floor = {}
@@ -1982,7 +1982,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.max_floor.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: MinQty must be a round lot.
 
 nasdaq_nsmequities_orders_ouch_v5_0.min_qty = {}
@@ -2010,7 +2010,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.min_qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field = {}
@@ -2044,7 +2044,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next User Ref Num: The next available UserRefNum
 
 nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num = {}
@@ -2072,7 +2072,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optional Field Length: Appendage Length Type
 
 nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length = {}
@@ -2100,7 +2100,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field = {}
@@ -2152,7 +2152,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reason: Reason the order was reduced or canceled. For an AIQ Cancel message, this
 -- value will always be “Q”.
 
@@ -2181,7 +2181,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_cancel_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field = {}
@@ -2213,7 +2213,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field = {}
@@ -2247,7 +2247,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Update Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field = {}
@@ -2279,7 +2279,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The day-unique Order Reference Number assigned by NASDAQ to this order
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number = {}
@@ -2307,7 +2307,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field = {}
@@ -2342,7 +2342,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Reason: The reason for this order being restated
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason = {}
@@ -2375,7 +2375,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_state = {}
@@ -2408,7 +2408,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_state.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig User Ref Num: This must be filled out with the Order UserRefNum sent on the Enter Order
 -- Message or last Replace Order Message.
 
@@ -2437,7 +2437,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.orig_user_ref_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nsmequities_orders_ouch_v5_0.packet_length = {}
@@ -2465,7 +2465,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.packet_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nsmequities_orders_ouch_v5_0.password = {}
@@ -2490,7 +2490,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.password.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset: Offset amount for the pegged value.
 
 nasdaq_nsmequities_orders_ouch_v5_0.peg_offset = {}
@@ -2524,7 +2524,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.peg_offset.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Only
 
 nasdaq_nsmequities_orders_ouch_v5_0.post_only = {}
@@ -2557,7 +2557,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.post_only.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the order.
 
 nasdaq_nsmequities_orders_ouch_v5_0.price = {}
@@ -2591,7 +2591,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type
 
 nasdaq_nsmequities_orders_ouch_v5_0.price_type = {}
@@ -2628,7 +2628,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.price_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total number of shares. Must be greater than zero and less than 1,000,000.
 
 nasdaq_nsmequities_orders_ouch_v5_0.quantity = {}
@@ -2656,7 +2656,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.quantity.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Prevented From Trading: Shares that would have executed if the trade would have
 -- occurred. Depending on AIQ type and the sizes of orders in question the value for this field
 -- could either be the same or different than the Decrement Shares field. For “Decrement both” they
@@ -2688,7 +2688,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.quantity_prevented_from_trading.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Random Reserves: Shares to do random reserve with.
 
 nasdaq_nsmequities_orders_ouch_v5_0.random_reserves = {}
@@ -2716,7 +2716,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.random_reserves.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code = {}
@@ -2749,7 +2749,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field = {}
@@ -2781,7 +2781,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Reason: The reason the order was rejected.
 
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason = {}
@@ -2966,7 +2966,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field = {}
@@ -3015,7 +3015,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replaced Message Optional Field: Appendage Id
 
 nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field = {}
@@ -3058,7 +3058,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -3099,7 +3099,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.requested_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -3125,7 +3125,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.requested_session.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Route
 
 nasdaq_nsmequities_orders_ouch_v5_0.route = {}
@@ -3150,7 +3150,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.route.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Ord Ref Num: An alternative order reference number used when publishing the order on
 -- the Nasdaq market data feeds (identifying, for example, the displayed portion of a reserve order)
 
@@ -3179,7 +3179,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.secondary_ord_ref_num.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type = {}
@@ -3227,7 +3227,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type = {}
@@ -3264,7 +3264,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Located: Shares located for short sale order
 
 nasdaq_nsmequities_orders_ouch_v5_0.shares_located = {}
@@ -3297,7 +3297,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.shares_located.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 nasdaq_nsmequities_orders_ouch_v5_0.side = {}
@@ -3332,7 +3332,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.side.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Stock Symbol
 
 nasdaq_nsmequities_orders_ouch_v5_0.symbol = {}
@@ -3367,7 +3367,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.symbol.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Corresponds to TimeInForce (59) in Nasdaq FIX
 
 nasdaq_nsmequities_orders_ouch_v5_0.time_in_force = {}
@@ -3403,7 +3403,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.time_in_force.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Expressed as nanoseconds since midnight
 
 nasdaq_nsmequities_orders_ouch_v5_0.timestamp = {}
@@ -3462,7 +3462,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.timestamp.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Now
 
 nasdaq_nsmequities_orders_ouch_v5_0.trade_now = {}
@@ -3495,7 +3495,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.trade_now.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type = {}
@@ -3534,7 +3534,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Ref Idx: User Reference Index – identifies the channel within the given port
 
 nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx = {}
@@ -3562,7 +3562,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Ref Num: UserRefNum must be day-unique and strictly increasing for each OUCH account.
 
 nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num = {}
@@ -3590,7 +3590,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nsmequities_orders_ouch_v5_0.username = {}
@@ -3620,7 +3620,7 @@ end
 -- Dissect Nasdaq NsmEquities Orders Ouch 5.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -3640,7 +3640,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.end_of_session.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3660,7 +3660,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.server_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enable Order Entry Response Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_value = {}
@@ -3680,7 +3680,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_value.d
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enable Order Entry Response Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_appendage = {}
@@ -3740,7 +3740,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_appendage.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enable Order Entry Response Message: This message acknowledges the receipt of the Enable Order
 -- Entry Request message. The data fields from the Enable Order Entry Request message are echoed
 -- back in this message.
@@ -3826,7 +3826,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disable Order Entry Response Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_value = {}
@@ -3846,7 +3846,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_value.
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disable Order Entry Response Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_appendage = {}
@@ -3906,7 +3906,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_appendage.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disable Order Entry Response Message: This message acknowledges the receipt of the Disable Order
 -- Entry Request message. The data fields from the Disable Order Entry Request message are echoed
 -- back in this message.
@@ -3992,7 +3992,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_value = {}
@@ -4014,7 +4014,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_value.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_appendage = {}
@@ -4074,7 +4074,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_appendage.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response Message: This message acknowledges the receipt of a valid Mass Cancel
 -- Request message. The data fields from the Mass Cancel Request message are echoed back in this
 -- message.
@@ -4163,7 +4163,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_value = {}
@@ -4183,7 +4183,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_value.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_appendage = {}
@@ -4243,7 +4243,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_appendage.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Response Message: The Account Query Response message in sent in response to an
 -- Account Query Request to indicate the next available UserRefNum that can be used to identify new
 -- transactions.
@@ -4332,7 +4332,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_value = {}
@@ -4355,7 +4355,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_value.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_appendage = {}
@@ -4415,7 +4415,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_appendage.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Message: The Order Restated Message is sent to indicate that the system has
 -- modified an order as part of its order management.
 
@@ -4500,7 +4500,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_value = {}
@@ -4522,7 +4522,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_value.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_modified_appendage = {}
@@ -4582,7 +4582,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_modified_appendage.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Message: An Order Modified Message is sent in response to an order modify request.
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_modified_message = {}
@@ -4675,7 +4675,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_modified_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Update Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_value = {}
@@ -4695,7 +4695,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_value.dissect
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Update Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_appendage = {}
@@ -4755,7 +4755,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_appendage.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Update Message: A Priority Update Message is sent whenever priority of the order
 -- has been changed by the system.
 
@@ -4852,7 +4852,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_value = {}
@@ -4872,7 +4872,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_value.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_appendage = {}
@@ -4932,7 +4932,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_appendage.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Message: A Cancel Reject Message is sent in response to a partial cancel request
 -- (with non-zero “intended order size”) for a cross order during a pre-cross late period signifying
 -- that it cannot be partially canceled at this time. No automatic cancel will be scheduled for this
@@ -5023,7 +5023,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Pending Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_value = {}
@@ -5043,7 +5043,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_value.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Pending Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_appendage = {}
@@ -5103,7 +5103,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_appendage.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Pending Message: A Cancel Pending Message is sent in response to a cancel request for a
 -- cross order during a pre-cross late period signifying that it cannot be canceled at this time,
 -- but any unexecuted portion of this order will automatically be canceled immediately after the
@@ -5193,7 +5193,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_value = {}
@@ -5213,7 +5213,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_value.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_appendage = {}
@@ -5273,7 +5273,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_appendage.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Message: A Rejected Message may be sent in response to an Enter Order Message or
 -- Replace Order Message if the order or replace cannot be accepted at this time. The reason for the
 -- rejection is given.
@@ -5368,7 +5368,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_value = {}
@@ -5388,7 +5388,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_value.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_appendage = {}
@@ -5448,7 +5448,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_appendage.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: A Broken Trade Message informs you that an execution has been broken. The
 -- trade is no longer good and will not clear. The reason for the break is given.
 
@@ -5545,7 +5545,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_value = {}
@@ -5565,7 +5565,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_value.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_executed_appendage = {}
@@ -5625,7 +5625,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_executed_appendage.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An Executed Order Message informs you that all or part of an order has
 -- been executed.
 
@@ -5719,7 +5719,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_executed_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aiq Canceled Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_value = {}
@@ -5739,7 +5739,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_value.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aiq Canceled Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_appendage = {}
@@ -5799,7 +5799,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_appendage.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aiq Canceled Message
 
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_message = {}
@@ -5904,7 +5904,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Message Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_value = {}
@@ -5924,7 +5924,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_value.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Message Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_appendage = {}
@@ -5984,7 +5984,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_appendage.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Message: A Canceled Message informs you that an order has been reduced or canceled. This
 -- could be acknowledging a Cancel Order Message, or it could be the result of the order timing out
 -- or being canceled automatically.
@@ -6079,7 +6079,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.canceled_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replaced Message Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_value = {}
@@ -6110,7 +6110,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_value.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replaced Message Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_appendage = {}
@@ -6170,7 +6170,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_appendage.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replaced Message: This message acknowledges the receipt and acceptance of a valid Replace Order
 -- Message. The data fields from the Replace Order Message are echoed back in this message. Note
 -- that the accepted values may differ from the entered values for some fields. You will receive one
@@ -6293,7 +6293,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replaced_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_value = {}
@@ -6333,7 +6333,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_value.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_appendage = {}
@@ -6393,7 +6393,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_appendage.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Message: This message acknowledges the receipt and acceptance of a valid Enter
 -- Order Message. The data fields from the Enter Order Message are echoed back in this message. Note
 -- that the accepted values may differ from the entered values for some fields.
@@ -6512,7 +6512,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages signal events that affect the entire NASDAQ system.
 
 nasdaq_nsmequities_orders_ouch_v5_0.system_event_message = {}
@@ -6558,7 +6558,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.system_event_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -6595,7 +6595,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -6689,7 +6689,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.sequenced_data_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -6732,7 +6732,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.login_rejected_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -6786,7 +6786,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.login_accepted_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -6842,7 +6842,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.debug_packet.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.server_payload = {}
@@ -6867,7 +6867,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.server_payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nsmequities_orders_ouch_v5_0.server_packet_header = {}
@@ -6913,7 +6913,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.server_packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nsmequities_orders_ouch_v5_0.server_soup_bin_tcp_packet = {}
@@ -6994,7 +6994,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nsmequities_orders_ouch_v5_0.server_packet = {}
@@ -7048,7 +7048,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.server_packet.dissect = function(buffer, pac
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -7068,7 +7068,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.logout_request.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -7088,7 +7088,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.client_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enable Order Entry Request Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_value = {}
@@ -7108,7 +7108,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_value.di
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enable Order Entry Request Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_appendage = {}
@@ -7168,7 +7168,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_appendage.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enable Order Entry Request Message: The Enable Order Entry Request allows firms the ability to
 -- unblock submission of new orders on a particular account.
 
@@ -7250,7 +7250,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disable Order Entry Request Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_value = {}
@@ -7270,7 +7270,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_value.d
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disable Order Entry Request Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_appendage = {}
@@ -7330,7 +7330,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_appendage.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disable Order Entry Request Message: The Disable Order Entry Request allows firms the ability to
 -- block submissions of new orders on a particular account.
 
@@ -7412,7 +7412,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_value = {}
@@ -7434,7 +7434,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_value.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_appendage = {}
@@ -7494,7 +7494,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_appendage.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Message: The Mass Cancel Request message allows firms to initiate the
 -- cancellation of one or more orders that are currently booked at the exchange if they match the
 -- criteria specified in the request. If no optional criteria are specified then all orders for the
@@ -7582,7 +7582,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_value = {}
@@ -7602,7 +7602,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_value.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_appendage = {}
@@ -7662,7 +7662,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_appendage.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Query Message: The Account Query Request message can be used when recovering state to
 -- request the next available UserRefNum that can be used for identifying new transactions.
 
@@ -7744,7 +7744,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_value = {}
@@ -7766,7 +7766,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_value.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.modify_order_appendage = {}
@@ -7826,7 +7826,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.modify_order_appendage.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: The Modify Order Message is used to request modifications that will not
 -- affect order priority on the book. Since priority of the order does not change, allowed
 -- modifications are restricted. Increasing share amount is not allowed and requests to do so will
@@ -7919,7 +7919,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.modify_order_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_value = {}
@@ -7939,7 +7939,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_value.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_appendage = {}
@@ -7999,7 +7999,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_appendage.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: The Cancel Order Message is used to request that an order be canceled or
 -- reduced. In the Cancel Order Message, you must specify the new "intended order size" for the
 -- order. The "intended order size" is the maximum number of shares that can be executed in total
@@ -8089,7 +8089,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_value = {}
@@ -8126,7 +8126,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_value.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.replace_order_appendage = {}
@@ -8186,7 +8186,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replace_order_appendage.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: The Replace Order Message allows you to cancel and replace an existing
 -- order in a single message. This is more efficient than canceling an existing order and
 -- immediately succeeding it with a new order. Replacing an order always gives it a new timestamp
@@ -8289,7 +8289,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replace_order_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Optional Value: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_value = {}
@@ -8328,7 +8328,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_value.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Appendage
 
 nasdaq_nsmequities_orders_ouch_v5_0.enter_order_appendage = {}
@@ -8388,7 +8388,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enter_order_appendage.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message
 
 nasdaq_nsmequities_orders_ouch_v5_0.enter_order_message = {}
@@ -8496,7 +8496,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enter_order_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -8524,7 +8524,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -8580,7 +8580,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_data_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -8635,7 +8635,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.login_request_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nsmequities_orders_ouch_v5_0.client_payload = {}
@@ -8659,7 +8659,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.client_payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nsmequities_orders_ouch_v5_0.client_packet_header = {}
@@ -8705,7 +8705,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.client_packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nsmequities_orders_ouch_v5_0.client_soup_bin_tcp_packet = {}
@@ -8786,7 +8786,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nsmequities_orders_ouch_v5_0.client_packet = {}

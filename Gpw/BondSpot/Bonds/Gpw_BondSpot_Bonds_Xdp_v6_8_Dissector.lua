@@ -196,7 +196,7 @@ end
 -- Gpw BondSpot Bonds Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest: Accrued interest for the day defined by field date
 
 gpw_bondspot_bonds_xdp_v6_8.accrued_interest = {}
@@ -224,7 +224,7 @@ gpw_bondspot_bonds_xdp_v6_8.accrued_interest.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Scale Code: Applicable to all accrued interests
 
 gpw_bondspot_bonds_xdp_v6_8.accrued_interest_scale_code = {}
@@ -252,7 +252,7 @@ gpw_bondspot_bonds_xdp_v6_8.accrued_interest_scale_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithm Indicator: Field includes information about the methodology of calculating YTM
 
 gpw_bondspot_bonds_xdp_v6_8.algorithm_indicator = {}
@@ -285,7 +285,7 @@ gpw_bondspot_bonds_xdp_v6_8.algorithm_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Code of the currency in which the interest is determined
 
 gpw_bondspot_bonds_xdp_v6_8.currency = {}
@@ -310,7 +310,7 @@ gpw_bondspot_bonds_xdp_v6_8.currency.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date: Stock Exchange date (YYYYMMDD)
 
 gpw_bondspot_bonds_xdp_v6_8.date = {}
@@ -341,7 +341,7 @@ gpw_bondspot_bonds_xdp_v6_8.date.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
 -- is ZliB compressed
 
@@ -378,7 +378,7 @@ gpw_bondspot_bonds_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest: Interest for the settlement day defined by field "SettlementDate". Provided with 0 if
 -- settlement date is not significant
 
@@ -407,7 +407,7 @@ gpw_bondspot_bonds_xdp_v6_8.interest.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Scale Code: Applicable to the interest for the settlement day
 
 gpw_bondspot_bonds_xdp_v6_8.interest_scale_code = {}
@@ -435,7 +435,7 @@ gpw_bondspot_bonds_xdp_v6_8.interest_scale_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Maturity date (YYYYMMDD)
 
 gpw_bondspot_bonds_xdp_v6_8.maturity_date = {}
@@ -466,7 +466,7 @@ gpw_bondspot_bonds_xdp_v6_8.maturity_date.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Indicator
 
 gpw_bondspot_bonds_xdp_v6_8.maturity_indicator = {}
@@ -499,7 +499,7 @@ gpw_bondspot_bonds_xdp_v6_8.maturity_indicator.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Indicator: Indicates the value of the fields 'Price' and 'YTM'
 
 gpw_bondspot_bonds_xdp_v6_8.message_indicator = {}
@@ -534,7 +534,7 @@ gpw_bondspot_bonds_xdp_v6_8.message_indicator.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Level
 
 gpw_bondspot_bonds_xdp_v6_8.message_level = {}
@@ -571,7 +571,7 @@ gpw_bondspot_bonds_xdp_v6_8.message_level.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Length of the message body, excluding the 2 byte MsgSize field
 
 gpw_bondspot_bonds_xdp_v6_8.message_size = {}
@@ -599,7 +599,7 @@ gpw_bondspot_bonds_xdp_v6_8.message_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 gpw_bondspot_bonds_xdp_v6_8.message_type = {}
@@ -633,7 +633,7 @@ gpw_bondspot_bonds_xdp_v6_8.message_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Days: Number of days for which accrued interest is provided
 
 gpw_bondspot_bonds_xdp_v6_8.number_days = {}
@@ -661,7 +661,7 @@ gpw_bondspot_bonds_xdp_v6_8.number_days.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msg Entries: The number of messages that are contained within the packet
 
 gpw_bondspot_bonds_xdp_v6_8.number_msg_entries = {}
@@ -689,7 +689,7 @@ gpw_bondspot_bonds_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet including the 16 byte packet header
 
 gpw_bondspot_bonds_xdp_v6_8.packet_length = {}
@@ -717,7 +717,7 @@ gpw_bondspot_bonds_xdp_v6_8.packet_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
 -- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
 -- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
@@ -748,7 +748,7 @@ gpw_bondspot_bonds_xdp_v6_8.packet_sequence_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
 -- value, 501 for Market Data messages, for every feed the document specifies
 
@@ -781,7 +781,7 @@ gpw_bondspot_bonds_xdp_v6_8.packet_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Indicates the value of the price depending on the indicator in field MessageIndicator
 
 gpw_bondspot_bonds_xdp_v6_8.price = {}
@@ -809,7 +809,7 @@ gpw_bondspot_bonds_xdp_v6_8.price.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Applicable to the price
 
 gpw_bondspot_bonds_xdp_v6_8.price_scale_code = {}
@@ -837,7 +837,7 @@ gpw_bondspot_bonds_xdp_v6_8.price_scale_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: For future use
 
 gpw_bondspot_bonds_xdp_v6_8.reserved_2 = {}
@@ -865,7 +865,7 @@ gpw_bondspot_bonds_xdp_v6_8.reserved_2.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: For future use
 
 gpw_bondspot_bonds_xdp_v6_8.reserved_3 = {}
@@ -893,7 +893,7 @@ gpw_bondspot_bonds_xdp_v6_8.reserved_3.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
 -- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
 -- trait represents, so the field carries no epoch and a reader resolves the absolute time against
@@ -924,7 +924,7 @@ gpw_bondspot_bonds_xdp_v6_8.send_time.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
 -- values are described in the XDP CDE Configuration document, a companion this specification does
 -- not reproduce, so no value set is declared here
@@ -954,7 +954,7 @@ gpw_bondspot_bonds_xdp_v6_8.service_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: Settlement date (YYYYMMDD)
 
 gpw_bondspot_bonds_xdp_v6_8.settlement_date = {}
@@ -983,7 +983,7 @@ gpw_bondspot_bonds_xdp_v6_8.settlement_date.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Seq Num: This field specifies the sequence number assigned by the source system to this
 -- message
 
@@ -1012,7 +1012,7 @@ gpw_bondspot_bonds_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: This field specifies the message generation time
 
 gpw_bondspot_bonds_xdp_v6_8.source_time = {}
@@ -1064,7 +1064,7 @@ gpw_bondspot_bonds_xdp_v6_8.source_time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Micro Secs: Number of micro seconds to be combined with SourceTime
 
 gpw_bondspot_bonds_xdp_v6_8.source_time_micro_secs = {}
@@ -1092,7 +1092,7 @@ gpw_bondspot_bonds_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: UTP-MD proprietary identification of the instrument
 
 gpw_bondspot_bonds_xdp_v6_8.symbol_index = {}
@@ -1120,7 +1120,7 @@ gpw_bondspot_bonds_xdp_v6_8.symbol_index.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: The ID of the originating Exchange/System of the message
 
 gpw_bondspot_bonds_xdp_v6_8.system_id = {}
@@ -1154,7 +1154,7 @@ gpw_bondspot_bonds_xdp_v6_8.system_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id Number: If the field "Message indicator" = 'T', it is the unique trade number for the
 -- given instrument during the given trading session
 
@@ -1183,7 +1183,7 @@ gpw_bondspot_bonds_xdp_v6_8.trade_id_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ytm: Indicates the values of the Yield To Maturity depending on the indicator in field
 -- MessageIndicator
 
@@ -1212,7 +1212,7 @@ gpw_bondspot_bonds_xdp_v6_8.ytm.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ytm Scale Code: Applicable to the YTM
 
 gpw_bondspot_bonds_xdp_v6_8.ytm_scale_code = {}
@@ -1245,7 +1245,7 @@ end
 -- Dissect Gpw BondSpot Bonds Xdp 6.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield To Maturity Message: This message informs about the values of particular types of yield to
 -- maturity (YTM)
 
@@ -1348,7 +1348,7 @@ gpw_bondspot_bonds_xdp_v6_8.yield_to_maturity_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest For Settlement Day Message: This message informs about the interest for settlement day
 -- for bonds and mortgage-backed bonds
 
@@ -1435,7 +1435,7 @@ gpw_bondspot_bonds_xdp_v6_8.interest_for_settlement_day_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Group: Group repeated 31 times, the combination Date / Accrued Interest
 
 gpw_bondspot_bonds_xdp_v6_8.accrued_interest_group = {}
@@ -1487,7 +1487,7 @@ gpw_bondspot_bonds_xdp_v6_8.accrued_interest_group.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Message: This message informs about the accrued interest for bonds and mortgage-
 -- backed bonds
 
@@ -1568,7 +1568,7 @@ gpw_bondspot_bonds_xdp_v6_8.accrued_interest_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 gpw_bondspot_bonds_xdp_v6_8.payload = {}
@@ -1590,7 +1590,7 @@ gpw_bondspot_bonds_xdp_v6_8.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 gpw_bondspot_bonds_xdp_v6_8.message_header = {}
@@ -1636,7 +1636,7 @@ gpw_bondspot_bonds_xdp_v6_8.message_header.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 gpw_bondspot_bonds_xdp_v6_8.message = {}
@@ -1702,7 +1702,7 @@ gpw_bondspot_bonds_xdp_v6_8.message.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
 
 gpw_bondspot_bonds_xdp_v6_8.message_buffer = {}
@@ -1783,7 +1783,7 @@ gpw_bondspot_bonds_xdp_v6_8.message_buffer.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: All messages are preceded by a common packet header format, which section 1.1
 -- states for every Market Information message
 
@@ -1850,7 +1850,7 @@ gpw_bondspot_bonds_xdp_v6_8.packet_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gpw Xdp Udp Packet
 
 gpw_bondspot_bonds_xdp_v6_8.packet = {}

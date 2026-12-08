@@ -346,7 +346,7 @@ end
 -- Nasdaq MrxOptions SpreadDepthOfMarket Itch 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -387,7 +387,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.accepted_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.accepted_session = {}
@@ -412,7 +412,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.accepted_session.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Duration: User defined for Auction Duration. In milliseconds between 3,000 and 300,000
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.auction_duration = {}
@@ -445,7 +445,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.auction_duration.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Event
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.auction_event = {}
@@ -479,7 +479,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.auction_event.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Uniquely identifies the Auction for the trading day.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.auction_id = {}
@@ -507,7 +507,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.auction_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of Auction
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.auction_type = {}
@@ -543,7 +543,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.auction_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Reason
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.change_reason = {}
@@ -575,7 +575,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.change_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.client_packet_type = {}
@@ -611,7 +611,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.client_packet_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta: Attributable Order may provide CMTA to disseminate with order; Spaces when not set
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.cmta = {}
@@ -646,7 +646,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.cmta.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Number: Trade Group Id. Ties together all trades of a given atomic transaction in the
 -- matching engine.
 
@@ -675,7 +675,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.cross_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.cross_type = {}
@@ -714,7 +714,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.cross_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.current_trading_state = {}
@@ -751,7 +751,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.current_trading_state.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.debug_text = {}
@@ -772,7 +772,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.debug_text.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Order Capacity: Indicates the order capacity
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.depth_order_capacity = {}
@@ -810,7 +810,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.depth_order_capacity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Side: Indicates the side of the order
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.depth_side = {}
@@ -845,7 +845,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.depth_side.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Number: Sequence number once the replay is complete.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.end_of_replay_sequence_number = {}
@@ -870,7 +870,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.end_of_replay_sequence_number.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.event_code = {}
@@ -909,7 +909,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.event_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Flag
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.exec_flag = {}
@@ -942,7 +942,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.exec_flag.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Volume: The total quantity executed
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.executed_volume = {}
@@ -970,7 +970,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.executed_volume.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.expiration_day = {}
@@ -998,7 +998,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.expiration_day.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.expiration_month = {}
@@ -1026,7 +1026,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.expiration_month.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.expiration_year = {}
@@ -1054,7 +1054,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.expiration_year.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 -- Zero (0) for Stock Leg.
 
@@ -1089,7 +1089,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.explicit_strike_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Giveup: Attributable Order may provide Give-up to disseminate with order; Spaces when not set
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.giveup = {}
@@ -1124,7 +1124,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.giveup.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.leg_ratio = {}
@@ -1152,7 +1152,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.leg_ratio.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Execution Id. Identifies the component of an execution. Unique for a given day.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.match_number = {}
@@ -1180,7 +1180,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.match_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message_count = {}
@@ -1208,7 +1208,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message_count.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message_length = {}
@@ -1236,7 +1236,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message_type = {}
@@ -1280,7 +1280,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Reference Number: The new reference number associated with the new order
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.new_order_reference_number = {}
@@ -1308,7 +1308,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.new_order_reference_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Flex Dac Legs: Number of Flex DAC legs in the strategy Legs
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.number_of_flex_dac_legs = {}
@@ -1336,7 +1336,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.number_of_flex_dac_legs.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the strategy
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.number_of_legs = {}
@@ -1364,7 +1364,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.number_of_legs.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID for this leg, valid for the trading day.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.option_id = {}
@@ -1392,7 +1392,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.option_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.option_type = {}
@@ -1430,7 +1430,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.option_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Indicates the order capacity
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.order_capacity = {}
@@ -1468,7 +1468,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.order_capacity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.order_reference_number = {}
@@ -1496,7 +1496,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.order_reference_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.order_type = {}
@@ -1529,7 +1529,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.order_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number: The original reference number associated with the order being
 -- replaced.
 
@@ -1558,7 +1558,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.original_order_reference_number.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Id: Attributable Order may provide Firm ID to disseminate with order; Spaces when not set
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.owner_id = {}
@@ -1593,7 +1593,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.owner_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.packet_length = {}
@@ -1621,7 +1621,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.packet_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.password = {}
@@ -1646,7 +1646,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.password.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The display price of the new order being added to the book.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.price_long = {}
@@ -1680,7 +1680,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.price_long.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The display price of the new order being added to the book.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.price_short = {}
@@ -1714,7 +1714,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.price_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reject_reason_code = {}
@@ -1747,7 +1747,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reject_reason_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1788,7 +1788,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.requested_sequence_number.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1814,7 +1814,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.requested_session.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Not applicable for complex, will be conveyed as space " "
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_1 = {}
@@ -1842,7 +1842,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_16 = {}
@@ -1870,7 +1870,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_16.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_3 = {}
@@ -1898,7 +1898,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_3.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Not applicable for complex, will be set to zero "0"
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_4 = {}
@@ -1926,7 +1926,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_8 = {}
@@ -1954,7 +1954,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.reserved_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Price: Price of the aggregated auction responses in fixed point format with 6 whole
 -- number places followed by 4 decimal digits.
 
@@ -1989,7 +1989,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.response_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Size: Size of the aggregated auction responses at the best price (zero if not shown).
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.response_size = {}
@@ -2017,7 +2017,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.response_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.scope = {}
@@ -2050,7 +2050,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.scope.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.security_symbol = {}
@@ -2075,7 +2075,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.security_symbol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.sequence_number = {}
@@ -2103,7 +2103,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.sequenced_message_type = {}
@@ -2148,7 +2148,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.sequenced_message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_packet_type = {}
@@ -2185,7 +2185,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_packet_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.session = {}
@@ -2226,7 +2226,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.session.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the order
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.side = {}
@@ -2259,7 +2259,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.size = {}
@@ -2287,7 +2287,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Option ID assigned daily. Valid for trading day
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.strategy_id = {}
@@ -2315,7 +2315,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.strategy_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id Order Reference: Integer ID of the Strategy, as defined in the Complex Strategy
 -- Message
 
@@ -2344,7 +2344,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.strategy_id_order_reference.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.strategy_type = {}
@@ -2386,7 +2386,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.strategy_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.timestamp = {}
@@ -2445,7 +2445,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.timestamp.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Internal system tracking number
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.tracking_number = {}
@@ -2473,7 +2473,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.tracking_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: The Trade Condition is the same as defined in the OPRA specification.
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.trade_condition = {}
@@ -2501,7 +2501,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.trade_condition.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Trade Type Identifier
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.trade_type = {}
@@ -2533,7 +2533,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.trade_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Symbol for the strategy. All legs in this strategy belong to this
 -- Underlying
 
@@ -2559,7 +2559,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.underlying_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2581,7 +2581,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.unsequenced_message.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.unsequenced_message_type = {}
@@ -2609,7 +2609,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.unsequenced_message_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.username = {}
@@ -2634,7 +2634,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.username.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Long: The total quantity of the new order being added to the book
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.volume_long = {}
@@ -2662,7 +2662,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.volume_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Short: The total quantity of the new order being added to the book
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.volume_short = {}
@@ -2695,7 +2695,7 @@ end
 -- Dissect Nasdaq MrxOptions SpreadDepthOfMarket Itch 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Dac Leg Information
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.flex_dac_leg_information = {}
@@ -2747,7 +2747,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.flex_dac_leg_information.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Auction Message: This message is used to announce strategy auctions. The start
 -- of auction is announced, followed by possible updates on the auction, and announcing the end of
 -- the auction.
@@ -2909,7 +2909,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.complex_strategy_auction_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Trade Message: This Options Trade Message is designed to provide execution
 -- details for normal match events involving non-display able order types.
 
@@ -3016,7 +3016,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.complex_strategy_trade_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Message: This message is sent whenever an order is being updated for price and
 -- (or) contracts. The reference number associated with the order is unchanged.
 
@@ -3087,7 +3087,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.single_side_update_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Delete Message: The message is sent when an order is being cancelled. All remaining
 -- contracts are no longer accessible so the side should be removed from the book.
 
@@ -3142,7 +3142,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.single_side_delete_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Long Form Message: This message is sent whenever an order on the book is
 -- replaced. The replacement has a new sequence number and replaces the prior sequence number. Long
 -- form.
@@ -3226,7 +3226,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.single_side_replace_long_form_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Short Form Message: This message is sent whenever an order on the book is
 -- replaced. The replacement has a new sequence number and replaces the prior sequence number.
 
@@ -3309,7 +3309,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.single_side_replace_short_form_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Executed With Price Message: This message is sent whenever an incoming Side order is
 -- executed against the book in whole or in part at a price different from the initial display
 -- price.
@@ -3397,7 +3397,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.single_side_executed_with_price_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Executed Message: This message is sent whenever a Side order is executed in whole or
 -- in part.
 
@@ -3472,7 +3472,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.single_side_executed_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Form Message: A Complex Add Order Message indicates that a new order has been
 -- accepted and was added to the displayable book. Long form.
 
@@ -3555,7 +3555,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.add_order_long_form_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Form Message: A Complex Add Order Message indicates that a new order has been
 -- accepted and was added to the displayable book.
 
@@ -3638,7 +3638,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.add_order_short_form_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trading Action Message: The options system uses this administrative message to indicate
 -- the current trading status of an index or equity option within the options market.
 
@@ -3693,7 +3693,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.strategy_trading_action_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Information
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.leg_information = {}
@@ -3773,7 +3773,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.leg_information.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Directory Message: A Complex Strategy Directory Message containing the strategy
 -- definition will be sent whenever a complex order is added in the system.
 
@@ -3864,7 +3864,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.complex_strategy_directory_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -3915,7 +3915,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.system_event_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Payload: Branch
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.udp_payload = {}
@@ -3947,7 +3947,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.udp_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message_header = {}
@@ -3993,7 +3993,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message = {}
@@ -4063,7 +4063,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.end_of_session = {}
@@ -4082,7 +4082,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.end_of_session.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.heartbeat = {}
@@ -4101,7 +4101,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.heartbeat.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.messages = {}
@@ -4133,7 +4133,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.messages.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.packet_header = {}
@@ -4186,7 +4186,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.packet = {}
@@ -4212,7 +4212,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.packet.dissect = function(buffer
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -4232,7 +4232,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.end_of_session_packet.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4252,7 +4252,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_heartbeat_packet.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Message: The End of replay Sequence message reflects the sequence number
 -- at the time replay of existing messages is complete.
 
@@ -4295,7 +4295,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.end_of_replay_sequence_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -4329,7 +4329,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.sequenced_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -4423,7 +4423,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.sequenced_data_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -4466,7 +4466,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.login_rejected_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -4520,7 +4520,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.login_accepted_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -4576,7 +4576,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.debug_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_payload = {}
@@ -4601,7 +4601,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_payload.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_packet_header = {}
@@ -4647,7 +4647,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_packet_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_soup_bin_tcp_packet = {}
@@ -4728,7 +4728,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_packet = {}
@@ -4782,7 +4782,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.server_packet.dissect = function
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -4802,7 +4802,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.logout_request_packet.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4822,7 +4822,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.client_heartbeat_packet.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -4884,7 +4884,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.unsequenced_data_packet.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -4939,7 +4939,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.login_request_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.client_payload = {}
@@ -4963,7 +4963,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.client_payload.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.client_packet_header = {}
@@ -5009,7 +5009,7 @@ nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.client_packet_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.client_soup_bin_tcp_packet = {}
@@ -5090,7 +5090,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_mrxoptions_spreaddepthofmarket_itch_v2_1.client_packet = {}

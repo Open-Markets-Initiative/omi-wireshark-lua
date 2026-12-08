@@ -455,7 +455,7 @@ end
 -- Bme Meff MarketAndOrder BmeGate 1.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account
 
 bme_meff_marketandorder_bmegate_v1_6.account = {}
@@ -496,7 +496,7 @@ bme_meff_marketandorder_bmegate_v1_6.account.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account 2: Account
 
 bme_meff_marketandorder_bmegate_v1_6.account_2 = {}
@@ -537,7 +537,7 @@ bme_meff_marketandorder_bmegate_v1_6.account_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjustments Rule
 
 bme_meff_marketandorder_bmegate_v1_6.adjustments_rule = {}
@@ -570,7 +570,7 @@ bme_meff_marketandorder_bmegate_v1_6.adjustments_rule.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admission Requested By Issuer: Security request for admission to trading by the issuer
 
 bme_meff_marketandorder_bmegate_v1_6.admission_requested_by_issuer = {}
@@ -608,7 +608,7 @@ bme_meff_marketandorder_bmegate_v1_6.admission_requested_by_issuer.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Indicator: Passive or aggressive indicator
 
 bme_meff_marketandorder_bmegate_v1_6.aggressor_indicator = {}
@@ -651,7 +651,7 @@ bme_meff_marketandorder_bmegate_v1_6.aggressor_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Indicator 2: Passive or aggressive indicator
 
 bme_meff_marketandorder_bmegate_v1_6.aggressor_indicator_2 = {}
@@ -694,7 +694,7 @@ bme_meff_marketandorder_bmegate_v1_6.aggressor_indicator_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo Flag: Algorithmic flag indicator
 
 bme_meff_marketandorder_bmegate_v1_6.algo_flag = {}
@@ -732,7 +732,7 @@ bme_meff_marketandorder_bmegate_v1_6.algo_flag.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Trade Indicator: Algorithmic flag indicator
 
 bme_meff_marketandorder_bmegate_v1_6.algorithmic_trade_indicator = {}
@@ -770,7 +770,7 @@ bme_meff_marketandorder_bmegate_v1_6.algorithmic_trade_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Trade Indicator 2: Algorithmic flag indicator
 
 bme_meff_marketandorder_bmegate_v1_6.algorithmic_trade_indicator_2 = {}
@@ -808,7 +808,7 @@ bme_meff_marketandorder_bmegate_v1_6.algorithmic_trade_indicator_2.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Text
 
 bme_meff_marketandorder_bmegate_v1_6.alloc_text = {}
@@ -849,7 +849,7 @@ bme_meff_marketandorder_bmegate_v1_6.alloc_text.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Text 2
 
 bme_meff_marketandorder_bmegate_v1_6.alloc_text_2 = {}
@@ -890,7 +890,7 @@ bme_meff_marketandorder_bmegate_v1_6.alloc_text_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amended Trade Date: Date of the amended/cancelled trade
 
 bme_meff_marketandorder_bmegate_v1_6.amended_trade_date = {}
@@ -918,7 +918,7 @@ bme_meff_marketandorder_bmegate_v1_6.amended_trade_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amended Trade Type: Trade type of the amended/cancelled trade
 
 bme_meff_marketandorder_bmegate_v1_6.amended_trade_type = {}
@@ -961,7 +961,7 @@ bme_meff_marketandorder_bmegate_v1_6.amended_trade_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Orders 1: Sell number of orders
 
 bme_meff_marketandorder_bmegate_v1_6.ask_orders_1 = {}
@@ -989,7 +989,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_orders_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Orders 2: Sell number of orders level 2
 
 bme_meff_marketandorder_bmegate_v1_6.ask_orders_2 = {}
@@ -1017,7 +1017,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_orders_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Orders 3: Sell number of orders level 3
 
 bme_meff_marketandorder_bmegate_v1_6.ask_orders_3 = {}
@@ -1045,7 +1045,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_orders_3.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Orders 4: Sell number of orders level 4
 
 bme_meff_marketandorder_bmegate_v1_6.ask_orders_4 = {}
@@ -1073,7 +1073,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_orders_4.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Orders 5: Sell number of orders level 5
 
 bme_meff_marketandorder_bmegate_v1_6.ask_orders_5 = {}
@@ -1101,7 +1101,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_orders_5.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Px 1: Sell price
 
 bme_meff_marketandorder_bmegate_v1_6.ask_px_1 = {}
@@ -1145,7 +1145,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_px_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Px 2: Sell price level 2
 
 bme_meff_marketandorder_bmegate_v1_6.ask_px_2 = {}
@@ -1189,7 +1189,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_px_2.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Px 3: Sell price level 3
 
 bme_meff_marketandorder_bmegate_v1_6.ask_px_3 = {}
@@ -1233,7 +1233,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_px_3.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Px 4: Sell price level 4
 
 bme_meff_marketandorder_bmegate_v1_6.ask_px_4 = {}
@@ -1277,7 +1277,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_px_4.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Px 5: Sell price level 5
 
 bme_meff_marketandorder_bmegate_v1_6.ask_px_5 = {}
@@ -1321,7 +1321,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_px_5.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size 1: Sell volume
 
 bme_meff_marketandorder_bmegate_v1_6.ask_size_1 = {}
@@ -1349,7 +1349,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_size_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size 2: Sell volume level 2
 
 bme_meff_marketandorder_bmegate_v1_6.ask_size_2 = {}
@@ -1377,7 +1377,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_size_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size 3: Sell volume level 3
 
 bme_meff_marketandorder_bmegate_v1_6.ask_size_3 = {}
@@ -1405,7 +1405,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_size_3.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size 4: Sell volume level 4
 
 bme_meff_marketandorder_bmegate_v1_6.ask_size_4 = {}
@@ -1433,7 +1433,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_size_4.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size 5: Sell volume level 5
 
 bme_meff_marketandorder_bmegate_v1_6.ask_size_5 = {}
@@ -1461,7 +1461,7 @@ bme_meff_marketandorder_bmegate_v1_6.ask_size_5.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Currency
 
 bme_meff_marketandorder_bmegate_v1_6.base_currency = {}
@@ -1502,7 +1502,7 @@ bme_meff_marketandorder_bmegate_v1_6.base_currency.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Product
 
 bme_meff_marketandorder_bmegate_v1_6.base_product = {}
@@ -1543,7 +1543,7 @@ bme_meff_marketandorder_bmegate_v1_6.base_product.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benc Rfpt Flag: Benchmark or Reference Price Indicator MMT
 
 bme_meff_marketandorder_bmegate_v1_6.benc_rfpt_flag = {}
@@ -1578,7 +1578,7 @@ bme_meff_marketandorder_bmegate_v1_6.benc_rfpt_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Orders 1: Buy number of orders
 
 bme_meff_marketandorder_bmegate_v1_6.bid_orders_1 = {}
@@ -1606,7 +1606,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_orders_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Orders 2: Buy number of orders level 2
 
 bme_meff_marketandorder_bmegate_v1_6.bid_orders_2 = {}
@@ -1634,7 +1634,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_orders_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Orders 3: Buy number of orders level 3
 
 bme_meff_marketandorder_bmegate_v1_6.bid_orders_3 = {}
@@ -1662,7 +1662,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_orders_3.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Orders 4: Buy number of orders level 4
 
 bme_meff_marketandorder_bmegate_v1_6.bid_orders_4 = {}
@@ -1690,7 +1690,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_orders_4.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Orders 5: Buy number of orders level 5
 
 bme_meff_marketandorder_bmegate_v1_6.bid_orders_5 = {}
@@ -1718,7 +1718,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_orders_5.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px 1: Buy price
 
 bme_meff_marketandorder_bmegate_v1_6.bid_px_1 = {}
@@ -1762,7 +1762,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_px_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px 2: Buy price level 2
 
 bme_meff_marketandorder_bmegate_v1_6.bid_px_2 = {}
@@ -1806,7 +1806,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_px_2.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px 3: Buy price level 3
 
 bme_meff_marketandorder_bmegate_v1_6.bid_px_3 = {}
@@ -1850,7 +1850,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_px_3.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px 4: Buy price level 4
 
 bme_meff_marketandorder_bmegate_v1_6.bid_px_4 = {}
@@ -1894,7 +1894,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_px_4.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px 5: Buy price level 5
 
 bme_meff_marketandorder_bmegate_v1_6.bid_px_5 = {}
@@ -1938,7 +1938,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_px_5.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size 1: Buy volume
 
 bme_meff_marketandorder_bmegate_v1_6.bid_size_1 = {}
@@ -1966,7 +1966,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_size_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size 2: Buy volume level 2
 
 bme_meff_marketandorder_bmegate_v1_6.bid_size_2 = {}
@@ -1994,7 +1994,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_size_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size 3: Buy volume level 3
 
 bme_meff_marketandorder_bmegate_v1_6.bid_size_3 = {}
@@ -2022,7 +2022,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_size_3.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size 4: Buy volume level 4
 
 bme_meff_marketandorder_bmegate_v1_6.bid_size_4 = {}
@@ -2050,7 +2050,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_size_4.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size 5: Buy volume level 5
 
 bme_meff_marketandorder_bmegate_v1_6.bid_size_5 = {}
@@ -2078,7 +2078,7 @@ bme_meff_marketandorder_bmegate_v1_6.bid_size_5.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker
 
 bme_meff_marketandorder_bmegate_v1_6.broker = {}
@@ -2119,7 +2119,7 @@ bme_meff_marketandorder_bmegate_v1_6.broker.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Text
 
 bme_meff_marketandorder_bmegate_v1_6.broker_text = {}
@@ -2160,7 +2160,7 @@ bme_meff_marketandorder_bmegate_v1_6.broker_text.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Trader
 
 bme_meff_marketandorder_bmegate_v1_6.broker_trader = {}
@@ -2201,7 +2201,7 @@ bme_meff_marketandorder_bmegate_v1_6.broker_trader.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reason: Reason for rejection
 
 bme_meff_marketandorder_bmegate_v1_6.business_reject_reason = {}
@@ -2238,7 +2238,7 @@ bme_meff_marketandorder_bmegate_v1_6.business_reject_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Rf Qs Number: Number of buying RFQs
 
 bme_meff_marketandorder_bmegate_v1_6.buy_rf_qs_number = {}
@@ -2266,7 +2266,7 @@ bme_meff_marketandorder_bmegate_v1_6.buy_rf_qs_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Pre Amendment: CancelPreAmendment flag indicator
 
 bme_meff_marketandorder_bmegate_v1_6.cancel_pre_amendment = {}
@@ -2304,7 +2304,7 @@ bme_meff_marketandorder_bmegate_v1_6.cancel_pre_amendment.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccp Code
 
 bme_meff_marketandorder_bmegate_v1_6.ccp_code = {}
@@ -2344,7 +2344,7 @@ bme_meff_marketandorder_bmegate_v1_6.ccp_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccp Code 2: CCP Code
 
 bme_meff_marketandorder_bmegate_v1_6.ccp_code_2 = {}
@@ -2384,7 +2384,7 @@ bme_meff_marketandorder_bmegate_v1_6.ccp_code_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccv: Securities Account code in CSD
 
 bme_meff_marketandorder_bmegate_v1_6.ccv = {}
@@ -2425,7 +2425,7 @@ bme_meff_marketandorder_bmegate_v1_6.ccv.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccv 2: Securities Account code in CSD
 
 bme_meff_marketandorder_bmegate_v1_6.ccv_2 = {}
@@ -2466,7 +2466,7 @@ bme_meff_marketandorder_bmegate_v1_6.ccv_2.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code
 
 bme_meff_marketandorder_bmegate_v1_6.cfi_code = {}
@@ -2547,7 +2547,7 @@ bme_meff_marketandorder_bmegate_v1_6.cfi_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data Id: Client Data ID (to be used as a shortcode in orders and quotes). Valid values:
 -- 1-65535 (in response messages, 0 means no ClientDataID used)
 
@@ -2581,7 +2581,7 @@ bme_meff_marketandorder_bmegate_v1_6.client_data_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data Id 2: Client Data ID (to be used as a shortcode in orders and quotes). Valid values:
 -- 1-65535 (in response messages, 0 means no ClientDataID used)
 
@@ -2615,7 +2615,7 @@ bme_meff_marketandorder_bmegate_v1_6.client_data_id_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data Reference: Free to use by clients
 
 bme_meff_marketandorder_bmegate_v1_6.client_data_reference = {}
@@ -2656,7 +2656,7 @@ bme_meff_marketandorder_bmegate_v1_6.client_data_reference.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: Mifid II ClientID
 
 bme_meff_marketandorder_bmegate_v1_6.client_id = {}
@@ -2684,7 +2684,7 @@ bme_meff_marketandorder_bmegate_v1_6.client_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id 2: Mifid II ClientID
 
 bme_meff_marketandorder_bmegate_v1_6.client_id_2 = {}
@@ -2712,7 +2712,7 @@ bme_meff_marketandorder_bmegate_v1_6.client_id_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Derivative Indicator
 
 bme_meff_marketandorder_bmegate_v1_6.commodity_derivative_indicator = {}
@@ -2746,7 +2746,7 @@ bme_meff_marketandorder_bmegate_v1_6.commodity_derivative_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: Conversion factor between price units and monetary units
 
 bme_meff_marketandorder_bmegate_v1_6.contract_multiplier = {}
@@ -2780,7 +2780,7 @@ bme_meff_marketandorder_bmegate_v1_6.contract_multiplier.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Cross Trade Unique Identifier
 
 bme_meff_marketandorder_bmegate_v1_6.cross_id = {}
@@ -2808,7 +2808,7 @@ bme_meff_marketandorder_bmegate_v1_6.cross_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id 2: Cross Trade Unique Identifier
 
 bme_meff_marketandorder_bmegate_v1_6.cross_id_2 = {}
@@ -2836,7 +2836,7 @@ bme_meff_marketandorder_bmegate_v1_6.cross_id_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency code
 
 bme_meff_marketandorder_bmegate_v1_6.currency = {}
@@ -2877,7 +2877,7 @@ bme_meff_marketandorder_bmegate_v1_6.currency.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Reason: Rejection motive
 
 bme_meff_marketandorder_bmegate_v1_6.cxl_rej_reason = {}
@@ -2945,7 +2945,7 @@ bme_meff_marketandorder_bmegate_v1_6.cxl_rej_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Response To: Type of message responded to
 
 bme_meff_marketandorder_bmegate_v1_6.cxl_rej_response_to = {}
@@ -2978,7 +2978,7 @@ bme_meff_marketandorder_bmegate_v1_6.cxl_rej_response_to.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Code: Data field code
 
 bme_meff_marketandorder_bmegate_v1_6.data_code = {}
@@ -3032,7 +3032,7 @@ bme_meff_marketandorder_bmegate_v1_6.data_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Count: Number of data values
 
 bme_meff_marketandorder_bmegate_v1_6.data_count = {}
@@ -3060,7 +3060,7 @@ bme_meff_marketandorder_bmegate_v1_6.data_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Value: Data field value. Its type follows DataCode: P (price, 6 implicit decimals) for D, d,
 -- G, H, h, M, Q, Z, z, j, k and n; V (volume, 6 implicit decimals) for J, V, v and W; A (amount, 4
 -- implicit decimals) for E and e; R (rate, 4 implicit decimals) for l, m and R; U (unsigned
@@ -3091,7 +3091,7 @@ bme_meff_marketandorder_bmegate_v1_6.data_value.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dea Flag: Direct Electronic Access indicator
 
 bme_meff_marketandorder_bmegate_v1_6.dea_flag = {}
@@ -3129,7 +3129,7 @@ bme_meff_marketandorder_bmegate_v1_6.dea_flag.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dea Flag 2: Direct Electronic Access indicator
 
 bme_meff_marketandorder_bmegate_v1_6.dea_flag_2 = {}
@@ -3167,7 +3167,7 @@ bme_meff_marketandorder_bmegate_v1_6.dea_flag_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decisor Id: MIFID II DecisorID
 
 bme_meff_marketandorder_bmegate_v1_6.decisor_id = {}
@@ -3195,7 +3195,7 @@ bme_meff_marketandorder_bmegate_v1_6.decisor_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decisor Id 2: MIFID II DecisorID
 
 bme_meff_marketandorder_bmegate_v1_6.decisor_id_2 = {}
@@ -3223,7 +3223,7 @@ bme_meff_marketandorder_bmegate_v1_6.decisor_id_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Waiver
 
 bme_meff_marketandorder_bmegate_v1_6.deferral_waiver = {}
@@ -3264,7 +3264,7 @@ bme_meff_marketandorder_bmegate_v1_6.deferral_waiver.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Protection Time: Number of seconds for Delta Protection control. Valid values: 0-60
 -- (between 1 and 60 seconds; zero when the trader is not interested in delta protection)
 
@@ -3298,7 +3298,7 @@ bme_meff_marketandorder_bmegate_v1_6.delta_protection_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Protection Volume: Total maximum volume during DeltaProtectionTime
 
 bme_meff_marketandorder_bmegate_v1_6.delta_protection_volume = {}
@@ -3326,7 +3326,7 @@ bme_meff_marketandorder_bmegate_v1_6.delta_protection_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designation: Trade situation
 
 bme_meff_marketandorder_bmegate_v1_6.designation = {}
@@ -3366,7 +3366,7 @@ bme_meff_marketandorder_bmegate_v1_6.designation.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Visible pending volume
 
 bme_meff_marketandorder_bmegate_v1_6.display_qty = {}
@@ -3394,7 +3394,7 @@ bme_meff_marketandorder_bmegate_v1_6.display_qty.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty 2: Visible pending volume
 
 bme_meff_marketandorder_bmegate_v1_6.display_qty_2 = {}
@@ -3422,7 +3422,7 @@ bme_meff_marketandorder_bmegate_v1_6.display_qty_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Maturity Month Year: Maturity Interval End Date
 
 bme_meff_marketandorder_bmegate_v1_6.end_maturity_month_year = {}
@@ -3463,7 +3463,7 @@ bme_meff_marketandorder_bmegate_v1_6.end_maturity_month_year.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Date: System order entry date (when System Order Number was assigned)
 
 bme_meff_marketandorder_bmegate_v1_6.entry_date = {}
@@ -3491,7 +3491,7 @@ bme_meff_marketandorder_bmegate_v1_6.entry_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Date 2: System order entry date (when System Order Number was assigned)
 
 bme_meff_marketandorder_bmegate_v1_6.entry_date_2 = {}
@@ -3519,7 +3519,7 @@ bme_meff_marketandorder_bmegate_v1_6.entry_date_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Environment Code
 
 bme_meff_marketandorder_bmegate_v1_6.environment_code = {}
@@ -3560,7 +3560,7 @@ bme_meff_marketandorder_bmegate_v1_6.environment_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id: System Trade Number of the amended/cancelled trade
 
 bme_meff_marketandorder_bmegate_v1_6.exec_ref_id = {}
@@ -3588,7 +3588,7 @@ bme_meff_marketandorder_bmegate_v1_6.exec_ref_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Confirmation type
 
 bme_meff_marketandorder_bmegate_v1_6.exec_type = {}
@@ -3634,7 +3634,7 @@ bme_meff_marketandorder_bmegate_v1_6.exec_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type 2: Confirmation type
 
 bme_meff_marketandorder_bmegate_v1_6.exec_type_2 = {}
@@ -3672,7 +3672,7 @@ bme_meff_marketandorder_bmegate_v1_6.exec_type_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executor Id: Mifid II ExecutorID
 
 bme_meff_marketandorder_bmegate_v1_6.executor_id = {}
@@ -3700,7 +3700,7 @@ bme_meff_marketandorder_bmegate_v1_6.executor_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executor Id 2: Mifid II ExecutorID
 
 bme_meff_marketandorder_bmegate_v1_6.executor_id_2 = {}
@@ -3728,7 +3728,7 @@ bme_meff_marketandorder_bmegate_v1_6.executor_id_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style: Exercise Style (Options)
 
 bme_meff_marketandorder_bmegate_v1_6.exercise_style = {}
@@ -3762,7 +3762,7 @@ bme_meff_marketandorder_bmegate_v1_6.exercise_style.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Sequence Number: Requested sequence number
 
 bme_meff_marketandorder_bmegate_v1_6.expected_sequence_number = {}
@@ -3790,7 +3790,7 @@ bme_meff_marketandorder_bmegate_v1_6.expected_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Member
 
 bme_meff_marketandorder_bmegate_v1_6.external_member = {}
@@ -3831,7 +3831,7 @@ bme_meff_marketandorder_bmegate_v1_6.external_member.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Member 2
 
 bme_meff_marketandorder_bmegate_v1_6.external_member_2 = {}
@@ -3872,7 +3872,7 @@ bme_meff_marketandorder_bmegate_v1_6.external_member_2.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Family Code: Family of instruments code
 
 bme_meff_marketandorder_bmegate_v1_6.family_code = {}
@@ -3959,7 +3959,7 @@ bme_meff_marketandorder_bmegate_v1_6.family_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Mnemonic
 
 bme_meff_marketandorder_bmegate_v1_6.firm_mnemonic = {}
@@ -4000,7 +4000,7 @@ bme_meff_marketandorder_bmegate_v1_6.firm_mnemonic.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Mnemonic 2
 
 bme_meff_marketandorder_bmegate_v1_6.firm_mnemonic_2 = {}
@@ -4041,7 +4041,7 @@ bme_meff_marketandorder_bmegate_v1_6.firm_mnemonic_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fisn
 
 bme_meff_marketandorder_bmegate_v1_6.fisn = {}
@@ -4082,7 +4082,7 @@ bme_meff_marketandorder_bmegate_v1_6.fisn.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flexible Indicator: Flexible Expiry Indicator
 
 bme_meff_marketandorder_bmegate_v1_6.flexible_indicator = {}
@@ -4115,7 +4115,7 @@ bme_meff_marketandorder_bmegate_v1_6.flexible_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Further Sub Product
 
 bme_meff_marketandorder_bmegate_v1_6.further_sub_product = {}
@@ -4156,7 +4156,7 @@ bme_meff_marketandorder_bmegate_v1_6.further_sub_product.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give In Member: Give-in member
 
 bme_meff_marketandorder_bmegate_v1_6.give_in_member = {}
@@ -4197,7 +4197,7 @@ bme_meff_marketandorder_bmegate_v1_6.give_in_member.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give In Member 2: Give-in member
 
 bme_meff_marketandorder_bmegate_v1_6.give_in_member_2 = {}
@@ -4238,7 +4238,7 @@ bme_meff_marketandorder_bmegate_v1_6.give_in_member_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Trade Amt: Premium / Trade amount
 
 bme_meff_marketandorder_bmegate_v1_6.gross_trade_amt = {}
@@ -4272,7 +4272,7 @@ bme_meff_marketandorder_bmegate_v1_6.gross_trade_amt.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int: Interval at which messages are sent to verify the connection (Heartbeat message)
 -- expressed in seconds
 
@@ -4301,7 +4301,7 @@ bme_meff_marketandorder_bmegate_v1_6.heart_bt_int.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Price
 
 bme_meff_marketandorder_bmegate_v1_6.high_limit_price = {}
@@ -4335,7 +4335,7 @@ bme_meff_marketandorder_bmegate_v1_6.high_limit_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Price: Requested indicative price
 
 bme_meff_marketandorder_bmegate_v1_6.ioi_price = {}
@@ -4369,7 +4369,7 @@ bme_meff_marketandorder_bmegate_v1_6.ioi_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Qlty Ind: Request type
 
 bme_meff_marketandorder_bmegate_v1_6.ioi_qlty_ind = {}
@@ -4402,7 +4402,7 @@ bme_meff_marketandorder_bmegate_v1_6.ioi_qlty_ind.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Qty: Requested indicative volume
 
 bme_meff_marketandorder_bmegate_v1_6.ioi_qty = {}
@@ -4430,7 +4430,7 @@ bme_meff_marketandorder_bmegate_v1_6.ioi_qty.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Trans Type: Message type
 
 bme_meff_marketandorder_bmegate_v1_6.ioi_trans_type = {}
@@ -4464,7 +4464,7 @@ bme_meff_marketandorder_bmegate_v1_6.ioi_trans_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioiid: RFQ identifier
 
 bme_meff_marketandorder_bmegate_v1_6.ioiid = {}
@@ -4492,7 +4492,7 @@ bme_meff_marketandorder_bmegate_v1_6.ioiid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date: Date security issued
 
 bme_meff_marketandorder_bmegate_v1_6.issue_date = {}
@@ -4520,7 +4520,7 @@ bme_meff_marketandorder_bmegate_v1_6.issue_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer Lei
 
 bme_meff_marketandorder_bmegate_v1_6.issuer_lei = {}
@@ -4561,7 +4561,7 @@ bme_meff_marketandorder_bmegate_v1_6.issuer_lei.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Capacity
 
 bme_meff_marketandorder_bmegate_v1_6.last_capacity = {}
@@ -4595,7 +4595,7 @@ bme_meff_marketandorder_bmegate_v1_6.last_capacity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Capacity 2
 
 bme_meff_marketandorder_bmegate_v1_6.last_capacity_2 = {}
@@ -4629,7 +4629,7 @@ bme_meff_marketandorder_bmegate_v1_6.last_capacity_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Change Flag: Indicates if this trade changes the instrument Last price
 
 bme_meff_marketandorder_bmegate_v1_6.last_change_flag = {}
@@ -4667,7 +4667,7 @@ bme_meff_marketandorder_bmegate_v1_6.last_change_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Trade price
 
 bme_meff_marketandorder_bmegate_v1_6.last_px = {}
@@ -4701,7 +4701,7 @@ bme_meff_marketandorder_bmegate_v1_6.last_px.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Current trade volume
 
 bme_meff_marketandorder_bmegate_v1_6.last_qty = {}
@@ -4729,7 +4729,7 @@ bme_meff_marketandorder_bmegate_v1_6.last_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Day
 
 bme_meff_marketandorder_bmegate_v1_6.last_trading_day = {}
@@ -4757,7 +4757,7 @@ bme_meff_marketandorder_bmegate_v1_6.last_trading_day.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price 1: Price in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_price_1 = {}
@@ -4791,7 +4791,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_price_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price 2: Price in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_price_2 = {}
@@ -4825,7 +4825,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_price_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price 3: Price in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_price_3 = {}
@@ -4859,7 +4859,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_price_3.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price 4: Price in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_price_4 = {}
@@ -4893,7 +4893,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_price_4.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price 5: Price in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_price_5 = {}
@@ -4927,7 +4927,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_price_5.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty 1: Ratio in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_1 = {}
@@ -4955,7 +4955,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty 2: Ratio in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_2 = {}
@@ -4983,7 +4983,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty 3: Ratio in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_3 = {}
@@ -5011,7 +5011,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_3.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty 4: Ratio in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_4 = {}
@@ -5039,7 +5039,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_4.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty 5: Ratio in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_5 = {}
@@ -5067,7 +5067,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_ratio_qty_5.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side 1: Side in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_side_1 = {}
@@ -5100,7 +5100,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_side_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side 2: Side in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_side_2 = {}
@@ -5133,7 +5133,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_side_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side 3: Side in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_side_3 = {}
@@ -5166,7 +5166,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_side_3.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side 4: Side in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_side_4 = {}
@@ -5199,7 +5199,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_side_4.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side 5: Side in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_side_5 = {}
@@ -5232,7 +5232,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_side_5.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol 1: Symbol in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_symbol_1 = {}
@@ -5273,7 +5273,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_symbol_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol 2: Symbol in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_symbol_2 = {}
@@ -5314,7 +5314,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_symbol_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol 3: Symbol in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_symbol_3 = {}
@@ -5355,7 +5355,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_symbol_3.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol 4: Symbol in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_symbol_4 = {}
@@ -5396,7 +5396,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_symbol_4.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol 5: Symbol in strategy or time spread
 
 bme_meff_marketandorder_bmegate_v1_6.leg_symbol_5 = {}
@@ -5437,7 +5437,7 @@ bme_meff_marketandorder_bmegate_v1_6.leg_symbol_5.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Li Spost: LIS posttransparency threshold
 
 bme_meff_marketandorder_bmegate_v1_6.li_spost = {}
@@ -5471,7 +5471,7 @@ bme_meff_marketandorder_bmegate_v1_6.li_spost.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Li Spre: LIS pretransparency threshold
 
 bme_meff_marketandorder_bmegate_v1_6.li_spre = {}
@@ -5505,7 +5505,7 @@ bme_meff_marketandorder_bmegate_v1_6.li_spre.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquid Instrument
 
 bme_meff_marketandorder_bmegate_v1_6.liquid_instrument = {}
@@ -5543,7 +5543,7 @@ bme_meff_marketandorder_bmegate_v1_6.liquid_instrument.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provision Activity: Liquidity Provision Activity Flag
 
 bme_meff_marketandorder_bmegate_v1_6.liquidity_provision_activity = {}
@@ -5581,7 +5581,7 @@ bme_meff_marketandorder_bmegate_v1_6.liquidity_provision_activity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provision Activity 2: Liquidity Provision Activity Flag
 
 bme_meff_marketandorder_bmegate_v1_6.liquidity_provision_activity_2 = {}
@@ -5619,7 +5619,7 @@ bme_meff_marketandorder_bmegate_v1_6.liquidity_provision_activity_2.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason
 
 bme_meff_marketandorder_bmegate_v1_6.logout_reason = {}
@@ -5658,7 +5658,7 @@ bme_meff_marketandorder_bmegate_v1_6.logout_reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Price
 
 bme_meff_marketandorder_bmegate_v1_6.low_limit_price = {}
@@ -5692,7 +5692,7 @@ bme_meff_marketandorder_bmegate_v1_6.low_limit_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Operating MIC Code
 
 bme_meff_marketandorder_bmegate_v1_6.market_id = {}
@@ -5732,7 +5732,7 @@ bme_meff_marketandorder_bmegate_v1_6.market_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Mechanism
 
 bme_meff_marketandorder_bmegate_v1_6.market_mechanism = {}
@@ -5766,7 +5766,7 @@ bme_meff_marketandorder_bmegate_v1_6.market_mechanism.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Segment MIC Code
 
 bme_meff_marketandorder_bmegate_v1_6.market_segment_id = {}
@@ -5808,7 +5808,7 @@ bme_meff_marketandorder_bmegate_v1_6.market_segment_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: Rejection motive
 
 bme_meff_marketandorder_bmegate_v1_6.mass_cancel_reject_reason = {}
@@ -5842,7 +5842,7 @@ bme_meff_marketandorder_bmegate_v1_6.mass_cancel_reject_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Expiration date
 
 bme_meff_marketandorder_bmegate_v1_6.maturity_date = {}
@@ -5870,7 +5870,7 @@ bme_meff_marketandorder_bmegate_v1_6.maturity_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year: Maturity
 
 bme_meff_marketandorder_bmegate_v1_6.maturity_month_year = {}
@@ -5911,7 +5911,7 @@ bme_meff_marketandorder_bmegate_v1_6.maturity_month_year.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year Increment: Number of MaturityMonthYear Increment Units
 
 bme_meff_marketandorder_bmegate_v1_6.maturity_month_year_increment = {}
@@ -5939,7 +5939,7 @@ bme_meff_marketandorder_bmegate_v1_6.maturity_month_year_increment.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year Increment Units
 
 bme_meff_marketandorder_bmegate_v1_6.maturity_month_year_increment_units = {}
@@ -5974,7 +5974,7 @@ bme_meff_marketandorder_bmegate_v1_6.maturity_month_year_increment_units.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Order Size: Nominal limit cap above which orders are not permitted
 
 bme_meff_marketandorder_bmegate_v1_6.maximum_order_size = {}
@@ -6008,7 +6008,7 @@ bme_meff_marketandorder_bmegate_v1_6.maximum_order_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member
 
 bme_meff_marketandorder_bmegate_v1_6.member = {}
@@ -6049,7 +6049,7 @@ bme_meff_marketandorder_bmegate_v1_6.member.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member 2: Member
 
 bme_meff_marketandorder_bmegate_v1_6.member_2 = {}
@@ -6090,7 +6090,7 @@ bme_meff_marketandorder_bmegate_v1_6.member_2.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Length of message, including this field
 
 bme_meff_marketandorder_bmegate_v1_6.message_size = {}
@@ -6118,7 +6118,7 @@ bme_meff_marketandorder_bmegate_v1_6.message_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Message type. Section 3.3 assigns the message code of the equivalent Fix protocol
 -- message where there is one, so Logon is 0x41, and gives the rest a hexadecimal value below 0x20
 -- or at or above 0x80
@@ -6302,7 +6302,7 @@ bme_meff_marketandorder_bmegate_v1_6.message_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Buy Price: Mid price of buying RFQs
 
 bme_meff_marketandorder_bmegate_v1_6.mid_buy_price = {}
@@ -6336,7 +6336,7 @@ bme_meff_marketandorder_bmegate_v1_6.mid_buy_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Buy Volume: Mid volume of buying RFQs
 
 bme_meff_marketandorder_bmegate_v1_6.mid_buy_volume = {}
@@ -6364,7 +6364,7 @@ bme_meff_marketandorder_bmegate_v1_6.mid_buy_volume.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Sell Price: Mid price of selling RFQs
 
 bme_meff_marketandorder_bmegate_v1_6.mid_sell_price = {}
@@ -6398,7 +6398,7 @@ bme_meff_marketandorder_bmegate_v1_6.mid_sell_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Sell Volume: Mid volume of selling RFQs
 
 bme_meff_marketandorder_bmegate_v1_6.mid_sell_volume = {}
@@ -6426,7 +6426,7 @@ bme_meff_marketandorder_bmegate_v1_6.mid_sell_volume.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment: Minimum Price Increment
 
 bme_meff_marketandorder_bmegate_v1_6.min_price_increment = {}
@@ -6460,7 +6460,7 @@ bme_meff_marketandorder_bmegate_v1_6.min_price_increment.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Trade Vol: Minimum Tradeable Volume
 
 bme_meff_marketandorder_bmegate_v1_6.min_trade_vol = {}
@@ -6488,7 +6488,7 @@ bme_meff_marketandorder_bmegate_v1_6.min_trade_vol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modality Mask B 4: Modality mask ∑ 2^(ModalityCode - 100) ModalityCode valid values are the
 -- TradingSessionID values listed in Table 25 - TradingSessionID in “BMEGate Codification Tables”
 
@@ -6517,7 +6517,7 @@ bme_meff_marketandorder_bmegate_v1_6.modality_mask_b_4.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Rejected Reference: Provides the seven first bytes of the message being rejected
 
 bme_meff_marketandorder_bmegate_v1_6.msg_rejected_reference = {}
@@ -6545,7 +6545,7 @@ bme_meff_marketandorder_bmegate_v1_6.msg_rejected_reference.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Network Status Value: Connection status
 
 bme_meff_marketandorder_bmegate_v1_6.network_status_value = {}
@@ -6580,7 +6580,7 @@ bme_meff_marketandorder_bmegate_v1_6.network_status_value.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Text
 
 bme_meff_marketandorder_bmegate_v1_6.news_text = {}
@@ -6621,7 +6621,7 @@ bme_meff_marketandorder_bmegate_v1_6.news_text.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Availability Reason: Reason security halted
 
 bme_meff_marketandorder_bmegate_v1_6.non_availability_reason = {}
@@ -6657,7 +6657,7 @@ bme_meff_marketandorder_bmegate_v1_6.non_availability_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals
 
 bme_meff_marketandorder_bmegate_v1_6.number_of_decimals = {}
@@ -6685,7 +6685,7 @@ bme_meff_marketandorder_bmegate_v1_6.number_of_decimals.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opt Attribute: Security version number, provided to support versioning of securities as a result
 -- of corporate actions or events
 
@@ -6714,7 +6714,7 @@ bme_meff_marketandorder_bmegate_v1_6.opt_attribute.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Rej Reason: When OrdStatus = 4/8 it contains the reason for Cancellation/Reject. When
 -- OrdStatus # 4/8 it may contain additional information on the status of the order
 
@@ -6794,7 +6794,7 @@ bme_meff_marketandorder_bmegate_v1_6.ord_rej_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Rej Reason 2: When OrdStatus = 4/8 it contains the reason for Cancellation/Reject. When
 -- OrdStatus # 4/8 it may contain additional information on the status of the order
 
@@ -6874,7 +6874,7 @@ bme_meff_marketandorder_bmegate_v1_6.ord_rej_reason_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status: Order Status
 
 bme_meff_marketandorder_bmegate_v1_6.ord_status = {}
@@ -6914,7 +6914,7 @@ bme_meff_marketandorder_bmegate_v1_6.ord_status.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status 2: Order Status
 
 bme_meff_marketandorder_bmegate_v1_6.ord_status_2 = {}
@@ -6953,7 +6953,7 @@ bme_meff_marketandorder_bmegate_v1_6.ord_status_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Application Order ID (unique at security level)
 
 bme_meff_marketandorder_bmegate_v1_6.order_id = {}
@@ -6981,7 +6981,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id 2: Application Order ID (unique at security level)
 
 bme_meff_marketandorder_bmegate_v1_6.order_id_2 = {}
@@ -7009,7 +7009,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_id_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number Of Decimals: Number of Decimals in Order Entry
 
 bme_meff_marketandorder_bmegate_v1_6.order_number_of_decimals = {}
@@ -7037,7 +7037,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_number_of_decimals.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Or Quote Cancel: Cancellation of orders and/or quotes indicator
 
 bme_meff_marketandorder_bmegate_v1_6.order_or_quote_cancel = {}
@@ -7071,7 +7071,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_or_quote_cancel.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Total order volume
 
 bme_meff_marketandorder_bmegate_v1_6.order_qty = {}
@@ -7099,7 +7099,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_qty.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty 2: Total order volume
 
 bme_meff_marketandorder_bmegate_v1_6.order_qty_2 = {}
@@ -7127,7 +7127,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_qty_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Security Code: Order instrument (or Book) code
 
 bme_meff_marketandorder_bmegate_v1_6.order_security_code = {}
@@ -7155,7 +7155,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_security_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Security Code 2: Order instrument (or Book) code
 
 bme_meff_marketandorder_bmegate_v1_6.order_security_code_2 = {}
@@ -7183,7 +7183,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_security_code_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: User password
 
 bme_meff_marketandorder_bmegate_v1_6.password = {}
@@ -7224,7 +7224,7 @@ bme_meff_marketandorder_bmegate_v1_6.password.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Persistence: Persistence type
 
 bme_meff_marketandorder_bmegate_v1_6.persistence = {}
@@ -7257,7 +7257,7 @@ bme_meff_marketandorder_bmegate_v1_6.persistence.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Persistence 2: Persistence type
 
 bme_meff_marketandorder_bmegate_v1_6.persistence_2 = {}
@@ -7290,7 +7290,7 @@ bme_meff_marketandorder_bmegate_v1_6.persistence_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Deferral Publication Type: Post-deferral publication type
 
 bme_meff_marketandorder_bmegate_v1_6.post_deferral_publication_type = {}
@@ -7325,7 +7325,7 @@ bme_meff_marketandorder_bmegate_v1_6.post_deferral_publication_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Transparency Waiver: Pre-trade transparency waiver
 
 bme_meff_marketandorder_bmegate_v1_6.pre_trade_transparency_waiver = {}
@@ -7357,7 +7357,7 @@ bme_meff_marketandorder_bmegate_v1_6.pre_trade_transparency_waiver.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price
 
 bme_meff_marketandorder_bmegate_v1_6.price = {}
@@ -7391,7 +7391,7 @@ bme_meff_marketandorder_bmegate_v1_6.price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Limit price
 
 bme_meff_marketandorder_bmegate_v1_6.price_2 = {}
@@ -7425,7 +7425,7 @@ bme_meff_marketandorder_bmegate_v1_6.price_2.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority
 
 bme_meff_marketandorder_bmegate_v1_6.priority = {}
@@ -7453,7 +7453,7 @@ bme_meff_marketandorder_bmegate_v1_6.priority.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority 2: Priority
 
 bme_meff_marketandorder_bmegate_v1_6.priority_2 = {}
@@ -7481,7 +7481,7 @@ bme_meff_marketandorder_bmegate_v1_6.priority_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Type: Derivative type
 
 bme_meff_marketandorder_bmegate_v1_6.product_type = {}
@@ -7530,7 +7530,7 @@ bme_meff_marketandorder_bmegate_v1_6.product_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: Identification of the binary protocol version
 
 bme_meff_marketandorder_bmegate_v1_6.protocol_version = {}
@@ -7579,7 +7579,7 @@ bme_meff_marketandorder_bmegate_v1_6.protocol_version.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publish Date And Time: Publication Date and Time in nanoseconds since 1-jan-1970 UTC
 
 bme_meff_marketandorder_bmegate_v1_6.publish_date_and_time = {}
@@ -7607,7 +7607,7 @@ bme_meff_marketandorder_bmegate_v1_6.publish_date_and_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Indicates whether the contract is a put or a call
 
 bme_meff_marketandorder_bmegate_v1_6.put_or_call = {}
@@ -7641,7 +7641,7 @@ bme_meff_marketandorder_bmegate_v1_6.put_or_call.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quoted Currency
 
 bme_meff_marketandorder_bmegate_v1_6.quoted_currency = {}
@@ -7682,7 +7682,7 @@ bme_meff_marketandorder_bmegate_v1_6.quoted_currency.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type: Type of message responded to
 
 bme_meff_marketandorder_bmegate_v1_6.ref_msg_type = {}
@@ -7710,7 +7710,7 @@ bme_meff_marketandorder_bmegate_v1_6.ref_msg_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: Request ID (for application feedback)
 
 bme_meff_marketandorder_bmegate_v1_6.request_id = {}
@@ -7738,7 +7738,7 @@ bme_meff_marketandorder_bmegate_v1_6.request_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id 2: Request ID (for application feedback)
 
 bme_meff_marketandorder_bmegate_v1_6.request_id_2 = {}
@@ -7766,7 +7766,7 @@ bme_meff_marketandorder_bmegate_v1_6.request_id_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Cl Ask Flag 1: The price is retail or has part of retail
 
 bme_meff_marketandorder_bmegate_v1_6.retail_cl_ask_flag_1 = {}
@@ -7804,7 +7804,7 @@ bme_meff_marketandorder_bmegate_v1_6.retail_cl_ask_flag_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Cl Bid Flag 1: The price is retail or has part of retail
 
 bme_meff_marketandorder_bmegate_v1_6.retail_cl_bid_flag_1 = {}
@@ -7842,7 +7842,7 @@ bme_meff_marketandorder_bmegate_v1_6.retail_cl_bid_flag_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Cl Flag: Retail Client Indicator
 
 bme_meff_marketandorder_bmegate_v1_6.retail_cl_flag = {}
@@ -7880,7 +7880,7 @@ bme_meff_marketandorder_bmegate_v1_6.retail_cl_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Cl Flag 2: Retail Client Indicator
 
 bme_meff_marketandorder_bmegate_v1_6.retail_cl_flag_2 = {}
@@ -7918,7 +7918,7 @@ bme_meff_marketandorder_bmegate_v1_6.retail_cl_flag_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfqid: RFQ identifier
 
 bme_meff_marketandorder_bmegate_v1_6.rfqid = {}
@@ -7946,7 +7946,7 @@ bme_meff_marketandorder_bmegate_v1_6.rfqid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Reduction: “Risk reducing” indicator for Commodity derivatives
 
 bme_meff_marketandorder_bmegate_v1_6.risk_reduction = {}
@@ -7984,7 +7984,7 @@ bme_meff_marketandorder_bmegate_v1_6.risk_reduction.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Reduction 2: “Risk reducing” indicator for Commodity derivatives
 
 bme_meff_marketandorder_bmegate_v1_6.risk_reduction_2 = {}
@@ -8022,7 +8022,7 @@ bme_meff_marketandorder_bmegate_v1_6.risk_reduction_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Lot Size
 
 bme_meff_marketandorder_bmegate_v1_6.round_lot = {}
@@ -8050,7 +8050,7 @@ bme_meff_marketandorder_bmegate_v1_6.round_lot.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Description: Underlying security description
 
 bme_meff_marketandorder_bmegate_v1_6.sec_description = {}
@@ -8091,7 +8091,7 @@ bme_meff_marketandorder_bmegate_v1_6.sec_description.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Exec Id: History number
 
 bme_meff_marketandorder_bmegate_v1_6.secondary_exec_id = {}
@@ -8119,7 +8119,7 @@ bme_meff_marketandorder_bmegate_v1_6.secondary_exec_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Exec Id 2: History number
 
 bme_meff_marketandorder_bmegate_v1_6.secondary_exec_id_2 = {}
@@ -8147,7 +8147,7 @@ bme_meff_marketandorder_bmegate_v1_6.secondary_exec_id_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: System Order Number
 
 bme_meff_marketandorder_bmegate_v1_6.secondary_order_id = {}
@@ -8175,7 +8175,7 @@ bme_meff_marketandorder_bmegate_v1_6.secondary_order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id 2: System Order Number
 
 bme_meff_marketandorder_bmegate_v1_6.secondary_order_id_2 = {}
@@ -8203,7 +8203,7 @@ bme_meff_marketandorder_bmegate_v1_6.secondary_order_id_2.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Code: Instrument (or Book) code
 
 bme_meff_marketandorder_bmegate_v1_6.security_code = {}
@@ -8236,7 +8236,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Description
 
 bme_meff_marketandorder_bmegate_v1_6.security_description = {}
@@ -8277,7 +8277,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_description.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group: Underlying code
 
 bme_meff_marketandorder_bmegate_v1_6.security_group = {}
@@ -8632,7 +8632,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_group.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type: Strategy type
 
 bme_meff_marketandorder_bmegate_v1_6.security_sub_type = {}
@@ -8704,7 +8704,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_sub_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 bme_meff_marketandorder_bmegate_v1_6.security_trading_status = {}
@@ -8743,7 +8743,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_trading_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 bme_meff_marketandorder_bmegate_v1_6.security_type = {}
@@ -8789,7 +8789,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention: Indicates whether the security admits self- match prevention
 
 bme_meff_marketandorder_bmegate_v1_6.self_match_prevention = {}
@@ -8827,7 +8827,7 @@ bme_meff_marketandorder_bmegate_v1_6.self_match_prevention.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Id
 
 bme_meff_marketandorder_bmegate_v1_6.self_match_prevention_id = {}
@@ -8855,7 +8855,7 @@ bme_meff_marketandorder_bmegate_v1_6.self_match_prevention_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Id 2
 
 bme_meff_marketandorder_bmegate_v1_6.self_match_prevention_id_2 = {}
@@ -8883,7 +8883,7 @@ bme_meff_marketandorder_bmegate_v1_6.self_match_prevention_id_2.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Type
 
 bme_meff_marketandorder_bmegate_v1_6.self_match_prevention_type = {}
@@ -8927,7 +8927,7 @@ bme_meff_marketandorder_bmegate_v1_6.self_match_prevention_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Type 2
 
 bme_meff_marketandorder_bmegate_v1_6.self_match_prevention_type_2 = {}
@@ -8971,7 +8971,7 @@ bme_meff_marketandorder_bmegate_v1_6.self_match_prevention_type_2.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Rf Qs Number: Number of selling RFQs
 
 bme_meff_marketandorder_bmegate_v1_6.sell_rf_qs_number = {}
@@ -8999,7 +8999,7 @@ bme_meff_marketandorder_bmegate_v1_6.sell_rf_qs_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Message sequence number
 
 bme_meff_marketandorder_bmegate_v1_6.sequence_number = {}
@@ -9027,7 +9027,7 @@ bme_meff_marketandorder_bmegate_v1_6.sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number To: Actual sequence number corresponding to the Snapshot
 
 bme_meff_marketandorder_bmegate_v1_6.sequence_number_to = {}
@@ -9055,7 +9055,7 @@ bme_meff_marketandorder_bmegate_v1_6.sequence_number_to.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Date
 
 bme_meff_marketandorder_bmegate_v1_6.session_date = {}
@@ -9083,7 +9083,7 @@ bme_meff_marketandorder_bmegate_v1_6.session_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Reject Reason: Code indicating the rejection motive
 
 bme_meff_marketandorder_bmegate_v1_6.session_reject_reason = {}
@@ -9119,7 +9119,7 @@ bme_meff_marketandorder_bmegate_v1_6.session_reject_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Method: Settlement Method
 
 bme_meff_marketandorder_bmegate_v1_6.settl_method = {}
@@ -9152,7 +9152,7 @@ bme_meff_marketandorder_bmegate_v1_6.settl_method.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 bme_meff_marketandorder_bmegate_v1_6.side = {}
@@ -9198,7 +9198,7 @@ bme_meff_marketandorder_bmegate_v1_6.side.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Software Name: Descriptive string of the software name used
 
 bme_meff_marketandorder_bmegate_v1_6.software_name = {}
@@ -9239,7 +9239,7 @@ bme_meff_marketandorder_bmegate_v1_6.software_name.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sst Ipost: SSTI posttransparency threshold
 
 bme_meff_marketandorder_bmegate_v1_6.sst_ipost = {}
@@ -9273,7 +9273,7 @@ bme_meff_marketandorder_bmegate_v1_6.sst_ipost.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sst Ipre: SSTI pretransparency threshold
 
 bme_meff_marketandorder_bmegate_v1_6.sst_ipre = {}
@@ -9307,7 +9307,7 @@ bme_meff_marketandorder_bmegate_v1_6.sst_ipre.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Maturity Month Year: Maturity Interval Initial Date
 
 bme_meff_marketandorder_bmegate_v1_6.start_maturity_month_year = {}
@@ -9348,7 +9348,7 @@ bme_meff_marketandorder_bmegate_v1_6.start_maturity_month_year.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Request accepted or rejected
 
 bme_meff_marketandorder_bmegate_v1_6.status = {}
@@ -9386,7 +9386,7 @@ bme_meff_marketandorder_bmegate_v1_6.status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock When Underlying Is Dividend: Stock when Underlying is a Dividend
 
 bme_meff_marketandorder_bmegate_v1_6.stock_when_underlying_is_dividend = {}
@@ -9427,7 +9427,7 @@ bme_meff_marketandorder_bmegate_v1_6.stock_when_underlying_is_dividend.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trd Match Id: System Trade Number of the time-spread or strategy
 
 bme_meff_marketandorder_bmegate_v1_6.strategy_trd_match_id = {}
@@ -9455,7 +9455,7 @@ bme_meff_marketandorder_bmegate_v1_6.strategy_trd_match_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Exercise price. Only present for warrants
 
 bme_meff_marketandorder_bmegate_v1_6.strike_price = {}
@@ -9489,7 +9489,7 @@ bme_meff_marketandorder_bmegate_v1_6.strike_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Value: Trading Unit. Number of shares for each security
 
 bme_meff_marketandorder_bmegate_v1_6.strike_value = {}
@@ -9523,7 +9523,7 @@ bme_meff_marketandorder_bmegate_v1_6.strike_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Member: Submember code
 
 bme_meff_marketandorder_bmegate_v1_6.sub_member = {}
@@ -9551,7 +9551,7 @@ bme_meff_marketandorder_bmegate_v1_6.sub_member.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Member 2: Submember code
 
 bme_meff_marketandorder_bmegate_v1_6.sub_member_2 = {}
@@ -9579,7 +9579,7 @@ bme_meff_marketandorder_bmegate_v1_6.sub_member_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Product
 
 bme_meff_marketandorder_bmegate_v1_6.sub_product = {}
@@ -9620,7 +9620,7 @@ bme_meff_marketandorder_bmegate_v1_6.sub_product.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscriptions: Bit mask: 0: Snapshot mode (only relevant in the Market and Order channel) 1:
 -- Public orders (only relevant in the Market & Order channel) 2: Public trades (only relevant in
 -- the Market & Order channel) 3: RFQ information (only relevant in the Market & Order channel) and
@@ -9654,7 +9654,7 @@ bme_meff_marketandorder_bmegate_v1_6.subscriptions.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 bme_meff_marketandorder_bmegate_v1_6.symbol = {}
@@ -9695,7 +9695,7 @@ bme_meff_marketandorder_bmegate_v1_6.symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Isin: Instrument ISIN
 
 bme_meff_marketandorder_bmegate_v1_6.symbol_isin = {}
@@ -9736,7 +9736,7 @@ bme_meff_marketandorder_bmegate_v1_6.symbol_isin.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Production Ind: T: Test P: Production
 
 bme_meff_marketandorder_bmegate_v1_6.test_production_ind = {}
@@ -9769,7 +9769,7 @@ bme_meff_marketandorder_bmegate_v1_6.test_production_ind.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text C 58: Explanation of rejection
 
 bme_meff_marketandorder_bmegate_v1_6.text_c_58 = {}
@@ -9810,7 +9810,7 @@ bme_meff_marketandorder_bmegate_v1_6.text_c_58.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text C 65: Explanation of rejection. When BusinessRejectReason = 31, the first two characters of
 -- this string will contain the specific sponsored access reject code as specified in "Sponsored
 -- Access User Manual"
@@ -9853,7 +9853,7 @@ bme_meff_marketandorder_bmegate_v1_6.text_c_65.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: GTD orders are not supported
 
 bme_meff_marketandorder_bmegate_v1_6.time_in_force = {}
@@ -9888,7 +9888,7 @@ bme_meff_marketandorder_bmegate_v1_6.time_in_force.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status: Trading session status
 
 bme_meff_marketandorder_bmegate_v1_6.trad_ses_status = {}
@@ -9925,7 +9925,7 @@ bme_meff_marketandorder_bmegate_v1_6.trad_ses_status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Trade date and time
 
 bme_meff_marketandorder_bmegate_v1_6.trade_date = {}
@@ -9953,7 +9953,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Condition: MMT 3.8
 
 bme_meff_marketandorder_bmegate_v1_6.trade_price_condition = {}
@@ -9988,7 +9988,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_price_condition.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Session Date
 
 bme_meff_marketandorder_bmegate_v1_6.trade_session_date = {}
@@ -10016,7 +10016,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_session_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 bme_meff_marketandorder_bmegate_v1_6.trade_type = {}
@@ -10059,7 +10059,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader
 
 bme_meff_marketandorder_bmegate_v1_6.trader = {}
@@ -10100,7 +10100,7 @@ bme_meff_marketandorder_bmegate_v1_6.trader.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader 2: Trader
 
 bme_meff_marketandorder_bmegate_v1_6.trader_2 = {}
@@ -10141,7 +10141,7 @@ bme_meff_marketandorder_bmegate_v1_6.trader_2.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Obligation: Trading obligation. Indicates whether the security has to be traded in a
 -- regulated exchange
 
@@ -10180,7 +10180,7 @@ bme_meff_marketandorder_bmegate_v1_6.trading_obligation.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: Trading mode
 
 bme_meff_marketandorder_bmegate_v1_6.trading_session_id = {}
@@ -10222,7 +10222,7 @@ bme_meff_marketandorder_bmegate_v1_6.trading_session_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id: Session phase
 
 bme_meff_marketandorder_bmegate_v1_6.trading_session_sub_id = {}
@@ -10263,7 +10263,7 @@ bme_meff_marketandorder_bmegate_v1_6.trading_session_sub_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Unit: Trading unit ID in the central systems
 
 bme_meff_marketandorder_bmegate_v1_6.trading_unit = {}
@@ -10291,7 +10291,7 @@ bme_meff_marketandorder_bmegate_v1_6.trading_unit.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category
 
 bme_meff_marketandorder_bmegate_v1_6.transaction_category = {}
@@ -10329,7 +10329,7 @@ bme_meff_marketandorder_bmegate_v1_6.transaction_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Date And Time: Transaction Date and Time in nanoseconds since 1-jan-1970 UTC
 
 bme_meff_marketandorder_bmegate_v1_6.transaction_date_and_time = {}
@@ -10357,7 +10357,7 @@ bme_meff_marketandorder_bmegate_v1_6.transaction_date_and_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id: System Trade Number
 
 bme_meff_marketandorder_bmegate_v1_6.trd_match_id = {}
@@ -10385,7 +10385,7 @@ bme_meff_marketandorder_bmegate_v1_6.trd_match_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset
 
 bme_meff_marketandorder_bmegate_v1_6.underlying_asset = {}
@@ -10426,7 +10426,7 @@ bme_meff_marketandorder_bmegate_v1_6.underlying_asset.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Currency: Underlying Strike Currency
 
 bme_meff_marketandorder_bmegate_v1_6.underlying_currency = {}
@@ -10467,7 +10467,7 @@ bme_meff_marketandorder_bmegate_v1_6.underlying_currency.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Isin: Underlying ISIN Code
 
 bme_meff_marketandorder_bmegate_v1_6.underlying_isin = {}
@@ -10508,7 +10508,7 @@ bme_meff_marketandorder_bmegate_v1_6.underlying_isin.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Issuer Lei
 
 bme_meff_marketandorder_bmegate_v1_6.underlying_security_issuer_lei = {}
@@ -10549,7 +10549,7 @@ bme_meff_marketandorder_bmegate_v1_6.underlying_security_issuer_lei.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol
 
 bme_meff_marketandorder_bmegate_v1_6.underlying_symbol = {}
@@ -10590,7 +10590,7 @@ bme_meff_marketandorder_bmegate_v1_6.underlying_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure: Unif of Measure
 
 bme_meff_marketandorder_bmegate_v1_6.unit_of_measure = {}
@@ -10631,7 +10631,7 @@ bme_meff_marketandorder_bmegate_v1_6.unit_of_measure.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Identifier of the user as assigned by BME
 
 bme_meff_marketandorder_bmegate_v1_6.username = {}
@@ -10672,7 +10672,7 @@ bme_meff_marketandorder_bmegate_v1_6.username.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- X Rolling Buyer Markup: xRolling buyer rate markup
 
 bme_meff_marketandorder_bmegate_v1_6.x_rolling_buyer_markup = {}
@@ -10706,7 +10706,7 @@ bme_meff_marketandorder_bmegate_v1_6.x_rolling_buyer_markup.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- X Rolling Closing Type
 
 bme_meff_marketandorder_bmegate_v1_6.x_rolling_closing_type = {}
@@ -10741,7 +10741,7 @@ bme_meff_marketandorder_bmegate_v1_6.x_rolling_closing_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- X Rolling Dividend Pay Date Diff: xRolling Dividend Payment Date difference
 
 bme_meff_marketandorder_bmegate_v1_6.x_rolling_dividend_pay_date_diff = {}
@@ -10769,7 +10769,7 @@ bme_meff_marketandorder_bmegate_v1_6.x_rolling_dividend_pay_date_diff.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- X Rolling Dividend Percentage: xRolling Dividend payment percentage
 
 bme_meff_marketandorder_bmegate_v1_6.x_rolling_dividend_percentage = {}
@@ -10803,7 +10803,7 @@ bme_meff_marketandorder_bmegate_v1_6.x_rolling_dividend_percentage.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- X Rolling Reference Buyer Rate: xRolling reference financing buyer rate
 
 bme_meff_marketandorder_bmegate_v1_6.x_rolling_reference_buyer_rate = {}
@@ -10852,7 +10852,7 @@ bme_meff_marketandorder_bmegate_v1_6.x_rolling_reference_buyer_rate.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- X Rolling Reference Seller Rate: xRolling reference financing seller rate
 
 bme_meff_marketandorder_bmegate_v1_6.x_rolling_reference_seller_rate = {}
@@ -10901,7 +10901,7 @@ bme_meff_marketandorder_bmegate_v1_6.x_rolling_reference_seller_rate.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- X Rolling Seller Markup: xRolling reference financing seller rate
 
 bme_meff_marketandorder_bmegate_v1_6.x_rolling_seller_markup = {}
@@ -10940,7 +10940,7 @@ end
 -- Dissect Bme Meff MarketAndOrder BmeGate 1.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Private Information 1 Leg Sell Market Order Message: Sent by the server to inform about
 -- a trade where the user is involved as Seller. In the order where the member is not involved, only
 -- the market information is sent, so that the application can update the books
@@ -11116,7 +11116,7 @@ bme_meff_marketandorder_bmegate_v1_6.execution_private_information_1_leg_sell_ma
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Private Information 1 Leg Buy Market Order Message: Sent by the server to inform about
 -- a trade where the user is involved as Buyer. In the order where the member is not involved, only
 -- the market information is sent, so that the application can update the books
@@ -11292,7 +11292,7 @@ bme_meff_marketandorder_bmegate_v1_6.execution_private_information_1_leg_buy_mar
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Trade Amendment Or Cancellation 2 Legs Private Information Message: Sent by the server to
 -- inform about a trade produced due to any reason other than order matching, also to inform about
 -- trades produced due to order matching in a Dark pool. The user is involved in the trade both as
@@ -11737,7 +11737,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_trade_amendment_or_cancellation_2_leg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Trade Amendment Or Cancellation 1 Leg Sell Private Information Message: Sent by the server
 -- to inform about a trade produced due to any reason other than order matching, also to inform
 -- about trades produced due to order matching in a Dark pool. The user is involved in the trade as
@@ -12042,7 +12042,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_trade_amendment_or_cancellation_1_leg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Trade Amendment Or Cancellation 1 Leg Buy Private Information Message: Sent by the server
 -- to inform about a trade produced due to any reason other than order matching, also to inform
 -- about trades produced due to order matching in a Dark pool. The user is involved in the trade as
@@ -12348,7 +12348,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_trade_amendment_or_cancellation_1_leg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Private Information 2 Legs Message: Sent by the server to inform about a trade where
 -- two orders of the user are involved both as Buyer and Seller
 
@@ -12551,7 +12551,7 @@ bme_meff_marketandorder_bmegate_v1_6.execution_private_information_2_legs_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Message Reject Message: It may be sent by the server to inform about the rejection of a
 -- supported message that is syntactically correct in an unsupported situation
 
@@ -12614,7 +12614,7 @@ bme_meff_marketandorder_bmegate_v1_6.business_message_reject_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Orderquote Cancellation Reject Message: Message reporting the rejection of a mass order
 -- cancellation request. More than one message may be sent for a single RequestID
 
@@ -12669,7 +12669,7 @@ bme_meff_marketandorder_bmegate_v1_6.mass_orderquote_cancellation_reject_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Orderquote Cancellation Completion Message: Message reporting the completion of a valid mass
 -- order cancellation request. More than one message may be sent for a single RequestID
 
@@ -12728,7 +12728,7 @@ bme_meff_marketandorder_bmegate_v1_6.mass_orderquote_cancellation_completion_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message: Sent by the server to inform about the rejection of a Simple order
 -- modification (MsgType = 0x47) or an Order cancellation request (MsgType = 0x46)
 
@@ -12795,7 +12795,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_cancel_reject_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status Message: Sent by the server to inform about the status of a Quote
 
 bme_meff_marketandorder_bmegate_v1_6.quote_status_message = {}
@@ -12933,7 +12933,7 @@ bme_meff_marketandorder_bmegate_v1_6.quote_status_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Order Status Message: Sent by the server to inform about the order status. Please note
 -- that the first fields of this message are the same as the ones for Order Market Pre- Transparency
 -- Information (Msg Type = 0x03) (see section 5.4.12)
@@ -13041,7 +13041,7 @@ bme_meff_marketandorder_bmegate_v1_6.simple_order_status_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Protection Parameters Ack Nack Message: Sent by the server to confirm a Delta Protection
 -- Parameters message
 
@@ -13108,7 +13108,7 @@ bme_meff_marketandorder_bmegate_v1_6.delta_protection_parameters_ack_nack_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order And Quote Client Data Parameters Ack Nack Message: Sent by the server to confirm an Order
 -- and Quote Client Data Parameters message
 
@@ -13223,7 +13223,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_and_quote_client_data_parameters_ack_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Orderquote Cancellation Message: Message sent by the client to request the cancellation of
 -- multiple orders and or quotes, based on the specified selection criteria
 
@@ -13290,7 +13290,7 @@ bme_meff_marketandorder_bmegate_v1_6.mass_orderquote_cancellation_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancellation Request Message: Message sent by the client to cancel a quote
 
 bme_meff_marketandorder_bmegate_v1_6.quote_cancellation_request_message = {}
@@ -13340,7 +13340,7 @@ bme_meff_marketandorder_bmegate_v1_6.quote_cancellation_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Modification Request Message: Message sent by the client to modify a quote. Field
 -- ClientDataID is required in RF to identify a quote
 
@@ -13399,7 +13399,7 @@ bme_meff_marketandorder_bmegate_v1_6.quote_modification_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quote Message: Message sent by the client application to create a new quote. A new quote by
 -- the same user on the same SecurityCode and with the same ClientDataID cancels the previous one
 
@@ -13466,7 +13466,7 @@ bme_meff_marketandorder_bmegate_v1_6.new_quote_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Request Message: Message sent by the client to cancel an order. The field
 -- OrderID must contain a reference to the order that is to be cancelled
 
@@ -13517,7 +13517,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_cancellation_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Order Modification With Client Data Message: Message sent by the client to modify an
 -- order. The field OrderID must contain the client reference of the order that is to be modified
 
@@ -13640,7 +13640,7 @@ bme_meff_marketandorder_bmegate_v1_6.simple_order_modification_with_client_data_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Order Modification Message: Message sent by the client to modify an order. The field
 -- OrderID must contain the client reference of the order that is to be modified
 
@@ -13707,7 +13707,7 @@ bme_meff_marketandorder_bmegate_v1_6.simple_order_modification_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple New Order With Client Data Message: Message sent by the client to enter a new order and,
 -- at the same time, the values for the Client Data parmeters. Note that no ClientDataID may be
 -- assigned
@@ -13835,7 +13835,7 @@ bme_meff_marketandorder_bmegate_v1_6.simple_new_order_with_client_data_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple New Order Message: Message sent by the client to enter a new order
 
 bme_meff_marketandorder_bmegate_v1_6.simple_new_order_message = {}
@@ -13905,7 +13905,7 @@ bme_meff_marketandorder_bmegate_v1_6.simple_new_order_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Protection Parameters Message: Sent by the client in Derivatives to set attributes for
 -- delta protection
 
@@ -13964,7 +13964,7 @@ bme_meff_marketandorder_bmegate_v1_6.delta_protection_parameters_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order And Quote Client Data Message: Sent by the client to set default attributes for subsequent
 -- orders and quotes. Please note that in Fixed Income it is possible to enter orders on behalf of
 -- other members (AccountMember), based on the corresponding brokerage permissions
@@ -14072,7 +14072,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_and_quote_client_data_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Message: Used by the UDP Servers to communicate Top-of-book price information during
 -- auctions. When there is an indicative match price, the fields BidPx1 and AskPx1 will have the
 -- same value
@@ -14156,7 +14156,7 @@ bme_meff_marketandorder_bmegate_v1_6.top_of_book_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Market Pre Transparency Information Message: Used by the server to communicate price
 -- information about RFQs. The contents of the RFQID field match those of the field IOIID in the
 -- corresponding Indication of Interest message
@@ -14360,7 +14360,7 @@ bme_meff_marketandorder_bmegate_v1_6.rfq_market_pre_transparency_information_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indication Of Interest Message: Used by the Server to notify an indication of interest on a
 -- specific instrument. This functionality is available in Fixed Income and Derivatives
 
@@ -14439,7 +14439,7 @@ bme_meff_marketandorder_bmegate_v1_6.indication_of_interest_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Market Post Transparency Information Full Depth Message: Used by the server to communicate
 -- trade information related to trades resulting from order matching. The message also contains the
 -- situation in which the relevant orders will remain in the books
@@ -14587,7 +14587,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_market_post_transparency_information_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Trade Amendment Or Cancellation Message: Sent by the server to inform about a trade
 -- produced due to any reason other than order matching, also to inform about trades produced due to
 -- order matching in a Dark pool. In this message, all fields with the suffix 2 refer to the sell
@@ -14736,7 +14736,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_trade_amendment_or_cancellation_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Market Post Transparency Information Top Of Book Message: Used by the server to communicate
 -- trade information related to trades resulting from order matching in channels C/D and E/F. It is
 -- also used in channels A/B when the trade is the result of order matching at the end of an auction
@@ -14837,7 +14837,7 @@ bme_meff_marketandorder_bmegate_v1_6.trade_market_post_transparency_information_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancellation Market Member Message: Used by the Server to communicate information about
 -- quote cancellation. The same message is used in Full-Depth data feeds (for quote cancellations of
 -- any user), in the Order Entry Server (for cancellations of user quotes) and in the Market & Order
@@ -14898,7 +14898,7 @@ bme_meff_marketandorder_bmegate_v1_6.quote_cancellation_market_member_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Market Member Message: Used by the Server to communicate information order
 -- cancellation. The same message is used in Full-Depth data feeds (for order cancellations of any
 -- user), in the Order Entry Server (for cancellations of user orders) and in the Market & Order
@@ -14959,7 +14959,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_cancellation_market_member_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Market Pre Transparency Information Message: Used by the Server to communicate information
 -- about active quotes. In a session, a Quote is univoquely identified by its two orders:
 -- SecurityCode and SecondaryOrderID (buy order) and SecondaryOrderID2 (sell order)
@@ -15043,7 +15043,7 @@ bme_meff_marketandorder_bmegate_v1_6.quote_market_pre_transparency_information_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Market Pre Transparency Information Message: Used by the Server to communicate information
 -- about all active visible orders. During a session, any order is uniquely identified by the
 -- SecondaryOrderID
@@ -15123,7 +15123,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_market_pre_transparency_information_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Message sent by the UDP full-depth server whenever the information
 -- about order prices must be reset. In particular, it is sent by the server when the trading mode
 -- changes from auction to open market and vice versa
@@ -15175,7 +15175,7 @@ bme_meff_marketandorder_bmegate_v1_6.order_book_clear_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Family Status Message: Message sent by the server in the Derivatives environment to inform about
 -- the status a Family of products
 
@@ -15238,7 +15238,7 @@ bme_meff_marketandorder_bmegate_v1_6.family_status_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: Message sent by the server to inform on the status of one security
 
 bme_meff_marketandorder_bmegate_v1_6.security_status_message = {}
@@ -15304,7 +15304,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_status_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Update Report Message: Message sent by the server for reporting updates, during the
 -- session, to the security definition
 
@@ -15695,7 +15695,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_list_update_report_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Message: Message sent by the server to provide the definition of one security. It
 -- shares the same layout as the Security List Update Report message, but with a different Message
 -- Type
@@ -16087,7 +16087,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_list_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Repeating Group: Repeating group of the Statistics message, one entry per data value,
 -- DataCount entries
 
@@ -16140,7 +16140,7 @@ bme_meff_marketandorder_bmegate_v1_6.statistics_repeating_group.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: Message sent by the server to inform about closing prices and other
 -- statistics
 
@@ -16212,7 +16212,7 @@ bme_meff_marketandorder_bmegate_v1_6.statistics_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Cancellation Report Message: Message sent by the server for cancelling previously
 -- defined securities
 
@@ -16275,7 +16275,7 @@ bme_meff_marketandorder_bmegate_v1_6.security_list_cancellation_report_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Message: Used by the Server to communicate a Market Surveillance or system-wide text message
 
 bme_meff_marketandorder_bmegate_v1_6.news_message = {}
@@ -16321,7 +16321,7 @@ bme_meff_marketandorder_bmegate_v1_6.news_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message: Sent by the server to inform about the session status in each
 -- Trading Mode
 
@@ -16380,7 +16380,7 @@ bme_meff_marketandorder_bmegate_v1_6.trading_session_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: It may be sent by the server to inform about the rejection of an unsupported or
 -- syntactically incorrect message. In the Reject message, the SequenceNumber of the previously
 -- received message will be repeated
@@ -16436,7 +16436,7 @@ bme_meff_marketandorder_bmegate_v1_6.reject_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: The Logout message is used by the client application to request the end of a
 -- session
 
@@ -16456,7 +16456,7 @@ bme_meff_marketandorder_bmegate_v1_6.logout_message.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: The Logon message is used to start a session by the client application
 
 bme_meff_marketandorder_bmegate_v1_6.logon_message = {}
@@ -16518,7 +16518,7 @@ bme_meff_marketandorder_bmegate_v1_6.logon_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Network Status Message: Message sent by the server with information about the connectivity
 -- between the Server and the central systems. In the Network Status message, the SequenceNumber of
 -- the previously received message will be repeated
@@ -16566,7 +16566,7 @@ bme_meff_marketandorder_bmegate_v1_6.network_status_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: The Heartbeat message is used by the Server to indicate that the communication
 -- is active. In the Heartbeat message, the SequenceNumber of the previously received message will
 -- be repeated
@@ -16610,7 +16610,7 @@ bme_meff_marketandorder_bmegate_v1_6.heartbeat_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Response Message: The Logout message is used by the Server to notify the end of a session,
 -- whether it is solicited or unsolicited. It may also be the answer to a failed logon attempt (see
 -- Logon message)
@@ -16658,7 +16658,7 @@ bme_meff_marketandorder_bmegate_v1_6.logout_response_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response Message: The Logon Response message is used by the Server to accept a new session.
 -- In this message the sequence number will always be 0
 
@@ -16729,7 +16729,7 @@ bme_meff_marketandorder_bmegate_v1_6.logon_response_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bme_meff_marketandorder_bmegate_v1_6.payload = {}
@@ -16944,7 +16944,7 @@ bme_meff_marketandorder_bmegate_v1_6.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: What every message carries, in either direction: its length and its type. Section
 -- 2.1 gives a published message a third field, the sequence number that lets a listener continue an
 -- interrupted session without gaps and without repeated messages, and the message tables state it
@@ -16994,7 +16994,7 @@ bme_meff_marketandorder_bmegate_v1_6.message_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Bme BmeGate Message
 
 bme_meff_marketandorder_bmegate_v1_6.message = {}
@@ -17054,7 +17054,7 @@ bme_meff_marketandorder_bmegate_v1_6.message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A Bme binary feed carries no packet header of its own: section 2.1 states that every feed
 -- is a series of sequenced messages, each stating its own length, so a segment holds whole messages
 -- to its end

@@ -198,7 +198,7 @@ end
 -- Memx MemxOptions MemoirTop Sbe 1.6.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Sequence Number
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number = {}
@@ -226,7 +226,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price = {}
@@ -260,7 +260,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: BidPrice
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short = {}
@@ -294,7 +294,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Message Type
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.block_length = {}
@@ -322,7 +322,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.block_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.capacity = {}
@@ -367,7 +367,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.capacity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only = {}
@@ -400,7 +400,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.closing_time = {}
@@ -428,7 +428,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.closing_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Price
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price = {}
@@ -462,7 +462,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Quantity
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity = {}
@@ -490,7 +490,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Bid Size
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size = {}
@@ -518,7 +518,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Bid Size Short: CustBidSize
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short = {}
@@ -546,7 +546,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Offer Size
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size = {}
@@ -574,7 +574,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Offer Size Short: CustOfferSize
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short = {}
@@ -602,7 +602,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Quantity
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity = {}
@@ -630,7 +630,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.header_length = {}
@@ -658,7 +658,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.header_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Status
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.instrument_trading_status = {}
@@ -703,7 +703,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.instrument_trading_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Status Reason
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.instrument_trading_status_reason = {}
@@ -748,7 +748,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.instrument_trading_status_reason.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Test Symbol
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol = {}
@@ -781,7 +781,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.maturity_date = {}
@@ -822,7 +822,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.maturity_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_count = {}
@@ -850,7 +850,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.message_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_length = {}
@@ -878,7 +878,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.message_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_type = {}
@@ -912,7 +912,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price = {}
@@ -946,7 +946,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Short: OfferPrice
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short = {}
@@ -980,7 +980,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Product Type
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type = {}
@@ -1013,7 +1013,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Price
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.original_price = {}
@@ -1047,7 +1047,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.original_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Quantity
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity = {}
@@ -1075,7 +1075,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Root
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.osi_root = {}
@@ -1116,7 +1116,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.osi_root.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.price = {}
@@ -1150,7 +1150,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.quantity = {}
@@ -1178,7 +1178,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id = {}
@@ -1210,7 +1210,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number = {}
@@ -1238,7 +1238,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Session identifier
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.session_id = {}
@@ -1266,7 +1266,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.session_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.side = {}
@@ -1311,7 +1311,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price = {}
@@ -1345,7 +1345,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Put Or Call
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call = {}
@@ -1378,7 +1378,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.symbol = {}
@@ -1419,7 +1419,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.template_id = {}
@@ -1463,7 +1463,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.template_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.timestamp = {}
@@ -1491,7 +1491,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.timestamp.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Size
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size = {}
@@ -1519,7 +1519,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Size Short: TotalBidSize
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short = {}
@@ -1547,7 +1547,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Offer Size
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size = {}
@@ -1575,7 +1575,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Offer Size Short: TotalOfferSize
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short = {}
@@ -1603,7 +1603,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id = {}
@@ -1631,7 +1631,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.trading_session = {}
@@ -1676,7 +1676,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.trading_session.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlier
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.underlier = {}
@@ -1717,7 +1717,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.underlier.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.version = {}
@@ -1754,7 +1754,7 @@ end
 -- Dissect Memx MemxOptions MemoirTop Sbe 1.6.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clear Book Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.clear_book_message = {}
@@ -1800,7 +1800,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.clear_book_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Conditions: TradeConditions bit set
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions = {}
@@ -1848,7 +1848,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.trade_message = {}
@@ -1922,7 +1922,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.trade_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Short Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.best_offer_short_message = {}
@@ -1980,7 +1980,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.best_offer_short_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Short Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.best_bid_short_message = {}
@@ -2038,7 +2038,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.best_bid_short_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.best_offer_message = {}
@@ -2096,7 +2096,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.best_offer_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.best_bid_message = {}
@@ -2154,7 +2154,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.best_bid_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Offer Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.best_bid_offer_message = {}
@@ -2224,7 +2224,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.best_bid_offer_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.snapshot_complete_message = {}
@@ -2270,7 +2270,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.snapshot_complete_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_trade_message = {}
@@ -2336,7 +2336,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_trade_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.broken_trade_message = {}
@@ -2394,7 +2394,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.broken_trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlier Instrument Status Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.underlier_instrument_status_message = {}
@@ -2444,7 +2444,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.underlier_instrument_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Instrument Status Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.options_instrument_status_message = {}
@@ -2502,7 +2502,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.options_instrument_status_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.instrument_directory_message = {}
@@ -2584,7 +2584,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.instrument_directory_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.payload = {}
@@ -2616,7 +2616,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.sbe_header = {}
@@ -2670,7 +2670,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.sbe_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.sbe_message = {}
@@ -2728,7 +2728,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.sbe_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Message List Element
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.message = {}
@@ -2797,7 +2797,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.sequenced_message = {}
@@ -2861,7 +2861,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.sequenced_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: No further sequenced messages will be sent for this session
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.session_shutdown = {}
@@ -2880,7 +2880,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.session_shutdown.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: The session is active; no data follows the header
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.heartbeat = {}
@@ -2899,7 +2899,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.sequenced_messages = {}
@@ -2921,7 +2921,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.sequenced_messages.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.common_header = {}
@@ -2978,7 +2978,7 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.common_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Datagram
 
 memx_memxoptions_memoirtop_sbe_v1_6_a.packet = {}

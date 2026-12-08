@@ -279,7 +279,7 @@ end
 -- Miax SapphireOptions LiquidityFeed Mach 1.0.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Order Status.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.action = {}
@@ -311,7 +311,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.action.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active On Sapphire: Indicates if this symbol is tradable on Sapphire in the current session
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.active_on_sapphire = {}
@@ -344,7 +344,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.active_on_sapphire.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_protocol = {}
@@ -369,7 +369,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_protocol.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.call_or_put = {}
@@ -402,7 +402,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.call_or_put.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. e.g.: 16:15:00
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.closing_time = {}
@@ -427,7 +427,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.closing_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: issued by MIAX Sapphire Options Exchange during initial setup
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.computer_id = {}
@@ -452,7 +452,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.computer_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_sequence_number = {}
@@ -480,7 +480,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason: Event Reason value
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.event_reason = {}
@@ -513,7 +513,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.event_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
 -- Specifies number of nano-seconds since the seconds specified in "Expected Event Time Seconds"
 -- field.
@@ -543,7 +543,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expected_event_time_nano_seconds_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
 -- in conjunction with the Nano-seconds part field.
 
@@ -579,7 +579,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expected_event_time_seconds_part.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expiration_date = {}
@@ -608,7 +608,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.expiration_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: the highest sequence number that the server currently has for the client
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.highest_sequence_number = {}
@@ -636,7 +636,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.highest_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of this individual leg. Number of option contracts or Number of stock
 -- shares for this leg is: LegRatioQty * OrderQty
 
@@ -665,7 +665,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_ratio_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of this individual leg
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_side = {}
@@ -698,7 +698,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_side.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
 -- acceptance as per Sapphire rules
 
@@ -733,7 +733,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.liquidity_acceptance_increment_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_status = {}
@@ -786,7 +786,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_reason = {}
@@ -827,7 +827,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_text = {}
@@ -848,7 +848,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_text.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option: Long Term Option value
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.long_term_option = {}
@@ -881,7 +881,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.long_term_option.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Id: Matching Engine that originated the packet
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.matching_engine_id = {}
@@ -909,7 +909,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.matching_engine_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.message_type = {}
@@ -948,7 +948,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Time at which this product is added/updated on Sapphire system today.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.nanoseconds = {}
@@ -976,7 +976,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.nanoseconds.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of Legs. Valid values: 2 - 12 (for Options only), 2 - 13 (for Stock-tied)
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_legs = {}
@@ -1004,7 +1004,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_legs.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Matching Engines: Count of all Matching Engines for the exchange
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_matching_engines = {}
@@ -1032,7 +1032,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.number_of_matching_engines.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Openclose Indicator: Specifies if this order opens a position or closes a position. N/A when
 -- Origin is set to 4 = Market Maker or 5 = Non-Member Market Maker
 
@@ -1071,7 +1071,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.openclose_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. e.g.: 09:30:00
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_time = {}
@@ -1096,7 +1096,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
 -- quote/trade from this Underlying market
 
@@ -1149,7 +1149,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.opening_underlying_market_code.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Sapphire assigned Order ID
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_id = {}
@@ -1177,7 +1177,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Instruction: Order instruction that came with the order.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_instruction = {}
@@ -1210,7 +1210,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_instruction.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Original Volume: Number of contracts specified on the order.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_original_volume = {}
@@ -1238,7 +1238,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_original_volume.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price Long: Effective limit price of the order (see notes). Not applicable for Market
 -- Orders.
 
@@ -1273,7 +1273,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_long.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price Short: Limit price of the order. Zero for market orders.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_short = {}
@@ -1307,7 +1307,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_price_short.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side: Side of order.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_side = {}
@@ -1340,7 +1340,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_side.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order price type.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_type = {}
@@ -1373,7 +1373,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin: Specifies the order origin type.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.origin = {}
@@ -1410,7 +1410,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.origin.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet, including the header and application data
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_length = {}
@@ -1438,7 +1438,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Mach protocol packet type
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_type = {}
@@ -1473,7 +1473,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.packet_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Sapphire Product ID mapped to a given option. It is assigned per trading session and
 -- is valid for that session.
 
@@ -1502,7 +1502,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.product_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_message_type = {}
@@ -1538,7 +1538,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Volume Open: Number of contracts that are still open for trading at Sapphire.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.remaining_volume_open = {}
@@ -1566,7 +1566,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.remaining_volume_open.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_sequence_number = {}
@@ -1594,7 +1594,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
 -- log into the currently active session
 
@@ -1623,7 +1623,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.requested_trading_session_id.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_1 = {}
@@ -1651,7 +1651,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_10 = {}
@@ -1679,7 +1679,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_10.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_12 = {}
@@ -1707,7 +1707,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_12.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 28: Reserved for future use
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_28 = {}
@@ -1735,7 +1735,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_28.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_8 = {}
@@ -1763,7 +1763,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.reserved_8.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restricted Option: Restricted Option value
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.restricted_option = {}
@@ -1796,7 +1796,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.restricted_option.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sapphire Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by Sapphire
 
@@ -1831,7 +1831,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sapphire_bbo_posting_increment_in
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
 -- message gets sent again.
 
@@ -1872,7 +1872,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.seconds.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.security_symbol = {}
@@ -1897,7 +1897,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.security_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Original sequence number from the live feed (for P/U/S/C refreshes); for Order
 -- Book Refresh, the last sequence number on the live feed at the time of the refresh request.
 
@@ -1926,7 +1926,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
 -- channel (matches the MACH UDP Message Type byte; Miax Sapphire Options uses Ascii message codes)
 
@@ -1955,7 +1955,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_length = {}
@@ -1983,7 +1983,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_type = {}
@@ -2026,7 +2026,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: Protocol version
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_version = {}
@@ -2051,7 +2051,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_version.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Sapphire assigned ID for the current trading session
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_id = {}
@@ -2079,7 +2079,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_number = {}
@@ -2107,7 +2107,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.session_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Or Complex Order: Simple or Complex Order indicator
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_or_complex_order = {}
@@ -2140,7 +2140,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_or_complex_order.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Slf Version: e.g.: SLF1.0
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.slf_version = {}
@@ -2165,7 +2165,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.slf_version.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_sequence_number = {}
@@ -2193,7 +2193,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Sapphire Strategy ID is assigned per trading day and is valid only for that day.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strategy_id = {}
@@ -2221,7 +2221,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strategy_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strike_price = {}
@@ -2255,7 +2255,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.strike_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_status = {}
@@ -2290,7 +2290,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_text = {}
@@ -2311,7 +2311,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force Tif: Specifies how long the order remains in effect.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.time_in_force_tif = {}
@@ -2343,7 +2343,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.time_in_force_tif.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: The current trading session ID of the corresponding Matching Engine
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_session_id = {}
@@ -2371,7 +2371,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_session_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading Status value
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_status = {}
@@ -2405,7 +2405,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option.
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_symbol = {}
@@ -2430,7 +2430,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
 -- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
 
@@ -2465,7 +2465,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_message_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Reason: Update Reason value
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.update_reason = {}
@@ -2498,7 +2498,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.update_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX during initial setup
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.username = {}
@@ -2523,7 +2523,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.username.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.timestamp = {}
@@ -2578,7 +2578,7 @@ end
 -- Dissect Miax SapphireOptions LiquidityFeed Mach 1.0.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2634,7 +2634,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.test_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2654,7 +2654,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.client_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2674,7 +2674,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.server_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
 -- session is finished
 
@@ -2694,7 +2694,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.trading_session_update.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -2755,7 +2755,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.goodbye_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -2816,7 +2816,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.logout_request.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request a retransmission server to
 -- retransmit a range of packets
 
@@ -2863,7 +2863,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.retransmission_request.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The SesM server sends a Login response packet in response a Login
 -- request packet from the client
 
@@ -2906,7 +2906,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.synchronization_complete.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response a Login request packet
 -- from the client
 
@@ -2961,7 +2961,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_response.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -3024,7 +3024,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.login_request.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Refresh Notification Message: Sent by MIAX Sapphire over the SLF Retransmission Interface
 -- (SesM Unsequenced Data Packet) when the refresh response is complete.
 
@@ -3067,7 +3067,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_refresh_notification_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Close Message: This is the message format that will be used to disseminate Order Close for
 -- Sapphire Options Simple and Complex Orders.
 
@@ -3118,7 +3118,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.order_close_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Message: This is the message format that will be used to disseminate Sapphire
 -- Options Complex Orders.
 
@@ -3209,7 +3209,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_order_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Definition: Complex Strategy Number of Legs
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_definition = {}
@@ -3273,7 +3273,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.leg_definition.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Definition Update Message: This is the message format that will be used to
 -- disseminate stock option strategies traded on Sapphire for the current session. The Strategy ID
 -- sent in this message is used for the dissemination of Complex Orders.
@@ -3374,7 +3374,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.complex_strategy_definition_updat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Order Message: This is the message format that will be used to disseminate Sapphire
 -- Options Simple Orders.
 
@@ -3473,7 +3473,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.simple_order_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Trading Status Notification Message: This message format will be used to notify firms
 -- of changes to the trading status of all the options of an underlying.
 
@@ -3536,7 +3536,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.underlying_trading_status_notific
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: This message format is used to notify the firms of the state changes of the
 -- system. This is a notification that applies to each Underlying group. Firms can use notifications
 -- as triggers in their system to ensure electronic synchronization of systems.
@@ -3592,7 +3592,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_state_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Update Message: This is the message format that will be used to disseminate all Option
 -- series traded on Sapphire for the current session.
 
@@ -3699,7 +3699,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.series_update_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Time Message: This is the message format that will be used to disseminate the "seconds"
 -- part of the timestamp that is applicable to all messages that are sent in the current second.
 
@@ -3749,7 +3749,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.system_time_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.data = {}
@@ -3776,7 +3776,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.data.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_message = {}
@@ -3833,7 +3833,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.application_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Sapphire over the SLF Retransmission Interface (SesM
 -- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
 -- Request. When the Refresh Message Type is 'O' (Order Book Refresh), the response is a series of
@@ -3900,7 +3900,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Sent by the firm over the SLF Retransmission Interface (SesM Unsequenced
 -- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
 -- Message Type.
@@ -3944,7 +3944,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.refresh_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_message = {}
@@ -3966,7 +3966,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_message.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-lever protocol
 
@@ -4022,7 +4022,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.unsequenced_data_packet.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
 -- be recoverable by the client in case of a connection loss
 
@@ -4084,7 +4084,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_payload = {}
@@ -4115,7 +4115,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_header = {}
@@ -4161,7 +4161,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.sesm_tcp_packet = {}
@@ -4242,7 +4242,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: SesM Packet
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.tcp_packet = {}
@@ -4296,7 +4296,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.tcp_packet.dissect = function(buf
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_session = {}
@@ -4315,7 +4315,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.end_of_session.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach Start of session
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_of_session = {}
@@ -4334,7 +4334,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.start_of_session.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.heartbeat = {}
@@ -4353,7 +4353,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.payload = {}
@@ -4376,7 +4376,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_packet_header = {}
@@ -4430,7 +4430,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_message = {}
@@ -4490,7 +4490,7 @@ miax_sapphireoptions_liquidityfeed_mach_v1_0_a.mach_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet
 
 miax_sapphireoptions_liquidityfeed_mach_v1_0_a.udp_packet = {}

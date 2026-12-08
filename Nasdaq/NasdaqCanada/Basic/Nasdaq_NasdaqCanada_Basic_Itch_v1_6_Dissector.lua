@@ -189,7 +189,7 @@ end
 -- Nasdaq NasdaqCanada Basic Itch 1.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price: The previous trading day's official closing price adjusted for any
 -- applicable corporate actions.
 
@@ -224,7 +224,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Size: Denotes the Board Lot Size of the Symbol
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.board_lot_size = {}
@@ -249,7 +249,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.board_lot_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker: The three digit numeric Broker Number of the buyer, or 001 for anonymous.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.broker = {}
@@ -274,7 +274,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.broker.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Close Price: The final last sale eligible transaction on any participating exchange
 -- received on the trading day.
 
@@ -309,7 +309,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated High Price: The highest price of any high/low eligible transaction on the trading
 -- day for any exchange.
 
@@ -344,7 +344,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Low Price: The lowest price of any high/low eligible transaction on the trading day
 -- for any exchange.
 
@@ -379,7 +379,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Open Price: The first last sale eligible transactions received on the trading day
 -- for any participating exchange.
 
@@ -414,7 +414,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Trade Volume: Reflects the volume for the Stock Symbol as reported by each exchange
 -- at the time that the trade message was generated.
 
@@ -443,7 +443,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Volume: Reflects the sum of the total volume for the issue from all participating
 -- exchanges.
 
@@ -472,7 +472,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: The three digit numeric Broker Number of the seller, or 001 for anonymous.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.contra_broker = {}
@@ -497,7 +497,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.contra_broker.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: The price associated with the trade correction being reported.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price = {}
@@ -531,7 +531,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Size: Indicates the reported number of shares on the trade correction.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size = {}
@@ -559,7 +559,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Denotes the Currency of the Symbol
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.currency = {}
@@ -592,7 +592,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.currency.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the Nasdaq Canada market system event code.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.event_code = {}
@@ -629,7 +629,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol: Denotes the security symbol for the issue in the Nasdaq execution system.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.issue_symbol = {}
@@ -654,7 +654,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.issue_symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Center Close Price: The final last sale eligible transactions received on the trading day
 -- from the primary listing exchange.
 
@@ -689,7 +689,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Center Open Price: The first last sale eligible transactions received on the trading day
 -- from the primary listing exchange.
 
@@ -724,7 +724,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: Indicates the primary listing market for the stock.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market = {}
@@ -759,7 +759,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: Denotes the Nasdaq Canada trading book that generated the message.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.market = {}
@@ -794,7 +794,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.market.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_count = {}
@@ -822,7 +822,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_length = {}
@@ -850,7 +850,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_type = {}
@@ -890,7 +890,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nasdaq Canada Best Ask Price: Denotes the best ask price across Nasdaq Canada Market Centers.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price = {}
@@ -924,7 +924,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nasdaq Canada Best Ask Size: Denotes the aggregated number of shares available for display within
 -- the Nasdaq Canada trading book(s) at the best ask price.
 
@@ -953,7 +953,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nasdaq Canada Best Bid Price: Denotes the best bid price across Nasdaq Canada Market Centers.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price = {}
@@ -987,7 +987,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nasdaq Canada Best Bid Size: Denotes the aggregated number of shares available for display within
 -- the Nasdaq Canada trading book(s) at the best bid price.
 
@@ -1016,7 +1016,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nasdaq Cx 2 Best Ask Size: Denotes the aggregated number of shares available for display within
 -- the Nasdaq CX2 trading book at the Nasdaq Canada best ask price.
 
@@ -1045,7 +1045,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nasdaq Cx 2 Best Bid Size: Denotes the aggregated number of shares available for display within
 -- the Nasdaq CX2 trading book at the Nasdaq Canada best bid price.
 
@@ -1074,7 +1074,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nasdaq Cxc Best Ask Size: Denotes the aggregated number of shares available for display within
 -- the Nasdaq CXC trading book at the Nasdaq Canada best ask price.
 
@@ -1103,7 +1103,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nasdaq Cxc Best Bid Size: Denotes the aggregated number of shares available for display within
 -- the Nasdaq CXC trading book at the Nasdaq Canada best bid price.
 
@@ -1132,7 +1132,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Number: Indicates the source's internal number associated with the given trade
 -- transaction.
 
@@ -1161,7 +1161,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: The price associated with the original trade transaction.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price = {}
@@ -1195,7 +1195,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Size: Indicates the reported number of shares on the original trade transaction.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size = {}
@@ -1223,7 +1223,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Originating Market Center Identifier: Denotes the Nasdaq Canada trading book that generated the
 -- trade message.
 
@@ -1259,7 +1259,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier Level 1: Used for Trade Attribute Information
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1 = {}
@@ -1300,7 +1300,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sales Condition Modifier Level 2: Used for Cross Type Information
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2 = {}
@@ -1350,7 +1350,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sales Condition Modifier Level 3: Used for Settlement Terms Information
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3 = {}
@@ -1391,7 +1391,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sales Condition Modifier Level 4: Used for Board Lot Eligibility Information
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4 = {}
@@ -1424,7 +1424,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Class: Indicates the primary listing market for the issue.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.security_class = {}
@@ -1459,7 +1459,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number = {}
@@ -1487,7 +1487,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.session = {}
@@ -1528,7 +1528,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.session.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Display Name: 1*40 Printable ASCII; no default
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.stock_display_name = {}
@@ -1553,7 +1553,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.stock_display_name.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Symbol: Denotes the Nasdaq Canada stock identifier for which the QBBO quotation message is
 -- being generated.
 
@@ -1579,7 +1579,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.stock_symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Denotes whether the trading state of the Canada trading books is currently halted.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.system_status = {}
@@ -1612,7 +1612,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp: Denotes the time stamp of the Nasdaq Canada trading book that generated the quote
 -- message.
 
@@ -1672,7 +1672,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Control Number: Indicates the source's internal control number associated with the given
 -- trade transaction.
 
@@ -1701,7 +1701,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Indicates the source's internal number associated with the given trade transaction.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number = {}
@@ -1729,7 +1729,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: The price associated with the trade transaction being reported.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price = {}
@@ -1763,7 +1763,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Indicates the reported number of shares on the trade transaction.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size = {}
@@ -1796,7 +1796,7 @@ end
 -- Dissect Nasdaq NasdaqCanada Basic Itch 1.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price Message: Previous Day Adjusted Close Price, sent at 7:00AM to reflect any
 -- adjustments made overnight.
 
@@ -1851,7 +1851,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Trade Summary Message: Published once at 4:15PM and again at 5:15PM, including all
 -- traded symbols from the day.
 
@@ -1926,7 +1926,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_day_trade_summary_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Status Message: Indicates the current trading status of a stock.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.stock_status_message = {}
@@ -1980,7 +1980,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.stock_status_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: Disseminated at the start of each trading day for all active symbols in
 -- the Nasdaq Execution system.
 
@@ -2043,7 +2043,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.stock_directory_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Issued to indicate a market state event.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.system_event_message = {}
@@ -2093,7 +2093,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.system_event_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: Sent if a Trade is corrected during the same day as its execution.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_correction_message = {}
@@ -2163,7 +2163,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_correction_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: Sent if a Trade is cancelled during the same day as its execution.
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_break_message = {}
@@ -2213,7 +2213,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_break_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier: Sale condition modifier consists of four levels
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier = {}
@@ -2267,7 +2267,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: Relays all transactions available from or reported by the three Nasdaq
 -- Canada Trading Books for the current business day.
 
@@ -2346,7 +2346,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_report_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Message: Combined Quotation Report of the Nasdaq Canada best bid and offer, with size
 -- attributed to the CXC and CX2 trading books.
 
@@ -2425,7 +2425,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.quotation_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.payload = {}
@@ -2453,7 +2453,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_header = {}
@@ -2499,7 +2499,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.message = {}
@@ -2569,7 +2569,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_session = {}
@@ -2588,7 +2588,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.end_of_session.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.heartbeat = {}
@@ -2607,7 +2607,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.heartbeat.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.messages = {}
@@ -2639,7 +2639,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.messages.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.packet_header = {}
@@ -2692,7 +2692,7 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.packet_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nasdaqcanada_basic_itch_v1_6.packet = {}

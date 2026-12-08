@@ -278,7 +278,7 @@ end
 -- Odx OdxEquities TcpPts Itch 2.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -319,7 +319,7 @@ odx_odxequities_tcppts_itch_v2_2.accepted_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 odx_odxequities_tcppts_itch_v2_2.accepted_session = {}
@@ -344,7 +344,7 @@ odx_odxequities_tcppts_itch_v2_2.accepted_session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of the order Ignore if reference price message
 
 odx_odxequities_tcppts_itch_v2_2.buy_sell_indicator = {}
@@ -377,7 +377,7 @@ odx_odxequities_tcppts_itch_v2_2.buy_sell_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 odx_odxequities_tcppts_itch_v2_2.client_packet_type = {}
@@ -413,7 +413,7 @@ odx_odxequities_tcppts_itch_v2_2.client_packet_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 odx_odxequities_tcppts_itch_v2_2.debug_text = {}
@@ -434,7 +434,7 @@ odx_odxequities_tcppts_itch_v2_2.debug_text.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares executed
 
 odx_odxequities_tcppts_itch_v2_2.executed_quantity = {}
@@ -462,7 +462,7 @@ odx_odxequities_tcppts_itch_v2_2.executed_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Orderbook group identifier Blank if system wide event
 
 odx_odxequities_tcppts_itch_v2_2.group = {}
@@ -487,7 +487,7 @@ odx_odxequities_tcppts_itch_v2_2.group.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit: Minimum tradable price
 
 odx_odxequities_tcppts_itch_v2_2.lower_price_limit = {}
@@ -521,7 +521,7 @@ odx_odxequities_tcppts_itch_v2_2.lower_price_limit.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Reference number of the match
 
 odx_odxequities_tcppts_itch_v2_2.match_number = {}
@@ -549,7 +549,7 @@ odx_odxequities_tcppts_itch_v2_2.match_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Number of nanoseconds since last Timestamp Seconds Message
 
 odx_odxequities_tcppts_itch_v2_2.nanoseconds = {}
@@ -577,7 +577,7 @@ odx_odxequities_tcppts_itch_v2_2.nanoseconds.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Number: Reference number of the replaced order
 
 odx_odxequities_tcppts_itch_v2_2.new_order_number = {}
@@ -605,7 +605,7 @@ odx_odxequities_tcppts_itch_v2_2.new_order_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Reference number of the accepted order Zero indicates a reference price message
 
 odx_odxequities_tcppts_itch_v2_2.order_number = {}
@@ -633,7 +633,7 @@ odx_odxequities_tcppts_itch_v2_2.order_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Code: International Securities Identification Number (ISIN)
 
 odx_odxequities_tcppts_itch_v2_2.orderbook_code = {}
@@ -658,7 +658,7 @@ odx_odxequities_tcppts_itch_v2_2.orderbook_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Id: 4 digit Quick code
 
 odx_odxequities_tcppts_itch_v2_2.orderbook_id = {}
@@ -683,7 +683,7 @@ odx_odxequities_tcppts_itch_v2_2.orderbook_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Number: Reference number of the original order
 
 odx_odxequities_tcppts_itch_v2_2.original_order_number = {}
@@ -711,7 +711,7 @@ odx_odxequities_tcppts_itch_v2_2.original_order_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 odx_odxequities_tcppts_itch_v2_2.packet_length = {}
@@ -739,7 +739,7 @@ odx_odxequities_tcppts_itch_v2_2.packet_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 odx_odxequities_tcppts_itch_v2_2.password = {}
@@ -764,7 +764,7 @@ odx_odxequities_tcppts_itch_v2_2.password.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order
 
 odx_odxequities_tcppts_itch_v2_2.price = {}
@@ -808,7 +808,7 @@ odx_odxequities_tcppts_itch_v2_2.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals: Number of decimal places in price fields Value is 1
 
 odx_odxequities_tcppts_itch_v2_2.price_decimals = {}
@@ -836,7 +836,7 @@ odx_odxequities_tcppts_itch_v2_2.price_decimals.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of price range for this price tick size
 
 odx_odxequities_tcppts_itch_v2_2.price_start = {}
@@ -870,7 +870,7 @@ odx_odxequities_tcppts_itch_v2_2.price_start.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size
 
 odx_odxequities_tcppts_itch_v2_2.price_tick_size = {}
@@ -904,7 +904,7 @@ odx_odxequities_tcppts_itch_v2_2.price_tick_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price tick size table identifier
 
 odx_odxequities_tcppts_itch_v2_2.price_tick_size_table_id = {}
@@ -932,7 +932,7 @@ odx_odxequities_tcppts_itch_v2_2.price_tick_size_table_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total number of shares added to the book Ignore if reference price message
 
 odx_odxequities_tcppts_itch_v2_2.quantity = {}
@@ -960,7 +960,7 @@ odx_odxequities_tcppts_itch_v2_2.quantity.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 odx_odxequities_tcppts_itch_v2_2.reject_reason_code = {}
@@ -993,7 +993,7 @@ odx_odxequities_tcppts_itch_v2_2.reject_reason_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1034,7 +1034,7 @@ odx_odxequities_tcppts_itch_v2_2.requested_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1060,7 +1060,7 @@ odx_odxequities_tcppts_itch_v2_2.requested_session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares that represent a round lot
 
 odx_odxequities_tcppts_itch_v2_2.round_lot_size = {}
@@ -1088,7 +1088,7 @@ odx_odxequities_tcppts_itch_v2_2.round_lot_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since midnight
 
 odx_odxequities_tcppts_itch_v2_2.seconds = {}
@@ -1126,7 +1126,7 @@ odx_odxequities_tcppts_itch_v2_2.seconds.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 odx_odxequities_tcppts_itch_v2_2.sequenced_message_type = {}
@@ -1167,7 +1167,7 @@ odx_odxequities_tcppts_itch_v2_2.sequenced_message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 odx_odxequities_tcppts_itch_v2_2.server_packet_type = {}
@@ -1204,7 +1204,7 @@ odx_odxequities_tcppts_itch_v2_2.server_packet_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling State: Current short selling price restriction state
 
 odx_odxequities_tcppts_itch_v2_2.short_selling_state = {}
@@ -1237,7 +1237,7 @@ odx_odxequities_tcppts_itch_v2_2.short_selling_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: System event code
 
 odx_odxequities_tcppts_itch_v2_2.system_event = {}
@@ -1274,7 +1274,7 @@ odx_odxequities_tcppts_itch_v2_2.system_event.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state
 
 odx_odxequities_tcppts_itch_v2_2.trading_state = {}
@@ -1307,7 +1307,7 @@ odx_odxequities_tcppts_itch_v2_2.trading_state.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1329,7 +1329,7 @@ odx_odxequities_tcppts_itch_v2_2.unsequenced_message.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 odx_odxequities_tcppts_itch_v2_2.unsequenced_message_type = {}
@@ -1357,7 +1357,7 @@ odx_odxequities_tcppts_itch_v2_2.unsequenced_message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit: Maximum tradable price
 
 odx_odxequities_tcppts_itch_v2_2.upper_price_limit = {}
@@ -1391,7 +1391,7 @@ odx_odxequities_tcppts_itch_v2_2.upper_price_limit.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 odx_odxequities_tcppts_itch_v2_2.username = {}
@@ -1416,7 +1416,7 @@ odx_odxequities_tcppts_itch_v2_2.username.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 odx_odxequities_tcppts_itch_v2_2.timestamp = {}
@@ -1490,7 +1490,7 @@ end
 -- Dissect Odx OdxEquities TcpPts Itch 2.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1510,7 +1510,7 @@ odx_odxequities_tcppts_itch_v2_2.end_of_session.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1530,7 +1530,7 @@ odx_odxequities_tcppts_itch_v2_2.server_heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: An Order Replaced Message is sent whenever an order on the book is
 -- replaced
 
@@ -1589,7 +1589,7 @@ odx_odxequities_tcppts_itch_v2_2.order_replaced_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message: An Order Deleted Message is sent whenever an order on the book is
 -- cancelled
 
@@ -1636,7 +1636,7 @@ odx_odxequities_tcppts_itch_v2_2.order_deleted_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An Order Executed Message is sent whenever an order on the book is
 -- executed in whole or in part
 
@@ -1691,7 +1691,7 @@ odx_odxequities_tcppts_itch_v2_2.order_executed_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added Message: An Order Added Message is generated each time a new order is accepted by the
 -- ODX PTS execution system
 
@@ -1758,7 +1758,7 @@ odx_odxequities_tcppts_itch_v2_2.order_added_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling Price Restriction State Message: The Short Selling Price Restriction State Message
 -- is used to indicate the current short selling price restriction state of an orderbook
 
@@ -1813,7 +1813,7 @@ odx_odxequities_tcppts_itch_v2_2.short_selling_price_restriction_state_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State Message: The Trading State Message is used to indicate the current trading state of
 -- an orderbook
 
@@ -1868,7 +1868,7 @@ odx_odxequities_tcppts_itch_v2_2.trading_state_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: The Orderbook Directory Message is used to disseminate orderbook
 -- information for all active orderbooks
 
@@ -1943,7 +1943,7 @@ odx_odxequities_tcppts_itch_v2_2.orderbook_directory_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: The Price Tick Size Message is used to communicate tick size information
 -- for a given price range
 
@@ -1998,7 +1998,7 @@ odx_odxequities_tcppts_itch_v2_2.price_tick_size_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages signal data feed, system and market events
 
 odx_odxequities_tcppts_itch_v2_2.system_event_message = {}
@@ -2048,7 +2048,7 @@ odx_odxequities_tcppts_itch_v2_2.system_event_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Reflects the number of seconds past midnight
 
 odx_odxequities_tcppts_itch_v2_2.seconds_message = {}
@@ -2097,7 +2097,7 @@ odx_odxequities_tcppts_itch_v2_2.seconds_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2127,7 +2127,7 @@ odx_odxequities_tcppts_itch_v2_2.sequenced_message.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2221,7 +2221,7 @@ odx_odxequities_tcppts_itch_v2_2.sequenced_data_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2264,7 +2264,7 @@ odx_odxequities_tcppts_itch_v2_2.login_rejected_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2318,7 +2318,7 @@ odx_odxequities_tcppts_itch_v2_2.login_accepted_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2374,7 +2374,7 @@ odx_odxequities_tcppts_itch_v2_2.debug_packet.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 odx_odxequities_tcppts_itch_v2_2.server_payload = {}
@@ -2399,7 +2399,7 @@ odx_odxequities_tcppts_itch_v2_2.server_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 odx_odxequities_tcppts_itch_v2_2.server_packet_header = {}
@@ -2445,7 +2445,7 @@ odx_odxequities_tcppts_itch_v2_2.server_packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 odx_odxequities_tcppts_itch_v2_2.server_soup_bin_tcp_packet = {}
@@ -2526,7 +2526,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 odx_odxequities_tcppts_itch_v2_2.server_packet = {}
@@ -2582,7 +2582,7 @@ odx_odxequities_tcppts_itch_v2_2.server_packet.dissect = function(buffer, packet
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2602,7 +2602,7 @@ odx_odxequities_tcppts_itch_v2_2.logout_request.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2622,7 +2622,7 @@ odx_odxequities_tcppts_itch_v2_2.client_heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -2684,7 +2684,7 @@ odx_odxequities_tcppts_itch_v2_2.unsequenced_data_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -2739,7 +2739,7 @@ odx_odxequities_tcppts_itch_v2_2.login_request_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 odx_odxequities_tcppts_itch_v2_2.client_payload = {}
@@ -2763,7 +2763,7 @@ odx_odxequities_tcppts_itch_v2_2.client_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 odx_odxequities_tcppts_itch_v2_2.client_packet_header = {}
@@ -2809,7 +2809,7 @@ odx_odxequities_tcppts_itch_v2_2.client_packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 odx_odxequities_tcppts_itch_v2_2.client_soup_bin_tcp_packet = {}
@@ -2890,7 +2890,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 odx_odxequities_tcppts_itch_v2_2.client_packet = {}

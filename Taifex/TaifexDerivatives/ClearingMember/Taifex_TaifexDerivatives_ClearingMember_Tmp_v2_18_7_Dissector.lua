@@ -242,7 +242,7 @@ local tree = {
 -- Taifex TaifexDerivatives ClearingMember Tmp 2.18.7 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ap Code: Application system code, naming the line the session joins.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.ap_code = {}
@@ -277,7 +277,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.ap_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Append No: Appended check value, a three-digit random number the futures commission merchant is
 -- asked to include in its logon message for the calculation of KEY-VALUE.
 
@@ -306,7 +306,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.append_no.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Before Qty: Remaining order quantity before match.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.before_qty = {}
@@ -334,7 +334,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.before_qty.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Both Leg Pxs: Execution price for both legs.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.both_leg_pxs = {}
@@ -362,7 +362,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.both_leg_pxs.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Both Leg Qtys: Quantity executed for both legs.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.both_leg_qtys = {}
@@ -390,7 +390,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.both_leg_qtys.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Both Leg Sides: Buy/sell code for both legs, where 0 in the first element means a single order.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.both_leg_sides = {}
@@ -424,7 +424,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.both_leg_sides.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Sec: Reject order second on an order line, and the reply data per second in units of
 -- 100 on a TMPCM or TMPDC session.
 
@@ -453,7 +453,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.cancel_order_sec.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Check Sum: Check sum, the remainder of the sum of the binary values of every byte from the
 -- front-end field up to the field right before the CheckSum field divided by 256
 
@@ -482,7 +482,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.check_sum.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cm Id: Clearing member ID, read from the FCM ID Mapping File P06.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.cm_id = {}
@@ -510,7 +510,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.cm_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comb Op: ID of multi-leg order.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.comb_op = {}
@@ -547,7 +547,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.comb_op.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Total quantity executed.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.cum_qty = {}
@@ -575,7 +575,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.cum_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encrypt Method: Encryption method, 0 if unencrypted.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.encrypt_method = {}
@@ -607,7 +607,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.encrypt_method.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Out Bound Num: The last end message No, the number of the last valid response message Taifex
 -- sent the futures commission merchant.
 
@@ -636,7 +636,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.end_out_bound_num.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Execution type.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.exec_type = {}
@@ -675,7 +675,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.exec_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fcm Id: FCM ID, read from the FCM ID Mapping File P06.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.fcm_id = {}
@@ -703,7 +703,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.fcm_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Epoch S: Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.header_epoch_s = {}
@@ -731,7 +731,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.header_epoch_s.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Ms: One thousandth of a second, the millisecond fraction of the second carried beside it
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.header_ms = {}
@@ -759,7 +759,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.header_ms.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int: Seconds in synchronization, whose default is 30.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.heart_bt_int = {}
@@ -787,7 +787,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.heart_bt_int.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Acno: Investor account No.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.investor_acno = {}
@@ -815,7 +815,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.investor_acno.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Flag: Investor ID code.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.investor_flag = {}
@@ -843,7 +843,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.investor_flag.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Key Value: Key value, the two-digit number at the thousandth and hundredth place of append_no
 -- multiplied by the password the futures commission merchant set on line application.
 
@@ -872,7 +872,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.key_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Last execution price, which is the last execution price for an execution report and 0
 -- for a cancel, decrease or modify price order.
 
@@ -901,7 +901,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.last_px.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Last quantity executed, which is the last execution quantity for an execution report
 -- and 0 for a cancel, decrease or modify price order.
 
@@ -930,7 +930,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.last_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Remaining quantity.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leaves_qty = {}
@@ -958,7 +958,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leaves_qty.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Px: Execution price for one leg, referring to Order Price.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_px = {}
@@ -986,7 +986,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_px.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Qty: Quantity for one leg.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_qty = {}
@@ -1014,7 +1014,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Buy/sell code for one leg.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_side = {}
@@ -1048,7 +1048,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Symbol: Text product ID.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.long_symbol = {}
@@ -1076,7 +1076,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.long_symbol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Flow Ctrl Cnt: Maximum flow per second, informing the futures commission merchant of the
 -- limit of input per second in this session.
 
@@ -1105,7 +1105,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.max_flow_ctrl_cnt.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Id: Member id, the cm_id where target_id is 8, 9, 18 or 19 and the fcm_id where it is 3,
 -- 13 or 23.
 
@@ -1134,7 +1134,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.member_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Message code, which section 2.1 names by a letter and a number, L for a Link
 -- Subsystem message and R for a Trading Subsystem message
 
@@ -1185,7 +1185,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ms: One thousandth of a second.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.ms = {}
@@ -1213,7 +1213,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.ms.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Message length, the total number of bytes behind the msg_length field up to before
 -- the CheckSum field
 
@@ -1242,7 +1242,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.msg_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num: Message sequence number, assigned to each new order, cancel or change order message
 -- as a unique identification code and entered as zero on the messages that carry none
 
@@ -1271,7 +1271,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.msg_seq_num.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Time Epoch S: Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.msg_time_epoch_s = {}
@@ -1299,7 +1299,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.msg_time_epoch_s.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Time Ns: Nanosecond-level timing details for the msg_time field in the hdr, of which
 -- currently only data at the microsecond level is available.
 
@@ -1328,7 +1328,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.msg_time_ns.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Time X Epoch S: Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.msg_time_x_epoch_s = {}
@@ -1356,7 +1356,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.msg_time_x_epoch_s.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type Ext: Expanded MessageType, by which additional subcategories of a MessageType assign
 -- different functionalities based on each specific definition.
 
@@ -1394,7 +1394,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.msg_type_ext.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanosecond: One billionth of a second.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.nanosecond = {}
@@ -1422,7 +1422,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.nanosecond.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Leg: Number of legs, which is 1 for a single-leg product and by which the content of the NoLeg
 -- related block is modified.
 
@@ -1451,7 +1451,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.no_leg.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Id: Order serial No, a number of at most seven digits.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.ord_id = {}
@@ -1479,7 +1479,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.ord_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Order type.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.ord_type = {}
@@ -1513,7 +1513,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.ord_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order No: Order No, whose five characters may all be alphanumeric.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.order_no = {}
@@ -1541,7 +1541,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.order_no.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Part Id: Partition ID, referring to Section 3.6.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.part_id = {}
@@ -1574,7 +1574,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.part_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Effect: Open/offset code.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.position_effect = {}
@@ -1611,7 +1611,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.position_effect.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Preserve: Preserve, whose default is 0.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.preserve = {}
@@ -1639,7 +1639,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.preserve.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price, an integer whose number of decimal digits is the Decimal_Locator of the
 -- product definition file.
 
@@ -1668,7 +1668,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prod Id: Textual Product Symbol, referring to the product symbol in XP08.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.prod_id = {}
@@ -1696,7 +1696,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.prod_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Type: Source of new order data, distinguishing the protocol the order was placed over.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.protocol_type = {}
@@ -1730,7 +1730,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.protocol_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pseq: Numeric product serial number, referring to the product serial number in XP08.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.pseq = {}
@@ -1758,7 +1758,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.pseq.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pseq 1: First leg product ID, whose minimum value is 1.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.pseq_1 = {}
@@ -1786,7 +1786,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.pseq_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pseq 2: Second leg product ID, where 0 means a single order.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.pseq_2 = {}
@@ -1814,7 +1814,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.pseq_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Px Subtotal: Cumulative weighted execution price, which divided by CumQty is the average price
 -- per contract.
 
@@ -1843,7 +1843,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.px_subtotal.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qty: Order quantity.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.qty = {}
@@ -1871,7 +1871,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Req Cm Seq: Request report start No, corresponding to the rpt_seq of the reports the connection
 -- will receive.
 
@@ -1900,7 +1900,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.req_cm_seq.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Start Seq: The start message No this time, entered as 0 for the Clearing member order and
 -- execution report Line and the TMPDC Session.
 
@@ -1929,7 +1929,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.request_start_seq.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_12 = {}
@@ -1957,7 +1957,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_12.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 13: Make up field length.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_13 = {}
@@ -1985,7 +1985,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_13.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_16 = {}
@@ -2013,7 +2013,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_16.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 33: Make up field length.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_33 = {}
@@ -2041,7 +2041,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_33.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_8 = {}
@@ -2069,7 +2069,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.reserved_8.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Seq: Report sequence No.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.rpt_seq = {}
@@ -2097,7 +2097,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.rpt_seq.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Session Id: Session ID of the session the report relates to.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.rpt_session_id = {}
@@ -2125,7 +2125,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.rpt_session_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Session Seq: Session serial No, the current session_seq where target_id is 4 and the
 -- session_seq of the original reporting session where it is 8 or 9.
 
@@ -2154,7 +2154,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.rpt_session_seq.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Tcp connection session number, connection to the trading system being allowed only if
 -- fcm_id and session_id are provided together.
 
@@ -2183,7 +2183,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.session_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Buy/sell code.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.side = {}
@@ -2216,7 +2216,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.side.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start In Bound Num: Order message start No, assigned zero.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.start_in_bound_num = {}
@@ -2244,7 +2244,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.start_in_bound_num.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Code: Status code, referring to the Error Message Tables.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.status_code = {}
@@ -2394,7 +2394,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.status_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Text product ID.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol = {}
@@ -2422,7 +2422,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Type: Product ID format, 1 for a numeric and 2 for a text product ID.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol_type = {}
@@ -2457,7 +2457,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Type: System type, naming the market and the trading session.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.system_type = {}
@@ -2492,7 +2492,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.system_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Id: Target ID, naming the report this message carries and the line it is sent on.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.target_id = {}
@@ -2533,7 +2533,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.target_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Order condition.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.time_in_force = {}
@@ -2568,7 +2568,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.time_in_force.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uniq Id: Unique ID, a system unique No assigned to the order reply of each order.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.uniq_id = {}
@@ -2596,7 +2596,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.uniq_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Define: FCM defined variable, which the trading system updates in the order status when it
 -- adds, cancels or changes an order.
 
@@ -2625,7 +2625,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.user_define.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version, indicating the message version, with 1 denoting the use of the new FLEX
 -- message.
 
@@ -2659,7 +2659,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.version.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Status Code: Status code, referring to the Error Message Table.
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.wide_status_code = {}
@@ -2831,7 +2831,7 @@ end
 -- Dissect Taifex TaifexDerivatives ClearingMember Tmp 2.18.7
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Tail: Tmp Message Tail, carrying the check sum of a message
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.message_tail = {}
@@ -2873,7 +2873,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.message_tail.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Hdr: Tmp Expanded Message Header, which assigns different functionalities to a MessageType by
 -- defining additional subcategories for it
 
@@ -2924,7 +2924,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.sub_hdr.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Clearing Member Initiate Operation Confirmed Message: Clearing member initiate FLEX
 -- operation confirmed message, with which Taifex confirms the FLEX subscription.
 
@@ -2995,7 +2995,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.flex_clearing_member_initiat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Clearing Member Initiate Operation Message: Clearing member initiate FLEX operation message,
 -- with which the clearing member subscribes to the FLEX order and execution data of a partition.
 
@@ -3054,7 +3054,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.flex_clearing_member_initiat
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Initiate Operation Confirmed Message: Clearing member initiate operation
 -- confirmed message, with which Taifex answers the clearing member with a report start notice.
 
@@ -3109,7 +3109,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.clearing_member_initiate_ope
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Initiate Operation Message: Clearing member initiate operation message, with
 -- which the clearing member requests the report start sequence of its downline FCM data.
 
@@ -3160,7 +3160,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.clearing_member_initiate_ope
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time Msg Time X: Tmp Expanded Time Format, the seconds since the epoch and the billionth
 -- of a second, which the FLEX reports carry in place of msg_time
 
@@ -3224,7 +3224,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.transact_time_msg_time_x.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Org Trans Time Msg Time X: Tmp Expanded Time Format, the seconds since the epoch and the
 -- billionth of a second, which the FLEX reports carry in place of msg_time
 
@@ -3288,7 +3288,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.org_trans_time_msg_time_x.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Sym Symbol Txt X: FLEX Textual Single Product Symbol, naming a FLEX product by the product
 -- symbol of the XP08 product and time flow group definition file
 
@@ -3331,7 +3331,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_sym_symbol_txt_x.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Report Txt: One leg of a multi leg FLEX order status report whose product is named by a
 -- textual product symbol
 
@@ -3392,7 +3392,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_report_txt.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Report Txt: Multi leg FLEX product of an order status report, named by textual product
 -- symbols, which section 2.18.1 lays out as the multi leg order code and one block per leg, NoLeg
 -- standing ahead of it in the report
@@ -3453,7 +3453,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.multi_leg_report_txt.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Sym Symbol Num X: FLEX Numeric Single Product Serial number, naming a FLEX product by the
 -- serial number of the XP08 product and time flow group definition file
 
@@ -3496,7 +3496,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_sym_symbol_num_x.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Report Num: One leg of a multi leg FLEX order status report whose product is named by a
 -- numeric product serial number
 
@@ -3557,7 +3557,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.leg_report_num.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Report Num: Multi leg FLEX product of an order status report, named by numeric product
 -- serial numbers, which section 2.18.1 lays out as the multi leg order code and one block per leg,
 -- NoLeg standing ahead of it in the report
@@ -3618,7 +3618,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.multi_leg_report_num.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Txt X: FLEX Textual Single Product Symbol, naming a FLEX product by the product symbol of
 -- the XP08 product and time flow group definition file
 
@@ -3661,7 +3661,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol_txt_x.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Num X: FLEX Numeric Single Product Serial number, naming a FLEX product by the serial
 -- number of the XP08 product and time flow group definition file
 
@@ -3704,7 +3704,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol_num_x.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sym Flex Report Product X: Branch
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.sym_flex_report_product_x = {}
@@ -3727,7 +3727,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.sym_flex_report_product_x.di
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Order Status Report Message: FLEX Order status report, with which Taifex answers a FLEX
 -- order input and reports each execution against it, and which is not reported if the L20 version
 -- is 0.
@@ -3946,7 +3946,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.flex_order_status_report_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time Msg Time: Tmp time format, the seconds since the epoch and the thousandth of a
 -- second
 
@@ -4010,7 +4010,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.transact_time_msg_time.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Org Trans Time Msg Time: Tmp time format, the seconds since the epoch and the thousandth of a
 -- second
 
@@ -4074,7 +4074,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.org_trans_time_msg_time.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Text: Text product ID, naming a product by its Ascii character string symbol
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol_text = {}
@@ -4116,7 +4116,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol_text.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Num: Numeric product ID, naming a product by the number Taifex assigns it in each session
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol_num = {}
@@ -4180,7 +4180,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.symbol_num.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sym Symbol X: Branch
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.sym_symbol_x = {}
@@ -4201,7 +4201,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.sym_symbol_x.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Including Head Office And Branch Offices Message: Execution report including
 -- head office and branch offices, which carries the executions of every protocol and neither the
 -- order response nor a deletion or decrease.
@@ -4419,7 +4419,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.execution_report_including_h
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Symbol Text: Text product ID in the long product format, naming a product by its Ascii
 -- character string symbol
 
@@ -4462,7 +4462,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.long_symbol_text.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Symbol Num: Numeric product ID in the long product format, naming a product by the number
 -- Taifex assigns it in each session
 
@@ -4527,7 +4527,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.long_symbol_num.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sym Long Symbol X: Branch
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.sym_long_symbol_x = {}
@@ -4548,7 +4548,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.sym_long_symbol_x.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status Report Long Format Message: Order status report, with which Taifex answers an order
 -- input and reports each execution against it, naming its product in the long product format.
 
@@ -4760,7 +4760,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.order_status_report_long_for
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status Report Message: Order status report, with which Taifex answers an order input and
 -- reports each execution against it, naming its product in the short product format.
 
@@ -4972,7 +4972,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.order_status_report_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Connection Confirmed Message: Connection confirmed message, with which a party answers the
 -- confirm connection message of the other.
 
@@ -5015,7 +5015,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.connection_confirmed_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Confirm Connection Message: Confirm connection message, which either party sends when no new
 -- message has arrived from the other after the number of seconds set in the HeartBtInt field of
 -- L50.
@@ -5059,7 +5059,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.confirm_connection_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Confirmed Message: Logout confirmed message, sent by Taifex to the futures commission
 -- merchant.
 
@@ -5102,7 +5102,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.logout_confirmed_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Logout message, sent by the futures commission merchant to Taifex, and carrying
 -- no field of its own beyond the common message header and the check sum.
 
@@ -5122,7 +5122,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.logout_message.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activate Application System Confirmed Message: Activate application system confirmed, from which
 -- Taifex calculates the round trip time of the L50 message to determine the maximum peak flow per
 -- second.
@@ -5166,7 +5166,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.activate_application_system_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activate Application System Message: Activate application system, sent by Taifex to the futures
 -- commission merchant.
 
@@ -5217,7 +5217,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.activate_application_system_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Logon Message: Request logon, sent by the futures commission merchant to Taifex with the
 -- start sequence of the messages it requests Taifex to resend.
 
@@ -5292,7 +5292,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.request_logon_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Sequential Number Notification For Group Message: Final Sequential Number Notification
 -- Message for Group, transmitting the group's last report sequence number to the futures commission
 -- merchant.
@@ -5356,7 +5356,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.final_sequential_number_noti
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Notice Message: Logon notice message, carrying the sequence No of the last message Taifex
 -- sent the futures commission merchant in the session.
 
@@ -5415,7 +5415,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.logon_notice_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wake Up Call Confirmed Message: Wake up call confirmed message, sent by the futures commission
 -- merchant to Taifex.
 
@@ -5458,7 +5458,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.wake_up_call_confirmed_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wake Up Call Message: Wake up call message, which either Taifex or the futures commission
 -- merchant may initiate in the logon phase of the Link Subsystem.
 
@@ -5505,7 +5505,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.wake_up_call_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.payload = {}
@@ -5543,7 +5543,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Time: Message time, the Tmp time format of section 2.1 carried by the common message
 -- header
 
@@ -5607,7 +5607,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.header_time.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hdr: Tmp Common message header, carried by every Tmp message
 
 taifex_taifexderivatives_clearingmember_tmp_v2_18_7.hdr = {}
@@ -5669,7 +5669,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_7.hdr.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tmp Message: Taifex Tmp Tcp Message, a common message header, a message body and a one byte check
 -- sum
 

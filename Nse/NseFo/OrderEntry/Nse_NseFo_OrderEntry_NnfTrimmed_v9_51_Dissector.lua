@@ -234,7 +234,7 @@ end
 -- Nse NseFo OrderEntry NnfTrimmed 9.51 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Number: Account number the order is for
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.account_number = {}
@@ -269,7 +269,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.account_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Time: Time the activity occurred
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.activity_time = {}
@@ -306,7 +306,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.activity_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Type: Type of activity being confirmed
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.activity_type = {}
@@ -331,7 +331,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.activity_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo Id: Algorithm identifier
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.algo_id = {}
@@ -359,7 +359,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.algo_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type: Book the order belongs to
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.book_type = {}
@@ -387,7 +387,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.book_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Id: Branch Id of the trading member
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.branch_id = {}
@@ -415,7 +415,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.branch_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Id: Trading member Id
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.broker_id = {}
@@ -450,7 +450,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.broker_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Whether the order is a buy or a sell
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.buy_sell_indicator = {}
@@ -478,7 +478,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.buy_sell_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closeout Flag: Whether the broker is in closeout status
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.closeout_flag = {}
@@ -521,7 +521,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.closeout_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Volume: Quantity disclosed to the market
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.disclosed_volume = {}
@@ -549,7 +549,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.disclosed_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Volume Remaining: Disclosed quantity still outstanding
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.disclosed_volume_remaining = {}
@@ -577,7 +577,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.disclosed_volume_remaining.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Date Time: Time the order entered the system
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.entry_date_time = {}
@@ -614,7 +614,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.entry_date_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Zero when the request succeeded
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.error_code = {}
@@ -642,7 +642,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.error_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Date the contract expires
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.expiry_date = {}
@@ -679,7 +679,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.expiry_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Number: Number of the trade
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.fill_number = {}
@@ -707,7 +707,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.fill_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Price: Price the trade occurred at
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.fill_price = {}
@@ -741,7 +741,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.fill_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Quantity: Quantity traded
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.fill_quantity = {}
@@ -769,7 +769,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.fill_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.filler = {}
@@ -797,7 +797,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.filler.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Good Till Date: Number of days a good till date order remains, from two to the maximum the market
 -- allows
 
@@ -826,7 +826,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.good_till_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name: Instrument the contract belongs to
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.instrument_name = {}
@@ -851,7 +851,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.instrument_name.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Activity Reference: Reference of the last activity on the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.last_activity_reference = {}
@@ -879,7 +879,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.last_activity_reference.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Modified: Time the order was last modified
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.last_modified = {}
@@ -916,7 +916,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.last_modified.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Log Time: Time the message was generated
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.log_time = {}
@@ -953,7 +953,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.log_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of this message
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.message_length = {}
@@ -981,7 +981,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.message_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modified Cancelled By: Who modified or cancelled the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.modified_cancelled_by = {}
@@ -1019,7 +1019,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.modified_cancelled_by.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nnf Field: Non Neat front end identifier
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.nnf_field = {}
@@ -1047,7 +1047,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.nnf_field.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Whether the order opens or closes a position
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.open_close = {}
@@ -1075,7 +1075,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.open_close.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Whether the option is a call or a put
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.option_type = {}
@@ -1100,7 +1100,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.option_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Order number allotted by the trading system
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.order_number = {}
@@ -1128,7 +1128,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.order_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Volume: Original quantity of the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.original_volume = {}
@@ -1156,7 +1156,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.original_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pan: Permanent account number
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.pan = {}
@@ -1181,7 +1181,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.pan.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Participant the trade is for
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.participant = {}
@@ -1206,7 +1206,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.participant.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.price = {}
@@ -1240,7 +1240,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Client Indicator: Whether the order is proprietary or for a client
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.pro_client_indicator = {}
@@ -1268,7 +1268,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.pro_client_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Reason the request was rejected
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.reason_code = {}
@@ -1301,7 +1301,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.reason_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference: Reference supplied with the request
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.reference = {}
@@ -1329,7 +1329,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.reference.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Volume: Quantity still outstanding
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.remaining_volume = {}
@@ -1357,7 +1357,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.remaining_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Padding to the two byte alignment of the next field
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_1 = {}
@@ -1385,7 +1385,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_2 = {}
@@ -1413,7 +1413,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 24: Reserved
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_24 = {}
@@ -1441,7 +1441,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_24.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 32: Reserved
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_32 = {}
@@ -1469,7 +1469,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_32.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 52: Reserved
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_52 = {}
@@ -1497,7 +1497,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.reserved_52.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Order Number: Order number the confirmation relates to
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.response_order_number = {}
@@ -1525,7 +1525,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.response_order_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Padding to the two byte alignment of the next field
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.second_reserved_1 = {}
@@ -1553,7 +1553,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.second_reserved_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlor: Settlor of the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.settlor = {}
@@ -1588,7 +1588,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.settlor.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price of an option
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.strike_price = {}
@@ -1622,7 +1622,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.strike_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol of the underlying
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.symbol = {}
@@ -1647,7 +1647,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp: Time stamped at the matching engine
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.time_stamp = {}
@@ -1685,7 +1685,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.time_stamp.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 1 Double: Time the message arrived at the host
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.timestamp_1_double = {}
@@ -1713,7 +1713,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.timestamp_1_double.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 1 Long Long: Time the message arrived at the host
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.timestamp_1_long_long = {}
@@ -1752,7 +1752,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.timestamp_1_long_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 2 Char: Number of the machine the packet came from
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.timestamp_2_char = {}
@@ -1780,7 +1780,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.timestamp_2_char.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 2 Double: Number of the machine the packet came from
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.timestamp_2_double = {}
@@ -1808,7 +1808,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.timestamp_2_double.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Token number of the contract
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.token = {}
@@ -1836,7 +1836,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.token.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token No: Token number of the contract
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.token_no = {}
@@ -1864,7 +1864,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.token_no.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Remaining: Total quantity still outstanding
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.total_volume_remaining = {}
@@ -1892,7 +1892,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.total_volume_remaining.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Book Type: Book the order belongs to
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.trade_book_type = {}
@@ -1920,7 +1920,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.trade_book_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: User Id that entered the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.trader_id = {}
@@ -1948,7 +1948,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.trader_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Code: Type of message, which also fixes its length
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.transaction_code = {}
@@ -1999,7 +1999,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.transaction_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: Id of the user entering the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.user_id = {}
@@ -2027,7 +2027,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.user_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Quantity of the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.volume = {}
@@ -2055,7 +2055,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Filled Today: Quantity traded today
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.volume_filled_today = {}
@@ -2088,7 +2088,7 @@ end
 -- Dissect Nse NseFo OrderEntry NnfTrimmed 9.51
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quick Acknowledgement Message: Immediate acknowledgement that an order related request reached
 -- the exchange
 
@@ -2147,7 +2147,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.quick_acknowledgement_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Order Flags: Further terms attached to the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.additional_order_flags = {}
@@ -2212,7 +2212,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.additional_order_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Desc Tr: CONTRACT_DESC_TR
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.contract_desc_tr = {}
@@ -2270,7 +2270,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.contract_desc_tr.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Order Flags: Terms attached to the order
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.st_order_flags = {}
@@ -2409,7 +2409,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.st_order_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Confirmation Trimmed Message: Trimmed trade confirmation
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.trade_confirmation_trimmed_message = {}
@@ -2603,7 +2603,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.trade_confirmation_trimmed_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Confirmation Trimmed Message: Trimmed order, modification and cancellation confirmations
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.order_confirmation_trimmed_message = {}
@@ -2825,7 +2825,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.order_confirmation_trimmed_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Cancel Trimmed Message: Trimmed order modification and cancellation requests and
 -- their immediate acknowledgement requests
 
@@ -3020,7 +3020,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.order_modify_cancel_trimmed_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot In Trimmed Message: Trimmed order entry request, and the same structure sent as an
 -- immediate acknowledgement request
 
@@ -3179,7 +3179,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.board_lot_in_trimmed_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Payload: Branch
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.message_payload = {}
@@ -3218,7 +3218,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_51.message_payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Nnf trimmed message
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.message = {}
@@ -3302,7 +3302,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: NnfTrimmed Tcp block of one or more messages
 
 nse_nsefo_orderentry_nnftrimmed_v9_51.packet = {}

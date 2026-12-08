@@ -269,7 +269,7 @@ end
 -- Cboe C1Options Flex Pitch 1.1.30 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Offset: Nanosecond offset from last timestamp.
 
 cboe_c1options_flex_pitch_v1_1_30.auction_end_offset = {}
@@ -297,7 +297,7 @@ cboe_c1options_flex_pitch_v1_1_30.auction_end_offset.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Day specific identifier assigned to this auction.
 
 cboe_c1options_flex_pitch_v1_1_30.auction_id = {}
@@ -325,7 +325,7 @@ cboe_c1options_flex_pitch_v1_1_30.auction_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type indicator
 
 cboe_c1options_flex_pitch_v1_1_30.auction_type = {}
@@ -359,7 +359,7 @@ cboe_c1options_flex_pitch_v1_1_30.auction_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put Indicator: Call/Put indicator
 
 cboe_c1options_flex_pitch_v1_1_30.call_put_indicator = {}
@@ -392,7 +392,7 @@ cboe_c1options_flex_pitch_v1_1_30.call_put_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: User defined identifier for quote attribution.
 
 cboe_c1options_flex_pitch_v1_1_30.client_id = {}
@@ -417,7 +417,7 @@ cboe_c1options_flex_pitch_v1_1_30.client_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Id: Complex Instrument ID right padded with spaces.
 
 cboe_c1options_flex_pitch_v1_1_30.complex_instrument_id = {}
@@ -442,7 +442,7 @@ cboe_c1options_flex_pitch_v1_1_30.complex_instrument_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Type: 4 character field. Character 1: Complex Option Type. Characters 2-4:
 -- Reserved.
 
@@ -468,7 +468,7 @@ cboe_c1options_flex_pitch_v1_1_30.complex_instrument_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Creation Day: Two digit creation day of the month. Valid only for Cliquet, otherwise space
 -- padded.
 
@@ -494,7 +494,7 @@ cboe_c1options_flex_pitch_v1_1_30.creation_day.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator
 
 cboe_c1options_flex_pitch_v1_1_30.customer_indicator = {}
@@ -537,7 +537,7 @@ cboe_c1options_flex_pitch_v1_1_30.customer_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dac Closing Price: Price used as the closing price for DAC trade repricing. $0 unless repricing a
 -- DAC trade after the close.
 
@@ -572,7 +572,7 @@ cboe_c1options_flex_pitch_v1_1_30.dac_closing_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dac Delta Count: Number of delta values for this auction.
 
 cboe_c1options_flex_pitch_v1_1_30.dac_delta_count = {}
@@ -600,7 +600,7 @@ cboe_c1options_flex_pitch_v1_1_30.dac_delta_count.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dac Delta Value: The delta value applied to this DAC trade (within the range -1.0000 through
 -- 1.0000; 0 if a complex instrument).
 
@@ -629,7 +629,7 @@ cboe_c1options_flex_pitch_v1_1_30.dac_delta_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dac Reference Price: Value used as the initial reference price for a delta adjust at close
 -- auction.
 
@@ -664,7 +664,7 @@ cboe_c1options_flex_pitch_v1_1_30.dac_reference_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: Two digit day
 
 cboe_c1options_flex_pitch_v1_1_30.day = {}
@@ -689,7 +689,7 @@ cboe_c1options_flex_pitch_v1_1_30.day.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal Strike: Decimal strike (if not percentage) left padded with zero. If percentage, field is
 -- space padded.
 
@@ -715,7 +715,7 @@ cboe_c1options_flex_pitch_v1_1_30.decimal_strike.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Value: Delta value, from -1.0000 to 1.0000 (four implied decimal places).
 
 cboe_c1options_flex_pitch_v1_1_30.delta_value = {}
@@ -743,7 +743,7 @@ cboe_c1options_flex_pitch_v1_1_30.delta_value.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dollar Strike: Dollar strike (if not percentage) left padded with zero. If percentage, field is
 -- space padded.
 
@@ -769,7 +769,7 @@ cboe_c1options_flex_pitch_v1_1_30.dollar_strike.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Epoch Time: Number of whole seconds since the Epoch (midnight January 1, 1970 UTC).
 
 cboe_c1options_flex_pitch_v1_1_30.epoch_time = {}
@@ -797,7 +797,7 @@ cboe_c1options_flex_pitch_v1_1_30.epoch_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Day specific identifier assigned to this execution
 
 cboe_c1options_flex_pitch_v1_1_30.execution_id = {}
@@ -825,7 +825,7 @@ cboe_c1options_flex_pitch_v1_1_30.execution_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style: Exercise style indicator
 
 cboe_c1options_flex_pitch_v1_1_30.exercise_style = {}
@@ -858,7 +858,7 @@ cboe_c1options_flex_pitch_v1_1_30.exercise_style.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_c1options_flex_pitch_v1_1_30.feed_symbol = {}
@@ -883,7 +883,7 @@ cboe_c1options_flex_pitch_v1_1_30.feed_symbol.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Instrument Id: FLEX Instrument ID right padded with spaces.
 
 cboe_c1options_flex_pitch_v1_1_30.flex_instrument_id = {}
@@ -908,7 +908,7 @@ cboe_c1options_flex_pitch_v1_1_30.flex_instrument_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gth Trading Status: GTH Trading Status indicator
 
 cboe_c1options_flex_pitch_v1_1_30.gth_trading_status = {}
@@ -942,7 +942,7 @@ cboe_c1options_flex_pitch_v1_1_30.gth_trading_status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Count: The number of legs in the complex instrument. The maximum number of legs is 100.
 
 cboe_c1options_flex_pitch_v1_1_30.leg_count = {}
@@ -970,7 +970,7 @@ cboe_c1options_flex_pitch_v1_1_30.leg_count.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio (positive for buy-side, negative for sell-side).
 
 cboe_c1options_flex_pitch_v1_1_30.leg_ratio = {}
@@ -998,7 +998,7 @@ cboe_c1options_flex_pitch_v1_1_30.leg_ratio.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type: The instrument type of this leg.
 
 cboe_c1options_flex_pitch_v1_1_30.leg_security_type = {}
@@ -1032,7 +1032,7 @@ cboe_c1options_flex_pitch_v1_1_30.leg_security_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: FLEX Symbol, right padded with spaces.
 
 cboe_c1options_flex_pitch_v1_1_30.leg_symbol = {}
@@ -1057,7 +1057,7 @@ cboe_c1options_flex_pitch_v1_1_30.leg_symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -1086,7 +1086,7 @@ cboe_c1options_flex_pitch_v1_1_30.length.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages required to define the complex instrument.
 
 cboe_c1options_flex_pitch_v1_1_30.message_count = {}
@@ -1114,7 +1114,7 @@ cboe_c1options_flex_pitch_v1_1_30.message_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Leg Count: The number of legs in this message.
 
 cboe_c1options_flex_pitch_v1_1_30.message_leg_count = {}
@@ -1142,7 +1142,7 @@ cboe_c1options_flex_pitch_v1_1_30.message_leg_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_c1options_flex_pitch_v1_1_30.message_length = {}
@@ -1170,7 +1170,7 @@ cboe_c1options_flex_pitch_v1_1_30.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Number: Message number of the message count, e.g. 1 of 5.
 
 cboe_c1options_flex_pitch_v1_1_30.message_number = {}
@@ -1198,7 +1198,7 @@ cboe_c1options_flex_pitch_v1_1_30.message_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_c1options_flex_pitch_v1_1_30.message_type = {}
@@ -1272,7 +1272,7 @@ cboe_c1options_flex_pitch_v1_1_30.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Midnight Reference: Midnight Eastern Time reference time for subsequent Time messages, expressed
 -- as number of whole seconds since the Epoch (midnight January 1, 1970 UTC).
 
@@ -1321,7 +1321,7 @@ cboe_c1options_flex_pitch_v1_1_30.midnight_reference.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: Two digit month
 
 cboe_c1options_flex_pitch_v1_1_30.month = {}
@@ -1346,7 +1346,7 @@ cboe_c1options_flex_pitch_v1_1_30.month.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Observation Day: Two digit observation day of month. Valid only for Asian and Cliquet options,
 -- otherwise space padded.
 
@@ -1372,7 +1372,7 @@ cboe_c1options_flex_pitch_v1_1_30.observation_day.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Order ID of the executed order.
 
 cboe_c1options_flex_pitch_v1_1_30.order_id = {}
@@ -1400,7 +1400,7 @@ cboe_c1options_flex_pitch_v1_1_30.order_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Root: OSI Root right padded with spaces.
 
 cboe_c1options_flex_pitch_v1_1_30.osi_root = {}
@@ -1425,7 +1425,7 @@ cboe_c1options_flex_pitch_v1_1_30.osi_root.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol
 
 cboe_c1options_flex_pitch_v1_1_30.osi_symbol = {}
@@ -1450,7 +1450,7 @@ cboe_c1options_flex_pitch_v1_1_30.osi_symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Executing Broker (optional) of firm attributed to this auction.
 
 cboe_c1options_flex_pitch_v1_1_30.participant_id = {}
@@ -1475,7 +1475,7 @@ cboe_c1options_flex_pitch_v1_1_30.participant_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage: Percentage when strike and price is percentage based (implied 4 decimal places).
 -- Otherwise zero.
 
@@ -1504,7 +1504,7 @@ cboe_c1options_flex_pitch_v1_1_30.percentage.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Instrument quantity.
 
 cboe_c1options_flex_pitch_v1_1_30.quantity_long = {}
@@ -1532,7 +1532,7 @@ cboe_c1options_flex_pitch_v1_1_30.quantity_long.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Instrument quantity traded
 
 cboe_c1options_flex_pitch_v1_1_30.quantity_short = {}
@@ -1560,7 +1560,7 @@ cboe_c1options_flex_pitch_v1_1_30.quantity_short.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 cboe_c1options_flex_pitch_v1_1_30.reserved_1 = {}
@@ -1588,7 +1588,7 @@ cboe_c1options_flex_pitch_v1_1_30.reserved_1.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 cboe_c1options_flex_pitch_v1_1_30.reserved_2 = {}
@@ -1616,7 +1616,7 @@ cboe_c1options_flex_pitch_v1_1_30.reserved_2.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Cap Percentage: Return cap percentage (implied 2 decimal places). Valid only for Cliquet,
 -- otherwise zero.
 
@@ -1645,7 +1645,7 @@ cboe_c1options_flex_pitch_v1_1_30.return_cap_percentage.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved
 
 cboe_c1options_flex_pitch_v1_1_30.second_reserved_1 = {}
@@ -1673,7 +1673,7 @@ cboe_c1options_flex_pitch_v1_1_30.second_reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_c1options_flex_pitch_v1_1_30.sequence = {}
@@ -1701,7 +1701,7 @@ cboe_c1options_flex_pitch_v1_1_30.sequence.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement type indicator
 
 cboe_c1options_flex_pitch_v1_1_30.settlement_type = {}
@@ -1736,7 +1736,7 @@ cboe_c1options_flex_pitch_v1_1_30.settlement_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side indicator
 
 cboe_c1options_flex_pitch_v1_1_30.side = {}
@@ -1769,7 +1769,7 @@ cboe_c1options_flex_pitch_v1_1_30.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Always "B"
 
 cboe_c1options_flex_pitch_v1_1_30.side_indicator = {}
@@ -1797,7 +1797,7 @@ cboe_c1options_flex_pitch_v1_1_30.side_indicator.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Signed Price Long: Auction price. Price will be zero for Auction Type = B and F. Price will be
 -- included for Auction Type = S.
 
@@ -1832,7 +1832,7 @@ cboe_c1options_flex_pitch_v1_1_30.signed_price_long.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Signed Price Short: Trade price. If instrument trades in percentage terms, then this represents
 -- the traded percentage with two implied decimals.
 
@@ -1867,7 +1867,7 @@ cboe_c1options_flex_pitch_v1_1_30.signed_price_short.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_c1options_flex_pitch_v1_1_30.symbol = {}
@@ -1892,7 +1892,7 @@ cboe_c1options_flex_pitch_v1_1_30.symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: Symbol condition indicator
 
 cboe_c1options_flex_pitch_v1_1_30.symbol_condition = {}
@@ -1925,7 +1925,7 @@ cboe_c1options_flex_pitch_v1_1_30.symbol_condition.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day.
 
 cboe_c1options_flex_pitch_v1_1_30.time = {}
@@ -1963,7 +1963,7 @@ cboe_c1options_flex_pitch_v1_1_30.time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_c1options_flex_pitch_v1_1_30.time_offset = {}
@@ -1991,7 +1991,7 @@ cboe_c1options_flex_pitch_v1_1_30.time_offset.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Options Trade Condition code
 
 cboe_c1options_flex_pitch_v1_1_30.trade_condition = {}
@@ -2019,7 +2019,7 @@ cboe_c1options_flex_pitch_v1_1_30.trade_condition.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Current Trade Date
 
 cboe_c1options_flex_pitch_v1_1_30.trade_date = {}
@@ -2050,7 +2050,7 @@ cboe_c1options_flex_pitch_v1_1_30.trade_date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status indicator
 
 cboe_c1options_flex_pitch_v1_1_30.trading_status = {}
@@ -2085,7 +2085,7 @@ cboe_c1options_flex_pitch_v1_1_30.trading_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces. All spaces if not available or
 -- not applicable.
 
@@ -2121,7 +2121,7 @@ cboe_c1options_flex_pitch_v1_1_30.underlying.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_c1options_flex_pitch_v1_1_30.unit = {}
@@ -2149,7 +2149,7 @@ cboe_c1options_flex_pitch_v1_1_30.unit.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: Two digit year
 
 cboe_c1options_flex_pitch_v1_1_30.year = {}
@@ -2174,7 +2174,7 @@ cboe_c1options_flex_pitch_v1_1_30.year.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Time
 
 cboe_c1options_flex_pitch_v1_1_30.auction_end_time = {}
@@ -2223,7 +2223,7 @@ cboe_c1options_flex_pitch_v1_1_30.auction_end_time.dissect = function(buffer, of
   return cboe_c1options_flex_pitch_v1_1_30.auction_end_offset.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_c1options_flex_pitch_v1_1_30.timestamp = {}
@@ -2277,7 +2277,7 @@ end
 -- Dissect Cboe C1Options Flex Pitch 1.1.30
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
 -- down.
 
@@ -2320,7 +2320,7 @@ cboe_c1options_flex_pitch_v1_1_30.end_of_session_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a FLEX options instrument.
 
@@ -2399,7 +2399,7 @@ cboe_c1options_flex_pitch_v1_1_30.trading_status_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A Symbol Mapping message is used to map the 6 character multicast feed
 -- symbol field to an OSI symbol and Underlying.
 
@@ -2454,7 +2454,7 @@ cboe_c1options_flex_pitch_v1_1_30.symbol_mapping_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever a FLEX options execution on Cboe is
 -- broken.
 
@@ -2501,7 +2501,7 @@ cboe_c1options_flex_pitch_v1_1_30.trade_break_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dac Trade Message: The DAC Trade message provides information about executions of Delta Adjusted
 -- at Close (DAC) FLEX orders on the Cboe Options trading floor.
 
@@ -2584,7 +2584,7 @@ cboe_c1options_flex_pitch_v1_1_30.dac_trade_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Short Message: The Trade (short) message provides information about executions of FLEX
 -- orders on the Cboe Options trading floor.
 
@@ -2655,7 +2655,7 @@ cboe_c1options_flex_pitch_v1_1_30.trade_short_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Long Message: The Trade message provides information about executions of FLEX orders on the
 -- Cboe Options trading floor.
 
@@ -2726,7 +2726,7 @@ cboe_c1options_flex_pitch_v1_1_30.trade_long_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message: Auction Trade messages are used to disseminate executions resulting from
 -- an auction.
 
@@ -2785,7 +2785,7 @@ cboe_c1options_flex_pitch_v1_1_30.auction_trade_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Cancel Message: Auction Cancel messages are used to disseminate the cancellation of an
 -- earlier Auction Notification message.
 
@@ -2832,7 +2832,7 @@ cboe_c1options_flex_pitch_v1_1_30.auction_cancel_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dac Delta: Repeating delta value for DAC auctions. Repeats DAC Delta Count times.
 
 cboe_c1options_flex_pitch_v1_1_30.dac_delta = {}
@@ -2880,7 +2880,7 @@ cboe_c1options_flex_pitch_v1_1_30.dac_delta.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dac Auction Notification Message: DAC Auction Notification messages are used to disseminate order
 -- details of a DAC FLEX Auction.
 
@@ -2997,7 +2997,7 @@ cboe_c1options_flex_pitch_v1_1_30.dac_auction_notification_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: Auction Notification messages are used to disseminate order details
 -- of a FLEX Auction.
 
@@ -3080,7 +3080,7 @@ cboe_c1options_flex_pitch_v1_1_30.auction_notification_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Flex Leg: Repeating leg definition for complex FLEX instruments. Repeats Message Leg
 -- Count times.
 
@@ -3137,7 +3137,7 @@ cboe_c1options_flex_pitch_v1_1_30.complex_flex_leg.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Flex Instrument Definition Message: A Complex FLEX Instrument Definition message
 -- represents a complex instrument that is available to place orders.
 
@@ -3229,7 +3229,7 @@ cboe_c1options_flex_pitch_v1_1_30.complex_flex_instrument_definition_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bit Fields
 
 cboe_c1options_flex_pitch_v1_1_30.bit_fields = {}
@@ -3277,7 +3277,7 @@ cboe_c1options_flex_pitch_v1_1_30.bit_fields.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Instrument Definition Message: A FLEX Instrument Definition message represents an instrument
 -- that is available to place orders.
 
@@ -3388,7 +3388,7 @@ cboe_c1options_flex_pitch_v1_1_30.flex_instrument_definition_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a FLEX event for a
 -- given clock second.
 
@@ -3442,7 +3442,7 @@ cboe_c1options_flex_pitch_v1_1_30.time_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Reference Message: The Time Reference message is used to provide a midnight reference point
 -- for recipients of the feed.
 
@@ -3511,7 +3511,7 @@ cboe_c1options_flex_pitch_v1_1_30.time_reference_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c1options_flex_pitch_v1_1_30.payload = {}
@@ -3582,7 +3582,7 @@ cboe_c1options_flex_pitch_v1_1_30.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_c1options_flex_pitch_v1_1_30.message_header = {}
@@ -3628,7 +3628,7 @@ cboe_c1options_flex_pitch_v1_1_30.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_c1options_flex_pitch_v1_1_30.message = {}
@@ -3698,7 +3698,7 @@ cboe_c1options_flex_pitch_v1_1_30.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_c1options_flex_pitch_v1_1_30.heartbeat = {}
@@ -3717,7 +3717,7 @@ cboe_c1options_flex_pitch_v1_1_30.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_c1options_flex_pitch_v1_1_30.messages = {}
@@ -3745,7 +3745,7 @@ cboe_c1options_flex_pitch_v1_1_30.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_c1options_flex_pitch_v1_1_30.packet_header = {}
@@ -3802,7 +3802,7 @@ cboe_c1options_flex_pitch_v1_1_30.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_c1options_flex_pitch_v1_1_30.packet = {}

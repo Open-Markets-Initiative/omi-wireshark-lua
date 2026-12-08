@@ -214,7 +214,7 @@ end
 -- Cme Globex SessionMgmt Sbe 0.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Access Key Id: Contains the AccessKeyID assigned to this session on this port
 
 cme_globex_sessionmgmt_sbe_v0_2.access_key_id = {}
@@ -255,7 +255,7 @@ cme_globex_sessionmgmt_sbe_v0_2.access_key_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 cme_globex_sessionmgmt_sbe_v0_2.block_length = {}
@@ -283,7 +283,7 @@ cme_globex_sessionmgmt_sbe_v0_2.block_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type
 
 cme_globex_sessionmgmt_sbe_v0_2.encoding_type = {}
@@ -311,7 +311,7 @@ cme_globex_sessionmgmt_sbe_v0_2.encoding_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Codes: Error code for reject reason
 
 cme_globex_sessionmgmt_sbe_v0_2.error_codes = {}
@@ -346,7 +346,7 @@ cme_globex_sessionmgmt_sbe_v0_2.error_codes.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: Firm ID
 
 cme_globex_sessionmgmt_sbe_v0_2.firm = {}
@@ -387,7 +387,7 @@ cme_globex_sessionmgmt_sbe_v0_2.firm.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hmac Signature: Contains the HMAC signature
 
 cme_globex_sessionmgmt_sbe_v0_2.hmac_signature = {}
@@ -428,7 +428,7 @@ cme_globex_sessionmgmt_sbe_v0_2.hmac_signature.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Id: Unique identifier for Market Data Request. Must be unique per session so it can be
 -- referenced in Request Ack or Request Reject responses from the exchange
 
@@ -457,7 +457,7 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Id Optional: Unique identifier for Market Data Request
 
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional = {}
@@ -490,7 +490,7 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Id Status: Status of the request acknowledgement
 
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status = {}
@@ -523,7 +523,7 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Rej Reason: Market Data Request Reject reason code
 
 cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason = {}
@@ -558,7 +558,7 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: Packet Sequence Number
 
 cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number = {}
@@ -586,7 +586,7 @@ cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size
 
 cme_globex_sessionmgmt_sbe_v0_2.message_size = {}
@@ -614,7 +614,7 @@ cme_globex_sessionmgmt_sbe_v0_2.message_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 cme_globex_sessionmgmt_sbe_v0_2.num_in_group = {}
@@ -642,7 +642,7 @@ cme_globex_sessionmgmt_sbe_v0_2.num_in_group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 4: 4 bytes padding
 
 cme_globex_sessionmgmt_sbe_v0_2.padding_4 = {}
@@ -670,7 +670,7 @@ cme_globex_sessionmgmt_sbe_v0_2.padding_4.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding 5: 5 bytes padding
 
 cme_globex_sessionmgmt_sbe_v0_2.padding_5 = {}
@@ -698,7 +698,7 @@ cme_globex_sessionmgmt_sbe_v0_2.padding_5.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reject reason details
 
 cme_globex_sessionmgmt_sbe_v0_2.reason = {}
@@ -739,7 +739,7 @@ cme_globex_sessionmgmt_sbe_v0_2.reason.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Timestamp: Time of request, recommended to use timestamp as number of nanoseconds since
 -- Unix epoch
 
@@ -768,7 +768,7 @@ cme_globex_sessionmgmt_sbe_v0_2.request_timestamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id
 
 cme_globex_sessionmgmt_sbe_v0_2.schema_id = {}
@@ -800,7 +800,7 @@ cme_globex_sessionmgmt_sbe_v0_2.schema_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secret Key Secure Id Expiration: This indicates in how many days the HMAC secret key will expire
 
 cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration = {}
@@ -833,7 +833,7 @@ cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group
 
 cme_globex_sessionmgmt_sbe_v0_2.security_group = {}
@@ -874,7 +874,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_group.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 cme_globex_sessionmgmt_sbe_v0_2.security_id = {}
@@ -902,7 +902,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Packet Sending Time, nanoseconds since the Unix epoch
 
 cme_globex_sessionmgmt_sbe_v0_2.sending_time = {}
@@ -930,7 +930,7 @@ cme_globex_sessionmgmt_sbe_v0_2.sending_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Session ID
 
 cme_globex_sessionmgmt_sbe_v0_2.session = {}
@@ -971,7 +971,7 @@ cme_globex_sessionmgmt_sbe_v0_2.session.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Text: Reject reason details
 
 cme_globex_sessionmgmt_sbe_v0_2.session_text = {}
@@ -1012,7 +1012,7 @@ cme_globex_sessionmgmt_sbe_v0_2.session_text.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Req Type: Subscription Request Type indicates to the type of response expected
 
 cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type = {}
@@ -1046,7 +1046,7 @@ cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 cme_globex_sessionmgmt_sbe_v0_2.template_id = {}
@@ -1087,7 +1087,7 @@ cme_globex_sessionmgmt_sbe_v0_2.template_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uuid: Session Identifier defined as type long uInt64, recommended to use timestamp as number of
 -- microseconds since Unix epoch
 
@@ -1116,7 +1116,7 @@ cme_globex_sessionmgmt_sbe_v0_2.uuid.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version
 
 cme_globex_sessionmgmt_sbe_v0_2.version = {}
@@ -1153,7 +1153,7 @@ end
 -- Dissect Cme Globex SessionMgmt Sbe 0.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Reject
 
 cme_globex_sessionmgmt_sbe_v0_2.request_reject = {}
@@ -1203,7 +1203,7 @@ cme_globex_sessionmgmt_sbe_v0_2.request_reject.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack Related Symbol Group: Number of securities acknowledged
 
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_group = {}
@@ -1251,7 +1251,7 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_group.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size: Repeating group dimensions
 
 cme_globex_sessionmgmt_sbe_v0_2.group_size = {}
@@ -1297,7 +1297,7 @@ cme_globex_sessionmgmt_sbe_v0_2.group_size.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack Related Symbol Groups: NoRelatedSym Block
 
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_groups = {}
@@ -1356,7 +1356,7 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_related_symbol_groups.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack Security Group: Number of SecurityGroups acknowledged
 
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_group = {}
@@ -1404,7 +1404,7 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack Security Groups: NoSecurityGroups Block
 
 cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_groups = {}
@@ -1463,7 +1463,7 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack_security_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ack
 
 cme_globex_sessionmgmt_sbe_v0_2.request_ack = {}
@@ -1530,7 +1530,7 @@ cme_globex_sessionmgmt_sbe_v0_2.request_ack.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Terminate
 
 cme_globex_sessionmgmt_sbe_v0_2.terminate = {}
@@ -1592,7 +1592,7 @@ cme_globex_sessionmgmt_sbe_v0_2.terminate.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Response
 
 cme_globex_sessionmgmt_sbe_v0_2.negotiation_response = {}
@@ -1650,7 +1650,7 @@ cme_globex_sessionmgmt_sbe_v0_2.negotiation_response.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Reject
 
 cme_globex_sessionmgmt_sbe_v0_2.negotiation_reject = {}
@@ -1712,7 +1712,7 @@ cme_globex_sessionmgmt_sbe_v0_2.negotiation_reject.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Cme Session Message body sent by Cme to the subscriber
 
 cme_globex_sessionmgmt_sbe_v0_2.server_payload = {}
@@ -1736,7 +1736,7 @@ cme_globex_sessionmgmt_sbe_v0_2.server_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Binary Header: Template ID and length of message root
 
 cme_globex_sessionmgmt_sbe_v0_2.simple_binary_header = {}
@@ -1790,7 +1790,7 @@ cme_globex_sessionmgmt_sbe_v0_2.simple_binary_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message Size followed by the Simple Binary Header
 
 cme_globex_sessionmgmt_sbe_v0_2.message_header = {}
@@ -1836,7 +1836,7 @@ cme_globex_sessionmgmt_sbe_v0_2.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Cme Session Message sent by Cme to the subscriber
 
 cme_globex_sessionmgmt_sbe_v0_2.server_message = {}
@@ -1894,7 +1894,7 @@ cme_globex_sessionmgmt_sbe_v0_2.server_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Technical Header: Cme Technical Header sent by Cme to the subscriber
 
 cme_globex_sessionmgmt_sbe_v0_2.server_technical_header = {}
@@ -1944,7 +1944,7 @@ cme_globex_sessionmgmt_sbe_v0_2.server_technical_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Tcp Frame: One technical header and the message it carries: the unit the wire repeats
 
 cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame = {}
@@ -2022,7 +2022,7 @@ local server_tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Cme Sbe Tcp Packet sent by Cme to the subscriber
 
 cme_globex_sessionmgmt_sbe_v0_2.server_packet = {}
@@ -2068,7 +2068,7 @@ cme_globex_sessionmgmt_sbe_v0_2.server_packet.dissect = function(buffer, packet,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscriber Heartbeat
 
 cme_globex_sessionmgmt_sbe_v0_2.subscriber_heartbeat = {}
@@ -2087,7 +2087,7 @@ cme_globex_sessionmgmt_sbe_v0_2.subscriber_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request Related Symbol Group: Number of instruments requested. When
 -- NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
 
@@ -2136,7 +2136,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_group.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request Related Symbol Groups: NoRelatedSym Block
 
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_groups = {}
@@ -2195,7 +2195,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_related_symbol_groups.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request Security Group: Number of SecurityGroups specified in subscription
 -- request. Should be equal 0, when subscription is requested for all groups on the segment or
 -- individual Security IDs are listed in the criteria for subscription
@@ -2245,7 +2245,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request Security Groups: NoSecurityGroups Block
 
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_groups = {}
@@ -2304,7 +2304,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request_security_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Request
 
 cme_globex_sessionmgmt_sbe_v0_2.security_status_request = {}
@@ -2366,7 +2366,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_status_request.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request Related Symbol Group: Number of instruments requested. When
 -- NoSecurityGroups > 0 specified in the request, the NoRelatedSym should be equal 0
 
@@ -2415,7 +2415,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_group.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request Related Symbol Groups: NoRelatedSym Block
 
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_groups = {}
@@ -2474,7 +2474,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_related_symbol_groups.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request Security Group: Number of SecurityGroups specified in subscription request.
 -- Should be equal 0, when subscription is requested for all groups on the segment or individual
 -- Security IDs are listed in the criteria for subscription
@@ -2524,7 +2524,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_group.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request Security Groups: NoSecurityGroups Block
 
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_groups = {}
@@ -2583,7 +2583,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request_security_groups.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Request
 
 cme_globex_sessionmgmt_sbe_v0_2.security_list_request = {}
@@ -2645,7 +2645,7 @@ cme_globex_sessionmgmt_sbe_v0_2.security_list_request.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Related Symbol Group: Number of instruments requested. When NoSecurityGroups
 -- > 0 specified in the request, the NoRelatedSym should be equal 0
 
@@ -2694,7 +2694,7 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_group.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Related Symbol Groups: NoRelatedSym Block
 
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_groups = {}
@@ -2753,7 +2753,7 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_related_symbol_groups.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Security Group: Number of SecurityGroups specified in subscription request.
 -- Should be equal 0, when subscription is requested for all groups on the segment or individual
 -- Security IDs are listed in the criteria for subscription
@@ -2803,7 +2803,7 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Security Groups: NoSecurityGroups Block
 
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_groups = {}
@@ -2862,7 +2862,7 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request_security_groups.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request
 
 cme_globex_sessionmgmt_sbe_v0_2.market_data_request = {}
@@ -2924,7 +2924,7 @@ cme_globex_sessionmgmt_sbe_v0_2.market_data_request.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiate
 
 cme_globex_sessionmgmt_sbe_v0_2.negotiate = {}
@@ -2986,7 +2986,7 @@ cme_globex_sessionmgmt_sbe_v0_2.negotiate.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Cme Session Message body sent by the subscriber to Cme
 
 cme_globex_sessionmgmt_sbe_v0_2.client_payload = {}
@@ -3011,7 +3011,7 @@ cme_globex_sessionmgmt_sbe_v0_2.client_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Cme Session Message sent by the subscriber to Cme
 
 cme_globex_sessionmgmt_sbe_v0_2.client_message = {}
@@ -3069,7 +3069,7 @@ cme_globex_sessionmgmt_sbe_v0_2.client_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Technical Header: Cme Technical Header sent by the subscriber to Cme
 
 cme_globex_sessionmgmt_sbe_v0_2.client_technical_header = {}
@@ -3119,7 +3119,7 @@ cme_globex_sessionmgmt_sbe_v0_2.client_technical_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Tcp Frame: One technical header and the message it carries: the unit the wire repeats
 
 cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame = {}
@@ -3197,7 +3197,7 @@ local client_tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Cme Sbe Tcp Packet sent by the subscriber to Cme
 
 cme_globex_sessionmgmt_sbe_v0_2.client_packet = {}

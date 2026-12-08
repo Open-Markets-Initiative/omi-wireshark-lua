@@ -403,7 +403,7 @@ end
 -- Nyse AmexOptions BinaryGateway PillarStream 3.27 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Access: Available access on the stream
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.access = {}
@@ -431,7 +431,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.access.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Status: Status of the session configuration acknowledgement
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.ack_status = {}
@@ -465,7 +465,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.ack_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Type: Acknowledgement event type
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.ack_type = {}
@@ -509,7 +509,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.ack_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Pct: Percentage allocation the covered order is willing to surrender
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.allocation_pct = {}
@@ -537,7 +537,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.allocation_pct.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appointment Status: Indicates whether the market maker is appointed for the underlying symbol
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.appointment_status = {}
@@ -570,7 +570,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.appointment_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: CUBE auction identifier for GTX responses; zero if not used
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.auction_id = {}
@@ -598,7 +598,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.auction_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blocked By Breach Indicator: Indicates breach-based blocking status.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.blocked_by_breach_indicator = {}
@@ -633,7 +633,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.blocked_by_breach_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Blocked By Kill Switch Indicator: Indicates kill-switch blocking status.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.blocked_by_kill_switch_indicator = {}
@@ -666,7 +666,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.blocked_by_kill_switch_indicat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bold Designation: Session-level default BOLD designation
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.bold_designation = {}
@@ -703,7 +703,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bold_designation.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Action Request: Action to take when a risk limit breach occurs
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.breach_action_request = {}
@@ -738,7 +738,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.breach_action_request.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Action Response: Breach handling action applied.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.breach_action_response = {}
@@ -773,7 +773,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.breach_action_response.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Action: Specifies cancel, block and cancel, or unblock action
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.bulk_action = {}
@@ -810,7 +810,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bulk_action.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bust Correct Indicator: BustCorrectIndicator enum
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.bust_correct_indicator = {}
@@ -843,7 +843,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bust_correct_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel On Disconnect: Cancel on disconnect behavior for the session
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.cancel_on_disconnect = {}
@@ -876,7 +876,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.cancel_on_disconnect.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Scope: Specifies whether orders, quotes, or both are affected
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.cancel_scope = {}
@@ -910,7 +910,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.cancel_scope.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Transaction channel identifier of the underlying
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.channel_id = {}
@@ -938,7 +938,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.channel_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: Client order identifier unique per Username and MPID
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.cl_ord_id = {}
@@ -966,7 +966,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.cl_ord_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account: OCC clearing account number if non-default is required
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_account = {}
@@ -1007,7 +1007,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_account.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account Covered: Clearing account of the covered side if non-default
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_account_covered = {}
@@ -1048,7 +1048,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_account_covered.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account Exposed: Clearing account of the exposed side if non-default
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_account_exposed = {}
@@ -1089,7 +1089,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_account_exposed.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm: Clearing number of CMTA
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_firm = {}
@@ -1130,7 +1130,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_firm.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm Covered: Clearing firm of the covered side of the cross
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_firm_covered = {}
@@ -1171,7 +1171,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_firm_covered.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm Exposed: Clearing firm of the exposed side of the cross
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_firm_exposed = {}
@@ -1212,7 +1212,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_firm_exposed.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Number: Risk entity clearing number associated with the MPID
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_number = {}
@@ -1253,7 +1253,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.clearing_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only Indicator: Indicates whether the series is closing-only
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.closing_only_indicator = {}
@@ -1286,7 +1286,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.closing_only_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Clearing Account: Contra party clearing account
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_clearing_account = {}
@@ -1327,7 +1327,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_clearing_account.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Clearing Firm: Contra party clearing firm number
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_clearing_firm = {}
@@ -1368,7 +1368,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_clearing_firm.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Covered Or Uncovered: Identifies exposed or covered side for contra
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_covered_or_uncovered = {}
@@ -1402,7 +1402,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_covered_or_uncovered.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cross Type: Cross type of the contra side
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_cross_type = {}
@@ -1438,7 +1438,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_cross_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Customer Or Firm: Contra side capacity
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_customer_or_firm = {}
@@ -1476,7 +1476,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_customer_or_firm.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Market Maker: Contra party Market Maker identifier
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_market_maker = {}
@@ -1517,7 +1517,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_market_maker.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Mpid: Contra party MPID
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_mpid = {}
@@ -1558,7 +1558,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_mpid.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Open Close: Contra side open/close indicator
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_open_close = {}
@@ -1592,7 +1592,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.contra_open_close.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: Number of underlying shares per option contract
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.contract_multiplier = {}
@@ -1620,7 +1620,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.contract_multiplier.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count Calculation: Current calculated count value.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.count_calculation = {}
@@ -1648,7 +1648,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.count_calculation.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count Limit: Count-based limit for applicable risk control types
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.count_limit = {}
@@ -1676,7 +1676,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.count_limit.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Covered Or Uncovered: Identifies exposed or covered side of this order
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.covered_or_uncovered = {}
@@ -1710,7 +1710,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.covered_or_uncovered.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Client-assigned identifier for the cross order
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.cross_id = {}
@@ -1738,7 +1738,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.cross_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Total executed quantity for the order
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.cum_qty = {}
@@ -1766,7 +1766,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.cum_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Id: Exchange-assigned transaction identifier for both sides of a trade
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.deal_id = {}
@@ -1794,7 +1794,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.deal_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deliver To Comp Id: Market maker MPID for directed or PFOF orders, or override default routing
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.deliver_to_comp_id = {}
@@ -1835,7 +1835,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.deliver_to_comp_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq: End sequence (ignored for write request)
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.end_seq = {}
@@ -1863,7 +1863,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.end_seq.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Id: User-defined takedown group applied to all quotes in the message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.group_id = {}
@@ -1891,7 +1891,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.group_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioc Attribution: Controls inclusion or exclusion of IOC and GTX orders in activity-based
 -- calculations and cancellations
 
@@ -1926,7 +1926,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.ioc_attribution.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of the current fill or partial fill
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.last_px = {}
@@ -1960,7 +1960,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.last_px.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Quantity executed in this execution event
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.last_qty = {}
@@ -1988,7 +1988,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.last_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Remaining quantity open on the order
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.leaves_qty = {}
@@ -2016,7 +2016,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.leaves_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Open Close: Per-leg open or close indicators for complex orders only
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_open_close = {}
@@ -2049,7 +2049,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_open_close.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: Quantity ratio for the leg used to derive leg order quantity
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_ratio_qty = {}
@@ -2077,7 +2077,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_ratio_qty.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Side of the leg
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_side = {}
@@ -2110,7 +2110,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_side.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol Id: Identifier of the leg security
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_symbol_id = {}
@@ -2138,7 +2138,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_symbol_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legal Width Multiplier: Multiplier applied to standard legal width auctions and quoting
 -- obligations
 
@@ -2167,7 +2167,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.legal_width_multiplier.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Liquidity indicator for the execution
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.liquidity_indicator = {}
@@ -2208,7 +2208,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.liquidity_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listed Mic: Market Identifier Code of the primary market
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.listed_mic = {}
@@ -2249,7 +2249,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.listed_mic.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Reqd U 81: Locate requirement indicator
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.locate_reqd_u_81 = {}
@@ -2281,7 +2281,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.locate_reqd_u_81.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luldmpv: Numeric value of the Minimum Price Variation for LULD bands for securities belonging to
 -- the MPVClass.
 
@@ -2316,7 +2316,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.luldmpv.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker: Market maker identifier required for market maker capacity
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.market_maker = {}
@@ -2357,7 +2357,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.market_maker.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Maturity date of the option in YYYYMMDD format
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.maturity_date = {}
@@ -2397,7 +2397,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.maturity_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor: Maximum floor quantity; must be zero for complex orders
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.max_floor = {}
@@ -2425,7 +2425,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.max_floor.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Order Price: Maximum allowable order entry price
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.max_order_price = {}
@@ -2459,7 +2459,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.max_order_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Order Quantity: Maximum allowable order quantity for the session
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.max_order_quantity = {}
@@ -2487,7 +2487,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.max_order_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: Market Identifier Code of the connected market
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mic = {}
@@ -2516,7 +2516,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mic.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum execution quantity; must be zero for complex orders
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.min_qty = {}
@@ -2544,7 +2544,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.min_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Sent Time: Customer-provided sending time in nanoseconds since epoch
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mm_sent_time = {}
@@ -2572,7 +2572,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mm_sent_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Type: Market maker role/type for the appointed symbol
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mm_type = {}
@@ -2609,7 +2609,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mm_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mode: Mode requested
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mode = {}
@@ -2637,7 +2637,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mode.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mp Sub Id: Customer-defined trading desk or entity identifier
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mp_sub_id = {}
@@ -2678,7 +2678,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mp_sub_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Firm identifier; must match original order on cancel/replace
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mpid = {}
@@ -2719,7 +2719,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mpid.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Status: Status of the MPID
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mpid_status = {}
@@ -2753,7 +2753,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mpid_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Class Id: Identification number of the MPV class
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mpv_class_id = {}
@@ -2781,7 +2781,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mpv_class_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Class Name: Name of the minimum price variant class
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mpv_class_name = {}
@@ -2822,7 +2822,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mpv_class_name.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Level Name: Name of the minimum price variant level
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mpv_level_name = {}
@@ -2847,7 +2847,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mpv_level_name.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Total message length, including this header
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.msg_length = {}
@@ -2875,7 +2875,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.msg_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Pillar stream message type
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.msg_type = {}
@@ -2931,7 +2931,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.msg_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multileg Reporting Type: Indicates single-leg, multi-leg, or individual leg execution
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.multileg_reporting_type = {}
@@ -2965,7 +2965,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.multileg_reporting_type.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq: Next sequence number
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.next_seq = {}
@@ -2993,7 +2993,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.next_seq.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nyse Symbol: Pillar market data symbology
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.nyse_symbol = {}
@@ -3018,7 +3018,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.nyse_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occ Symbol Root: OCC root symbol for the option series
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.occ_symbol_root = {}
@@ -3043,7 +3043,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.occ_symbol_root.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close U 81: Sender’s open/close position
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.open_close_u_81 = {}
@@ -3077,7 +3077,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.open_close_u_81.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optional Data: Customer-defined clearing optional data with restricted ASCII characters
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.optional_data = {}
@@ -3118,7 +3118,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.optional_data.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optional Data Covered: Customer-defined clearing optional data for the covered side
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.optional_data_covered = {}
@@ -3159,7 +3159,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.optional_data_covered.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optional Data Exposed: Customer-defined clearing optional data for the exposed side
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.optional_data_exposed = {}
@@ -3200,7 +3200,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.optional_data_exposed.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Limit Price: Order entry limit price range for this MPV level
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.order_entry_limit_price = {}
@@ -3234,7 +3234,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.order_entry_limit_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Exchange-assigned identifier of the most recent order
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.order_id = {}
@@ -3262,7 +3262,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Update Ack Subscription: Subscription for unsolicited order priority update and
 -- repricing acknowledgements
 
@@ -3297,7 +3297,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.order_priority_update_ack_subs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Total order quantity
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.order_qty = {}
@@ -3325,7 +3325,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.order_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: Original client order ID for cancel/replace; zero for new orders
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.orig_cl_ord_id = {}
@@ -3353,7 +3353,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.orig_cl_ord_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Type: Participant classification
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.participant_type = {}
@@ -3385,7 +3385,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.participant_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: User password in plain text
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.password = {}
@@ -3426,7 +3426,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.password.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage Limit: Percentage-based limit for applicable risk control types
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.percentage_limit = {}
@@ -3454,7 +3454,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.percentage_limit.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Liquidity Indicator: Pre-liquidity status indicator
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.pre_liquidity_indicator = {}
@@ -3497,7 +3497,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.pre_liquidity_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price; net limit price for complex orders
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.price = {}
@@ -3531,7 +3531,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale: Decimal scale applied to USD-based limits
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.price_scale = {}
@@ -3564,7 +3564,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.price_scale.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Indicates whether the option is a put or a call
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.put_or_call = {}
@@ -3597,7 +3597,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.put_or_call.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quote quantity
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.quantity = {}
@@ -3625,7 +3625,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quoting Mpv: Quoting minimum price variation for this MPV level
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.quoting_mpv = {}
@@ -3659,7 +3659,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.quoting_mpv.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Matching engine reason code qualifying the event
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reason_code = {}
@@ -4048,7 +4048,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reason_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Cl Ord Id: Client-assigned identifier referencing the incoming modify, cancel, or bulk cancel
 -- request
 
@@ -4077,7 +4077,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.ref_cl_ord_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reinstatement Required By Other: Indicates whether other Risk User approval is required.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reinstatement_required_by_other = {}
@@ -4110,7 +4110,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reinstatement_required_by_othe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reinstatement Required By Self: Indicates whether self reinstatement approval is required.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reinstatement_required_by_self = {}
@@ -4143,7 +4143,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reinstatement_required_by_self
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Type: Identifies the type of request message that was rejected.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reject_type = {}
@@ -4183,7 +4183,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reject_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repeating Groups: Number of repeating quote acknowledgement groups included
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.repeating_groups = {}
@@ -4211,7 +4211,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.repeating_groups.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_1 = {}
@@ -4239,7 +4239,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_16 = {}
@@ -4267,7 +4267,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_16.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 190: Reserved for future use
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_190 = {}
@@ -4295,7 +4295,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_190.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 199: Reserved for future use
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_199 = {}
@@ -4323,7 +4323,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_199.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_2 = {}
@@ -4351,7 +4351,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_2.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 20: Reserved for future use
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_20 = {}
@@ -4379,7 +4379,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_20.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 200: Reserved for future use.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_200 = {}
@@ -4407,7 +4407,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_200.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_4 = {}
@@ -4435,7 +4435,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_4.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 49: Reserved for future use
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_49 = {}
@@ -4463,7 +4463,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_49.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 50: Reserved for future use
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_50 = {}
@@ -4491,7 +4491,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.reserved_50.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Ack Type: RiskAckType enum
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_ack_type = {}
@@ -4519,7 +4519,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_ack_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Action Type: Specifies the risk action to perform
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_action_type = {}
@@ -4559,7 +4559,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_action_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Control Activation: Indicates whether the risk control is enabled or disabled
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_control_activation = {}
@@ -4592,7 +4592,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_control_activation.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Control Type: Specifies the type of risk control being configured
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_control_type = {}
@@ -4642,7 +4642,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_control_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Minimum Value: Minimum value threshold for applying the risk control
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_minimum_value = {}
@@ -4670,7 +4670,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_minimum_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Range Id: Quantity or price range identifier for the risk limit
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_range_id = {}
@@ -4698,7 +4698,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_range_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk User Crd: CRD of the firm that owns the risk control
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_user_crd = {}
@@ -4726,7 +4726,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_user_crd.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk User Type: Type of firm that owns the risk control
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_user_type = {}
@@ -4760,7 +4760,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_user_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpimpv: Numeric value of the Minimum Price Variation for Retail Price Improvement (RPI) orders
 -- for securities belonging to the MPVClass.
 
@@ -4795,7 +4795,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.rpimpv.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Prevention: Session-level default self-trade prevention setting
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.self_trade_prevention = {}
@@ -4830,7 +4830,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.self_trade_prevention.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Type U 81: Self-trade prevention setting applied to all quotes in the message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.self_trade_type_u_81 = {}
@@ -4866,7 +4866,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.self_trade_type_u_81.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq: Sequence number, starting from 1
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.seq = {}
@@ -4894,7 +4894,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.seq.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Length: Length of sequenced data message including this field
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.seq_msg_length = {}
@@ -4922,7 +4922,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.seq_msg_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Type: Code identifying this message type
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.seq_msg_type = {}
@@ -5044,7 +5044,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.seq_msg_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Index: Options series index used for order entry
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.series_index = {}
@@ -5072,7 +5072,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.series_index.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Type: Indicates whether the series is standard or another type
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.series_type = {}
@@ -5104,7 +5104,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.series_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sess: 32 bit session id (env_id[31:24], sess_num[23:0])
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.sess = {}
@@ -5132,7 +5132,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.sess.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side U 81: Optional side change; zero indicates no change
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.side_u_81 = {}
@@ -5166,7 +5166,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.side_u_81.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Seq: Start sequence number
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.start_seq = {}
@@ -5194,7 +5194,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.start_seq.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Pillar Status Code
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.status = {}
@@ -5241,7 +5241,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px: Trigger price for stop and stop limit orders; must be zero for complex orders
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.stop_px = {}
@@ -5275,7 +5275,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.stop_px.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price of the option series
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.strike_price = {}
@@ -5309,7 +5309,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.strike_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Id: Customer-defined sub-identifier applied to all repeating group entries for STP
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.sub_id = {}
@@ -5350,7 +5350,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.sub_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Msg Length: Length of sub message including this field
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.sub_msg_length = {}
@@ -5378,7 +5378,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.sub_msg_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Msg Type: Code identifying sub message type
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.sub_msg_type = {}
@@ -5406,7 +5406,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.sub_msg_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Eligibility: Session-level permission controlling eligible symbol types
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.symbol_eligibility = {}
@@ -5439,7 +5439,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.symbol_eligibility.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Identifier of the security; both sides of a cross must match
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.symbol_id = {}
@@ -5467,7 +5467,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.symbol_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Cancel Mpid: Optional MPID to scope cancellations to a specific firm
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.target_cancel_mpid = {}
@@ -5508,7 +5508,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.target_cancel_mpid.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Cancel Username: Optional username to scope cancellations to a specific session
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.target_cancel_username = {}
@@ -5533,7 +5533,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.target_cancel_username.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Symbol Indicator: Indicates whether the symbol is a production or test symbol
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.test_symbol_indicator = {}
@@ -5566,7 +5566,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.test_symbol_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold Breach Level: Threshold level that was breached.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.threshold_breach_level = {}
@@ -5599,7 +5599,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.threshold_breach_level.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Preference: Queue or reject orders when throttled
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.throttle_preference = {}
@@ -5632,7 +5632,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.throttle_preference.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Threshold: Maximum number of inbound messages allowed in the throttle window
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.throttle_threshold = {}
@@ -5660,7 +5660,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.throttle_threshold.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Window: Time window in milliseconds over which throttling is enforced
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.throttle_window = {}
@@ -5688,7 +5688,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.throttle_window.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Limit: Rolling time window in microseconds for activity-based risk controls
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.time_limit = {}
@@ -5716,7 +5716,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.time_limit.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Message timestamp
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.timestamp = {}
@@ -5744,7 +5744,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.timestamp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mpv: Trading minimum price variation for this MPV level
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.trading_mpv = {}
@@ -5778,7 +5778,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.trading_mpv.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time Timestamp 8: Exchange application time
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.transact_time_timestamp_8 = {}
@@ -5806,7 +5806,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.transact_time_timestamp_8.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time U 648: Exchange application time
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.transact_time_u_648 = {}
@@ -5834,7 +5834,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.transact_time_u_648.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type: Type of the underlying security
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.underlying_type = {}
@@ -5884,7 +5884,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.underlying_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Calculation 1: USD calculation – Open ALL orders.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_calculation_1 = {}
@@ -5912,7 +5912,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_calculation_1.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Calculation 2: USD calculation – Open auction orders.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_calculation_2 = {}
@@ -5940,7 +5940,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_calculation_2.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Calculation 3: USD calculation – Executed ALL orders.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_calculation_3 = {}
@@ -5968,7 +5968,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_calculation_3.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Calculation 4: USD calculation – Executed auction orders.
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_calculation_4 = {}
@@ -5996,7 +5996,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_calculation_4.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usd Limit: Dollar-based limit value for applicable risk control types
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_limit = {}
@@ -6024,7 +6024,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.usd_limit.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Data: Customer-defined free text with restricted ASCII characters
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.user_data = {}
@@ -6065,7 +6065,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.user_data.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Session Status: Status of the gateway session
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.user_session_status = {}
@@ -6099,7 +6099,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.user_session_status.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Session Type: Permission type assigned to the gateway session
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.user_session_type = {}
@@ -6134,7 +6134,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.user_session_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Gateway session identifier (SenderCompID)
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.username = {}
@@ -6159,7 +6159,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.username.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: Stream identifier value (stream_type[31:24], user_id[23:8], sub_id[7:0])
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.value = {}
@@ -6187,7 +6187,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Protocol version, should be 1.1
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.version = {}
@@ -6228,7 +6228,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.version.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Away From Display: Indicates whether working price differs from display price
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.working_away_from_display = {}
@@ -6261,7 +6261,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.working_away_from_display.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Price: Current working price, which may differ from display price
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.working_price = {}
@@ -6300,7 +6300,7 @@ end
 -- Dissect Nyse AmexOptions BinaryGateway PillarStream 3.27
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Group: Complex Series Request Acknowledgement repeating groups
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_group = {}
@@ -6356,7 +6356,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.leg_group.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Series Request Acknowledgement Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.complex_series_request_acknowledgement_message = {}
@@ -6428,7 +6428,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.complex_series_request_acknowl
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Control Alert Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_control_alert_message = {}
@@ -6566,7 +6566,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_control_alert_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Control Acknowledgement Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_control_acknowledgement_message = {}
@@ -6719,7 +6719,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_control_acknowledgement_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Layer Reject Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.application_layer_reject_message = {}
@@ -6796,7 +6796,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.application_layer_reject_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Pillar Stream Protocol Stream Identifier
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.stream_id = {}
@@ -6842,7 +6842,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.stream_id.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Msg Id: Pillar reference sequenced message identifier
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.ref_seq_msg_id = {}
@@ -6888,7 +6888,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.ref_seq_msg_id.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Correct Message: Trade Bust/Correct Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.trade_bust_correct_message = {}
@@ -6973,7 +6973,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.trade_bust_correct_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Msg Header: Pillar Stream Sub Message Item Header
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.sub_msg_header = {}
@@ -7019,7 +7019,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.sub_msg_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optional Order Add On
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.optional_order_add_on = {}
@@ -7085,7 +7085,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.optional_order_add_on.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.execution_report_message = {}
@@ -7247,7 +7247,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.execution_report_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Update Acknowledgment Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.order_priority_update_acknowledgment_message = {}
@@ -7329,7 +7329,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.order_priority_update_acknowle
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bitfield Flow Indicator: Indicates whether the inbound message was throttled
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.bitfield_flow_indicator = {}
@@ -7377,7 +7377,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bitfield_flow_indicator.dissec
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Single Complex Modify Cancel Request Acknowledgment And Urout Message: Order Single/Complex
 -- Modify/Cancel Request Acknowledgment and UROUT Message
 
@@ -7490,7 +7490,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.order_single_complex_modify_ca
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack With Id Group: Quote acknowledgment structure including OrderID for Bulk Quote
 -- acknowledgments
 
@@ -7567,7 +7567,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.quote_ack_with_id_group.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Acknowledgment Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.bulk_quote_acknowledgment_message = {}
@@ -7648,7 +7648,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bulk_quote_acknowledgment_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Group: Quote acknowledgment structure for Bulk Quote acknowledgments
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.quote_ack_group = {}
@@ -7720,7 +7720,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.quote_ack_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Acknowledgment Type 294 Message: Bulk Quote Acknowledgment Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.bulk_quote_acknowledgment_type_294_message = {}
@@ -7801,7 +7801,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bulk_quote_acknowledgment_type
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bitfield Order Instructions: Order instructions, attributes, and modifiers for single-leg and
 -- complex options.
 
@@ -7943,7 +7943,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bitfield_order_instructions.di
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order And Cancel Replace Acknowledgement Message: Order and Cancel/Replace Acknowledgement
 -- Message
 
@@ -8071,7 +8071,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.order_and_cancel_replace_ackno
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Configuration Acknowledgement Message: Provides the current configured session settings
 -- and acknowledgement status for a session configuration request
 
@@ -8173,7 +8173,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.session_configuration_acknowle
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Market Maker Symbol Appointment Reference Data Message: Publishes appointment information
 -- for market makers for each appointed underlying symbol
 
@@ -8251,7 +8251,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.options_market_maker_symbol_ap
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Configuration Message: Publishes the current configuration and status of each MPID
 -- configured on a gateway session
 
@@ -8320,7 +8320,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mpid_configuration_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv Level Definition: Defines a single minimum price variant level within an MPV class
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.mpv_level_definition = {}
@@ -8378,7 +8378,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.mpv_level_definition.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Price Variant Level Reference Data Message: Defines one or more minimum price variant
 -- levels within a single MPV class
 
@@ -8447,7 +8447,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.minimum_price_variant_level_re
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Price Variant Class Reference Data Message: Defines a minimum price variant class and its
 -- identifying attributes
 
@@ -8512,7 +8512,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.minimum_price_variant_class_re
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Reference Data Message: Publishes reference data for each options series, including series
 -- index and symbology required for order entry
 
@@ -8592,7 +8592,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.series_reference_data_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Reference Data Message: Publishes reference data for each underlying symbol
 -- configured for trading
 
@@ -8672,7 +8672,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.underlying_symbol_reference_da
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sequenced Message: Branch
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.server_sequenced_message = {}
@@ -8755,7 +8755,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.server_sequenced_message.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Header: Pillar Stream Sequenced Message Header
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.seq_msg_header = {}
@@ -8801,7 +8801,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.seq_msg_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Id: Pillar Stream Sequenced Message Identifier
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.seq_msg_id = {}
@@ -8847,7 +8847,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.seq_msg_id.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Header: Pillar Stream Message Header
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.msg_header = {}
@@ -8893,7 +8893,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.msg_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Seq Msg: Used to transmit a stream message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.server_seq_msg = {}
@@ -8967,7 +8967,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.server_seq_msg.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Response: Response to Close Message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.close_response = {}
@@ -9025,7 +9025,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.close_response.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Response: Response to Open
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.open_response = {}
@@ -9086,7 +9086,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.open_response.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Heartbeat must be sent once a second
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.heartbeat = {}
@@ -9138,7 +9138,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.heartbeat.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Avail: The message contains stream ID and sequence of next message on stream
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.stream_avail = {}
@@ -9199,7 +9199,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.stream_avail.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: Pillar Stream Login Response Message Branch
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.login_response = {}
@@ -9257,7 +9257,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.login_response.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Branch
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.server_message = {}
@@ -9293,7 +9293,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.server_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Pillar Message: Pillar Stream message sent by Pillar
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.server_pillar_message = {}
@@ -9313,7 +9313,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.server_pillar_message.dissect 
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Series Leg Group: Repeating group defining each leg of the complex series
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.complex_series_leg_group = {}
@@ -9363,7 +9363,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.complex_series_leg_group.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Series Request Message: Request to create a new complex options series with up to
 -- twelve legs
 
@@ -9435,7 +9435,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.new_complex_series_request_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Action Request Message: Request to query risk entities, invoke kill switch actions, or
 -- approve reinstatement for Pillar risk controls
 
@@ -9532,7 +9532,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_action_request_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Limit Update Request Message: Request to create, update, activate, or deactivate Pillar risk
 -- control limits for entitled risk entities
 
@@ -9653,7 +9653,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.risk_limit_update_request_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Cancel Request Type 224 Message: Request to cancel orders in bulk based on symbol, side, and
 -- user or firm criteria
 
@@ -9734,7 +9734,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bulk_cancel_request_type_224_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Cancel Request Type 223 Message: Request to cancel orders and/or market maker quotes in bulk
 -- based on specified criteria
 
@@ -9817,7 +9817,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bulk_cancel_request_type_223_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Covered
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.covered = {}
@@ -9911,7 +9911,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.covered.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exposed
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.exposed = {}
@@ -10005,7 +10005,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.exposed.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross Message: Used to submit cross orders for single-leg or complex options
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.new_order_cross_message = {}
@@ -10091,7 +10091,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.new_order_cross_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bitfield Quote Inst: Quote instructions, attributes, and modifiers for market maker quotes
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.bitfield_quote_inst = {}
@@ -10142,7 +10142,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.bitfield_quote_inst.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Group: Repeating group containing one to twenty single-sided market maker quotes
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.quote_request_group = {}
@@ -10196,7 +10196,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.quote_request_group.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Bulk Quote Type 259 Message: Allows a market maker to submit up to 20 single-sided quotes for
 -- the same underlying in a single message
 
@@ -10283,7 +10283,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.new_bulk_quote_type_259_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Bulk Quote Type 243 Message: Allows a market maker to submit up to 20 single-sided quotes for
 -- the same underlying in a single message
 
@@ -10370,7 +10370,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.new_bulk_quote_type_243_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Request Message: Request to reduce order quantity while preserving order ranking and
 -- original OrderID
 
@@ -10441,7 +10441,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.order_modify_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message: Request to cancel a single targeted single-leg or complex order
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.order_cancel_request_message = {}
@@ -10502,7 +10502,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.order_cancel_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: Used to submit new single-leg or complex option orders and cancel/replace
 -- requests
 
@@ -10603,7 +10603,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.new_order_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Filler Message: This message type is used to increase the next expected sequence number
 -- of a TG stream by 1 on a given gateway session.
 
@@ -10623,7 +10623,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.sequenced_filler_message.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Configuration Request Message: Request to update gateway session configuration settings
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.session_configuration_request_message = {}
@@ -10697,7 +10697,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.session_configuration_request_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sequenced Message: Branch
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.client_sequenced_message = {}
@@ -10760,7 +10760,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.client_sequenced_message.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Seq Msg: Used to transmit a stream message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.client_seq_msg = {}
@@ -10834,7 +10834,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.client_seq_msg.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close: Request close stream
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.close = {}
@@ -10889,7 +10889,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.close.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: Request open a stream for reading or writing
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.open = {}
@@ -10956,7 +10956,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.open.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: Client must send Login before any other message
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.login_message = {}
@@ -11020,7 +11020,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.login_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Branch
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.client_message = {}
@@ -11052,7 +11052,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_27.client_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Pillar Message: Pillar Stream message sent by the member firm
 
 nyse_amexoptions_binarygateway_pillarstream_v3_27.client_pillar_message = {}

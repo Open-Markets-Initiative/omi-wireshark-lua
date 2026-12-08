@@ -258,7 +258,7 @@ end
 -- Miax MiaxOptions ComplexTopOfMarket Mach 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active On Miax: Indicates if this symbol is tradable on MIAX in the current session: “A” = Active
 -- (tradable) on MIAX “I” = Inactive (not tradable) on MIAX
 
@@ -292,7 +292,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.active_on_miax.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Condition: Top of Strategy Market Quote Conditions
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.bid_condition = {}
@@ -330,7 +330,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.bid_condition.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- C To M Version: Eg: CTOM01.01
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.c_to_m_version = {}
@@ -355,7 +355,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.c_to_m_version.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type: “C” = Call, “P” = Put
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.call_or_put = {}
@@ -388,7 +388,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.call_or_put.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.closing_time = {}
@@ -413,7 +413,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.closing_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Bid Price: MIAX Best Bid net price.
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.compact_bid_price = {}
@@ -447,7 +447,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_bid_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Bid Size: Aggregate size at MIAX Best Bid Net Price
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.compact_bid_size = {}
@@ -475,7 +475,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_bid_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Offer Price: MIAX Best Offer net price
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.compact_offer_price = {}
@@ -509,7 +509,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_offer_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Offer Size: Aggregate size at MIAX Best Bid Net Price
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.compact_offer_size = {}
@@ -537,7 +537,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_offer_size.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Price: MIAX Best price at the time stated in Timestamp and side specified in Message
 -- Type.
 
@@ -572,7 +572,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Size: Aggregate size at MIAX Best Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -601,7 +601,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason: Values: “A” = This event resulted from automatic/market driven event “M” = MIAX
 -- manually initiated this event
 
@@ -635,7 +635,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.event_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
 -- Specifies number of nano-seconds since the seconds specified in “Expected Event Time Seconds”
 -- field.
@@ -665,7 +665,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.expected_event_time_nano_seconds_p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
 -- in conjunction with the Nano-seconds part field.
 
@@ -701,7 +701,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.expected_event_time_seconds_part.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.expiration_date = {}
@@ -730,7 +730,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.expiration_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of this individual leg
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.leg_ratio_qty = {}
@@ -758,7 +758,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.leg_ratio_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of this individual leg
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.leg_side = {}
@@ -791,7 +791,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.leg_side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
 -- acceptance as per MIAX rules
 
@@ -826,7 +826,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.liquidity_acceptance_increment_ind
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.long_term_option = {}
@@ -859,7 +859,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.long_term_option.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.message_type = {}
@@ -902,7 +902,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Miax Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by MIAX
 
@@ -937,7 +937,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.miax_bbo_posting_increment_indicat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Time at which this product is added/updated on MIAX system today.
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.nanoseconds = {}
@@ -965,7 +965,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.nanoseconds.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Price: The net transaction price of the complex package. (Leg component prices times base
 -- sizes +/- other leg component prices times their base sizes, split pricing accounted for)
 
@@ -1000,7 +1000,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.net_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of Legs. Variable from 2 to 8
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.number_of_legs = {}
@@ -1028,7 +1028,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.number_of_legs.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Condition: Top of Strategy Market Quote Conditions
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.offer_condition = {}
@@ -1066,7 +1066,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.offer_condition.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.opening_time = {}
@@ -1091,7 +1091,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.opening_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
 -- quote/trade from this Underlying market:
 
@@ -1140,7 +1140,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.opening_underlying_market_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet, including the header and application data
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.packet_length = {}
@@ -1168,7 +1168,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.packet_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Mach protocol packet type
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.packet_type = {}
@@ -1203,7 +1203,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.packet_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Quote Width: Maximum allowable width for a quote for this Option during regular trading
 -- in order to be considered as Priority Quote. 0 when Priority Quote Width is not applicable.
 
@@ -1238,7 +1238,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.priority_quote_width.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: MIAX Product ID mapped to a given option. It is assigned per trading session and is
 -- valid for that session.
 
@@ -1267,7 +1267,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.product_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_1 = {}
@@ -1295,7 +1295,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_1.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use **
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_10 = {}
@@ -1323,7 +1323,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_10.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_16 = {}
@@ -1351,7 +1351,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_16.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_2 = {}
@@ -1379,7 +1379,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_4 = {}
@@ -1407,7 +1407,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_4.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_8 = {}
@@ -1435,7 +1435,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_8.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restricted Option
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.restricted_option = {}
@@ -1468,7 +1468,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.restricted_option.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
 -- message gets sent again.
 
@@ -1509,7 +1509,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.seconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.security_symbol = {}
@@ -1534,7 +1534,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.security_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this data packet
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.sequence_number = {}
@@ -1562,7 +1562,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: MIAX assigned ID for the current trading session
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.session_id = {}
@@ -1590,7 +1590,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.session_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.session_number = {}
@@ -1618,7 +1618,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.session_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: MIAX Strategy ID is assigned per trading day and is valid only for that day.
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.strategy_id = {}
@@ -1646,7 +1646,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.strategy_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.strike_price = {}
@@ -1680,7 +1680,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.strike_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status: “S” = Start of System hours “C” = End of System hours, “1”
 -- = Start of Test Session (sent before tests). “2” = End of Test Session.
 
@@ -1716,7 +1716,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.system_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Market Quote Condition: Top of Strategy Market Quote Conditions
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.top_of_market_quote_condition = {}
@@ -1750,7 +1750,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.top_of_market_quote_condition.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Trade Condition Type
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.trade_condition = {}
@@ -1783,7 +1783,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.trade_condition.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique Complex Trade ID assigned to every trade.
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.trade_id = {}
@@ -1811,7 +1811,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.trade_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Number of strategies executed in this trade
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.trade_size = {}
@@ -1839,7 +1839,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.trade_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: “H” = MIAX has halted trading for this Underlying Symbol, “R” = MIAX will resume
 -- trading (reopen) for this Underlying Symbol, “O” = MIAX will open trading for this Underlying
 -- Symbol
@@ -1875,7 +1875,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.trading_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option.
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.underlying_symbol = {}
@@ -1900,7 +1900,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.underlying_symbol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Reason: “N” – New strategy created
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.update_reason = {}
@@ -1933,7 +1933,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.update_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Bid Price: MIAX Best Bid net price.
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.wide_bid_price = {}
@@ -1967,7 +1967,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_bid_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Bid Size: Aggregate size at MIAX Best Bid Net Price
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.wide_bid_size = {}
@@ -1995,7 +1995,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_bid_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Offer Price: MIAX Best Offer net price
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.wide_offer_price = {}
@@ -2029,7 +2029,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_offer_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Offer Size: Aggregate size at MIAX Best Bid Net Price
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.wide_offer_size = {}
@@ -2057,7 +2057,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_offer_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Price: MIAX Best price at the time stated in Timestamp and side specified in Message Type.
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.wide_price = {}
@@ -2091,7 +2091,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Size: Aggregate size at MIAX Best Price at the time stated in Timestamp and side specified
 -- in Message Type
 
@@ -2120,7 +2120,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.timestamp = {}
@@ -2175,7 +2175,7 @@ end
 -- Dissect Miax MiaxOptions ComplexTopOfMarket Mach 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Trading Status Message: This message format will be used to notify firms of changes to
 -- the trading status of all the options of an underlying
 
@@ -2238,7 +2238,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.underlying_trading_status_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trade Message: This is the message format that will be used to disseminate Trades that
 -- are resulting from executions on MIAX during the current trading session
 
@@ -2309,7 +2309,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.strategy_trade_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Offer
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.wide_offer = {}
@@ -2367,7 +2367,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_offer.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Bid
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.wide_bid = {}
@@ -2425,7 +2425,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_bid.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Complex Double Sided Top Of Market Message: This is the message format that will be used to
 -- disseminate both sides of the MIAX top of market for strategies (cMBBO) with net prices or
 -- aggregate sizes which cannot be specified in the compact format.
@@ -2481,7 +2481,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_complex_double_sided_top_of_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Offer
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.compact_offer = {}
@@ -2539,7 +2539,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_offer.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Bid
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.compact_bid = {}
@@ -2597,7 +2597,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_bid.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Complex Double Sided Top Of Market Message: This is the message format that will be used
 -- to disseminate both sides of the MIAX top of market for strategies (cMBBO) with low net price and
 -- small aggregate size.
@@ -2653,7 +2653,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_complex_double_sided_top_o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Complex Top Of Market Offer Message: This is the message format that will be used to
 -- disseminate MIAX Complex Top of Market for strategies with high net price or large aggregate MIAX
 -- Best Offer (MBBO) size.
@@ -2721,7 +2721,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_complex_top_of_market_offer_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Complex Top Of Market Bid Message: This is the message format that will be used to
 -- disseminate MIAX Complex Top of Market for strategies with high net price or large aggregate MIAX
 -- Best Bid or Offer (MBBO) size.
@@ -2789,7 +2789,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.wide_complex_top_of_market_bid_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Complex Top Of Market Offer Message: This is the message format that will be used to
 -- disseminate each side of the MIAX Top of Market for options with low premiums and small aggregate
 -- MIAX Best Bid or Offer (MBBO) size
@@ -2857,7 +2857,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_complex_top_of_market_offe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Complex Top Of Market Bid Message: This is the message format that will be used to
 -- disseminate each side of the MIAX Complex Top of Market for options with low Net Price and small
 -- aggregate MIAX Best Bid or Offer (MBBO) size
@@ -2925,7 +2925,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_complex_top_of_market_bid_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: This message format is used to notify the firms of the state changes of the
 -- system. This is a notification that applies to each Underlying group. Firms can use notifications
 -- as triggers in their system to ensure electronic synchronization of systems.
@@ -2981,7 +2981,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.system_state_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Definition: Complex Strategy Number of Legs
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.leg_definition = {}
@@ -3045,7 +3045,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.leg_definition.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Definition Message: This is the message format that will be used to disseminate
 -- stock option strategies traded on MIAX for the current session.
 
@@ -3145,7 +3145,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.complex_strategy_definition_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Update: This is the message format that will be used to disseminate all Option series
 -- traded on MIAX for the current session. The product ID sent in this message is what will be
 -- disseminated in Top of Market BBO and Last Sale messages.
@@ -3257,7 +3257,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.series_update.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Time Message: This is the message format that will be used to disseminate the “seconds”
 -- part of the timestamp that is applicable to all messages that are sent in the current second.
 
@@ -3307,7 +3307,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.system_time_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.data = {}
@@ -3338,7 +3338,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.data.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.application_message = {}
@@ -3393,7 +3393,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.application_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.end_of_session = {}
@@ -3412,7 +3412,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.end_of_session.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach Start of session
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.start_of_session = {}
@@ -3431,7 +3431,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.start_of_session.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.heartbeat = {}
@@ -3450,7 +3450,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.heartbeat.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.payload = {}
@@ -3473,7 +3473,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.mach_packet_header = {}
@@ -3527,7 +3527,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.mach_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.mach_message = {}
@@ -3587,7 +3587,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.mach_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet
 
 miax_miaxoptions_complextopofmarket_mach_v1_1.packet = {}

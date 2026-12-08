@@ -266,7 +266,7 @@ end
 -- Nasdaq NsmEquities NoiView AsciiItch 3.0.2013 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in NASDAQ systems in a
 -- live/production, test, or demo state.
 
@@ -300,7 +300,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.authenticity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Price: The price at which the cross occurred.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.cross_price = {}
@@ -347,7 +347,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.cross_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Denotes the type of NASDAQ cross for which the NOII message is being generated.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.cross_type = {}
@@ -381,7 +381,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.cross_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Reference Price: Indicates price at which the NOII shares are being calculated.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.current_reference_price = {}
@@ -428,7 +428,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.current_reference_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the issue.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.current_trading_state = {}
@@ -463,7 +463,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.current_trading_state.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product (ETP).
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.etp_flag = {}
@@ -501,7 +501,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.etp_flag.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integeral relationship of the ETP to the underlying index.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.etp_leverage_factor = {}
@@ -541,7 +541,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.etp_leverage_factor.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.event_code = {}
@@ -579,7 +579,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.event_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: A hypothetical auction-clearing price for cross orders only.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.far_price = {}
@@ -626,7 +626,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.far_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: Indicates when a firm is not in compliance with NASDAQ continued
 -- listing requirements.
 
@@ -689,7 +689,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.financial_status_indicator.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Indicates the market side of the imbalance.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.imbalance_direction = {}
@@ -724,7 +724,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.imbalance_direction.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Shares: Number of shares not paired at the Current Reference Price.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.imbalance_shares = {}
@@ -764,7 +764,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.imbalance_shares.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.inverse_indicator = {}
@@ -797,7 +797,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.inverse_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the NASDAQ security is set up for IPO release.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.ipo_flag = {}
@@ -835,7 +835,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.ipo_flag.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Price: Denotes the IPO price to be used for intraday net change calculations.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.ipo_price = {}
@@ -882,7 +882,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.ipo_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Qualifier: Denotes the qualifier for the IPO quotation release.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.ipo_quotation_release_qualifier = {}
@@ -915,7 +915,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.ipo_quotation_release_qualifier.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Time: Denotes the IPO release time for quotation to the nearest second.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.ipo_quotation_release_time = {}
@@ -955,7 +955,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.ipo_quotation_release_time.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by NASDAQ.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.issue_classification = {}
@@ -983,7 +983,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.issue_classification.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by NASDAQ.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.issue_sub_type = {}
@@ -1008,7 +1008,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.issue_sub_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -1059,7 +1059,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.luld_reference_price_tier.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.market_category = {}
@@ -1112,7 +1112,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.market_category.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The NASDAQ generated day-unique Match Number of this execution.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.match_number = {}
@@ -1152,7 +1152,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.match_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_count = {}
@@ -1180,7 +1180,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_count.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_length = {}
@@ -1208,7 +1208,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_type = {}
@@ -1246,7 +1246,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Price: A hypothetical auction-clearing price for cross orders as well as continuous orders.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.near_price = {}
@@ -1293,7 +1293,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.near_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Shares: Indicates the total number of shares that are eligible to be matched at the
 -- Current Reference Price.
 
@@ -1334,7 +1334,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.paired_shares.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Variation Indicator: This field indicates the absolute value of the percentage of deviation
 -- of the Near Indicative Clearing Price to the nearest Current Reference Price.
 
@@ -1406,7 +1406,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.price_variation_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reflects the Market Ops or MarketWatch code for the trading state change.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.reason = {}
@@ -1534,7 +1534,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.reg_sho_action = {}
@@ -1568,7 +1568,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.reg_sho_action.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.round_lot_size = {}
@@ -1608,7 +1608,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.round_lot_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if NASDAQ system limits order entry for issue.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.round_lots_only = {}
@@ -1641,7 +1641,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.round_lots_only.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence Number of the first message to follow this header
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.sequence_number = {}
@@ -1669,7 +1669,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session the payload relates to
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.session = {}
@@ -1694,7 +1694,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.session.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: The number of shares matched in the NASDAQ Cross.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.shares = {}
@@ -1734,7 +1734,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.shares.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -1773,7 +1773,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.short_sale_threshold_indicator.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the NASDAQ execution system.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.stock = {}
@@ -1798,7 +1798,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.stock.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight Eastern the message was generated
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.timestamp = {}
@@ -1876,7 +1876,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Id: Tracking identifier for the trading action.
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.tracking_id = {}
@@ -1906,7 +1906,7 @@ end
 -- Dissect Nasdaq NsmEquities NoiView AsciiItch 3.0.2013
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quoting Period Update Message: Denotes the IPO release time for quotation and the IPO price
 -- for the issue.
 
@@ -1961,7 +1961,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.ipo_quoting_period_update_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Trade Message: Cross Trade message indicates that NASDAQ has completed its cross process
 -- for a specific security.
 
@@ -2024,7 +2024,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.cross_trade_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Noii Message: NASDAQ disseminates NOII data in the minutes leading up to the NASDAQ Opening and
 -- Closing Crosses as well as the IPO/Halt Crosses.
 
@@ -2099,7 +2099,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.noii_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Restriction Message: Denotes the Reg SHO Short Sale Price Test Restriction status for the
 -- issue at the time of the message dissemination.
 
@@ -2146,7 +2146,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.reg_sho_restriction_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: NASDAQ uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -2201,7 +2201,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.stock_trading_action_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, NASDAQ disseminates stock directory
 -- messages for all active symbols.
 
@@ -2296,7 +2296,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.stock_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2339,7 +2339,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.system_event_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.payload = {}
@@ -2365,7 +2365,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_header = {}
@@ -2411,7 +2411,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Mold Udp message data
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_data = {}
@@ -2468,7 +2468,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_data.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp end of session
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.end_of_session = {}
@@ -2487,7 +2487,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.end_of_session.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_body = {}
@@ -2508,7 +2508,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_body.dissect = function(b
   return nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message_data.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message = {}
@@ -2575,7 +2575,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp heartbeat
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.heartbeat = {}
@@ -2594,7 +2594,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.messages = {}
@@ -2635,7 +2635,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.messages.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.packet_header = {}
@@ -2688,7 +2688,7 @@ nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Udp Packet
 
 nasdaq_nsmequities_noiview_asciiitch_v3_0_2013.packet = {}

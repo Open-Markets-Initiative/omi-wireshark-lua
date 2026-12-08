@@ -548,7 +548,7 @@ end
 -- Bse BseIndia Eti Fbe 1.6.14 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account
 
 bse_bseindia_eti_fbe_v1_6_14.account = {}
@@ -583,7 +583,7 @@ bse_bseindia_eti_fbe_v1_6_14.account.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type
 
 bse_bseindia_eti_fbe_v1_6_14.account_type = {}
@@ -621,7 +621,7 @@ bse_bseindia_eti_fbe_v1_6_14.account_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Amt
 
 bse_bseindia_eti_fbe_v1_6_14.accrued_interest_amt = {}
@@ -665,7 +665,7 @@ bse_bseindia_eti_fbe_v1_6_14.accrued_interest_amt.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Time
 
 bse_bseindia_eti_fbe_v1_6_14.activity_time = {}
@@ -700,7 +700,7 @@ bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Indicator
 
 bse_bseindia_eti_fbe_v1_6_14.aggressor_indicator = {}
@@ -738,7 +738,7 @@ bse_bseindia_eti_fbe_v1_6_14.aggressor_indicator.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo Id
 
 bse_bseindia_eti_fbe_v1_6_14.algo_id = {}
@@ -784,7 +784,7 @@ bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alignment Padding: Alignment
 
 bse_bseindia_eti_fbe_v1_6_14.alignment_padding = {}
@@ -812,7 +812,7 @@ bse_bseindia_eti_fbe_v1_6_14.alignment_padding.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- All Or None Flag
 
 bse_bseindia_eti_fbe_v1_6_14.all_or_none_flag = {}
@@ -857,7 +857,7 @@ bse_bseindia_eti_fbe_v1_6_14.all_or_none_flag.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Beg Msg Id
 
 bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id = {}
@@ -890,7 +890,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Beg Seq Num
 
 bse_bseindia_eti_fbe_v1_6_14.appl_beg_seq_num = {}
@@ -923,7 +923,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_beg_seq_num.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl End Msg Id
 
 bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id = {}
@@ -956,7 +956,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl End Seq Num
 
 bse_bseindia_eti_fbe_v1_6_14.appl_end_seq_num = {}
@@ -989,7 +989,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_end_seq_num.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Id
 
 bse_bseindia_eti_fbe_v1_6_14.appl_id = {}
@@ -1045,7 +1045,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Id Status
 
 bse_bseindia_eti_fbe_v1_6_14.appl_id_status = {}
@@ -1080,7 +1080,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_id_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Msg Id
 
 bse_bseindia_eti_fbe_v1_6_14.appl_msg_id = {}
@@ -1113,7 +1113,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Resend Flag
 
 bse_bseindia_eti_fbe_v1_6_14.appl_resend_flag = {}
@@ -1151,7 +1151,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_resend_flag.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Indicator
 
 bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator = {}
@@ -1189,7 +1189,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Num
 
 bse_bseindia_eti_fbe_v1_6_14.appl_seq_num = {}
@@ -1222,7 +1222,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_seq_num.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Status
 
 bse_bseindia_eti_fbe_v1_6_14.appl_seq_status = {}
@@ -1260,7 +1260,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_seq_status.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Trade Date
 
 bse_bseindia_eti_fbe_v1_6_14.appl_seq_trade_date = {}
@@ -1293,7 +1293,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_seq_trade_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Sub Id
 
 bse_bseindia_eti_fbe_v1_6_14.appl_sub_id = {}
@@ -1326,7 +1326,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_sub_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Total Message Count
 
 bse_bseindia_eti_fbe_v1_6_14.appl_total_message_count = {}
@@ -1359,7 +1359,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_total_message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Usage Orders
 
 bse_bseindia_eti_fbe_v1_6_14.appl_usage_orders = {}
@@ -1410,7 +1410,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_usage_orders.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Usage Quotes
 
 bse_bseindia_eti_fbe_v1_6_14.appl_usage_quotes = {}
@@ -1461,7 +1461,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_usage_quotes.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application System Name
 
 bse_bseindia_eti_fbe_v1_6_14.application_system_name = {}
@@ -1507,7 +1507,7 @@ bse_bseindia_eti_fbe_v1_6_14.application_system_name.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application System Vendor
 
 bse_bseindia_eti_fbe_v1_6_14.application_system_vendor = {}
@@ -1553,7 +1553,7 @@ bse_bseindia_eti_fbe_v1_6_14.application_system_vendor.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application System Version
 
 bse_bseindia_eti_fbe_v1_6_14.application_system_version = {}
@@ -1599,7 +1599,7 @@ bse_bseindia_eti_fbe_v1_6_14.application_system_version.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auto Accept Indicator
 
 bse_bseindia_eti_fbe_v1_6_14.auto_accept_indicator = {}
@@ -1644,7 +1644,7 @@ bse_bseindia_eti_fbe_v1_6_14.auto_accept_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Cxl Size
 
 bse_bseindia_eti_fbe_v1_6_14.bid_cxl_size = {}
@@ -1677,7 +1677,7 @@ bse_bseindia_eti_fbe_v1_6_14.bid_cxl_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px
 
 bse_bseindia_eti_fbe_v1_6_14.bid_px = {}
@@ -1721,7 +1721,7 @@ bse_bseindia_eti_fbe_v1_6_14.bid_px.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 bse_bseindia_eti_fbe_v1_6_14.bid_size = {}
@@ -1754,7 +1754,7 @@ bse_bseindia_eti_fbe_v1_6_14.bid_size.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Len
 
 bse_bseindia_eti_fbe_v1_6_14.body_len = {}
@@ -1787,7 +1787,7 @@ bse_bseindia_eti_fbe_v1_6_14.body_len.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Unit Symbol
 
 bse_bseindia_eti_fbe_v1_6_14.business_unit_symbol = {}
@@ -1822,7 +1822,7 @@ bse_bseindia_eti_fbe_v1_6_14.business_unit_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id
 
 bse_bseindia_eti_fbe_v1_6_14.cl_ord_id = {}
@@ -1855,7 +1855,7 @@ bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Trade Price
 
 bse_bseindia_eti_fbe_v1_6_14.clearing_trade_price = {}
@@ -1899,7 +1899,7 @@ bse_bseindia_eti_fbe_v1_6_14.clearing_trade_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Trade Qty
 
 bse_bseindia_eti_fbe_v1_6_14.clearing_trade_qty = {}
@@ -1932,7 +1932,7 @@ bse_bseindia_eti_fbe_v1_6_14.clearing_trade_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Code
 
 bse_bseindia_eti_fbe_v1_6_14.client_code = {}
@@ -1978,7 +1978,7 @@ bse_bseindia_eti_fbe_v1_6_14.client_code.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Code
 
 bse_bseindia_eti_fbe_v1_6_14.cp_code = {}
@@ -2024,7 +2024,7 @@ bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty
 
 bse_bseindia_eti_fbe_v1_6_14.cum_qty = {}
@@ -2057,7 +2057,7 @@ bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Handling Inst
 
 bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst = {}
@@ -2095,7 +2095,7 @@ bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Qty
 
 bse_bseindia_eti_fbe_v1_6_14.cxl_qty = {}
@@ -2128,7 +2128,7 @@ bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Days Left For Passwd Expiry
 
 bse_bseindia_eti_fbe_v1_6_14.days_left_for_passwd_expiry = {}
@@ -2161,7 +2161,7 @@ bse_bseindia_eti_fbe_v1_6_14.days_left_for_passwd_expiry.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Cstm Appl Ver Id
 
 bse_bseindia_eti_fbe_v1_6_14.default_cstm_appl_ver_id = {}
@@ -2207,7 +2207,7 @@ bse_bseindia_eti_fbe_v1_6_14.default_cstm_appl_ver_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Qty Flag
 
 bse_bseindia_eti_fbe_v1_6_14.delta_qty_flag = {}
@@ -2245,7 +2245,7 @@ bse_bseindia_eti_fbe_v1_6_14.delta_qty_flag.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duration
 
 bse_bseindia_eti_fbe_v1_6_14.duration = {}
@@ -2286,7 +2286,7 @@ bse_bseindia_eti_fbe_v1_6_14.duration.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enrichment Rule Id
 
 bse_bseindia_eti_fbe_v1_6_14.enrichment_rule_id = {}
@@ -2319,7 +2319,7 @@ bse_bseindia_eti_fbe_v1_6_14.enrichment_rule_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id
 
 bse_bseindia_eti_fbe_v1_6_14.exec_id = {}
@@ -2354,7 +2354,7 @@ bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst
 
 bse_bseindia_eti_fbe_v1_6_14.exec_inst = {}
@@ -2401,7 +2401,7 @@ bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason
 
 bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason = {}
@@ -2586,7 +2586,7 @@ bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type
 
 bse_bseindia_eti_fbe_v1_6_14.exec_type = {}
@@ -2661,7 +2661,7 @@ bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Date
 
 bse_bseindia_eti_fbe_v1_6_14.expire_date = {}
@@ -2694,7 +2694,7 @@ bse_bseindia_eti_fbe_v1_6_14.expire_date.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Dirty Px
 
 bse_bseindia_eti_fbe_v1_6_14.fill_dirty_px = {}
@@ -2738,7 +2738,7 @@ bse_bseindia_eti_fbe_v1_6_14.fill_dirty_px.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Exec Id
 
 bse_bseindia_eti_fbe_v1_6_14.fill_exec_id = {}
@@ -2771,7 +2771,7 @@ bse_bseindia_eti_fbe_v1_6_14.fill_exec_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Liquidity Ind
 
 bse_bseindia_eti_fbe_v1_6_14.fill_liquidity_ind = {}
@@ -2818,7 +2818,7 @@ bse_bseindia_eti_fbe_v1_6_14.fill_liquidity_ind.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Match Id
 
 bse_bseindia_eti_fbe_v1_6_14.fill_match_id = {}
@@ -2851,7 +2851,7 @@ bse_bseindia_eti_fbe_v1_6_14.fill_match_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Px
 
 bse_bseindia_eti_fbe_v1_6_14.fill_px = {}
@@ -2895,7 +2895,7 @@ bse_bseindia_eti_fbe_v1_6_14.fill_px.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Qty
 
 bse_bseindia_eti_fbe_v1_6_14.fill_qty = {}
@@ -2928,7 +2928,7 @@ bse_bseindia_eti_fbe_v1_6_14.fill_qty.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Yield
 
 bse_bseindia_eti_fbe_v1_6_14.fill_yield = {}
@@ -2972,7 +2972,7 @@ bse_bseindia_eti_fbe_v1_6_14.fill_yield.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler1
 
 bse_bseindia_eti_fbe_v1_6_14.filler1 = {}
@@ -3000,7 +3000,7 @@ bse_bseindia_eti_fbe_v1_6_14.filler1.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler2
 
 bse_bseindia_eti_fbe_v1_6_14.filler2 = {}
@@ -3028,7 +3028,7 @@ bse_bseindia_eti_fbe_v1_6_14.filler2.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler3
 
 bse_bseindia_eti_fbe_v1_6_14.filler3 = {}
@@ -3056,7 +3056,7 @@ bse_bseindia_eti_fbe_v1_6_14.filler3.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler4
 
 bse_bseindia_eti_fbe_v1_6_14.filler4 = {}
@@ -3084,7 +3084,7 @@ bse_bseindia_eti_fbe_v1_6_14.filler4.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler4v2
 
 bse_bseindia_eti_fbe_v1_6_14.filler4v2 = {}
@@ -3112,7 +3112,7 @@ bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fix Engine Name
 
 bse_bseindia_eti_fbe_v1_6_14.fix_engine_name = {}
@@ -3158,7 +3158,7 @@ bse_bseindia_eti_fbe_v1_6_14.fix_engine_name.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fix Engine Vendor
 
 bse_bseindia_eti_fbe_v1_6_14.fix_engine_vendor = {}
@@ -3204,7 +3204,7 @@ bse_bseindia_eti_fbe_v1_6_14.fix_engine_vendor.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fix Engine Version
 
 bse_bseindia_eti_fbe_v1_6_14.fix_engine_version = {}
@@ -3250,7 +3250,7 @@ bse_bseindia_eti_fbe_v1_6_14.fix_engine_version.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Text 3
 
 bse_bseindia_eti_fbe_v1_6_14.free_text_3 = {}
@@ -3285,7 +3285,7 @@ bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gateway Id
 
 bse_bseindia_eti_fbe_v1_6_14.gateway_id = {}
@@ -3318,7 +3318,7 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gateway Sub Id
 
 bse_bseindia_eti_fbe_v1_6_14.gateway_sub_id = {}
@@ -3351,7 +3351,7 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_sub_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Grace Logins Left
 
 bse_bseindia_eti_fbe_v1_6_14.grace_logins_left = {}
@@ -3384,7 +3384,7 @@ bse_bseindia_eti_fbe_v1_6_14.grace_logins_left.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Trade Amt
 
 bse_bseindia_eti_fbe_v1_6_14.gross_trade_amt = {}
@@ -3428,7 +3428,7 @@ bse_bseindia_eti_fbe_v1_6_14.gross_trade_amt.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline
 
 bse_bseindia_eti_fbe_v1_6_14.headline = {}
@@ -3463,7 +3463,7 @@ bse_bseindia_eti_fbe_v1_6_14.headline.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int
 
 bse_bseindia_eti_fbe_v1_6_14.heart_bt_int = {}
@@ -3496,7 +3496,7 @@ bse_bseindia_eti_fbe_v1_6_14.heart_bt_int.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Increment Decrement Status
 
 bse_bseindia_eti_fbe_v1_6_14.increment_decrement_status = {}
@@ -3537,7 +3537,7 @@ bse_bseindia_eti_fbe_v1_6_14.increment_decrement_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initialization Vector
 
 bse_bseindia_eti_fbe_v1_6_14.initialization_vector = {}
@@ -3572,7 +3572,7 @@ bse_bseindia_eti_fbe_v1_6_14.initialization_vector.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Fragment
 
 bse_bseindia_eti_fbe_v1_6_14.last_fragment = {}
@@ -3610,7 +3610,7 @@ bse_bseindia_eti_fbe_v1_6_14.last_fragment.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Login Ip
 
 bse_bseindia_eti_fbe_v1_6_14.last_login_ip = {}
@@ -3643,7 +3643,7 @@ bse_bseindia_eti_fbe_v1_6_14.last_login_ip.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Login Time
 
 bse_bseindia_eti_fbe_v1_6_14.last_login_time = {}
@@ -3678,7 +3678,7 @@ bse_bseindia_eti_fbe_v1_6_14.last_login_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 bse_bseindia_eti_fbe_v1_6_14.last_px = {}
@@ -3722,7 +3722,7 @@ bse_bseindia_eti_fbe_v1_6_14.last_px.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty
 
 bse_bseindia_eti_fbe_v1_6_14.last_qty = {}
@@ -3755,7 +3755,7 @@ bse_bseindia_eti_fbe_v1_6_14.last_qty.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 bse_bseindia_eti_fbe_v1_6_14.leaves_qty = {}
@@ -3788,7 +3788,7 @@ bse_bseindia_eti_fbe_v1_6_14.leaves_qty.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Account
 
 bse_bseindia_eti_fbe_v1_6_14.leg_account = {}
@@ -3823,7 +3823,7 @@ bse_bseindia_eti_fbe_v1_6_14.leg_account.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Exec Id
 
 bse_bseindia_eti_fbe_v1_6_14.leg_exec_id = {}
@@ -3856,7 +3856,7 @@ bse_bseindia_eti_fbe_v1_6_14.leg_exec_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Last Px
 
 bse_bseindia_eti_fbe_v1_6_14.leg_last_px = {}
@@ -3900,7 +3900,7 @@ bse_bseindia_eti_fbe_v1_6_14.leg_last_px.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Last Qty
 
 bse_bseindia_eti_fbe_v1_6_14.leg_last_qty = {}
@@ -3933,7 +3933,7 @@ bse_bseindia_eti_fbe_v1_6_14.leg_last_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Position Effect
 
 bse_bseindia_eti_fbe_v1_6_14.leg_position_effect = {}
@@ -3971,7 +3971,7 @@ bse_bseindia_eti_fbe_v1_6_14.leg_position_effect.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id
 
 bse_bseindia_eti_fbe_v1_6_14.leg_security_id = {}
@@ -4004,7 +4004,7 @@ bse_bseindia_eti_fbe_v1_6_14.leg_security_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 bse_bseindia_eti_fbe_v1_6_14.leg_side = {}
@@ -4042,7 +4042,7 @@ bse_bseindia_eti_fbe_v1_6_14.leg_side.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Update Action
 
 bse_bseindia_eti_fbe_v1_6_14.list_update_action = {}
@@ -4087,7 +4087,7 @@ bse_bseindia_eti_fbe_v1_6_14.list_update_action.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id
 
 bse_bseindia_eti_fbe_v1_6_14.market_id = {}
@@ -4125,7 +4125,7 @@ bse_bseindia_eti_fbe_v1_6_14.market_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id
 
 bse_bseindia_eti_fbe_v1_6_14.market_segment_id = {}
@@ -4158,7 +4158,7 @@ bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Reason
 
 bse_bseindia_eti_fbe_v1_6_14.mass_action_reason = {}
@@ -4250,7 +4250,7 @@ bse_bseindia_eti_fbe_v1_6_14.mass_action_reason.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Report Id
 
 bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id = {}
@@ -4285,7 +4285,7 @@ bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Date
 
 bse_bseindia_eti_fbe_v1_6_14.match_date = {}
@@ -4318,7 +4318,7 @@ bse_bseindia_eti_fbe_v1_6_14.match_date.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Sub Type
 
 bse_bseindia_eti_fbe_v1_6_14.match_sub_type = {}
@@ -4356,7 +4356,7 @@ bse_bseindia_eti_fbe_v1_6_14.match_sub_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Type
 
 bse_bseindia_eti_fbe_v1_6_14.match_type = {}
@@ -4397,7 +4397,7 @@ bse_bseindia_eti_fbe_v1_6_14.match_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Status
 
 bse_bseindia_eti_fbe_v1_6_14.matching_engine_status = {}
@@ -4435,7 +4435,7 @@ bse_bseindia_eti_fbe_v1_6_14.matching_engine_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Trade Date
 
 bse_bseindia_eti_fbe_v1_6_14.matching_engine_trade_date = {}
@@ -4468,7 +4468,7 @@ bse_bseindia_eti_fbe_v1_6_14.matching_engine_trade_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price Percentage
 
 bse_bseindia_eti_fbe_v1_6_14.max_price_percentage = {}
@@ -4512,7 +4512,7 @@ bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Show
 
 bse_bseindia_eti_fbe_v1_6_14.max_show = {}
@@ -4545,7 +4545,7 @@ bse_bseindia_eti_fbe_v1_6_14.max_show.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Type
 
 bse_bseindia_eti_fbe_v1_6_14.member_type = {}
@@ -4586,7 +4586,7 @@ bse_bseindia_eti_fbe_v1_6_14.member_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Tag
 
 bse_bseindia_eti_fbe_v1_6_14.message_tag = {}
@@ -4619,7 +4619,7 @@ bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 bse_bseindia_eti_fbe_v1_6_14.msg_seq_num = {}
@@ -4652,7 +4652,7 @@ bse_bseindia_eti_fbe_v1_6_14.msg_seq_num.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Reporting Type
 
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_reporting_type = {}
@@ -4690,7 +4690,7 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_reporting_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Network Msg Id
 
 bse_bseindia_eti_fbe_v1_6_14.network_msg_id = {}
@@ -4725,7 +4725,7 @@ bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password
 
 bse_bseindia_eti_fbe_v1_6_14.new_password = {}
@@ -4771,7 +4771,7 @@ bse_bseindia_eti_fbe_v1_6_14.new_password.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Fills
 
 bse_bseindia_eti_fbe_v1_6_14.no_fills = {}
@@ -4804,7 +4804,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_fills.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Fills Index
 
 bse_bseindia_eti_fbe_v1_6_14.no_fills_index = {}
@@ -4837,7 +4837,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_fills_index.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Leg Execs
 
 bse_bseindia_eti_fbe_v1_6_14.no_leg_execs = {}
@@ -4870,7 +4870,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Legs
 
 bse_bseindia_eti_fbe_v1_6_14.no_legs = {}
@@ -4903,7 +4903,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_legs.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Not Affected Orders
 
 bse_bseindia_eti_fbe_v1_6_14.no_not_affected_orders = {}
@@ -4936,7 +4936,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_not_affected_orders.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Not Affected Securities
 
 bse_bseindia_eti_fbe_v1_6_14.no_not_affected_securities = {}
@@ -4969,7 +4969,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_not_affected_securities.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Multi Leg
 
 bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg = {}
@@ -5002,7 +5002,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Multi Leg Execs
 
 bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg_execs = {}
@@ -5035,7 +5035,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg_execs.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Of Partition
 
 bse_bseindia_eti_fbe_v1_6_14.no_of_partition = {}
@@ -5068,7 +5068,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_of_partition.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Quote Entries
 
 bse_bseindia_eti_fbe_v1_6_14.no_quote_entries = {}
@@ -5101,7 +5101,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_quote_entries.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Quote Events
 
 bse_bseindia_eti_fbe_v1_6_14.no_quote_events = {}
@@ -5134,7 +5134,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_quote_events.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Quote Events Index
 
 bse_bseindia_eti_fbe_v1_6_14.no_quote_events_index = {}
@@ -5167,7 +5167,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_quote_events_index.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Sessions
 
 bse_bseindia_eti_fbe_v1_6_14.no_sessions = {}
@@ -5200,7 +5200,7 @@ bse_bseindia_eti_fbe_v1_6_14.no_sessions.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Aff Orig Cl Ord Id
 
 bse_bseindia_eti_fbe_v1_6_14.not_aff_orig_cl_ord_id = {}
@@ -5233,7 +5233,7 @@ bse_bseindia_eti_fbe_v1_6_14.not_aff_orig_cl_ord_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Affected Order Id
 
 bse_bseindia_eti_fbe_v1_6_14.not_affected_order_id = {}
@@ -5266,7 +5266,7 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_order_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Affected Security Id
 
 bse_bseindia_eti_fbe_v1_6_14.not_affected_security_id = {}
@@ -5299,7 +5299,7 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_security_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Cxl Size
 
 bse_bseindia_eti_fbe_v1_6_14.offer_cxl_size = {}
@@ -5332,7 +5332,7 @@ bse_bseindia_eti_fbe_v1_6_14.offer_cxl_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px
 
 bse_bseindia_eti_fbe_v1_6_14.offer_px = {}
@@ -5376,7 +5376,7 @@ bse_bseindia_eti_fbe_v1_6_14.offer_px.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size
 
 bse_bseindia_eti_fbe_v1_6_14.offer_size = {}
@@ -5409,7 +5409,7 @@ bse_bseindia_eti_fbe_v1_6_14.offer_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status
 
 bse_bseindia_eti_fbe_v1_6_14.ord_status = {}
@@ -5466,7 +5466,7 @@ bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 bse_bseindia_eti_fbe_v1_6_14.ord_type = {}
@@ -5516,7 +5516,7 @@ bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Category
 
 bse_bseindia_eti_fbe_v1_6_14.order_category = {}
@@ -5564,7 +5564,7 @@ bse_bseindia_eti_fbe_v1_6_14.order_category.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 bse_bseindia_eti_fbe_v1_6_14.order_id = {}
@@ -5597,7 +5597,7 @@ bse_bseindia_eti_fbe_v1_6_14.order_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 bse_bseindia_eti_fbe_v1_6_14.order_qty = {}
@@ -5630,7 +5630,7 @@ bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Routing Indicator
 
 bse_bseindia_eti_fbe_v1_6_14.order_routing_indicator = {}
@@ -5675,7 +5675,7 @@ bse_bseindia_eti_fbe_v1_6_14.order_routing_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Side
 
 bse_bseindia_eti_fbe_v1_6_14.order_side = {}
@@ -5719,7 +5719,7 @@ bse_bseindia_eti_fbe_v1_6_14.order_side.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id
 
 bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id = {}
@@ -5752,7 +5752,7 @@ bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time
 
 bse_bseindia_eti_fbe_v1_6_14.orig_time = {}
@@ -5787,7 +5787,7 @@ bse_bseindia_eti_fbe_v1_6_14.orig_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Trade Id
 
 bse_bseindia_eti_fbe_v1_6_14.orig_trade_id = {}
@@ -5820,7 +5820,7 @@ bse_bseindia_eti_fbe_v1_6_14.orig_trade_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad1
 
 bse_bseindia_eti_fbe_v1_6_14.pad1 = {}
@@ -5848,7 +5848,7 @@ bse_bseindia_eti_fbe_v1_6_14.pad1.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad2
 
 bse_bseindia_eti_fbe_v1_6_14.pad2 = {}
@@ -5876,7 +5876,7 @@ bse_bseindia_eti_fbe_v1_6_14.pad2.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad2v2
 
 bse_bseindia_eti_fbe_v1_6_14.pad2v2 = {}
@@ -5904,7 +5904,7 @@ bse_bseindia_eti_fbe_v1_6_14.pad2v2.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad3
 
 bse_bseindia_eti_fbe_v1_6_14.pad3 = {}
@@ -5932,7 +5932,7 @@ bse_bseindia_eti_fbe_v1_6_14.pad3.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad4
 
 bse_bseindia_eti_fbe_v1_6_14.pad4 = {}
@@ -5960,7 +5960,7 @@ bse_bseindia_eti_fbe_v1_6_14.pad4.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad5
 
 bse_bseindia_eti_fbe_v1_6_14.pad5 = {}
@@ -5988,7 +5988,7 @@ bse_bseindia_eti_fbe_v1_6_14.pad5.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad6
 
 bse_bseindia_eti_fbe_v1_6_14.pad6 = {}
@@ -6016,7 +6016,7 @@ bse_bseindia_eti_fbe_v1_6_14.pad6.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad7
 
 bse_bseindia_eti_fbe_v1_6_14.pad7 = {}
@@ -6044,7 +6044,7 @@ bse_bseindia_eti_fbe_v1_6_14.pad7.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id
 
 bse_bseindia_eti_fbe_v1_6_14.partition_id = {}
@@ -6077,7 +6077,7 @@ bse_bseindia_eti_fbe_v1_6_14.partition_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Detail Id Executing Unit
 
 bse_bseindia_eti_fbe_v1_6_14.party_detail_id_executing_unit = {}
@@ -6110,7 +6110,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_detail_id_executing_unit.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Beneficiary
 
 bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary = {}
@@ -6145,7 +6145,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Entering Firm
 
 bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm = {}
@@ -6183,7 +6183,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Entering Trader
 
 bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader = {}
@@ -6216,7 +6216,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Executing Trader
 
 bse_bseindia_eti_fbe_v1_6_14.party_id_executing_trader = {}
@@ -6249,7 +6249,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_executing_trader.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Executing Unit
 
 bse_bseindia_eti_fbe_v1_6_14.party_id_executing_unit = {}
@@ -6282,7 +6282,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_executing_unit.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Location Id
 
 bse_bseindia_eti_fbe_v1_6_14.party_id_location_id = {}
@@ -6317,7 +6317,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_location_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Order Origination Firm
 
 bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm = {}
@@ -6352,7 +6352,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Session Id
 
 bse_bseindia_eti_fbe_v1_6_14.party_id_session_id = {}
@@ -6385,7 +6385,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Take Up Trading Firm
 
 bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm = {}
@@ -6420,7 +6420,7 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password
 
 bse_bseindia_eti_fbe_v1_6_14.password = {}
@@ -6466,7 +6466,7 @@ bse_bseindia_eti_fbe_v1_6_14.password.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage Utilized
 
 bse_bseindia_eti_fbe_v1_6_14.percentage_utilized = {}
@@ -6499,7 +6499,7 @@ bse_bseindia_eti_fbe_v1_6_14.percentage_utilized.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Effect
 
 bse_bseindia_eti_fbe_v1_6_14.position_effect = {}
@@ -6537,7 +6537,7 @@ bse_bseindia_eti_fbe_v1_6_14.position_effect.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 bse_bseindia_eti_fbe_v1_6_14.price = {}
@@ -6581,7 +6581,7 @@ bse_bseindia_eti_fbe_v1_6_14.price.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Mk To Limit Px
 
 bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px = {}
@@ -6625,7 +6625,7 @@ bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Validity Check Type
 
 bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type = {}
@@ -6660,7 +6660,7 @@ bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Order Id
 
 bse_bseindia_eti_fbe_v1_6_14.primary_order_id = {}
@@ -6693,7 +6693,7 @@ bse_bseindia_eti_fbe_v1_6_14.primary_order_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Complex
 
 bse_bseindia_eti_fbe_v1_6_14.product_complex = {}
@@ -6734,7 +6734,7 @@ bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Reject Reason
 
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_reject_reason = {}
@@ -6901,7 +6901,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_reject_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Status
 
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_status = {}
@@ -6945,7 +6945,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_status.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Event Exec Id
 
 bse_bseindia_eti_fbe_v1_6_14.quote_event_exec_id = {}
@@ -6978,7 +6978,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_exec_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Event Liquidity Ind
 
 bse_bseindia_eti_fbe_v1_6_14.quote_event_liquidity_ind = {}
@@ -7016,7 +7016,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_liquidity_ind.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Event Match Id
 
 bse_bseindia_eti_fbe_v1_6_14.quote_event_match_id = {}
@@ -7049,7 +7049,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_match_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Event Px
 
 bse_bseindia_eti_fbe_v1_6_14.quote_event_px = {}
@@ -7093,7 +7093,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_px.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Event Qty
 
 bse_bseindia_eti_fbe_v1_6_14.quote_event_qty = {}
@@ -7126,7 +7126,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_qty.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Event Reason
 
 bse_bseindia_eti_fbe_v1_6_14.quote_event_reason = {}
@@ -7179,7 +7179,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_reason.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Event Side
 
 bse_bseindia_eti_fbe_v1_6_14.quote_event_side = {}
@@ -7217,7 +7217,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_side.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Event Type
 
 bse_bseindia_eti_fbe_v1_6_14.quote_event_type = {}
@@ -7258,7 +7258,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id
 
 bse_bseindia_eti_fbe_v1_6_14.quote_id = {}
@@ -7291,7 +7291,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Msg Id
 
 bse_bseindia_eti_fbe_v1_6_14.quote_msg_id = {}
@@ -7324,7 +7324,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_msg_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Response Id
 
 bse_bseindia_eti_fbe_v1_6_14.quote_response_id = {}
@@ -7359,7 +7359,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_response_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Size Type
 
 bse_bseindia_eti_fbe_v1_6_14.quote_size_type = {}
@@ -7397,7 +7397,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_size_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Appl Id
 
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_id = {}
@@ -7453,7 +7453,7 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Appl Last Msg Id
 
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id = {}
@@ -7486,7 +7486,7 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Appl Last Seq Num
 
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_seq_num = {}
@@ -7519,7 +7519,7 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_seq_num.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Appl Sub Id
 
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_sub_id = {}
@@ -7552,7 +7552,7 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_sub_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regulatory Id
 
 bse_bseindia_eti_fbe_v1_6_14.regulatory_id = {}
@@ -7585,7 +7585,7 @@ bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regulatory Text
 
 bse_bseindia_eti_fbe_v1_6_14.regulatory_text = {}
@@ -7620,7 +7620,7 @@ bse_bseindia_eti_fbe_v1_6_14.regulatory_text.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Product Complex
 
 bse_bseindia_eti_fbe_v1_6_14.related_product_complex = {}
@@ -7658,7 +7658,7 @@ bse_bseindia_eti_fbe_v1_6_14.related_product_complex.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Security Id
 
 bse_bseindia_eti_fbe_v1_6_14.related_security_id = {}
@@ -7691,7 +7691,7 @@ bse_bseindia_eti_fbe_v1_6_14.related_security_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Symbol
 
 bse_bseindia_eti_fbe_v1_6_14.related_symbol = {}
@@ -7724,7 +7724,7 @@ bse_bseindia_eti_fbe_v1_6_14.related_symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Out
 
 bse_bseindia_eti_fbe_v1_6_14.request_out = {}
@@ -7759,7 +7759,7 @@ bse_bseindia_eti_fbe_v1_6_14.request_out.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Time
 
 bse_bseindia_eti_fbe_v1_6_14.request_time = {}
@@ -7794,7 +7794,7 @@ bse_bseindia_eti_fbe_v1_6_14.request_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requesting Party Clearing Firm
 
 bse_bseindia_eti_fbe_v1_6_14.requesting_party_clearing_firm = {}
@@ -7829,7 +7829,7 @@ bse_bseindia_eti_fbe_v1_6_14.requesting_party_clearing_firm.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requesting Party Entering Firm
 
 bse_bseindia_eti_fbe_v1_6_14.requesting_party_entering_firm = {}
@@ -7864,7 +7864,7 @@ bse_bseindia_eti_fbe_v1_6_14.requesting_party_entering_firm.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requesting Party Id Executing System
 
 bse_bseindia_eti_fbe_v1_6_14.requesting_party_id_executing_system = {}
@@ -7899,7 +7899,7 @@ bse_bseindia_eti_fbe_v1_6_14.requesting_party_id_executing_system.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response In
 
 bse_bseindia_eti_fbe_v1_6_14.response_in = {}
@@ -7934,7 +7934,7 @@ bse_bseindia_eti_fbe_v1_6_14.response_in.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Limit Action
 
 bse_bseindia_eti_fbe_v1_6_14.risk_limit_action = {}
@@ -7975,7 +7975,7 @@ bse_bseindia_eti_fbe_v1_6_14.risk_limit_action.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Mode Status
 
 bse_bseindia_eti_fbe_v1_6_14.risk_mode_status = {}
@@ -8013,7 +8013,7 @@ bse_bseindia_eti_fbe_v1_6_14.risk_mode_status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rollover Flag
 
 bse_bseindia_eti_fbe_v1_6_14.rollover_flag = {}
@@ -8046,7 +8046,7 @@ bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Clearing Firm
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_firm = {}
@@ -8081,7 +8081,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_firm.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Clearing Organization
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_organization = {}
@@ -8116,7 +8116,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_organization.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Executing Firm
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_executing_firm = {}
@@ -8151,7 +8151,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_executing_firm.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Executing Trader
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_executing_trader = {}
@@ -8186,7 +8186,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_executing_trader.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Id Beneficiary
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_beneficiary = {}
@@ -8221,7 +8221,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_beneficiary.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Id Clearing Unit
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_clearing_unit = {}
@@ -8254,7 +8254,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_clearing_unit.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Id Executing Trader
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_trader = {}
@@ -8287,7 +8287,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_trader.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Id Executing Unit
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_unit = {}
@@ -8320,7 +8320,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_unit.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Id Order Origination Firm
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_order_origination_firm = {}
@@ -8355,7 +8355,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_order_origination_firm.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Id Session Id
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_session_id = {}
@@ -8388,7 +8388,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_session_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Root Party Id Take Up Trading Firm
 
 bse_bseindia_eti_fbe_v1_6_14.root_party_id_take_up_trading_firm = {}
@@ -8423,7 +8423,7 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_take_up_trading_firm.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rrm State
 
 bse_bseindia_eti_fbe_v1_6_14.rrm_state = {}
@@ -8464,7 +8464,7 @@ bse_bseindia_eti_fbe_v1_6_14.rrm_state.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope Identifier
 
 bse_bseindia_eti_fbe_v1_6_14.scope_identifier = {}
@@ -8523,7 +8523,7 @@ bse_bseindia_eti_fbe_v1_6_14.scope_identifier.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Gateway Id
 
 bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_id = {}
@@ -8556,7 +8556,7 @@ bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Gateway Sub Id
 
 bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_sub_id = {}
@@ -8589,7 +8589,7 @@ bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_sub_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 bse_bseindia_eti_fbe_v1_6_14.security_id = {}
@@ -8622,7 +8622,7 @@ bse_bseindia_eti_fbe_v1_6_14.security_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Key
 
 bse_bseindia_eti_fbe_v1_6_14.security_key = {}
@@ -8657,7 +8657,7 @@ bse_bseindia_eti_fbe_v1_6_14.security_key.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment Indicator
 
 bse_bseindia_eti_fbe_v1_6_14.segment_indicator = {}
@@ -8737,7 +8737,7 @@ bse_bseindia_eti_fbe_v1_6_14.segment_indicator.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Location Id
 
 bse_bseindia_eti_fbe_v1_6_14.sender_location_id = {}
@@ -8770,7 +8770,7 @@ bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Sub Id
 
 bse_bseindia_eti_fbe_v1_6_14.sender_sub_id = {}
@@ -8803,7 +8803,7 @@ bse_bseindia_eti_fbe_v1_6_14.sender_sub_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 bse_bseindia_eti_fbe_v1_6_14.sending_time = {}
@@ -8838,7 +8838,7 @@ bse_bseindia_eti_fbe_v1_6_14.sending_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Instance Id
 
 bse_bseindia_eti_fbe_v1_6_14.session_instance_id = {}
@@ -8871,7 +8871,7 @@ bse_bseindia_eti_fbe_v1_6_14.session_instance_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Mode
 
 bse_bseindia_eti_fbe_v1_6_14.session_mode = {}
@@ -8909,7 +8909,7 @@ bse_bseindia_eti_fbe_v1_6_14.session_mode.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Reject Reason
 
 bse_bseindia_eti_fbe_v1_6_14.session_reject_reason = {}
@@ -9010,7 +9010,7 @@ bse_bseindia_eti_fbe_v1_6_14.session_reject_reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Status
 
 bse_bseindia_eti_fbe_v1_6_14.session_status = {}
@@ -9048,7 +9048,7 @@ bse_bseindia_eti_fbe_v1_6_14.session_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Mode
 
 bse_bseindia_eti_fbe_v1_6_14.session_sub_mode = {}
@@ -9089,7 +9089,7 @@ bse_bseindia_eti_fbe_v1_6_14.session_sub_mode.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Type
 
 bse_bseindia_eti_fbe_v1_6_14.settl_type = {}
@@ -9122,7 +9122,7 @@ bse_bseindia_eti_fbe_v1_6_14.settl_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 bse_bseindia_eti_fbe_v1_6_14.side = {}
@@ -9166,7 +9166,7 @@ bse_bseindia_eti_fbe_v1_6_14.side.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Last Px
 
 bse_bseindia_eti_fbe_v1_6_14.side_last_px = {}
@@ -9210,7 +9210,7 @@ bse_bseindia_eti_fbe_v1_6_14.side_last_px.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Last Qty
 
 bse_bseindia_eti_fbe_v1_6_14.side_last_qty = {}
@@ -9243,7 +9243,7 @@ bse_bseindia_eti_fbe_v1_6_14.side_last_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Trade Id
 
 bse_bseindia_eti_fbe_v1_6_14.side_trade_id = {}
@@ -9276,7 +9276,7 @@ bse_bseindia_eti_fbe_v1_6_14.side_trade_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Security Id
 
 bse_bseindia_eti_fbe_v1_6_14.simple_security_id = {}
@@ -9309,7 +9309,7 @@ bse_bseindia_eti_fbe_v1_6_14.simple_security_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status
 
 bse_bseindia_eti_fbe_v1_6_14.status = {}
@@ -9354,7 +9354,7 @@ bse_bseindia_eti_fbe_v1_6_14.status.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px
 
 bse_bseindia_eti_fbe_v1_6_14.stop_px = {}
@@ -9398,7 +9398,7 @@ bse_bseindia_eti_fbe_v1_6_14.stop_px.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stpc Flag
 
 bse_bseindia_eti_fbe_v1_6_14.stpc_flag = {}
@@ -9436,7 +9436,7 @@ bse_bseindia_eti_fbe_v1_6_14.stpc_flag.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Link Id
 
 bse_bseindia_eti_fbe_v1_6_14.strategy_link_id = {}
@@ -9469,7 +9469,7 @@ bse_bseindia_eti_fbe_v1_6_14.strategy_link_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Scope
 
 bse_bseindia_eti_fbe_v1_6_14.subscription_scope = {}
@@ -9502,7 +9502,7 @@ bse_bseindia_eti_fbe_v1_6_14.subscription_scope.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Party Id Desk Id
 
 bse_bseindia_eti_fbe_v1_6_14.target_party_id_desk_id = {}
@@ -9537,7 +9537,7 @@ bse_bseindia_eti_fbe_v1_6_14.target_party_id_desk_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Party Id Executing Trader
 
 bse_bseindia_eti_fbe_v1_6_14.target_party_id_executing_trader = {}
@@ -9570,7 +9570,7 @@ bse_bseindia_eti_fbe_v1_6_14.target_party_id_executing_trader.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Party Id Session Id
 
 bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id = {}
@@ -9603,7 +9603,7 @@ bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 bse_bseindia_eti_fbe_v1_6_14.template_id = {}
@@ -9869,7 +9869,7 @@ bse_bseindia_eti_fbe_v1_6_14.template_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Disconnect Limit
 
 bse_bseindia_eti_fbe_v1_6_14.throttle_disconnect_limit = {}
@@ -9902,7 +9902,7 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_disconnect_limit.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle No Msgs
 
 bse_bseindia_eti_fbe_v1_6_14.throttle_no_msgs = {}
@@ -9935,7 +9935,7 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_no_msgs.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Time Interval
 
 bse_bseindia_eti_fbe_v1_6_14.throttle_time_interval = {}
@@ -9968,7 +9968,7 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_time_interval.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 bse_bseindia_eti_fbe_v1_6_14.time_in_force = {}
@@ -10009,7 +10009,7 @@ bse_bseindia_eti_fbe_v1_6_14.time_in_force.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Trade Reports
 
 bse_bseindia_eti_fbe_v1_6_14.tot_num_trade_reports = {}
@@ -10042,7 +10042,7 @@ bse_bseindia_eti_fbe_v1_6_14.tot_num_trade_reports.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Collateral
 
 bse_bseindia_eti_fbe_v1_6_14.total_collateral = {}
@@ -10075,7 +10075,7 @@ bse_bseindia_eti_fbe_v1_6_14.total_collateral.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Event
 
 bse_bseindia_eti_fbe_v1_6_14.trad_ses_event = {}
@@ -10119,7 +10119,7 @@ bse_bseindia_eti_fbe_v1_6_14.trad_ses_event.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Mode
 
 bse_bseindia_eti_fbe_v1_6_14.trad_ses_mode = {}
@@ -10166,7 +10166,7 @@ bse_bseindia_eti_fbe_v1_6_14.trad_ses_mode.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 bse_bseindia_eti_fbe_v1_6_14.trade_date = {}
@@ -10199,7 +10199,7 @@ bse_bseindia_eti_fbe_v1_6_14.trade_date.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 bse_bseindia_eti_fbe_v1_6_14.trade_id = {}
@@ -10232,7 +10232,7 @@ bse_bseindia_eti_fbe_v1_6_14.trade_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Manager Status
 
 bse_bseindia_eti_fbe_v1_6_14.trade_manager_status = {}
@@ -10270,7 +10270,7 @@ bse_bseindia_eti_fbe_v1_6_14.trade_manager_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Manager Trade Date
 
 bse_bseindia_eti_fbe_v1_6_14.trade_manager_trade_date = {}
@@ -10303,7 +10303,7 @@ bse_bseindia_eti_fbe_v1_6_14.trade_manager_trade_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Type
 
 bse_bseindia_eti_fbe_v1_6_14.trade_report_type = {}
@@ -10336,7 +10336,7 @@ bse_bseindia_eti_fbe_v1_6_14.trade_report_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Capacity
 
 bse_bseindia_eti_fbe_v1_6_14.trading_capacity = {}
@@ -10369,7 +10369,7 @@ bse_bseindia_eti_fbe_v1_6_14.trading_capacity.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id
 
 bse_bseindia_eti_fbe_v1_6_14.trading_session_sub_id = {}
@@ -10402,7 +10402,7 @@ bse_bseindia_eti_fbe_v1_6_14.trading_session_sub_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 bse_bseindia_eti_fbe_v1_6_14.transact_time = {}
@@ -10437,7 +10437,7 @@ bse_bseindia_eti_fbe_v1_6_14.transact_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transfer Reason
 
 bse_bseindia_eti_fbe_v1_6_14.transfer_reason = {}
@@ -10475,7 +10475,7 @@ bse_bseindia_eti_fbe_v1_6_14.transfer_reason.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id
 
 bse_bseindia_eti_fbe_v1_6_14.trd_match_id = {}
@@ -10508,7 +10508,7 @@ bse_bseindia_eti_fbe_v1_6_14.trd_match_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Entry Time
 
 bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_entry_time = {}
@@ -10543,7 +10543,7 @@ bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_entry_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Time In
 
 bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_in = {}
@@ -10578,7 +10578,7 @@ bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_in.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Time Out
 
 bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_out = {}
@@ -10613,7 +10613,7 @@ bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_out.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Time Priority
 
 bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_priority = {}
@@ -10648,7 +10648,7 @@ bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_priority.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Triggered
 
 bse_bseindia_eti_fbe_v1_6_14.triggered = {}
@@ -10689,7 +10689,7 @@ bse_bseindia_eti_fbe_v1_6_14.triggered.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Dirty Price
 
 bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price = {}
@@ -10733,7 +10733,7 @@ bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Px
 
 bse_bseindia_eti_fbe_v1_6_14.underlying_px = {}
@@ -10777,7 +10777,7 @@ bse_bseindia_eti_fbe_v1_6_14.underlying_px.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unutilized Collateral
 
 bse_bseindia_eti_fbe_v1_6_14.unutilized_collateral = {}
@@ -10810,7 +10810,7 @@ bse_bseindia_eti_fbe_v1_6_14.unutilized_collateral.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username
 
 bse_bseindia_eti_fbe_v1_6_14.username = {}
@@ -10843,7 +10843,7 @@ bse_bseindia_eti_fbe_v1_6_14.username.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Utilized Collateral
 
 bse_bseindia_eti_fbe_v1_6_14.utilized_collateral = {}
@@ -10876,7 +10876,7 @@ bse_bseindia_eti_fbe_v1_6_14.utilized_collateral.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Var Text
 
 bse_bseindia_eti_fbe_v1_6_14.var_text = {}
@@ -10897,7 +10897,7 @@ bse_bseindia_eti_fbe_v1_6_14.var_text.dissect = function(buffer, offset, packet,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Var Text Len
 
 bse_bseindia_eti_fbe_v1_6_14.var_text_len = {}
@@ -10930,7 +10930,7 @@ bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield
 
 bse_bseindia_eti_fbe_v1_6_14.yield = {}
@@ -10979,7 +10979,7 @@ end
 -- Dissect Bse BseIndia Eti Fbe 1.6.14
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Header Comp
 
 bse_bseindia_eti_fbe_v1_6_14.response_header_comp = {}
@@ -11037,7 +11037,7 @@ bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Password Change Response
 
 bse_bseindia_eti_fbe_v1_6_14.user_password_change_response = {}
@@ -11096,7 +11096,7 @@ bse_bseindia_eti_fbe_v1_6_14.user_password_change_response.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Logout Response
 
 bse_bseindia_eti_fbe_v1_6_14.user_logout_response = {}
@@ -11155,7 +11155,7 @@ bse_bseindia_eti_fbe_v1_6_14.user_logout_response.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Login Response
 
 bse_bseindia_eti_fbe_v1_6_14.user_login_response = {}
@@ -11230,7 +11230,7 @@ bse_bseindia_eti_fbe_v1_6_14.user_login_response.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsubscribe Response
 
 bse_bseindia_eti_fbe_v1_6_14.unsubscribe_response = {}
@@ -11289,7 +11289,7 @@ bse_bseindia_eti_fbe_v1_6_14.unsubscribe_response.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rbc Header Me Comp
 
 bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp = {}
@@ -11367,7 +11367,7 @@ bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast = {}
@@ -11445,7 +11445,7 @@ bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rbc Header Comp
 
 bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp = {}
@@ -11519,7 +11519,7 @@ bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Enhancement Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.trade_enhancement_broadcast = {}
@@ -11630,7 +11630,7 @@ bse_bseindia_eti_fbe_v1_6_14.trade_enhancement_broadcast.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.trade_broadcast = {}
@@ -11897,7 +11897,7 @@ bse_bseindia_eti_fbe_v1_6_14.trade_broadcast.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notif Header Comp
 
 bse_bseindia_eti_fbe_v1_6_14.notif_header_comp = {}
@@ -11939,7 +11939,7 @@ bse_bseindia_eti_fbe_v1_6_14.notif_header_comp.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Throttle Update Notification
 
 bse_bseindia_eti_fbe_v1_6_14.throttle_update_notification = {}
@@ -12007,7 +12007,7 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_update_notification.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tm Trading Session Status Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.tm_trading_session_status_broadcast = {}
@@ -12076,7 +12076,7 @@ bse_bseindia_eti_fbe_v1_6_14.tm_trading_session_status_broadcast.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscribe Response
 
 bse_bseindia_eti_fbe_v1_6_14.subscribe_response = {}
@@ -12145,7 +12145,7 @@ bse_bseindia_eti_fbe_v1_6_14.subscribe_response.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Registration Response
 
 bse_bseindia_eti_fbe_v1_6_14.session_registration_response = {}
@@ -12241,7 +12241,7 @@ bse_bseindia_eti_fbe_v1_6_14.session_registration_response.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Password Change Response
 
 bse_bseindia_eti_fbe_v1_6_14.session_password_change_response = {}
@@ -12300,7 +12300,7 @@ bse_bseindia_eti_fbe_v1_6_14.session_password_change_response.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nrbc Header Comp
 
 bse_bseindia_eti_fbe_v1_6_14.nrbc_header_comp = {}
@@ -12362,7 +12362,7 @@ bse_bseindia_eti_fbe_v1_6_14.nrbc_header_comp.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Availability Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.service_availability_broadcast = {}
@@ -12449,7 +12449,7 @@ bse_bseindia_eti_fbe_v1_6_14.service_availability_broadcast.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Notification Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.risk_notification_broadcast = {}
@@ -12560,7 +12560,7 @@ bse_bseindia_eti_fbe_v1_6_14.risk_notification_broadcast.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Collateral Alert Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_broadcast = {}
@@ -12679,7 +12679,7 @@ bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_broadcast.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Collateral Alert Admin Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_admin_broadcast = {}
@@ -12807,7 +12807,7 @@ bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_admin_broadcast.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Response
 
 bse_bseindia_eti_fbe_v1_6_14.retransmit_response = {}
@@ -12882,7 +12882,7 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_response.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Me Message Response
 
 bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response = {}
@@ -12957,7 +12957,7 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nr Response Header Me Comp
 
 bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp = {}
@@ -13035,7 +13035,7 @@ bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject
 
 bse_bseindia_eti_fbe_v1_6_14.reject = {}
@@ -13127,7 +13127,7 @@ bse_bseindia_eti_fbe_v1_6_14.reject.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Leg Exec Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.quote_leg_exec_grp_comp = {}
@@ -13203,7 +13203,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_leg_exec_grp_comp.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Event Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.quote_event_grp_comp = {}
@@ -13323,7 +13323,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_grp_comp.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Execution Report
 
 bse_bseindia_eti_fbe_v1_6_14.quote_execution_report = {}
@@ -13407,7 +13407,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_execution_report.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Exec Report Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.quote_exec_report_broadcast = {}
@@ -13487,7 +13487,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_exec_report_broadcast.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrmnt Leg Exec Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.instrmnt_leg_exec_grp_comp = {}
@@ -13563,7 +13563,7 @@ bse_bseindia_eti_fbe_v1_6_14.instrmnt_leg_exec_grp_comp.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fills Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.fills_grp_comp = {}
@@ -13643,7 +13643,7 @@ bse_bseindia_eti_fbe_v1_6_14.fills_grp_comp.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Header Me Comp
 
 bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp = {}
@@ -13725,7 +13725,7 @@ bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Exec Response
 
 bse_bseindia_eti_fbe_v1_6_14.order_exec_response = {}
@@ -13874,7 +13874,7 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_response.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ord Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.leg_ord_grp_comp = {}
@@ -13934,7 +13934,7 @@ bse_bseindia_eti_fbe_v1_6_14.leg_ord_grp_comp.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Exec Report Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.order_exec_report_broadcast = {}
@@ -14207,7 +14207,7 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_report_broadcast.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Exec Notification
 
 bse_bseindia_eti_fbe_v1_6_14.order_exec_notification = {}
@@ -14385,7 +14385,7 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_notification.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.news_broadcast = {}
@@ -14477,7 +14477,7 @@ bse_bseindia_eti_fbe_v1_6_14.news_broadcast.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Response
 
 bse_bseindia_eti_fbe_v1_6_14.new_order_response = {}
@@ -14609,7 +14609,7 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_response.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Nr Response
 
 bse_bseindia_eti_fbe_v1_6_14.new_order_nr_response = {}
@@ -14735,7 +14735,7 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_nr_response.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Order Reject
 
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_reject = {}
@@ -14827,7 +14827,7 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_reject.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Fill Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_fill_grp_comp = {}
@@ -14899,7 +14899,7 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_fill_grp_comp.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Exec Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_grp_comp = {}
@@ -14979,7 +14979,7 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_grp_comp.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Exec Response
 
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_response = {}
@@ -15078,7 +15078,7 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_response.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_grp_comp = {}
@@ -15182,7 +15182,7 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_grp_comp.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Exec Report Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_report_broadcast = {}
@@ -15293,7 +15293,7 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_report_broadcast.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Response
 
 bse_bseindia_eti_fbe_v1_6_14.modify_order_response = {}
@@ -15427,7 +15427,7 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_response.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Nr Response
 
 bse_bseindia_eti_fbe_v1_6_14.modify_order_nr_response = {}
@@ -15558,7 +15558,7 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_nr_response.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Ack Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_ack_grp_comp = {}
@@ -15630,7 +15630,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_ack_grp_comp.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Response
 
 bse_bseindia_eti_fbe_v1_6_14.mass_quote_response = {}
@@ -15713,7 +15713,7 @@ bse_bseindia_eti_fbe_v1_6_14.mass_quote_response.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Response
 
 bse_bseindia_eti_fbe_v1_6_14.logout_response = {}
@@ -15772,7 +15772,7 @@ bse_bseindia_eti_fbe_v1_6_14.logout_response.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response
 
 bse_bseindia_eti_fbe_v1_6_14.logon_response = {}
@@ -15874,7 +15874,7 @@ bse_bseindia_eti_fbe_v1_6_14.logon_response.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sessions Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.sessions_grp_comp = {}
@@ -15938,7 +15938,7 @@ bse_bseindia_eti_fbe_v1_6_14.sessions_grp_comp.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inquire Session List Response
 
 bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_response = {}
@@ -16012,7 +16012,7 @@ bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_response.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Notification
 
 bse_bseindia_eti_fbe_v1_6_14.heartbeat_notification = {}
@@ -16071,7 +16071,7 @@ bse_bseindia_eti_fbe_v1_6_14.heartbeat_notification.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gw Order Acknowledgement
 
 bse_bseindia_eti_fbe_v1_6_14.gw_order_acknowledgement = {}
@@ -16146,7 +16146,7 @@ bse_bseindia_eti_fbe_v1_6_14.gw_order_acknowledgement.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gateway Response
 
 bse_bseindia_eti_fbe_v1_6_14.gateway_response = {}
@@ -16236,7 +16236,7 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_response.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Forced Logout Notification
 
 bse_bseindia_eti_fbe_v1_6_14.forced_logout_notification = {}
@@ -16322,7 +16322,7 @@ bse_bseindia_eti_fbe_v1_6_14.forced_logout_notification.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Response
 
 bse_bseindia_eti_fbe_v1_6_14.delete_order_response = {}
@@ -16421,7 +16421,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_response.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Nr Response
 
 bse_bseindia_eti_fbe_v1_6_14.delete_order_nr_response = {}
@@ -16520,7 +16520,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_nr_response.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.delete_order_broadcast = {}
@@ -16634,7 +16634,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_broadcast.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Affected Securities Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.not_affected_securities_grp_comp = {}
@@ -16682,7 +16682,7 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_securities_grp_comp.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete All Quote Response
 
 bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_response = {}
@@ -16759,7 +16759,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_response.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete All Quote Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_broadcast = {}
@@ -16884,7 +16884,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_broadcast.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Affected Orders Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.not_affected_orders_grp_comp = {}
@@ -16936,7 +16936,7 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_orders_grp_comp.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete All Order Response
 
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_response = {}
@@ -17013,7 +17013,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_response.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete All Order Quote Event Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_quote_event_broadcast = {}
@@ -17094,7 +17094,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_quote_event_broadcast.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete All Order Nr Response
 
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_nr_response = {}
@@ -17156,7 +17156,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_nr_response.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete All Order Broadcast
 
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_broadcast = {}
@@ -17281,7 +17281,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_broadcast.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debt Inquiry Response
 
 bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_response = {}
@@ -17364,7 +17364,7 @@ bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_response.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broadcast Error Notification
 
 bse_bseindia_eti_fbe_v1_6_14.broadcast_error_notification = {}
@@ -17462,7 +17462,7 @@ bse_bseindia_eti_fbe_v1_6_14.broadcast_error_notification.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Bse Eti message body sent by Bse to the participant
 
 bse_bseindia_eti_fbe_v1_6_14.server_payload = {}
@@ -17532,7 +17532,7 @@ bse_bseindia_eti_fbe_v1_6_14.server_payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Bse Eti message header
 
 bse_bseindia_eti_fbe_v1_6_14.message_header = {}
@@ -17578,7 +17578,7 @@ bse_bseindia_eti_fbe_v1_6_14.message_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Bse Eti Message sent by Bse to the participant
 
 bse_bseindia_eti_fbe_v1_6_14.server_message = {}
@@ -17659,7 +17659,7 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Bse Eti Tcp Message Block sent by Bse to the participant
 
 bse_bseindia_eti_fbe_v1_6_14.server_packet = {}
@@ -17705,7 +17705,7 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.dissect = function(buffer, packet, pa
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Header Comp
 
 bse_bseindia_eti_fbe_v1_6_14.request_header_comp = {}
@@ -17751,7 +17751,7 @@ bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Password Change Request
 
 bse_bseindia_eti_fbe_v1_6_14.user_password_change_request = {}
@@ -17829,7 +17829,7 @@ bse_bseindia_eti_fbe_v1_6_14.user_password_change_request.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Logout Request
 
 bse_bseindia_eti_fbe_v1_6_14.user_logout_request = {}
@@ -17901,7 +17901,7 @@ bse_bseindia_eti_fbe_v1_6_14.user_logout_request.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Login Request
 
 bse_bseindia_eti_fbe_v1_6_14.user_login_request = {}
@@ -17976,7 +17976,7 @@ bse_bseindia_eti_fbe_v1_6_14.user_login_request.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsubscribe Request
 
 bse_bseindia_eti_fbe_v1_6_14.unsubscribe_request = {}
@@ -18048,7 +18048,7 @@ bse_bseindia_eti_fbe_v1_6_14.unsubscribe_request.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscribe Request
 
 bse_bseindia_eti_fbe_v1_6_14.subscribe_request = {}
@@ -18123,7 +18123,7 @@ bse_bseindia_eti_fbe_v1_6_14.subscribe_request.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Registration Request
 
 bse_bseindia_eti_fbe_v1_6_14.session_registration_request = {}
@@ -18202,7 +18202,7 @@ bse_bseindia_eti_fbe_v1_6_14.session_registration_request.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Password Change Request
 
 bse_bseindia_eti_fbe_v1_6_14.session_password_change_request = {}
@@ -18280,7 +18280,7 @@ bse_bseindia_eti_fbe_v1_6_14.session_password_change_request.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Request
 
 bse_bseindia_eti_fbe_v1_6_14.retransmit_request = {}
@@ -18364,7 +18364,7 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_request.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Me Message Request
 
 bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request = {}
@@ -18448,7 +18448,7 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Short Request
 
 bse_bseindia_eti_fbe_v1_6_14.new_order_single_short_request = {}
@@ -18569,7 +18569,7 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_single_short_request.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Request
 
 bse_bseindia_eti_fbe_v1_6_14.new_order_single_request = {}
@@ -18757,7 +18757,7 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_single_request.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Complex Request
 
 bse_bseindia_eti_fbe_v1_6_14.new_order_complex_request = {}
@@ -18951,7 +18951,7 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_complex_request.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Ord Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_ord_grp_comp = {}
@@ -19039,7 +19039,7 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_ord_grp_comp.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Order Request
 
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_request = {}
@@ -19137,7 +19137,7 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_request.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Single Short Request
 
 bse_bseindia_eti_fbe_v1_6_14.modify_order_single_short_request = {}
@@ -19271,7 +19271,7 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_single_short_request.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Single Request
 
 bse_bseindia_eti_fbe_v1_6_14.modify_order_single_request = {}
@@ -19478,7 +19478,7 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_single_request.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Complex Request
 
 bse_bseindia_eti_fbe_v1_6_14.modify_order_complex_request = {}
@@ -19684,7 +19684,7 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_complex_request.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Grp Comp
 
 bse_bseindia_eti_fbe_v1_6_14.quote_entry_grp_comp = {}
@@ -19760,7 +19760,7 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_grp_comp.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Request
 
 bse_bseindia_eti_fbe_v1_6_14.mass_quote_request = {}
@@ -19873,7 +19873,7 @@ bse_bseindia_eti_fbe_v1_6_14.mass_quote_request.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request
 
 bse_bseindia_eti_fbe_v1_6_14.logout_request = {}
@@ -19935,7 +19935,7 @@ bse_bseindia_eti_fbe_v1_6_14.logout_request.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Request
 
 bse_bseindia_eti_fbe_v1_6_14.logon_request = {}
@@ -20043,7 +20043,7 @@ bse_bseindia_eti_fbe_v1_6_14.logon_request.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inquire Session List Request
 
 bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_request = {}
@@ -20105,7 +20105,7 @@ bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_request.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat
 
 bse_bseindia_eti_fbe_v1_6_14.heartbeat = {}
@@ -20164,7 +20164,7 @@ bse_bseindia_eti_fbe_v1_6_14.heartbeat.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gateway Request
 
 bse_bseindia_eti_fbe_v1_6_14.gateway_request = {}
@@ -20242,7 +20242,7 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_request.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Single Request
 
 bse_bseindia_eti_fbe_v1_6_14.delete_order_single_request = {}
@@ -20345,7 +20345,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_single_request.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Complex Request
 
 bse_bseindia_eti_fbe_v1_6_14.delete_order_complex_request = {}
@@ -20441,7 +20441,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_complex_request.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete All Quote Request
 
 bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_request = {}
@@ -20522,7 +20522,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_request.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete All Order Request
 
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_request = {}
@@ -20602,7 +20602,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_request.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debt Inquiry Request
 
 bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_request = {}
@@ -20683,7 +20683,7 @@ bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_request.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Bse Eti message body sent by the participant to Bse
 
 bse_bseindia_eti_fbe_v1_6_14.client_payload = {}
@@ -20729,7 +20729,7 @@ bse_bseindia_eti_fbe_v1_6_14.client_payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Bse Eti Message sent by the participant to Bse
 
 bse_bseindia_eti_fbe_v1_6_14.client_message = {}
@@ -20810,7 +20810,7 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Bse Eti Tcp Message Block sent by the participant to Bse
 
 bse_bseindia_eti_fbe_v1_6_14.client_packet = {}

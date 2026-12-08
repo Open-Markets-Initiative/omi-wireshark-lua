@@ -181,7 +181,7 @@ end
 -- Nasdaq NtxEquities Bbo Itch 2.1.2026 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in Nasdaq systems in a
 -- live/production, test, or demo state.
 
@@ -215,7 +215,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.authenticity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: Denotes the best bid price, or the highest price for market buy order(s) in the
 -- execution system.
 
@@ -250,7 +250,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.best_bid_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Denotes the aggregated number of shares available for display within the execution
 -- system at the best bid price.
 
@@ -279,7 +279,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.best_bid_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price: Denotes the Nasdaq exchange's best offer price, or the lowest price for market
 -- sell order(s) in the execution system.
 
@@ -314,7 +314,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.best_offer_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Denotes the aggregated number of shares available for display within the
 -- execution system at the best offer price.
 
@@ -343,7 +343,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.best_offer_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.breached_level = {}
@@ -377,7 +377,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.breached_level.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the issue.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.current_trading_state = {}
@@ -412,7 +412,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.current_trading_state.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product (ETP).
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.etp_flag = {}
@@ -450,7 +450,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.etp_flag.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.etp_leverage_factor = {}
@@ -478,7 +478,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.etp_leverage_factor.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the type of event for which the message is being generated.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.event_code = {}
@@ -516,7 +516,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.event_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For Nasdaq-listed issues, this field indicates when a firm is not in
 -- compliance with Nasdaq continued listing requirements.
 
@@ -579,7 +579,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.financial_status_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Flag: Indicates the type of price improvement available
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.interest_flag = {}
@@ -614,7 +614,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.interest_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.inverse_indicator = {}
@@ -647,7 +647,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.inverse_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.ipo_flag = {}
@@ -688,7 +688,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.ipo_flag.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Price: Denotes the IPO price to be used for intraday net change calculations.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.ipo_price = {}
@@ -722,7 +722,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.ipo_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Qualifier: Denotes the IPO release qualifier
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.ipo_quotation_release_qualifier = {}
@@ -755,7 +755,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.ipo_quotation_release_qualifier.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Time: Denotes the IPO release time, in seconds since midnight, for
 -- quotation to the nearest second.
 
@@ -784,7 +784,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.ipo_quotation_release_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq. See
 -- Appendix for allowable values.
 
@@ -832,7 +832,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.issue_classification.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq. See
 -- Appendix for allowable values.
 
@@ -919,7 +919,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.issue_sub_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.level_1 = {}
@@ -953,7 +953,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.level_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.level_2 = {}
@@ -987,7 +987,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.level_2.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.level_3 = {}
@@ -1021,7 +1021,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.level_3.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -1060,7 +1060,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.luld_reference_price_tier.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.market_category = {}
@@ -1122,7 +1122,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.market_category.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Identifies the applicable Nasdaq market center
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.market_code = {}
@@ -1156,7 +1156,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.market_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.message_count = {}
@@ -1184,7 +1184,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.message_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.message_length = {}
@@ -1212,7 +1212,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.message_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.message_type = {}
@@ -1253,7 +1253,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Denotes the operational halt action
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.operational_halt_action = {}
@@ -1286,7 +1286,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.operational_halt_action.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reflects the Market Ops or MarketWatch code for the trading state change.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.reason = {}
@@ -1414,7 +1414,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.reason.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -1449,7 +1449,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.reg_sho_action.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the number of shares that represent a round lot for the issue
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.round_lot_size = {}
@@ -1477,7 +1477,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.round_lot_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.round_lots_only = {}
@@ -1510,7 +1510,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.round_lots_only.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Class: Indicates the primary listing market for the issue.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.security_class = {}
@@ -1548,7 +1548,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.security_class.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.sequence_number = {}
@@ -1576,7 +1576,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.session = {}
@@ -1617,7 +1617,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.session.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -1656,7 +1656,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.short_sale_threshold_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the execution system.
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.stock = {}
@@ -1681,7 +1681,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.stock.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.time_stamp = {}
@@ -1740,7 +1740,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.time_stamp.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking: Nasdaq internal tracking number
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.tracking = {}
@@ -1768,7 +1768,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.tracking.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq internal tracking number
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.tracking_number = {}
@@ -1801,7 +1801,7 @@ end
 -- Dissect Nasdaq NtxEquities Bbo Itch 2.1.2026
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quoting Period Update Message: Indicates the anticipated IPO quotation release time of a
 -- security.
 
@@ -1864,7 +1864,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.ipo_quoting_period_update_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Improvement Message: Indicates a retail interest indication of the Bid, Ask or both the Bid
 -- and Ask for Nasdaq-listed securities.
 
@@ -1919,7 +1919,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.price_improvement_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Quotation Message: BBO products will broadcast a real-time update every time that the
 -- exchange's best bid and offer quote is updated during the trading day.
 
@@ -1990,7 +1990,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.bbo_quotation_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: The Exchange uses this message to indicate the current Operational
 -- Status of a security to the trading community.
 
@@ -2049,7 +2049,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.operational_halt_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Breach Message: Informs data recipients when a MWCB has breached one of the established
 -- levels
 
@@ -2100,7 +2100,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.mwcb_breach_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -2159,7 +2159,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.mwcb_decline_level_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Restriction Message: Nasdaq introduced the Reg SHO Short Sale Price Test Restricted
 -- Indicator message format.
 
@@ -2214,7 +2214,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.reg_sho_restriction_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Nasdaq uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -2277,7 +2277,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.stock_trading_action_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Nasdaq disseminates stock directory
 -- messages for all active symbols in its market center system.
 
@@ -2380,7 +2380,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.stock_directory_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The System Event message is used to signal key market or data feed control
 -- events.
 
@@ -2431,7 +2431,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.system_event_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.payload = {}
@@ -2460,7 +2460,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.message_header = {}
@@ -2506,7 +2506,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.message_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.message = {}
@@ -2576,7 +2576,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.end_of_session = {}
@@ -2595,7 +2595,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.end_of_session.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.heartbeat = {}
@@ -2614,7 +2614,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.messages = {}
@@ -2646,7 +2646,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.messages.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.packet_header = {}
@@ -2699,7 +2699,7 @@ nasdaq_ntxequities_bbo_itch_v2_1_2026.packet_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_ntxequities_bbo_itch_v2_1_2026.packet = {}

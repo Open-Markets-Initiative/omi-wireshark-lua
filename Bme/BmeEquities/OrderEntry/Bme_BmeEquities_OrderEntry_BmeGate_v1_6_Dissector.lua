@@ -429,7 +429,7 @@ end
 -- Bme BmeEquities OrderEntry BmeGate 1.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account
 
 bme_bmeequities_orderentry_bmegate_v1_6.account = {}
@@ -470,7 +470,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.account.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account 2: Account
 
 bme_bmeequities_orderentry_bmegate_v1_6.account_2 = {}
@@ -511,7 +511,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.account_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Bolsa: Client code
 
 bme_bmeequities_orderentry_bmegate_v1_6.account_bolsa = {}
@@ -552,7 +552,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.account_bolsa.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Bolsa 2: Client code
 
 bme_bmeequities_orderentry_bmegate_v1_6.account_bolsa_2 = {}
@@ -593,7 +593,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.account_bolsa_2.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type: Capacity Indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.account_type = {}
@@ -629,7 +629,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.account_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type 2: Capacity Indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.account_type_2 = {}
@@ -665,7 +665,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.account_type_2.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admission Requested By Issuer: Security request for admission to trading by the issuer
 
 bme_bmeequities_orderentry_bmegate_v1_6.admission_requested_by_issuer = {}
@@ -703,7 +703,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.admission_requested_by_issuer.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adnt: Average Daily Number of Trades
 
 bme_bmeequities_orderentry_bmegate_v1_6.adnt = {}
@@ -737,7 +737,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.adnt.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adt: Average Daily Turnover
 
 bme_bmeequities_orderentry_bmegate_v1_6.adt = {}
@@ -771,7 +771,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.adt.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Indicator: Passive or aggressive indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.aggressor_indicator = {}
@@ -814,7 +814,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.aggressor_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Indicator 2: Passive or aggressive indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.aggressor_indicator_2 = {}
@@ -857,7 +857,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.aggressor_indicator_2.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo Flag: Algorithmic flag indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.algo_flag = {}
@@ -895,7 +895,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.algo_flag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Trade Indicator: Algorithmic flag indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.algorithmic_trade_indicator = {}
@@ -933,7 +933,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.algorithmic_trade_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Trade Indicator 2: Algorithmic flag indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.algorithmic_trade_indicator_2 = {}
@@ -971,7 +971,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.algorithmic_trade_indicator_2.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Text
 
 bme_bmeequities_orderentry_bmegate_v1_6.alloc_text = {}
@@ -1012,7 +1012,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.alloc_text.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Text 2
 
 bme_bmeequities_orderentry_bmegate_v1_6.alloc_text_2 = {}
@@ -1053,7 +1053,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.alloc_text_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amended Trade Date: Date of the amended/cancelled trade
 
 bme_bmeequities_orderentry_bmegate_v1_6.amended_trade_date = {}
@@ -1081,7 +1081,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.amended_trade_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amended Trade Type: Trade type of the amended/cancelled trade
 
 bme_bmeequities_orderentry_bmegate_v1_6.amended_trade_type = {}
@@ -1147,7 +1147,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.amended_trade_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Px 1: Sell price
 
 bme_bmeequities_orderentry_bmegate_v1_6.ask_px_1 = {}
@@ -1191,7 +1191,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ask_px_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size 1: Sell volume
 
 bme_bmeequities_orderentry_bmegate_v1_6.ask_size_1 = {}
@@ -1219,7 +1219,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ask_size_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Time: Actual UTC time for the end of the auction
 
 bme_bmeequities_orderentry_bmegate_v1_6.auction_end_time = {}
@@ -1247,7 +1247,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.auction_end_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Origin: Auction type
 
 bme_bmeequities_orderentry_bmegate_v1_6.auction_origin = {}
@@ -1284,7 +1284,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.auction_origin.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trigger Price
 
 bme_bmeequities_orderentry_bmegate_v1_6.auction_trigger_price = {}
@@ -1318,7 +1318,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.auction_trigger_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Automatic Expiration
 
 bme_bmeequities_orderentry_bmegate_v1_6.automatic_expiration = {}
@@ -1356,7 +1356,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.automatic_expiration.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Automatic Order Filter Flag
 
 bme_bmeequities_orderentry_bmegate_v1_6.automatic_order_filter_flag = {}
@@ -1402,7 +1402,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.automatic_order_filter_flag.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Automatic Order Filter Flag 2
 
 bme_bmeequities_orderentry_bmegate_v1_6.automatic_order_filter_flag_2 = {}
@@ -1448,7 +1448,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.automatic_order_filter_flag_2.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Quarterly Turnover
 
 bme_bmeequities_orderentry_bmegate_v1_6.average_quarterly_turnover = {}
@@ -1482,7 +1482,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.average_quarterly_turnover.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Barrier
 
 bme_bmeequities_orderentry_bmegate_v1_6.barrier = {}
@@ -1516,7 +1516,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.barrier.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Barrier 2: Second Barrier
 
 bme_bmeequities_orderentry_bmegate_v1_6.barrier_2 = {}
@@ -1550,7 +1550,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.barrier_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Barrier Return
 
 bme_bmeequities_orderentry_bmegate_v1_6.barrier_return = {}
@@ -1584,7 +1584,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.barrier_return.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Product
 
 bme_bmeequities_orderentry_bmegate_v1_6.base_product = {}
@@ -1625,7 +1625,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.base_product.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benc Rfpt Flag: Benchmark or Reference Price Indicator MMT
 
 bme_bmeequities_orderentry_bmegate_v1_6.benc_rfpt_flag = {}
@@ -1669,7 +1669,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.benc_rfpt_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px 1: Buy price
 
 bme_bmeequities_orderentry_bmegate_v1_6.bid_px_1 = {}
@@ -1713,7 +1713,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.bid_px_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size 1: Buy volume
 
 bme_bmeequities_orderentry_bmegate_v1_6.bid_size_1 = {}
@@ -1741,7 +1741,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.bid_size_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Oscilation Percentage: Price fluctuation on bid/ask spread midpoint for agreed blocks
 
 bme_bmeequities_orderentry_bmegate_v1_6.block_oscilation_percentage = {}
@@ -1775,7 +1775,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.block_oscilation_percentage.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Static Range: Static range for parametrised blocks
 
 bme_bmeequities_orderentry_bmegate_v1_6.block_static_range = {}
@@ -1809,7 +1809,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.block_static_range.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bolsa Code: Bolsa code (Madrid, Barcelona, Bilbao, Valencia)
 
 bme_bmeequities_orderentry_bmegate_v1_6.bolsa_code = {}
@@ -1844,7 +1844,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.bolsa_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bolsa Code 2: Bolsa code (Madrid, Barcelona, Bilbao, Valencia)
 
 bme_bmeequities_orderentry_bmegate_v1_6.bolsa_code_2 = {}
@@ -1879,7 +1879,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.bolsa_code_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bonus Warrants With Active Bonus: Indicates whether the bonus is active or not (bonus)
 
 bme_bmeequities_orderentry_bmegate_v1_6.bonus_warrants_with_active_bonus = {}
@@ -1917,7 +1917,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.bonus_warrants_with_active_bonus.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reason: Reason for rejection
 
 bme_bmeequities_orderentry_bmegate_v1_6.business_reject_reason = {}
@@ -1954,7 +1954,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.business_reject_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer Bolsa Code: Stock Exchange code of the buyer
 
 bme_bmeequities_orderentry_bmegate_v1_6.buyer_bolsa_code = {}
@@ -1989,7 +1989,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.buyer_bolsa_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccp Code
 
 bme_bmeequities_orderentry_bmegate_v1_6.ccp_code = {}
@@ -2029,7 +2029,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ccp_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccp Code 2: CCP Code
 
 bme_bmeequities_orderentry_bmegate_v1_6.ccp_code_2 = {}
@@ -2069,7 +2069,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ccp_code_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccv: Securities Account code in CSD
 
 bme_bmeequities_orderentry_bmegate_v1_6.ccv = {}
@@ -2110,7 +2110,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ccv.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccv 2: Securities Account code in CSD
 
 bme_bmeequities_orderentry_bmegate_v1_6.ccv_2 = {}
@@ -2151,7 +2151,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ccv_2.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code
 
 bme_bmeequities_orderentry_bmegate_v1_6.cfi_code = {}
@@ -2192,7 +2192,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.cfi_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data Id: Client Data ID (to be used as a shortcode in orders and quotes). Valid values:
 -- 1-65535 (in response messages, 0 means no ClientDataID used)
 
@@ -2226,7 +2226,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.client_data_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data Id 2: Client Data ID (to be used as a shortcode in orders and quotes). Valid values:
 -- 1-65535 (in response messages, 0 means no ClientDataID used)
 
@@ -2260,7 +2260,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.client_data_id_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data Reference: Free to use by clients
 
 bme_bmeequities_orderentry_bmegate_v1_6.client_data_reference = {}
@@ -2301,7 +2301,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.client_data_reference.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: Mifid II ClientID
 
 bme_bmeequities_orderentry_bmegate_v1_6.client_id = {}
@@ -2329,7 +2329,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.client_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id 2: Mifid II ClientID
 
 bme_bmeequities_orderentry_bmegate_v1_6.client_id_2 = {}
@@ -2357,7 +2357,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.client_id_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Derivative Indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.commodity_derivative_indicator = {}
@@ -2391,7 +2391,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.commodity_derivative_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: Conversion factor between price units and monetary units
 
 bme_bmeequities_orderentry_bmegate_v1_6.contract_multiplier = {}
@@ -2425,7 +2425,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.contract_multiplier.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cp Reg Type: Indicates if it is an institutional security or not
 
 bme_bmeequities_orderentry_bmegate_v1_6.cp_reg_type = {}
@@ -2463,7 +2463,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.cp_reg_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Cross Trade Unique Identifier
 
 bme_bmeequities_orderentry_bmegate_v1_6.cross_id = {}
@@ -2491,7 +2491,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.cross_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id 2: Cross Trade Unique Identifier
 
 bme_bmeequities_orderentry_bmegate_v1_6.cross_id_2 = {}
@@ -2519,7 +2519,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.cross_id_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Csdbic: BIC of the Central Securities Depositary
 
 bme_bmeequities_orderentry_bmegate_v1_6.csdbic = {}
@@ -2560,7 +2560,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.csdbic.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Csdbic 2: BIC of the Central Securities Depositary
 
 bme_bmeequities_orderentry_bmegate_v1_6.csdbic_2 = {}
@@ -2601,7 +2601,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.csdbic_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cta Liq: Securities Account code in CSD
 
 bme_bmeequities_orderentry_bmegate_v1_6.cta_liq = {}
@@ -2642,7 +2642,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.cta_liq.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cta Liq 2: Securities Account code in CSD
 
 bme_bmeequities_orderentry_bmegate_v1_6.cta_liq_2 = {}
@@ -2683,7 +2683,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.cta_liq_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency code
 
 bme_bmeequities_orderentry_bmegate_v1_6.currency = {}
@@ -2724,7 +2724,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.currency.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Reason: Rejection motive
 
 bme_bmeequities_orderentry_bmegate_v1_6.cxl_rej_reason = {}
@@ -2784,7 +2784,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.cxl_rej_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Response To: Type of message responded to
 
 bme_bmeequities_orderentry_bmegate_v1_6.cxl_rej_response_to = {}
@@ -2817,7 +2817,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.cxl_rej_response_to.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Code: Data field code
 
 bme_bmeequities_orderentry_bmegate_v1_6.data_code = {}
@@ -2871,7 +2871,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.data_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Count: Number of data values
 
 bme_bmeequities_orderentry_bmegate_v1_6.data_count = {}
@@ -2899,7 +2899,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.data_count.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Value: Data field value. Its type follows DataCode: P (price, 6 implicit decimals) for D, d,
 -- G, H, h, M, Q, Z, z, j, k and n; V (volume, 6 implicit decimals) for J, V, v and W; A (amount, 4
 -- implicit decimals) for E and e; R (rate, 4 implicit decimals) for l, m and R; U (unsigned
@@ -2930,7 +2930,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.data_value.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dea Flag: Direct Electronic Access indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.dea_flag = {}
@@ -2968,7 +2968,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.dea_flag.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dea Flag 2: Direct Electronic Access indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.dea_flag_2 = {}
@@ -3006,7 +3006,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.dea_flag_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decisor Id: MIFID II DecisorID
 
 bme_bmeequities_orderentry_bmegate_v1_6.decisor_id = {}
@@ -3034,7 +3034,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.decisor_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decisor Id 2: MIFID II DecisorID
 
 bme_bmeequities_orderentry_bmegate_v1_6.decisor_id_2 = {}
@@ -3062,7 +3062,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.decisor_id_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Waiver
 
 bme_bmeequities_orderentry_bmegate_v1_6.deferral_waiver = {}
@@ -3094,7 +3094,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.deferral_waiver.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designation: Trade situation
 
 bme_bmeequities_orderentry_bmegate_v1_6.designation = {}
@@ -3134,7 +3134,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.designation.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Visible pending volume
 
 bme_bmeequities_orderentry_bmegate_v1_6.display_qty = {}
@@ -3162,7 +3162,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.display_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty 2: Visible pending volume
 
 bme_bmeequities_orderentry_bmegate_v1_6.display_qty_2 = {}
@@ -3190,7 +3190,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.display_qty_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Double Volume Cap Reached
 
 bme_bmeequities_orderentry_bmegate_v1_6.double_volume_cap_reached = {}
@@ -3228,7 +3228,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.double_volume_cap_reached.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Price Oscilation Percentage: Percentage of dynamic range
 
 bme_bmeequities_orderentry_bmegate_v1_6.dynamic_price_oscilation_percentage = {}
@@ -3262,7 +3262,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.dynamic_price_oscilation_percentage.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Range Multiplier
 
 bme_bmeequities_orderentry_bmegate_v1_6.dynamic_range_multiplier = {}
@@ -3290,7 +3290,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.dynamic_range_multiplier.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Amount Filters Routed Orders: Effective amount for filters for routed orders
 
 bme_bmeequities_orderentry_bmegate_v1_6.effective_amount_filters_routed_orders = {}
@@ -3324,7 +3324,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.effective_amount_filters_routed_orders.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Date: System order entry date (when System Order Number was assigned)
 
 bme_bmeequities_orderentry_bmegate_v1_6.entry_date = {}
@@ -3352,7 +3352,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.entry_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Date 2: System order entry date (when System Order Number was assigned)
 
 bme_bmeequities_orderentry_bmegate_v1_6.entry_date_2 = {}
@@ -3380,7 +3380,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.entry_date_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Environment Code
 
 bme_bmeequities_orderentry_bmegate_v1_6.environment_code = {}
@@ -3421,7 +3421,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.environment_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id: System Trade Number of the amended/cancelled trade
 
 bme_bmeequities_orderentry_bmegate_v1_6.exec_ref_id = {}
@@ -3449,7 +3449,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.exec_ref_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Confirmation type
 
 bme_bmeequities_orderentry_bmegate_v1_6.exec_type = {}
@@ -3495,7 +3495,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.exec_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type 2: Confirmation type
 
 bme_bmeequities_orderentry_bmegate_v1_6.exec_type_2 = {}
@@ -3533,7 +3533,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.exec_type_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executor Id: Mifid II ExecutorID
 
 bme_bmeequities_orderentry_bmegate_v1_6.executor_id = {}
@@ -3561,7 +3561,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.executor_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executor Id 2: Mifid II ExecutorID
 
 bme_bmeequities_orderentry_bmegate_v1_6.executor_id_2 = {}
@@ -3589,7 +3589,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.executor_id_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exemption Situation: Type of exemption
 
 bme_bmeequities_orderentry_bmegate_v1_6.exemption_situation = {}
@@ -3624,7 +3624,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.exemption_situation.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style
 
 bme_bmeequities_orderentry_bmegate_v1_6.exercise_style = {}
@@ -3659,7 +3659,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.exercise_style.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Sequence Number: Requested sequence number
 
 bme_bmeequities_orderentry_bmegate_v1_6.expected_sequence_number = {}
@@ -3687,7 +3687,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.expected_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Member
 
 bme_bmeequities_orderentry_bmegate_v1_6.external_member = {}
@@ -3728,7 +3728,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.external_member.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- External Member 2
 
 bme_bmeequities_orderentry_bmegate_v1_6.external_member_2 = {}
@@ -3769,7 +3769,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.external_member_2.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fee Type
 
 bme_bmeequities_orderentry_bmegate_v1_6.fee_type = {}
@@ -3810,7 +3810,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.fee_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Mnemonic
 
 bme_bmeequities_orderentry_bmegate_v1_6.firm_mnemonic = {}
@@ -3851,7 +3851,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.firm_mnemonic.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Mnemonic 2
 
 bme_bmeequities_orderentry_bmegate_v1_6.firm_mnemonic_2 = {}
@@ -3892,7 +3892,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.firm_mnemonic_2.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trading Date
 
 bme_bmeequities_orderentry_bmegate_v1_6.first_trading_date = {}
@@ -3920,7 +3920,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.first_trading_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fisn
 
 bme_bmeequities_orderentry_bmegate_v1_6.fisn = {}
@@ -3961,7 +3961,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.fisn.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Further Sub Product
 
 bme_bmeequities_orderentry_bmegate_v1_6.further_sub_product = {}
@@ -4002,7 +4002,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.further_sub_product.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give In Member: Give-in member
 
 bme_bmeequities_orderentry_bmegate_v1_6.give_in_member = {}
@@ -4043,7 +4043,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.give_in_member.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Give In Member 2: Give-in member
 
 bme_bmeequities_orderentry_bmegate_v1_6.give_in_member_2 = {}
@@ -4084,7 +4084,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.give_in_member_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Trade Amt: Premium / Trade amount
 
 bme_bmeequities_orderentry_bmegate_v1_6.gross_trade_amt = {}
@@ -4118,7 +4118,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.gross_trade_amt.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int: Interval at which messages are sent to verify the connection (Heartbeat message)
 -- expressed in seconds
 
@@ -4147,7 +4147,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.heart_bt_int.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Price
 
 bme_bmeequities_orderentry_bmegate_v1_6.high_limit_price = {}
@@ -4181,7 +4181,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.high_limit_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Fund Category
 
 bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_category = {}
@@ -4222,7 +4222,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_category.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Fund Class
 
 bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_class = {}
@@ -4260,7 +4260,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_class.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Fund Cut Off Time
 
 bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_cut_off_time = {}
@@ -4288,7 +4288,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_cut_off_time.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Fund Depository: Investment Fund Depository Entity Name
 
 bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_depository = {}
@@ -4329,7 +4329,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_depository.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Fund Management Company: Investment Fund Management Company Name
 
 bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_management_company = {}
@@ -4370,7 +4370,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_management_company.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Fund Manager: Investment Fund Manager Denomination
 
 bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_manager = {}
@@ -4411,7 +4411,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_manager.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Fund Minimum Maintenance Amount
 
 bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_minimum_maintenance_amount = {}
@@ -4445,7 +4445,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_minimum_maintenance_amou
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Fund Minimum Subscription Amount
 
 bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_minimum_subscription_amount = {}
@@ -4479,7 +4479,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_minimum_subscription_amo
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Fund Number Of Decimals
 
 bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_number_of_decimals = {}
@@ -4507,7 +4507,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.investment_fund_number_of_decimals.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date: Date security issued
 
 bme_bmeequities_orderentry_bmegate_v1_6.issue_date = {}
@@ -4535,7 +4535,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.issue_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer
 
 bme_bmeequities_orderentry_bmegate_v1_6.issuer = {}
@@ -4576,7 +4576,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.issuer.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer Lei
 
 bme_bmeequities_orderentry_bmegate_v1_6.issuer_lei = {}
@@ -4617,7 +4617,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.issuer_lei.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Admission Date: Last Trading Date
 
 bme_bmeequities_orderentry_bmegate_v1_6.last_admission_date = {}
@@ -4645,7 +4645,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.last_admission_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Capacity
 
 bme_bmeequities_orderentry_bmegate_v1_6.last_capacity = {}
@@ -4679,7 +4679,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.last_capacity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Capacity 2
 
 bme_bmeequities_orderentry_bmegate_v1_6.last_capacity_2 = {}
@@ -4713,7 +4713,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.last_capacity_2.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Change Flag: Indicates if this trade changes the instrument Last price
 
 bme_bmeequities_orderentry_bmegate_v1_6.last_change_flag = {}
@@ -4751,7 +4751,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.last_change_flag.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Trade price
 
 bme_bmeequities_orderentry_bmegate_v1_6.last_px = {}
@@ -4785,7 +4785,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.last_px.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Current trade volume
 
 bme_bmeequities_orderentry_bmegate_v1_6.last_qty = {}
@@ -4813,7 +4813,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.last_qty.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Day
 
 bme_bmeequities_orderentry_bmegate_v1_6.last_trading_day = {}
@@ -4841,7 +4841,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.last_trading_day.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Li Spost: LIS posttransparency threshold
 
 bme_bmeequities_orderentry_bmegate_v1_6.li_spost = {}
@@ -4875,7 +4875,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.li_spost.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Li Spre: LIS pretransparency threshold
 
 bme_bmeequities_orderentry_bmegate_v1_6.li_spre = {}
@@ -4909,7 +4909,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.li_spre.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquid Instrument
 
 bme_bmeequities_orderentry_bmegate_v1_6.liquid_instrument = {}
@@ -4947,7 +4947,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.liquid_instrument.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidative Value: Net Asset Value
 
 bme_bmeequities_orderentry_bmegate_v1_6.liquidative_value = {}
@@ -4981,7 +4981,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.liquidative_value.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidative Value Date: Date of the Net Asset Value
 
 bme_bmeequities_orderentry_bmegate_v1_6.liquidative_value_date = {}
@@ -5009,7 +5009,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.liquidative_value_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provision Activity: Liquidity Provision Activity Flag
 
 bme_bmeequities_orderentry_bmegate_v1_6.liquidity_provision_activity = {}
@@ -5047,7 +5047,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.liquidity_provision_activity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provision Activity 2: Liquidity Provision Activity Flag
 
 bme_bmeequities_orderentry_bmegate_v1_6.liquidity_provision_activity_2 = {}
@@ -5085,7 +5085,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.liquidity_provision_activity_2.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason
 
 bme_bmeequities_orderentry_bmegate_v1_6.logout_reason = {}
@@ -5124,7 +5124,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.logout_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Price
 
 bme_bmeequities_orderentry_bmegate_v1_6.low_limit_price = {}
@@ -5158,7 +5158,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.low_limit_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Operating MIC Code
 
 bme_bmeequities_orderentry_bmegate_v1_6.market_id = {}
@@ -5198,7 +5198,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.market_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Mechanism
 
 bme_bmeequities_orderentry_bmegate_v1_6.market_mechanism = {}
@@ -5233,7 +5233,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.market_mechanism.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Segment MIC Code
 
 bme_bmeequities_orderentry_bmegate_v1_6.market_segment_id = {}
@@ -5281,7 +5281,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.market_segment_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: Rejection motive
 
 bme_bmeequities_orderentry_bmegate_v1_6.mass_cancel_reject_reason = {}
@@ -5315,7 +5315,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.mass_cancel_reject_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Master Fund Name
 
 bme_bmeequities_orderentry_bmegate_v1_6.master_fund_name = {}
@@ -5356,7 +5356,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.master_fund_name.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Expiration date
 
 bme_bmeequities_orderentry_bmegate_v1_6.maturity_date = {}
@@ -5384,7 +5384,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.maturity_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year: Maturity
 
 bme_bmeequities_orderentry_bmegate_v1_6.maturity_month_year = {}
@@ -5425,7 +5425,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.maturity_month_year.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member
 
 bme_bmeequities_orderentry_bmegate_v1_6.member = {}
@@ -5466,7 +5466,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.member.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member 2: Member
 
 bme_bmeequities_orderentry_bmegate_v1_6.member_2 = {}
@@ -5507,7 +5507,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.member_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Length of message, including this field
 
 bme_bmeequities_orderentry_bmegate_v1_6.message_size = {}
@@ -5535,7 +5535,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.message_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Message type. Section 3.3 assigns the message code of the equivalent Fix protocol
 -- message where there is one, so Logon is 0x41, and gives the rest a hexadecimal value below 0x20
 -- or at or above 0x80
@@ -5683,7 +5683,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Trade Vol: Minimum Tradeable Volume
 
 bme_bmeequities_orderentry_bmegate_v1_6.min_trade_vol = {}
@@ -5711,7 +5711,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.min_trade_vol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Authorized Shares
 
 bme_bmeequities_orderentry_bmegate_v1_6.minimum_authorized_shares = {}
@@ -5739,7 +5739,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.minimum_authorized_shares.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Capital
 
 bme_bmeequities_orderentry_bmegate_v1_6.minimum_capital = {}
@@ -5773,7 +5773,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.minimum_capital.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Display Qty: Minimum Display Volume
 
 bme_bmeequities_orderentry_bmegate_v1_6.minimum_display_qty = {}
@@ -5801,7 +5801,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.minimum_display_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modality Mask B 4: Modality mask ∑ 2^(ModalityCode - 100) ModalityCode valid values are the
 -- TradingSessionID values listed in Table 25 - TradingSessionID in “BMEGate Codification Tables”
 
@@ -5830,7 +5830,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.modality_mask_b_4.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Rejected Reference: Provides the seven first bytes of the message being rejected
 
 bme_bmeequities_orderentry_bmegate_v1_6.msg_rejected_reference = {}
@@ -5858,7 +5858,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.msg_rejected_reference.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nav Communication Term: Net Asset Value Communication Term
 
 bme_bmeequities_orderentry_bmegate_v1_6.nav_communication_term = {}
@@ -5892,7 +5892,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.nav_communication_term.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Asset Value Identifier
 
 bme_bmeequities_orderentry_bmegate_v1_6.net_asset_value_identifier = {}
@@ -5933,7 +5933,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.net_asset_value_identifier.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Asset Value Indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.net_asset_value_indicator = {}
@@ -5971,7 +5971,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.net_asset_value_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Network Status Value: Connection status
 
 bme_bmeequities_orderentry_bmegate_v1_6.network_status_value = {}
@@ -6006,7 +6006,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.network_status_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Text
 
 bme_bmeequities_orderentry_bmegate_v1_6.news_text = {}
@@ -6047,7 +6047,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.news_text.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Availability Reason: Reason security halted
 
 bme_bmeequities_orderentry_bmegate_v1_6.non_availability_reason = {}
@@ -6083,7 +6083,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.non_availability_reason.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nt Position Limit: Volume of listed securities (Near Term Position Limit)
 
 bme_bmeequities_orderentry_bmegate_v1_6.nt_position_limit = {}
@@ -6111,7 +6111,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.nt_position_limit.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals
 
 bme_bmeequities_orderentry_bmegate_v1_6.number_of_decimals = {}
@@ -6139,7 +6139,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.number_of_decimals.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Holders
 
 bme_bmeequities_orderentry_bmegate_v1_6.number_of_holders = {}
@@ -6167,7 +6167,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.number_of_holders.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Rej Reason: When OrdStatus = 4/8 it contains the reason for Cancellation/Reject. When
 -- OrdStatus # 4/8 it may contain additional information on the status of the order
 
@@ -6239,7 +6239,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ord_rej_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Rej Reason 2: When OrdStatus = 4/8 it contains the reason for Cancellation/Reject. When
 -- OrdStatus # 4/8 it may contain additional information on the status of the order
 
@@ -6311,7 +6311,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ord_rej_reason_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status: Order Status
 
 bme_bmeequities_orderentry_bmegate_v1_6.ord_status = {}
@@ -6351,7 +6351,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ord_status.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status 2: Order Status
 
 bme_bmeequities_orderentry_bmegate_v1_6.ord_status_2 = {}
@@ -6390,7 +6390,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ord_status_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Application Order ID (unique at security level)
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_id = {}
@@ -6418,7 +6418,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id 2: Application Order ID (unique at security level)
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_id_2 = {}
@@ -6446,7 +6446,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_id_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number Of Decimals: Number of Decimals in Order Entry
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_number_of_decimals = {}
@@ -6474,7 +6474,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_number_of_decimals.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Or Quote Cancel: Cancellation of orders and/or quotes indicator
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_or_quote_cancel = {}
@@ -6508,7 +6508,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_or_quote_cancel.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Placement: Routing Instruction
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_placement = {}
@@ -6546,7 +6546,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_placement.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Total order volume
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_qty = {}
@@ -6574,7 +6574,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty 2: Total order volume
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_qty_2 = {}
@@ -6602,7 +6602,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_qty_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Security Code: Order instrument (or Book) code
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_security_code = {}
@@ -6630,7 +6630,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_security_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Security Code 2: Order instrument (or Book) code
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_security_code_2 = {}
@@ -6658,7 +6658,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_security_code_2.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Static Range: Percentage of static range
 
 bme_bmeequities_orderentry_bmegate_v1_6.order_static_range = {}
@@ -6692,7 +6692,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_static_range.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outstanding Capital
 
 bme_bmeequities_orderentry_bmegate_v1_6.outstanding_capital = {}
@@ -6726,7 +6726,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.outstanding_capital.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outstanding Shares: Outstanding Number of Shares
 
 bme_bmeequities_orderentry_bmegate_v1_6.outstanding_shares = {}
@@ -6754,7 +6754,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.outstanding_shares.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant
 
 bme_bmeequities_orderentry_bmegate_v1_6.participant = {}
@@ -6795,7 +6795,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.participant.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant 2: Participant
 
 bme_bmeequities_orderentry_bmegate_v1_6.participant_2 = {}
@@ -6836,7 +6836,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.participant_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: User password
 
 bme_bmeequities_orderentry_bmegate_v1_6.password = {}
@@ -6877,7 +6877,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.password.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Persistence: Persistence type
 
 bme_bmeequities_orderentry_bmegate_v1_6.persistence = {}
@@ -6910,7 +6910,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.persistence.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Persistence 2: Persistence type
 
 bme_bmeequities_orderentry_bmegate_v1_6.persistence_2 = {}
@@ -6943,7 +6943,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.persistence_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Limit: Capital of listed securities
 
 bme_bmeequities_orderentry_bmegate_v1_6.position_limit = {}
@@ -6977,7 +6977,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.position_limit.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Trade Transparency Waiver: Pre-trade transparency waiver
 
 bme_bmeequities_orderentry_bmegate_v1_6.pre_trade_transparency_waiver = {}
@@ -7011,7 +7011,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.pre_trade_transparency_waiver.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price
 
 bme_bmeequities_orderentry_bmegate_v1_6.price = {}
@@ -7045,7 +7045,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Limit price
 
 bme_bmeequities_orderentry_bmegate_v1_6.price_2 = {}
@@ -7079,7 +7079,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.price_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Rule: Price Tick rules for security
 
 bme_bmeequities_orderentry_bmegate_v1_6.price_tick_rule = {}
@@ -7117,7 +7117,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.price_tick_rule.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority
 
 bme_bmeequities_orderentry_bmegate_v1_6.priority = {}
@@ -7145,7 +7145,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.priority.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority 2: Priority
 
 bme_bmeequities_orderentry_bmegate_v1_6.priority_2 = {}
@@ -7173,7 +7173,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.priority_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: Identification of the binary protocol version
 
 bme_bmeequities_orderentry_bmegate_v1_6.protocol_version = {}
@@ -7222,7 +7222,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.protocol_version.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publish Date And Time: Publication Date and Time in nanoseconds since 1-jan- 1970 UTC
 
 bme_bmeequities_orderentry_bmegate_v1_6.publish_date_and_time = {}
@@ -7250,7 +7250,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.publish_date_and_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Indicates whether the contract is a put or a call
 
 bme_bmeequities_orderentry_bmegate_v1_6.put_or_call = {}
@@ -7284,7 +7284,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.put_or_call.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Received Dept Id
 
 bme_bmeequities_orderentry_bmegate_v1_6.received_dept_id = {}
@@ -7331,7 +7331,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.received_dept_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Received Dept Id 2
 
 bme_bmeequities_orderentry_bmegate_v1_6.received_dept_id_2 = {}
@@ -7378,7 +7378,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.received_dept_id_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type: Type of message responded to
 
 bme_bmeequities_orderentry_bmegate_v1_6.ref_msg_type = {}
@@ -7406,7 +7406,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.ref_msg_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price
 
 bme_bmeequities_orderentry_bmegate_v1_6.reference_price = {}
@@ -7440,7 +7440,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.reference_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trading Venue
 
 bme_bmeequities_orderentry_bmegate_v1_6.reference_trading_venue = {}
@@ -7475,7 +7475,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.reference_trading_venue.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: Request ID (for application feedback)
 
 bme_bmeequities_orderentry_bmegate_v1_6.request_id = {}
@@ -7503,7 +7503,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.request_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id 2: Request ID (for application feedback)
 
 bme_bmeequities_orderentry_bmegate_v1_6.request_id_2 = {}
@@ -7531,7 +7531,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.request_id_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Flag: Order/Quote only for retailers
 
 bme_bmeequities_orderentry_bmegate_v1_6.retail_flag = {}
@@ -7569,7 +7569,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.retail_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Service Flag: Availability of Retail Service for the security
 
 bme_bmeequities_orderentry_bmegate_v1_6.retail_service_flag = {}
@@ -7607,7 +7607,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.retail_service_flag.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Lot Size
 
 bme_bmeequities_orderentry_bmegate_v1_6.round_lot = {}
@@ -7635,7 +7635,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.round_lot.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Exec Id: History number
 
 bme_bmeequities_orderentry_bmegate_v1_6.secondary_exec_id = {}
@@ -7663,7 +7663,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.secondary_exec_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Exec Id 2: History number
 
 bme_bmeequities_orderentry_bmegate_v1_6.secondary_exec_id_2 = {}
@@ -7691,7 +7691,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.secondary_exec_id_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: System Order Number
 
 bme_bmeequities_orderentry_bmegate_v1_6.secondary_order_id = {}
@@ -7719,7 +7719,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.secondary_order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id 2: System Order Number
 
 bme_bmeequities_orderentry_bmegate_v1_6.secondary_order_id_2 = {}
@@ -7747,7 +7747,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.secondary_order_id_2.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Code: Instrument (or Book) code
 
 bme_bmeequities_orderentry_bmegate_v1_6.security_code = {}
@@ -7780,7 +7780,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Description
 
 bme_bmeequities_orderentry_bmegate_v1_6.security_description = {}
@@ -7821,7 +7821,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_description.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group
 
 bme_bmeequities_orderentry_bmegate_v1_6.security_group = {}
@@ -7880,7 +7880,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_group.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Name
 
 bme_bmeequities_orderentry_bmegate_v1_6.security_name = {}
@@ -7921,7 +7921,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_name.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status
 
 bme_bmeequities_orderentry_bmegate_v1_6.security_status = {}
@@ -7954,7 +7954,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type: Subtype
 
 bme_bmeequities_orderentry_bmegate_v1_6.security_sub_type = {}
@@ -8017,7 +8017,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_sub_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 bme_bmeequities_orderentry_bmegate_v1_6.security_trading_status = {}
@@ -8056,7 +8056,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_trading_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 bme_bmeequities_orderentry_bmegate_v1_6.security_type = {}
@@ -8124,7 +8124,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention: Indicates whether the security admits self- match prevention
 
 bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention = {}
@@ -8162,7 +8162,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Id
 
 bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention_id = {}
@@ -8190,7 +8190,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Id 2
 
 bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention_id_2 = {}
@@ -8218,7 +8218,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention_id_2.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Type
 
 bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention_type = {}
@@ -8262,7 +8262,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Type 2
 
 bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention_type_2 = {}
@@ -8306,7 +8306,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.self_match_prevention_type_2.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Message sequence number
 
 bme_bmeequities_orderentry_bmegate_v1_6.sequence_number = {}
@@ -8334,7 +8334,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number To: Actual sequence number corresponding to the Snapshot
 
 bme_bmeequities_orderentry_bmegate_v1_6.sequence_number_to = {}
@@ -8362,7 +8362,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.sequence_number_to.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Date
 
 bme_bmeequities_orderentry_bmegate_v1_6.session_date = {}
@@ -8390,7 +8390,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.session_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Reject Reason: Code indicating the rejection motive
 
 bme_bmeequities_orderentry_bmegate_v1_6.session_reject_reason = {}
@@ -8426,7 +8426,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.session_reject_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Date: Settlement date
 
 bme_bmeequities_orderentry_bmegate_v1_6.settl_date = {}
@@ -8454,7 +8454,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.settl_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement System
 
 bme_bmeequities_orderentry_bmegate_v1_6.settlement_system = {}
@@ -8487,7 +8487,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.settlement_system.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sicav Counterparty Member: SICAV/Fund Counterparty Member
 
 bme_bmeequities_orderentry_bmegate_v1_6.sicav_counterparty_member = {}
@@ -8528,7 +8528,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.sicav_counterparty_member.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sicav Fund Counterparty Side: Indicates the side of the Counterparty member in a SICAV or Mutual
 -- Fund
 
@@ -8572,7 +8572,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.sicav_fund_counterparty_side.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 bme_bmeequities_orderentry_bmegate_v1_6.side = {}
@@ -8618,7 +8618,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Software Name: Descriptive string of the software name used
 
 bme_bmeequities_orderentry_bmegate_v1_6.software_name = {}
@@ -8659,7 +8659,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.software_name.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sst Ipost: SSTI posttransparency threshold
 
 bme_bmeequities_orderentry_bmegate_v1_6.sst_ipost = {}
@@ -8693,7 +8693,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.sst_ipost.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sst Ipre: SSTI pretransparency threshold
 
 bme_bmeequities_orderentry_bmegate_v1_6.sst_ipre = {}
@@ -8727,7 +8727,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.sst_ipre.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Price
 
 bme_bmeequities_orderentry_bmegate_v1_6.static_price = {}
@@ -8761,7 +8761,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.static_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Range Type
 
 bme_bmeequities_orderentry_bmegate_v1_6.static_range_type = {}
@@ -8794,7 +8794,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.static_range_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Request accepted or rejected
 
 bme_bmeequities_orderentry_bmegate_v1_6.status = {}
@@ -8832,7 +8832,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Exercise price. Only present for warrants
 
 bme_bmeequities_orderentry_bmegate_v1_6.strike_price = {}
@@ -8866,7 +8866,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.strike_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Value: Trading Unit. Number of shares for each security
 
 bme_bmeequities_orderentry_bmegate_v1_6.strike_value = {}
@@ -8900,7 +8900,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.strike_value.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Member: Submember code
 
 bme_bmeequities_orderentry_bmegate_v1_6.sub_member = {}
@@ -8928,7 +8928,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.sub_member.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Member 2: Submember code
 
 bme_bmeequities_orderentry_bmegate_v1_6.sub_member_2 = {}
@@ -8956,7 +8956,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.sub_member_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Product
 
 bme_bmeequities_orderentry_bmegate_v1_6.sub_product = {}
@@ -8997,7 +8997,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.sub_product.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscriptions: Bit mask: 0: Snapshot mode (only relevant in the Market and Order channel) 1:
 -- Public orders (only relevant in the Market & Order channel) 2: Public trades (only relevant in
 -- the Market & Order channel) 3: RFQ information (only relevant in the Market & Order channel) and
@@ -9031,7 +9031,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.subscriptions.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 bme_bmeequities_orderentry_bmegate_v1_6.symbol = {}
@@ -9072,7 +9072,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Isin: Instrument ISIN
 
 bme_bmeequities_orderentry_bmegate_v1_6.symbol_isin = {}
@@ -9113,7 +9113,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.symbol_isin.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Production Ind: T: Test P: Production
 
 bme_bmeequities_orderentry_bmegate_v1_6.test_production_ind = {}
@@ -9146,7 +9146,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.test_production_ind.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text C 58: Explanation of rejection
 
 bme_bmeequities_orderentry_bmegate_v1_6.text_c_58 = {}
@@ -9187,7 +9187,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.text_c_58.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text C 65: Explanation of rejection. When BusinessRejectReason = 31, the first two characters of
 -- this string will contain the specific sponsored access reject code as specified in "Sponsored
 -- Access User Manual"
@@ -9230,7 +9230,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.text_c_65.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: GTD orders are not supported
 
 bme_bmeequities_orderentry_bmegate_v1_6.time_in_force = {}
@@ -9265,7 +9265,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.time_in_force.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status: Trading session status
 
 bme_bmeequities_orderentry_bmegate_v1_6.trad_ses_status = {}
@@ -9302,7 +9302,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trad_ses_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Trade date and time
 
 bme_bmeequities_orderentry_bmegate_v1_6.trade_date = {}
@@ -9330,7 +9330,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trade_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Condition: MMT 3.8
 
 bme_bmeequities_orderentry_bmegate_v1_6.trade_price_condition = {}
@@ -9368,7 +9368,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trade_price_condition.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Session Date
 
 bme_bmeequities_orderentry_bmegate_v1_6.trade_session_date = {}
@@ -9396,7 +9396,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trade_session_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 bme_bmeequities_orderentry_bmegate_v1_6.trade_type = {}
@@ -9462,7 +9462,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trade_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader
 
 bme_bmeequities_orderentry_bmegate_v1_6.trader = {}
@@ -9503,7 +9503,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trader.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader 2: Trader
 
 bme_bmeequities_orderentry_bmegate_v1_6.trader_2 = {}
@@ -9544,7 +9544,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trader_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Obligation: Trading obligation. Indicates whether the security has to be traded in a
 -- regulated exchange
 
@@ -9583,7 +9583,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trading_obligation.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Scope
 
 bme_bmeequities_orderentry_bmegate_v1_6.trading_scope = {}
@@ -9657,7 +9657,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trading_scope.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: Trading mode
 
 bme_bmeequities_orderentry_bmegate_v1_6.trading_session_id = {}
@@ -9695,7 +9695,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trading_session_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id: Session phase
 
 bme_bmeequities_orderentry_bmegate_v1_6.trading_session_sub_id = {}
@@ -9739,7 +9739,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trading_session_sub_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Unit: Trading unit ID in the central systems
 
 bme_bmeequities_orderentry_bmegate_v1_6.trading_unit = {}
@@ -9767,7 +9767,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trading_unit.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category
 
 bme_bmeequities_orderentry_bmegate_v1_6.transaction_category = {}
@@ -9802,7 +9802,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.transaction_category.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Date And Time: Transaction Date and Time in nanoseconds since 1-jan-1970 UTC
 
 bme_bmeequities_orderentry_bmegate_v1_6.transaction_date_and_time = {}
@@ -9830,7 +9830,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.transaction_date_and_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id: System Trade Number
 
 bme_bmeequities_orderentry_bmegate_v1_6.trd_match_id = {}
@@ -9858,7 +9858,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trd_match_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Barrier: Trigger Lower Barrier
 
 bme_bmeequities_orderentry_bmegate_v1_6.trigger_barrier = {}
@@ -9892,7 +9892,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trigger_barrier.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Upper Barrier
 
 bme_bmeequities_orderentry_bmegate_v1_6.trigger_upper_barrier = {}
@@ -9926,7 +9926,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trigger_upper_barrier.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Currency: Underlying Strike Currency
 
 bme_bmeequities_orderentry_bmegate_v1_6.underlying_currency = {}
@@ -9967,7 +9967,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.underlying_currency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Isin: Underlying ISIN Code
 
 bme_bmeequities_orderentry_bmegate_v1_6.underlying_isin = {}
@@ -10008,7 +10008,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.underlying_isin.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol
 
 bme_bmeequities_orderentry_bmegate_v1_6.underlying_symbol = {}
@@ -10049,7 +10049,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.underlying_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Identifier of the user as assigned by BME
 
 bme_bmeequities_orderentry_bmegate_v1_6.username = {}
@@ -10090,7 +10090,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.username.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Float: Volume with decimal places
 
 bme_bmeequities_orderentry_bmegate_v1_6.volume_float = {}
@@ -10129,7 +10129,7 @@ end
 -- Dissect Bme BmeEquities OrderEntry BmeGate 1.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Private Information 1 Leg Sell Order Entry Message: Sent by the server to inform about
 -- a trade where the user is involved as Seller
 
@@ -10284,7 +10284,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.execution_private_information_1_leg_sell
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Private Information 1 Leg Buy Order Entry Message: Sent by the server to inform about a
 -- trade where the user is involved as Buyer. Shares the same layout as the next message
 
@@ -10439,7 +10439,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.execution_private_information_1_leg_buy_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Trade Amendment Or Cancellation 2 Legs Private Information Message: Sent by the server to
 -- inform about a trade produced due to any reason other than order matching, also to inform about
 -- trades produced due to order matching in a Dark pool. The user is involved in the trade both as
@@ -10932,7 +10932,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trade_trade_amendment_or_cancellation_2_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Trade Amendment Or Cancellation 1 Leg Sell Private Information Message: Sent by the server
 -- to inform about a trade produced due to any reason other than order matching, also to inform
 -- about trades produced due to order matching in a Dark pool. The user is involved in the trade as
@@ -11257,7 +11257,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trade_trade_amendment_or_cancellation_1_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Trade Amendment Or Cancellation 1 Leg Buy Private Information Message: Sent by the server
 -- to inform about a trade produced due to any reason other than order matching, also to inform
 -- about trades produced due to order matching in a Dark pool. The user is involved in the trade as
@@ -11583,7 +11583,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trade_trade_amendment_or_cancellation_1_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Private Information 2 Legs Message: Sent by the server to inform about a trade where
 -- two orders of the user are involved both as Buyer and Seller
 
@@ -11790,7 +11790,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.execution_private_information_2_legs_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Message Reject Message: It may be sent by the server to inform about the rejection of a
 -- supported message that is syntactically correct in an unsupported situation
 
@@ -11853,7 +11853,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.business_message_reject_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Orderquote Cancellation Reject Message: Message reporting the rejection of a mass order
 -- cancellation request. More than one message may be sent for a single RequestID
 
@@ -11908,7 +11908,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.mass_orderquote_cancellation_reject_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Orderquote Cancellation Completion Message: Message reporting the completion of a valid mass
 -- order cancellation request. More than one message may be sent for a single RequestID
 
@@ -11967,7 +11967,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.mass_orderquote_cancellation_completion_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message: Sent by the server to inform about the rejection of a Simple order
 -- modification (MsgType = 0x47) or an Order cancellation request (MsgType = 0x46)
 
@@ -12034,7 +12034,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_cancel_reject_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status Message: Sent by the server to inform about the status of a Quote
 
 bme_bmeequities_orderentry_bmegate_v1_6.quote_status_message = {}
@@ -12172,7 +12172,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.quote_status_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Order Status Message: Sent by the server to inform about the order status. Please note
 -- that the first fields of this message are the same as the ones for Order Market Pre- Transparency
 -- Information (Msg Type = 0x03) (see section 5.4.12)
@@ -12280,7 +12280,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.simple_order_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order And Quote Client Data Parameters Ack Nack Message: Sent by the server to confirm an Order
 -- and Quote Client Data Parameters message
 
@@ -12411,7 +12411,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_and_quote_client_data_parameters_a
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Orderquote Cancellation Message: Message sent by the client to request the cancellation of
 -- multiple orders and or quotes, based on the specified selection criteria
 
@@ -12474,7 +12474,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.mass_orderquote_cancellation_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancellation Request Message: Message sent by the client to cancel a quote
 
 bme_bmeequities_orderentry_bmegate_v1_6.quote_cancellation_request_message = {}
@@ -12524,7 +12524,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.quote_cancellation_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Modification Request Message: Message sent by the client to modify a quote. Field
 -- ClientDataID is required in RF to identify a quote
 
@@ -12583,7 +12583,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.quote_modification_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quote Message: Message sent by the client application to create a new quote. A new quote by
 -- the same user on the same SecurityCode and with the same ClientDataID cancels the previous one
 
@@ -12650,7 +12650,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.new_quote_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Request Message: Message sent by the client to cancel an order. The field
 -- OrderID must contain a reference to the order that is to be cancelled
 
@@ -12701,7 +12701,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_cancellation_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Order Modification With Client Data Message: Message sent by the client to modify an
 -- order. The field OrderID must contain the client reference of the order that is to be modified
 
@@ -12840,7 +12840,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.simple_order_modification_with_client_da
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Order Modification Message: Message sent by the client to modify an order. The field
 -- OrderID must contain the client reference of the order that is to be modified
 
@@ -12907,7 +12907,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.simple_order_modification_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple New Order With Client Data Message: Message sent by the client to enter a new order and,
 -- at the same time, the values for the Client Data parmeters. Note that no ClientDataID may be
 -- assigned
@@ -13055,7 +13055,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.simple_new_order_with_client_data_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple New Order Message: Message sent by the client to enter a new order
 
 bme_bmeequities_orderentry_bmegate_v1_6.simple_new_order_message = {}
@@ -13129,7 +13129,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.simple_new_order_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order And Quote Client Data Message: Sent by the client to set default attributes for subsequent
 -- orders and quotes. Please note that in Fixed Income it is possible to enter orders on behalf of
 -- other members (AccountMember), based on the corresponding brokerage permissions
@@ -13253,7 +13253,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_and_quote_client_data_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancellation Market Member Message: Used by the Server to communicate information about
 -- quote cancellation. The same message is used in Full-Depth data feeds (for quote cancellations of
 -- any user), in the Order Entry Server (for cancellations of user quotes) and in the Market & Order
@@ -13318,7 +13318,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.quote_cancellation_market_member_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Market Member Message: Used by the Server to communicate information order
 -- cancellation. The same message is used in Full-Depth data feeds (for order cancellations of any
 -- user), in the Order Entry Server (for cancellations of user orders) and in the Market & Order
@@ -13383,7 +13383,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.order_cancellation_market_member_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: Message sent by the server to inform on the status of one security
 
 bme_bmeequities_orderentry_bmegate_v1_6.security_status_message = {}
@@ -13509,7 +13509,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_status_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Update Report Message: Message sent by the server for reporting updates, during the
 -- session, to the security definition
 
@@ -13900,7 +13900,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_list_update_report_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Message: Message sent by the server to provide the definition of one security. It
 -- shares the same layout as the Security List Update Report message, but with a different Message
 -- Type
@@ -14292,7 +14292,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_list_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Repeating Group: Repeating group of the Statistics message, one entry per data value,
 -- DataCount entries
 
@@ -14345,7 +14345,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.statistics_repeating_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: Message sent by the server to inform about closing prices and other
 -- statistics
 
@@ -14417,7 +14417,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.statistics_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security List Cancellation Report Message: Message sent by the server for cancelling previously
 -- defined securities
 
@@ -14480,7 +14480,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.security_list_cancellation_report_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Message: Used by the Server to communicate a Market Surveillance or system-wide text message
 
 bme_bmeequities_orderentry_bmegate_v1_6.news_message = {}
@@ -14526,7 +14526,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.news_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message: Sent by the server to inform about the session status in each
 -- Trading Mode
 
@@ -14585,7 +14585,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.trading_session_status_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: It may be sent by the server to inform about the rejection of an unsupported or
 -- syntactically incorrect message. In the Reject message, the SequenceNumber of the previously
 -- received message will be repeated
@@ -14641,7 +14641,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.reject_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: The Logout message is used by the client application to request the end of a
 -- session
 
@@ -14661,7 +14661,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.logout_message.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: The Logon message is used to start a session by the client application
 
 bme_bmeequities_orderentry_bmegate_v1_6.logon_message = {}
@@ -14723,7 +14723,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.logon_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Network Status Message: Message sent by the server with information about the connectivity
 -- between the Server and the central systems. In the Network Status message, the SequenceNumber of
 -- the previously received message will be repeated
@@ -14771,7 +14771,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.network_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: The Heartbeat message is used by the Server to indicate that the communication
 -- is active. In the Heartbeat message, the SequenceNumber of the previously received message will
 -- be repeated
@@ -14815,7 +14815,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.heartbeat_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Response Message: The Logout message is used by the Server to notify the end of a session,
 -- whether it is solicited or unsolicited. It may also be the answer to a failed logon attempt (see
 -- Logon message)
@@ -14863,7 +14863,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.logout_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response Message: The Logon Response message is used by the Server to accept a new session.
 -- In this message the sequence number will always be 0
 
@@ -14934,7 +14934,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.logon_response_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bme_bmeequities_orderentry_bmegate_v1_6.payload = {}
@@ -15101,7 +15101,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: What every message carries, in either direction: its length and its type. Section
 -- 2.1 gives a published message a third field, the sequence number that lets a listener continue an
 -- interrupted session without gaps and without repeated messages, and the message tables state it
@@ -15151,7 +15151,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Bme BmeGate Message
 
 bme_bmeequities_orderentry_bmegate_v1_6.message = {}
@@ -15211,7 +15211,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A Bme binary feed carries no packet header of its own: section 2.1 states that every feed
 -- is a series of sequenced messages, each stating its own length, so a segment holds whole messages
 -- to its end

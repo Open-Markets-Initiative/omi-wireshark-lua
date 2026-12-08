@@ -163,7 +163,7 @@ end
 -- BruceAts BruceEquities DepthOfBook Itch 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Flags whether an issue is treated by Bruce ATS as a live/production symbol or a
 -- test symbol
 
@@ -197,7 +197,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of order being added.
 
 bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator = {}
@@ -230,7 +230,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Shares: The number of shares being removed from the order
 
 bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares = {}
@@ -258,7 +258,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the type of event for which the message is being generated.
 
 bruceats_bruceequities_depthofbook_itch_v1_0.event_code = {}
@@ -295,7 +295,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.event_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: The number of shares executed
 
 bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares = {}
@@ -323,7 +323,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue
 
 bruceats_bruceequities_depthofbook_itch_v1_0.market_category = {}
@@ -373,7 +373,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.market_category.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The Bruce generated day unique Match Number of this execution. The Match Number is
 -- also referenced in the Trade Break Message
 
@@ -402,7 +402,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.match_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 bruceats_bruceequities_depthofbook_itch_v1_0.message_count = {}
@@ -430,7 +430,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 bruceats_bruceequities_depthofbook_itch_v1_0.message_length = {}
@@ -458,7 +458,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 bruceats_bruceequities_depthofbook_itch_v1_0.message_type = {}
@@ -500,7 +500,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Match Number: The Bruce match number assigned to the adjusted execution
 
 bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number = {}
@@ -528,7 +528,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Reference Number: The new reference number for this order at time of replacement.
 -- Please note that Bruce will use this new order reference number for all subsequent updates.
 
@@ -557,7 +557,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order at the time of
 -- receipt.
 
@@ -586,7 +586,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number: The original order reference number of the order being replaced
 
 bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number = {}
@@ -614,7 +614,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order
 
 bruceats_bruceequities_depthofbook_itch_v1_0.price = {}
@@ -648,7 +648,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -683,7 +683,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue
 
 bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size = {}
@@ -711,7 +711,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number = {}
@@ -739,7 +739,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 bruceats_bruceequities_depthofbook_itch_v1_0.session = {}
@@ -780,7 +780,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.session.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: The total number of shares associated with the order being added to the book.
 
 bruceats_bruceequities_depthofbook_itch_v1_0.shares = {}
@@ -808,7 +808,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.shares.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the execution system.
 
 bruceats_bruceequities_depthofbook_itch_v1_0.stock = {}
@@ -833,7 +833,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.stock.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Locate: Always 0
 
 bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate = {}
@@ -861,7 +861,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 bruceats_bruceequities_depthofbook_itch_v1_0.timestamp = {}
@@ -889,7 +889,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Indicates the current trading state for the stock.
 
 bruceats_bruceequities_depthofbook_itch_v1_0.trading_state = {}
@@ -927,7 +927,7 @@ end
 -- Dissect BruceAts BruceEquities DepthOfBook Itch 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Broken Trade Message is sent whenever an execution on the Bruce ATS is
 -- broken.
 
@@ -978,7 +978,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: In the rare case that an adjustment to previously communicated trade /
 -- order execution, the Trade Correction Message will be used to communicate the required updates.
 
@@ -1041,7 +1041,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: This message is sent whenever an order on the book has been
 -- cancel-replaced.
 
@@ -1104,7 +1104,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: This message is sent whenever an order on the book is being cancelled.
 
 bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message = {}
@@ -1154,7 +1154,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of a partial cancellation.
 
@@ -1209,7 +1209,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever an order on the book is executed in whole
 -- or in part.
 
@@ -1268,7 +1268,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: This message will be generated for orders accepted by the Bruce ATS system and
 -- added to the book.
 
@@ -1335,7 +1335,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: For all exchange-listed issues, Bruce
 -- relays the Reg SHO Short Sale Price Test Restricted Indicator message when it receives an update
 -- from the primary listing exchange.
@@ -1391,7 +1391,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Bruce uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -1446,7 +1446,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Bruce disseminates stock directory
 -- messages for all active symbols in its trading system.
 
@@ -1509,7 +1509,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The System Event message is used to communicate key market or data feed
 -- handler events.
 
@@ -1560,7 +1560,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.system_event_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bruceats_bruceequities_depthofbook_itch_v1_0.payload = {}
@@ -1590,7 +1590,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 bruceats_bruceequities_depthofbook_itch_v1_0.message_header = {}
@@ -1636,7 +1636,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 bruceats_bruceequities_depthofbook_itch_v1_0.message = {}
@@ -1706,7 +1706,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 bruceats_bruceequities_depthofbook_itch_v1_0.end_of_session = {}
@@ -1725,7 +1725,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.end_of_session.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 bruceats_bruceequities_depthofbook_itch_v1_0.heartbeat = {}
@@ -1744,7 +1744,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.heartbeat.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 bruceats_bruceequities_depthofbook_itch_v1_0.messages = {}
@@ -1776,7 +1776,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.messages.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 bruceats_bruceequities_depthofbook_itch_v1_0.packet_header = {}
@@ -1829,7 +1829,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 bruceats_bruceequities_depthofbook_itch_v1_0.packet = {}

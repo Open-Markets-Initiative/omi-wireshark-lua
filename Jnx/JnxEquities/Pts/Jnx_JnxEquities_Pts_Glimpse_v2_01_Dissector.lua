@@ -276,7 +276,7 @@ end
 -- Jnx JnxEquities Pts Glimpse 2.01 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -317,7 +317,7 @@ jnx_jnxequities_pts_glimpse_v2_01.accepted_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 jnx_jnxequities_pts_glimpse_v2_01.accepted_session = {}
@@ -342,7 +342,7 @@ jnx_jnxequities_pts_glimpse_v2_01.accepted_session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Reserved. Always blank.
 
 jnx_jnxequities_pts_glimpse_v2_01.attribution = {}
@@ -367,7 +367,7 @@ jnx_jnxequities_pts_glimpse_v2_01.attribution.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of order.
 
 jnx_jnxequities_pts_glimpse_v2_01.buy_sell_indicator = {}
@@ -400,7 +400,7 @@ jnx_jnxequities_pts_glimpse_v2_01.buy_sell_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 jnx_jnxequities_pts_glimpse_v2_01.client_packet_type = {}
@@ -436,7 +436,7 @@ jnx_jnxequities_pts_glimpse_v2_01.client_packet_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 jnx_jnxequities_pts_glimpse_v2_01.debug_text = {}
@@ -457,7 +457,7 @@ jnx_jnxequities_pts_glimpse_v2_01.debug_text.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Order book group identifier. Blank if system-wide event.
 
 jnx_jnxequities_pts_glimpse_v2_01.group = {}
@@ -489,7 +489,7 @@ jnx_jnxequities_pts_glimpse_v2_01.group.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit: Minimum tradable price.
 
 jnx_jnxequities_pts_glimpse_v2_01.lower_price_limit = {}
@@ -523,7 +523,7 @@ jnx_jnxequities_pts_glimpse_v2_01.lower_price_limit.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Number of nanoseconds since last Timestamp – Seconds Message.
 
 jnx_jnxequities_pts_glimpse_v2_01.nanoseconds = {}
@@ -551,7 +551,7 @@ jnx_jnxequities_pts_glimpse_v2_01.nanoseconds.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Reference number of accepted order. Zero indicates a reference price message.
 
 jnx_jnxequities_pts_glimpse_v2_01.order_number = {}
@@ -579,7 +579,7 @@ jnx_jnxequities_pts_glimpse_v2_01.order_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of order.
 
 jnx_jnxequities_pts_glimpse_v2_01.order_type = {}
@@ -611,7 +611,7 @@ jnx_jnxequities_pts_glimpse_v2_01.order_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Code: International Securities Identification Number (ISIN).
 
 jnx_jnxequities_pts_glimpse_v2_01.orderbook_code = {}
@@ -636,7 +636,7 @@ jnx_jnxequities_pts_glimpse_v2_01.orderbook_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Id: Securities Identification Code Committee (SICC) code.
 
 jnx_jnxequities_pts_glimpse_v2_01.orderbook_id = {}
@@ -661,7 +661,7 @@ jnx_jnxequities_pts_glimpse_v2_01.orderbook_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 jnx_jnxequities_pts_glimpse_v2_01.packet_length = {}
@@ -689,7 +689,7 @@ jnx_jnxequities_pts_glimpse_v2_01.packet_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 jnx_jnxequities_pts_glimpse_v2_01.password = {}
@@ -714,7 +714,7 @@ jnx_jnxequities_pts_glimpse_v2_01.password.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price. For a reference price message, a value of 214,748,364.7 (7FFFFFFF hex)
 -- denotes no reference price available.
 
@@ -749,7 +749,7 @@ jnx_jnxequities_pts_glimpse_v2_01.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals: Number of decimal places in price fields. Value is 1.
 
 jnx_jnxequities_pts_glimpse_v2_01.price_decimals = {}
@@ -777,7 +777,7 @@ jnx_jnxequities_pts_glimpse_v2_01.price_decimals.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of price range for this price tick size.
 
 jnx_jnxequities_pts_glimpse_v2_01.price_start = {}
@@ -811,7 +811,7 @@ jnx_jnxequities_pts_glimpse_v2_01.price_start.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size: Price tick size.
 
 jnx_jnxequities_pts_glimpse_v2_01.price_tick_size = {}
@@ -845,7 +845,7 @@ jnx_jnxequities_pts_glimpse_v2_01.price_tick_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price tick size table identifier.
 
 jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_table_id = {}
@@ -873,7 +873,7 @@ jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_table_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total number of shares added to order book. Ignore if reference price message.
 
 jnx_jnxequities_pts_glimpse_v2_01.quantity = {}
@@ -901,7 +901,7 @@ jnx_jnxequities_pts_glimpse_v2_01.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 jnx_jnxequities_pts_glimpse_v2_01.reject_reason_code = {}
@@ -934,7 +934,7 @@ jnx_jnxequities_pts_glimpse_v2_01.reject_reason_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -975,7 +975,7 @@ jnx_jnxequities_pts_glimpse_v2_01.requested_sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1001,7 +1001,7 @@ jnx_jnxequities_pts_glimpse_v2_01.requested_session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares that represent a round lot.
 
 jnx_jnxequities_pts_glimpse_v2_01.round_lot_size = {}
@@ -1029,7 +1029,7 @@ jnx_jnxequities_pts_glimpse_v2_01.round_lot_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds past midnight of the day that the trading session started.
 
 jnx_jnxequities_pts_glimpse_v2_01.seconds = {}
@@ -1067,7 +1067,7 @@ jnx_jnxequities_pts_glimpse_v2_01.seconds.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: ITCH market data feed sequence number.
 
 jnx_jnxequities_pts_glimpse_v2_01.sequence_number = {}
@@ -1095,7 +1095,7 @@ jnx_jnxequities_pts_glimpse_v2_01.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 jnx_jnxequities_pts_glimpse_v2_01.sequenced_message_type = {}
@@ -1135,7 +1135,7 @@ jnx_jnxequities_pts_glimpse_v2_01.sequenced_message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 jnx_jnxequities_pts_glimpse_v2_01.server_packet_type = {}
@@ -1172,7 +1172,7 @@ jnx_jnxequities_pts_glimpse_v2_01.server_packet_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling State: Current short selling price restriction state.
 
 jnx_jnxequities_pts_glimpse_v2_01.short_selling_state = {}
@@ -1205,7 +1205,7 @@ jnx_jnxequities_pts_glimpse_v2_01.short_selling_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: Refer to Table 1 below.
 
 jnx_jnxequities_pts_glimpse_v2_01.system_event = {}
@@ -1238,7 +1238,7 @@ jnx_jnxequities_pts_glimpse_v2_01.system_event.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state.
 
 jnx_jnxequities_pts_glimpse_v2_01.trading_state = {}
@@ -1271,7 +1271,7 @@ jnx_jnxequities_pts_glimpse_v2_01.trading_state.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1293,7 +1293,7 @@ jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message_type = {}
@@ -1321,7 +1321,7 @@ jnx_jnxequities_pts_glimpse_v2_01.unsequenced_message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit: Maximum tradable price.
 
 jnx_jnxequities_pts_glimpse_v2_01.upper_price_limit = {}
@@ -1355,7 +1355,7 @@ jnx_jnxequities_pts_glimpse_v2_01.upper_price_limit.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 jnx_jnxequities_pts_glimpse_v2_01.username = {}
@@ -1380,7 +1380,7 @@ jnx_jnxequities_pts_glimpse_v2_01.username.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 jnx_jnxequities_pts_glimpse_v2_01.timestamp = {}
@@ -1454,7 +1454,7 @@ end
 -- Dissect Jnx JnxEquities Pts Glimpse 2.01
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -1474,7 +1474,7 @@ jnx_jnxequities_pts_glimpse_v2_01.end_of_session_packet.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1494,7 +1494,7 @@ jnx_jnxequities_pts_glimpse_v2_01.server_heartbeat_packet.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: The End of Snapshot Message provides the next sequence number of the
 -- real-time ITCH market data feed at the time the snapshot was taken.
 
@@ -1537,7 +1537,7 @@ jnx_jnxequities_pts_glimpse_v2_01.end_of_snapshot_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added With Attributes Message: An Order Added with Attributes Message is generated for
 -- orders with market-specific attributes accepted by the system.
 
@@ -1612,7 +1612,7 @@ jnx_jnxequities_pts_glimpse_v2_01.order_added_with_attributes_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added Message No Attributes: An Order Added Message is generated for normal orders accepted
 -- by the system.
 
@@ -1679,7 +1679,7 @@ jnx_jnxequities_pts_glimpse_v2_01.order_added_message_no_attributes.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling Price Restriction State Message: A Short Selling Price Restriction State Message
 -- indicates the current short selling price restriction state of an order book.
 
@@ -1734,7 +1734,7 @@ jnx_jnxequities_pts_glimpse_v2_01.short_selling_price_restriction_state_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State Message: A Trading State Message indicates the current trading state of an order
 -- book.
 
@@ -1789,7 +1789,7 @@ jnx_jnxequities_pts_glimpse_v2_01.trading_state_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Orderbook Directory Messages provide information about order books
 -- available in the Japannext PTS execution system.
 
@@ -1864,7 +1864,7 @@ jnx_jnxequities_pts_glimpse_v2_01.orderbook_directory_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: Price Tick Size Messages define a set of price tick size tables.
 
 jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_message = {}
@@ -1918,7 +1918,7 @@ jnx_jnxequities_pts_glimpse_v2_01.price_tick_size_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages denote data feed, system, and market events.
 
 jnx_jnxequities_pts_glimpse_v2_01.system_event_message = {}
@@ -1968,7 +1968,7 @@ jnx_jnxequities_pts_glimpse_v2_01.system_event_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: A Timestamp – Seconds Message is sent for every second in which at least one
 -- other message type is sent.
 
@@ -2018,7 +2018,7 @@ jnx_jnxequities_pts_glimpse_v2_01.seconds_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2047,7 +2047,7 @@ jnx_jnxequities_pts_glimpse_v2_01.sequenced_message.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2141,7 +2141,7 @@ jnx_jnxequities_pts_glimpse_v2_01.sequenced_data_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2184,7 +2184,7 @@ jnx_jnxequities_pts_glimpse_v2_01.login_rejected_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2238,7 +2238,7 @@ jnx_jnxequities_pts_glimpse_v2_01.login_accepted_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2294,7 +2294,7 @@ jnx_jnxequities_pts_glimpse_v2_01.debug_packet.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 jnx_jnxequities_pts_glimpse_v2_01.server_payload = {}
@@ -2319,7 +2319,7 @@ jnx_jnxequities_pts_glimpse_v2_01.server_payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 jnx_jnxequities_pts_glimpse_v2_01.server_packet_header = {}
@@ -2365,7 +2365,7 @@ jnx_jnxequities_pts_glimpse_v2_01.server_packet_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 jnx_jnxequities_pts_glimpse_v2_01.server_soup_bin_tcp_packet = {}
@@ -2446,7 +2446,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 jnx_jnxequities_pts_glimpse_v2_01.server_packet = {}
@@ -2502,7 +2502,7 @@ jnx_jnxequities_pts_glimpse_v2_01.server_packet.dissect = function(buffer, packe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2522,7 +2522,7 @@ jnx_jnxequities_pts_glimpse_v2_01.logout_request_packet.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2542,7 +2542,7 @@ jnx_jnxequities_pts_glimpse_v2_01.client_heartbeat_packet.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -2604,7 +2604,7 @@ jnx_jnxequities_pts_glimpse_v2_01.unsequenced_data_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -2659,7 +2659,7 @@ jnx_jnxequities_pts_glimpse_v2_01.login_request_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 jnx_jnxequities_pts_glimpse_v2_01.client_payload = {}
@@ -2683,7 +2683,7 @@ jnx_jnxequities_pts_glimpse_v2_01.client_payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 jnx_jnxequities_pts_glimpse_v2_01.client_packet_header = {}
@@ -2729,7 +2729,7 @@ jnx_jnxequities_pts_glimpse_v2_01.client_packet_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 jnx_jnxequities_pts_glimpse_v2_01.client_soup_bin_tcp_packet = {}
@@ -2810,7 +2810,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 jnx_jnxequities_pts_glimpse_v2_01.client_packet = {}

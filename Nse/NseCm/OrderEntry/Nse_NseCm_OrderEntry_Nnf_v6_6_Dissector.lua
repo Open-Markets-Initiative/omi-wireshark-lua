@@ -506,7 +506,7 @@ end
 -- Nse NseCm OrderEntry Nnf 6.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Num: This field contains the Account Number or Client code
 
 nse_nsecm_orderentry_nnf_v6_6.account_num = {}
@@ -531,7 +531,7 @@ nse_nsecm_orderentry_nnf_v6_6.account_num.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Number: If the order is entered on behalf of a trader, the trader account number should
 -- be specified in this field
 
@@ -557,7 +557,7 @@ nse_nsecm_orderentry_nnf_v6_6.account_number.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Code: This field contains the action code to indicate the action taken
 
 nse_nsecm_orderentry_nnf_v6_6.action_code = {}
@@ -582,7 +582,7 @@ nse_nsecm_orderentry_nnf_v6_6.action_code.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Time: This field contains the time when the activity took place
 
 nse_nsecm_orderentry_nnf_v6_6.activity_time = {}
@@ -619,7 +619,7 @@ nse_nsecm_orderentry_nnf_v6_6.activity_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Type: This field contains the activity type
 
 nse_nsecm_orderentry_nnf_v6_6.activity_type = {}
@@ -655,7 +655,7 @@ nse_nsecm_orderentry_nnf_v6_6.activity_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo Id: For Algo order this field shall contain the Algo ID issued by the exchange
 
 nse_nsecm_orderentry_nnf_v6_6.algo_id = {}
@@ -683,7 +683,7 @@ nse_nsecm_orderentry_nnf_v6_6.algo_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alpha Char: First two characters of Symbol when the message carries one
 
 nse_nsecm_orderentry_nnf_v6_6.alpha_char = {}
@@ -713,7 +713,7 @@ nse_nsecm_orderentry_nnf_v6_6.alpha_char.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auctioin Price: Price at which the auction matched, in paise, which the document spells
 -- AuctioinPrice
 
@@ -748,7 +748,7 @@ nse_nsecm_orderentry_nnf_v6_6.auctioin_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction: Market ATO output, set if Market order, value of order price returned is ‘0’
 
 nse_nsecm_orderentry_nnf_v6_6.auction = {}
@@ -776,7 +776,7 @@ nse_nsecm_orderentry_nnf_v6_6.auction.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Market Status: This field should contain the latest Auction Market status available at
 -- TWS
 
@@ -805,7 +805,7 @@ nse_nsecm_orderentry_nnf_v6_6.auction_market_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction No: This field should contain the auction number
 
 nse_nsecm_orderentry_nnf_v6_6.auction_no = {}
@@ -833,7 +833,7 @@ nse_nsecm_orderentry_nnf_v6_6.auction_no.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Number: Auction number is available when initiation of auction is broadcast (Auction
 -- Status Change Broadcast)
 
@@ -862,7 +862,7 @@ nse_nsecm_orderentry_nnf_v6_6.auction_number.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Quantity: Quantity the auction matched
 
 nse_nsecm_orderentry_nnf_v6_6.auction_quantity = {}
@@ -890,7 +890,7 @@ nse_nsecm_orderentry_nnf_v6_6.auction_quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Status of the auction
 
 nse_nsecm_orderentry_nnf_v6_6.auction_status = {}
@@ -928,7 +928,7 @@ nse_nsecm_orderentry_nnf_v6_6.auction_status.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Buy Price: Best buy price in the auction, in paise
 
 nse_nsecm_orderentry_nnf_v6_6.best_buy_price = {}
@@ -962,7 +962,7 @@ nse_nsecm_orderentry_nnf_v6_6.best_buy_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Sell Price: Best sell price in the auction, in paise
 
 nse_nsecm_orderentry_nnf_v6_6.best_sell_price = {}
@@ -996,7 +996,7 @@ nse_nsecm_orderentry_nnf_v6_6.best_sell_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Quantity: This field contains the board lot quantity
 
 nse_nsecm_orderentry_nnf_v6_6.board_lot_quantity = {}
@@ -1024,7 +1024,7 @@ nse_nsecm_orderentry_nnf_v6_6.board_lot_quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Closure End Date: This field contains the date when the record books in the company for
 -- shareholder names ends
 
@@ -1062,7 +1062,7 @@ nse_nsecm_orderentry_nnf_v6_6.book_closure_end_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Closure Start Date: This field contains the date when the record books in the company for
 -- shareholder names starts
 
@@ -1100,7 +1100,7 @@ nse_nsecm_orderentry_nnf_v6_6.book_closure_start_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type: This field should contain the type of order
 
 nse_nsecm_orderentry_nnf_v6_6.book_type = {}
@@ -1139,7 +1139,7 @@ nse_nsecm_orderentry_nnf_v6_6.book_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Box Id: Exchange provided Box ID to be used for this connection 165
 -- SECURE_BOX_REGISTRATION_RESPONSE Exchange provided Box ID to be used for this connection 166
 -- Exchange provided Box ID used for this connection Exchange provided Box ID used for this
@@ -1170,7 +1170,7 @@ nse_nsecm_orderentry_nnf_v6_6.box_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch: This field should contain the branch number for which limit to be set This field should
 -- contain the branch number of user for which limit to be set 7
 
@@ -1199,7 +1199,7 @@ nse_nsecm_orderentry_nnf_v6_6.branch.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Buy Value Limit: Buy value limit set for the branch
 
 nse_nsecm_orderentry_nnf_v6_6.branch_buy_value_limit = {}
@@ -1227,7 +1227,7 @@ nse_nsecm_orderentry_nnf_v6_6.branch_buy_value_limit.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Id: This field should contain the Branch ID to which the broker belongs
 
 nse_nsecm_orderentry_nnf_v6_6.branch_id = {}
@@ -1255,7 +1255,7 @@ nse_nsecm_orderentry_nnf_v6_6.branch_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Sell Value Limit: Sell value limit set for the branch
 
 nse_nsecm_orderentry_nnf_v6_6.branch_sell_value_limit = {}
@@ -1283,7 +1283,7 @@ nse_nsecm_orderentry_nnf_v6_6.branch_sell_value_limit.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Id: This field should contain the trading member ID
 
 nse_nsecm_orderentry_nnf_v6_6.broker_id = {}
@@ -1318,7 +1318,7 @@ nse_nsecm_orderentry_nnf_v6_6.broker_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Name: This field should be set to blank This field contains the broker’s name (trading
 -- member name)
 
@@ -1354,7 +1354,7 @@ nse_nsecm_orderentry_nnf_v6_6.broker_name.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Status: This field should be set to blank
 
 nse_nsecm_orderentry_nnf_v6_6.broker_status = {}
@@ -1397,7 +1397,7 @@ nse_nsecm_orderentry_nnf_v6_6.broker_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Account Number: This field should contain the Account Number of the trade on Buy side
 
 nse_nsecm_orderentry_nnf_v6_6.buy_account_number = {}
@@ -1422,7 +1422,7 @@ nse_nsecm_orderentry_nnf_v6_6.buy_account_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker Id
 
 nse_nsecm_orderentry_nnf_v6_6.buy_broker_id = {}
@@ -1447,7 +1447,7 @@ nse_nsecm_orderentry_nnf_v6_6.buy_broker_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Pan: This field shall contain the PAN (Permanent Account Number/PAN_EXEMPT)
 
 nse_nsecm_orderentry_nnf_v6_6.buy_pan = {}
@@ -1472,7 +1472,7 @@ nse_nsecm_orderentry_nnf_v6_6.buy_pan.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell: This field should specify whether the order is a buy or sell
 
 nse_nsecm_orderentry_nnf_v6_6.buy_sell = {}
@@ -1500,7 +1500,7 @@ nse_nsecm_orderentry_nnf_v6_6.buy_sell.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Auction 1: 11 Call auction1 market 219
 
 nse_nsecm_orderentry_nnf_v6_6.call_auction_1 = {}
@@ -1528,7 +1528,7 @@ nse_nsecm_orderentry_nnf_v6_6.call_auction_1.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Auction 1 Flag
 
 nse_nsecm_orderentry_nnf_v6_6.call_auction_1_flag = {}
@@ -1556,7 +1556,7 @@ nse_nsecm_orderentry_nnf_v6_6.call_auction_1_flag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Auction 1 Market Status
 
 nse_nsecm_orderentry_nnf_v6_6.call_auction_1_market_status = {}
@@ -1584,7 +1584,7 @@ nse_nsecm_orderentry_nnf_v6_6.call_auction_1_market_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Auction 2: 12 Call auction2 market
 
 nse_nsecm_orderentry_nnf_v6_6.call_auction_2 = {}
@@ -1612,7 +1612,7 @@ nse_nsecm_orderentry_nnf_v6_6.call_auction_2.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Auction 2 Market Status
 
 nse_nsecm_orderentry_nnf_v6_6.call_auction_2_market_status = {}
@@ -1640,7 +1640,7 @@ nse_nsecm_orderentry_nnf_v6_6.call_auction_2_market_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Colo User Bit: This field should contain user’s COL status to be set
 
 nse_nsecm_orderentry_nnf_v6_6.colo_user_bit = {}
@@ -1668,7 +1668,7 @@ nse_nsecm_orderentry_nnf_v6_6.colo_user_bit.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Competitor Period: This field contains the default competitor period for auction
 
 nse_nsecm_orderentry_nnf_v6_6.competitor_period = {}
@@ -1696,7 +1696,7 @@ nse_nsecm_orderentry_nnf_v6_6.competitor_period.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating: This field contains daily price range of the security
 
 nse_nsecm_orderentry_nnf_v6_6.credit_rating = {}
@@ -1721,7 +1721,7 @@ nse_nsecm_orderentry_nnf_v6_6.credit_rating.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cryptographic Additional Key: Additional key the new encryption authenticates with
 
 nse_nsecm_orderentry_nnf_v6_6.cryptographic_additional_key = {}
@@ -1746,7 +1746,7 @@ nse_nsecm_orderentry_nnf_v6_6.cryptographic_additional_key.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cryptographic Iv: Initialisation vector for encryption and decryption with the gateway
 
 nse_nsecm_orderentry_nnf_v6_6.cryptographic_iv = {}
@@ -1771,7 +1771,7 @@ nse_nsecm_orderentry_nnf_v6_6.cryptographic_iv.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cryptographic Key: Cryptographic key for both the encryption and decryption of all messages
 -- between member application and allocated Gateway Server
 
@@ -1797,7 +1797,7 @@ nse_nsecm_orderentry_nnf_v6_6.cryptographic_key.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Payload: Record body, opaque until the master change structures are transcribed
 
 nse_nsecm_orderentry_nnf_v6_6.data_payload = {}
@@ -1818,7 +1818,7 @@ nse_nsecm_orderentry_nnf_v6_6.data_payload.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Settlement Period
 
 nse_nsecm_orderentry_nnf_v6_6.default_settlement_period = {}
@@ -1846,7 +1846,7 @@ nse_nsecm_orderentry_nnf_v6_6.default_settlement_period.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Flag: This field contains the status of the security, that is, whether the security is
 -- deleted or not
 
@@ -1875,7 +1875,7 @@ nse_nsecm_orderentry_nnf_v6_6.delete_flag.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Quantity Percent Allowed
 
 nse_nsecm_orderentry_nnf_v6_6.disclosed_quantity_percent_allowed = {}
@@ -1903,7 +1903,7 @@ nse_nsecm_orderentry_nnf_v6_6.disclosed_quantity_percent_allowed.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol: This field should specify the quantity that has to be disclosed to the market
 
 nse_nsecm_orderentry_nnf_v6_6.disclosed_vol = {}
@@ -1931,7 +1931,7 @@ nse_nsecm_orderentry_nnf_v6_6.disclosed_vol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol Remaining: This field contains the disclosed volume remaining from the original
 -- disclosed volume after trade(s)
 
@@ -1960,7 +1960,7 @@ nse_nsecm_orderentry_nnf_v6_6.disclosed_vol_remaining.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Cryptographic Iv: Dynamic half of the initialisation vector used by the new encryption
 
 nse_nsecm_orderentry_nnf_v6_6.dynamic_cryptographic_iv = {}
@@ -1988,7 +1988,7 @@ nse_nsecm_orderentry_nnf_v6_6.dynamic_cryptographic_iv.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Time: This field contains the time the markets last closed and is sent as the number of
 -- seconds since midnight of January 1, 1980
 
@@ -2026,7 +2026,7 @@ nse_nsecm_orderentry_nnf_v6_6.end_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entry Date Time: This field should be set to zero while sending the order entry request
 
 nse_nsecm_orderentry_nnf_v6_6.entry_date_time = {}
@@ -2063,7 +2063,7 @@ nse_nsecm_orderentry_nnf_v6_6.entry_date_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Zero when the request succeeded, otherwise an Error Response follows
 
 nse_nsecm_orderentry_nnf_v6_6.error_code = {}
@@ -2096,7 +2096,7 @@ nse_nsecm_orderentry_nnf_v6_6.error_code.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Message
 
 nse_nsecm_orderentry_nnf_v6_6.error_message = {}
@@ -2121,7 +2121,7 @@ nse_nsecm_orderentry_nnf_v6_6.error_message.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Time Stamp: This field is used to store the time of writing to the order book
 
 nse_nsecm_orderentry_nnf_v6_6.exec_time_stamp = {}
@@ -2149,7 +2149,7 @@ nse_nsecm_orderentry_nnf_v6_6.exec_time_stamp.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: This field contains the last date of trading before any corporate action
 
 nse_nsecm_orderentry_nnf_v6_6.expiry_date = {}
@@ -2186,7 +2186,7 @@ nse_nsecm_orderentry_nnf_v6_6.expiry_date.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expulsion Date: This field contains the date of expulsion
 
 nse_nsecm_orderentry_nnf_v6_6.expulsion_date = {}
@@ -2223,7 +2223,7 @@ nse_nsecm_orderentry_nnf_v6_6.expulsion_date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Face Value: This field contains face value of the security
 
 nse_nsecm_orderentry_nnf_v6_6.face_value = {}
@@ -2251,7 +2251,7 @@ nse_nsecm_orderentry_nnf_v6_6.face_value.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Number: This field should contain the trade number of the trade to be modified
 
 nse_nsecm_orderentry_nnf_v6_6.fill_number = {}
@@ -2279,7 +2279,7 @@ nse_nsecm_orderentry_nnf_v6_6.fill_number.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Price: This field should contain the price at which the trade took place
 
 nse_nsecm_orderentry_nnf_v6_6.fill_price = {}
@@ -2313,7 +2313,7 @@ nse_nsecm_orderentry_nnf_v6_6.fill_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Qty: This field contains the traded volume
 
 nse_nsecm_orderentry_nnf_v6_6.fill_qty = {}
@@ -2341,7 +2341,7 @@ nse_nsecm_orderentry_nnf_v6_6.fill_qty.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler
 
 nse_nsecm_orderentry_nnf_v6_6.filler = {}
@@ -2369,7 +2369,7 @@ nse_nsecm_orderentry_nnf_v6_6.filler.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 9: Filler
 
 nse_nsecm_orderentry_nnf_v6_6.filler_9 = {}
@@ -2397,7 +2397,7 @@ nse_nsecm_orderentry_nnf_v6_6.filler_9.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze Percent: This field contains the volume freeze percent w.r.t
 
 nse_nsecm_orderentry_nnf_v6_6.freeze_percent = {}
@@ -2425,7 +2425,7 @@ nse_nsecm_orderentry_nnf_v6_6.freeze_percent.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Good Till Date: This field should contain the number of days for a GTD order
 
 nse_nsecm_orderentry_nnf_v6_6.good_till_date = {}
@@ -2453,7 +2453,7 @@ nse_nsecm_orderentry_nnf_v6_6.good_till_date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gtd: This field contains the number of days for a GTD Order
 
 nse_nsecm_orderentry_nnf_v6_6.gtd = {}
@@ -2481,7 +2481,7 @@ nse_nsecm_orderentry_nnf_v6_6.gtd.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Timestamp: Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the
 -- transaction codes listed in the appendix
 
@@ -2510,7 +2510,7 @@ nse_nsecm_orderentry_nnf_v6_6.header_timestamp.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initiator Type: Whether the auction was initiated by control or by a trader
 
 nse_nsecm_orderentry_nnf_v6_6.initiator_type = {}
@@ -2538,7 +2538,7 @@ nse_nsecm_orderentry_nnf_v6_6.initiator_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Alpha Char: First two characters of Symbol when the record carries one
 
 nse_nsecm_orderentry_nnf_v6_6.inner_alpha_char = {}
@@ -2568,7 +2568,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_alpha_char.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Error Code: Type of error
 
 nse_nsecm_orderentry_nnf_v6_6.inner_error_code = {}
@@ -2596,7 +2596,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_error_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Log Time: Time the message was logged
 
 nse_nsecm_orderentry_nnf_v6_6.inner_log_time = {}
@@ -2633,7 +2633,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_log_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Message Length: Length of the record including this header
 
 nse_nsecm_orderentry_nnf_v6_6.inner_message_length = {}
@@ -2661,7 +2661,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_message_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Time Stamp 1: Time the message arrives at the trading system host
 
 nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_1 = {}
@@ -2714,7 +2714,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Time Stamp 2: Reserved for the host
 
 nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_2 = {}
@@ -2750,7 +2750,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Timestamp: Time stamped at the trading system
 
 nse_nsecm_orderentry_nnf_v6_6.inner_timestamp = {}
@@ -2788,7 +2788,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_timestamp.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Trader Id: User Id
 
 nse_nsecm_orderentry_nnf_v6_6.inner_trader_id = {}
@@ -2816,7 +2816,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_trader_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Transaction Code: Transaction code naming the record carried
 
 nse_nsecm_orderentry_nnf_v6_6.inner_transaction_code = {}
@@ -2844,7 +2844,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_transaction_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: This field contains the instrument type of the security
 
 nse_nsecm_orderentry_nnf_v6_6.instrument_type = {}
@@ -2872,7 +2872,7 @@ nse_nsecm_orderentry_nnf_v6_6.instrument_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Payment Date: This field contains the interest payment date of the issue
 
 nse_nsecm_orderentry_nnf_v6_6.interest_payment_date = {}
@@ -2909,7 +2909,7 @@ nse_nsecm_orderentry_nnf_v6_6.interest_payment_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ip Address: IP address assigned by exchange IP address assigned by exchange
 
 nse_nsecm_orderentry_nnf_v6_6.ip_address = {}
@@ -2934,7 +2934,7 @@ nse_nsecm_orderentry_nnf_v6_6.ip_address.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Number
 
 nse_nsecm_orderentry_nnf_v6_6.isin_number = {}
@@ -2959,7 +2959,7 @@ nse_nsecm_orderentry_nnf_v6_6.isin_number.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Maturity Date: This field contains the maturity date
 
 nse_nsecm_orderentry_nnf_v6_6.issue_maturity_date = {}
@@ -2996,7 +2996,7 @@ nse_nsecm_orderentry_nnf_v6_6.issue_maturity_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Start Date: This field contains the date of issue of the security
 
 nse_nsecm_orderentry_nnf_v6_6.issue_start_date = {}
@@ -3033,7 +3033,7 @@ nse_nsecm_orderentry_nnf_v6_6.issue_start_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Capital: This field contains issue size of the security
 
 nse_nsecm_orderentry_nnf_v6_6.issued_capital = {}
@@ -3061,7 +3061,7 @@ nse_nsecm_orderentry_nnf_v6_6.issued_capital.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Activity Reference: This field should be set to zero while sending the order entry request
 
 nse_nsecm_orderentry_nnf_v6_6.last_activity_reference = {}
@@ -3089,7 +3089,7 @@ nse_nsecm_orderentry_nnf_v6_6.last_activity_reference.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Modified: If the order has been modified, this field contains the time when the order was
 -- last modified
 
@@ -3127,7 +3127,7 @@ nse_nsecm_orderentry_nnf_v6_6.last_modified.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Password Change Date
 
 nse_nsecm_orderentry_nnf_v6_6.last_password_change_date = {}
@@ -3164,7 +3164,7 @@ nse_nsecm_orderentry_nnf_v6_6.last_password_change_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Password Change Date Time
 
 nse_nsecm_orderentry_nnf_v6_6.last_password_change_date_time = {}
@@ -3201,7 +3201,7 @@ nse_nsecm_orderentry_nnf_v6_6.last_password_change_date_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Participant Time
 
 nse_nsecm_orderentry_nnf_v6_6.last_update_participant_time = {}
@@ -3238,7 +3238,7 @@ nse_nsecm_orderentry_nnf_v6_6.last_update_participant_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Security Time: This field should contain the time when the security information was
 -- last updated
 
@@ -3276,7 +3276,7 @@ nse_nsecm_orderentry_nnf_v6_6.last_update_security_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Date: This field contains the date of listing
 
 nse_nsecm_orderentry_nnf_v6_6.listing_date = {}
@@ -3313,7 +3313,7 @@ nse_nsecm_orderentry_nnf_v6_6.listing_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Local Update Date Time: This field contains the local database update date and time
 
 nse_nsecm_orderentry_nnf_v6_6.local_update_date_time = {}
@@ -3350,7 +3350,7 @@ nse_nsecm_orderentry_nnf_v6_6.local_update_date_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Log Time: Time the message was generated by the trading system
 
 nse_nsecm_orderentry_nnf_v6_6.log_time = {}
@@ -3394,7 +3394,7 @@ nse_nsecm_orderentry_nnf_v6_6.log_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Index: This field contains the current market index
 
 nse_nsecm_orderentry_nnf_v6_6.market_index = {}
@@ -3422,7 +3422,7 @@ nse_nsecm_orderentry_nnf_v6_6.market_index.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Type: This field should contain the value to denote the type of market, • ‘1’ for Normal
 -- Market
 
@@ -3460,7 +3460,7 @@ nse_nsecm_orderentry_nnf_v6_6.market_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Gtc Days
 
 nse_nsecm_orderentry_nnf_v6_6.maximum_gtc_days = {}
@@ -3488,7 +3488,7 @@ nse_nsecm_orderentry_nnf_v6_6.maximum_gtc_days.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the entire message including the message header
 
 nse_nsecm_orderentry_nnf_v6_6.message_length = {}
@@ -3516,7 +3516,7 @@ nse_nsecm_orderentry_nnf_v6_6.message_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Fill Aon
 
 nse_nsecm_orderentry_nnf_v6_6.min_fill_aon = {}
@@ -3544,7 +3544,7 @@ nse_nsecm_orderentry_nnf_v6_6.min_fill_aon.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Maker Min Qty: This field contains the Minimum quantity for the security, Used by Market
 -- maker user for market maker order
 
@@ -3573,7 +3573,7 @@ nse_nsecm_orderentry_nnf_v6_6.mkt_maker_min_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Maker Spread: This field contains spread value of the security, used by Market maker user to
 -- place two-way quotes
 
@@ -3602,7 +3602,7 @@ nse_nsecm_orderentry_nnf_v6_6.mkt_maker_spread.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mod Cxl By: This field denotes which person has modified or cancelled a particular order
 
 nse_nsecm_orderentry_nnf_v6_6.mod_cxl_by = {}
@@ -3630,7 +3630,7 @@ nse_nsecm_orderentry_nnf_v6_6.mod_cxl_by.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg
 
 nse_nsecm_orderentry_nnf_v6_6.msg = {}
@@ -3655,7 +3655,7 @@ nse_nsecm_orderentry_nnf_v6_6.msg.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length
 
 nse_nsecm_orderentry_nnf_v6_6.msg_length = {}
@@ -3683,7 +3683,7 @@ nse_nsecm_orderentry_nnf_v6_6.msg_length.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name: This field contains the security name
 
 nse_nsecm_orderentry_nnf_v6_6.name = {}
@@ -3708,7 +3708,7 @@ nse_nsecm_orderentry_nnf_v6_6.name.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password: This field should contain the new password entered by the user
 
 nse_nsecm_orderentry_nnf_v6_6.new_password = {}
@@ -3743,7 +3743,7 @@ nse_nsecm_orderentry_nnf_v6_6.new_password.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Volume: This field value should be same as that of FillQuantity
 
 nse_nsecm_orderentry_nnf_v6_6.new_volume = {}
@@ -3771,7 +3771,7 @@ nse_nsecm_orderentry_nnf_v6_6.new_volume.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nnf Field: This field should contain a 15 digit a unique identifier for various products deployed
 -- as per Exchange circular download ref no
 
@@ -3800,7 +3800,7 @@ nse_nsecm_orderentry_nnf_v6_6.nnf_field.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Delivery End Date: This field contains the date from when physical delivery of share
 -- certificates starts after book closure
 
@@ -3838,7 +3838,7 @@ nse_nsecm_orderentry_nnf_v6_6.no_delivery_end_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Delivery Start Date: This field contains the date from when physical delivery of share
 -- certificates is stopped for book closure
 
@@ -3876,7 +3876,7 @@ nse_nsecm_orderentry_nnf_v6_6.no_delivery_start_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Normal
 
 nse_nsecm_orderentry_nnf_v6_6.normal = {}
@@ -3904,7 +3904,7 @@ nse_nsecm_orderentry_nnf_v6_6.normal.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Normal Market Status: This field should contain the latest Normal Market status available at TWS
 
 nse_nsecm_orderentry_nnf_v6_6.normal_market_status = {}
@@ -3932,7 +3932,7 @@ nse_nsecm_orderentry_nnf_v6_6.normal_market_status.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Records: This field contains the number of markets for which Market Statistics is being
 -- sent
 
@@ -3961,7 +3961,7 @@ nse_nsecm_orderentry_nnf_v6_6.number_of_records.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Market Status: This field should contain the latest Odd Lot Market status available at
 -- TWS
 
@@ -3990,7 +3990,7 @@ nse_nsecm_orderentry_nnf_v6_6.odd_lot_market_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oddlot
 
 nse_nsecm_orderentry_nnf_v6_6.oddlot = {}
@@ -4018,7 +4018,7 @@ nse_nsecm_orderentry_nnf_v6_6.oddlot.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oe Remarks: This field may contain any remarks that the dealer can enter about the order in this
 -- field
 
@@ -4044,7 +4044,7 @@ nse_nsecm_orderentry_nnf_v6_6.oe_remarks.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Op Broker Id: This field will always be blank
 
 nse_nsecm_orderentry_nnf_v6_6.op_broker_id = {}
@@ -4079,7 +4079,7 @@ nse_nsecm_orderentry_nnf_v6_6.op_broker_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Op Order Number: This field will always be blank
 
 nse_nsecm_orderentry_nnf_v6_6.op_order_number = {}
@@ -4107,7 +4107,7 @@ nse_nsecm_orderentry_nnf_v6_6.op_order_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: This field contains an Order Number assigned to the order
 
 nse_nsecm_orderentry_nnf_v6_6.order_number = {}
@@ -4135,7 +4135,7 @@ nse_nsecm_orderentry_nnf_v6_6.order_number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty Limit
 
 nse_nsecm_orderentry_nnf_v6_6.order_qty_limit = {}
@@ -4163,7 +4163,7 @@ nse_nsecm_orderentry_nnf_v6_6.order_qty_limit.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Val Limit: This field should contain Order Limit to be Set in lakhs Valid values: 0 to
 -- 9999999.99 This is to be multiplied by (100000*100) before sending to the trading system host 178
 
@@ -4192,7 +4192,7 @@ nse_nsecm_orderentry_nnf_v6_6.order_val_limit.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Vol: This field contains the Original traded volume
 
 nse_nsecm_orderentry_nnf_v6_6.original_vol = {}
@@ -4220,7 +4220,7 @@ nse_nsecm_orderentry_nnf_v6_6.original_vol.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Page Indicator: This field is to help the user browse through various pages of information
 
 nse_nsecm_orderentry_nnf_v6_6.page_indicator = {}
@@ -4248,7 +4248,7 @@ nse_nsecm_orderentry_nnf_v6_6.page_indicator.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pan: This field shall contain the PAN (Permanent Account Number / PAN_EXEMPT) - This field shall
 -- be mandatory for all orders (client / participant / PRO orders)
 
@@ -4274,7 +4274,7 @@ nse_nsecm_orderentry_nnf_v6_6.pan.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Type: Since only exchange can initiate the auction, this field should not be set to
 -- ‘I’ for initiator
 
@@ -4303,7 +4303,7 @@ nse_nsecm_orderentry_nnf_v6_6.participant_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: This field should contain the password entered by the user
 
 nse_nsecm_orderentry_nnf_v6_6.password = {}
@@ -4328,7 +4328,7 @@ nse_nsecm_orderentry_nnf_v6_6.password.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Permitted To Trade: This field contains one of the following values: ‘0’ – Listed but not
 -- permitted to trade ‘1’ – Permitted to trade ‘2’ - BSE listed (BSE exclusive security will be
 -- available, however trading on the same will be allowed only in case of outage at BSE) • ‘0’ -
@@ -4362,7 +4362,7 @@ nse_nsecm_orderentry_nnf_v6_6.permitted_to_trade.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Port: Port Number given by exchange Port Number given by exchange
 
 nse_nsecm_orderentry_nnf_v6_6.port = {}
@@ -4390,7 +4390,7 @@ nse_nsecm_orderentry_nnf_v6_6.port.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: This field should contain the price at which the order is placed
 
 nse_nsecm_orderentry_nnf_v6_6.price = {}
@@ -4424,7 +4424,7 @@ nse_nsecm_orderentry_nnf_v6_6.price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Client: This field should contain one of the following values based on the order entering is
 -- on behalf of the broker or a trader
 
@@ -4453,7 +4453,7 @@ nse_nsecm_orderentry_nnf_v6_6.pro_client.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Re Admission Date: This field contains the date of readmission
 
 nse_nsecm_orderentry_nnf_v6_6.re_admission_date = {}
@@ -4490,7 +4490,7 @@ nse_nsecm_orderentry_nnf_v6_6.re_admission_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: This field contains the reason code for a particular order request rejection or
 -- order being frozen
 
@@ -4519,7 +4519,7 @@ nse_nsecm_orderentry_nnf_v6_6.reason_code.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Date: This field contains the date of record changed
 
 nse_nsecm_orderentry_nnf_v6_6.record_date = {}
@@ -4556,7 +4556,7 @@ nse_nsecm_orderentry_nnf_v6_6.record_date.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Vol: This field contains the volume remaining after trade(s)
 
 nse_nsecm_orderentry_nnf_v6_6.remaining_vol = {}
@@ -4584,7 +4584,7 @@ nse_nsecm_orderentry_nnf_v6_6.remaining_vol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remark: This field contains remarks
 
 nse_nsecm_orderentry_nnf_v6_6.remark = {}
@@ -4609,7 +4609,7 @@ nse_nsecm_orderentry_nnf_v6_6.remark.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Open Orders: This field should be set to ‘G’ if GTC and GTD orders are to be
 -- downloaded
 
@@ -4638,7 +4638,7 @@ nse_nsecm_orderentry_nnf_v6_6.request_for_open_orders.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested By: This field indicates which side (Buy/Sell) of the trade is to be modified/cancelled
 
 nse_nsecm_orderentry_nnf_v6_6.requested_by = {}
@@ -4666,7 +4666,7 @@ nse_nsecm_orderentry_nnf_v6_6.requested_by.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_1 = {}
@@ -4694,7 +4694,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_1.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_10 = {}
@@ -4722,7 +4722,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_10.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 14: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_14 = {}
@@ -4750,7 +4750,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_14.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_16 = {}
@@ -4778,7 +4778,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_16.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: This field is reserved for future use
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_2 = {}
@@ -4806,7 +4806,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_2.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 24: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_24 = {}
@@ -4834,7 +4834,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_24.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 25: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_25 = {}
@@ -4862,7 +4862,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_25.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 26: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_26 = {}
@@ -4890,7 +4890,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_26.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_4 = {}
@@ -4918,7 +4918,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_4.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 5: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_5 = {}
@@ -4946,7 +4946,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_5.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 52: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_52 = {}
@@ -4974,7 +4974,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_52.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 56: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_56 = {}
@@ -5002,7 +5002,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_56.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_6 = {}
@@ -5030,7 +5030,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_6.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 60: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_60 = {}
@@ -5058,7 +5058,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_60.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_7 = {}
@@ -5086,7 +5086,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_7.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.reserved_8 = {}
@@ -5114,7 +5114,7 @@ nse_nsecm_orderentry_nnf_v6_6.reserved_8.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Order Number
 
 nse_nsecm_orderentry_nnf_v6_6.response_order_number = {}
@@ -5142,7 +5142,7 @@ nse_nsecm_orderentry_nnf_v6_6.response_order_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Default Settlement Period: Default Settlement Period
 
 nse_nsecm_orderentry_nnf_v6_6.second_default_settlement_period = {}
@@ -5170,7 +5170,7 @@ nse_nsecm_orderentry_nnf_v6_6.second_default_settlement_period.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.second_reserved_1 = {}
@@ -5198,7 +5198,7 @@ nse_nsecm_orderentry_nnf_v6_6.second_reserved_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 16: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.second_reserved_16 = {}
@@ -5226,7 +5226,7 @@ nse_nsecm_orderentry_nnf_v6_6.second_reserved_16.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 4: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.second_reserved_4 = {}
@@ -5254,7 +5254,7 @@ nse_nsecm_orderentry_nnf_v6_6.second_reserved_4.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.second_reserved_8 = {}
@@ -5282,7 +5282,7 @@ nse_nsecm_orderentry_nnf_v6_6.second_reserved_8.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Account Number: This field should contain the Account Number of the trade on Sell side
 
 nse_nsecm_orderentry_nnf_v6_6.sell_account_number = {}
@@ -5307,7 +5307,7 @@ nse_nsecm_orderentry_nnf_v6_6.sell_account_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker Id
 
 nse_nsecm_orderentry_nnf_v6_6.sell_broker_id = {}
@@ -5332,7 +5332,7 @@ nse_nsecm_orderentry_nnf_v6_6.sell_broker_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Pan: This field shall contain the PAN (Permanent Account Number/PAN_EXEMPT)
 
 nse_nsecm_orderentry_nnf_v6_6.sell_pan = {}
@@ -5357,7 +5357,7 @@ nse_nsecm_orderentry_nnf_v6_6.sell_pan.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: This field should be set to numerical zero while sending the request to host
 
 nse_nsecm_orderentry_nnf_v6_6.sequence_number = {}
@@ -5385,7 +5385,7 @@ nse_nsecm_orderentry_nnf_v6_6.sequence_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series: Series of the security
 
 nse_nsecm_orderentry_nnf_v6_6.series = {}
@@ -5410,7 +5410,7 @@ nse_nsecm_orderentry_nnf_v6_6.series.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Key: Session key received in GR_RESPONSE(2401) MS_BOX_SIGN_ON_REQUEST_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.session_key = {}
@@ -5435,7 +5435,7 @@ nse_nsecm_orderentry_nnf_v6_6.session_key.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Period: Settlement period of the security
 
 nse_nsecm_orderentry_nnf_v6_6.settlement_period = {}
@@ -5463,7 +5463,7 @@ nse_nsecm_orderentry_nnf_v6_6.settlement_period.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: This field contains the settlement type
 
 nse_nsecm_orderentry_nnf_v6_6.settlement_type = {}
@@ -5491,7 +5491,7 @@ nse_nsecm_orderentry_nnf_v6_6.settlement_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlor: This field contains the ID of the participants who are responsible for settling the
 -- trades through the custodians
 
@@ -5517,7 +5517,7 @@ nse_nsecm_orderentry_nnf_v6_6.settlor.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Show Index: ‘T’ = to use Trimmed-NNF protocol with Total Traded Quantity and Value Data Type
 -- Change Note: Only Trimmed-NNF protocol is supported by Direct Interface 167 HEARTBEAT
 
@@ -5546,7 +5546,7 @@ nse_nsecm_orderentry_nnf_v6_6.show_index.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Solicitor Period: This field contains the default solicitor period for auction
 
 nse_nsecm_orderentry_nnf_v6_6.solicitor_period = {}
@@ -5574,7 +5574,7 @@ nse_nsecm_orderentry_nnf_v6_6.solicitor_period.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot
 
 nse_nsecm_orderentry_nnf_v6_6.spot = {}
@@ -5602,7 +5602,7 @@ nse_nsecm_orderentry_nnf_v6_6.spot.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spot Market Status: This field should contain the latest Spot Market status available at TWS
 
 nse_nsecm_orderentry_nnf_v6_6.spot_market_status = {}
@@ -5630,7 +5630,7 @@ nse_nsecm_orderentry_nnf_v6_6.spot_market_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Cryptographic Iv: Static half of the initialisation vector used by the new encryption
 
 nse_nsecm_orderentry_nnf_v6_6.static_cryptographic_iv = {}
@@ -5655,7 +5655,7 @@ nse_nsecm_orderentry_nnf_v6_6.static_cryptographic_iv.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Status of the security in one market
 
 nse_nsecm_orderentry_nnf_v6_6.status = {}
@@ -5691,7 +5691,7 @@ nse_nsecm_orderentry_nnf_v6_6.status.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Surv Ind: Indicator for security in Surveillance Measure Indicator for security in Surveillance
 -- Measure
 
@@ -5720,7 +5720,7 @@ nse_nsecm_orderentry_nnf_v6_6.surv_ind.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspended: This field specifies whether the security is suspended or not
 
 nse_nsecm_orderentry_nnf_v6_6.suspended = {}
@@ -5763,7 +5763,7 @@ nse_nsecm_orderentry_nnf_v6_6.suspended.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol of the security
 
 nse_nsecm_orderentry_nnf_v6_6.symbol = {}
@@ -5788,7 +5788,7 @@ nse_nsecm_orderentry_nnf_v6_6.symbol.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Terminal Idle Time: This field contains the idle time of the TWS terminal
 
 nse_nsecm_orderentry_nnf_v6_6.terminal_idle_time = {}
@@ -5816,7 +5816,7 @@ nse_nsecm_orderentry_nnf_v6_6.terminal_idle_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Default Settlement Period: Default Settlement Period
 
 nse_nsecm_orderentry_nnf_v6_6.third_default_settlement_period = {}
@@ -5844,7 +5844,7 @@ nse_nsecm_orderentry_nnf_v6_6.third_default_settlement_period.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 16: Reserved for future use 172 173
 
 nse_nsecm_orderentry_nnf_v6_6.third_reserved_16 = {}
@@ -5872,7 +5872,7 @@ nse_nsecm_orderentry_nnf_v6_6.third_reserved_16.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: This field contains the Tick size
 
 nse_nsecm_orderentry_nnf_v6_6.tick_size = {}
@@ -5900,7 +5900,7 @@ nse_nsecm_orderentry_nnf_v6_6.tick_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp 1: Time the message arrived at the trading system host, in jiffies; zero when sent to
 -- the host
 
@@ -5954,7 +5954,7 @@ nse_nsecm_orderentry_nnf_v6_6.time_stamp_1.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp 2: Number of the machine the packet comes from; zero when sent to the host
 
 nse_nsecm_orderentry_nnf_v6_6.time_stamp_2 = {}
@@ -5990,7 +5990,7 @@ nse_nsecm_orderentry_nnf_v6_6.time_stamp_2.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: This field contains the token number of the security being updated
 
 nse_nsecm_orderentry_nnf_v6_6.token = {}
@@ -6018,7 +6018,7 @@ nse_nsecm_orderentry_nnf_v6_6.token.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Buy: Total buy quantity in the auction
 
 nse_nsecm_orderentry_nnf_v6_6.total_buy = {}
@@ -6046,7 +6046,7 @@ nse_nsecm_orderentry_nnf_v6_6.total_buy.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sell: Total sell quantity in the auction
 
 nse_nsecm_orderentry_nnf_v6_6.total_sell = {}
@@ -6074,7 +6074,7 @@ nse_nsecm_orderentry_nnf_v6_6.total_sell.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Vol Remaining: This field specifies the total quantity remaining from the original quantity
 -- after trade(s)
 
@@ -6103,7 +6103,7 @@ nse_nsecm_orderentry_nnf_v6_6.total_vol_remaining.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: This field should contain the user ID
 
 nse_nsecm_orderentry_nnf_v6_6.trader_id = {}
@@ -6131,7 +6131,7 @@ nse_nsecm_orderentry_nnf_v6_6.trader_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Name: This field when received from the host contains the user’s name
 
 nse_nsecm_orderentry_nnf_v6_6.trader_name = {}
@@ -6166,7 +6166,7 @@ nse_nsecm_orderentry_nnf_v6_6.trader_name.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Num: This field contains the trader’s or user ID
 
 nse_nsecm_orderentry_nnf_v6_6.trader_num = {}
@@ -6194,7 +6194,7 @@ nse_nsecm_orderentry_nnf_v6_6.trader_num.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Code: Type of message sent or received
 
 nse_nsecm_orderentry_nnf_v6_6.transaction_code = {}
@@ -6296,7 +6296,7 @@ nse_nsecm_orderentry_nnf_v6_6.transaction_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Mod Cxl Bit: This field should contain user’s Trade Cancellation Status to be set
 
 nse_nsecm_orderentry_nnf_v6_6.trd_mod_cxl_bit = {}
@@ -6324,7 +6324,7 @@ nse_nsecm_orderentry_nnf_v6_6.trd_mod_cxl_bit.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price: This field is applicable only for a Stop Loss order and should be a multiple of
 -- the tick size
 
@@ -6359,7 +6359,7 @@ nse_nsecm_orderentry_nnf_v6_6.trigger_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: This field should contain User ID of user/broker
 
 nse_nsecm_orderentry_nnf_v6_6.user_id = {}
@@ -6387,7 +6387,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Order Buy Value Limit: Buy value limit set for the user
 
 nse_nsecm_orderentry_nnf_v6_6.user_order_buy_value_limit = {}
@@ -6415,7 +6415,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_order_buy_value_limit.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Order Sell Value Limit: Sell value limit set for the user
 
 nse_nsecm_orderentry_nnf_v6_6.user_order_sell_value_limit = {}
@@ -6443,7 +6443,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_order_sell_value_limit.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Type: This field indicates the type of user
 
 nse_nsecm_orderentry_nnf_v6_6.user_type = {}
@@ -6471,7 +6471,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version Number: This field should contain the version number of the trading system
 
 nse_nsecm_orderentry_nnf_v6_6.version_number = {}
@@ -6499,7 +6499,7 @@ nse_nsecm_orderentry_nnf_v6_6.version_number.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vol Filled Today: This field contains the quantity traded today
 
 nse_nsecm_orderentry_nnf_v6_6.vol_filled_today = {}
@@ -6527,7 +6527,7 @@ nse_nsecm_orderentry_nnf_v6_6.vol_filled_today.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: This field should specify the quantity of the order placed
 
 nse_nsecm_orderentry_nnf_v6_6.volume = {}
@@ -6555,7 +6555,7 @@ nse_nsecm_orderentry_nnf_v6_6.volume.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Filled Today: This field contains the total quantity traded in a day
 
 nse_nsecm_orderentry_nnf_v6_6.volume_filled_today = {}
@@ -6583,7 +6583,7 @@ nse_nsecm_orderentry_nnf_v6_6.volume_filled_today.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Freeze Percent: This field contains the volume freeze percentage
 
 nse_nsecm_orderentry_nnf_v6_6.volume_freeze_percent = {}
@@ -6611,7 +6611,7 @@ nse_nsecm_orderentry_nnf_v6_6.volume_freeze_percent.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warning Percent: This field contains the warning percentage
 
 nse_nsecm_orderentry_nnf_v6_6.warning_percent = {}
@@ -6639,7 +6639,7 @@ nse_nsecm_orderentry_nnf_v6_6.warning_percent.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Workstation Number
 
 nse_nsecm_orderentry_nnf_v6_6.workstation_number = {}
@@ -6669,7 +6669,7 @@ end
 -- Dissect Nse NseCm OrderEntry Nnf 6.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Local Database Data: Record body selected by Inner Transaction Code
 
 nse_nsecm_orderentry_nnf_v6_6.local_database_data = {}
@@ -6736,7 +6736,7 @@ nse_nsecm_orderentry_nnf_v6_6.local_database_data.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inner Header: Forty byte header prefacing each downloaded record
 
 nse_nsecm_orderentry_nnf_v6_6.inner_header = {}
@@ -6810,7 +6810,7 @@ nse_nsecm_orderentry_nnf_v6_6.inner_header.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Local Database Data Message: Carries one local database record wrapped in an inner header
 
 nse_nsecm_orderentry_nnf_v6_6.update_local_database_data_message = {}
@@ -6866,7 +6866,7 @@ nse_nsecm_orderentry_nnf_v6_6.update_local_database_data_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secure Box Registration Response Message: The trading system answers a secure box registration
 
 nse_nsecm_orderentry_nnf_v6_6.secure_box_registration_response_message = {}
@@ -6885,7 +6885,7 @@ nse_nsecm_orderentry_nnf_v6_6.secure_box_registration_response_message.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trailer Record Message: Signals the message download is complete for a stream
 
 nse_nsecm_orderentry_nnf_v6_6.trailer_record_message = {}
@@ -6904,7 +6904,7 @@ nse_nsecm_orderentry_nnf_v6_6.trailer_record_message.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Record Message: One record of the message download, which carries no body of its own
 
 nse_nsecm_orderentry_nnf_v6_6.message_record_message = {}
@@ -6923,7 +6923,7 @@ nse_nsecm_orderentry_nnf_v6_6.message_record_message.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Record Message: Opens the message download for a stream
 
 nse_nsecm_orderentry_nnf_v6_6.header_record_message = {}
@@ -6942,7 +6942,7 @@ nse_nsecm_orderentry_nnf_v6_6.header_record_message.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign Off Confirmation Message: The trading system confirms the trader is signed off
 
 nse_nsecm_orderentry_nnf_v6_6.sign_off_confirmation_message = {}
@@ -6961,7 +6961,7 @@ nse_nsecm_orderentry_nnf_v6_6.sign_off_confirmation_message.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Modification Cancellation Status Response Message: Sent as TRD_MOD_CXL_STATUS_CHANGE _OUT
 
 nse_nsecm_orderentry_nnf_v6_6.trade_modification_cancellation_status_response_message = {}
@@ -7015,7 +7015,7 @@ nse_nsecm_orderentry_nnf_v6_6.trade_modification_cancellation_status_response_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Limits: USER_LIMITS
 
 nse_nsecm_orderentry_nnf_v6_6.user_limits = {}
@@ -7085,7 +7085,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_limits.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Order Value Limit Update Out Message: Sent as USER_ORDER_LIMIT_UPDATE_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.user_order_value_limit_update_out_message = {}
@@ -7155,7 +7155,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_order_value_limit_update_out_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Unlock Requested Response Message: Sent as USER_ADDR_UNLOCK_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.user_unlock_requested_response_message = {}
@@ -7197,7 +7197,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_unlock_requested_response_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Unlock Approval Rejection Message: Sent as USER_ADDR_UNLOCK_APPROVE_OUT,
 -- USER_ADDR_UNLOCK_REJECT_OUT
 
@@ -7240,7 +7240,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_unlock_approval_rejection_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Local Database Trailer Message: Sent as UPDATE_LOCALDB_TRAILER
 
 nse_nsecm_orderentry_nnf_v6_6.update_local_database_trailer_message = {}
@@ -7286,7 +7286,7 @@ nse_nsecm_orderentry_nnf_v6_6.update_local_database_trailer_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Local Database Header Message: Sent as UPDATE_LOCALDB_HEADER
 
 nse_nsecm_orderentry_nnf_v6_6.update_local_database_header_message = {}
@@ -7332,7 +7332,7 @@ nse_nsecm_orderentry_nnf_v6_6.update_local_database_header_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Info: SEC_INFO
 
 nse_nsecm_orderentry_nnf_v6_6.sec_info = {}
@@ -7378,7 +7378,7 @@ nse_nsecm_orderentry_nnf_v6_6.sec_info.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Inquiry Out Message: Sent as TRADE_ERROR, TRADE_CANCEL_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.trade_inquiry_out_message = {}
@@ -7488,7 +7488,7 @@ nse_nsecm_orderentry_nnf_v6_6.trade_inquiry_out_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Eligible Indicator: Flags packed into 1 byte
 
 nse_nsecm_orderentry_nnf_v6_6.security_eligible_indicator = {}
@@ -7550,7 +7550,7 @@ nse_nsecm_orderentry_nnf_v6_6.security_eligible_indicator.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Eligible Indicators
 
 nse_nsecm_orderentry_nnf_v6_6.security_eligible_indicators = {}
@@ -7600,7 +7600,7 @@ nse_nsecm_orderentry_nnf_v6_6.security_eligible_indicators.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Information Message: Sent as SYSTEM_INFORMATION_OUT, PARTIAL_SYSTEM_INFORMATION
 
 nse_nsecm_orderentry_nnf_v6_6.system_information_message = {}
@@ -7734,7 +7734,7 @@ nse_nsecm_orderentry_nnf_v6_6.system_information_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Eligibility Per Market: Flags packed into 2 bytes
 
 nse_nsecm_orderentry_nnf_v6_6.broker_eligibility_per_market = {}
@@ -7827,7 +7827,7 @@ nse_nsecm_orderentry_nnf_v6_6.broker_eligibility_per_market.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign On Response Message: Sent as SIGN_ON_REQUEST_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.sign_on_response_message = {}
@@ -7993,7 +7993,7 @@ nse_nsecm_orderentry_nnf_v6_6.sign_on_response_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign On Request Out Message: Sent as SIGN_OFF_TRADER_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.sign_on_request_out_message = {}
@@ -8147,7 +8147,7 @@ nse_nsecm_orderentry_nnf_v6_6.sign_on_request_out_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purpose Indicator: Flags packed into 1 byte
 
 nse_nsecm_orderentry_nnf_v6_6.purpose_indicator = {}
@@ -8230,7 +8230,7 @@ nse_nsecm_orderentry_nnf_v6_6.purpose_indicator.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purpose
 
 nse_nsecm_orderentry_nnf_v6_6.purpose = {}
@@ -8280,7 +8280,7 @@ nse_nsecm_orderentry_nnf_v6_6.purpose.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eligiblity Indicator: Flags packed into 1 byte
 
 nse_nsecm_orderentry_nnf_v6_6.eligiblity_indicator = {}
@@ -8342,7 +8342,7 @@ nse_nsecm_orderentry_nnf_v6_6.eligiblity_indicator.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eligiblity Indicators
 
 nse_nsecm_orderentry_nnf_v6_6.eligiblity_indicators = {}
@@ -8392,7 +8392,7 @@ nse_nsecm_orderentry_nnf_v6_6.eligiblity_indicators.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Eligibility Indicator: Flags packed into 1 byte
 
 nse_nsecm_orderentry_nnf_v6_6.security_eligibility_indicator = {}
@@ -8440,7 +8440,7 @@ nse_nsecm_orderentry_nnf_v6_6.security_eligibility_indicator.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secuirity Eligibility Per Market
 
 nse_nsecm_orderentry_nnf_v6_6.secuirity_eligibility_per_market = {}
@@ -8500,7 +8500,7 @@ nse_nsecm_orderentry_nnf_v6_6.secuirity_eligibility_per_market.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Master Change Message: Sent as BCAST_SECURITY_MSTR_CHG
 
 nse_nsecm_orderentry_nnf_v6_6.security_master_change_message = {}
@@ -8696,7 +8696,7 @@ nse_nsecm_orderentry_nnf_v6_6.security_master_change_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Per Market
 
 nse_nsecm_orderentry_nnf_v6_6.security_status_per_market = {}
@@ -8744,7 +8744,7 @@ nse_nsecm_orderentry_nnf_v6_6.security_status_per_market.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token And Eligibility
 
 nse_nsecm_orderentry_nnf_v6_6.token_and_eligibility = {}
@@ -8798,7 +8798,7 @@ nse_nsecm_orderentry_nnf_v6_6.token_and_eligibility.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Change Message: Sent as BCAST_SECURITY_STATUS_CHG, BCAST_SECURITY_STATUS_CHG_PREO
 
 nse_nsecm_orderentry_nnf_v6_6.security_status_change_message = {}
@@ -8846,7 +8846,7 @@ nse_nsecm_orderentry_nnf_v6_6.security_status_change_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Reset Out Message: Sent as RESET_PASSWORD_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.password_reset_out_message = {}
@@ -8896,7 +8896,7 @@ nse_nsecm_orderentry_nnf_v6_6.password_reset_out_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Limit Update Out Message: Sent as DEALER_LIMIT_UPDATE_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.order_limit_update_out_message = {}
@@ -8966,7 +8966,7 @@ nse_nsecm_orderentry_nnf_v6_6.order_limit_update_out_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Order Flags: Flags packed into 2 bytes
 
 nse_nsecm_orderentry_nnf_v6_6.st_order_flags = {}
@@ -9108,7 +9108,7 @@ nse_nsecm_orderentry_nnf_v6_6.st_order_flags.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Short Message: Sent as BOARD_LOT_OUT, ORDER_CANCEL_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.order_entry_short_message = {}
@@ -9314,7 +9314,7 @@ nse_nsecm_orderentry_nnf_v6_6.order_entry_short_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Out Message: Sent as PRICE_CONFIRMATION, ORDER_MOD_REJECT, QUICK_CANCEL_OUT,
 -- ORDER_CANCEL_REJECT, and others
 
@@ -9549,7 +9549,7 @@ nse_nsecm_orderentry_nnf_v6_6.order_entry_out_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Confirmation Message: Sent as ON_STOP_NOTIFICATION, TRADE_CONFIRMATION,
 -- TRADE_CANCEL_CONFIRM, TRADE_CANCEL_REJECT, and others
 
@@ -9728,7 +9728,7 @@ nse_nsecm_orderentry_nnf_v6_6.trade_confirmation_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message To Trader Message: Sent as CTRL_MSG_TO_TRADER
 
 nse_nsecm_orderentry_nnf_v6_6.control_message_to_trader_message = {}
@@ -9790,7 +9790,7 @@ nse_nsecm_orderentry_nnf_v6_6.control_message_to_trader_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Encryption Tail: Initialisation vectors used by the new authenticated encryption
 
 nse_nsecm_orderentry_nnf_v6_6.new_encryption_tail = {}
@@ -9840,7 +9840,7 @@ nse_nsecm_orderentry_nnf_v6_6.new_encryption_tail.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Encryption Tail: Initialisation vector used by the existing encryption
 
 nse_nsecm_orderentry_nnf_v6_6.existing_encryption_tail = {}
@@ -9882,7 +9882,7 @@ nse_nsecm_orderentry_nnf_v6_6.existing_encryption_tail.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cryptographic Payload: Branch
 
 nse_nsecm_orderentry_nnf_v6_6.cryptographic_payload = {}
@@ -9903,7 +9903,7 @@ nse_nsecm_orderentry_nnf_v6_6.cryptographic_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cryptographic Tail: Initialisation vectors, layout selected by Message Length
 
 nse_nsecm_orderentry_nnf_v6_6.cryptographic_tail = {}
@@ -9959,7 +9959,7 @@ nse_nsecm_orderentry_nnf_v6_6.cryptographic_tail.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gateway Router Response Message: Sent as GR_RESPONSE
 
 nse_nsecm_orderentry_nnf_v6_6.gateway_router_response_message = {}
@@ -10045,7 +10045,7 @@ nse_nsecm_orderentry_nnf_v6_6.gateway_router_response_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Box Sign On Response Message: Sent as BOX_SIGN_ON_REQUEST_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.box_sign_on_response_message = {}
@@ -10095,7 +10095,7 @@ nse_nsecm_orderentry_nnf_v6_6.box_sign_on_response_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Response Message: Sent as ERROR_RESPONSE_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.error_response_message = {}
@@ -10141,7 +10141,7 @@ nse_nsecm_orderentry_nnf_v6_6.error_response_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel On Logout Status Response Message: Sent as COL_USER_STATUS_CHANGE _OUT
 
 nse_nsecm_orderentry_nnf_v6_6.cancel_on_logout_status_response_message = {}
@@ -10195,7 +10195,7 @@ nse_nsecm_orderentry_nnf_v6_6.cancel_on_logout_status_response_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Limit: BRANCH_LIMIT
 
 nse_nsecm_orderentry_nnf_v6_6.branch_limit = {}
@@ -10257,7 +10257,7 @@ nse_nsecm_orderentry_nnf_v6_6.branch_limit.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Order Value Limit Update Out Message: Sent as BRANCH_ORDER_LIMIT_UPDATE_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.branch_order_value_limit_update_out_message = {}
@@ -10315,7 +10315,7 @@ nse_nsecm_orderentry_nnf_v6_6.branch_order_value_limit_update_out_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inquirydata
 
 nse_nsecm_orderentry_nnf_v6_6.inquirydata = {}
@@ -10403,7 +10403,7 @@ nse_nsecm_orderentry_nnf_v6_6.inquirydata.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Inquiry Response Message: Sent as AUCTION_INQUIRY_OUT
 
 nse_nsecm_orderentry_nnf_v6_6.auction_inquiry_response_message = {}
@@ -10451,7 +10451,7 @@ nse_nsecm_orderentry_nnf_v6_6.auction_inquiry_response_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Payload: Branch
 
 nse_nsecm_orderentry_nnf_v6_6.server_message_payload = {}
@@ -10518,7 +10518,7 @@ nse_nsecm_orderentry_nnf_v6_6.server_message_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: MESSAGE_HEADER
 
 nse_nsecm_orderentry_nnf_v6_6.message_header = {}
@@ -10592,7 +10592,7 @@ nse_nsecm_orderentry_nnf_v6_6.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Nnf interactive message sent by the exchange
 
 nse_nsecm_orderentry_nnf_v6_6.server_message = {}
@@ -10673,7 +10673,7 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Nnf Tcp block of one or more messages sent by the exchange
 
 nse_nsecm_orderentry_nnf_v6_6.server_packet = {}
@@ -10719,7 +10719,7 @@ nse_nsecm_orderentry_nnf_v6_6.server_packet.dissect = function(buffer, packet, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Information Request Message: A trader asks the trading system for its system information
 
 nse_nsecm_orderentry_nnf_v6_6.system_information_request_message = {}
@@ -10738,7 +10738,7 @@ nse_nsecm_orderentry_nnf_v6_6.system_information_request_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Order Value Limit Update In Message: Sent as USER_ORDER_LIMIT_UPDATE_IN
 
 nse_nsecm_orderentry_nnf_v6_6.user_order_value_limit_update_in_message = {}
@@ -10808,7 +10808,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_order_value_limit_update_in_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Unlock Request Message: Sent as USER_ADDR_UNLOCK_IN
 
 nse_nsecm_orderentry_nnf_v6_6.user_unlock_request_message = {}
@@ -10858,7 +10858,7 @@ nse_nsecm_orderentry_nnf_v6_6.user_unlock_request_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Modification Cancellation Status Request Message: Sent as TRD_MOD_CXL_STATUS_CHANGE _IN
 
 nse_nsecm_orderentry_nnf_v6_6.trade_modification_cancellation_status_request_message = {}
@@ -10912,7 +10912,7 @@ nse_nsecm_orderentry_nnf_v6_6.trade_modification_cancellation_status_request_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Local Database Request Message: Sent as UPDATE_LOCALDB_IN
 
 nse_nsecm_orderentry_nnf_v6_6.update_local_database_request_message = {}
@@ -10994,7 +10994,7 @@ nse_nsecm_orderentry_nnf_v6_6.update_local_database_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Inquiry In Message: Sent as TRADE_CANCEL_IN, TRADE_MOD_IN
 
 nse_nsecm_orderentry_nnf_v6_6.trade_inquiry_in_message = {}
@@ -11104,7 +11104,7 @@ nse_nsecm_orderentry_nnf_v6_6.trade_inquiry_in_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign On Request In Message: Sent as SIGN_ON_REQUEST_IN, SIGN_OFF_TRADER_IN
 
 nse_nsecm_orderentry_nnf_v6_6.sign_on_request_in_message = {}
@@ -11258,7 +11258,7 @@ nse_nsecm_orderentry_nnf_v6_6.sign_on_request_in_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Reset In Message: Sent as RESET_PASSWORD_IN
 
 nse_nsecm_orderentry_nnf_v6_6.password_reset_in_message = {}
@@ -11308,7 +11308,7 @@ nse_nsecm_orderentry_nnf_v6_6.password_reset_in_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Limit Update In Message: Sent as DEALER_LIMIT_UPDATE_IN
 
 nse_nsecm_orderentry_nnf_v6_6.order_limit_update_in_message = {}
@@ -11378,7 +11378,7 @@ nse_nsecm_orderentry_nnf_v6_6.order_limit_update_in_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry In Message: Sent as BOARD_LOT_IN, ORDER_MOD_IN, KILL_SWITCH_IN, ORDER_CANCEL_IN
 
 nse_nsecm_orderentry_nnf_v6_6.order_entry_in_message = {}
@@ -11612,7 +11612,7 @@ nse_nsecm_orderentry_nnf_v6_6.order_entry_in_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gateway Router Request Message: Sent as GR_REQUEST
 
 nse_nsecm_orderentry_nnf_v6_6.gateway_router_request_message = {}
@@ -11666,7 +11666,7 @@ nse_nsecm_orderentry_nnf_v6_6.gateway_router_request_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Box Sign On Request Message: Sent as BOX_SIGN_ON_REQUEST_IN
 
 nse_nsecm_orderentry_nnf_v6_6.box_sign_on_request_message = {}
@@ -11724,7 +11724,7 @@ nse_nsecm_orderentry_nnf_v6_6.box_sign_on_request_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Box Sign Off Message: Sent as BOX_SIGN_OFF
 
 nse_nsecm_orderentry_nnf_v6_6.box_sign_off_message = {}
@@ -11766,7 +11766,7 @@ nse_nsecm_orderentry_nnf_v6_6.box_sign_off_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Inquiry Request Message: Sent as AUCTION_INQUIRY_IN
 
 nse_nsecm_orderentry_nnf_v6_6.auction_inquiry_request_message = {}
@@ -11824,7 +11824,7 @@ nse_nsecm_orderentry_nnf_v6_6.auction_inquiry_request_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secure Box Registration Request Message: Sent as SECURE_BOX_REGISTRATION_REQUE
 
 nse_nsecm_orderentry_nnf_v6_6.secure_box_registration_request_message = {}
@@ -11866,7 +11866,7 @@ nse_nsecm_orderentry_nnf_v6_6.secure_box_registration_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Download Request Message: Sent as DOWNLOAD_REQUEST
 
 nse_nsecm_orderentry_nnf_v6_6.message_download_request_message = {}
@@ -11908,7 +11908,7 @@ nse_nsecm_orderentry_nnf_v6_6.message_download_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel On Logout Status Request Message: Sent as COL_USER_STATUS_CHANGE _IN
 
 nse_nsecm_orderentry_nnf_v6_6.cancel_on_logout_status_request_message = {}
@@ -11962,7 +11962,7 @@ nse_nsecm_orderentry_nnf_v6_6.cancel_on_logout_status_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Order Value Limit Update In Message: Sent as BRANCH_ORDER_LIMIT_UPDATE_IN
 
 nse_nsecm_orderentry_nnf_v6_6.branch_order_value_limit_update_in_message = {}
@@ -12020,7 +12020,7 @@ nse_nsecm_orderentry_nnf_v6_6.branch_order_value_limit_update_in_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Payload: Branch
 
 nse_nsecm_orderentry_nnf_v6_6.client_message_payload = {}
@@ -12062,7 +12062,7 @@ nse_nsecm_orderentry_nnf_v6_6.client_message_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Nnf interactive message sent by the firm
 
 nse_nsecm_orderentry_nnf_v6_6.client_message = {}
@@ -12143,7 +12143,7 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Nnf Tcp block of one or more messages sent by the firm
 
 nse_nsecm_orderentry_nnf_v6_6.client_packet = {}

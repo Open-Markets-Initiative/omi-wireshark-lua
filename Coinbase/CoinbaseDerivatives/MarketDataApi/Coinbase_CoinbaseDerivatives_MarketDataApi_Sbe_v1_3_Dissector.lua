@@ -248,7 +248,7 @@ end
 -- Coinbase CoinbaseDerivatives MarketDataApi Sbe 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Order Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.aggressor_order_id = {}
@@ -276,7 +276,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.aggressor_order_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Receive Time
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.aggressor_receive_time = {}
@@ -304,7 +304,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.aggressor_receive_time.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.begin_seq_num = {}
@@ -332,7 +332,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.begin_seq_num.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Implied Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_ask_implied_price = {}
@@ -376,7 +376,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_ask_implied_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Implied Qty
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_ask_implied_qty = {}
@@ -409,7 +409,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_ask_implied_qty.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Implied Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_bid_implied_price = {}
@@ -453,7 +453,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_bid_implied_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Implied Qty
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_bid_implied_qty = {}
@@ -486,7 +486,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_bid_implied_qty.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_price = {}
@@ -530,7 +530,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Qty
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_qty = {}
@@ -558,7 +558,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.best_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of message body excluding this header and any repeating groups or
 -- variable-length fields
 
@@ -587,7 +587,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.block_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.buy_order_id = {}
@@ -620,7 +620,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.buy_order_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.cfi_code = {}
@@ -661,7 +661,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.cfi_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Channel identifier for product/instrument set
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.channel_id = {}
@@ -689,7 +689,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.channel_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.close_price = {}
@@ -733,7 +733,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.close_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.contract_size = {}
@@ -767,7 +767,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.contract_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency used for price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.currency = {}
@@ -808,7 +808,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.currency.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Open Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.day_open_price = {}
@@ -852,7 +852,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.day_open_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deepest Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.deepest_price = {}
@@ -886,7 +886,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.deepest_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Instrument name
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.description = {}
@@ -927,7 +927,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.description.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Details: Retransmit reject reason in text
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.details = {}
@@ -968,7 +968,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.details.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trading Session Date
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.first_trading_session_date = {}
@@ -996,7 +996,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.first_trading_session_date.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame Length: Total message size in bytes including this header
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.frame_length = {}
@@ -1024,7 +1024,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.frame_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.high_price = {}
@@ -1068,7 +1068,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.high_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Open Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.indicative_open_price = {}
@@ -1112,7 +1112,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.indicative_open_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instr Seq Num
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.instr_seq_num = {}
@@ -1140,7 +1140,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.instr_seq_num.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Flags: Bitset marking where the transaction begins and ends: 0x01 start of
 -- transaction, 0x02 end of transaction, 0x04 clear book
 
@@ -1169,7 +1169,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.instrument_flags.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.instrument_id = {}
@@ -1197,7 +1197,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.instrument_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Side: 1 buy, -1 sell, 0 opening fill, and -128 where side does not apply to the
 -- message
 
@@ -1239,7 +1239,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.instrument_side.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Large Tick
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.large_tick = {}
@@ -1273,7 +1273,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.large_tick.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Large Tick Threshold
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.large_tick_threshold = {}
@@ -1307,7 +1307,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.large_tick_threshold.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Instr Seq Num
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_instr_seq_num = {}
@@ -1335,7 +1335,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_instr_seq_num.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_trade_price = {}
@@ -1379,7 +1379,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_trade_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Qty
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_trade_qty = {}
@@ -1412,7 +1412,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_trade_qty.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Time
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_trade_time = {}
@@ -1447,7 +1447,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_trade_time.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Session Date
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_trading_session_date = {}
@@ -1475,7 +1475,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_trading_session_date.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Instrument Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.leg_1_instrument_id = {}
@@ -1503,7 +1503,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.leg_1_instrument_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Instrument Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.leg_2_instrument_id = {}
@@ -1531,7 +1531,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.leg_2_instrument_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Down Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.limit_down_price = {}
@@ -1565,7 +1565,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.limit_down_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Up Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.limit_up_price = {}
@@ -1599,7 +1599,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.limit_up_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.low_price = {}
@@ -1643,7 +1643,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.low_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.match_id = {}
@@ -1671,7 +1671,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.match_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.message_count = {}
@@ -1699,7 +1699,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.message_count.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Leg 1 Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.new_leg_1_price = {}
@@ -1733,7 +1733,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.new_leg_1_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Leg 2 Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.new_leg_2_price = {}
@@ -1767,7 +1767,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.new_leg_2_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.new_price = {}
@@ -1801,7 +1801,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.new_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Ask Implied Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_ask_implied_price = {}
@@ -1845,7 +1845,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_ask_implied_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Ask Implied Qty
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_ask_implied_qty = {}
@@ -1878,7 +1878,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_ask_implied_qty.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Bid Implied Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_bid_implied_price = {}
@@ -1922,7 +1922,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_bid_implied_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Bid Implied Qty
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_bid_implied_qty = {}
@@ -1955,7 +1955,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_bid_implied_qty.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_price = {}
@@ -1999,7 +1999,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Qty
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_qty = {}
@@ -2027,7 +2027,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.next_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Leg 1 Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.old_leg_1_price = {}
@@ -2061,7 +2061,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.old_leg_1_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Leg 2 Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.old_leg_2_price = {}
@@ -2095,7 +2095,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.old_leg_2_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.old_price = {}
@@ -2129,7 +2129,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.old_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.open_interest = {}
@@ -2162,7 +2162,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.open_interest.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_count = {}
@@ -2190,7 +2190,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_id = {}
@@ -2218,7 +2218,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding: Udp sbe alignment padding
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.padding = {}
@@ -2239,7 +2239,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.padding.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price encoded with 9 decimal places
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.price = {}
@@ -2273,7 +2273,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Increment
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.price_increment = {}
@@ -2307,7 +2307,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.price_increment.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Settlement Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.prior_settlement_price = {}
@@ -2341,7 +2341,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.prior_settlement_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Settlement Price Optional: priorSettlementPrice
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.prior_settlement_price_optional = {}
@@ -2385,7 +2385,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.prior_settlement_price_optio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.product_code = {}
@@ -2426,7 +2426,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.product_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Group
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.product_group = {}
@@ -2463,7 +2463,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.product_group.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.product_id = {}
@@ -2491,7 +2491,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.product_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quantity encoded with 0 decimal places
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.quantity = {}
@@ -2519,7 +2519,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Why the retransmit was rejected: 1 sequence too low, 2 sequence too high, 3 rate limit
 -- exceeded, 4 other error
 
@@ -2555,7 +2555,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Two bytes of padding, reserved for future use
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.reserved = {}
@@ -2583,7 +2583,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.reserved.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retry Delay Nanos
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.retry_delay_nanos = {}
@@ -2611,7 +2611,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.retry_delay_nanos.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.schema_id = {}
@@ -2643,7 +2643,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.schema_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.sell_order_id = {}
@@ -2676,7 +2676,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.sell_order_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Nanoseconds since Unix epoch
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.sending_time = {}
@@ -2704,7 +2704,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.sending_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of first message in packet
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.seq_num = {}
@@ -2732,7 +2732,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.settlement_price = {}
@@ -2776,7 +2776,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.settlement_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Small Tick
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.small_tick = {}
@@ -2810,7 +2810,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.small_tick.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Instrument Id: Instrument id of messages in snapshot packet (not used for incrementals)
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.snapshot_instrument_id = {}
@@ -2838,7 +2838,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.snapshot_instrument_id.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Seq Num
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.snapshot_seq_num = {}
@@ -2866,7 +2866,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.snapshot_seq_num.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Buy Convention
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.spread_buy_convention = {}
@@ -2899,7 +2899,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.spread_buy_convention.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stat Type
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.stat_type = {}
@@ -2959,7 +2959,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.stat_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.strike_price = {}
@@ -2993,7 +2993,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.strike_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument name or symbol
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.symbol = {}
@@ -3034,7 +3034,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.template_id = {}
@@ -3087,7 +3087,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.template_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_volume = {}
@@ -3115,7 +3115,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Date
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trading_session_date = {}
@@ -3143,7 +3143,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trading_session_date.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trading_status = {}
@@ -3181,7 +3181,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trading_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.transact_time = {}
@@ -3209,7 +3209,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.transact_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Instrument Id
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.underlying_instrument_id = {}
@@ -3237,7 +3237,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.underlying_instrument_id.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.version = {}
@@ -3269,7 +3269,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.version.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap Price
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.vwap_price = {}
@@ -3303,7 +3303,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.vwap_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap Price Optional: vwapPrice
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.vwap_price_optional = {}
@@ -3352,7 +3352,7 @@ end
 -- Dissect Coinbase CoinbaseDerivatives MarketDataApi Sbe 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Reject Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.retransmit_reject_message = {}
@@ -3402,7 +3402,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.retransmit_reject_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Request Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.retransmit_request_message = {}
@@ -3448,7 +3448,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.retransmit_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Definition Flags: InstrumentDefinitionFlags bit set
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.definition_flags = {}
@@ -3510,7 +3510,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.definition_flags.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.end_of_snapshot_message = {}
@@ -3648,7 +3648,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.end_of_snapshot_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Snapshot Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_snapshot_message = {}
@@ -3706,7 +3706,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_snapshot_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Option Instrument Snapshot Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.start_of_option_instrument_snapshot_message = {}
@@ -3820,7 +3820,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.start_of_option_instrument_s
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Spread Instrument Snapshot Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.start_of_spread_instrument_snapshot_message = {}
@@ -3934,7 +3934,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.start_of_spread_instrument_s
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Outright Instrument Snapshot Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.start_of_outright_instrument_snapshot_message = {}
@@ -4036,7 +4036,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.start_of_outright_instrument
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instr Header: Instrument Header
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.instr_header = {}
@@ -4102,7 +4102,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.instr_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.open_interest_message = {}
@@ -4148,7 +4148,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.open_interest_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Session Volume Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_session_volume_message = {}
@@ -4198,7 +4198,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_session_volume_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Stat Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.market_stat_message = {}
@@ -4248,7 +4248,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.market_stat_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_bust_message = {}
@@ -4302,7 +4302,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_bust_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Trade Amend Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.spread_trade_amend_message = {}
@@ -4380,7 +4380,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.spread_trade_amend_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Amend Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_amend_message = {}
@@ -4442,7 +4442,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_amend_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_message = {}
@@ -4504,7 +4504,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Summary Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_summary_message = {}
@@ -4566,7 +4566,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trade_summary_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Order Update Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.implied_order_update_message = {}
@@ -4624,7 +4624,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.implied_order_update_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_delete_message = {}
@@ -4670,7 +4670,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_delete_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Put Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_put_message = {}
@@ -4724,7 +4724,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.order_put_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Update Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trading_status_update_message = {}
@@ -4778,7 +4778,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.trading_status_update_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Instrument Definition Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.option_instrument_definition_message = {}
@@ -4888,7 +4888,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.option_instrument_definition
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Instrument Definition Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.spread_instrument_definition_message = {}
@@ -5010,7 +5010,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.spread_instrument_definition
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Instrument Definition Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.outright_instrument_definition_message = {}
@@ -5120,7 +5120,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.outright_instrument_definiti
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.payload = {}
@@ -5161,7 +5161,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Coinbase Sbe Market Data message header — frame length plus standard SBE header
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.message_header = {}
@@ -5219,7 +5219,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.message_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.sbe_message = {}
@@ -5294,7 +5294,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.sbe_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flags: Uint8 bit set carrying the packet type (INCREMENTAL_UPDATE / SNAPSHOT / RETRANSMIT)
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.packet_flags = {}
@@ -5356,7 +5356,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.packet_flags.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Coinbase Udp Common Header
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.packet_header = {}
@@ -5418,7 +5418,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Coinbase Udp Packet
 
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.packet = {}

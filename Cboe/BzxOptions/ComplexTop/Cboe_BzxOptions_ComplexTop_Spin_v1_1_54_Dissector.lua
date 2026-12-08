@@ -243,7 +243,7 @@ end
 -- Cboe BzxOptions ComplexTop Spin 1.1.54 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Quantity Long: Number of customer contracts on the inside ask. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -272,7 +272,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.ask_customer_quantity_long.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Quantity Short: Number of customer contracts on the inside ask. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -301,7 +301,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.ask_customer_quantity_short.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: Ask Price (may be a zero or negative price for some instruments).
 
 cboe_bzxoptions_complextop_spin_v1_1_54.ask_price_long = {}
@@ -335,7 +335,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.ask_price_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: Ask Price (may be a zero or negative price for some instruments).
 
 cboe_bzxoptions_complextop_spin_v1_1_54.ask_price_short = {}
@@ -369,7 +369,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.ask_price_short.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Long: Total number of contracts on the inside ask (customer and non-customer). A
 -- zero value denotes there is no ask.
 
@@ -398,7 +398,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.ask_quantity_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Short: Total number of contracts on the inside ask (customer and non-customer). A
 -- zero value denotes there is no ask.
 
@@ -427,7 +427,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.ask_quantity_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Quantity Long: Number of customer contracts on the inside bid. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -456,7 +456,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.bid_customer_quantity_long.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Quantity Short: Number of customer contracts on the inside bid. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -485,7 +485,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.bid_customer_quantity_short.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Bid Price (may be a zero or negative price for some instruments).
 
 cboe_bzxoptions_complextop_spin_v1_1_54.bid_price_long = {}
@@ -519,7 +519,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.bid_price_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Bid Price (may be a zero or negative price for some instruments).
 
 cboe_bzxoptions_complextop_spin_v1_1_54.bid_price_short = {}
@@ -553,7 +553,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.bid_price_short.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Long: Total number of contracts on the inside bid (customer and non-customer). A
 -- zero value denotes there is no bid.
 
@@ -582,7 +582,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.bid_quantity_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Short: Total number of contracts on the inside bid (customer and non-customer). A
 -- zero value denotes there is no bid.
 
@@ -611,7 +611,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.bid_quantity_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Id: Complex Instrument Id right padded with spaces.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.complex_instrument_id = {}
@@ -636,7 +636,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.complex_instrument_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Type: Character field; each field describes a characteristic. Character 1:
 -- Complex Option Type. Characters 2-4: Reserved.
 
@@ -662,7 +662,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.complex_instrument_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Underlying: Complex Instrument Underlying right padded with spaces.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.complex_instrument_underlying = {}
@@ -687,7 +687,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.complex_instrument_underlying.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Quantity Long: Number of customer contracts on the inside book. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -716,7 +716,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.customer_quantity_long.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Quantity Short: Number of customer contracts on the inside book. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -745,7 +745,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.customer_quantity_short.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this trade. Execution Id is also
 -- referenced in the Trade Break message.
 
@@ -774,7 +774,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.execution_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.feed_symbol = {}
@@ -799,7 +799,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.feed_symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_bzxoptions_complextop_spin_v1_1_54.filler = {}
@@ -824,7 +824,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.filler.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gth Trading Status: Reserved. C1 only field — unused on BzxOptions, C2Options, and EdgxOptions.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.gth_trading_status = {}
@@ -852,7 +852,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.gth_trading_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Count: Number of Symbol Mapping and Complex Instrument Definition Expanded (if
 -- applicable) messages which will be contained in this spin.
 
@@ -881,7 +881,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.instrument_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Status: Accepted or reason for reject.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.instrument_definition_response_status = {}
@@ -915,7 +915,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.instrument_definition_response_status.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Count: The number of legs in the complex instrument. The maximum number of legs is 16.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.leg_count = {}
@@ -943,7 +943,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.leg_count.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio (positive for buy-side, negative for sell-side). For options this is the
 -- number of contracts, for equities this is the number of shares.
 
@@ -972,7 +972,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.leg_ratio.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type: O = Leg is an Option instrument, E = Leg is an Equity instrument.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.leg_security_type = {}
@@ -1005,7 +1005,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.leg_security_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Option or Equity Symbol of leg, right padded with spaces.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.leg_symbol = {}
@@ -1030,7 +1030,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.leg_symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -1059,7 +1059,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.login_response_status = {}
@@ -1094,7 +1094,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.login_response_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_bzxoptions_complextop_spin_v1_1_54.message_count = {}
@@ -1122,7 +1122,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_bzxoptions_complextop_spin_v1_1_54.message_length = {}
@@ -1150,7 +1150,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.message_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_bzxoptions_complextop_spin_v1_1_54.message_type = {}
@@ -1233,7 +1233,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Always zero.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.order_count = {}
@@ -1261,7 +1261,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.order_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol: OSI Symbol.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.osi_symbol = {}
@@ -1286,7 +1286,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.osi_symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.password = {}
@@ -1311,7 +1311,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.password.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Price (may be a zero or negative price for some instruments).
 
 cboe_bzxoptions_complextop_spin_v1_1_54.price_long = {}
@@ -1345,7 +1345,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.price_long.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Price (may be a zero or negative price for some instruments).
 
 cboe_bzxoptions_complextop_spin_v1_1_54.price_short = {}
@@ -1379,7 +1379,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.price_short.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Total number of contracts on the inside book (customer and non-customer). A zero
 -- value denotes there is no Bid/Ask.
 
@@ -1408,7 +1408,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.quantity_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Total number of contracts on the inside book (customer and non-customer). A zero
 -- value denotes there is no Bid/Ask.
 
@@ -1437,7 +1437,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.quantity_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 cboe_bzxoptions_complextop_spin_v1_1_54.reserved_1 = {}
@@ -1465,7 +1465,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 cboe_bzxoptions_complextop_spin_v1_1_54.reserved_2 = {}
@@ -1493,7 +1493,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.reserved_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved
 
 cboe_bzxoptions_complextop_spin_v1_1_54.second_reserved_1 = {}
@@ -1521,7 +1521,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.second_reserved_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.sequence = {}
@@ -1549,7 +1549,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.sequence.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.session_sub_id = {}
@@ -1574,7 +1574,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.session_sub_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B = Bid Side, S = Ask Side.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.side = {}
@@ -1607,7 +1607,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject. All non-A status codes should be interpreted
 -- as a reject.
 
@@ -1642,7 +1642,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.spin_response_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: N = Normal, C = Closing Only.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.symbol_condition = {}
@@ -1675,7 +1675,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.symbol_condition.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
 -- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.
 
@@ -1714,7 +1714,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.time_offset = {}
@@ -1742,7 +1742,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.time_offset.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total quantity traded on the current business day (may decrease if the Trade
 -- Condition field indicates a cancelled trade).
 
@@ -1771,7 +1771,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.total_volume.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: See Options Trade Condition Codes for details.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.trade_condition = {}
@@ -1815,7 +1815,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.trade_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, T = RTH Trading.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.trading_status = {}
@@ -1850,7 +1850,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.trading_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces. All spaces if not available or
 -- not applicable.
 
@@ -1886,7 +1886,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.underlying.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_bzxoptions_complextop_spin_v1_1_54.unit = {}
@@ -1914,7 +1914,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.unit.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe.
 
 cboe_bzxoptions_complextop_spin_v1_1_54.username = {}
@@ -1939,7 +1939,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.username.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_bzxoptions_complextop_spin_v1_1_54.timestamp = {}
@@ -2013,7 +2013,7 @@ end
 -- Dissect Cboe BzxOptions ComplexTop Spin 1.1.54
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a complex instrument. A Trading Status message will be sent whenever a complex instrument
 -- trading status changes. The Trading Status field will be used to represent the status of the RTH
@@ -2098,7 +2098,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.trading_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Trade Message: The TOP Trade message provides information about executions of complex orders.
 -- TOP Trade messages are necessary to calculate Cboe execution-based data. TOP Trade messages do
 -- not alter the complex book. One or more Single Side Update Expanded or Two Side Update Expanded
@@ -2169,7 +2169,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.top_trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bit Fields: Reserved bit field used in Single Side Update and Two Side Update messages. All 8
 -- bits are reserved for Complex Multicast TOP.
 
@@ -2211,7 +2211,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.bit_fields.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Side Update Expanded Long Message: Two Side Update messages provide an updated price and size
 -- for both sides of a Complex Instrument ID. The Two Side Update Expanded (Long) message is used
 -- when the Price cannot be represented by a Binary Short Price or the Quantity cannot be
@@ -2288,7 +2288,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.two_side_update_expanded_long_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Side Update Expanded Short Message: Two Side Update messages provide an updated price and
 -- size for both sides of a Complex Instrument ID. One Two Side Update message may reflect one or
 -- more updates to the inside book that were processed at the same time, but will only be done so in
@@ -2366,7 +2366,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.two_side_update_expanded_short_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Expanded Long Message: Single Side Update messages provide an updated price
 -- and size for a single side of a Complex Instrument ID. The Single Side Update Expanded (Long)
 -- message is used when the Price cannot be represented by a Binary Short Price or the Quantity
@@ -2435,7 +2435,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.single_side_update_expanded_long_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Expanded Short Message: Single Side Update messages provide an updated price
 -- and size for a single side of a Complex Instrument ID. The side is denoted by the Side field. One
 -- Single Side Update message may reflect one or more updates to the inside book that were processed
@@ -2505,7 +2505,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.single_side_update_expanded_short_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Leg: Repeating leg definition group inside the Complex Instrument Definition Expanded
 -- message. Repeats Leg Count times.
 
@@ -2562,7 +2562,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.complex_leg.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Definition Expanded Message: A Complex Instrument Definition Expanded message
 -- represents a complex instrument that is available to place orders. It is sent as a sequenced
 -- message. Complex Instrument Definition Expanded messages will be sent in a continuous loop
@@ -2643,7 +2643,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.complex_instrument_definition_expanded_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A Symbol Mapping message is used to map the 6 character simple instrument
 -- multicast feed symbol field to an OSI symbol and Underlying. These messages are not sequenced
 -- (sequence = 0) and are sent continuously through the day at variable rates as bandwidth allows.
@@ -2699,7 +2699,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.symbol_mapping_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a Top event for a
 -- given clock second. If there is no Top event for a given clock second, then no Time message is
 -- sent for that second. All subsequent time offset fields for the same unit will use the new Time
@@ -2751,7 +2751,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.time_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Finished Message: The Instrument Definition Finished message is sent to
 -- indicate that all Symbol Mapping and Complex Instrument Definition Expanded messages for this
 -- unit have been sent. An Instrument Definition Finished message is only sent if an Instrument
@@ -2773,7 +2773,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.instrument_definition_finished_message.d
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Message: The Instrument Definition Response message is sent in
 -- response to a user's Instrument Definition Request message indicating whether a spin will be
 -- sent.
@@ -2825,7 +2825,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.instrument_definition_response_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Request Message: The Instrument Definition Request message is used by a
 -- user's process to request transmission of this unit's Symbol Mappings and Complex Instrument
 -- Definitions. All Symbol Mapping messages will be sent before Complex Instrument Definition
@@ -2870,7 +2870,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.instrument_definition_request_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
 -- spin requested have been sent. A Spin Finished message is only sent if a Spin Request was not
 -- rejected. Upon receipt of a Spin Finished message, any buffered multicast messages should be
@@ -2915,7 +2915,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.spin_finished_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: The Spin Response message is sent in response to a user's Spin Request
 -- message indicating whether a spin will be sent.
 
@@ -2966,7 +2966,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.spin_response_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: The Spin Request message is used by a user's process to request
 -- transmission of a spin of the unit's order book.
 
@@ -3009,7 +3009,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.spin_request_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: The Spin Image Available message is sent once per second and
 -- indicates through what sequence number a spin is available.
 
@@ -3052,7 +3052,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.spin_image_available_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
 -- in response to a Login message. The status field is used to reflect an accepted login or the
 -- reason the session was not accepted. If login fails, the connection will be dropped after the
@@ -3097,7 +3097,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.login_response_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is the first message sent to the Spin Server by a user's process
 -- after the connection to the Spin Server is established. Failure to login before sending any other
 -- message type will result in the connection being dropped by the Spin Server. The format of the
@@ -3154,7 +3154,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.login_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_bzxoptions_complextop_spin_v1_1_54.payload = {}
@@ -3237,7 +3237,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_bzxoptions_complextop_spin_v1_1_54.message_header = {}
@@ -3283,7 +3283,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_bzxoptions_complextop_spin_v1_1_54.message = {}
@@ -3347,7 +3347,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_bzxoptions_complextop_spin_v1_1_54.heartbeat = {}
@@ -3366,7 +3366,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_bzxoptions_complextop_spin_v1_1_54.messages = {}
@@ -3394,7 +3394,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.messages.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_bzxoptions_complextop_spin_v1_1_54.packet_header = {}
@@ -3448,7 +3448,7 @@ cboe_bzxoptions_complextop_spin_v1_1_54.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_bzxoptions_complextop_spin_v1_1_54.packet = {}

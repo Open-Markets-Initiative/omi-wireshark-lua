@@ -184,7 +184,7 @@ end
 -- Memx MemxEquities MemoirDepthFeed Sbe 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Sequence Number
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.as_of_sequence_number = {}
@@ -212,7 +212,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.as_of_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Message Type
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.block_length = {}
@@ -240,7 +240,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.block_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Price
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.corrected_price = {}
@@ -274,7 +274,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.corrected_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Quantity
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.corrected_quantity = {}
@@ -302,7 +302,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.corrected_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.header_length = {}
@@ -330,7 +330,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.header_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Test Symbol
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.is_test_symbol = {}
@@ -363,7 +363,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.is_test_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.message_count = {}
@@ -391,7 +391,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.message_length = {}
@@ -419,7 +419,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.message_type = {}
@@ -453,7 +453,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.mpv = {}
@@ -487,7 +487,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.mpv.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.order_id = {}
@@ -515,7 +515,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Price
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.original_price = {}
@@ -549,7 +549,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.original_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Quantity
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.original_quantity = {}
@@ -577,7 +577,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.original_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.price = {}
@@ -611,7 +611,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.quantity = {}
@@ -639,7 +639,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.reserved = {}
@@ -667,7 +667,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.reserved.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.round_lot = {}
@@ -695,7 +695,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.round_lot.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.schema_id = {}
@@ -727,7 +727,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.schema_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.security_id = {}
@@ -755,7 +755,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.security_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.security_trading_status = {}
@@ -806,7 +806,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.security_trading_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Reason
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.security_trading_status_reason = {}
@@ -854,7 +854,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.security_trading_status_reason.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.sequence_number = {}
@@ -882,7 +882,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Session identifier
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.session_id = {}
@@ -910,7 +910,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.session_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.short_sale_restriction = {}
@@ -943,7 +943,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.short_sale_restriction.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.side = {}
@@ -988,7 +988,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.symbol = {}
@@ -1029,7 +1029,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.symbol_sfx = {}
@@ -1070,7 +1070,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.symbol_sfx.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.template_id = {}
@@ -1114,7 +1114,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.template_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.timestamp = {}
@@ -1142,7 +1142,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.trade_id = {}
@@ -1170,7 +1170,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.trading_session = {}
@@ -1221,7 +1221,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.trading_session.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.version = {}
@@ -1258,7 +1258,7 @@ end
 -- Dissect Memx MemxEquities MemoirDepthFeed Sbe 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.snapshot_complete_message = {}
@@ -1304,7 +1304,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.snapshot_complete_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clear Book Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.clear_book_message = {}
@@ -1350,7 +1350,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.clear_book_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.corrected_trade_message = {}
@@ -1416,7 +1416,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.corrected_trade_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.broken_trade_message = {}
@@ -1474,7 +1474,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.broken_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.trade_message = {}
@@ -1532,7 +1532,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.order_executed_message = {}
@@ -1594,7 +1594,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.order_executed_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reduced Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.order_reduced_message = {}
@@ -1648,7 +1648,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.order_reduced_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.order_deleted_message = {}
@@ -1698,7 +1698,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.order_deleted_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.order_added_message = {}
@@ -1760,7 +1760,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.order_added_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.trading_session_status_message = {}
@@ -1806,7 +1806,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.trading_session_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.security_trading_status_message = {}
@@ -1860,7 +1860,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.security_trading_status_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Restriction Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.reg_sho_restriction_message = {}
@@ -1910,7 +1910,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.reg_sho_restriction_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.instrument_directory_message = {}
@@ -1984,7 +1984,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.instrument_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.payload = {}
@@ -2016,7 +2016,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.sbe_header = {}
@@ -2070,7 +2070,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.sbe_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.sbe_message = {}
@@ -2128,7 +2128,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.sbe_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Message List Element
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.message = {}
@@ -2197,7 +2197,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.sequenced_message = {}
@@ -2261,7 +2261,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.sequenced_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: No further sequenced messages will be sent for this session
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.session_shutdown = {}
@@ -2280,7 +2280,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.session_shutdown.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: The session is active; no data follows the header
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.heartbeat = {}
@@ -2299,7 +2299,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.sequenced_messages = {}
@@ -2321,7 +2321,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.sequenced_messages.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.common_header = {}
@@ -2378,7 +2378,7 @@ memx_memxequities_memoirdepthfeed_sbe_v1_3.common_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Datagram
 
 memx_memxequities_memoirdepthfeed_sbe_v1_3.packet = {}

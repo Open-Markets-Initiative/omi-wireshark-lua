@@ -168,7 +168,7 @@ end
 -- Nextrade Nextrade Etp3Level NxtBinary 2.12 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Base Price To Trigger Dynamic Vi: A Base Price to trigger dynamic VI.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi = {}
@@ -196,7 +196,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Base Price To Trigger Static Vi: A Base Price to trigger Static VI - if there is no previous
 -- single-price (call auction) execution price, base price is set.
 
@@ -225,7 +225,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Designated Number For An Issue From Krx: A designated number for each issue on a daily basis
 -- from KRX.
 
@@ -254,7 +254,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.a_designated_number_for_an_issue_fro
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Price Change Against The Previous Day: A Price change against the previous day.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.a_price_change_against_the_previous_day = {}
@@ -282,7 +282,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.a_price_change_against_the_previous_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Value: Accumulated trading value Trading value=trading amount*trading price.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.accumulated_trading_value = {}
@@ -310,7 +310,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.accumulated_trading_value.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Volume: Accumulated Trading Volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.accumulated_trading_volume = {}
@@ -338,7 +338,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.accumulated_trading_volume.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Price: The best ask.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_1_price = {}
@@ -366,7 +366,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_1_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Volume: The best ask volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_1_volume = {}
@@ -394,7 +394,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_1_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Price: The second highest ask price.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_2_price = {}
@@ -422,7 +422,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_2_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Volume: The second highest ask volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_2_volume = {}
@@ -450,7 +450,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_2_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Price: The third highest ask price.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_3_price = {}
@@ -478,7 +478,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_3_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Volume: The third highest ask volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_3_volume = {}
@@ -506,7 +506,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.ask_level_3_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Price: The best bid.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_1_price = {}
@@ -534,7 +534,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_1_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Volume: The best bid volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_1_volume = {}
@@ -562,7 +562,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_1_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Price: The second lowest bid price.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_2_price = {}
@@ -590,7 +590,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_2_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Volume: The second lowest bid volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_2_volume = {}
@@ -618,7 +618,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_2_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Price: The third lowest bid price.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_3_price = {}
@@ -646,7 +646,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_3_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Volume: The third lowest bid volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_3_volume = {}
@@ -674,7 +674,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.bid_level_3_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Group Code: Board Event Group Code (Bitwise operation) ▦▦ Code ▦▦ 1: A regular Issue
 -- (not an issue on the last trading day) 2: An issue on the Last trading day 4: A regular issue
 -- (not a unit trading issue) 8: Uni.
@@ -704,7 +704,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.board_event_group_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Id: An ID indicates an event that occurs on a Board in a designated time.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.board_event_id = {}
@@ -729,7 +729,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.board_event_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Id: The Board ID refers to each Board in which an issue is traded under different trading
 -- schedules and rules. Individual issue can be traded on more than two Boards under each Board's
 -- schedule and with d.
@@ -756,7 +756,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.board_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Closing price on the day's regular session. However, for G3 board, the closing
 -- price of KRX is set.
 
@@ -785,7 +785,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Base Price Of Buy In: Closing Price_Base Price of Buy-In.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_base_price_of_buy_in = {}
@@ -813,7 +813,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_base_price_of_buy_in.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Lower Limit Of Buy In: Closing Price_Lower Limit of Buy-In.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in = {}
@@ -841,7 +841,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Type Code: 1: Closing price 3: No Trades Closing price type code of NXT is set on
 -- each board.
 
@@ -870,7 +870,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_type_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Upper Limit Of Buy In: Closing Price_Upper Limit of Buy-In.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in = {}
@@ -898,7 +898,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Weighted Stock Price Average: Weighted Average is calculated by adding up an
 -- issue's aggregated market value, which is part of a certain index or markets, and dividing it
 -- with the total shares listed. - Weighted Stock Price Averag.
@@ -928,7 +928,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_weighted_stock_price_a
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Time 1 Minute Interval: Current Time (1-minute interval).
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.current_time_1_minute_interval = {}
@@ -953,7 +953,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.current_time_1_minute_interval.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disparate Ratio To Trigger Dynamic Vi: A disparate ratio of a previously traded price to an
 -- expected price to trigger dynamic VI.
 
@@ -982,7 +982,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_v
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disparate Ratio To Trigger Static Vi: A disparate ratio of a base price to an expected price to
 -- trigger static VI.
 
@@ -1011,7 +1011,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Keyword: A keyword indicating the end of a message. (%HFF) * Data type is Int for Binary.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.end_keyword = {}
@@ -1039,7 +1039,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.end_keyword.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Trading Price: An estimated trading price before the single price trade session.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.estimated_trading_price = {}
@@ -1067,7 +1067,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.estimated_trading_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Trading Volume: An estimated trading volume before the single price trade session.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.estimated_trading_volume = {}
@@ -1095,7 +1095,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.estimated_trading_volume.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Ask Bid Type Code: Ask/Bid Type Code space: order filled with single price. 0: N/A 1: ASK
 -- 2: BID.
 
@@ -1124,7 +1124,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.final_ask_bid_type_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: ISIN Code.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.isin_code = {}
@@ -1149,7 +1149,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.isin_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Price On The Single Price Trade In The Off Hours Session: Lower Limit Price on the
 -- Single Price in the Off-Hours Session.
 
@@ -1178,7 +1178,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.lower_limit_price_on_the_single_pric
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 1 Volume: LP_The best ask volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_ask_level_1_volume = {}
@@ -1206,7 +1206,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_ask_level_1_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 2 Volume: LP_The second highest ask volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_ask_level_2_volume = {}
@@ -1234,7 +1234,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_ask_level_2_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Ask Level 3 Volume: LP_The third highest ask volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_ask_level_3_volume = {}
@@ -1262,7 +1262,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_ask_level_3_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 1 Volume: LP_The best bid volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_bid_level_1_volume = {}
@@ -1290,7 +1290,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_bid_level_1_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 2 Volume: LP_The second lowest bid volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_bid_level_2_volume = {}
@@ -1318,7 +1318,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_bid_level_2_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Bid Level 3 Volume: LP_The third lowest bid volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_bid_level_3_volume = {}
@@ -1346,7 +1346,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_bid_level_3_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Holding Quantity: LP holding quantity per each account.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_holding_quantity = {}
@@ -1374,7 +1374,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.lp_holding_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
 -- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
 -- number is given by Information Ca.
@@ -1404,7 +1404,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.message_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Price: Average price of NXT BBO with midpoint quote effectiveness(truncation of decimal
 -- places).
 
@@ -1433,7 +1433,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.mid_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: The first price that a security traded upon the opening of the regular session.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.opening_price = {}
@@ -1461,7 +1461,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.opening_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Change Against Previous Day: 0: Initial value 1:high limit 2:ascended 3:unchanged 4:low
 -- limit 5:declined.
 
@@ -1490,7 +1490,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.price_change_against_previous_day.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Processing Time Of Trading System: HHMMSSuuuuuu.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.processing_time_of_trading_system = {}
@@ -1522,7 +1522,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.processing_time_of_trading_system.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: A Session is a subordinate concept of a Board and each session follows different
 -- trading methods and rules.
 
@@ -1548,7 +1548,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.session_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time Of A Board Event: The time when a Board Event occurs.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.start_time_of_a_board_event = {}
@@ -1573,7 +1573,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.start_time_of_a_board_event.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Best Ask: The lowest price among the ask quotes.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.the_best_ask = {}
@@ -1601,7 +1601,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.the_best_ask.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Best Bid: The highest price among the bid quotes.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.the_best_bid = {}
@@ -1629,7 +1629,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.the_best_bid.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Time Ending Vi: The time ending VI.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.the_time_ending_vi = {}
@@ -1654,7 +1654,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.the_time_ending_vi.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays High: The highest price during the course of a trading day.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.todays_high = {}
@@ -1682,7 +1682,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.todays_high.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays Low: The lowest price during the course of a trading day.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.todays_low = {}
@@ -1710,7 +1710,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.todays_low.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Ask Volume: Total ask volume on Closing Price Trading.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.total_ask_volume = {}
@@ -1738,7 +1738,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.total_ask_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Ask Volume Level 10: Total ask volume(Level 10).
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.total_ask_volume_level_10 = {}
@@ -1766,7 +1766,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.total_ask_volume_level_10.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Volume: Total bid volume on Closing Price Trading.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.total_bid_volume = {}
@@ -1794,7 +1794,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.total_bid_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Volume Level 10: Total bid volume(Level 10).
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.total_bid_volume_level_10 = {}
@@ -1822,7 +1822,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.total_bid_volume_level_10.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Mid Price Ask Volume Total Ask Volume On Mid Price: Total quantity of ask midpoint quotes.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price = {}
@@ -1850,7 +1850,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Mid Price Bid Volume Total Bid Volume On Mid Price: Total quantity of bid midpoint quotes.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price = {}
@@ -1878,7 +1878,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- TR Code: Five-character Ascii TR-CODE identifying the disseminated market data record. Formed by
 -- concatenating a 2-character Data Category naming the message family (e.g. "B6" Quote, "A3" Order
 -- Filled, "G7" Order Filled plus Quote, "A7" Market Operation TS, "A0" Equities Batch) with a
@@ -1920,7 +1920,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.tr_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Reason Code: Trading Halt Reason Code X01: Market Administrative from NXT X99:
 -- Request from KRX 1XX~301: KOSPI 6XX: KOSDAQ.
 
@@ -1946,7 +1946,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.trading_halt_reason_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Price: The price at which a security is traded between ask and bid quotes.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.trading_price = {}
@@ -1974,7 +1974,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.trading_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume: Trading volume.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.trading_volume = {}
@@ -2002,7 +2002,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.trading_volume.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Price On The Single Price Trade In The Off Hours Session: Upper Limit Price on the
 -- Single Price Trade in the Off-Hours Session.
 
@@ -2031,7 +2031,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.upper_limit_price_on_the_single_pric
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vi Status Code: A code to show triggering or removal of VI 1: VI triggered 2: VI removed.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.vi_status_code = {}
@@ -2059,7 +2059,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.vi_status_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vi Triggering Price: A price to trigger VI.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.vi_triggering_price = {}
@@ -2087,7 +2087,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.vi_triggering_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vi Type Code: A code to distinguish static VI or dynamic VI 1: Static VI 2: Dynamic VI 3:
 -- Static/Dynamic VI 4. Extended VI.
 
@@ -2121,7 +2121,7 @@ end
 -- Dissect Nextrade Nextrade Etp3Level NxtBinary 2.12
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Trading Quote Message: Total Ask/Bid volume per Issue on Closing Price Trade.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_trading_quote_message = {}
@@ -2187,7 +2187,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.closing_price_trading_quote_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Triggering Removing Vi Message: Triggering/removing VI (Volatility Interruption).
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.triggering_removing_vi_message = {}
@@ -2281,7 +2281,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.triggering_removing_vi_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Closing Message: The data is provided in case of an issue closing per board.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.issue_closing_message = {}
@@ -2371,7 +2371,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.issue_closing_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Operation Ts Message: The data is provided per an issue if a Market Operation Trading
 -- session event occurs.
 
@@ -2454,7 +2454,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.market_operation_ts_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Order Filled Message: Securities_Order Filled Order Filled Data on NXT trading items
 -- provided.
 
@@ -2573,7 +2573,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.securities_order_filled_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Operation Ts Plus Quote Mm Lp Quotes Included 3 Level Message: Market Operation TS with
 -- Best Order on NXT trading items - MM/LP Quotes Included The data is provided per an issue if a
 -- Market Operation Trading session event occurs and Best Order changes. * 3 Level.
@@ -2757,7 +2757,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.market_operation_ts_plus_quote_mm_lp
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Order Filled Plus Quote Mm Lp Quotes Included 3 Level Message: Order Filled data with
 -- Best Order on NXT trading items - MM/LP Quotes Included * 3 Level Best Order on Ask/Bid.
 
@@ -2960,7 +2960,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.securities_order_filled_plus_quote_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Quote Mm Lp Quotes Included 3 Level Message: Securities_Quote (MM/LP Quotes Included,
 -- 3 Level) Best Order Data on NXT Trading Items provided - MM/LP Quotes Included * 3 Level Best
 -- Order on Ask/Bid.
@@ -3128,7 +3128,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.securities_quote_mm_lp_quotes_includ
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Polling Data Message: The data is provided periodically in order to check multicast group status.
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.polling_data_message = {}
@@ -3174,7 +3174,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.polling_data_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.payload = {}
@@ -3202,7 +3202,7 @@ nextrade_nextrade_etp3level_nxtbinary_v2_12.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Nextrade Market Data Udp Packet
 
 nextrade_nextrade_etp3level_nxtbinary_v2_12.packet = {}

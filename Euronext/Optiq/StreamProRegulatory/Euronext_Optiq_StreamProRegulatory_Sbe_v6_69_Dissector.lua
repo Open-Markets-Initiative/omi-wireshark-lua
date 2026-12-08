@@ -242,7 +242,7 @@ end
 -- Euronext Optiq StreamProRegulatory Sbe 6.69 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregated Number Of Orders And Quotes
 
 euronext_optiq_streamproregulatory_sbe_v6_69.aggregated_number_of_orders_and_quotes = {}
@@ -288,7 +288,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.aggregated_number_of_orders_and_quo
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the root of the message contained before repeating groups or
 -- variable-length fields
 
@@ -317,7 +317,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.block_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Identifies the channel
 
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_id = {}
@@ -345,7 +345,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Type
 
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_type = {}
@@ -404,7 +404,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Set Family
 
 euronext_optiq_streamproregulatory_sbe_v6_69.data_set_family = {}
@@ -445,7 +445,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.data_set_family.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emitter Type
 
 euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type = {}
@@ -483,7 +483,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Environment
 
 euronext_optiq_streamproregulatory_sbe_v6_69.environment = {}
@@ -527,7 +527,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.environment.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags
 
 euronext_optiq_streamproregulatory_sbe_v6_69.flags = {}
@@ -573,7 +573,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.flags.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Total bytes of packet including this header
 
 euronext_optiq_streamproregulatory_sbe_v6_69.frame = {}
@@ -601,7 +601,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.frame.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code
 
 euronext_optiq_streamproregulatory_sbe_v6_69.instrument_identification_code = {}
@@ -647,7 +647,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.instrument_identification_code.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kafka Topic Content Label
 
 euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_content_label = {}
@@ -688,7 +688,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_content_label.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kafka Topic Name
 
 euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_name = {}
@@ -729,7 +729,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.kafka_topic_name.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker
 
 euronext_optiq_streamproregulatory_sbe_v6_69.market_maker = {}
@@ -775,7 +775,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.market_maker.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Name
 
 euronext_optiq_streamproregulatory_sbe_v6_69.message_name = {}
@@ -816,7 +816,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.message_name.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missing Price
 
 euronext_optiq_streamproregulatory_sbe_v6_69.missing_price = {}
@@ -862,7 +862,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.missing_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notation Of The Quantity In Measurement Unit
 
 euronext_optiq_streamproregulatory_sbe_v6_69.notation_of_the_quantity_in_measurement_unit = {}
@@ -908,7 +908,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.notation_of_the_quantity_in_measure
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount
 
 euronext_optiq_streamproregulatory_sbe_v6_69.notional_amount = {}
@@ -954,7 +954,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.notional_amount.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency
 
 euronext_optiq_streamproregulatory_sbe_v6_69.notional_currency = {}
@@ -1000,7 +1000,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.notional_currency.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Transactions
 
 euronext_optiq_streamproregulatory_sbe_v6_69.number_of_transactions = {}
@@ -1046,7 +1046,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.number_of_transactions.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optiq Segment
 
 euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment = {}
@@ -1135,7 +1135,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: Each channel has its own PSN sequence
 
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number = {}
@@ -1163,7 +1163,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Time: Time when the packet is pushed to the clients
 
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_time = {}
@@ -1191,7 +1191,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Number
 
 euronext_optiq_streamproregulatory_sbe_v6_69.partition_number = {}
@@ -1224,7 +1224,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 euronext_optiq_streamproregulatory_sbe_v6_69.price = {}
@@ -1270,7 +1270,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Currency
 
 euronext_optiq_streamproregulatory_sbe_v6_69.price_currency = {}
@@ -1316,7 +1316,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.price_currency.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation
 
 euronext_optiq_streamproregulatory_sbe_v6_69.price_notation = {}
@@ -1362,7 +1362,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.price_notation.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Date And Time
 
 euronext_optiq_streamproregulatory_sbe_v6_69.publication_date_and_time = {}
@@ -1408,7 +1408,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.publication_date_and_time.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 euronext_optiq_streamproregulatory_sbe_v6_69.quantity = {}
@@ -1454,7 +1454,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Currency
 
 euronext_optiq_streamproregulatory_sbe_v6_69.quantity_currency = {}
@@ -1500,7 +1500,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.quantity_currency.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity In Measurement Unit
 
 euronext_optiq_streamproregulatory_sbe_v6_69.quantity_in_measurement_unit = {}
@@ -1546,7 +1546,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.quantity_in_measurement_unit.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 euronext_optiq_streamproregulatory_sbe_v6_69.schema_id = {}
@@ -1578,7 +1578,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Trading Day
 
 euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day = {}
@@ -1606,7 +1606,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 euronext_optiq_streamproregulatory_sbe_v6_69.side = {}
@@ -1652,7 +1652,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsegment
 
 euronext_optiq_streamproregulatory_sbe_v6_69.subsegment = {}
@@ -1825,7 +1825,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 euronext_optiq_streamproregulatory_sbe_v6_69.template_id = {}
@@ -1861,7 +1861,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.template_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Country Trading Venue Execution
 
 euronext_optiq_streamproregulatory_sbe_v6_69.third_country_trading_venue_execution = {}
@@ -1907,7 +1907,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.third_country_trading_venue_executi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date And Time
 
 euronext_optiq_streamproregulatory_sbe_v6_69.trading_date_and_time = {}
@@ -1953,7 +1953,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_date_and_time.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase
 
 euronext_optiq_streamproregulatory_sbe_v6_69.trading_phase = {}
@@ -1999,7 +1999,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_phase.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System
 
 euronext_optiq_streamproregulatory_sbe_v6_69.trading_system = {}
@@ -2045,7 +2045,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_system.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System Type
 
 euronext_optiq_streamproregulatory_sbe_v6_69.trading_system_type = {}
@@ -2091,7 +2091,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_system_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Identification Code
 
 euronext_optiq_streamproregulatory_sbe_v6_69.transaction_identification_code = {}
@@ -2137,7 +2137,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.transaction_identification_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction To Be Cleared
 
 euronext_optiq_streamproregulatory_sbe_v6_69.transaction_to_be_cleared = {}
@@ -2183,7 +2183,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.transaction_to_be_cleared.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Date And Time
 
 euronext_optiq_streamproregulatory_sbe_v6_69.update_date_and_time = {}
@@ -2229,7 +2229,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.update_date_and_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue
 
 euronext_optiq_streamproregulatory_sbe_v6_69.venue = {}
@@ -2275,7 +2275,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.venue.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution
 
 euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_execution = {}
@@ -2321,7 +2321,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_execution.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Publication
 
 euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_publication = {}
@@ -2367,7 +2367,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_publication.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 euronext_optiq_streamproregulatory_sbe_v6_69.version = {}
@@ -2404,7 +2404,7 @@ end
 -- Dissect Euronext Optiq StreamProRegulatory Sbe 6.69
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channels Configuration Message
 
 euronext_optiq_streamproregulatory_sbe_v6_69.channels_configuration_message = {}
@@ -2486,7 +2486,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.channels_configuration_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rts 2 Post Trade Transparency Message
 
 euronext_optiq_streamproregulatory_sbe_v6_69.rts_2_post_trade_transparency_message = {}
@@ -2604,7 +2604,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.rts_2_post_trade_transparency_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rts 1 Post Trade Transparency Message
 
 euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_post_trade_transparency_message = {}
@@ -2698,7 +2698,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_post_trade_transparency_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rts 1 Pre Trade Transparency Message
 
 euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_pre_trade_transparency_message = {}
@@ -2792,7 +2792,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.rts_1_pre_trade_transparency_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 euronext_optiq_streamproregulatory_sbe_v6_69.payload = {}
@@ -2815,7 +2815,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Optiq Sbe message header — message identifiers and length of message root
 
 euronext_optiq_streamproregulatory_sbe_v6_69.message_header = {}
@@ -2869,7 +2869,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optiq Message: Stream Pro Message
 
 euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message = {}
@@ -2932,7 +2932,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flags
 
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags = {}
@@ -3007,7 +3007,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: Stream Pro Market Data Packet Header
 
 euronext_optiq_streamproregulatory_sbe_v6_69.market_data_packet_header = {}
@@ -3061,7 +3061,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.market_data_packet_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Stream Pro Kafka Packet
 
 euronext_optiq_streamproregulatory_sbe_v6_69.packet = {}

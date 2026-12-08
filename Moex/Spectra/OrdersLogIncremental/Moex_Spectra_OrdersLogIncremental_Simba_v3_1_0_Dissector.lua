@@ -191,7 +191,7 @@ local tree = {
 -- Moex Spectra OrdersLogIncremental Simba 3.1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 moex_spectra_orderslogincremental_simba_v3_1_0.block_length = {}
@@ -219,7 +219,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.block_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Trading Session Id Optional: ExchangeTradingSessionID
 
 moex_spectra_orderslogincremental_simba_v3_1_0.exchange_trading_session_id_optional = {}
@@ -252,7 +252,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.exchange_trading_session_id_optio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Processed Optional: LastMsgSeqNumProcessed
 
 moex_spectra_orderslogincremental_simba_v3_1_0.last_msg_seq_num_processed_optional = {}
@@ -285,7 +285,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.last_msg_seq_num_processed_option
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 moex_spectra_orderslogincremental_simba_v3_1_0.last_px = {}
@@ -319,7 +319,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.last_px.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty
 
 moex_spectra_orderslogincremental_simba_v3_1_0.last_qty = {}
@@ -347,7 +347,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.last_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Id
 
 moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_id = {}
@@ -375,7 +375,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px
 
 moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_px = {}
@@ -409,7 +409,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_px.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Optional: MDEntryPx
 
 moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_px_optional = {}
@@ -453,7 +453,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_px_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size
 
 moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_size = {}
@@ -481,7 +481,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size Optional: MDEntrySize
 
 moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_size_optional = {}
@@ -514,7 +514,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_size_optional.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type
 
 moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_type = {}
@@ -562,7 +562,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.md_entry_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action
 
 moex_spectra_orderslogincremental_simba_v3_1_0.md_update_action = {}
@@ -596,7 +596,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.md_update_action.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Bid Px: Best bid price
 
 moex_spectra_orderslogincremental_simba_v3_1_0.mkt_bid_px = {}
@@ -640,7 +640,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.mkt_bid_px.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Bid Size: Total qty in best bid
 
 moex_spectra_orderslogincremental_simba_v3_1_0.mkt_bid_size = {}
@@ -673,7 +673,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.mkt_bid_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Offer Px: Best offer price
 
 moex_spectra_orderslogincremental_simba_v3_1_0.mkt_offer_px = {}
@@ -717,7 +717,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.mkt_offer_px.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Offer Size: Total qty in best offer
 
 moex_spectra_orderslogincremental_simba_v3_1_0.mkt_offer_size = {}
@@ -750,7 +750,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.mkt_offer_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 moex_spectra_orderslogincremental_simba_v3_1_0.msg_seq_num = {}
@@ -778,7 +778,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.msg_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size
 
 moex_spectra_orderslogincremental_simba_v3_1_0.msg_size = {}
@@ -806,7 +806,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.msg_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No
 
 moex_spectra_orderslogincremental_simba_v3_1_0.new_seq_no = {}
@@ -834,7 +834,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.new_seq_no.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 moex_spectra_orderslogincremental_simba_v3_1_0.num_in_group = {}
@@ -862,7 +862,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.num_in_group.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Seq
 
 moex_spectra_orderslogincremental_simba_v3_1_0.rpt_seq = {}
@@ -890,7 +890,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.rpt_seq.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Message schema identifier
 
 moex_spectra_orderslogincremental_simba_v3_1_0.schema_id = {}
@@ -922,7 +922,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.schema_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 moex_spectra_orderslogincremental_simba_v3_1_0.security_id = {}
@@ -950,7 +950,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.security_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 moex_spectra_orderslogincremental_simba_v3_1_0.sending_time = {}
@@ -978,7 +978,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.sending_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Message template identifier
 
 moex_spectra_orderslogincremental_simba_v3_1_0.template_id = {}
@@ -1025,7 +1025,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.template_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 moex_spectra_orderslogincremental_simba_v3_1_0.trade_id = {}
@@ -1053,7 +1053,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.trade_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 moex_spectra_orderslogincremental_simba_v3_1_0.transact_time = {}
@@ -1088,7 +1088,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.transact_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Message schema version
 
 moex_spectra_orderslogincremental_simba_v3_1_0.version = {}
@@ -1125,7 +1125,7 @@ end
 -- Dissect Moex Spectra OrdersLogIncremental Simba 3.1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Flags 2: MDFlags2Set bit set
 
 moex_spectra_orderslogincremental_simba_v3_1_0.md_flags_2 = {}
@@ -1173,7 +1173,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.md_flags_2.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Flags: MDFlagsSet bit set
 
 moex_spectra_orderslogincremental_simba_v3_1_0.md_flags = {}
@@ -1391,7 +1391,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.md_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message
 
 moex_spectra_orderslogincremental_simba_v3_1_0.order_execution_message = {}
@@ -1477,7 +1477,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.order_execution_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Update Message
 
 moex_spectra_orderslogincremental_simba_v3_1_0.order_update_message = {}
@@ -1551,7 +1551,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.order_update_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Empty Book Message
 
 moex_spectra_orderslogincremental_simba_v3_1_0.empty_book_message = {}
@@ -1593,7 +1593,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.empty_book_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Prices Message No Md Entries Group: NoMDEntries
 
 moex_spectra_orderslogincremental_simba_v3_1_0.best_prices_message_no_md_entries_group = {}
@@ -1657,7 +1657,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.best_prices_message_no_md_entries
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size
 
 moex_spectra_orderslogincremental_simba_v3_1_0.group_size = {}
@@ -1703,7 +1703,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.group_size.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Prices Message No Md Entries Groups: NoMDEntries Block
 
 moex_spectra_orderslogincremental_simba_v3_1_0.best_prices_message_no_md_entries_groups = {}
@@ -1762,7 +1762,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.best_prices_message_no_md_entries
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Prices Message
 
 moex_spectra_orderslogincremental_simba_v3_1_0.best_prices_message = {}
@@ -1809,7 +1809,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.best_prices_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message
 
 moex_spectra_orderslogincremental_simba_v3_1_0.sequence_reset_message = {}
@@ -1851,7 +1851,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.sequence_reset_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 moex_spectra_orderslogincremental_simba_v3_1_0.heartbeat_message = {}
@@ -1870,7 +1870,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.heartbeat_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 moex_spectra_orderslogincremental_simba_v3_1_0.payload = {}
@@ -1895,7 +1895,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Root block length, message template id, message schema id and schema version
 
 moex_spectra_orderslogincremental_simba_v3_1_0.sbe_header = {}
@@ -1949,7 +1949,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.sbe_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Moex Simba Market Data Message
 
 moex_spectra_orderslogincremental_simba_v3_1_0.message = {}
@@ -2007,7 +2007,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Packet Header: MarketDataDummyMessage
 
 moex_spectra_orderslogincremental_simba_v3_1_0.incremental_packet_header = {}
@@ -2053,7 +2053,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.incremental_packet_header.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Flags: MsgFlagsSet bit set
 
 moex_spectra_orderslogincremental_simba_v3_1_0.msg_flags = {}
@@ -2129,7 +2129,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.msg_flags.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: MarketDataDummyMessage
 
 moex_spectra_orderslogincremental_simba_v3_1_0.market_data_packet_header = {}
@@ -2183,7 +2183,7 @@ moex_spectra_orderslogincremental_simba_v3_1_0.market_data_packet_header.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Moex Simba Incremental Packet
 
 moex_spectra_orderslogincremental_simba_v3_1_0.udp_packet = {}

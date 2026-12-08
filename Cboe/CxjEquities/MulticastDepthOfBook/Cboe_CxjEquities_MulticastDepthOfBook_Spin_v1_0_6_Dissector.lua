@@ -156,7 +156,7 @@ end
 -- Cboe CxjEquities MulticastDepthOfBook Spin 1.0.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.filler = {}
@@ -181,7 +181,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.filler.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -210,7 +210,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status = {}
@@ -245,7 +245,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count = {}
@@ -273,7 +273,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length = {}
@@ -301,7 +301,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type = {}
@@ -354,7 +354,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of Add Order messages which will be contained in this spin.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count = {}
@@ -382,7 +382,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id = {}
@@ -410,7 +410,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe Japan.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.password = {}
@@ -435,7 +435,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.password.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the order.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price = {}
@@ -469,7 +469,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares being added to the book.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity = {}
@@ -497,7 +497,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved (undefined).
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1 = {}
@@ -525,7 +525,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence = {}
@@ -553,7 +553,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe Japan.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.session_sub_id = {}
@@ -578,7 +578,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.session_sub_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Side of the order.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator = {}
@@ -611,7 +611,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status = {}
@@ -645,7 +645,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol (right padded with spaces).
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.symbol = {}
@@ -670,7 +670,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since epoch.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.timestamp = {}
@@ -698,7 +698,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.timestamp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the session for the symbol.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status = {}
@@ -733,7 +733,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit = {}
@@ -761,7 +761,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe Japan.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.username = {}
@@ -791,7 +791,7 @@ end
 -- Dissect Cboe CxjEquities MulticastDepthOfBook Spin 1.0.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Represents a newly accepted order on the Cboe Japan book. It includes a
 -- day-specific Order Id assigned by Cboe Japan to the order.
 
@@ -858,7 +858,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.add_order_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Flags: Trading status flags.
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags = {}
@@ -906,7 +906,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: Used to indicate the current trading status of a security. A Trading
 -- Status message will be sent whenever trading status changes for a security.
 
@@ -961,7 +961,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: Sent to indicate that all messages for the spin requested have been sent.
 -- A Spin Finished message is only sent if a Spin Request was not rejected.
 
@@ -1004,7 +1004,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_finished_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: Sent in response to a participant's Spin Request message indicating
 -- whether a spin will be sent.
 
@@ -1055,7 +1055,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: Used by a participant's process to request transmission of a spin of the
 -- unit's order book.
 
@@ -1098,7 +1098,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: Sent once per second and indicates through what sequence number a
 -- spin is available.
 
@@ -1141,7 +1141,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_image_available_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Sent by the Spin Server to a participant's process in response to a Login
 -- message. The status field is used to reflect an accepted login or the reason the session was not
 -- accepted. If login fails, the connection will be dropped after the Login Response message is
@@ -1186,7 +1186,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: First message sent to the Spin Server by a participant's process after the
 -- connection to the Spin Server is established. Failure to login before sending any other message
 -- type will result in the connection being dropped by the Spin Server. Identical format to the GRP
@@ -1243,7 +1243,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.payload = {}
@@ -1286,7 +1286,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_header = {}
@@ -1332,7 +1332,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message = {}
@@ -1396,7 +1396,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.heartbeat = {}
@@ -1415,7 +1415,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.messages = {}
@@ -1443,7 +1443,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.messages.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.packet_header = {}
@@ -1497,7 +1497,7 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.packet = {}

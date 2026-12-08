@@ -213,7 +213,7 @@ end
 -- Miax MiaxOptions Mpf Mach 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_miaxoptions_mpf_mach_v1_0.application_protocol = {}
@@ -238,7 +238,7 @@ miax_miaxoptions_mpf_mach_v1_0.application_protocol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: issued by MIAX Futures Exchange during initial setup
 
 miax_miaxoptions_mpf_mach_v1_0.computer_id = {}
@@ -263,7 +263,7 @@ miax_miaxoptions_mpf_mach_v1_0.computer_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_miaxoptions_mpf_mach_v1_0.end_sequence_number = {}
@@ -291,7 +291,7 @@ miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: the highest sequence number that the server currently has for the client
 
 miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number = {}
@@ -319,7 +319,7 @@ miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_miaxoptions_mpf_mach_v1_0.login_status = {}
@@ -372,7 +372,7 @@ miax_miaxoptions_mpf_mach_v1_0.login_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_miaxoptions_mpf_mach_v1_0.logout_reason = {}
@@ -413,7 +413,7 @@ miax_miaxoptions_mpf_mach_v1_0.logout_reason.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_miaxoptions_mpf_mach_v1_0.logout_text = {}
@@ -434,7 +434,7 @@ miax_miaxoptions_mpf_mach_v1_0.logout_text.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Id: Matching Engine that originated the packet
 
 miax_miaxoptions_mpf_mach_v1_0.matching_engine_id = {}
@@ -462,7 +462,7 @@ miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_miaxoptions_mpf_mach_v1_0.message_type = {}
@@ -495,7 +495,7 @@ miax_miaxoptions_mpf_mach_v1_0.message_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Time at which this index value was calculated.
 
 miax_miaxoptions_mpf_mach_v1_0.nanoseconds = {}
@@ -523,7 +523,7 @@ miax_miaxoptions_mpf_mach_v1_0.nanoseconds.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Matching Engines: Count of all Matching Engines for the exchange
 
 miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines = {}
@@ -551,7 +551,7 @@ miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet, including the header and application data
 
 miax_miaxoptions_mpf_mach_v1_0.packet_length = {}
@@ -579,7 +579,7 @@ miax_miaxoptions_mpf_mach_v1_0.packet_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Mach protocol packet type
 
 miax_miaxoptions_mpf_mach_v1_0.packet_type = {}
@@ -614,7 +614,7 @@ miax_miaxoptions_mpf_mach_v1_0.packet_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
 
 miax_miaxoptions_mpf_mach_v1_0.refresh_message_type = {}
@@ -647,7 +647,7 @@ miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number
 
 miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number = {}
@@ -675,7 +675,7 @@ miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
 -- log into the currently active session
 
@@ -704,7 +704,7 @@ miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
 -- message gets sent again.
 
@@ -745,7 +745,7 @@ miax_miaxoptions_mpf_mach_v1_0.seconds.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Original sequence number from the live feed.
 
 miax_miaxoptions_mpf_mach_v1_0.sequence_number = {}
@@ -773,7 +773,7 @@ miax_miaxoptions_mpf_mach_v1_0.sequence_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
 -- channel (matches the MACH UDP Message Type byte; Miax Options uses Ascii message codes)
 
@@ -802,7 +802,7 @@ miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length = {}
@@ -830,7 +830,7 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type = {}
@@ -873,7 +873,7 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: Protocol version
 
 miax_miaxoptions_mpf_mach_v1_0.sesm_version = {}
@@ -898,7 +898,7 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_version.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_miaxoptions_mpf_mach_v1_0.session_number = {}
@@ -926,7 +926,7 @@ miax_miaxoptions_mpf_mach_v1_0.session_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_miaxoptions_mpf_mach_v1_0.start_sequence_number = {}
@@ -954,7 +954,7 @@ miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Index or Settlement Symbol
 
 miax_miaxoptions_mpf_mach_v1_0.symbol = {}
@@ -979,7 +979,7 @@ miax_miaxoptions_mpf_mach_v1_0.symbol.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_miaxoptions_mpf_mach_v1_0.test_text = {}
@@ -1000,7 +1000,7 @@ miax_miaxoptions_mpf_mach_v1_0.test_text.dissect = function(buffer, offset, pack
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: The current trading session ID of the corresponding Matching Engine
 
 miax_miaxoptions_mpf_mach_v1_0.trading_session_id = {}
@@ -1028,7 +1028,7 @@ miax_miaxoptions_mpf_mach_v1_0.trading_session_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
 -- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
 
@@ -1063,7 +1063,7 @@ miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX during initial setup
 
 miax_miaxoptions_mpf_mach_v1_0.username = {}
@@ -1088,7 +1088,7 @@ miax_miaxoptions_mpf_mach_v1_0.username.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: Index or Settlement Value
 
 miax_miaxoptions_mpf_mach_v1_0.value = {}
@@ -1122,7 +1122,7 @@ miax_miaxoptions_mpf_mach_v1_0.value.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 miax_miaxoptions_mpf_mach_v1_0.timestamp = {}
@@ -1177,7 +1177,7 @@ end
 -- Dissect Miax MiaxOptions Mpf Mach 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -1233,7 +1233,7 @@ miax_miaxoptions_mpf_mach_v1_0.test_packet.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -1253,7 +1253,7 @@ miax_miaxoptions_mpf_mach_v1_0.client_heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -1273,7 +1273,7 @@ miax_miaxoptions_mpf_mach_v1_0.server_heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
 -- session is finished
 
@@ -1293,7 +1293,7 @@ miax_miaxoptions_mpf_mach_v1_0.trading_session_update.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -1354,7 +1354,7 @@ miax_miaxoptions_mpf_mach_v1_0.goodbye_packet.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -1415,7 +1415,7 @@ miax_miaxoptions_mpf_mach_v1_0.logout_request.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request a retransmission server to
 -- retransmit a range of packets
 
@@ -1462,7 +1462,7 @@ miax_miaxoptions_mpf_mach_v1_0.retransmission_request.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The SesM server sends a Login response packet in response a Login
 -- request packet from the client
 
@@ -1505,7 +1505,7 @@ miax_miaxoptions_mpf_mach_v1_0.synchronization_complete.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response a Login request packet
 -- from the client
 
@@ -1560,7 +1560,7 @@ miax_miaxoptions_mpf_mach_v1_0.login_response.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -1623,7 +1623,7 @@ miax_miaxoptions_mpf_mach_v1_0.login_request.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Refresh Notification Message: Sent by MIAX Options over the MPF Retransmission Interface
 -- (SesM Unsequenced Data Packet) when the refresh response is complete.
 
@@ -1666,7 +1666,7 @@ miax_miaxoptions_mpf_mach_v1_0.end_of_refresh_notification_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Message: This is the message format that will be used to disseminate current index
 -- value. The index value may be the index cash value or the index settlement value, as identified
 -- by the Index Symbol.
@@ -1718,7 +1718,7 @@ miax_miaxoptions_mpf_mach_v1_0.index_value_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Time Message: This is the message format that will be used to disseminate the “seconds”
 -- part of the timestamp that is applicable to all messages that are sent in the current second.
 
@@ -1768,7 +1768,7 @@ miax_miaxoptions_mpf_mach_v1_0.system_time_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_miaxoptions_mpf_mach_v1_0.data = {}
@@ -1789,7 +1789,7 @@ miax_miaxoptions_mpf_mach_v1_0.data.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_miaxoptions_mpf_mach_v1_0.application_message = {}
@@ -1846,7 +1846,7 @@ miax_miaxoptions_mpf_mach_v1_0.application_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Options over the MPF Retransmission Interface (SesM
 -- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
 -- Request. Note: MIAX Options PDF assigns Response Type "R" (uppercase) to this message, colliding
@@ -1910,7 +1910,7 @@ miax_miaxoptions_mpf_mach_v1_0.refresh_response_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Sent by the firm over the MPF Retransmission Interface (SesM Unsequenced
 -- Data Packet) to request a Last Value Refresh of a particular data set identified by Refresh
 -- Message Type.
@@ -1954,7 +1954,7 @@ miax_miaxoptions_mpf_mach_v1_0.refresh_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_miaxoptions_mpf_mach_v1_0.unsequenced_message = {}
@@ -1976,7 +1976,7 @@ miax_miaxoptions_mpf_mach_v1_0.unsequenced_message.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-lever protocol
 
@@ -2032,7 +2032,7 @@ miax_miaxoptions_mpf_mach_v1_0.unsequenced_data_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
 -- be recoverable by the client in case of a connection loss
 
@@ -2094,7 +2094,7 @@ miax_miaxoptions_mpf_mach_v1_0.sequenced_data_packet.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_miaxoptions_mpf_mach_v1_0.sesm_payload = {}
@@ -2125,7 +2125,7 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_header = {}
@@ -2171,7 +2171,7 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_packet_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_miaxoptions_mpf_mach_v1_0.sesm_tcp_packet = {}
@@ -2252,7 +2252,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: SesM Packet
 
 miax_miaxoptions_mpf_mach_v1_0.tcp_packet = {}
@@ -2306,7 +2306,7 @@ miax_miaxoptions_mpf_mach_v1_0.tcp_packet.dissect = function(buffer, packet, par
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session
 
 miax_miaxoptions_mpf_mach_v1_0.end_of_session = {}
@@ -2325,7 +2325,7 @@ miax_miaxoptions_mpf_mach_v1_0.end_of_session.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach Start of session
 
 miax_miaxoptions_mpf_mach_v1_0.start_of_session = {}
@@ -2344,7 +2344,7 @@ miax_miaxoptions_mpf_mach_v1_0.start_of_session.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet
 
 miax_miaxoptions_mpf_mach_v1_0.heartbeat = {}
@@ -2363,7 +2363,7 @@ miax_miaxoptions_mpf_mach_v1_0.heartbeat.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_miaxoptions_mpf_mach_v1_0.payload = {}
@@ -2386,7 +2386,7 @@ miax_miaxoptions_mpf_mach_v1_0.payload.dissect = function(buffer, offset, packet
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_miaxoptions_mpf_mach_v1_0.mach_packet_header = {}
@@ -2440,7 +2440,7 @@ miax_miaxoptions_mpf_mach_v1_0.mach_packet_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_miaxoptions_mpf_mach_v1_0.mach_message = {}
@@ -2500,7 +2500,7 @@ miax_miaxoptions_mpf_mach_v1_0.mach_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet
 
 miax_miaxoptions_mpf_mach_v1_0.udp_packet = {}

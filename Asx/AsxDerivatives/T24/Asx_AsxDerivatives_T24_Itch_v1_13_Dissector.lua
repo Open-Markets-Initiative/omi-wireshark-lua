@@ -296,7 +296,7 @@ end
 -- Asx AsxDerivatives T24 Itch 1.13 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activated: For single session options only, “Y” indicates strike is active or is activated, “N”
 -- indicates strike is inactive or is deactivated.
 
@@ -330,7 +330,7 @@ asx_asxderivatives_t24_itch_v1_13.activated.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aot Lower Price: Lower range of the AOT.
 
 asx_asxderivatives_t24_itch_v1_13.aot_lower_price = {}
@@ -364,7 +364,7 @@ asx_asxderivatives_t24_itch_v1_13.aot_lower_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aot Price: Anomalous Order Threshold price (AOT).
 
 asx_asxderivatives_t24_itch_v1_13.aot_price = {}
@@ -398,7 +398,7 @@ asx_asxderivatives_t24_itch_v1_13.aot_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aot Upper Price: Upper range of the AOT.
 
 asx_asxderivatives_t24_itch_v1_13.aot_upper_price = {}
@@ -432,7 +432,7 @@ asx_asxderivatives_t24_itch_v1_13.aot_upper_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Price: Best Ask Price.
 
 asx_asxderivatives_t24_itch_v1_13.best_ask_price = {}
@@ -466,7 +466,7 @@ asx_asxderivatives_t24_itch_v1_13.best_ask_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Quantity: Best Ask Volume.
 
 asx_asxderivatives_t24_itch_v1_13.best_ask_quantity = {}
@@ -494,7 +494,7 @@ asx_asxderivatives_t24_itch_v1_13.best_ask_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: Best Bid Price.
 
 asx_asxderivatives_t24_itch_v1_13.best_bid_price = {}
@@ -528,7 +528,7 @@ asx_asxderivatives_t24_itch_v1_13.best_bid_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Quantity: Best Bid Volume.
 
 asx_asxderivatives_t24_itch_v1_13.best_bid_quantity = {}
@@ -556,7 +556,7 @@ asx_asxderivatives_t24_itch_v1_13.best_bid_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer: Buyer Contract Number Field Element Identifier.
 
 asx_asxderivatives_t24_itch_v1_13.buyer = {}
@@ -584,7 +584,7 @@ asx_asxderivatives_t24_itch_v1_13.buyer.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer Order Number: Buyer’s Reference number of order.
 
 asx_asxderivatives_t24_itch_v1_13.buyer_order_number = {}
@@ -612,7 +612,7 @@ asx_asxderivatives_t24_itch_v1_13.buyer_order_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buyer Quantity Remaining: Volume remaining on Order after matching, if 0 order has traded out and
 -- should be deleted.
 
@@ -641,7 +641,7 @@ asx_asxderivatives_t24_itch_v1_13.buyer_quantity_remaining.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Order Number: Buyer’s Reference number of order.
 
 asx_asxderivatives_t24_itch_v1_13.buying_order_number = {}
@@ -669,7 +669,7 @@ asx_asxderivatives_t24_itch_v1_13.buying_order_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Number: Contract Number Field Element Identifier
 
 asx_asxderivatives_t24_itch_v1_13.contract_number = {}
@@ -697,7 +697,7 @@ asx_asxderivatives_t24_itch_v1_13.contract_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Type: Indicates the type of contract.
 
 asx_asxderivatives_t24_itch_v1_13.contract_type = {}
@@ -735,7 +735,7 @@ asx_asxderivatives_t24_itch_v1_13.contract_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: Implied 2 decimal value indicating the coupon rate for bonds, e.g. 1234=12.34%,
 -- Financial Type is “X” only
 
@@ -764,7 +764,7 @@ asx_asxderivatives_t24_itch_v1_13.coupon_rate.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cumulative Volume: Volume traded or cleared for the specified VOI trade date.
 
 asx_asxderivatives_t24_itch_v1_13.cumulative_volume = {}
@@ -792,7 +792,7 @@ asx_asxderivatives_t24_itch_v1_13.cumulative_volume.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency of contract
 
 asx_asxderivatives_t24_itch_v1_13.currency = {}
@@ -817,7 +817,7 @@ asx_asxderivatives_t24_itch_v1_13.currency.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Market Order Number: Custom Market Order Reference number of order.
 
 asx_asxderivatives_t24_itch_v1_13.custom_market_order_number = {}
@@ -845,7 +845,7 @@ asx_asxderivatives_t24_itch_v1_13.custom_market_order_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Market Quantity Remaining: Volume remaining on custom market order after matching. If
 -- zero, custom market order has traded out and should be deleted.
 
@@ -874,7 +874,7 @@ asx_asxderivatives_t24_itch_v1_13.custom_market_quantity_remaining.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price: Price at which matching will occur.
 
 asx_asxderivatives_t24_itch_v1_13.equilibrium_price = {}
@@ -908,7 +908,7 @@ asx_asxderivatives_t24_itch_v1_13.equilibrium_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etr Lower Price: Lower range of the ETR.
 
 asx_asxderivatives_t24_itch_v1_13.etr_lower_price = {}
@@ -942,7 +942,7 @@ asx_asxderivatives_t24_itch_v1_13.etr_lower_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etr Price: Extreme Trade Range price (ETR); if zero, MIR is not enforced.
 
 asx_asxderivatives_t24_itch_v1_13.etr_price = {}
@@ -976,7 +976,7 @@ asx_asxderivatives_t24_itch_v1_13.etr_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etr Upper Price: Upper range of the ETR.
 
 asx_asxderivatives_t24_itch_v1_13.etr_upper_price = {}
@@ -1010,7 +1010,7 @@ asx_asxderivatives_t24_itch_v1_13.etr_upper_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Code Explanation below
 
 asx_asxderivatives_t24_itch_v1_13.event_code = {}
@@ -1046,7 +1046,7 @@ asx_asxderivatives_t24_itch_v1_13.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange: Denotes the exchange identifier of the contract
 
 asx_asxderivatives_t24_itch_v1_13.exchange = {}
@@ -1071,7 +1071,7 @@ asx_asxderivatives_t24_itch_v1_13.exchange.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Volume traded.
 
 asx_asxderivatives_t24_itch_v1_13.executed_quantity = {}
@@ -1099,7 +1099,7 @@ asx_asxderivatives_t24_itch_v1_13.executed_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Month: Month of expiry for Contract Types, zero otherwise
 
 asx_asxderivatives_t24_itch_v1_13.expiry_month = {}
@@ -1127,7 +1127,7 @@ asx_asxderivatives_t24_itch_v1_13.expiry_month.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Year: Year of expiry (YYYY) for Contract Type “F”, zero otherwise
 
 asx_asxderivatives_t24_itch_v1_13.expiry_year = {}
@@ -1155,7 +1155,7 @@ asx_asxderivatives_t24_itch_v1_13.expiry_year.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Type: Indicates the how to valuate a contract.
 
 asx_asxderivatives_t24_itch_v1_13.financial_type = {}
@@ -1191,7 +1191,7 @@ asx_asxderivatives_t24_itch_v1_13.financial_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Leg Contract Number: Underlying Contract Number Field Element Identifier of the first
 -- contract leg.
 
@@ -1220,7 +1220,7 @@ asx_asxderivatives_t24_itch_v1_13.first_leg_contract_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Trade: Highest Traded Price.
 
 asx_asxderivatives_t24_itch_v1_13.highest_trade = {}
@@ -1254,7 +1254,7 @@ asx_asxderivatives_t24_itch_v1_13.highest_trade.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: Denotes the instrument identifier of the contract
 
 asx_asxderivatives_t24_itch_v1_13.instrument = {}
@@ -1279,7 +1279,7 @@ asx_asxderivatives_t24_itch_v1_13.instrument.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade: Last Traded Price.
 
 asx_asxderivatives_t24_itch_v1_13.last_trade = {}
@@ -1313,7 +1313,7 @@ asx_asxderivatives_t24_itch_v1_13.last_trade.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date: Last Trading Date and Time. Applicable to Contract Types “F” only, zero
 -- otherwise. Note where the time is defined, it is local time AEST or ADST depending if the expiry
 -- date is during AEST or ADST.
@@ -1346,7 +1346,7 @@ asx_asxderivatives_t24_itch_v1_13.last_trading_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Volume: Last Traded Volume.
 
 asx_asxderivatives_t24_itch_v1_13.last_volume = {}
@@ -1374,7 +1374,7 @@ asx_asxderivatives_t24_itch_v1_13.last_volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs: Number of legs.
 
 asx_asxderivatives_t24_itch_v1_13.legs = {}
@@ -1402,7 +1402,7 @@ asx_asxderivatives_t24_itch_v1_13.legs.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Or Face Value: Size of each lot or face value of each lot
 
 asx_asxderivatives_t24_itch_v1_13.lot_size_or_face_value = {}
@@ -1430,7 +1430,7 @@ asx_asxderivatives_t24_itch_v1_13.lot_size_or_face_value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lowest Trade: Lowest Traded Price.
 
 asx_asxderivatives_t24_itch_v1_13.lowest_trade = {}
@@ -1464,7 +1464,7 @@ asx_asxderivatives_t24_itch_v1_13.lowest_trade.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Deal Number.
 
 asx_asxderivatives_t24_itch_v1_13.match_number = {}
@@ -1492,7 +1492,7 @@ asx_asxderivatives_t24_itch_v1_13.match_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Value: Number of days or years to maturity for bills or bonds, Financial Type is “X” or
 -- “B”
 
@@ -1521,7 +1521,7 @@ asx_asxderivatives_t24_itch_v1_13.maturity_value.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 asx_asxderivatives_t24_itch_v1_13.message_count = {}
@@ -1549,7 +1549,7 @@ asx_asxderivatives_t24_itch_v1_13.message_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 asx_asxderivatives_t24_itch_v1_13.message_length = {}
@@ -1577,7 +1577,7 @@ asx_asxderivatives_t24_itch_v1_13.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 asx_asxderivatives_t24_itch_v1_13.message_type = {}
@@ -1638,7 +1638,7 @@ asx_asxderivatives_t24_itch_v1_13.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp.
 
 asx_asxderivatives_t24_itch_v1_13.nanoseconds = {}
@@ -1666,7 +1666,7 @@ asx_asxderivatives_t24_itch_v1_13.nanoseconds.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Number of open contracts at end of day for the specified VOI trade date.
 
 asx_asxderivatives_t24_itch_v1_13.open_interest = {}
@@ -1694,7 +1694,7 @@ asx_asxderivatives_t24_itch_v1_13.open_interest.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Trade: Opening Traded Price.
 
 asx_asxderivatives_t24_itch_v1_13.opening_trade = {}
@@ -1728,7 +1728,7 @@ asx_asxderivatives_t24_itch_v1_13.opening_trade.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Indicates the type of option “P” – Put Option or “C” – Call Option.
 
 asx_asxderivatives_t24_itch_v1_13.option_type = {}
@@ -1761,7 +1761,7 @@ asx_asxderivatives_t24_itch_v1_13.option_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Priority: Time priority within the order book.
 
 asx_asxderivatives_t24_itch_v1_13.order_book_priority = {}
@@ -1789,7 +1789,7 @@ asx_asxderivatives_t24_itch_v1_13.order_book_priority.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Order number assigned by Matching Engine.
 
 asx_asxderivatives_t24_itch_v1_13.order_number = {}
@@ -1817,7 +1817,7 @@ asx_asxderivatives_t24_itch_v1_13.order_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payments Per Year: Number payments per year for bonds, Financial Type is “X” only
 
 asx_asxderivatives_t24_itch_v1_13.payments_per_year = {}
@@ -1845,7 +1845,7 @@ asx_asxderivatives_t24_itch_v1_13.payments_per_year.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order.
 
 asx_asxderivatives_t24_itch_v1_13.price = {}
@@ -1879,7 +1879,7 @@ asx_asxderivatives_t24_itch_v1_13.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimal Position: Position of the decimal point in the price
 
 asx_asxderivatives_t24_itch_v1_13.price_decimal_position = {}
@@ -1907,7 +1907,7 @@ asx_asxderivatives_t24_itch_v1_13.price_decimal_position.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Fractional Denominator: Denominator of the fractional part
 
 asx_asxderivatives_t24_itch_v1_13.price_fractional_denominator = {}
@@ -1935,7 +1935,7 @@ asx_asxderivatives_t24_itch_v1_13.price_fractional_denominator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Minimum Tick: Minimum tick size
 
 asx_asxderivatives_t24_itch_v1_13.price_minimum_tick = {}
@@ -1963,7 +1963,7 @@ asx_asxderivatives_t24_itch_v1_13.price_minimum_tick.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Ratio: Ratio of the first contract leg.
 
 asx_asxderivatives_t24_itch_v1_13.primary_ratio = {}
@@ -1991,7 +1991,7 @@ asx_asxderivatives_t24_itch_v1_13.primary_ratio.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected on time and sale displays: “N” =
 -- non-printable or “Y” = printable.
 
@@ -2025,7 +2025,7 @@ asx_asxderivatives_t24_itch_v1_13.printable.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Settlement: Prior Day Settlement price
 
 asx_asxderivatives_t24_itch_v1_13.prior_day_settlement = {}
@@ -2059,7 +2059,7 @@ asx_asxderivatives_t24_itch_v1_13.prior_day_settlement.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: T24 identifies the ASX Trade24 Trading System
 
 asx_asxderivatives_t24_itch_v1_13.protocol_version = {}
@@ -2087,7 +2087,7 @@ asx_asxderivatives_t24_itch_v1_13.protocol_version.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of lots added to the book (all volume is visible).
 
 asx_asxderivatives_t24_itch_v1_13.quantity = {}
@@ -2115,7 +2115,7 @@ asx_asxderivatives_t24_itch_v1_13.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Remaining: Volume remaining on Order after matching, if 0, order has traded out and
 -- should be deleted.
 
@@ -2144,7 +2144,7 @@ asx_asxderivatives_t24_itch_v1_13.quantity_remaining.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ratio: Volume Ratio of this leg.
 
 asx_asxderivatives_t24_itch_v1_13.ratio = {}
@@ -2172,7 +2172,7 @@ asx_asxderivatives_t24_itch_v1_13.ratio.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Second message will be disseminated for every second change where there is at least one
 -- payload message
 
@@ -2213,7 +2213,7 @@ asx_asxderivatives_t24_itch_v1_13.second.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Leg Contract Number: Underlying Contract Number Field Element Identifier of the second
 -- contract leg.
 
@@ -2242,7 +2242,7 @@ asx_asxderivatives_t24_itch_v1_13.second_leg_contract_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Ratio: Ratio of the second contract leg.
 
 asx_asxderivatives_t24_itch_v1_13.secondary_ratio = {}
@@ -2270,7 +2270,7 @@ asx_asxderivatives_t24_itch_v1_13.secondary_ratio.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seller Contract Number: Seller’s Contract Number Field Element Identifier.
 
 asx_asxderivatives_t24_itch_v1_13.seller_contract_number = {}
@@ -2298,7 +2298,7 @@ asx_asxderivatives_t24_itch_v1_13.seller_contract_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seller Quantity Remaining: Volume remaining on Order after matching, if 0 order has traded out
 -- and should be deleted.
 
@@ -2327,7 +2327,7 @@ asx_asxderivatives_t24_itch_v1_13.seller_quantity_remaining.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Selling Order Number: Seller's Reference number of order.
 
 asx_asxderivatives_t24_itch_v1_13.selling_order_number = {}
@@ -2355,7 +2355,7 @@ asx_asxderivatives_t24_itch_v1_13.selling_order_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 asx_asxderivatives_t24_itch_v1_13.sequence_number = {}
@@ -2383,7 +2383,7 @@ asx_asxderivatives_t24_itch_v1_13.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Week: WW is the week of the year (week of 1st of January is week 1)
 
 asx_asxderivatives_t24_itch_v1_13.session_week = {}
@@ -2411,7 +2411,7 @@ asx_asxderivatives_t24_itch_v1_13.session_week.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Year: Year in format YY
 
 asx_asxderivatives_t24_itch_v1_13.session_year = {}
@@ -2439,7 +2439,7 @@ asx_asxderivatives_t24_itch_v1_13.session_year.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price: Settlement Price as indicated by Settlement Type.
 
 asx_asxderivatives_t24_itch_v1_13.settlement_price = {}
@@ -2473,7 +2473,7 @@ asx_asxderivatives_t24_itch_v1_13.settlement_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement Type.
 
 asx_asxderivatives_t24_itch_v1_13.settlement_type = {}
@@ -2501,7 +2501,7 @@ asx_asxderivatives_t24_itch_v1_13.settlement_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Type of order: “B” – Buy Order, “S” – Sell Order.
 
 asx_asxderivatives_t24_itch_v1_13.side = {}
@@ -2544,7 +2544,7 @@ asx_asxderivatives_t24_itch_v1_13.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Of Buyer: Side of order: “B” – Buy Order, “S” – Sell Order.
 
 asx_asxderivatives_t24_itch_v1_13.side_of_buyer = {}
@@ -2572,7 +2572,7 @@ asx_asxderivatives_t24_itch_v1_13.side_of_buyer.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Of Seller: Side of order: “B” – Buy Order, “S” – Sell Order.
 
 asx_asxderivatives_t24_itch_v1_13.side_of_seller = {}
@@ -2600,7 +2600,7 @@ asx_asxderivatives_t24_itch_v1_13.side_of_seller.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: Indicates source of message.
 
 asx_asxderivatives_t24_itch_v1_13.source_id = {}
@@ -2625,7 +2625,7 @@ asx_asxderivatives_t24_itch_v1_13.source_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Trade Price: If a spread-to-spread trade, this will be set to the spread price.
 
 asx_asxderivatives_t24_itch_v1_13.spread_trade_price = {}
@@ -2659,7 +2659,7 @@ asx_asxderivatives_t24_itch_v1_13.spread_trade_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike: Strike price of contract.
 
 asx_asxderivatives_t24_itch_v1_13.strike = {}
@@ -2687,7 +2687,7 @@ asx_asxderivatives_t24_itch_v1_13.strike.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Decimal Position: Position of the decimal point in the price.
 
 asx_asxderivatives_t24_itch_v1_13.strike_price_decimal_position = {}
@@ -2715,7 +2715,7 @@ asx_asxderivatives_t24_itch_v1_13.strike_price_decimal_position.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Fractional Denominator: Denominator of the fractional part.
 
 asx_asxderivatives_t24_itch_v1_13.strike_price_fractional_denominator = {}
@@ -2743,7 +2743,7 @@ asx_asxderivatives_t24_itch_v1_13.strike_price_fractional_denominator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Minimum Tick: Minimum tick size for the Strike Price.
 
 asx_asxderivatives_t24_itch_v1_13.strike_price_minimum_tick = {}
@@ -2771,7 +2771,7 @@ asx_asxderivatives_t24_itch_v1_13.strike_price_minimum_tick.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Message: Text message.
 
 asx_asxderivatives_t24_itch_v1_13.text_message = {}
@@ -2796,7 +2796,7 @@ asx_asxderivatives_t24_itch_v1_13.text_message.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Traded Volume: Total Traded Volume.
 
 asx_asxderivatives_t24_itch_v1_13.total_traded_volume = {}
@@ -2824,7 +2824,7 @@ asx_asxderivatives_t24_itch_v1_13.total_traded_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Trades: Total Number of Trades.
 
 asx_asxderivatives_t24_itch_v1_13.total_trades = {}
@@ -2852,7 +2852,7 @@ asx_asxderivatives_t24_itch_v1_13.total_trades.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Trade Date of event as applicable, if Event Code is “P” or “R”, applies to all active
 -- trade dates.
 
@@ -2881,7 +2881,7 @@ asx_asxderivatives_t24_itch_v1_13.trade_date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price of Trade.
 
 asx_asxderivatives_t24_itch_v1_13.trade_price = {}
@@ -2915,7 +2915,7 @@ asx_asxderivatives_t24_itch_v1_13.trade_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Side Of Leg: ‘B’ – Order Leg is Buyer, ‘S’ – Order Leg is Seller.
 
 asx_asxderivatives_t24_itch_v1_13.trade_side_of_leg = {}
@@ -2943,7 +2943,7 @@ asx_asxderivatives_t24_itch_v1_13.trade_side_of_leg.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Side Of Non Custom Order: Side of non-custom order: “B” – is the Buyer, “S” – is the
 -- Seller.
 
@@ -2972,7 +2972,7 @@ asx_asxderivatives_t24_itch_v1_13.trade_side_of_non_custom_order.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Trade Type Explanation.
 
 asx_asxderivatives_t24_itch_v1_13.trade_type = {}
@@ -3017,7 +3017,7 @@ asx_asxderivatives_t24_itch_v1_13.trade_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Contract Number: Contract Number Field Element Identifier of the underlying Order Book
 -- Traded.
 
@@ -3046,7 +3046,7 @@ asx_asxderivatives_t24_itch_v1_13.traded_contract_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Service: A Trading Service session number from 001-999
 
 asx_asxderivatives_t24_itch_v1_13.trading_service = {}
@@ -3074,7 +3074,7 @@ asx_asxderivatives_t24_itch_v1_13.trading_service.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Indicates the current session state for the contract.
 
 asx_asxderivatives_t24_itch_v1_13.trading_status = {}
@@ -3118,7 +3118,7 @@ asx_asxderivatives_t24_itch_v1_13.trading_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Contract Number: Underlying Future Contract Number (zero if Contract Type “E”).
 
 asx_asxderivatives_t24_itch_v1_13.underlying_contract_number = {}
@@ -3146,7 +3146,7 @@ asx_asxderivatives_t24_itch_v1_13.underlying_contract_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Voi Trade Date: Trade date to which the VOI information applies.
 
 asx_asxderivatives_t24_itch_v1_13.voi_trade_date = {}
@@ -3174,7 +3174,7 @@ asx_asxderivatives_t24_itch_v1_13.voi_trade_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Implied 3 decimal volatility for an option, i.e. 12345 is 12.345%.
 
 asx_asxderivatives_t24_itch_v1_13.volatility = {}
@@ -3202,7 +3202,7 @@ asx_asxderivatives_t24_itch_v1_13.volatility.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 asx_asxderivatives_t24_itch_v1_13.timestamp = {}
@@ -3257,7 +3257,7 @@ end
 -- Dissect Asx AsxDerivatives T24 Itch 1.13
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume And Open Interest Message: ASX Trade24 disseminates volume and open interest information
 -- for each trade date. The VOI Trade Date indicates the trade date to which the information
 -- applies.
@@ -3321,7 +3321,7 @@ asx_asxderivatives_t24_itch_v1_13.volume_and_open_interest_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anomalous Order Threshold Publish Message: ASX Trade24 reports this message to inform the market
 -- of setting, zeroing or adjusting the Extreme Trade Range price (ETR), the Anomalous Order
 -- Threshold price (AOT) and the associated ranges for a contract that requires Market Integrity
@@ -3398,7 +3398,7 @@ asx_asxderivatives_t24_itch_v1_13.anomalous_order_threshold_publish_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Quote Message: ASX Trade24 disseminates anonymous non-custom RFQs from the market.
 
 asx_asxderivatives_t24_itch_v1_13.request_for_quote_message = {}
@@ -3456,7 +3456,7 @@ asx_asxderivatives_t24_itch_v1_13.request_for_quote_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ad Hoc Text Message: ASX Trade24 disseminates text messages to inform the market of ad hoc
 -- events.
 
@@ -3511,7 +3511,7 @@ asx_asxderivatives_t24_itch_v1_13.ad_hoc_text_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Settlement Message: ASX Trade24 disseminates settlement prices for all future and option
 -- contracts in two instalments, an interim and then a final. When the contract moves to the next
 -- trade date, the Future Symbol Directory or Option Symbol Directory message will reflect the final
@@ -3576,7 +3576,7 @@ asx_asxderivatives_t24_itch_v1_13.market_settlement_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Updates: Bitwise flags indicating which fields have been adjusted
 
 asx_asxderivatives_t24_itch_v1_13.market_updates = {}
@@ -3659,7 +3659,7 @@ asx_asxderivatives_t24_itch_v1_13.market_updates.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open High Low Last Trade Adjustment Message: ASX Trade24 disseminates market trade price
 -- adjustments where the exchange operator modifies the open, high, low, last, last volume, total
 -- traded volume or total number of trades (usually due to a trade cancellation) or the product
@@ -3748,7 +3748,7 @@ asx_asxderivatives_t24_itch_v1_13.open_high_low_last_trade_adjustment_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price Auction Info Message: ASX Trade24 disseminates equilibrium prices during a
 -- price discovery period. As orders are added, modified, cancelled or deleted a message will be
 -- reported informing the market the potential opening price.
@@ -3820,7 +3820,7 @@ asx_asxderivatives_t24_itch_v1_13.equilibrium_price_auction_info_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancellation Message: This message is sent whenever a trade is cancelled by exchange
 -- operations. This message does not affect any resting orders and is more for Information purposes.
 -- Adjustments to the Open, High, Low, Last will be performed as separate action using the Open,
@@ -3873,7 +3873,7 @@ asx_asxderivatives_t24_itch_v1_13.trade_cancellation_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Market Trade Message: This message is sent whenever a resting custom market order is
 -- matched with a resting non-custom market order executed in whole or in part at a price that could
 -- be different from the initial display price(s) such as spreading orders. Since the execution
@@ -3975,7 +3975,7 @@ asx_asxderivatives_t24_itch_v1_13.custom_market_trade_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Market Executed Message: This message is sent whenever the open leg of a resting custom
 -- market order is traded in whole or in part.
 
@@ -4058,7 +4058,7 @@ asx_asxderivatives_t24_itch_v1_13.custom_market_executed_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Spread Execution Chain Message: This message is sent whenever two resting orders of
 -- different contracts are executed in whole or in part at a price different from the initial
 -- display price(s) such as sweeping or spreading orders. Since the execution price is different
@@ -4168,7 +4168,7 @@ asx_asxderivatives_t24_itch_v1_13.trade_spread_execution_chain_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Executed Message: This message is sent whenever the open leg of a resting spread order is
 -- traded in whole or in part where the price and the contract number will be different than the
 -- traded contract number. It is possible to receive several Spread Executed messages for the same
@@ -4265,7 +4265,7 @@ asx_asxderivatives_t24_itch_v1_13.spread_executed_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: This message is sent whenever two resting orders of the same
 -- contract are executed. This can occur in two circumstances: During levelling in whole or in part
 -- at a price that could be different from one or both resting order prices.
@@ -4349,7 +4349,7 @@ asx_asxderivatives_t24_itch_v1_13.order_executed_with_price_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever a resting order of the book is executed in
 -- whole or in part where the price and contract number of the order and trade are the same. It is
 -- possible to receive several Order Executed messages for the same order reference number if that
@@ -4430,7 +4430,7 @@ asx_asxderivatives_t24_itch_v1_13.order_executed_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Market Order Deleted Message: This message is sent whenever an order in the custom market
 -- book is cancelled by the owner, expired, cancelled by the exchange or purged. All remaining
 -- volume is no longer accessible so the order must be removed from the book. A Custom Market Order
@@ -4483,7 +4483,7 @@ asx_asxderivatives_t24_itch_v1_13.custom_market_order_deleted_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Market Order Replaced Message: This message is sent whenever an order in the custom market
 -- book has been modified for volume. Custom market order modification messages always include the
 -- Order Number of the Custom Market Order Added to which the update applies. To determine the
@@ -4546,7 +4546,7 @@ asx_asxderivatives_t24_itch_v1_13.custom_market_order_replaced_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Legs
 
 asx_asxderivatives_t24_itch_v1_13.contract_legs = {}
@@ -4606,7 +4606,7 @@ asx_asxderivatives_t24_itch_v1_13.contract_legs.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Custom Market Order Added Message: Any resting Custom Market Order that trades will be reported
 -- using the Custom Market Executed or Custom Market Trade message.
 
@@ -4675,7 +4675,7 @@ asx_asxderivatives_t24_itch_v1_13.custom_market_order_added_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Order Deleted Message: This message is the same format as the Order Deleted message,
 -- except this deletion refers to an implied order. When received, any implied volume is no longer
 -- accessible so the “implied” order of the indicated side must be removed from the book.
@@ -4735,7 +4735,7 @@ asx_asxderivatives_t24_itch_v1_13.implied_order_deleted_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Order Replaced Message: This message is the same format as the Order Replaced message,
 -- except this replacement refers to an implied order and is sent whenever the implied pricing or
 -- volume has changed due to a price or volume movement of “real” orders for a side of a single
@@ -4808,7 +4808,7 @@ asx_asxderivatives_t24_itch_v1_13.implied_order_replaced_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Order Added Message: This message is the same format as the Order Added message, except
 -- the nature of this order is it has an implied price, implied volume and a priority that is
 -- derived from two or more spreadable “real” orders.
@@ -4880,7 +4880,7 @@ asx_asxderivatives_t24_itch_v1_13.implied_order_added_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message: This message is sent whenever an order in the book is cancelled by the
 -- owner, expired, cancelled by the exchange, purged or volume cancelled. All remaining volume is no
 -- longer accessible so the order must be removed from the book.
@@ -4940,7 +4940,7 @@ asx_asxderivatives_t24_itch_v1_13.order_deleted_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Volume Cancelled Message: This message is sent whenever an order in the book is modified as
 -- a result of a partial cancellation of volume. The difference between this message and the Order
 -- Replaced is an Order Replaced will always show a change of order book priority in regards to the
@@ -5006,7 +5006,7 @@ asx_asxderivatives_t24_itch_v1_13.order_volume_cancelled_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: This message is sent whenever an order in the book has been modified for
 -- price or volume where the priority changes. Even though the side and contract number cannot be
 -- changed, these fields are included in the message to provide fast look-up.
@@ -5078,7 +5078,7 @@ asx_asxderivatives_t24_itch_v1_13.order_replaced_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added Message: An Order Added message indicates a new order has been accepted by the ASX
 -- Trade24 system and was added to the order book. All orders in ASX Trade24 are anonymous and one
 -- “Add” type is supported for “real” orders that are not custom market orders. The message is
@@ -5151,7 +5151,7 @@ asx_asxderivatives_t24_itch_v1_13.order_added_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: ASX Trade24 uses this message to indicate the current session state of
 -- a contract to the market.
 
@@ -5206,7 +5206,7 @@ asx_asxderivatives_t24_itch_v1_13.order_book_state_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Symbol Directory Message: As each product moves to the new Trade Date, ASX Trade24 will
 -- disseminate the option symbol messages defining all the available options contracts. For Single
 -- Session Options only, the exchange can activate or de-activate option symbols during the course
@@ -5359,7 +5359,7 @@ asx_asxderivatives_t24_itch_v1_13.option_symbol_directory_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Symbol Directory Message: As each product moves to the new Trade Date, ASX Trade24 will
 -- disseminate the spread symbol messages defining the available calendar spread and inter-spread
 -- contracts. For contracts that are inter-spreads, the underlying legs are in the same Trade Date.
@@ -5447,7 +5447,7 @@ asx_asxderivatives_t24_itch_v1_13.spread_symbol_directory_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Symbol Directory Message: As each product moves to the new Trade Date, ASX Trade24 will
 -- disseminate the future symbol messages defining the available futures, CFDs and Share Future
 -- contracts for each instrument. The action of disseminating this message will automatically imply
@@ -5564,7 +5564,7 @@ asx_asxderivatives_t24_itch_v1_13.future_symbol_directory_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message is used to signal a market or trading period
 -- event.
 
@@ -5615,7 +5615,7 @@ asx_asxderivatives_t24_itch_v1_13.system_event_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: The server will, on each packet multicast, transmit this message for every second
 -- for which at least one application message is generated
 
@@ -5665,7 +5665,7 @@ asx_asxderivatives_t24_itch_v1_13.time_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 asx_asxderivatives_t24_itch_v1_13.payload = {}
@@ -5714,7 +5714,7 @@ asx_asxderivatives_t24_itch_v1_13.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 asx_asxderivatives_t24_itch_v1_13.message_header = {}
@@ -5760,7 +5760,7 @@ asx_asxderivatives_t24_itch_v1_13.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 asx_asxderivatives_t24_itch_v1_13.message = {}
@@ -5830,7 +5830,7 @@ asx_asxderivatives_t24_itch_v1_13.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 asx_asxderivatives_t24_itch_v1_13.end_of_session = {}
@@ -5849,7 +5849,7 @@ asx_asxderivatives_t24_itch_v1_13.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 asx_asxderivatives_t24_itch_v1_13.heartbeat = {}
@@ -5868,7 +5868,7 @@ asx_asxderivatives_t24_itch_v1_13.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 asx_asxderivatives_t24_itch_v1_13.messages = {}
@@ -5900,7 +5900,7 @@ asx_asxderivatives_t24_itch_v1_13.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session
 
 asx_asxderivatives_t24_itch_v1_13.session = {}
@@ -5971,7 +5971,7 @@ asx_asxderivatives_t24_itch_v1_13.session.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 asx_asxderivatives_t24_itch_v1_13.packet_header = {}
@@ -6024,7 +6024,7 @@ asx_asxderivatives_t24_itch_v1_13.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 asx_asxderivatives_t24_itch_v1_13.packet = {}

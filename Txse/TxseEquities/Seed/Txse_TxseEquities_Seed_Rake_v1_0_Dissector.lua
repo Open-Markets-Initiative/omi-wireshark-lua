@@ -495,7 +495,7 @@ end
 -- Txse TxseEquities Seed Rake 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Enum CancelReason.
 
 txse_txseequities_seed_rake_v1_0.cancel_reason = {}
@@ -544,7 +544,7 @@ txse_txseequities_seed_rake_v1_0.cancel_reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Reason: Enum CancelRejectedReason.
 
 txse_txseequities_seed_rake_v1_0.cancel_rejected_reason = {}
@@ -614,7 +614,7 @@ txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Count: The number of orders canceled from the request.
 
 txse_txseequities_seed_rake_v1_0.canceled_count = {}
@@ -642,7 +642,7 @@ txse_txseequities_seed_rake_v1_0.canceled_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Qty: The quantity that was decremented or canceled from this order as a result of the
 -- self-match prevention instruction.
 
@@ -671,7 +671,7 @@ txse_txseequities_seed_rake_v1_0.canceled_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: Client-specified order identifier that must increase with each new order.
 
 txse_txseequities_seed_rake_v1_0.cl_ord_id = {}
@@ -699,7 +699,7 @@ txse_txseequities_seed_rake_v1_0.cl_ord_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: The quantity of the displayed replenished reserve order. Only present on reserve
 -- orders.
 
@@ -728,7 +728,7 @@ txse_txseequities_seed_rake_v1_0.display_qty.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Execution identifier.
 
 txse_txseequities_seed_rake_v1_0.exec_id = {}
@@ -756,7 +756,7 @@ txse_txseequities_seed_rake_v1_0.exec_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Price: The price at which these shares were executed.
 
 txse_txseequities_seed_rake_v1_0.exec_price = {}
@@ -790,7 +790,7 @@ txse_txseequities_seed_rake_v1_0.exec_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Qty: Number of shares that were executed.
 
 txse_txseequities_seed_rake_v1_0.exec_qty = {}
@@ -818,7 +818,7 @@ txse_txseequities_seed_rake_v1_0.exec_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Known Sequence Number: The highest sequence number the server knows at the time of logon
 
 txse_txseequities_seed_rake_v1_0.highest_known_sequence_number = {}
@@ -846,7 +846,7 @@ txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instance: Informational only. A unique ID for this RAKE server instance. Differs between primary
 -- and backup; a change on successive intra-day connections indicates the server has been restarted.
 
@@ -875,7 +875,7 @@ txse_txseequities_seed_rake_v1_0.instance.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Number of shares that were still available to execute after the modify.
 
 txse_txseequities_seed_rake_v1_0.leaves_qty = {}
@@ -903,7 +903,7 @@ txse_txseequities_seed_rake_v1_0.leaves_qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Display Price: Optional display price, when different from limit price.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price = {}
@@ -937,7 +937,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Expire Time: Timestamp at which the order's open quantity will be canceled,
 -- valid only with GTT time in force.
 
@@ -966,7 +966,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_expire_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Locate Broker: Identifies the broker that has loaned the stock to settle the
 -- short sale.
 
@@ -992,7 +992,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_locate_broker.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Max Floor Qty: Quantity to be displayed at one time with remaining quantity
 -- not displayed on the book.
 
@@ -1021,7 +1021,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Max Replenish Qty Range: Defines the maximum range to be used when
 -- calculating a random refresh quantity.
 
@@ -1050,7 +1050,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Max Replenish Time Range: Defines the maximum range to be used when
 -- calculating a random refresh time, in nanoseconds.
 
@@ -1079,7 +1079,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Member Group: Member supplied grouping.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_member_group = {}
@@ -1104,7 +1104,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_member_group.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Min Qty: Number of shares that must be executed to execute any shares.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty = {}
@@ -1132,7 +1132,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Mpid: Market Participant Identifier.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_mpid = {}
@@ -1157,7 +1157,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_mpid.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Price Slide Instruction: Enum LimitOrderAcceptedPriceSlideInstruction.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction = {}
@@ -1192,7 +1192,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Rank Price: Optional rank price, when different from limit price.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price = {}
@@ -1226,7 +1226,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Reference Price Target: The target relative to the reference base price in
 -- basis points of the NBBO spread.
 
@@ -1255,7 +1255,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Self Match Instruction: Enum LimitOrderAcceptedSelfMatchInstruction.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction = {}
@@ -1292,7 +1292,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Self Match Scope: Enum SelfMatchScope.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope = {}
@@ -1320,7 +1320,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted User Data: Pass-through field for use by clients, not used by the Exchange.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data = {}
@@ -1348,7 +1348,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Expire Time: Timestamp at which the order's open quantity will be canceled, valid
 -- only with GTT time in force.
 
@@ -1377,7 +1377,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_expire_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Locate Broker: Identifies the broker that has loaned the stock to settle the short
 -- sale.
 
@@ -1403,7 +1403,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_locate_broker.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Max Floor Qty: Quantity to be displayed at one time with remaining quantity not
 -- displayed on the book.
 
@@ -1432,7 +1432,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Max Replenish Qty Range: Defines the maximum range to be used when calculating a
 -- random refresh quantity.
 
@@ -1461,7 +1461,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Max Replenish Time Range: Defines the maximum range to be used when calculating a
 -- random refresh time, in nanoseconds.
 
@@ -1490,7 +1490,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Member Group: Member supplied grouping.
 
 txse_txseequities_seed_rake_v1_0.limit_order_member_group = {}
@@ -1515,7 +1515,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_member_group.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Min Qty: Number of shares that must be executed to execute any shares.
 
 txse_txseequities_seed_rake_v1_0.limit_order_min_qty = {}
@@ -1543,7 +1543,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_min_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Mpid: Market Participant Identifier. Upper-case alpha only.
 
 txse_txseequities_seed_rake_v1_0.limit_order_mpid = {}
@@ -1568,7 +1568,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_mpid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Price Slide Instruction: Enum LimitOrderPriceSlideInstruction.
 
 txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction = {}
@@ -1603,7 +1603,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Reference Price Target: The target relative to the reference base price in basis
 -- points of the NBBO spread.
 
@@ -1632,7 +1632,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Expire Time: Timestamp at which the order will be canceled.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time = {}
@@ -1660,7 +1660,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Locate Broker: Locate broker.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_locate_broker = {}
@@ -1685,7 +1685,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_locate_broker.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Max Floor Qty: Quantity to be displayed at one time.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty = {}
@@ -1713,7 +1713,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Max Replenish Qty Range: Maximum range for random refresh quantity.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range = {}
@@ -1741,7 +1741,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Max Replenish Time Range: Maximum range for random refresh time.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range = {}
@@ -1769,7 +1769,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Member Group: Member supplied grouping.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_member_group = {}
@@ -1794,7 +1794,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_member_group.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Min Qty: Minimum quantity to execute.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty = {}
@@ -1822,7 +1822,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Mpid: Market Participant Identifier.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_mpid = {}
@@ -1847,7 +1847,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_mpid.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Price Slide Instruction: Enum LimitOrderRejectedPriceSlideInstruction.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction = {}
@@ -1882,7 +1882,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Reason: Enum LimitOrderRejectedReason.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason = {}
@@ -1952,7 +1952,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Reference Price Target: Basis points relative to the NBBO spread.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target = {}
@@ -1980,7 +1980,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Self Match Instruction: Enum LimitOrderRejectedSelfMatchInstruction.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction = {}
@@ -2017,7 +2017,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Self Match Scope: Enum SelfMatchScope.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope = {}
@@ -2045,7 +2045,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected User Data: Pass-through field.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data = {}
@@ -2073,7 +2073,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Self Match Instruction: Enum LimitOrderSelfMatchInstruction. Determines the behavior
 -- when orders from the same entity would match.
 
@@ -2111,7 +2111,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Self Match Scope: Enum SelfMatchScope. Determines the scope for self-match
 -- prevention.
 
@@ -2140,7 +2140,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order User Data: Pass-through field for use by clients, not used by the Exchange.
 
 txse_txseequities_seed_rake_v1_0.limit_order_user_data = {}
@@ -2168,7 +2168,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_user_data.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Enum LiquidityIndicator. Added in 0.14.draft; absent in pre-0.14 senders, so
 -- it is a length-tolerant trailing field - present only when the frame extends past the preceding
 -- fields.
@@ -2206,7 +2206,7 @@ txse_txseequities_seed_rake_v1_0.liquidity_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: Enum ListingMarket. Added in 0.20.draft; absent in pre-0.20 senders, so it is a
 -- length-tolerant trailing field - present only when the frame extends past lotSize.
 
@@ -2240,7 +2240,7 @@ txse_txseequities_seed_rake_v1_0.listing_market.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response Code: Success or failure code from a Logon Request
 
 txse_txseequities_seed_rake_v1_0.logon_response_code = {}
@@ -2277,7 +2277,7 @@ txse_txseequities_seed_rake_v1_0.logon_response_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: The number of shares constituting one round lot.
 
 txse_txseequities_seed_rake_v1_0.lot_size = {}
@@ -2305,7 +2305,7 @@ txse_txseequities_seed_rake_v1_0.lot_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Hours State: Enum MarketHoursState.
 
 txse_txseequities_seed_rake_v1_0.market_hours_state = {}
@@ -2341,7 +2341,7 @@ txse_txseequities_seed_rake_v1_0.market_hours_state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Accepted Locate Broker: Locate broker.
 
 txse_txseequities_seed_rake_v1_0.market_order_accepted_locate_broker = {}
@@ -2366,7 +2366,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_locate_broker.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Accepted Member Group: Member supplied grouping.
 
 txse_txseequities_seed_rake_v1_0.market_order_accepted_member_group = {}
@@ -2391,7 +2391,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_member_group.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Accepted Mpid: Market Participant Identifier.
 
 txse_txseequities_seed_rake_v1_0.market_order_accepted_mpid = {}
@@ -2416,7 +2416,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_mpid.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Accepted Self Match Instruction: Enum MarketOrderAcceptedSelfMatchInstruction.
 
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction = {}
@@ -2453,7 +2453,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Accepted Self Match Scope: Enum SelfMatchScope.
 
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope = {}
@@ -2481,7 +2481,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Accepted User Data: Pass-through field.
 
 txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data = {}
@@ -2509,7 +2509,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Locate Broker: Identifies the broker that has loaned the stock to settle the short
 -- sale.
 
@@ -2535,7 +2535,7 @@ txse_txseequities_seed_rake_v1_0.market_order_locate_broker.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Member Group: Member supplied grouping.
 
 txse_txseequities_seed_rake_v1_0.market_order_member_group = {}
@@ -2560,7 +2560,7 @@ txse_txseequities_seed_rake_v1_0.market_order_member_group.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Mpid: Market Participant Identifier.
 
 txse_txseequities_seed_rake_v1_0.market_order_mpid = {}
@@ -2585,7 +2585,7 @@ txse_txseequities_seed_rake_v1_0.market_order_mpid.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected Locate Broker: Locate broker.
 
 txse_txseequities_seed_rake_v1_0.market_order_rejected_locate_broker = {}
@@ -2610,7 +2610,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_locate_broker.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected Member Group: Member supplied grouping.
 
 txse_txseequities_seed_rake_v1_0.market_order_rejected_member_group = {}
@@ -2635,7 +2635,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_member_group.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected Mpid: Market Participant Identifier.
 
 txse_txseequities_seed_rake_v1_0.market_order_rejected_mpid = {}
@@ -2660,7 +2660,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_mpid.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected Reason: Enum MarketOrderRejectedReason.
 
 txse_txseequities_seed_rake_v1_0.market_order_rejected_reason = {}
@@ -2730,7 +2730,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected Self Match Instruction: Enum MarketOrderRejectedSelfMatchInstruction.
 
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction = {}
@@ -2767,7 +2767,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected Self Match Scope: Enum SelfMatchScope.
 
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope = {}
@@ -2795,7 +2795,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected User Data: Pass-through field.
 
 txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data = {}
@@ -2823,7 +2823,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Self Match Instruction: Enum MarketOrderSelfMatchInstruction.
 
 txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction = {}
@@ -2860,7 +2860,7 @@ txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Self Match Scope: Enum SelfMatchScope.
 
 txse_txseequities_seed_rake_v1_0.market_order_self_match_scope = {}
@@ -2888,7 +2888,7 @@ txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order User Data: Pass-through field for use by clients, not used by the Exchange.
 
 txse_txseequities_seed_rake_v1_0.market_order_user_data = {}
@@ -2916,7 +2916,7 @@ txse_txseequities_seed_rake_v1_0.market_order_user_data.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Accepted Cl Ord Id: Scopes the mass cancel to this specific order.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id = {}
@@ -2944,7 +2944,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Accepted Member Group: Member supplied grouping.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_member_group = {}
@@ -2969,7 +2969,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_member_group.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Accepted Mpid: Market Participant Identifier.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_mpid = {}
@@ -2994,7 +2994,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_mpid.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Accepted Scope: Enum MassCancelAcceptedScope.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope = {}
@@ -3027,7 +3027,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Accepted Sender Comp: Narrows the cancel to orders entered on the specified order
 -- entry port.
 
@@ -3053,7 +3053,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_sender_comp.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Cl Ord Id: Scopes the mass cancel to this specific order. SenderComp is required when
 -- ClOrdId is supplied.
 
@@ -3082,7 +3082,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Id: An identifier assigned by the Exchange for this Mass Cancel request.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_id = {}
@@ -3110,7 +3110,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Member Group: Member supplied grouping.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_member_group = {}
@@ -3135,7 +3135,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_member_group.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Mpid: Market Participant Identifier.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_mpid = {}
@@ -3160,7 +3160,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_mpid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Cl Ord Id: Scopes the mass cancel to this specific order.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id = {}
@@ -3188,7 +3188,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Member Group: Member supplied grouping.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_member_group = {}
@@ -3213,7 +3213,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_member_group.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Mpid: Market Participant Identifier.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_mpid = {}
@@ -3238,7 +3238,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_mpid.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Reason: Enum MassCancelRejectedReason.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason = {}
@@ -3308,7 +3308,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Scope: Enum MassCancelRejectedScope.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope = {}
@@ -3341,7 +3341,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Sender Comp: Narrows the cancel to orders entered on the specified order
 -- entry port.
 
@@ -3367,7 +3367,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_sender_comp.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Id: Unique identifier assigned by the Member for this mass cancel request.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_request_id = {}
@@ -3395,7 +3395,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Scope: Enum MassCancelScope.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_scope = {}
@@ -3428,7 +3428,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_scope.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Sender Comp: Narrows the cancel to orders entered on the specified order entry port
 -- (SenderComp).
 
@@ -3454,7 +3454,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_sender_comp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Id: The matching engine to which this symbol is assigned for the trading session.
 
 txse_txseequities_seed_rake_v1_0.matching_engine_id = {}
@@ -3482,7 +3482,7 @@ txse_txseequities_seed_rake_v1_0.matching_engine_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of rake message not including this field
 
 txse_txseequities_seed_rake_v1_0.message_length = {}
@@ -3510,7 +3510,7 @@ txse_txseequities_seed_rake_v1_0.message_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Higher-level protocol message type code identifying the payload that follows.
 -- Interpretation is protocol-specific.
 
@@ -3567,7 +3567,7 @@ txse_txseequities_seed_rake_v1_0.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Locate Broker: Identifies the broker that has loaned the stock to settle the short
 -- sale.
 
@@ -3593,7 +3593,7 @@ txse_txseequities_seed_rake_v1_0.modify_order_locate_broker.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Order Qty: Quantity can remain the same or decrease. Quantity cannot increase.
 
 txse_txseequities_seed_rake_v1_0.modify_order_order_qty = {}
@@ -3621,7 +3621,7 @@ txse_txseequities_seed_rake_v1_0.modify_order_order_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Rejected Locate Broker: Locate broker.
 
 txse_txseequities_seed_rake_v1_0.modify_rejected_locate_broker = {}
@@ -3646,7 +3646,7 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_locate_broker.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Rejected Order Qty: Quantity can remain the same or decrease.
 
 txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty = {}
@@ -3674,7 +3674,7 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Rejected Reason: Enum ModifyRejectedReason.
 
 txse_txseequities_seed_rake_v1_0.modify_rejected_reason = {}
@@ -3744,7 +3744,7 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: 1-based numbering. Use 0 to skip currently stored messages; use 1 to replay
 -- all messages; otherwise send the next sequence number expected to receive from the Exchange to
 -- recover from a disconnection
@@ -3774,7 +3774,7 @@ txse_txseequities_seed_rake_v1_0.next_sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Stream Ids: The total number of stream ids that will be used in this trading session
 
 txse_txseequities_seed_rake_v1_0.number_stream_ids = {}
@@ -3802,7 +3802,7 @@ txse_txseequities_seed_rake_v1_0.number_stream_ids.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Exchange-assigned order identifier.
 
 txse_txseequities_seed_rake_v1_0.order_id = {}
@@ -3830,7 +3830,7 @@ txse_txseequities_seed_rake_v1_0.order_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Locate Broker: Locate broker.
 
 txse_txseequities_seed_rake_v1_0.order_modified_locate_broker = {}
@@ -3855,7 +3855,7 @@ txse_txseequities_seed_rake_v1_0.order_modified_locate_broker.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Order Qty: Quantity can remain the same or decrease.
 
 txse_txseequities_seed_rake_v1_0.order_modified_order_qty = {}
@@ -3883,7 +3883,7 @@ txse_txseequities_seed_rake_v1_0.order_modified_order_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Order quantity.
 
 txse_txseequities_seed_rake_v1_0.order_qty = {}
@@ -3911,7 +3911,7 @@ txse_txseequities_seed_rake_v1_0.order_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Display Price: Optional display price, when different from limit price.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_display_price = {}
@@ -3945,7 +3945,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_display_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Locate Broker: Locate broker.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_locate_broker = {}
@@ -3970,7 +3970,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_locate_broker.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Max Floor Qty: Quantity to be displayed at one time.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty = {}
@@ -3998,7 +3998,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Order Qty: Quantity can remain the same, decrease or increase.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_order_qty = {}
@@ -4026,7 +4026,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Price: New limit price.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_price = {}
@@ -4060,7 +4060,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Price Slide Instruction: Enum OrderReplacedPriceSlideInstruction.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction = {}
@@ -4095,7 +4095,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Rank Price: Optional rank price, when different from limit price.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_rank_price = {}
@@ -4129,7 +4129,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Reference Price Target: Basis points relative to the NBBO spread.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target = {}
@@ -4157,7 +4157,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Self Match Instruction: Enum OrderReplacedSelfMatchInstruction.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction = {}
@@ -4194,7 +4194,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Self Match Scope: Enum SelfMatchScope.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope = {}
@@ -4222,7 +4222,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Display Price: The display price, when different from rank price. Only present on
 -- re-priced orders.
 
@@ -4257,7 +4257,7 @@ txse_txseequities_seed_rake_v1_0.order_restated_display_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Rank Price: The rank price. Only present on re-priced orders.
 
 txse_txseequities_seed_rake_v1_0.order_restated_rank_price = {}
@@ -4291,7 +4291,7 @@ txse_txseequities_seed_rake_v1_0.order_restated_rank_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: The ClOrdId of the order to be canceled.
 
 txse_txseequities_seed_rake_v1_0.orig_cl_ord_id = {}
@@ -4319,7 +4319,7 @@ txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Code identifying this packet type
 
 txse_txseequities_seed_rake_v1_0.packet_type = {}
@@ -4358,7 +4358,7 @@ txse_txseequities_seed_rake_v1_0.packet_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price.
 
 txse_txseequities_seed_rake_v1_0.price = {}
@@ -4392,7 +4392,7 @@ txse_txseequities_seed_rake_v1_0.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Locate Broker: Identifies the broker that has loaned the stock to settle the short
 -- sale.
 
@@ -4418,7 +4418,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_locate_broker.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Max Floor Qty: Quantity to be displayed at one time with remaining quantity not
 -- displayed on the book.
 
@@ -4447,7 +4447,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Order Qty: Quantity can remain the same, decrease or increase.
 
 txse_txseequities_seed_rake_v1_0.replace_order_order_qty = {}
@@ -4475,7 +4475,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_order_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Price: New limit price.
 
 txse_txseequities_seed_rake_v1_0.replace_order_price = {}
@@ -4509,7 +4509,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Price Slide Instruction: Enum ReplaceOrderPriceSlideInstruction.
 
 txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction = {}
@@ -4544,7 +4544,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Reference Price Target: The target relative to the reference base price in basis
 -- points of the NBBO spread.
 
@@ -4573,7 +4573,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Self Match Instruction: Enum ReplaceOrderSelfMatchInstruction.
 
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction = {}
@@ -4610,7 +4610,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Self Match Scope: Enum SelfMatchScope.
 
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope = {}
@@ -4638,7 +4638,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Locate Broker: Locate broker.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_locate_broker = {}
@@ -4663,7 +4663,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_locate_broker.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Max Floor Qty: Quantity to be displayed at one time.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty = {}
@@ -4691,7 +4691,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Order Qty: Quantity.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty = {}
@@ -4719,7 +4719,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Price: New limit price.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_price = {}
@@ -4753,7 +4753,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Price Slide Instruction: Enum ReplaceRejectedPriceSlideInstruction.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction = {}
@@ -4788,7 +4788,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Reason: Enum ReplaceRejectedReason.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_reason = {}
@@ -4858,7 +4858,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Reference Price Target: Basis points relative to the NBBO spread.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target = {}
@@ -4886,7 +4886,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Self Match Instruction: Enum ReplaceRejectedSelfMatchInstruction.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction = {}
@@ -4923,7 +4923,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Self Match Scope: Enum SelfMatchScope.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope = {}
@@ -4951,7 +4951,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restatement Reason: Enum RestatementReason.
 
 txse_txseequities_seed_rake_v1_0.restatement_reason = {}
@@ -4985,7 +4985,7 @@ txse_txseequities_seed_rake_v1_0.restatement_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Comp: Unique id of the sender, assigned by exchange
 
 txse_txseequities_seed_rake_v1_0.sender_comp = {}
@@ -5010,7 +5010,7 @@ txse_txseequities_seed_rake_v1_0.sender_comp.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: The currently active trading session
 
 txse_txseequities_seed_rake_v1_0.session = {}
@@ -5038,7 +5038,7 @@ txse_txseequities_seed_rake_v1_0.session.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Trading State: Enum SessionTradingState.
 
 txse_txseequities_seed_rake_v1_0.session_trading_state = {}
@@ -5072,7 +5072,7 @@ txse_txseequities_seed_rake_v1_0.session_trading_state.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction State: Enum ShortSaleRestrictionState.
 
 txse_txseequities_seed_rake_v1_0.short_sale_restriction_state = {}
@@ -5108,7 +5108,7 @@ txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: The internal exchange stream id that created this message
 
 txse_txseequities_seed_rake_v1_0.stream_id = {}
@@ -5136,7 +5136,7 @@ txse_txseequities_seed_rake_v1_0.stream_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suffix: Security identifier suffix represented in CMS format.
 
 txse_txseequities_seed_rake_v1_0.suffix = {}
@@ -5161,7 +5161,7 @@ txse_txseequities_seed_rake_v1_0.suffix.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security identifier root represented in CMS format.
 
 txse_txseequities_seed_rake_v1_0.symbol = {}
@@ -5186,7 +5186,7 @@ txse_txseequities_seed_rake_v1_0.symbol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol identifier.
 
 txse_txseequities_seed_rake_v1_0.symbol_id = {}
@@ -5214,7 +5214,7 @@ txse_txseequities_seed_rake_v1_0.symbol_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Operational Halt Reason: Enum SymbolStatusOperationalHaltReason.
 
 txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason = {}
@@ -5246,7 +5246,7 @@ txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Regulatory Halt Reason: Enum SymbolStatusRegulatoryHaltReason.
 
 txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason = {}
@@ -5316,7 +5316,7 @@ txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Trading State: Enum SymbolTradingState.
 
 txse_txseequities_seed_rake_v1_0.symbol_trading_state = {}
@@ -5350,7 +5350,7 @@ txse_txseequities_seed_rake_v1_0.symbol_trading_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free form human readable text
 
 txse_txseequities_seed_rake_v1_0.text = {}
@@ -5371,7 +5371,7 @@ txse_txseequities_seed_rake_v1_0.text.dissect = function(buffer, offset, packet,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Assigned by exchange
 
 txse_txseequities_seed_rake_v1_0.token = {}
@@ -5396,7 +5396,7 @@ txse_txseequities_seed_rake_v1_0.token.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Operational Halt Reason: Enum TradingSessionStatusOperationalHaltReason.
 
 txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason = {}
@@ -5428,7 +5428,7 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Regulatory Halt Reason: Enum TradingSessionStatusRegulatoryHaltReason.
 
 txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason = {}
@@ -5498,7 +5498,7 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Transaction time.
 
 txse_txseequities_seed_rake_v1_0.transact_time = {}
@@ -5531,7 +5531,7 @@ end
 -- Dissect Txse TxseEquities Seed Rake 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Result Message: Confirms sweep completion. Sent after all affected orders have been
 -- canceled.
 
@@ -5586,7 +5586,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_result_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Bit Fields: Bitfield used in MassCancel, MassCancelAccepted, and
 -- MassCancelRejected messages.
 
@@ -5635,7 +5635,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Presence Bits: Presence bit flags for optional fields in the enclosing
 -- message.
 
@@ -5705,7 +5705,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejected Message: The Mass Cancel has been rejected.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_message = {}
@@ -5841,7 +5841,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Accepted Bit Fields: Bitfield used in MassCancel, MassCancelAccepted, and
 -- MassCancelRejected messages.
 
@@ -5890,7 +5890,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Accepted Presence Bits: Presence bit flags for optional fields in the enclosing
 -- message.
 
@@ -5960,7 +5960,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Accepted Message: The Mass Cancel has been accepted and is being processed.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_message = {}
@@ -6096,7 +6096,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevented Message: Notification that a self-match was detected and prevented according
 -- to the order's self-match prevention instructions. The message reports the quantity that would
 -- have executed, the quantity that was canceled, and the remaining quantity still active on the
@@ -6179,7 +6179,7 @@ txse_txseequities_seed_rake_v1_0.self_match_prevented_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.order_restated_presence_bits = {}
@@ -6241,7 +6241,7 @@ txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Message: Informational message from the Exchange. Sent when the Exchange performs
 -- work on the Member's order, such as repricing after entry or a reserve replenishment. For a
 -- replenishment, the OrderId refers to the new displayed portion of the order. For a repricing, the
@@ -6359,7 +6359,7 @@ txse_txseequities_seed_rake_v1_0.order_restated_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An order has executed.
 
 txse_txseequities_seed_rake_v1_0.order_executed_message = {}
@@ -6435,7 +6435,7 @@ txse_txseequities_seed_rake_v1_0.order_executed_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Bit Fields: Bitfield used in ReplaceOrder, OrderReplaced, and ReplaceRejected
 -- messages.
 
@@ -6508,7 +6508,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits = {}
@@ -6605,7 +6605,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Rejected Message: The requested ReplaceOrder has been rejected.
 
 txse_txseequities_seed_rake_v1_0.replace_rejected_message = {}
@@ -6805,7 +6805,7 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Bit Fields: Bitfield used in ReplaceOrder, OrderReplaced, and ReplaceRejected
 -- messages.
 
@@ -6878,7 +6878,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits = {}
@@ -6989,7 +6989,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: Replace an existing order with a new order.
 
 txse_txseequities_seed_rake_v1_0.order_replaced_message = {}
@@ -7226,7 +7226,7 @@ txse_txseequities_seed_rake_v1_0.order_replaced_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Rejected Bit Fields: Bitfield used in ModifyOrder, OrderModified, and ModifyRejected
 -- messages.
 
@@ -7278,7 +7278,7 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Rejected Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits = {}
@@ -7340,7 +7340,7 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Rejected Message: The requested ModifyOrder has been rejected.
 
 txse_txseequities_seed_rake_v1_0.modify_rejected_message = {}
@@ -7457,7 +7457,7 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Bit Fields: Bitfield used in ModifyOrder, OrderModified, and ModifyRejected
 -- messages.
 
@@ -7509,7 +7509,7 @@ txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.order_modified_presence_bits = {}
@@ -7571,7 +7571,7 @@ txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Message: An order has been modified.
 
 txse_txseequities_seed_rake_v1_0.order_modified_message = {}
@@ -7693,7 +7693,7 @@ txse_txseequities_seed_rake_v1_0.order_modified_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Message: The requested CancelOrder has been rejected.
 
 txse_txseequities_seed_rake_v1_0.cancel_rejected_message = {}
@@ -7743,7 +7743,7 @@ txse_txseequities_seed_rake_v1_0.cancel_rejected_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Message: This order has been canceled. No shares are left on the Exchange. The
 -- Member will receive this message in response to a CancelOrder message, as well as unsolicited
 -- messages from the Exchange for various reasons.
@@ -7799,7 +7799,7 @@ txse_txseequities_seed_rake_v1_0.order_canceled_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected Bit Fields: Bitfield used in MarketOrder, MarketOrderAccepted, and
 -- MarketOrderRejected messages.
 
@@ -7857,7 +7857,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected Presence Bits: Presence bit flags for optional fields in the enclosing
 -- message.
 
@@ -7941,7 +7941,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Rejected Message: The submitted market order has been rejected by the Exchange.
 
 txse_txseequities_seed_rake_v1_0.market_order_rejected_message = {}
@@ -8114,7 +8114,7 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Accepted Bit Fields: Bitfield used in MarketOrder, MarketOrderAccepted, and
 -- MarketOrderRejected messages.
 
@@ -8172,7 +8172,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Accepted Presence Bits: Presence bit flags for optional fields in the enclosing
 -- message.
 
@@ -8256,7 +8256,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Accepted Message: Acknowledges acceptance of a submitted MarketOrder.
 
 txse_txseequities_seed_rake_v1_0.market_order_accepted_message = {}
@@ -8429,7 +8429,7 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Bit Fields: Bitfield used in LimitOrder, LimitOrderAccepted, and
 -- LimitOrderRejected messages.
 
@@ -8515,7 +8515,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Presence Bits: Presence bit flags for optional fields in the enclosing
 -- message.
 
@@ -8648,7 +8648,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Rejected Message: The submitted limit order has been rejected by the Exchange.
 
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_message = {}
@@ -8938,7 +8938,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Bit Fields: Bitfield used in LimitOrder, LimitOrderAccepted, and
 -- LimitOrderRejected messages.
 
@@ -9024,7 +9024,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Presence Bits: Presence bit flags for optional fields in the enclosing
 -- message.
 
@@ -9171,7 +9171,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Accepted Message: Acknowledges acceptance of a submitted LimitOrder.
 
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_message = {}
@@ -9493,7 +9493,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits = {}
@@ -9548,7 +9548,7 @@ txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Message: Symbol-specific trading status representing the current state and
 -- restrictions for an individual security. A SymbolStatus is sent for every symbol, including those
 -- that open in the TRADING state. Clients must treat a symbol as operationally HALTED while
@@ -9651,7 +9651,7 @@ txse_txseequities_seed_rake_v1_0.symbol_status_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Define Symbol Bit Fields: Bitfield used in DefineSymbol message.
 
 txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields = {}
@@ -9699,7 +9699,7 @@ txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Define Symbol Message: Symbol definition containing instrument details and trading parameters. A
 -- DefineSymbol will be followed by a SymbolStatus message establishing the initial trading state
 -- for the symbol. Clients must treat a symbol as operationally HALTED while awaiting the
@@ -9778,7 +9778,7 @@ txse_txseequities_seed_rake_v1_0.define_symbol_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Presence Bits: Presence bit flags for optional fields in the enclosing
 -- message.
 
@@ -9834,7 +9834,7 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message: Market-wide status representing the overall state of the trading
 -- session.
 
@@ -9929,7 +9929,7 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 txse_txseequities_seed_rake_v1_0.sequenced_message = {}
@@ -9967,7 +9967,7 @@ txse_txseequities_seed_rake_v1_0.sequenced_message.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Sequenced Message: A sequenced message from the exchange
 
 txse_txseequities_seed_rake_v1_0.tcp_sequenced_message = {}
@@ -10025,7 +10025,7 @@ txse_txseequities_seed_rake_v1_0.tcp_sequenced_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response Message: Response to a logon request
 
 txse_txseequities_seed_rake_v1_0.logon_response_message = {}
@@ -10087,7 +10087,7 @@ txse_txseequities_seed_rake_v1_0.logon_response_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The exchange trading session has ended
 
 txse_txseequities_seed_rake_v1_0.end_of_session_message = {}
@@ -10106,7 +10106,7 @@ txse_txseequities_seed_rake_v1_0.end_of_session_message.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Message: human readable debug message
 
 txse_txseequities_seed_rake_v1_0.debug_message = {}
@@ -10161,7 +10161,7 @@ txse_txseequities_seed_rake_v1_0.debug_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 txse_txseequities_seed_rake_v1_0.server_payload = {}
@@ -10184,7 +10184,7 @@ txse_txseequities_seed_rake_v1_0.server_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rake Message Header: Rake Tcp per-message header carrying the frame length and packet-level
 -- dispatch byte
 
@@ -10231,7 +10231,7 @@ txse_txseequities_seed_rake_v1_0.rake_message_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Rake Tcp Message: Rake Tcp Message sent by the Exchange to the Member
 
 txse_txseequities_seed_rake_v1_0.server_rake_tcp_message = {}
@@ -10312,7 +10312,7 @@ local server_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Rake Packet sent by the Exchange
 
 txse_txseequities_seed_rake_v1_0.server_packet = {}
@@ -10358,7 +10358,7 @@ txse_txseequities_seed_rake_v1_0.server_packet.dissect = function(buffer, packet
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Bit Fields: Bitfield used in MassCancel, MassCancelAccepted, and MassCancelRejected
 -- messages.
 
@@ -10407,7 +10407,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits = {}
@@ -10476,7 +10476,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Message: Cancels all resting orders matching the specified scope and optional
 -- filters.
 
@@ -10603,7 +10603,7 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Bit Fields: Bitfield used in ReplaceOrder, OrderReplaced, and ReplaceRejected
 -- messages.
 
@@ -10676,7 +10676,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.replace_order_presence_bits = {}
@@ -10773,7 +10773,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: Replace an existing order with a new order, always losing priority.
 
 txse_txseequities_seed_rake_v1_0.replace_order_message = {}
@@ -10963,7 +10963,7 @@ txse_txseequities_seed_rake_v1_0.replace_order_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Bit Fields: Bitfield used in ModifyOrder, OrderModified, and ModifyRejected
 -- messages.
 
@@ -11015,7 +11015,7 @@ txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.modify_order_presence_bits = {}
@@ -11077,7 +11077,7 @@ txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: Request to modify an existing order without losing book priority.
 
 txse_txseequities_seed_rake_v1_0.modify_order_message = {}
@@ -11184,7 +11184,7 @@ txse_txseequities_seed_rake_v1_0.modify_order_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: Cancel all outstanding shares of an order.
 
 txse_txseequities_seed_rake_v1_0.cancel_order_message = {}
@@ -11226,7 +11226,7 @@ txse_txseequities_seed_rake_v1_0.cancel_order_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Bit Fields: Bitfield used in MarketOrder, MarketOrderAccepted, and
 -- MarketOrderRejected messages.
 
@@ -11284,7 +11284,7 @@ txse_txseequities_seed_rake_v1_0.market_order_bit_fields.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.market_order_presence_bits = {}
@@ -11367,7 +11367,7 @@ txse_txseequities_seed_rake_v1_0.market_order_presence_bits.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Message: Client-specified market order.
 
 txse_txseequities_seed_rake_v1_0.market_order_message = {}
@@ -11530,7 +11530,7 @@ txse_txseequities_seed_rake_v1_0.market_order_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Bit Fields: Bitfield used in LimitOrder, LimitOrderAccepted, and LimitOrderRejected
 -- messages.
 
@@ -11616,7 +11616,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Presence Bits: Presence bit flags for optional fields in the enclosing message.
 
 txse_txseequities_seed_rake_v1_0.limit_order_presence_bits = {}
@@ -11748,7 +11748,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Order Message: Client-specified limit order.
 
 txse_txseequities_seed_rake_v1_0.limit_order_message = {}
@@ -12028,7 +12028,7 @@ txse_txseequities_seed_rake_v1_0.limit_order_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 txse_txseequities_seed_rake_v1_0.unsequenced_message = {}
@@ -12053,7 +12053,7 @@ txse_txseequities_seed_rake_v1_0.unsequenced_message.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unsequenced Message: Send message from member to higher level protocol at exchange
 
 txse_txseequities_seed_rake_v1_0.tcp_unsequenced_message = {}
@@ -12108,7 +12108,7 @@ txse_txseequities_seed_rake_v1_0.tcp_unsequenced_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Request Packet: Must be the first message a Member sends to the Exchange after establishing
 -- a TCP/IP connection
 
@@ -12163,7 +12163,7 @@ txse_txseequities_seed_rake_v1_0.logon_request_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 txse_txseequities_seed_rake_v1_0.client_payload = {}
@@ -12184,7 +12184,7 @@ txse_txseequities_seed_rake_v1_0.client_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Rake Tcp Message: Rake Tcp Message sent by the Member to the Exchange
 
 txse_txseequities_seed_rake_v1_0.client_rake_tcp_message = {}
@@ -12265,7 +12265,7 @@ local client_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Rake Packet sent by the Member
 
 txse_txseequities_seed_rake_v1_0.client_packet = {}

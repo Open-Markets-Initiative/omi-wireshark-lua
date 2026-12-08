@@ -104,7 +104,7 @@ end
 -- Lseg Millennium UdpUnitHeader Mitch 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_millennium_udpunitheader_mitch_v1_0.length = {}
@@ -132,7 +132,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_millennium_udpunitheader_mitch_v1_0.market_data_group = {}
@@ -160,7 +160,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_millennium_udpunitheader_mitch_v1_0.message_count = {}
@@ -188,7 +188,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_millennium_udpunitheader_mitch_v1_0.message_length = {}
@@ -216,7 +216,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_millennium_udpunitheader_mitch_v1_0.message_type = {}
@@ -244,7 +244,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Raw bytes
 
 lseg_millennium_udpunitheader_mitch_v1_0.payload = {}
@@ -265,7 +265,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.payload.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_millennium_udpunitheader_mitch_v1_0.sequence_number = {}
@@ -298,7 +298,7 @@ end
 -- Dissect Lseg Millennium UdpUnitHeader Mitch 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mitch Udp Message Header
 
 lseg_millennium_udpunitheader_mitch_v1_0.message_header = {}
@@ -344,7 +344,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 lseg_millennium_udpunitheader_mitch_v1_0.message = {}
@@ -413,7 +413,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header
 
 lseg_millennium_udpunitheader_mitch_v1_0.unit_header = {}
@@ -467,7 +467,7 @@ lseg_millennium_udpunitheader_mitch_v1_0.unit_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Mitch Udp Packet
 
 lseg_millennium_udpunitheader_mitch_v1_0.packet = {}

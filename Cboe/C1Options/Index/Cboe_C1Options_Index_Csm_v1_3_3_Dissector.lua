@@ -148,7 +148,7 @@ end
 -- Cboe C1Options Index Csm 1.3.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Msg Seq Num: The sequence number on the first message in this packet
 
 cboe_c1options_index_csm_v1_3_3.first_msg_seq_num = {}
@@ -176,7 +176,7 @@ cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Exponent: Index value associated with MDEntryType
 
 cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent = {}
@@ -204,7 +204,7 @@ cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Mantissa: Index value associated with MDEntryType
 
 cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa = {}
@@ -232,7 +232,7 @@ cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Entry Type. See table: 10 – MD Entry Type
 
 cboe_c1options_index_csm_v1_3_3.md_entry_type = {}
@@ -266,7 +266,7 @@ cboe_c1options_index_csm_v1_3_3.md_entry_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in this packet
 
 cboe_c1options_index_csm_v1_3_3.message_count = {}
@@ -294,7 +294,7 @@ cboe_c1options_index_csm_v1_3_3.message_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message in bytes
 
 cboe_c1options_index_csm_v1_3_3.message_length = {}
@@ -322,7 +322,7 @@ cboe_c1options_index_csm_v1_3_3.message_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_c1options_index_csm_v1_3_3.message_type = {}
@@ -350,7 +350,7 @@ cboe_c1options_index_csm_v1_3_3.message_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num: Message Sequence Number
 
 cboe_c1options_index_csm_v1_3_3.msg_seq_num = {}
@@ -378,7 +378,7 @@ cboe_c1options_index_csm_v1_3_3.msg_seq_num.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Entries: Number of MDEntries in this message. Will not exceed 255
 
 cboe_c1options_index_csm_v1_3_3.no_md_entries = {}
@@ -406,7 +406,7 @@ cboe_c1options_index_csm_v1_3_3.no_md_entries.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet including this length field and the version
 
 cboe_c1options_index_csm_v1_3_3.packet_length = {}
@@ -434,7 +434,7 @@ cboe_c1options_index_csm_v1_3_3.packet_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: The time that this packet was sent. It applies to all messages in this packet.
 
 cboe_c1options_index_csm_v1_3_3.sending_time = {}
@@ -462,7 +462,7 @@ cboe_c1options_index_csm_v1_3_3.sending_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Length: Index symbol
 
 cboe_c1options_index_csm_v1_3_3.symbol_length = {}
@@ -490,7 +490,7 @@ cboe_c1options_index_csm_v1_3_3.symbol_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Text: Index symbol
 
 cboe_c1options_index_csm_v1_3_3.symbol_text = {}
@@ -511,7 +511,7 @@ cboe_c1options_index_csm_v1_3_3.symbol_text.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: The Template ID is for decoding the message.
 
 cboe_c1options_index_csm_v1_3_3.template_id = {}
@@ -544,7 +544,7 @@ cboe_c1options_index_csm_v1_3_3.template_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version associated with the contents and format of this header. Currently, this will
 -- be a constant value of 1.
 
@@ -578,7 +578,7 @@ end
 -- Dissect Cboe C1Options Index Csm 1.3.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: This message contains only a standard header. The heartbeat will repeat at a
 -- regular interval.
 
@@ -598,7 +598,7 @@ cboe_c1options_index_csm_v1_3_3.heartbeat_message.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px
 
 cboe_c1options_index_csm_v1_3_3.md_entry_px = {}
@@ -644,7 +644,7 @@ cboe_c1options_index_csm_v1_3_3.md_entry_px.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entries: The Following Fields Repeat NoMDEntries times
 
 cboe_c1options_index_csm_v1_3_3.md_entries = {}
@@ -696,7 +696,7 @@ cboe_c1options_index_csm_v1_3_3.md_entries.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 cboe_c1options_index_csm_v1_3_3.symbol = {}
@@ -749,7 +749,7 @@ cboe_c1options_index_csm_v1_3_3.symbol.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Message: Index value messages contain the values associated with a calculated index.
 -- They are transmitted when an index is calculated.
 
@@ -811,7 +811,7 @@ cboe_c1options_index_csm_v1_3_3.index_value_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c1options_index_csm_v1_3_3.payload = {}
@@ -832,7 +832,7 @@ cboe_c1options_index_csm_v1_3_3.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_c1options_index_csm_v1_3_3.message_header = {}
@@ -886,7 +886,7 @@ cboe_c1options_index_csm_v1_3_3.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_c1options_index_csm_v1_3_3.message = {}
@@ -952,7 +952,7 @@ cboe_c1options_index_csm_v1_3_3.message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_c1options_index_csm_v1_3_3.packet_header = {}
@@ -1010,7 +1010,7 @@ cboe_c1options_index_csm_v1_3_3.packet_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Csm Udp Packet
 
 cboe_c1options_index_csm_v1_3_3.packet = {}

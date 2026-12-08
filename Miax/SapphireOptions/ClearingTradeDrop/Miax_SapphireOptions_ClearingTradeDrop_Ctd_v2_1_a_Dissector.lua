@@ -262,7 +262,7 @@ end
 -- Miax SapphireOptions ClearingTradeDrop Ctd 2.1.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Id: Account ID that is supplied in the order
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.account_id = {}
@@ -287,7 +287,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.account_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Id: Individual Allocation ID (Tag 467) for each Cross Order participant supplied in
 -- the FIX New Order Cross or New Order Cross - Multileg. If not applicable, filled with spaces
 
@@ -323,7 +323,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.allocation_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.application_protocol = {}
@@ -348,7 +348,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.application_protocol.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Liquidity Index: For Trades due to Binary orders: Index assigned by Sapphire to each
 -- liquidity unit in bulk liquidity message (Index = liquidity unit position in the bulk liquidity
 -- message). For Trades due to FIX Orders: zero.
@@ -378,7 +378,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.bulk_liquidity_index.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option leg: Option Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.call_or_put = {}
@@ -416,7 +416,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.call_or_put.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class Fee Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.class_fee_type = {}
@@ -448,7 +448,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.class_fee_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Mpid: Option leg: MPID of the member. Stock leg: Underlying MPID or the DTC Account
 -- number
 
@@ -474,7 +474,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.clearing_mpid.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Number: Option leg: OCC Clearing number. Stock leg: 0 (zero)
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.clearing_number = {}
@@ -502,7 +502,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.clearing_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Id: For Trades due to Binary Orders: Firm assigned Client Message ID of the bulk
 -- liquidity message. For Trades due to FIX Orders: zero.
 
@@ -531,7 +531,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.client_message_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: For Trades due to Binary Orders: Firm assigned Client Order ID. For Trades due
 -- to FIX Orders: zero.
 
@@ -560,7 +560,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.client_order_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta: Option leg: CMTA in case of a give-up trade. Stock leg: 0 (zero)
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.cmta = {}
@@ -588,7 +588,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.cmta.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: ID issued by MIAX during initial setup
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.computer_id = {}
@@ -613,7 +613,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.computer_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Configured Counting Time Period: Configured time period in milliseconds which is used to consider
 -- events for this Metric ID
 
@@ -642,7 +642,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.configured_counting_time_perio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Configured Max Quantity: Configured max threshold of counted items for the Configured Counting
 -- Time interval for this Metric ID. Defines rate for the counting time period.
 
@@ -671,7 +671,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.configured_max_quantity.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Clearing Number: Option leg: OCC Clearing number. Stock leg: 0 (zero)
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_clearing_number = {}
@@ -699,7 +699,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_clearing_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cmta: Option leg: CMTA in case of a give-up trade. Stock leg: 0 (zero)
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_cmta = {}
@@ -727,7 +727,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_cmta.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Fix Liquidity Role
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_fix_liquidity_role = {}
@@ -804,7 +804,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_fix_liquidity_role.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Liquidity Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_liquidity_type = {}
@@ -851,7 +851,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_liquidity_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Member Type: Member Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_member_type = {}
@@ -901,7 +901,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_member_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Capacity: Order Capacity
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_order_capacity = {}
@@ -942,7 +942,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_order_capacity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Origin: Origin
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_origin = {}
@@ -979,7 +979,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_origin.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Time In Force
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_time_in_force = {}
@@ -1013,7 +1013,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.contra_time_in_force.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number. Used to identify version of the trade being corrected
 -- or canceled. Increments by 1 for each subsequent correction. While this is 0 for new trades, new
 -- trades resulting from corrections may have a non-zero number.
@@ -1043,7 +1043,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.correction_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Type: Gives more information to the user when this is a correction.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.correction_type = {}
@@ -1079,7 +1079,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.correction_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ctd Version: e.g.: CTD1.0. The CTD Version field value for this release will be CTD1.0. Firms are
 -- advised to send CTD1.0 in the SesM Login Request.
 
@@ -1105,7 +1105,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.ctd_version.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Quantity: Current counted quantity at the time of the event for this Metric ID.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.current_quantity = {}
@@ -1133,7 +1133,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.current_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.end_sequence_number = {}
@@ -1161,7 +1161,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.end_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id: Unique ID assigned by Sapphire for this event. Can be used to order events. Event Type
 -- S Event ID will equal zero
 
@@ -1190,7 +1190,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.event_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.event_type = {}
@@ -1230,7 +1230,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.event_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Mpid: For Trades due to FIX Orders: MPID of the EEM/OFP (SenderSubID field in FIX
 -- order; Note that this will be different than Clearing MPID for MM FIX orders). For Trades due to
 -- Binary Orders: MM MPID.
@@ -1257,7 +1257,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.executing_mpid.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Exchange: Option leg: Market where a customer order was traded after routing from
 -- Sapphire
 
@@ -1350,7 +1350,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.execution_exchange.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Sapphire assigned unique Execution ID. Each side of the Clearing trade will have a
 -- unique Execution ID.
 
@@ -1379,7 +1379,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.execution_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Option leg: Expiration date of the option in YYYYMMDD format. Stock leg: 0
 -- (zero)
 
@@ -1416,7 +1416,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.expiration_date.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fix Liquidity Role
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.fix_liquidity_role = {}
@@ -1493,7 +1493,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.fix_liquidity_role.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fix Order Id: For Trades due to FIX Orders: Firm assigned Order ID sent via the ClOrdID FIX
 -- field. For Trades due to Binary Orders: Spaces.
 
@@ -1529,7 +1529,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.fix_order_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Trading Condition
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.free_trading_condition = {}
@@ -1570,7 +1570,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.free_trading_condition.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Reason: Reason
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.goodbye_reason = {}
@@ -1604,7 +1604,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.goodbye_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.highest_sequence_number = {}
@@ -1632,7 +1632,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.highest_sequence_number.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Reference Id: Client specified ID in FIX Complex order for the leg corresponding to the
 -- option in this trade.
 
@@ -1658,7 +1658,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.leg_reference_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Pertains to this side.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.liquidity_indicator = {}
@@ -1696,7 +1696,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.liquidity_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Type: Pertains to this side.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.liquidity_type = {}
@@ -1743,7 +1743,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.liquidity_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.login_status = {}
@@ -1793,7 +1793,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.login_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Reason
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.logout_reason = {}
@@ -1834,7 +1834,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.logout_reason.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
 -- above
 
@@ -1856,7 +1856,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.logout_text.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.market_state = {}
@@ -1897,7 +1897,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.market_state.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Peak Quantity: Max peak for Current Quantity during pulse interval
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.max_peak_quantity = {}
@@ -1925,7 +1925,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.max_peak_quantity.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.member_type = {}
@@ -1975,7 +1975,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.member_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metric Id: Metric ID for the group
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.metric_id = {}
@@ -2000,7 +2000,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.metric_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metric Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.metric_type = {}
@@ -2034,7 +2034,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.metric_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Contra side: Option leg: MPID of the member. Stock leg: Underlying MPID or the DTC Account
 -- number
 
@@ -2060,7 +2060,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.mpid.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Group Id: Firm Assigned Group ID
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.mpid_group_id = {}
@@ -2085,7 +2085,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.mpid_group_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Account: Sub or multi account ID specified in order
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.multi_account = {}
@@ -2110,7 +2110,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.multi_account.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Time: Time at which this was generated by Sapphire system.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.notification_time = {}
@@ -2169,7 +2169,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.notification_time.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Indicator: Option leg: Open/Close Indicator
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.open_close_indicator = {}
@@ -2207,7 +2207,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.open_close_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.order_capacity = {}
@@ -2248,7 +2248,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.order_capacity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Date: For Trades due to FIX Orders: Format: YYYYMMDD. For Binary orders: zero.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.order_date = {}
@@ -2284,7 +2284,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.order_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.origin = {}
@@ -2321,7 +2321,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.origin.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage Level: Current Percentage for the Counted Quantity in relationship to Configured Max
 -- Quantity. Valid values from 0 to 255%. Actual percentages greater than 255 will be reported as
 -- the max (255)
@@ -2351,7 +2351,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.percentage_level.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Trade price. This is the corrected trade price if that price changed in a trade
 -- correction.
 
@@ -2386,7 +2386,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Processing Time: Time at which Sapphire system (Matching Engine) processed this trade.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.processing_time = {}
@@ -2445,7 +2445,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.processing_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Option leg: Sapphire Product ID mapped to a given option. It is assigned per trading
 -- session and is valid for that session. Stock leg: 0 (zero)
 
@@ -2474,7 +2474,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.product_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protection Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.protection_type = {}
@@ -2509,7 +2509,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.protection_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Correction Number: Correction Number of the parent trade in case of a correction or a
 -- new trade generated due to correction. 0 otherwise.
 
@@ -2538,7 +2538,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reference_correction_number.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trade Id: Trade ID of the parent trade in case of a correction or a new trade generated
 -- due to correction. 0 otherwise.
 
@@ -2567,7 +2567,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reference_trade_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trade Time: Time of the parent trade (version of this trade that was active prior to
 -- this correction) in case of a correction or a new trade generated due to correction. 0 otherwise.
 
@@ -2627,7 +2627,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reference_trade_time.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
 -- client wants to receive upon connection, or 0 to start receiving only new messages without any
 -- replay of old messages
@@ -2657,7 +2657,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.requested_sequence_number.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or zero to log into
 -- the currently active session
 
@@ -2686,7 +2686,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.requested_session.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 11: Reserved for future use
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_11 = {}
@@ -2714,7 +2714,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_11.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 14: Reserved for future use
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_14 = {}
@@ -2742,7 +2742,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_14.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_16 = {}
@@ -2770,7 +2770,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_16.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 32: Reserved for future use.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_32 = {}
@@ -2798,7 +2798,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_32.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_8 = {}
@@ -2826,7 +2826,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.reserved_8.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Route Id: ID used to route to this session.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.route_id = {}
@@ -2851,7 +2851,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.route_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routed Order Quantity: This contains 0 (zero) for trades at Sapphire. For trades resulting from
 -- Orders routed to other exchanges, this contains total routed quantity that will be useful in
 -- calculating away-exchange block size billing rate.
@@ -2881,7 +2881,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.routed_order_quantity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sapphire Bbo Posting Increment Indicator: Option leg: This is the Minimum Price Variation as
 -- agreed to by the Options industry (penny pilot program) and as published by Sapphire
 
@@ -2917,7 +2917,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sapphire_bbo_posting_increment
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 14: Reserved for future use
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.second_reserved_14 = {}
@@ -2945,7 +2945,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.second_reserved_14.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 16: Reserved for future use
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.second_reserved_16 = {}
@@ -2973,7 +2973,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.second_reserved_16.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.second_reserved_8 = {}
@@ -3001,7 +3001,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.second_reserved_8.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option leg: Option Security Symbol. Stock leg: Filled with spaces = N/A (Not
 -- Applicable)
 
@@ -3037,7 +3037,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.security_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this sequenced data packet
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sequence_number = {}
@@ -3065,7 +3065,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sequenced_message_type = {}
@@ -3099,7 +3099,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sequenced_message_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_packet_length = {}
@@ -3127,7 +3127,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_packet_length.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_packet_type = {}
@@ -3170,7 +3170,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_packet_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: 1.1 (right padded with spaces)
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_version = {}
@@ -3195,7 +3195,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_version.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The session ID of the session that is now logged into
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.session_id = {}
@@ -3223,7 +3223,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.session_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side of the trade on which this receiver was involved in.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.side = {}
@@ -3256,7 +3256,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of option contracts or stock shares traded in this clearing trade. This is the
 -- corrected trade size if that size changed in a trade correction.
 
@@ -3285,7 +3285,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.start_sequence_number = {}
@@ -3313,7 +3313,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.start_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Execution Destination: Stock leg: Stock trading/reporting venue that will report and clear
 -- the stock leg trade.
 
@@ -3349,7 +3349,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.stock_execution_destination.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Short Sell Indicator
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.stock_short_sell_indicator = {}
@@ -3390,7 +3390,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.stock_short_sell_indicator.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Sapphire assigned unique Complex Strategy ID for the day. Populated only for complex
 -- trades, otherwise set to zero.
 
@@ -3419,7 +3419,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.strategy_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Option leg: Explicit strike price of the option. Refer to data types for field
 -- processing notes. Stock leg: 0 (zero)
 
@@ -3454,7 +3454,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.strike_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supplementary Id: Supplementary ID supplied in the Text field of the FIX order and Additional
 -- Text field of MEO orders
 
@@ -3480,7 +3480,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.supplementary_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.system_status = {}
@@ -3514,7 +3514,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.system_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.test_text = {}
@@ -3535,7 +3535,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.test_text.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.time_in_force = {}
@@ -3569,7 +3569,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.time_in_force.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Action: Note that New trades and Trade Cancel messages can also be generated due to a
 -- Clearing changing correction. See Correction Type field for details.
 
@@ -3604,7 +3604,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trade_action.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade As Of Date: As-of Date for As-of Trades. Format: YYYYMMDD. Zero for non As-of Trades.
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trade_as_of_date = {}
@@ -3640,7 +3640,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trade_as_of_date.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: See Appendix A for list of possible values. This is the corrected trade
 -- condition if that condition changed in a trade correction.
 
@@ -3796,7 +3796,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trade_condition.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Sapphire assigned unique Trade ID for the day. For corrections and cancels, this is the
 -- trade ID of the original trade. When used in conjunction with Correction Number, Side and Trade
 -- Action, this is a unique identifier for each clearing trade.
@@ -3826,7 +3826,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trade_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Automatic Trades: Time at which the Matching Engine created this trade. Will be same
 -- as Processing Time. Manual Trades: Trade Time of the new manual trade. Trades cancels,
 -- corrections: Trade Time of the original trade.
@@ -3887,7 +3887,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trade_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trade_type = {}
@@ -3920,7 +3920,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trade_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: Sapphire assigned ID for the current trading session. A change in Session ID
 -- will mean that restarting at message sequence number 1.
 
@@ -3949,7 +3949,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trading_session_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Id: All clearing trades generated from a single Engine transaction will have the same
 -- transaction ID
 
@@ -3978,7 +3978,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.transaction_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Symbol for the option or stock leg. Format for Stock Leg: OCC
 -- Options Underlying Symbol (default) or Stock Ticker Symbol (configurable)
 
@@ -4004,7 +4004,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.underlying_symbol.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.underlying_type = {}
@@ -4038,7 +4038,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.underlying_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Message type of the application message the unsequenced data packet
 -- carries
 
@@ -4071,7 +4071,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.unsequenced_message_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username issued by MIAX during initial setup
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.username = {}
@@ -4101,7 +4101,7 @@ end
 -- Dissect Miax SapphireOptions ClearingTradeDrop Ctd 2.1.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
 -- packets are intended to provide human readable text that may aid in debugging problems
 
@@ -4157,7 +4157,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.test_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -4177,7 +4177,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.client_heartbeat.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -4197,7 +4197,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.server_heartbeat.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The server will send an End of Session packet to denote that the current session
 -- is finished
 
@@ -4217,7 +4217,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.end_of_session.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -4278,7 +4278,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.goodbye_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -4339,7 +4339,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.logout_request.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
 -- range of packets
 
@@ -4386,7 +4386,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.retransmission_request.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The server sends a Synchronization complete packet when it is done
 -- replaying all the old packets and is ready to start sending new packets
 
@@ -4406,7 +4406,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.synchronization_complete.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response to a Login request
 -- packet from the client
 
@@ -4457,7 +4457,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.login_response.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client uses this packet to allow the server to authenticate the client
 -- and to convey to the server the last sequenced packet that the client received
 
@@ -4520,7 +4520,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.login_request.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Notification Message: Firms configured to use Risk Protection Monitoring will receive User
 -- Notification communicating the status of Risk checks. Field Event Type is used to determine the
 -- reason for the notification. The following message will be used to disseminate all Sapphire Risk
@@ -4623,7 +4623,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.risk_notification_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.unsequenced_message = {}
@@ -4643,7 +4643,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.unsequenced_message.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-level protocol
 
@@ -4699,7 +4699,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.unsequenced_data_packet.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: This is the message format that will be used to disseminate all Sapphire trade
 -- related content for entitled parties. Sapphire sends trades, trade corrections and trade cancels
 -- using this message. This is a sequenced message.
@@ -5051,7 +5051,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State: This message format is used to notify firms of the state changes of the system.
 -- Firms can use notifications as triggers in their system to ensure electronic synchronization of
 -- systems.
@@ -5107,7 +5107,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.system_state.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sequenced_message = {}
@@ -5129,7 +5129,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sequenced_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
 -- all messages that must be recoverable by the client in case of a connection loss
 
@@ -5188,7 +5188,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sequenced_data_packet.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_payload = {}
@@ -5219,7 +5219,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_payload.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_packet_header = {}
@@ -5265,7 +5265,7 @@ miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_packet_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.sesm_tcp_packet = {}
@@ -5346,7 +5346,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: SesM Packet
 
 miax_sapphireoptions_clearingtradedrop_ctd_v2_1_a.packet = {}

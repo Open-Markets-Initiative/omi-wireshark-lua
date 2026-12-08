@@ -314,7 +314,7 @@ end
 -- Miax SapphireOptions ExpressOrders Meo 1.2.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.action = {}
@@ -349,7 +349,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.action.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active On Sapphire: Indicates if this symbol is tradable on Sapphire in the current session
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.active_on_sapphire = {}
@@ -382,7 +382,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.active_on_sapphire.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowable Engagement Percentage: Percentage of order size at which the Member wants Sapphire to
 -- trigger ARM protection for this underlying. Minimum value is 1 (1%). Maximum is 65,535 (65,535%)
 
@@ -411,7 +411,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.allowable_engagement_percentage.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.application_protocol = {}
@@ -436,7 +436,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.application_protocol.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Counting Period: Counting Period in milliseconds in which the number of unique ARM triggers
 -- cannot exceed the configured ARM Threshold Count specified for ARM2 protection
 
@@ -465,7 +465,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_2_counting_period.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Settings Update Status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.arm_2_settings_update_status = {}
@@ -521,7 +521,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_2_settings_update_status.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Settings Update Status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.arm_settings_update_status = {}
@@ -577,7 +577,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_settings_update_status.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Threshold Count: Number of unique ARM triggers for the Counting Period that will trigger ARM2
 -- Firm Level protection
 
@@ -606,7 +606,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_threshold_count.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Assignment Settings Status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.assignment_settings_status = {}
@@ -659,7 +659,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.assignment_settings_status.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Order Index: Bulk Liquidity Index assigned by Sapphire to each Order in bulk Liquidity
 -- (order position in the bulk liquidity). Set to zero for Complex binary order
 
@@ -688,7 +688,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.bulk_order_index.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Order Status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.bulk_order_status = {}
@@ -726,7 +726,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.bulk_order_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.call_or_put = {}
@@ -759,7 +759,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.call_or_put.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.cancel_reason = {}
@@ -803,7 +803,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.cancel_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Id: Unique message ID assigned by the firm
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.client_message_id = {}
@@ -831,7 +831,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.client_message_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Client order ID in Simple Binary Order. Set to zero for Complex Binary order
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.client_order_id = {}
@@ -859,7 +859,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.client_order_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Send Time: Firm's send time for the Liquidities. Nanoseconds since Epoch
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.client_send_time = {}
@@ -887,7 +887,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.client_send_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. e.g.: 16:15:00
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.closing_time = {}
@@ -912,7 +912,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.closing_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: ID issued by MIAX during initial setup
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.computer_id = {}
@@ -937,7 +937,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.computer_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counting Period: Duration (in number of milliseconds) in which Engagement percentage is
 -- calculated in order to determine if the MPID should be put on ARM protection for this underlying.
 -- Allowable Range: 100 to 15,000 milliseconds
@@ -967,7 +967,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.counting_period.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.end_sequence_number = {}
@@ -995,7 +995,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.end_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Engine Sequence Number: Sapphire Engine sequence number of this cancel
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.engine_sequence_number = {}
@@ -1023,7 +1023,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.engine_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Engine Transaction Time: Unique timestamp, assigned by the Sapphire Matching Engine, for orders
 -- processed successfully and zero if rejected
 
@@ -1083,7 +1083,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.engine_transaction_time.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.event_reason = {}
@@ -1116,7 +1116,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.event_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Sapphire execution ID
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.execution_id = {}
@@ -1144,7 +1144,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.execution_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time: Expected time of start of the event. When underlying trading status is H,
 -- this will be 0 (zero). When underlying trading status is R or O, this will be the time at which
 -- the opening/reopening process will start for this Underlying Symbol
@@ -1205,7 +1205,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.expected_event_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.expiration_date = {}
@@ -1234,7 +1234,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.expiration_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Reason: Reason
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.goodbye_reason = {}
@@ -1268,7 +1268,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.goodbye_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.highest_sequence_number = {}
@@ -1296,7 +1296,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.highest_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Invalid Order Count: Number of orders that were rejected (orders with status other than space)
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.invalid_order_count = {}
@@ -1324,7 +1324,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.invalid_order_count.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Price of this execution
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.last_price = {}
@@ -1358,7 +1358,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.last_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Size: Number of contracts executed (not cumulative)
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.last_size = {}
@@ -1386,7 +1386,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.last_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of this individual leg. Number of option contracts or Number of stock
 -- shares for this leg is: LegRatioQty * Size
 
@@ -1415,7 +1415,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.leg_ratio_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of this individual leg
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.leg_side = {}
@@ -1448,7 +1448,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.leg_side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Order Traded as specified in this billing field
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_indicator = {}
@@ -1489,7 +1489,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Type
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_type = {}
@@ -1522,7 +1522,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Unit: Can contain 1 AutoReplace Order, Standard Order, Standard Order Cancel or
 -- Standard Order Replace in each unit. Number of units should match the count specified in the
 -- count field
@@ -1552,7 +1552,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_unit.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Unit Count: Number of Orders, Cancels, Replaces in this bulk message
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_unit_count = {}
@@ -1580,7 +1580,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_unit_count.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.login_status = {}
@@ -1630,7 +1630,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.login_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Reason
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.logout_reason = {}
@@ -1671,7 +1671,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.logout_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
 -- above
 
@@ -1693,7 +1693,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.logout_text.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.long_term_option = {}
@@ -1726,7 +1726,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.long_term_option.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Scope
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.mass_cancel_scope = {}
@@ -1760,7 +1760,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.mass_cancel_scope.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Meo Version: Eg: MEOX.X (where X.X is MEO version)
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.meo_version = {}
@@ -1785,7 +1785,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.meo_version.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Sapphire assigned ID of the Member
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.mpid = {}
@@ -1810,7 +1810,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.mpid.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Price: The net limit price for the strategy. If Side is B, a positive number represents net
 -- debit and a negative number net credit; if Side is A, a positive number represents net credit and
 -- a negative number a net debit. Price of zero is net neutral transaction for either side
@@ -1846,7 +1846,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.net_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Time: Time at which this was generated by Sapphire system
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.notification_time = {}
@@ -1905,7 +1905,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.notification_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Type
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.notification_type = {}
@@ -1939,7 +1939,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.notification_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of Legs. Valid values: 2 to 12 (for Options only), 2 to 13 (for
 -- Stock-tied)
 
@@ -1968,7 +1968,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.number_of_legs.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Size: Indicates the remaining size open after processing the new order, cancel/replace or
 -- cancel. Zero for rejected orders
 
@@ -1997,7 +1997,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.open_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. e.g.: 09:30:00
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.opening_time = {}
@@ -2022,7 +2022,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.opening_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
 -- quote/trade from this Underlying market
 
@@ -2075,7 +2075,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.opening_underlying_market_code.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acceptance Increment Indicator: This is the Minimum Price Variation for Order acceptance as
 -- per Sapphire rules
 
@@ -2110,7 +2110,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.order_acceptance_increment_indicat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Ack Time: Time at which Sapphire engine generated this response
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.order_ack_time = {}
@@ -2169,7 +2169,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.order_ack_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of orders that were submitted in the Bulk liquidity block
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.order_count = {}
@@ -2197,7 +2197,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.order_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Sapphire assigned ID for complex binary order if accepted; Zero if complex binary order
 -- was rejected
 
@@ -2226,7 +2226,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.order_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.order_status = {}
@@ -2348,7 +2348,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.order_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Add Update Time: Time at which this product is added/updated on Sapphire system today
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.product_add_update_time = {}
@@ -2407,7 +2407,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.product_add_update_time.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Sapphire Product ID mapped to a given option. It is assigned per trading session and
 -- is valid for that session
 
@@ -2436,7 +2436,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.product_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Relief Multiplier: Relief is the multiplier times the regular acceptable Exchange Opening width
 -- (Opening BBO width)
 
@@ -2471,7 +2471,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.relief_multiplier.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
 -- client wants to receive upon connection, or 0 to start receiving only new messages without any
 -- replay of old messages
@@ -2501,7 +2501,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.requested_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or zero to log into
 -- the currently active session
 
@@ -2530,7 +2530,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.requested_session.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_1 = {}
@@ -2558,7 +2558,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_1.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: For future use
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_10 = {}
@@ -2586,7 +2586,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_10.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_12 = {}
@@ -2614,7 +2614,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_12.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 15: Reserved for future use
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_15 = {}
@@ -2642,7 +2642,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_15.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_16 = {}
@@ -2670,7 +2670,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_16.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_4 = {}
@@ -2698,7 +2698,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_4.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: For future use
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_6 = {}
@@ -2726,7 +2726,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_6.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_8 = {}
@@ -2754,7 +2754,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.reserved_8.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restricted Option
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.restricted_option = {}
@@ -2787,7 +2787,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.restricted_option.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sapphire Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by Sapphire
 
@@ -2822,7 +2822,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sapphire_bbo_posting_increment_ind
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.scope = {}
@@ -2855,7 +2855,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.scope.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Sapphire Option Product ID if Security ID Scope is P. Sapphire Complex Strategy ID
 -- if Security ID Scope is S. If set to zero, will apply reset for both sides of every option or
 -- every strategy for the MPID
@@ -2885,7 +2885,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.security_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Scope: Defines type of security specified in Security ID field
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.security_id_scope = {}
@@ -2920,7 +2920,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.security_id_scope.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.security_symbol = {}
@@ -2945,7 +2945,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.security_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this sequenced data packet
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.sequence_number = {}
@@ -2973,7 +2973,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.sequenced_message_type = {}
@@ -3018,7 +3018,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sequenced_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_packet_length = {}
@@ -3046,7 +3046,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_packet_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_packet_type = {}
@@ -3089,7 +3089,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_packet_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: 1.1 (right padded with spaces)
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_version = {}
@@ -3114,7 +3114,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_version.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Sapphire assigned ID for the current trading session
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.session_id = {}
@@ -3142,7 +3142,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.session_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of complex binary order
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.side = {}
@@ -3176,7 +3176,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.side.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of times to execute the specified strategy
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.size = {}
@@ -3204,7 +3204,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.source = {}
@@ -3237,7 +3237,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.source.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.start_sequence_number = {}
@@ -3265,7 +3265,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.start_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.status = {}
@@ -3372,7 +3372,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Sell Short Indicator: Sell Short indicator if this complex binary order sells the stock leg
 -- of the strategy
 
@@ -3414,7 +3414,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.stock_sell_short_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Sapphire Strategy ID is assigned per trading day and is valid only for that day. ID
 -- is not unique between Series Product ID
 
@@ -3443,7 +3443,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.strategy_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.strike_price = {}
@@ -3477,7 +3477,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.strike_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.system_status = {}
@@ -3516,7 +3516,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.system_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.test_text = {}
@@ -3537,7 +3537,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.test_text.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Time in Force for complex binary order
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.time_in_force = {}
@@ -3569,7 +3569,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.time_in_force.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Sapphire Trade ID
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.trade_id = {}
@@ -3597,7 +3597,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.trade_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.trade_status = {}
@@ -3629,7 +3629,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.trade_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.trading_status = {}
@@ -3663,7 +3663,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.trading_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Reason
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.trigger_reason = {}
@@ -3701,7 +3701,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.trigger_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Triggering Bulk Order Index: Bulk Order Index assigned by Sapphire to each Order in Bulk
 -- Liquidity (order position in the Bulk liquidity) that triggered Single Side Liquidity Protection
 
@@ -3730,7 +3730,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.triggering_bulk_order_index.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Triggering Client Message Id: Client Message ID supplied by the firm in the Bulk order message
 -- that triggered the Single Side Liquidity Protection
 
@@ -3759,7 +3759,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.triggering_client_message_id.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.underlying_symbol = {}
@@ -3784,7 +3784,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.underlying_symbol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Message type of the application message the unsequenced data packet
 -- carries
 
@@ -3834,7 +3834,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.unsequenced_message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Reason
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.update_reason = {}
@@ -3868,7 +3868,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.update_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username issued by MIAX during initial setup
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.username = {}
@@ -3898,7 +3898,7 @@ end
 -- Dissect Miax SapphireOptions ExpressOrders Meo 1.2.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
 -- packets are intended to provide human readable text that may aid in debugging problems
 
@@ -3954,7 +3954,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.test_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -3974,7 +3974,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.client_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -3994,7 +3994,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.server_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The server will send an End of Session packet to denote that the current session
 -- is finished
 
@@ -4014,7 +4014,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.end_of_session.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -4075,7 +4075,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.goodbye_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -4136,7 +4136,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.logout_request.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
 -- range of packets
 
@@ -4183,7 +4183,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.retransmission_request.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The server sends a Synchronization complete packet when it is done
 -- replaying all the old packets and is ready to start sending new packets
 
@@ -4203,7 +4203,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.synchronization_complete.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response to a Login request
 -- packet from the client
 
@@ -4254,7 +4254,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.login_response.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client uses this packet to allow the server to authenticate the client
 -- and to convey to the server the last sequenced packet that the client received
 
@@ -4317,7 +4317,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.login_request.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Notification: This is the message format that will be used to notify firms about Simple or
 -- Complex order cancels. By default this is not a sequenced message; firms can request it to be
 -- configured as a sequenced message
@@ -4409,7 +4409,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.cancel_notification.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Triggered Slap Codes: SLAP codes currently purged and not reset, one bit per code; bit 0 is the
 -- least significant bit
 
@@ -4504,7 +4504,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.triggered_slap_codes.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Slap Codes: SLAP codes requested to be purged, one bit per code; bit 0 is the least
 -- significant bit
 
@@ -4599,7 +4599,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.requested_slap_codes.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Slap Protection Trigger Notification: This message format will be used to notify firms when SLAP
 -- protection is triggered for an MPID and Underlying
 
@@ -4666,7 +4666,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.slap_protection_trigger_notificati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Protection Trigger Notification: This message format will be used to notify firms when
 -- order protection is triggered for an MPID
 
@@ -4721,7 +4721,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_protection_trigger_notif
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Liquidity Protection Reset Response: Response to Single Side Liquidity Protection
 -- Reset Request
 
@@ -4780,7 +4780,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.single_side_liquidity_protection_r
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Liquidity Protection Reset Request: Request to reset Single Side Liquidity Protection
 -- for the specific Option or Complex Strategy
 
@@ -4847,7 +4847,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.single_side_liquidity_protection_r
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Protection Reset Response: This message format is used to inform the firms of the
 -- status of their Order Protection Reset Request
 
@@ -4898,7 +4898,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_protection_reset_respons
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Slap Codes: SLAP codes, one bit per code; bit 0 is the least significant bit
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.slap_codes = {}
@@ -4992,7 +4992,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.slap_codes.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Protection Reset Request: Following an order protection being engaged for a given MPID
 -- and underlying, firms must use this message format to reset their Order Protection in order to
 -- start sending orders for any option or a complex strategy of the specified underlying
@@ -5060,7 +5060,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_protection_reset_request
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Mass Cancel Response: This message format will be used to inform the firm about the
 -- status of their previous Mass Cancel request
 
@@ -5111,7 +5111,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_mass_cancel_response.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Mass Cancel Request: Firms can use this message format to request the cancelation of
 -- all Simple orders for an MPID for all series for an underlying
 
@@ -5182,7 +5182,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_mass_cancel_request.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Binary Order Request: This is the format for a Complex Binary Order message that can be
 -- sent to match with a resting Complex orders on the complex book
 
@@ -5265,7 +5265,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.complex_binary_order_request.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Response: 1 to N single-side order responses
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.order_response = {}
@@ -5325,7 +5325,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.order_response.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Bulk Liquidity Message Response: This message format will be used to inform the firm of
 -- the status of Orders sent in the Bulk Liquidity Message request
 
@@ -5402,7 +5402,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.simple_bulk_liquidity_message_resp
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Units: 1 to 25 single-side Order, cancel or replace
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_units = {}
@@ -5450,7 +5450,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.liquidity_units.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Bulk Liquidity Message: Firms can use this message format to send up to 25 orders, cancels
 -- or cancel replaces. The orders are processed in the sequence according to their position in the
 -- message
@@ -5527,7 +5527,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.simple_bulk_liquidity_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Assignment Response: Sapphire uses this format to respond to the firm assignment request
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.series_assignment_response = {}
@@ -5577,7 +5577,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.series_assignment_response.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Assignment Request: Market Making firms can use this message format to communicate to
 -- Sapphire which of their MM MPIDs is assigned or unassigned in a product
 
@@ -5632,7 +5632,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.series_assignment_request.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Settings Update Response: Sapphire uses this format to respond
 -- to the firm with a status of their ARM2 Underlying level protection Settings Update Request
 
@@ -5687,7 +5687,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_2_underlying_level_protection_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Settings Update Request: Firms can use this message format to
 -- set up their ARM2 Underlying Level protection settings for each session. Changes to these
 -- settings can be made throughout the day
@@ -5751,7 +5751,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_2_underlying_level_protection_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Settings Update Response: Sapphire uses this format to respond to the firm with a status of
 -- their ARM protection settings request
 
@@ -5806,7 +5806,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_settings_update_response.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Settings Update Request: Firms can use this message format to set up their ARM protection
 -- settings for each session. Changes to these settings can be made throughout the day
 
@@ -5869,7 +5869,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_settings_update_request.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.unsequenced_message = {}
@@ -5906,7 +5906,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.unsequenced_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-level protocol
 
@@ -5962,7 +5962,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.unsequenced_data_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Leg Execution Notification: This message format will be used to notify the firm of a stock
 -- leg execution from a stock-tied complex binary order
 
@@ -6057,7 +6057,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.stock_leg_execution_notification.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs: 2 to 13 legs
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.legs = {}
@@ -6121,7 +6121,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.legs.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Definition Notification: This is the message format that will be used to
 -- disseminate stock option strategies traded on Sapphire for the current session
 
@@ -6221,7 +6221,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.complex_strategy_definition_notifi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Notification: This message format will be used to notify the firms of executions of
 -- their orders
 
@@ -6324,7 +6324,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.execution_notification.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Firm Level Protection Notification: This message format will be used to notify firms about
 -- ARM2 Firm Level protection events
 
@@ -6387,7 +6387,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_2_firm_level_protection_notifi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Notification: This message format will be used to notify firms
 -- about ARM2 Underlying Level protection events
 
@@ -6458,7 +6458,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_2_underlying_level_protection_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Liquidity Protection Trigger Notification: This message format will be used to notify
 -- firms when a Single Side Liquidity Protection is triggered for an Option or Strategy
 
@@ -6533,7 +6533,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.single_side_liquidity_protection_t
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm 2 Underlying Level Protection Settings Notification: This message format will be used to
 -- notify firms of their ARM2 Underlying Level protection settings
 
@@ -6604,7 +6604,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_2_underlying_level_protection_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Arm Protection Settings Notification: This message format will be used to notify firms of their
 -- ARM settings
 
@@ -6671,7 +6671,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.arm_protection_settings_notificati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Width Relief Notification: This message format will be used to notify the firms if and
 -- when Sapphire grants relief from valid opening width parameters for Opening as specified by
 -- regulatory circulars of Sapphire
@@ -6723,7 +6723,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.opening_width_relief_notification.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Trading Status Notification: This message format will be used to notify the firms of
 -- changes to the trading status of all the options of an underlying
 
@@ -6782,7 +6782,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.underlying_trading_status_notifica
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Notification: This message format is used to notify the firms of the state changes
 -- of the system. This is an exchange-wide notification and not a symbol or member-based
 -- notification
@@ -6838,7 +6838,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.system_state_notification.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Binary Order Response: This message indicates if the complex binary order is accepted or
 -- rejected. Note that this message does not report executions
 
@@ -6901,7 +6901,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.complex_binary_order_response.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Update: This is the message format that will be used to disseminate all Option series
 -- traded on Sapphire for the current session on the cloud associated for this connection
 
@@ -7008,7 +7008,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.series_update.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.sequenced_message = {}
@@ -7041,7 +7041,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sequenced_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
 -- all messages that must be recoverable by the client in case of a connection loss
 
@@ -7100,7 +7100,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_payload = {}
@@ -7131,7 +7131,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_packet_header = {}
@@ -7177,7 +7177,7 @@ miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.sesm_tcp_packet = {}
@@ -7258,7 +7258,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: SesM Packet
 
 miax_sapphireoptions_expressorders_meo_v1_2_a.packet = {}

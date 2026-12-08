@@ -260,7 +260,7 @@ end
 -- Lseg Lse24 NativeTradingGatewayRecovery Ntgi 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type: Clearing Account Type.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.account_type = {}
@@ -292,7 +292,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.account_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- App Id: App ID this message relates to.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.app_id = {}
@@ -328,7 +328,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.app_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- App Status
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.app_status = {}
@@ -362,7 +362,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.app_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auto Cancel: Value is specified by MM in RFQ Quote.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.auto_cancel = {}
@@ -395,7 +395,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.auto_cancel.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auto Rfq Exec Strategy: This field will include the applicable Auto RFQ Execution Strategy ‘Sub
 -- LIS Auction with Order Book Sweep or LIS Winner Takes All’ model.
 
@@ -429,7 +429,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.auto_rfq_exec_strategy.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Avg Px: Volume Weighted Average Price of all the executions reported so far for an RFQ on the
 -- requestor side and it will be the executed price on the quote side.
 
@@ -464,7 +464,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.avg_px.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Id: Unique identifier assigned to the bid side of the quote.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.bid_id = {}
@@ -510,7 +510,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.bid_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid price.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.bid_price = {}
@@ -544,7 +544,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.bid_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity: Bid quantity.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.bid_quantity = {}
@@ -572,7 +572,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.bid_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Capacity of the order.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.capacity = {}
@@ -606,7 +606,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.capacity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account: Clearing Account Type.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.clearing_account = {}
@@ -639,7 +639,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.clearing_account.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: Identifier of the client.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.client_id = {}
@@ -673,7 +673,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.client_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Client specified identifier of the rejected message if it is available.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.client_order_id = {}
@@ -719,7 +719,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.client_order_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Firm: For Named Models only, the server will stamp the Firm ID of the Requester to send to
 -- the Market Maker.
 
@@ -766,7 +766,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.contra_firm.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Book: Identifier of the order book of the contra party of an RFQ execution.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.contra_order_book = {}
@@ -798,7 +798,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.contra_order_book.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Trader: For Named Models only, the server will stamp the User ID of the Requester to send
 -- to the Market Maker.
 
@@ -845,7 +845,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.contra_trader.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty: Counterparty Firm.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.counterparty = {}
@@ -891,7 +891,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.counterparty.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Current visible quantity.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.display_qty = {}
@@ -919,7 +919,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.display_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: The reason the Execution Report is being sent.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.exec_type = {}
@@ -959,7 +959,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.exec_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Price: Value of this fill.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.executed_price = {}
@@ -993,7 +993,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.executed_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Qty: Quantity that was executed in this fill.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.executed_qty = {}
@@ -1021,7 +1021,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.executed_qty.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Quantity executed.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.executed_quantity = {}
@@ -1049,7 +1049,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.executed_quantity.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Trader: Identifier of the trading member/participant who made the execution decision.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.executing_trader = {}
@@ -1081,7 +1081,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.executing_trader.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Unique ID of the Execution Report.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_id = {}
@@ -1127,7 +1127,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Order Status: The status of the order.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_report_order_status = {}
@@ -1165,7 +1165,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_report_order_status.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pegged Exec Inst: The instruction for permissioning to trade against mid-priced
 -- pegged orders.
 
@@ -1199,7 +1199,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_report_pegged_exec_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Ref Id: Reference to the trade being cancelled or corrected.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_report_ref_id = {}
@@ -1245,7 +1245,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_report_ref_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Type
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_type = {}
@@ -1281,7 +1281,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: Indicates the date or the time the RFQ expires, in Unix (Posix) time format (number
 -- of seconds after 1 January 1970).
 
@@ -1310,7 +1310,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.expire_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time Milliseconds: Indicates the number of milliseconds to be added to the date or the
 -- time the RFQ expires on specified in the ‘Expire Time’ field.
 
@@ -1339,7 +1339,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.expire_time_milliseconds.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for Future use
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.fourth_reserved_8 = {}
@@ -1367,7 +1367,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.fourth_reserved_8.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Identifier of the instrument the Execution Report is sent for.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.instrument_id = {}
@@ -1395,7 +1395,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.instrument_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Decision Maker: Identifier of the trading member/participant who made investment
 -- decision.
 
@@ -1428,7 +1428,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.investment_decision_maker.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Market: Market (Segment MIC) where execution took place.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.last_market = {}
@@ -1462,7 +1462,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.last_market.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num: Last received Sequence No.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.last_msg_seq_num = {}
@@ -1490,7 +1490,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.last_msg_seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity available for further execution.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.leaves_qty = {}
@@ -1518,7 +1518,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.leaves_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Quantity: Remaining quantity of the quote.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.leaves_quantity = {}
@@ -1546,7 +1546,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.leaves_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price: When the quote response is used to accept a specific quote (QuoteRespType =1), the
 -- bid or offer price of the selected quote should be specified.
 
@@ -1581,7 +1581,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.limit_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker: The Market Maker ID who is the owner of the quote.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.market_maker = {}
@@ -1627,7 +1627,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.market_maker.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Firm: The Market Makers’ Firm ID.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.market_maker_firm = {}
@@ -1673,7 +1673,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.market_maker_firm.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Rank: The rank of the market makers the request should be routed to.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.market_maker_rank = {}
@@ -1701,7 +1701,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.market_maker_rank.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Makers: Pipe separated list of Firm IDs, if it is required to target this quote request to
 -- specific Market Makers.
 
@@ -1748,7 +1748,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.market_makers.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: The code that identifies the reason the order mass cancel was
 -- rejected.
 
@@ -1777,7 +1777,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.mass_cancel_reject_reason.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response: Whether the Mass Cancel Request was accepted or rejected.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.mass_cancel_response = {}
@@ -1810,7 +1810,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.mass_cancel_response.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message from the Message Type field onwards
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message_length = {}
@@ -1838,7 +1838,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Type of message
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message_type = {}
@@ -1887,7 +1887,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Version: Message Version that will be used in this session.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message_version = {}
@@ -1915,7 +1915,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message_version.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: Minimum Execution Size (MES) specified on a pegged order.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.minimum_quantity = {}
@@ -1943,7 +1943,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.minimum_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Report Response Type
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.missed_message_report_response_type = {}
@@ -1977,7 +1977,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.missed_message_report_response
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Request Ack Response Type
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.missed_message_request_ack_response_type = {}
@@ -2012,7 +2012,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.missed_message_request_ack_res
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanosecond portion of the Transact Time
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.nanoseconds = {}
@@ -2040,7 +2040,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.nanoseconds.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Password
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.new_password = {}
@@ -2086,7 +2086,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.new_password.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Competitors: The number of competing Respondents (the total number of market maker firms)
 -- the quote request has been routed to.
 
@@ -2115,7 +2115,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.num_of_competitors.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Id: Unique identifier assigned to the offer side of the quote.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.offer_id = {}
@@ -2161,7 +2161,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.offer_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price: Offer price.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.offer_price = {}
@@ -2195,7 +2195,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.offer_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Quantity: Offer quantity.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.offer_quantity = {}
@@ -2223,7 +2223,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.offer_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_book = {}
@@ -2255,7 +2255,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_book.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Capacity of the RFQ.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_capacity = {}
@@ -2289,7 +2289,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_capacity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order assigned by the matching system.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_id = {}
@@ -2335,7 +2335,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Quantity: Quantity that the Requester is expecting to trade.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_quantity = {}
@@ -2363,7 +2363,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Code: Code specifying the reason for the reject or the expiry.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_reject_code = {}
@@ -2391,7 +2391,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_reject_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Type: Not applicable for Quotes.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.owner_type = {}
@@ -2425,7 +2425,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.owner_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: The server will stamp the identifier of the matching partition for the instrument
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.partition_id = {}
@@ -2453,7 +2453,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.partition_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.password = {}
@@ -2499,7 +2499,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.password.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Expiry Day Count: The number of days before the password will expire
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.password_expiry_day_count = {}
@@ -2545,7 +2545,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.password_expiry_day_count.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit Price.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.price = {}
@@ -2579,7 +2579,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Private Quote
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.private_quote = {}
@@ -2611,7 +2611,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.private_quote.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Order Id: Maintained by matching engine, will be unique for each replenishment of a
 -- particular iceberg order.
 
@@ -2658,7 +2658,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.public_order_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Status
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_ack_status = {}
@@ -2691,7 +2691,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_ack_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Msg Id: Identifier specified by the client in the RFQ modification/cancellation/execution
 -- request.
 
@@ -2738,7 +2738,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_msg_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id: Client specified identifier of the RFQ.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_req_id = {}
@@ -2784,7 +2784,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_req_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Type: Indicates the type of Quote Request
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_request_type = {}
@@ -2821,7 +2821,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_request_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Resp Type
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_resp_type = {}
@@ -2860,7 +2860,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_resp_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_status = {}
@@ -2893,7 +2893,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for the logout.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reason = {}
@@ -2939,7 +2939,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Code specifying the reason for the reject.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reject_code = {}
@@ -2967,7 +2967,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reject_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: Reject Reason.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reject_reason = {}
@@ -3013,7 +3013,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reject_reason.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Message Type: Message type of the rejected message.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rejected_message_type = {}
@@ -3041,7 +3041,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rejected_message_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_1 = {}
@@ -3069,7 +3069,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_10 = {}
@@ -3097,7 +3097,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_10.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_4 = {}
@@ -3125,7 +3125,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_4.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7: Reserved for future use.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_7 = {}
@@ -3153,7 +3153,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_7.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for Future use
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_8 = {}
@@ -3181,7 +3181,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reserved_8.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restatement Reason: Reason order was restated or cancelled.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.restatement_reason = {}
@@ -3209,7 +3209,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.restatement_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Disclose Side: Instructs the system whether to disclose the side of the request as stated in
 -- the Side field to the market makers or not.
 
@@ -3243,7 +3243,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rfq_disclose_side.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Execution Delay: The minimum number of seconds from the time of RFQ submission to be elapsed
 -- for the RFQ execution to be triggered automatically.
 
@@ -3272,7 +3272,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rfq_execution_delay.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Execution Report Order Status
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rfq_execution_report_order_status = {}
@@ -3307,7 +3307,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rfq_execution_report_order_sta
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Id: The unique identifier of the initial RFQ automatically generated via the server.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rfq_id = {}
@@ -3353,7 +3353,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rfq_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Min Quotes: The minimum number of market maker quotes to be available for the RFQ execution
 -- to be triggered automatically.
 
@@ -3382,7 +3382,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rfq_min_quotes.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for Future use
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.second_reserved_8 = {}
@@ -3410,7 +3410,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.second_reserved_8.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds elapsed since midnight 1 January 1970 UTC, not counting leap seconds
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.seconds = {}
@@ -3438,7 +3438,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.seconds.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence No: Sequence number of the message.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.sequence_no = {}
@@ -3466,7 +3466,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.sequence_no.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The server will stamp the message sequence number of the matching partition.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.sequence_number = {}
@@ -3494,7 +3494,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.side = {}
@@ -3528,7 +3528,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: Indicates the start of the message; always the binary value 2
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.start_of_message = {}
@@ -3560,7 +3560,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.start_of_message.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for Future use
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.third_reserved_8 = {}
@@ -3588,7 +3588,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.third_reserved_8.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Liquidity Indicator: Whether the order added or removed liquidity.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.trade_liquidity_indicator = {}
@@ -3622,7 +3622,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.trade_liquidity_indicator.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Match Id: Identifier of the trade.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.trade_match_id = {}
@@ -3650,7 +3650,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.trade_match_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Trade: Indicates whether the executed portion of a passive order during continuous
 -- trading session is visible or hidden.
 
@@ -3685,7 +3685,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.type_of_trade.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Name
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.user_name = {}
@@ -3736,7 +3736,7 @@ end
 -- Dissect Lseg Lse24 NativeTradingGatewayRecovery Ntgi 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Flags: Pre-trade waiver flags
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.waiver_flags = {}
@@ -3787,7 +3787,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.waiver_flags.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Composite
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.transact_time = {}
@@ -3850,7 +3850,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.transact_time.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Execution Report Message: Allows the system to notify the Requester and the Market Maker
 -- about a trade or the status of the quote.
 
@@ -4017,7 +4017,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rfq_execution_report_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Response Message: Carries an RFQ response. Sent by the Requester to execute or cancel an
 -- RFQ Quote, and by the server to report quote and RFQ status.
 
@@ -4120,7 +4120,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Message: Allows the server to acknowledge a new or modified RFQ Quote to the Market
 -- Maker.
 
@@ -4195,7 +4195,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_ack_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role Qualifiers: Further qualification for the Client Id, Investment Decision Maker and
 -- Executing Trader identifiers
 
@@ -4252,7 +4252,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.party_role_qualifiers.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Flags: Flags identifying Dea involvement, Algo and liquidity provision activity
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.mi_fid_flags = {}
@@ -4314,7 +4314,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.mi_fid_flags.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Quote Message: Carries an RFQ Quote. Sent by the Market Maker to accept an RFQ, and by the
 -- server to deliver the quote to the Requester.
 
@@ -4437,7 +4437,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.rfq_quote_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Reject Message: Rejects an RFQ. Sent by the Market Maker to reject, and by the
 -- server to reject or to relay a Market Maker rejection.
 
@@ -4520,7 +4520,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_request_reject_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Status Report Message: Allows the server to communicate the status of the RFQ to the
 -- Requester.
 
@@ -4611,7 +4611,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_status_report_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Message: Carries a Request For Quote. Sent by the Requester to submit an RFQ, and
 -- by the server to deliver it to the Market Maker.
 
@@ -4766,7 +4766,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.quote_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Report Message: Indicates that a mass order cancel request was accepted or
 -- rejected.
 
@@ -4845,7 +4845,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.order_mass_cancel_report_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Flags Post Trade Flags: Pre-trade waiver and post trade flags
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.waiver_flags_post_trade_flags = {}
@@ -4916,7 +4916,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.waiver_flags_post_trade_flags.
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message: Indicates order accepted, rejected, executed, expired, cancelled,
 -- cancel/replaced, restated or suspended, or a trade cancel.
 
@@ -5083,7 +5083,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.execution_report_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status Message: Indicates service non availability of a partition, disseminated on the
 -- recovery and realtime channels.
 
@@ -5130,7 +5130,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.system_status_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Used to reject a message that does not comply with the Native Trading Gateway
 -- messaging protocol.
 
@@ -5185,7 +5185,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.reject_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Report Message: Allows the server to communicate the result of a Missed Message
 -- Request.
 
@@ -5228,7 +5228,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.missed_message_report_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Request Ack Message: Allows the server to acknowledge a client's Missed Message
 -- Request.
 
@@ -5271,7 +5271,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.missed_message_request_ack_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Missed Message Request Message: Allows the client to subscribe to missed messages through the
 -- Recovery Channel.
 
@@ -5318,7 +5318,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.missed_message_request_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Allows the client and server to exercise the communication line during periods
 -- of inactivity and verify that the interfaces at each end are available.
 
@@ -5338,7 +5338,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.heartbeat_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Allows the client and server to terminate a session.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.logout_message = {}
@@ -5380,7 +5380,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.logout_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Reply Message: Allows the server to acknowledge a client's Logon.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.logon_reply_message = {}
@@ -5426,7 +5426,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.logon_reply_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Allows the client and server to establish a session.
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.logon_message = {}
@@ -5480,7 +5480,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.logon_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.payload = {}
@@ -5517,7 +5517,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Native Trading Gateway Message Header
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message_header = {}
@@ -5567,7 +5567,7 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Native Trading Gateway Message
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message = {}
@@ -5648,7 +5648,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Native Trading Gateway Tcp Message Block
 
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.packet = {}

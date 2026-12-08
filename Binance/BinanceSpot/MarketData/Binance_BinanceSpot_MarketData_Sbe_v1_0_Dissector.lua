@@ -194,7 +194,7 @@ binance_binancespot_marketdata_sbe_v1_0.conversation.current = nil
 -- Binance BinanceSpot MarketData Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price
 
 binance_binancespot_marketdata_sbe_v1_0.ask_price = {}
@@ -222,7 +222,7 @@ binance_binancespot_marketdata_sbe_v1_0.ask_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Qty
 
 binance_binancespot_marketdata_sbe_v1_0.ask_qty = {}
@@ -250,7 +250,7 @@ binance_binancespot_marketdata_sbe_v1_0.ask_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 binance_binancespot_marketdata_sbe_v1_0.bid_price = {}
@@ -278,7 +278,7 @@ binance_binancespot_marketdata_sbe_v1_0.bid_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Qty
 
 binance_binancespot_marketdata_sbe_v1_0.bid_qty = {}
@@ -306,7 +306,7 @@ binance_binancespot_marketdata_sbe_v1_0.bid_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 binance_binancespot_marketdata_sbe_v1_0.block_length = {}
@@ -334,7 +334,7 @@ binance_binancespot_marketdata_sbe_v1_0.block_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Update Id
 
 binance_binancespot_marketdata_sbe_v1_0.book_update_id = {}
@@ -362,7 +362,7 @@ binance_binancespot_marketdata_sbe_v1_0.book_update_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time
 
 binance_binancespot_marketdata_sbe_v1_0.event_time = {}
@@ -390,7 +390,7 @@ binance_binancespot_marketdata_sbe_v1_0.event_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Book Update Id
 
 binance_binancespot_marketdata_sbe_v1_0.first_book_update_id = {}
@@ -418,7 +418,7 @@ binance_binancespot_marketdata_sbe_v1_0.first_book_update_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id
 
 binance_binancespot_marketdata_sbe_v1_0.id = {}
@@ -446,7 +446,7 @@ binance_binancespot_marketdata_sbe_v1_0.id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Buyer Maker
 
 binance_binancespot_marketdata_sbe_v1_0.is_buyer_maker = {}
@@ -479,7 +479,7 @@ binance_binancespot_marketdata_sbe_v1_0.is_buyer_maker.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Book Update Id
 
 binance_binancespot_marketdata_sbe_v1_0.last_book_update_id = {}
@@ -507,7 +507,7 @@ binance_binancespot_marketdata_sbe_v1_0.last_book_update_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group uint 16: numInGroup
 
 binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_16 = {}
@@ -535,7 +535,7 @@ binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_16.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group uint 32: numInGroup
 
 binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_32 = {}
@@ -563,7 +563,7 @@ binance_binancespot_marketdata_sbe_v1_0.num_in_group_uint_32.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 binance_binancespot_marketdata_sbe_v1_0.price = {}
@@ -591,7 +591,7 @@ binance_binancespot_marketdata_sbe_v1_0.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Exponent
 
 binance_binancespot_marketdata_sbe_v1_0.price_exponent = {}
@@ -629,7 +629,7 @@ binance_binancespot_marketdata_sbe_v1_0.price_exponent.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qty
 
 binance_binancespot_marketdata_sbe_v1_0.qty = {}
@@ -657,7 +657,7 @@ binance_binancespot_marketdata_sbe_v1_0.qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qty Exponent
 
 binance_binancespot_marketdata_sbe_v1_0.qty_exponent = {}
@@ -695,7 +695,7 @@ binance_binancespot_marketdata_sbe_v1_0.qty_exponent.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema the message belongs to
 
 binance_binancespot_marketdata_sbe_v1_0.schema_id = {}
@@ -727,7 +727,7 @@ binance_binancespot_marketdata_sbe_v1_0.schema_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Data
 
 binance_binancespot_marketdata_sbe_v1_0.symbol_data = {}
@@ -748,7 +748,7 @@ binance_binancespot_marketdata_sbe_v1_0.symbol_data.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Length
 
 binance_binancespot_marketdata_sbe_v1_0.symbol_length = {}
@@ -776,7 +776,7 @@ binance_binancespot_marketdata_sbe_v1_0.symbol_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template id of the message
 
 binance_binancespot_marketdata_sbe_v1_0.template_id = {}
@@ -811,7 +811,7 @@ binance_binancespot_marketdata_sbe_v1_0.template_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 binance_binancespot_marketdata_sbe_v1_0.transact_time = {}
@@ -839,7 +839,7 @@ binance_binancespot_marketdata_sbe_v1_0.transact_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 binance_binancespot_marketdata_sbe_v1_0.version = {}
@@ -871,7 +871,7 @@ binance_binancespot_marketdata_sbe_v1_0.version.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Calculate
 
 binance_binancespot_marketdata_sbe_v1_0.ask_price_calculate = {}
@@ -912,7 +912,7 @@ binance_binancespot_marketdata_sbe_v1_0.ask_price_calculate.dissect = function(b
   return binance_binancespot_marketdata_sbe_v1_0.ask_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Qty Calculate
 
 binance_binancespot_marketdata_sbe_v1_0.ask_qty_calculate = {}
@@ -953,7 +953,7 @@ binance_binancespot_marketdata_sbe_v1_0.ask_qty_calculate.dissect = function(buf
   return binance_binancespot_marketdata_sbe_v1_0.ask_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Calculate
 
 binance_binancespot_marketdata_sbe_v1_0.bid_price_calculate = {}
@@ -994,7 +994,7 @@ binance_binancespot_marketdata_sbe_v1_0.bid_price_calculate.dissect = function(b
   return binance_binancespot_marketdata_sbe_v1_0.bid_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Qty Calculate
 
 binance_binancespot_marketdata_sbe_v1_0.bid_qty_calculate = {}
@@ -1035,7 +1035,7 @@ binance_binancespot_marketdata_sbe_v1_0.bid_qty_calculate.dissect = function(buf
   return binance_binancespot_marketdata_sbe_v1_0.bid_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Calculate
 
 binance_binancespot_marketdata_sbe_v1_0.price_calculate = {}
@@ -1076,7 +1076,7 @@ binance_binancespot_marketdata_sbe_v1_0.price_calculate.dissect = function(buffe
   return binance_binancespot_marketdata_sbe_v1_0.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qty Calculate
 
 binance_binancespot_marketdata_sbe_v1_0.qty_calculate = {}
@@ -1122,7 +1122,7 @@ end
 -- Dissect Binance BinanceSpot MarketData Sbe 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: symbol data struct
 
 binance_binancespot_marketdata_sbe_v1_0.symbol = {}
@@ -1195,7 +1195,7 @@ binance_binancespot_marketdata_sbe_v1_0.symbol.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Diff Stream Event Message Asks Group: asks
 
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_group = {}
@@ -1247,7 +1247,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_gro
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size 16 Encoding
 
 binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding = {}
@@ -1293,7 +1293,7 @@ binance_binancespot_marketdata_sbe_v1_0.group_size_16_encoding.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Diff Stream Event Message Asks Groups: asks Block
 
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_groups = {}
@@ -1352,7 +1352,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_asks_gro
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Diff Stream Event Message Bids Group: bids
 
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_group = {}
@@ -1404,7 +1404,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_gro
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Diff Stream Event Message Bids Groups: bids Block
 
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_groups = {}
@@ -1463,7 +1463,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message_bids_gro
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Diff Stream Event Message
 
 binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message = {}
@@ -1559,7 +1559,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_diff_stream_event_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Snapshot Stream Event Message Asks Group: asks
 
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_group = {}
@@ -1611,7 +1611,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Snapshot Stream Event Message Asks Groups: asks Block
 
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks_groups = {}
@@ -1670,7 +1670,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_asks
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Snapshot Stream Event Message Bids Group: bids
 
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_group = {}
@@ -1722,7 +1722,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Snapshot Stream Event Message Bids Groups: bids Block
 
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids_groups = {}
@@ -1781,7 +1781,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message_bids
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Snapshot Stream Event Message
 
 binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message = {}
@@ -1872,7 +1872,7 @@ binance_binancespot_marketdata_sbe_v1_0.depth_snapshot_stream_event_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Ask Stream Event Message
 
 binance_binancespot_marketdata_sbe_v1_0.best_bid_ask_stream_event_message = {}
@@ -1973,7 +1973,7 @@ binance_binancespot_marketdata_sbe_v1_0.best_bid_ask_stream_event_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Stream Event Message Trades Group: trades
 
 binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group = {}
@@ -2033,7 +2033,7 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding
 
 binance_binancespot_marketdata_sbe_v1_0.group_size_encoding = {}
@@ -2079,7 +2079,7 @@ binance_binancespot_marketdata_sbe_v1_0.group_size_encoding.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Stream Event Message Trades Groups: trades Block
 
 binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_groups = {}
@@ -2138,7 +2138,7 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message_trades_group
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Stream Event Message
 
 binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message = {}
@@ -2224,7 +2224,7 @@ binance_binancespot_marketdata_sbe_v1_0.trades_stream_event_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 binance_binancespot_marketdata_sbe_v1_0.payload = {}
@@ -2247,7 +2247,7 @@ binance_binancespot_marketdata_sbe_v1_0.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Binance Sbe message header — block length, template id, schema id and version of
 -- the message root
 
@@ -2302,7 +2302,7 @@ binance_binancespot_marketdata_sbe_v1_0.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message: Binance Sbe message
 
 binance_binancespot_marketdata_sbe_v1_0.sbe_message = {}
@@ -2360,7 +2360,7 @@ binance_binancespot_marketdata_sbe_v1_0.sbe_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Binance WebSocket binary frame payload: one Sbe message
 
 binance_binancespot_marketdata_sbe_v1_0.frame = {}

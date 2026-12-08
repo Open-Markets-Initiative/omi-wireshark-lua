@@ -184,7 +184,7 @@ end
 -- Iex IexOptions Session Sbe 1.01 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the message root before repeating groups or variable-length fields
 
 iex_iexoptions_session_sbe_v1_01.block_length = {}
@@ -212,7 +212,7 @@ iex_iexoptions_session_sbe_v1_01.block_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length Short: blockLength
 
 iex_iexoptions_session_sbe_v1_01.block_length_short = {}
@@ -240,7 +240,7 @@ iex_iexoptions_session_sbe_v1_01.block_length_short.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence
 
 iex_iexoptions_session_sbe_v1_01.end_sequence = {}
@@ -268,7 +268,7 @@ iex_iexoptions_session_sbe_v1_01.end_sequence.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Joined
 
 iex_iexoptions_session_sbe_v1_01.joined = {}
@@ -301,7 +301,7 @@ iex_iexoptions_session_sbe_v1_01.joined.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Keep Alive
 
 iex_iexoptions_session_sbe_v1_01.keep_alive = {}
@@ -334,7 +334,7 @@ iex_iexoptions_session_sbe_v1_01.keep_alive.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Id
 
 iex_iexoptions_session_sbe_v1_01.logon_id = {}
@@ -375,7 +375,7 @@ iex_iexoptions_session_sbe_v1_01.logon_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq No
 
 iex_iexoptions_session_sbe_v1_01.next_seq_no = {}
@@ -403,7 +403,7 @@ iex_iexoptions_session_sbe_v1_01.next_seq_no.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 iex_iexoptions_session_sbe_v1_01.num_in_group = {}
@@ -431,7 +431,7 @@ iex_iexoptions_session_sbe_v1_01.num_in_group.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Number of bytes after this field until the next packet
 
 iex_iexoptions_session_sbe_v1_01.packet_length = {}
@@ -459,7 +459,7 @@ iex_iexoptions_session_sbe_v1_01.packet_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason
 
 iex_iexoptions_session_sbe_v1_01.reason = {}
@@ -508,7 +508,7 @@ iex_iexoptions_session_sbe_v1_01.reason.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message (10000 market data, 20000 session,
 -- 20001 order entry business)
 
@@ -541,7 +541,7 @@ iex_iexoptions_session_sbe_v1_01.schema_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence
 
 iex_iexoptions_session_sbe_v1_01.sequence = {}
@@ -569,7 +569,7 @@ iex_iexoptions_session_sbe_v1_01.sequence.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence
 
 iex_iexoptions_session_sbe_v1_01.start_sequence = {}
@@ -597,7 +597,7 @@ iex_iexoptions_session_sbe_v1_01.start_sequence.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status
 
 iex_iexoptions_session_sbe_v1_01.status = {}
@@ -646,7 +646,7 @@ iex_iexoptions_session_sbe_v1_01.status.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsession Id
 
 iex_iexoptions_session_sbe_v1_01.subsession_id = {}
@@ -674,7 +674,7 @@ iex_iexoptions_session_sbe_v1_01.subsession_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsession Type
 
 iex_iexoptions_session_sbe_v1_01.subsession_type = {}
@@ -708,7 +708,7 @@ iex_iexoptions_session_sbe_v1_01.subsession_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 iex_iexoptions_session_sbe_v1_01.template_id = {}
@@ -750,7 +750,7 @@ iex_iexoptions_session_sbe_v1_01.template_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 iex_iexoptions_session_sbe_v1_01.timestamp = {}
@@ -778,7 +778,7 @@ iex_iexoptions_session_sbe_v1_01.timestamp.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token
 
 iex_iexoptions_session_sbe_v1_01.token = {}
@@ -819,7 +819,7 @@ iex_iexoptions_session_sbe_v1_01.token.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 iex_iexoptions_session_sbe_v1_01.version = {}
@@ -856,7 +856,7 @@ end
 -- Dissect Iex IexOptions Session Sbe 1.01
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsession Leave Response Message
 
 iex_iexoptions_session_sbe_v1_01.subsession_leave_response_message = {}
@@ -902,7 +902,7 @@ iex_iexoptions_session_sbe_v1_01.subsession_leave_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsession Join Response Message
 
 iex_iexoptions_session_sbe_v1_01.subsession_join_response_message = {}
@@ -948,7 +948,7 @@ iex_iexoptions_session_sbe_v1_01.subsession_join_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Header Message
 
 iex_iexoptions_session_sbe_v1_01.sequenced_message_header_message = {}
@@ -998,7 +998,7 @@ iex_iexoptions_session_sbe_v1_01.sequenced_message_header_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Terminate Message
 
 iex_iexoptions_session_sbe_v1_01.terminate_message = {}
@@ -1040,7 +1040,7 @@ iex_iexoptions_session_sbe_v1_01.terminate_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Sessions Group: SubSessions
 
 iex_iexoptions_session_sbe_v1_01.sub_sessions_group = {}
@@ -1100,7 +1100,7 @@ iex_iexoptions_session_sbe_v1_01.sub_sessions_group.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Info Group Encoding
 
 iex_iexoptions_session_sbe_v1_01.session_info_group_encoding = {}
@@ -1146,7 +1146,7 @@ iex_iexoptions_session_sbe_v1_01.session_info_group_encoding.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Sessions Groups: SubSessions Block
 
 iex_iexoptions_session_sbe_v1_01.sub_sessions_groups = {}
@@ -1205,7 +1205,7 @@ iex_iexoptions_session_sbe_v1_01.sub_sessions_groups.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gateway Heartbeat Message
 
 iex_iexoptions_session_sbe_v1_01.gateway_heartbeat_message = {}
@@ -1257,7 +1257,7 @@ iex_iexoptions_session_sbe_v1_01.gateway_heartbeat_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message
 
 iex_iexoptions_session_sbe_v1_01.login_response_message = {}
@@ -1303,7 +1303,7 @@ iex_iexoptions_session_sbe_v1_01.login_response_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Session Payload: Branch
 
 iex_iexoptions_session_sbe_v1_01.server_session_payload = {}
@@ -1328,7 +1328,7 @@ iex_iexoptions_session_sbe_v1_01.server_session_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Session Message: Message of sbe schema iex.options.boe.session (schema id 20000)
 
 iex_iexoptions_session_sbe_v1_01.server_session_message = {}
@@ -1384,7 +1384,7 @@ iex_iexoptions_session_sbe_v1_01.server_session_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 iex_iexoptions_session_sbe_v1_01.server_payload = {}
@@ -1404,7 +1404,7 @@ iex_iexoptions_session_sbe_v1_01.server_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Iex Options Sbe message header — message identifiers and length of message root
 
 iex_iexoptions_session_sbe_v1_01.message_header = {}
@@ -1458,7 +1458,7 @@ iex_iexoptions_session_sbe_v1_01.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sbe Message: Iex Options length-framed Sbe Message sent by Iex Options to the User
 
 iex_iexoptions_session_sbe_v1_01.server_sbe_message = {}
@@ -1542,7 +1542,7 @@ local server_sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Iex Options Binary Session Tcp Packet sent by Iex Options to the User
 
 iex_iexoptions_session_sbe_v1_01.server_packet = {}
@@ -1588,7 +1588,7 @@ iex_iexoptions_session_sbe_v1_01.server_packet.dissect = function(buffer, packet
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsession Leave Message
 
 iex_iexoptions_session_sbe_v1_01.subsession_leave_message = {}
@@ -1630,7 +1630,7 @@ iex_iexoptions_session_sbe_v1_01.subsession_leave_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsession Join Message
 
 iex_iexoptions_session_sbe_v1_01.subsession_join_message = {}
@@ -1680,7 +1680,7 @@ iex_iexoptions_session_sbe_v1_01.subsession_join_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message
 
 iex_iexoptions_session_sbe_v1_01.logout_request_message = {}
@@ -1699,7 +1699,7 @@ iex_iexoptions_session_sbe_v1_01.logout_request_message.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Message
 
 iex_iexoptions_session_sbe_v1_01.client_heartbeat_message = {}
@@ -1718,7 +1718,7 @@ iex_iexoptions_session_sbe_v1_01.client_heartbeat_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message
 
 iex_iexoptions_session_sbe_v1_01.login_request_message = {}
@@ -1764,7 +1764,7 @@ iex_iexoptions_session_sbe_v1_01.login_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Session Payload: Branch
 
 iex_iexoptions_session_sbe_v1_01.client_session_payload = {}
@@ -1789,7 +1789,7 @@ iex_iexoptions_session_sbe_v1_01.client_session_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Session Message: Message of sbe schema iex.options.boe.session (schema id 20000)
 
 iex_iexoptions_session_sbe_v1_01.client_session_message = {}
@@ -1845,7 +1845,7 @@ iex_iexoptions_session_sbe_v1_01.client_session_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 iex_iexoptions_session_sbe_v1_01.client_payload = {}
@@ -1865,7 +1865,7 @@ iex_iexoptions_session_sbe_v1_01.client_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sbe Message: Iex Options length-framed Sbe Message sent by the User to Iex Options
 
 iex_iexoptions_session_sbe_v1_01.client_sbe_message = {}
@@ -1949,7 +1949,7 @@ local client_sbe_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Iex Options Binary Session Tcp Packet sent by the User to Iex Options
 
 iex_iexoptions_session_sbe_v1_01.client_packet = {}

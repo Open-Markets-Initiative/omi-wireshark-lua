@@ -78,7 +78,7 @@ end
 -- Jpx OseDerivatives Rewind Itch 2.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Message Count: The number of data messages being requested for resend
 
 jpx_osederivatives_rewind_itch_v2_2.requested_message_count = {}
@@ -106,7 +106,7 @@ jpx_osederivatives_rewind_itch_v2_2.requested_message_count.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence number of the first data message being requested for resend
 
 jpx_osederivatives_rewind_itch_v2_2.sequence_number = {}
@@ -134,7 +134,7 @@ jpx_osederivatives_rewind_itch_v2_2.sequence_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Same as Session in the packet header, only the session number of the current day can be
 -- set
 
@@ -165,7 +165,7 @@ end
 -- Dissect Jpx OseDerivatives Rewind Itch 2.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rewind Request Packet: Sent by the Itch user to the Itch server to request resend of lost
 -- multicast data
 

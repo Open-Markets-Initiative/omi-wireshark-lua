@@ -331,7 +331,7 @@ end
 -- NsxAustralia Nets MarketDataFeed Itch 4.2.55 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -372,7 +372,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_session = {}
@@ -397,7 +397,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.accepted_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Firm Id: The unique firm identifier for the aggressor order. Value of 0 indicates no
 -- applicable firm.
 
@@ -426,7 +426,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Type: Asset type code. Blank if not applicable.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type = {}
@@ -460,7 +460,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribute Type: Identifies the attribute type being referenced.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type = {}
@@ -499,7 +499,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribute Value: The value that has been set, according to the AttributeType. Decode using the
 -- Price Decimals for the orderbook, unless otherwise specified.
 
@@ -528,7 +528,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid: Current best buy price.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid = {}
@@ -556,7 +556,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Aggregated quantity at best bid price.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size = {}
@@ -584,7 +584,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer: Current best sell price.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer = {}
@@ -612,7 +612,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Aggregated quantity available at best offer price.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size = {}
@@ -640,7 +640,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board: Identifies the Board this orderbook trades on.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.board = {}
@@ -665,7 +665,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.board.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Firm Id: Firm ID of buy-side counterparty.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id = {}
@@ -693,7 +693,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type = {}
@@ -729,7 +729,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Auction type identifier. Blank if not applicable.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type = {}
@@ -763,7 +763,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.currency = {}
@@ -788,7 +788,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.currency.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_text = {}
@@ -809,7 +809,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Text identifier for the event.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_code = {}
@@ -850,7 +850,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Status: Current status of the event.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status = {}
@@ -884,7 +884,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The quantity executed.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity = {}
@@ -912,7 +912,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The price at which the execution occurred.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price = {}
@@ -940,7 +940,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry: Expiry/delist date/time in YYYYMMDDHHMMSS format. Zero indicates none.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry = {}
@@ -988,7 +988,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.dissect = function(buffer, 
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Code: The firm's text identifier.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_code = {}
@@ -1013,7 +1013,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Unique firm identifier.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id = {}
@@ -1041,7 +1041,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Identifies the Board for which this event applies. Left blank if not at Board level.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.group = {}
@@ -1066,7 +1066,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.group.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Orderbook: Unique orderbook identifier for the index.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook = {}
@@ -1094,7 +1094,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value: Value for the index, using the price decimals for the orderbook.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value = {}
@@ -1122,7 +1122,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code. Left blank if not applicable.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.isin = {}
@@ -1147,7 +1147,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.isin.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing: Listing date/time in YYYYMMDDHHMMSS format. Zero indicates none.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing = {}
@@ -1195,7 +1195,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.dissect = function(buffer,
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The day unique match identifier.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number = {}
@@ -1223,7 +1223,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Orderbook: Unique orderbook identifier for the index member.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook = {}
@@ -1251,7 +1251,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: Minimum order quantity. Maximum value indicates non-tradeable.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity = {}
@@ -1279,7 +1279,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanosecond: Nanoseconds since Epoch.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond = {}
@@ -1319,7 +1319,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Number: The new reference number for the order following its replacement.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number = {}
@@ -1347,7 +1347,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Id: Unique news item identifier.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id = {}
@@ -1375,7 +1375,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Text: News data. Null-terminated string, maximum 512 characters.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_text = {}
@@ -1416,7 +1416,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_text.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: The day unique reference number assigned to the new order.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number = {}
@@ -1444,7 +1444,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Verb: Buy/Sell indicator.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb = {}
@@ -1477,7 +1477,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook: Identifies the Orderbook for which this event applies. Set to 0 if not at Orderbook
 -- level.
 
@@ -1506,7 +1506,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Number: The original order number of the order being replaced.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number = {}
@@ -1534,7 +1534,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length = {}
@@ -1562,7 +1562,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.password = {}
@@ -1587,7 +1587,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.password.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the new order.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price = {}
@@ -1615,7 +1615,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals: Decimals for price field decoding. Price = Integer / 10^PriceDecimals.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals = {}
@@ -1643,7 +1643,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Starting Price for this Tick Size.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start = {}
@@ -1671,7 +1671,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Cross-reference to Price Tick Size [L] messages.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id = {}
@@ -1699,7 +1699,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if execution reflects in volume calculations.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable = {}
@@ -1732,7 +1732,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product: Identifies the Product for which this event applies. Left blank if not at Product level.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.product = {}
@@ -1757,7 +1757,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.product.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The total quantity of the order being added to the book.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity = {}
@@ -1785,7 +1785,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Decimals: Decimals for quantity field decoding. Quantity = Integer /
 -- 10^QuantityDecimals.
 
@@ -1814,7 +1814,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Start: Starting Quantity for this Tick Size.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start = {}
@@ -1842,7 +1842,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Table Id: Cross-reference to Quantity Tick Size [M] messages.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id = {}
@@ -1870,7 +1870,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Trading state reason. Blank if not applicable.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason = {}
@@ -1904,7 +1904,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Alpha 12: Reserved for future use.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reference_alpha_12 = {}
@@ -1929,7 +1929,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reference_alpha_12.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Null Terminated Char 256: Reference text for the news item (e.g. a URL, file pathname).
 -- Null-terminated string, maximum 256 characters.
 
@@ -1971,7 +1971,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reference_null_terminated_char_256
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code = {}
@@ -2004,7 +2004,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remarks: Security board remarks for conditional markets.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.remarks = {}
@@ -2029,7 +2029,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.remarks.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -2070,7 +2070,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -2096,7 +2096,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.requested_session.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Time: Event trigger time in nanoseconds since Epoch (UTC).
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time = {}
@@ -2124,7 +2124,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Code: Unique text identifier for the security.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_code = {}
@@ -2149,7 +2149,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Name: Descriptive name for the security.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_name = {}
@@ -2174,7 +2174,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.security_name.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Firm Id: Firm ID of sell-side counterparty.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id = {}
@@ -2202,7 +2202,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type = {}
@@ -2252,7 +2252,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type = {}
@@ -2289,7 +2289,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settle Date: Settlement date in YYYYMMDD format.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date = {}
@@ -2320,7 +2320,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Price: Theoretical price eligible for matching upon auction uncross.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price = {}
@@ -2348,7 +2348,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Quantity: Total quantity eligible for matching at current theoretical opening
 -- price.
 
@@ -2377,7 +2377,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: The incremental price step value.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size = {}
@@ -2405,7 +2405,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Id: Price Tick Size Table identifier, to be looked up from Orderbook Directory
 -- [R] messages.
 
@@ -2434,7 +2434,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since last ITCH Timestamp "T" message.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp = {}
@@ -2462,7 +2462,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Title: News Title. Null-terminated string, maximum 81 characters.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.title = {}
@@ -2503,7 +2503,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.title.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Indicator: Trade type. Blank for regular trade.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator = {}
@@ -2535,7 +2535,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Source: NSX source code (A-Z). Supplied only when TradeIndicator = B.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source = {}
@@ -2586,7 +2586,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state code for orderbook.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state = {}
@@ -2619,7 +2619,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2641,7 +2641,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type = {}
@@ -2669,7 +2669,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.username = {}
@@ -2694,7 +2694,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.username.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight: Index member's weighting as part of the index.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight = {}
@@ -2722,7 +2722,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Timestamp
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.composite_timestamp = {}
@@ -2777,7 +2777,7 @@ end
 -- Dissect NsxAustralia Nets MarketDataFeed Itch 4.2.55
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2797,7 +2797,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.end_of_session.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2817,7 +2817,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Message: This message disseminates index values to market participants.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value_message = {}
@@ -2867,7 +2867,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Member Directory Message: This message provides details about index members and their
 -- respective weightings within an index.
 
@@ -2922,7 +2922,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_member_directory_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Message: This message disseminates exchange news.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_message = {}
@@ -2988,7 +2988,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: This message is sent to provide information about off-book matching.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_message = {}
@@ -3066,7 +3066,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price Quantity Message: This message provides auction information including the
 -- theoretical opening price and quantity.
 
@@ -3141,7 +3141,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.indicative_price_quantity_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: This message indicates when an order in the orderbook has been modified.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_replace_message = {}
@@ -3199,7 +3199,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_replace_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: This message indicates when an order has been removed from the orderbook.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_delete_message = {}
@@ -3245,7 +3245,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_delete_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: This message is sent when a trade is cancelled.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.broken_trade_message = {}
@@ -3295,7 +3295,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.broken_trade_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: This message is sent when an order on the book is executed in
 -- whole or in part at a negotiated price different from the order price.
 
@@ -3358,7 +3358,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_with_price_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent when an order on the book is executed in whole or in
 -- part.
 
@@ -3421,7 +3421,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_executed_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: This message is sent when an order is added to the orderbook.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.add_order_message = {}
@@ -3487,7 +3487,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.add_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Directory Message: This message provides reference information about system participants.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_directory_message = {}
@@ -3537,7 +3537,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_directory_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Attribute Message: This message provides dynamic reference values for an orderbook.
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_attribute_message = {}
@@ -3595,7 +3595,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_attribute_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Trading Action Message: This message indicates the current trading state of an
 -- orderbook.
 
@@ -3650,7 +3650,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_trading_action_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Orderbook Directory Messages are transmitted during the reference
 -- data spin. Static data messages are sent at the beginning of the feed and contain exchange
 -- reference information.
@@ -3766,7 +3766,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook_directory_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Message: This message provides the quantity ticks (steps) for the orderbooks
 -- in the system. It should be used as a lookup from Orderbook Directory [R] messages.
 
@@ -3821,7 +3821,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: This message provides the price ticks (steps) for the orderbooks in the
 -- system. It should be used as a lookup from Orderbook Directory [R] messages.
 
@@ -3876,7 +3876,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: This message will be sent to provide information about events that are
 -- scheduled or triggered by the system. Events may occur at Orderbook, Board, Board+Product or
 -- System level.
@@ -3944,7 +3944,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.system_event_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Message: This message is sent to provide the time since Epoch. It should be used in
 -- combination with the Timestamp field of individual messages to determine the exact time for each
 -- message.
@@ -3995,7 +3995,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -4034,7 +4034,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -4128,7 +4128,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -4171,7 +4171,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_rejected_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -4225,7 +4225,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_accepted_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -4281,7 +4281,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.debug_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_payload = {}
@@ -4306,7 +4306,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_header = {}
@@ -4352,7 +4352,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_soup_bin_tcp_packet = {}
@@ -4433,7 +4433,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet = {}
@@ -4489,7 +4489,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet.dissect = function(b
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -4509,7 +4509,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.logout_request.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4529,7 +4529,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_heartbeat.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -4591,7 +4591,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_data_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -4646,7 +4646,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.login_request_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_payload = {}
@@ -4670,7 +4670,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_header = {}
@@ -4716,7 +4716,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_soup_bin_tcp_packet = {}
@@ -4797,7 +4797,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet = {}

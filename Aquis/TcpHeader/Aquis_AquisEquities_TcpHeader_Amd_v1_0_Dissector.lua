@@ -91,7 +91,7 @@ end
 -- Aquis AquisEquities TcpHeader Amd 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 aquis_aquisequities_tcpheader_amd_v1_0.msg_length = {}
@@ -119,7 +119,7 @@ aquis_aquisequities_tcpheader_amd_v1_0.msg_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 aquis_aquisequities_tcpheader_amd_v1_0.msg_type = {}
@@ -147,7 +147,7 @@ aquis_aquisequities_tcpheader_amd_v1_0.msg_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload
 
 aquis_aquisequities_tcpheader_amd_v1_0.payload = {}
@@ -175,7 +175,7 @@ aquis_aquisequities_tcpheader_amd_v1_0.payload.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 aquis_aquisequities_tcpheader_amd_v1_0.seq_no = {}
@@ -208,7 +208,7 @@ end
 -- Dissect Aquis AquisEquities TcpHeader Amd 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Aquis market data message header
 
 aquis_aquisequities_tcpheader_amd_v1_0.message_header = {}
@@ -258,7 +258,7 @@ aquis_aquisequities_tcpheader_amd_v1_0.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Aquis Amd Message
 
 aquis_aquisequities_tcpheader_amd_v1_0.message = {}
@@ -336,7 +336,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aquis Tcp Packet
 
 aquis_aquisequities_tcpheader_amd_v1_0.packet = {}

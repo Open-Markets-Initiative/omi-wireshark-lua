@@ -261,7 +261,7 @@ end
 -- Hkex HkexSecurities FullTickRefresh Omd 1.45 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest: Accrued interest of the security. 3 implied decimal places.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.accrued_interest = {}
@@ -295,7 +295,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.accrued_interest.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Quantity: IEV.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.aggregate_quantity = {}
@@ -323,7 +323,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.aggregate_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Maturity Date: Date of maturity of a bond security. YYYYMMDD.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.bond_maturity_date = {}
@@ -354,7 +354,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.bond_maturity_date.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Price: Call price for CBBC. See DecimalsInCallPrice for the number of decimal places. 0
 -- means Not available.
 
@@ -383,7 +383,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.call_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put Flag: Indicator of whether the warrant or structured product is a call or put option.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.call_put_flag = {}
@@ -417,7 +417,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.call_put_flag.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cas Flag: Indicates whether Closing Auction Session (CAS) is applicable to the security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.cas_flag = {}
@@ -450,7 +450,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.cas_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccass Flag: Indicates whether or not the security is a CCASS security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.ccass_flag = {}
@@ -483,7 +483,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.ccass_flag.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Ratio: Conversion ratio for Structured Product. 3 implied decimal places. 0 means Not
 -- available.
 
@@ -518,7 +518,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.conversion_ratio.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cooling Off End Time: Time when the cooling off period ends. Nanoseconds since Unix epoch UTC,
 -- precision to the nearest second.
 
@@ -547,7 +547,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.cooling_off_end_time.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cooling Off Start Time: Time when the cooling off period starts. Nanoseconds since Unix epoch
 -- UTC, precision to the nearest second.
 
@@ -576,7 +576,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.cooling_off_start_time.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: Coupon rate of a bond security. 3 implied decimal places.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.coupon_rate = {}
@@ -610,7 +610,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.coupon_rate.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code: Base currency code of the market segment.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.currency_code = {}
@@ -635,7 +635,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.currency_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Factor: Currency factor conversion. A non-zero value n means all price fields for this
 -- security should be interpreted as a value equal to the price multiplied by 10^n.
 
@@ -664,7 +664,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.currency_factor.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Rate: Rate, expressed in HKD for one foreign currency unit. 4 decimals implied.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.currency_rate = {}
@@ -698,7 +698,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.currency_rate.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Call Price: Number of decimal places in CallPrice. Not applicable if CallPrice = 0.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.decimals_in_call_price = {}
@@ -726,7 +726,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.decimals_in_call_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Entitlement: Number of decimal places in Entitlement. Not applicable if Entitlement =
 -- 0.
 
@@ -755,7 +755,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.decimals_in_entitlement.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Face Value: Number of decimal places in FaceValue. Not applicable if FaceValue = 0.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.decimals_in_face_value = {}
@@ -783,7 +783,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.decimals_in_face_value.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: Date of security delisting. YYYYMMDD. Value is 0 if no date exists.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.delisting_date = {}
@@ -819,7 +819,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.delisting_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Domain Stmt Security Code: Security code of the corresponding Domain Settlement Counter. Value is
 -- 0 if the security itself is already the domain settlement counter.
 
@@ -848,7 +848,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.domain_stmt_security_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dummy Security Flag: Dummy Security Flag.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.dummy_security_flag = {}
@@ -881,7 +881,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.dummy_security_flag.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efn Flag: EFN Indicator (Bonds Specific Data).
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.efn_flag = {}
@@ -914,7 +914,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.efn_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Date Time: End time of the trading status. Nanoseconds since Unix epoch UTC, precision to the
 -- nearest second. 0 if no time is available.
 
@@ -950,7 +950,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.end_date_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement: Entitlement of the warrant. See DecimalsInEntitlement for the number of decimal
 -- places. 0 means Not available.
 
@@ -979,7 +979,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.entitlement.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Face Value: Face value of a bond security. See DecimalsInFaceValue for the number of decimal
 -- places. 0 means Not available.
 
@@ -1008,7 +1008,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.face_value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Face Value Currency: Currency code of Face Value.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.face_value_currency = {}
@@ -1033,7 +1033,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.face_value_currency.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Reserved filler byte (OMD does not use payload compression)
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler = {}
@@ -1061,7 +1061,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_1 = {}
@@ -1089,7 +1089,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_1.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_2 = {}
@@ -1117,7 +1117,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_2.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 3: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_3 = {}
@@ -1145,7 +1145,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_3.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 37: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_37 = {}
@@ -1173,7 +1173,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_37.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_4 = {}
@@ -1201,7 +1201,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_4.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 44: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_44 = {}
@@ -1229,7 +1229,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_44.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 62: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_62 = {}
@@ -1257,7 +1257,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_62.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 63: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_63 = {}
@@ -1285,7 +1285,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.filler_63.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Filler 1: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.fourth_filler_1 = {}
@@ -1313,7 +1313,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.fourth_filler_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Text: Free text associated to the security. When there is no free text, spaces are present
 -- instead.
 
@@ -1349,7 +1349,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.free_text.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Instrument type of the security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.instrument_type = {}
@@ -1381,7 +1381,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.instrument_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Type: Investor type of a bond security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.investor_type = {}
@@ -1414,7 +1414,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.investor_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: ISIN code of the security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.isin_code = {}
@@ -1439,7 +1439,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.isin_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Sequence number with which the refresh is synchronized.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.last_seq_num = {}
@@ -1467,7 +1467,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.last_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Date: Date of security listing. YYYYMMDD. Value is 19000101 for unknown listing date.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.listing_date = {}
@@ -1503,7 +1503,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.listing_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Board lot size for the security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.lot_size = {}
@@ -1531,7 +1531,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.lot_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price: Lower price limit of at-auction Limit sell order in POS No Cancellation and Random
 -- Matching periods, or lower price of the allowed price band in CAS. 3 implied decimal places. 0
 -- means Not available.
@@ -1567,7 +1567,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.lower_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Broker Number: Broker number of the liquidity provider.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.lp_broker_number = {}
@@ -1595,7 +1595,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.lp_broker_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Market segment identifier.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.market_code = {}
@@ -1627,7 +1627,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.market_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Name: Market segment name.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.market_name = {}
@@ -1652,7 +1652,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.market_name.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.msg_count = {}
@@ -1680,7 +1680,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.msg_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Length of the message including this field
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.msg_size = {}
@@ -1708,7 +1708,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.msg_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Code identifying this message type
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.msg_type = {}
@@ -1751,7 +1751,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.msg_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Liquidity Providers: Number of liquidity providers within this message. 1 to 50.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.no_liquidity_providers = {}
@@ -1779,7 +1779,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.no_liquidity_providers.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Underlying Securities: Number of underlying securities if the underlying security is defined
 -- in Security Definition (11) message. 0 for structured product of which the underlying is not a
 -- security defined in Security Definition, 1 for structured product of which the underlying is
@@ -1810,7 +1810,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.no_underlying_securities.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Warrants Per Entitlement: Number of warrants per entitlement. Not applicable if Entitlement =
 -- 0.
 
@@ -1839,7 +1839,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.no_warrants_per_entitlement.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Securities: Number of securities within the market segment.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.number_of_securities = {}
@@ -1867,7 +1867,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.number_of_securities.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Order rank information for the order position within the order book for each
 -- security.
 
@@ -1896,7 +1896,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.order_book_position.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier for each order performed within the trading day. Values may not be
 -- consecutive.
 
@@ -1925,7 +1925,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.order_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Imbalance Direction: Indicates the imbalance direction when the matchable buy quantity and
 -- sell quantity at IEP are not equal.
 
@@ -1967,7 +1967,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.order_imbalance_direction.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Imbalance Quantity: The absolute difference between the matchable buy quantity and sell
 -- quantity at IEP. Value should be ignored if Order Imbalance Direction is space.
 
@@ -1996,7 +1996,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.order_imbalance_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order type.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.order_type = {}
@@ -2029,7 +2029,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.order_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet including this field
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.pkt_size = {}
@@ -2057,7 +2057,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.pkt_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Flag: Indicates whether Pre-Opening Session (POS) is applicable to the security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.pos_flag = {}
@@ -2090,7 +2090,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.pos_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Lower Limit: Lower price limit of all orders in POS Order Input period, and At-auction Limit
 -- buy order in POS No Cancellation and Random Matching periods. 3 implied decimal places. 0 means
 -- Not available.
@@ -2126,7 +2126,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.pos_lower_limit.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pos Upper Limit: Upper price limit of all orders in POS Order Input period, and At-auction Limit
 -- sell order in POS No Cancellation and Random Matching periods. 3 implied decimal places. 0 means
 -- Not available.
@@ -2162,7 +2162,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.pos_upper_limit.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Closing Price: Previous closing price of the security, or NAV published by issuer for
 -- ETF or L&I Product on the trading day before its first day listing. 3 implied decimal places.
 
@@ -2197,7 +2197,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.previous_closing_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price. 3 implied decimal places.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.price = {}
@@ -2231,7 +2231,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Type: Product type of the security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.product_type = {}
@@ -2281,7 +2281,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.product_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.quantity = {}
@@ -2309,7 +2309,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.quantity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Reference price of the security for order input in POS and CAS. 3 implied
 -- decimal places. 0 if the reference price is not available.
 
@@ -2344,7 +2344,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.reference_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Filler 1: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.second_filler_1 = {}
@@ -2372,7 +2372,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.second_filler_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Code: Uniquely identifies a security available for trading. 5 digit security codes with
 -- possible values 1 to 99999.
 
@@ -2401,7 +2401,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.security_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Name Gb: Security name in Simplified Chinese using Unicode UTF-16LE encoding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.security_name_gb = {}
@@ -2429,7 +2429,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.security_name_gb.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Name Gccs: Security name in Traditional Chinese using Unicode UTF-16LE encoding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.security_name_gccs = {}
@@ -2457,7 +2457,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.security_name_gccs.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Short Name: Security short name.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.security_short_name = {}
@@ -2482,7 +2482,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.security_short_name.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time of the packet — nanoseconds since Unix epoch UTC (precision to millisecond)
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.send_time = {}
@@ -2510,7 +2510,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.send_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.seq_num = {}
@@ -2538,7 +2538,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Flag: Indicator for short-sell authorization.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.short_sell_flag = {}
@@ -2571,7 +2571,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.short_sell_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.side = {}
@@ -2604,7 +2604,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.side.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Table Code: Spread table code of the security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.spread_table_code = {}
@@ -2637,7 +2637,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.spread_table_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stamp Duty Flag: Indicator for stamp duty requirement.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.stamp_duty_flag = {}
@@ -2670,7 +2670,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.stamp_duty_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date Time: Start time of the trading status. Nanoseconds since Unix epoch UTC, precision to
 -- the nearest second. 0 if no time is available.
 
@@ -2706,7 +2706,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.start_date_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price 1: Strike price of the security if it has only one strike price, or Lower strike
 -- price of the security if it has lower and upper strike prices. 3 implied decimal places.
 
@@ -2741,7 +2741,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.strike_price_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price 2: Upper strike price of the security if it has lower and upper strike prices. 3
 -- implied decimal places. Value is 0 if the security has only one strike price.
 
@@ -2776,7 +2776,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.strike_price_2.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Style: Style of the warrant.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.style = {}
@@ -2814,7 +2814,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.style.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspension Indicator: Indicate whether the security is currently halted/suspended for trading.
 -- 'Resume' means the security is now available for trading.
 
@@ -2848,7 +2848,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.suspension_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Filler 1: Padding.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.third_filler_1 = {}
@@ -2876,7 +2876,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.third_filler_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Ses Control Flag: Indicates how control of trading session and sub-session transitions
 -- are performed.
 
@@ -2910,7 +2910,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.trading_ses_control_flag.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Ses Status: Status of the current trading session.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.trading_ses_status = {}
@@ -2948,7 +2948,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.trading_ses_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id: Trading session sub-identifier.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.trading_session_sub_id = {}
@@ -2995,7 +2995,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.trading_session_sub_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Code: 5-digit code identifying the underlying security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.underlying_security_code = {}
@@ -3023,7 +3023,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.underlying_security_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price: Upper price limit of at-auction Limit buy order in POS No Cancellation and Random
 -- Matching periods, or upper price of the allowed price band in CAS. 3 implied decimal places. 0
 -- means Not available.
@@ -3059,7 +3059,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.upper_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Flag: Indicates whether Volatility Control Mechanism (VCM) is applicable to the security.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.vcm_flag = {}
@@ -3092,7 +3092,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.vcm_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Lower Price: Lower price in the price band allowed during the cooling off period. 3 implied
 -- decimal places.
 
@@ -3127,7 +3127,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.vcm_lower_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Reference Price: Reference Price for the cooling off period. 3 implied decimal places.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.vcm_reference_price = {}
@@ -3161,7 +3161,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.vcm_reference_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Upper Price: Upper price in the price band allowed during the cooling off period. 3 implied
 -- decimal places.
 
@@ -3196,7 +3196,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.vcm_upper_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Maturity Date: Date of maturity of a bond security. YYYYMMDD.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.warrant_maturity_date = {}
@@ -3227,7 +3227,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.warrant_maturity_date.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Type: Warrant type of the warrant.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.warrant_type = {}
@@ -3266,7 +3266,7 @@ end
 -- Dissect Hkex HkexSecurities FullTickRefresh Omd 1.45
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Trigger Message: The VCM Trigger message is generated whenever a cooling off period is
 -- triggered by Volatility Control Mechanism (VCM).
 
@@ -3329,7 +3329,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.vcm_trigger_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: The Security Status message is generated at the start of the business
 -- day if the security is not available for trading, and whenever a security state changes.
 
@@ -3384,7 +3384,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.security_status_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message: The Trading Session Status provides information on the status of
 -- a market segment. It is sent whenever there is change of trading session. This message may be
 -- sent on a separate multicast channel from order and trade data and therefore may not be
@@ -3465,7 +3465,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.trading_session_status_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complete Message: This message is published to mark the end of a refresh.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.refresh_complete_message = {}
@@ -3507,7 +3507,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.refresh_complete_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Message: Reference price, lower and upper price limits for order input during an
 -- applicable auction session (POS or CAS). Sent again when there is any change.
 
@@ -3562,7 +3562,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.reference_price_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Rate Message: The Currency Rate message provides the foreign exchange conversion rates
 -- between various foreign currencies and the Hong Kong dollar.
 
@@ -3629,7 +3629,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.currency_rate_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provider: Repeating group of liquidity providers.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.liquidity_provider = {}
@@ -3677,7 +3677,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.liquidity_provider.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provider Message: The Liquidity Provider message is generated at the start of the
 -- business day for securities that have at least one liquidity provider.
 
@@ -3739,7 +3739,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.liquidity_provider_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security: Repeating group of underlying security references.
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.underlying_security = {}
@@ -3795,7 +3795,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.underlying_security.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entitlement Composite: Warrant entitlement scaled at runtime by DecimalsInEntitlement. 0 mantissa
 -- means Not available.
 
@@ -3849,7 +3849,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.entitlement_composite.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Price Composite: CBBC call price scaled at runtime by DecimalsInCallPrice. 0 mantissa means
 -- Not available.
 
@@ -3903,7 +3903,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.call_price_composite.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Face Value Composite: Bond face value scaled at runtime by DecimalsInFaceValue. 0 mantissa means
 -- Not available.
 
@@ -3957,7 +3957,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.face_value_composite.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message: The Security Definition message contains all the reference data for
 -- a security. Security Definition messages may be received intraday (for example the FreeText field
 -- may be updated during the day).
@@ -4315,7 +4315,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.security_definition_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Definition Message: The Market Definition message is generated at the start of the
 -- business day for each market segment.
 
@@ -4370,7 +4370,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.market_definition_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Imbalance Message: The Order Imbalance message provides order imbalance information at the
 -- Indicative Equilibrium Price (IEP) during the Pre-Opening Session (POS) and Closing Auction
 -- Session (CAS).
@@ -4438,7 +4438,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.order_imbalance_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Equilibrium Price Message: The Indicative Equilibrium Price (IEP) message is generated
 -- whenever there is change of the IEP or Indicative Equilibrium Volume (IEV) during Pre-Opening
 -- Session (POS) or Closing Auction Session (CAS). The IEP is 0 when IEP does not exist.
@@ -4490,7 +4490,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.indicative_equilibrium_price_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: The Add Order message is generated when a new order is inserted into the order
 -- book. The OrderId is unique per security but will not increment consecutively. Note for
 -- Securities instruments the OrderBookPosition is always set to zero.
@@ -4566,7 +4566,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.add_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.payload = {}
@@ -4597,7 +4597,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Header: Omd message header
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.msg_header = {}
@@ -4643,7 +4643,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.msg_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.message = {}
@@ -4709,7 +4709,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Omd packet header (no payload compression; byte 3 is Filler)
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.packet_header = {}
@@ -4771,7 +4771,7 @@ hkex_hkexsecurities_fulltickrefresh_omd_v1_45.packet_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Omd Udp Packet
 
 hkex_hkexsecurities_fulltickrefresh_omd_v1_45.packet = {}

@@ -406,7 +406,7 @@ end
 -- Nasdaq GemxOptions Otto Ouch 2.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -447,7 +447,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.accepted_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.accepted_session = {}
@@ -472,7 +472,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.accepted_session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Qty: Quantity being allocated to the specified clearing configuration
 
 nasdaq_gemxoptions_otto_ouch_v2_2.alloc_qty = {}
@@ -500,7 +500,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.alloc_qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alo Inst
 
 nasdaq_gemxoptions_otto_ouch_v2_2.alo_inst = {}
@@ -534,7 +534,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.alo_inst.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Alloc Pct: Order Allocation percentage 0 <= n <= 40. 0 for Simple and Complex
 -- Solicitation. Side of the primary part of the Cross Order. Contra part is implied to be on the
 -- opposite side.
@@ -564,7 +564,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.auction_alloc_pct.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Event: U-Auction Update
 
 nasdaq_gemxoptions_otto_ouch_v2_2.auction_event = {}
@@ -592,7 +592,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.auction_event.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Identifies the Auction being responded. 0 if this order is not an auction response.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.auction_id = {}
@@ -620,7 +620,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.auction_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: See Auction Type Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.auction_type = {}
@@ -659,7 +659,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.auction_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Response Price: BestResponsePrice of 0 is valid for Exposure auctions if
 
 nasdaq_gemxoptions_otto_ouch_v2_2.best_response_price = {}
@@ -693,7 +693,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.best_response_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Response Size: Aggregated quantity at Best response price; 0 if not
 
 nasdaq_gemxoptions_otto_ouch_v2_2.best_response_size = {}
@@ -721,7 +721,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.best_response_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: See Cancel Reason
 
 nasdaq_gemxoptions_otto_ouch_v2_2.cancel_reason = {}
@@ -764,7 +764,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.cancel_reason.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: See Order Capacity Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.capacity = {}
@@ -826,7 +826,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.capacity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: See Client Order Id
 
 nasdaq_gemxoptions_otto_ouch_v2_2.cl_ord_id = {}
@@ -851,7 +851,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.cl_ord_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Request Id: Client's identifier of the request. It is echoed back with either Mass Cancel
 -- Response or Reject
 
@@ -887,7 +887,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.cl_request_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account: Sub-account/MM Identifier at the registered exchange
 
 nasdaq_gemxoptions_otto_ouch_v2_2.clearing_account = {}
@@ -912,7 +912,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.clearing_account.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_gemxoptions_otto_ouch_v2_2.client_packet_type = {}
@@ -948,7 +948,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.client_packet_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only
 
 nasdaq_gemxoptions_otto_ouch_v2_2.closing_only = {}
@@ -981,7 +981,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.closing_only.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Type
 
 nasdaq_gemxoptions_otto_ouch_v2_2.closing_type = {}
@@ -1015,7 +1015,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.closing_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta
 
 nasdaq_gemxoptions_otto_ouch_v2_2.cmta = {}
@@ -1043,7 +1043,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.cmta.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Capacity: See Order Capacity Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_capacity = {}
@@ -1105,7 +1105,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_capacity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cl Ord Id: See Client Order Id
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_cl_ord_id = {}
@@ -1130,7 +1130,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_cl_ord_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Clearing Account: Sub-account/MM Identifier at the registered exchange
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_clearing_account = {}
@@ -1155,7 +1155,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_clearing_account.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cmta: CMTA
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_cmta = {}
@@ -1183,7 +1183,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_cmta.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cust Acct: Account on the customer system (pass-through)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_cust_acct = {}
@@ -1208,7 +1208,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_cust_acct.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Occ Account: OCC # to use for clearing (give up)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_occ_account = {}
@@ -1236,7 +1236,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_occ_account.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Id: Day-unique Order identifier assigned by exchange
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_order_id = {}
@@ -1264,7 +1264,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_order_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Type
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_order_type = {}
@@ -1297,7 +1297,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_order_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Position Effect Mask: See Position Effect Mask Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_position_effect_mask = {}
@@ -1325,7 +1325,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_position_effect_mask.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Price: Limit price. Should be set to 0 if Order Type = M.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_price = {}
@@ -1359,7 +1359,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Quantity: Number of contracts
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_quantity = {}
@@ -1387,7 +1387,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Stock Leg Mpid: Give-up for the stock leg
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_stock_leg_mpid = {}
@@ -1412,7 +1412,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_stock_leg_mpid.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Stock Leg Short Sale
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contra_stock_leg_short_sale = {}
@@ -1446,7 +1446,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contra_stock_leg_short_sale.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Underlying Deliverable size
 
 nasdaq_gemxoptions_otto_ouch_v2_2.contract_size = {}
@@ -1474,7 +1474,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.contract_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: CrossId of the trade being modified
 
 nasdaq_gemxoptions_otto_ouch_v2_2.cross_id = {}
@@ -1502,7 +1502,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.cross_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: See Auction Type Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.cross_type = {}
@@ -1536,7 +1536,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.cross_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Acct: Account on the customer system (pass-through)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.cust_acct = {}
@@ -1561,7 +1561,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.cust_acct.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_gemxoptions_otto_ouch_v2_2.debug_text = {}
@@ -1582,7 +1582,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.debug_text.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosure Mask: See Disclosure Mask Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.disclosure_mask = {}
@@ -1610,7 +1610,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.disclosure_mask.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display High Qty: If DisplayMethod = Random
 
 nasdaq_gemxoptions_otto_ouch_v2_2.display_high_qty = {}
@@ -1638,7 +1638,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.display_high_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Low Qty: If DisplayMethod = Random
 
 nasdaq_gemxoptions_otto_ouch_v2_2.display_low_qty = {}
@@ -1666,7 +1666,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.display_low_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Method
 
 nasdaq_gemxoptions_otto_ouch_v2_2.display_method = {}
@@ -1700,7 +1700,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.display_method.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Initial Display Quantity
 
 nasdaq_gemxoptions_otto_ouch_v2_2.display_qty = {}
@@ -1728,7 +1728,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.display_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display When
 
 nasdaq_gemxoptions_otto_ouch_v2_2.display_when = {}
@@ -1762,7 +1762,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.display_when.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Time: Agreed upon time for the stopped price. UTC time in milliseconds.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.effective_time = {}
@@ -1790,7 +1790,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.effective_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes
 
 nasdaq_gemxoptions_otto_ouch_v2_2.event_code = {}
@@ -1829,7 +1829,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Source
 
 nasdaq_gemxoptions_otto_ouch_v2_2.event_source = {}
@@ -1866,7 +1866,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.event_source.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Flag
 
 nasdaq_gemxoptions_otto_ouch_v2_2.exec_flag = {}
@@ -1899,7 +1899,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.exec_flag.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expir Day: Expiration Day (1-31)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.expir_day = {}
@@ -1927,7 +1927,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.expir_day.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expir Mon: Expiration Month (1-12)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.expir_mon = {}
@@ -1955,7 +1955,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.expir_mon.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expir Year: Expiration Year (less 2000)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.expir_year = {}
@@ -1983,7 +1983,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.expir_year.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Firm ID (e.g. ABCD, 123A)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.firm_id = {}
@@ -2018,7 +2018,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.firm_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flash Inst: Only non-customer orders can opt out of Flash Auction This instruction is ignored for
 -- complex orders
 
@@ -2054,7 +2054,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.flash_inst.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument ID, as specified by Option Directory notifications
 
 nasdaq_gemxoptions_otto_ouch_v2_2.instrument_id = {}
@@ -2082,7 +2082,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.instrument_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Scope of the deletion request: FirmID/ProductID/InstrumentType (requires
 -- ProductID). InstrumentID must be set to 0.
 
@@ -2118,7 +2118,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.instrument_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iso
 
 nasdaq_gemxoptions_otto_ouch_v2_2.iso = {}
@@ -2151,7 +2151,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.iso.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kill Action
 
 nasdaq_gemxoptions_otto_ouch_v2_2.kill_action = {}
@@ -2185,7 +2185,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.kill_action.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Id: the InstrumentId field. Only meaningful for OrdExecType C or D.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.leg_id = {}
@@ -2213,7 +2213,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.leg_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument Id: Leg Instrument ID. Only populated for OrdExecType=C. Zero otherwise. 0-based
 -- LegId within complex instrument identified by
 
@@ -2242,7 +2242,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.leg_instrument_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: 1 <= n <= 9,999
 
 nasdaq_gemxoptions_otto_ouch_v2_2.leg_ratio = {}
@@ -2270,7 +2270,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.leg_ratio.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 nasdaq_gemxoptions_otto_ouch_v2_2.leg_side = {}
@@ -2303,7 +2303,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.leg_side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Type
 
 nasdaq_gemxoptions_otto_ouch_v2_2.leg_type = {}
@@ -2336,7 +2336,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.leg_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Ind: See Liquidity (Maker/Taker) Field Codes
 
 nasdaq_gemxoptions_otto_ouch_v2_2.liquidity_ind = {}
@@ -2419,7 +2419,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.liquidity_ind.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: MatchId of the trade to be modified
 
 nasdaq_gemxoptions_otto_ouch_v2_2.match_id = {}
@@ -2447,7 +2447,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.match_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: 0 or Quantity
 
 nasdaq_gemxoptions_otto_ouch_v2_2.min_qty = {}
@@ -2475,7 +2475,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.min_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv
 
 nasdaq_gemxoptions_otto_ouch_v2_2.mpv = {}
@@ -2509,7 +2509,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.mpv.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Cancelled: Number of order cancelled
 
 nasdaq_gemxoptions_otto_ouch_v2_2.num_cancelled = {}
@@ -2537,7 +2537,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.num_cancelled.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Legs: Number or legs (2-10)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.num_legs = {}
@@ -2565,7 +2565,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.num_legs.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Pending: Number of order where cancelation is pending due to paused instrument state
 
 nasdaq_gemxoptions_otto_ouch_v2_2.num_pending = {}
@@ -2593,7 +2593,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.num_pending.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Splits: Number of parties this trade is being split into (1 <= n <= 10)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.num_splits = {}
@@ -2621,7 +2621,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.num_splits.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occ Account: OCC # to use for clearing (give up)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.occ_account = {}
@@ -2649,7 +2649,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.occ_account.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Closed = "C" Carry Forward = Blank Space
 
 nasdaq_gemxoptions_otto_ouch_v2_2.open_close = {}
@@ -2677,7 +2677,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.open_close.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_gemxoptions_otto_ouch_v2_2.option_type = {}
@@ -2710,7 +2710,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.option_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Exec Type: Instrument ID, as specified by Instrument Directory
 
 nasdaq_gemxoptions_otto_ouch_v2_2.ord_exec_type = {}
@@ -2745,7 +2745,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.ord_exec_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: See Order Capacity Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.order_capacity = {}
@@ -2807,7 +2807,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.order_capacity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-unique Order identifier assigned by exchange
 
 nasdaq_gemxoptions_otto_ouch_v2_2.order_id = {}
@@ -2835,7 +2835,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.order_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 nasdaq_gemxoptions_otto_ouch_v2_2.order_type = {}
@@ -2869,7 +2869,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.order_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: no open order with such identifier is found, request is rejected.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.orig_cl_ord_id = {}
@@ -2894,7 +2894,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.orig_cl_ord_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Order Id: Exchange ID of the replaced order
 
 nasdaq_gemxoptions_otto_ouch_v2_2.orig_order_id = {}
@@ -2922,7 +2922,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.orig_order_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.packet_length = {}
@@ -2950,7 +2950,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.packet_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_gemxoptions_otto_ouch_v2_2.password = {}
@@ -2975,7 +2975,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.password.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Msg Type: Type of the message placed in pending state
 
 nasdaq_gemxoptions_otto_ouch_v2_2.pending_msg_type = {}
@@ -3003,7 +3003,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.pending_msg_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Reason
 
 nasdaq_gemxoptions_otto_ouch_v2_2.pending_reason = {}
@@ -3035,7 +3035,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.pending_reason.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Persist Inst
 
 nasdaq_gemxoptions_otto_ouch_v2_2.persist_inst = {}
@@ -3068,7 +3068,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.persist_inst.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Effect Mask: See Position Effect Mask Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.position_effect_mask = {}
@@ -3096,7 +3096,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.position_effect_mask.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Preferred Party: IFI of the preferred Market Maker. Blank if none.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.preferred_party = {}
@@ -3131,7 +3131,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.preferred_party.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price. Should be set to 0 if Order Type = M.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.price = {}
@@ -3165,7 +3165,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Protection
 
 nasdaq_gemxoptions_otto_ouch_v2_2.price_protection = {}
@@ -3198,7 +3198,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.price_protection.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Capacity: See Order Capacity Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_capacity = {}
@@ -3260,7 +3260,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_capacity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Cl Ord Id: See Client Order Id
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_cl_ord_id = {}
@@ -3285,7 +3285,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_cl_ord_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Clearing Account: Sub-account/MM Identifier at the registered exchange
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_clearing_account = {}
@@ -3310,7 +3310,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_clearing_account.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Cmta: CMTA
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_cmta = {}
@@ -3338,7 +3338,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_cmta.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Cust Acct: Account on the customer system (pass-through)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_cust_acct = {}
@@ -3363,7 +3363,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_cust_acct.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Occ Account: OCC # to use for clearing (give up)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_occ_account = {}
@@ -3391,7 +3391,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_occ_account.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Order Id: Day-unique Order identifier assigned by exchange
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_order_id = {}
@@ -3419,7 +3419,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_order_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Position Effect Mask: See Position Effect Mask Field
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_position_effect_mask = {}
@@ -3447,7 +3447,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_position_effect_mask.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Price: Limit price. Primary Side of a Cross order cannot be Market.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_price = {}
@@ -3481,7 +3481,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Quantity: Number of contracts
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_quantity = {}
@@ -3509,7 +3509,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Stock Leg Mpid: Give-up for the stock leg
 
 nasdaq_gemxoptions_otto_ouch_v2_2.primary_stock_leg_mpid = {}
@@ -3534,7 +3534,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_stock_leg_mpid.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Stock Leg Short Sale: If this is a multi-leg order for a stock combo where stock leg is
 -- to sell StockLegShortSale may be set to H or E. In all other cases value N should be used.
 
@@ -3569,7 +3569,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.primary_stock_leg_short_sale.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: notifications. Must be populated if Scope=P and UnderlyingSymbol not populated.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.product_id = {}
@@ -3597,7 +3597,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.product_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Name: Product (Underlying) name; must be provided if ProductID =0
 
 nasdaq_gemxoptions_otto_ouch_v2_2.product_name = {}
@@ -3622,7 +3622,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.product_name.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of contracts
 
 nasdaq_gemxoptions_otto_ouch_v2_2.quantity = {}
@@ -3650,7 +3650,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Number of contracts
 
 nasdaq_gemxoptions_otto_ouch_v2_2.quantity_short = {}
@@ -3678,7 +3678,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.quantity_short.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Match Id: For TransType=C indicates MatchId of the original trade. 0(zero) for TransType=A,B
 
 nasdaq_gemxoptions_otto_ouch_v2_2.ref_match_id = {}
@@ -3706,7 +3706,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.ref_match_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: Reason for the reject
 
 nasdaq_gemxoptions_otto_ouch_v2_2.reject_code = {}
@@ -3792,7 +3792,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.reject_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Msg Type: Type of the message being rejected
 
 nasdaq_gemxoptions_otto_ouch_v2_2.reject_msg_type = {}
@@ -3820,7 +3820,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.reject_msg_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_gemxoptions_otto_ouch_v2_2.reject_reason_code = {}
@@ -3853,7 +3853,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.reject_reason_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -3894,7 +3894,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.requested_sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -3920,7 +3920,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.requested_session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope: specified FirmID/InstrumentID (requires InstrumentID). ProductID must be set to 0.
 -- FirmID/InstrumentType. ProductId and InstrumentId must be set to zero(0). Product (Underlying)
 -- ID, as specified by Option Directory
@@ -3956,7 +3956,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.scope.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Industry assigned security symbol for the option contract
 
 nasdaq_gemxoptions_otto_ouch_v2_2.security_symbol = {}
@@ -3981,7 +3981,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.security_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_gemxoptions_otto_ouch_v2_2.sequenced_message_type = {}
@@ -4031,7 +4031,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.sequenced_message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_gemxoptions_otto_ouch_v2_2.server_packet_type = {}
@@ -4068,7 +4068,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.server_packet_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 nasdaq_gemxoptions_otto_ouch_v2_2.side = {}
@@ -4103,7 +4103,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Leg Mpid: Give-up for the stock leg
 
 nasdaq_gemxoptions_otto_ouch_v2_2.stock_leg_mpid = {}
@@ -4128,7 +4128,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.stock_leg_mpid.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Leg Short Sale: If this is a multi-leg order for a stock combo where stock leg is on the
 -- Sell side StockLegShortSale may be set to H or E. In all other cases value N should be used.
 
@@ -4163,7 +4163,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.stock_leg_short_sale.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Venue: See Stock Execution Venues
 
 nasdaq_gemxoptions_otto_ouch_v2_2.stock_venue = {}
@@ -4201,7 +4201,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.stock_venue.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 nasdaq_gemxoptions_otto_ouch_v2_2.strike_price = {}
@@ -4235,7 +4235,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.strike_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription: A list of notification types to be included in the current session. This field can
 -- contain 0 or more types and should be padded with spaces on the right: S=Simple Instrument
 -- Directory, s=Complex Instrument Directory, H=Instrument Trading Action, A=Auction Notification,
@@ -4263,7 +4263,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.subscription.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Partition: For future use
 
 nasdaq_gemxoptions_otto_ouch_v2_2.system_partition = {}
@@ -4291,7 +4291,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.system_partition.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Firm Id: Firm ID being targeted by the Kill Switch Request
 
 nasdaq_gemxoptions_otto_ouch_v2_2.target_firm_id = {}
@@ -4316,7 +4316,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.target_firm_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tif: See Time in Force Field (TIF)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.tif = {}
@@ -4350,7 +4350,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.tif.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight
 
 nasdaq_gemxoptions_otto_ouch_v2_2.timestamp = {}
@@ -4409,7 +4409,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.timestamp.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable
 
 nasdaq_gemxoptions_otto_ouch_v2_2.tradable = {}
@@ -4442,7 +4442,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.tradable.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: assumed to be Trading unless notified as Halted by this message.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.trading_state = {}
@@ -4475,7 +4475,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.trading_state.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trans Type
 
 nasdaq_gemxoptions_otto_ouch_v2_2.trans_type = {}
@@ -4509,7 +4509,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.trans_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: option symbol. Must be populated if Scope = P and ProductID not populated.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.underlying_symbol = {}
@@ -4534,7 +4534,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.underlying_symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_gemxoptions_otto_ouch_v2_2.unsequenced_message_type = {}
@@ -4575,7 +4575,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.unsequenced_message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_gemxoptions_otto_ouch_v2_2.username = {}
@@ -4605,7 +4605,7 @@ end
 -- Dissect Nasdaq GemxOptions Otto Ouch 2.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -4625,7 +4625,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.end_of_session_packet.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4645,7 +4645,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.server_heartbeat_packet.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Response Message: A Pending Response is sent when a request cannot be immediately, fully
 -- processed or validated, and indicates that the final status of the request is not yet known.
 
@@ -4708,7 +4708,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.pending_response_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Reject is sent in response to a Request that is deemed invalid. Reject message
 -- contains error code explaining the reason for rejection
 
@@ -4763,7 +4763,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.reject_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Response Message: Subscription Response is sent after a valid Subscription Request
 -- has been processed.
 
@@ -4814,7 +4814,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.subscription_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Trade Response Message: Modify Trade Response is sent when a valid Modify Trade Request is
 -- accepted.
 
@@ -4877,7 +4877,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.modify_trade_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Complex Instrument Response Message: Add Complex Instrument Response is sent out when new or
 -- existing complex strategy requested via Add Complex Instrument Request is successfully created.
 
@@ -4932,7 +4932,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.add_complex_instrument_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response Message: Mass Cancel Response is sent out upon completion of processing of a
 -- valid Mass Cancel Request.
 
@@ -4991,7 +4991,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.mass_cancel_response_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Kill Switch Notification Message: The Member Kill Switch Notification informs of:
 
 nasdaq_gemxoptions_otto_ouch_v2_2.member_kill_switch_notification_message = {}
@@ -5049,7 +5049,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.member_kill_switch_notification_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Order Accepted Message: This message acknowledges the receipt and acceptance of a valid New
 -- Cross Order.
 
@@ -5236,7 +5236,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.cross_order_accepted_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Details Message: A Trade Details message contains additional details, specifically clearing
 -- information. This message is sent out with a nominal delay after Order Executed message.
 
@@ -5387,7 +5387,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.trade_details_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed Message informs you that all or part of an order has been
 -- executed. This message is used for simple as well as complex instruments.
 
@@ -5490,7 +5490,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.order_executed_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Message: An Order Cancelled Message informs you that an order has been fully
 -- cancelled. This could be acknowledging a Cancel Order Message, or it could be the result of the
 -- order being cancelled automatically by the system.
@@ -5550,7 +5550,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.order_cancelled_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: This message acknowledges the receipt and acceptance of a valid Replace
 -- Order Message. Like Order Accepted Message, Order Replaced Message always comes before any Order
 -- Executed Messages or Order Cancelled Messages for the replacement.
@@ -5666,7 +5666,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.order_replaced_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Short Form Message: This message is used to acknowledge a valid order submitted
 -- via New Order (Short Form).
 
@@ -5773,7 +5773,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.order_accepted_short_form_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Long Form Message: This message is used to acknowledge a valid order submitted via
 -- New Order (Long Form).
 
@@ -5940,7 +5940,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.order_accepted_long_form_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: Auction Notification message announces that a new Auction has
 -- started in the market for Nasdasq ISE (ISE), Nasdaq GEMX (GEMX), Nasdaq MRX (MRX) and Nasdaq BX
 -- (BX).
@@ -6048,7 +6048,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.auction_notification_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Action Message: This message notifies of changes to the trading status of an
 -- instrument.
 
@@ -6103,7 +6103,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.instrument_trading_action_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Directory Legs: Leg Definitions (2-10)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.complex_directory_legs = {}
@@ -6167,7 +6167,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.complex_directory_legs.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Directory Message: This message is sent whenever new complex strategy is
 -- created on the system. - InstrumentId of a complex strategy is unique for the trading day across
 -- both simple and complex instruments.
@@ -6245,7 +6245,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.complex_instrument_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Instrument Directory Message: At the start of each trading day and during intra-day market
 -- state changes, the system disseminates directory messages for all symbols trading on the system.
 
@@ -6348,7 +6348,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.simple_instrument_directory_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event message informs of a market or a session-level event.
 
 nasdaq_gemxoptions_otto_ouch_v2_2.system_event_message = {}
@@ -6394,7 +6394,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.system_event_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -6433,7 +6433,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.sequenced_message.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -6527,7 +6527,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.sequenced_data_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -6570,7 +6570,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.login_rejected_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -6624,7 +6624,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.login_accepted_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -6680,7 +6680,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.debug_packet.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_gemxoptions_otto_ouch_v2_2.server_payload = {}
@@ -6705,7 +6705,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.server_payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_gemxoptions_otto_ouch_v2_2.server_packet_header = {}
@@ -6751,7 +6751,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.server_packet_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_gemxoptions_otto_ouch_v2_2.server_soup_bin_tcp_packet = {}
@@ -6832,7 +6832,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_gemxoptions_otto_ouch_v2_2.server_packet = {}
@@ -6886,7 +6886,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.server_packet.dissect = function(buffer, packe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -6906,7 +6906,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.logout_request_packet.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -6926,7 +6926,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.client_heartbeat_packet.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Request Message: OTTO protocol specifies a number of notification message types that
 -- can be sent to the client optionally.
 
@@ -6977,7 +6977,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.subscription_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Kill Switch Request Message: The Member Kill Switch Request is used to block ability to
 -- enter new orders, alter existing orders, delete orders, and create complex instruments on NOM,
 -- ISE, GEMX and MRX.
@@ -7033,7 +7033,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.member_kill_switch_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Splits: Trade Splits [1..10]
 
 nasdaq_gemxoptions_otto_ouch_v2_2.trade_splits = {}
@@ -7109,7 +7109,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.trade_splits.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Trade Message: The Modify Trade request is used to change clearing information on an
 -- existing trade as well as split a trade into multiple components with different clearing
 -- assignments.
@@ -7202,7 +7202,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.modify_trade_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Legs: Leg Definitions (2-10)
 
 nasdaq_gemxoptions_otto_ouch_v2_2.complex_instrument_legs = {}
@@ -7262,7 +7262,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.complex_instrument_legs.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Complex Instrument Message: This is a variable length message where length is controlled by
 -- the number of legs in the instrument.
 
@@ -7339,7 +7339,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.add_complex_instrument_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Cross Order Message: Cross Order message allows specifying two opposite sides to trade
 -- against each other. The primary side of the order is exposed in an auction if CrossType is set to
 -- A (Auction).
@@ -7511,7 +7511,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.new_cross_order_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Message: This message is used to mass-delete multiple open orders based on the
 -- specified Scope. - If message contains invalid fields request is rejected.
 
@@ -7578,7 +7578,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.mass_cancel_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: The order to be deleted is identified by the ClOrdId field. If the order
 -- cannot be deleted, or cannot be found, the request is rejected.
 
@@ -7625,7 +7625,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.cancel_order_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: Replace Order message is used to modify an existing order for both simple
 -- and complex instruments.
 
@@ -7692,7 +7692,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.replace_order_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Short Form Message: Short format of the New Order request is a compact message (less
 -- than 50 bytes) with limited flexibility:
 
@@ -7791,7 +7791,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.new_order_short_form_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Long Form Message: Long form of the New Order request provides full flexibility of
 -- configuring order attributes:
 
@@ -7954,7 +7954,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.new_order_long_form_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -7984,7 +7984,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.unsequenced_message.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -8040,7 +8040,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.unsequenced_data_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -8095,7 +8095,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.login_request_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_gemxoptions_otto_ouch_v2_2.client_payload = {}
@@ -8119,7 +8119,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.client_payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_gemxoptions_otto_ouch_v2_2.client_packet_header = {}
@@ -8165,7 +8165,7 @@ nasdaq_gemxoptions_otto_ouch_v2_2.client_packet_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_gemxoptions_otto_ouch_v2_2.client_soup_bin_tcp_packet = {}
@@ -8246,7 +8246,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_gemxoptions_otto_ouch_v2_2.client_packet = {}

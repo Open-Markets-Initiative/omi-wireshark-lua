@@ -293,7 +293,7 @@ end
 -- Miax SapphireOptions ComplexTopOfMarket Mach 1.0.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active On Sapphire: Indicates if this symbol is tradable on Sapphire in the current session
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.active_on_sapphire = {}
@@ -326,7 +326,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.active_on_sapphire.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_protocol = {}
@@ -351,7 +351,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_protocol.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Condition: Top of Strategy Market Quote Conditions
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_condition = {}
@@ -388,7 +388,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_condition.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Sapphire Best Bid net price.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_long = {}
@@ -422,7 +422,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_long.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Sapphire Best Bid net price.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_short = {}
@@ -456,7 +456,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_price_short.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Priority Customer Size Long: Aggregate size of Priority Customer contracts at Sapphire Best
 -- Bid Price for the Complex Strategy
 
@@ -485,7 +485,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_l
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Priority Customer Size Short: Aggregate size of Priority Customer contracts at Sapphire Best
 -- Bid Price for the Complex Strategy
 
@@ -514,7 +514,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_priority_customer_size_s
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: Aggregate size at Sapphire Best Bid Net Price
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_long = {}
@@ -542,7 +542,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_long.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: Aggregate size at Sapphire Best Bid Net Price
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_short = {}
@@ -570,7 +570,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.bid_size_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- C To M Version: e.g.: CTOM01.01
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.c_to_m_version = {}
@@ -595,7 +595,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.c_to_m_version.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.call_or_put = {}
@@ -628,7 +628,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.call_or_put.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. e.g.: 16:15:00
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.closing_time = {}
@@ -653,7 +653,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.closing_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: issued by MIAX Sapphire Options Exchange during initial setup
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.computer_id = {}
@@ -678,7 +678,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.computer_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Condition: Top of Strategy Market Quote Conditions
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.condition = {}
@@ -715,7 +715,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.condition.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_sequence_number = {}
@@ -743,7 +743,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason: Event Reason value
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.event_reason = {}
@@ -776,7 +776,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.event_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
 -- Specifies number of nano-seconds since the seconds specified in "Expected Event Time Seconds"
 -- field.
@@ -806,7 +806,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expected_event_time_nano_sec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
 -- in conjunction with the Nano-seconds part field.
 
@@ -842,7 +842,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expected_event_time_seconds_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expiration_date = {}
@@ -871,7 +871,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.expiration_date.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: the highest sequence number that the server currently has for the client
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.highest_sequence_number = {}
@@ -899,7 +899,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.highest_sequence_number.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: The ratio of this individual leg. Number of option contracts or Number of stock
 -- shares for this leg is: LegRatioQty * OrderQty
 
@@ -928,7 +928,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_ratio_qty.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of this individual leg
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_side = {}
@@ -961,7 +961,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
 -- acceptance as per Sapphire rules
 
@@ -996,7 +996,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.liquidity_acceptance_increme
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_status = {}
@@ -1049,7 +1049,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_reason = {}
@@ -1090,7 +1090,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_text = {}
@@ -1111,7 +1111,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_text.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option: Long Term Option value
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.long_term_option = {}
@@ -1144,7 +1144,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.long_term_option.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Id: Matching Engine that originated the packet
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.matching_engine_id = {}
@@ -1172,7 +1172,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.matching_engine_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.message_type = {}
@@ -1215,7 +1215,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Time at which this product is added/updated on Sapphire system today.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.nanoseconds = {}
@@ -1243,7 +1243,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.nanoseconds.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Price: The net transaction price of the complex package.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.net_price = {}
@@ -1277,7 +1277,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.net_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of Legs. Valid values: 2-12 (for Options only), 2-13 (for Stock-tied)
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_legs = {}
@@ -1305,7 +1305,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_legs.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Matching Engines: Count of all Matching Engines for the exchange
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_matching_engines = {}
@@ -1333,7 +1333,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.number_of_matching_engines.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Condition: Top of Strategy Market Quote Conditions
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_condition = {}
@@ -1370,7 +1370,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_condition.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Long: Sapphire Best Offer net price.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_long = {}
@@ -1404,7 +1404,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_long.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Short: Sapphire Best Offer net price.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_short = {}
@@ -1438,7 +1438,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_price_short.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Priority Customer Size Long: Aggregate size of Priority Customer contracts at Sapphire Best
 -- Offer Price for the Complex Strategy
 
@@ -1467,7 +1467,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Priority Customer Size Short: Aggregate size of Priority Customer contracts at Sapphire
 -- Best Offer Price for the Complex Strategy
 
@@ -1496,7 +1496,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_priority_customer_size
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Long: Aggregate size at Sapphire Best Bid Net Price
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_long = {}
@@ -1524,7 +1524,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_long.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Short: Aggregate size at Sapphire Best Bid Net Price
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_short = {}
@@ -1552,7 +1552,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.offer_size_short.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. e.g.: 09:30:00
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_time = {}
@@ -1577,7 +1577,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
 -- quote/trade from this Underlying market
 
@@ -1630,7 +1630,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.opening_underlying_market_co
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet, including the header and application data
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_length = {}
@@ -1658,7 +1658,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Mach protocol packet type
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_type = {}
@@ -1693,7 +1693,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.packet_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Sapphire Best price at the time stated in Timestamp and side specified in Message
 -- Type. The net limit price for the strategy.
 
@@ -1728,7 +1728,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_long.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Sapphire Best price at the time stated in Timestamp and side specified in Message
 -- Type. The net limit price for the strategy.
 
@@ -1763,7 +1763,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.price_short.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Customer Size Long: Aggregate size of Priority Customer contracts at Sapphire Best Price
 -- for the Complex Strategy
 
@@ -1792,7 +1792,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_long.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Customer Size Short: Aggregate size of Priority Customer contracts at Sapphire Best
 -- Price for the Complex Strategy
 
@@ -1821,7 +1821,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.priority_customer_size_short
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Sapphire Product ID mapped to a given option. It is assigned per trading session and
 -- is valid for that session.
 
@@ -1850,7 +1850,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.product_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Message Type: Identifies the data set the firm is requesting a refresh of.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_message_type = {}
@@ -1886,7 +1886,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_message_type.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_sequence_number = {}
@@ -1914,7 +1914,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_sequence_number.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Trading Session Id: Specifies the session the client would like to log into, or zero to
 -- log into the currently active session
 
@@ -1943,7 +1943,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.requested_trading_session_id
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_1 = {}
@@ -1971,7 +1971,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_10 = {}
@@ -1999,7 +1999,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_10.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_12 = {}
@@ -2027,7 +2027,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_12.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 17: Reserved for future use
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_17 = {}
@@ -2055,7 +2055,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_17.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_8 = {}
@@ -2083,7 +2083,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.reserved_8.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restricted Option: Restricted Option value
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.restricted_option = {}
@@ -2116,7 +2116,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.restricted_option.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sapphire Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by Sapphire
 
@@ -2151,7 +2151,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sapphire_bbo_posting_increme
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
 -- message gets sent again.
 
@@ -2192,7 +2192,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.seconds.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.security_symbol = {}
@@ -2217,7 +2217,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.security_symbol.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Original sequence number from the live feed.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequence_number = {}
@@ -2245,7 +2245,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Market-data application message type carried over the SesM sequenced
 -- channel (matches the MACH UDP Message Type byte; Miax Sapphire Options uses Ascii message codes)
 
@@ -2274,7 +2274,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_message_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_length = {}
@@ -2302,7 +2302,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_length.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_type = {}
@@ -2345,7 +2345,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: Protocol version
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_version = {}
@@ -2370,7 +2370,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_version.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Sapphire assigned ID for the current trading session
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_id = {}
@@ -2398,7 +2398,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_number = {}
@@ -2426,7 +2426,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.session_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Long: Aggregate size at Sapphire Best Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -2455,7 +2455,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_long.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Short: Aggregate size at Sapphire Best Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -2484,7 +2484,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.size_short.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_sequence_number = {}
@@ -2512,7 +2512,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_sequence_number.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Sapphire Strategy ID is assigned per trading day and is valid only for that day.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_id = {}
@@ -2540,7 +2540,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strike_price = {}
@@ -2574,7 +2574,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strike_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_status = {}
@@ -2609,7 +2609,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_text = {}
@@ -2630,7 +2630,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_text.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique Complex Trade ID assigned to every trade.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trade_id = {}
@@ -2658,7 +2658,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trade_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: The current trading session ID of the corresponding Matching Engine
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_session_id = {}
@@ -2686,7 +2686,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_session_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading Status value
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_status = {}
@@ -2720,7 +2720,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_status.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option.
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_symbol = {}
@@ -2745,7 +2745,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_symbol.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Market-data Refresh request/response discriminator carried over the
 -- SesM unsequenced channel (Request Type R, Response Type r, End of Refresh E)
 
@@ -2780,7 +2780,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_message_type.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Reason: Update Reason value
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.update_reason = {}
@@ -2813,7 +2813,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.update_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX during initial setup
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.username = {}
@@ -2838,7 +2838,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.username.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.timestamp = {}
@@ -2893,7 +2893,7 @@ end
 -- Dissect Miax SapphireOptions ComplexTopOfMarket Mach 1.0.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: Test packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2949,7 +2949,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.test_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2969,7 +2969,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.client_heartbeat.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2989,7 +2989,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.server_heartbeat.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Update: The SesM server sends an End of Session packet to denote that the current
 -- session is finished
 
@@ -3009,7 +3009,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.trading_session_update.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -3070,7 +3070,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.goodbye_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -3131,7 +3131,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.logout_request.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request a retransmission server to
 -- retransmit a range of packets
 
@@ -3178,7 +3178,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.retransmission_request.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The SesM server sends a Login response packet in response a Login
 -- request packet from the client
 
@@ -3221,7 +3221,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.synchronization_complete.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response a Login request packet
 -- from the client
 
@@ -3276,7 +3276,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_response.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -3339,7 +3339,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.login_request.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Refresh Notification Message: Sent by MIAX Sapphire over the cToM Retransmission Interface
 -- (SesM Unsequenced Data Packet) when the refresh response is complete.
 
@@ -3382,7 +3382,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_refresh_notification_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Trading Status Notification Message: This message format will be used to notify firms
 -- of changes to the trading status of all the options of an underlying.
 
@@ -3445,7 +3445,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.underlying_trading_status_no
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Last Sale Message: This is the message format that will be used to disseminate Trades
 -- that are resulting from executions on Sapphire during the current trading session.
 
@@ -3512,7 +3512,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.strategy_last_sale_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Double Sided Top Of Market Best Bid And Offer Wide Format Message: This is the message
 -- format that will be used to disseminate both sides of the Sapphire top of market for strategies
 -- (cSBBO) with net prices or aggregate sizes which cannot be specified in the compact format.
@@ -3592,7 +3592,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Double Sided Top Of Market Best Bid And Offer Compact Format Message: This is the message
 -- format that will be used to disseminate both sides of the Sapphire top of market for strategies
 -- (cSBBO) with low net price and small aggregate size.
@@ -3672,7 +3672,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_double_sided_top_of_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Top Of Market Best Bid Or Offer Wide Format Offer Message: This is the message format
 -- that will be used to disseminate Sapphire Complex Top of Market for strategies with high net
 -- price or large aggregate Sapphire Best Bid or Offer (SBBO) size. Sapphire Complex Top of Market
@@ -3737,7 +3737,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Top Of Market Best Bid Or Offer Wide Format Bid Message: This is the message format that
 -- will be used to disseminate Sapphire Complex Top of Market for strategies with high net price or
 -- large aggregate Sapphire Best Bid or Offer (SBBO) size. Sapphire Complex Top of Market on Bid
@@ -3802,7 +3802,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Top Of Market Best Bid Or Offer Compact Format Offer Message: This is the message format
 -- that will be used to disseminate each side of the Sapphire Complex Top of Market for strategies
 -- with low Net Price and small aggregate Sapphire Best Bid or Offer (SBBO) size. Sapphire Complex
@@ -3867,7 +3867,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Top Of Market Best Bid Or Offer Compact Format Bid Message: This is the message format
 -- that will be used to disseminate each side of the Sapphire Complex Top of Market for strategies
 -- with low Net Price and small aggregate Sapphire Best Bid or Offer (SBBO) size. Sapphire Complex
@@ -3932,7 +3932,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_top_of_market_best_b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: This message format is used to notify the firms of the state changes of the
 -- system. This is a notification that applies to each Underlying group. Firms can use notifications
 -- as triggers in their system to ensure electronic synchronization of systems.
@@ -3988,7 +3988,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_state_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Definition: Complex Strategy Number of Legs
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_definition = {}
@@ -4052,7 +4052,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.leg_definition.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Definition Message: This is the message format that will be used to disseminate
 -- stock option strategies traded on Sapphire for the current session.
 
@@ -4152,7 +4152,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.complex_strategy_definition_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Series Update Message: This is the message format that will be used to disseminate all
 -- Option series traded on Sapphire for the current session.
 
@@ -4259,7 +4259,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.simple_series_update_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Time Message: This is the message format that will be used to disseminate the "seconds"
 -- part of the timestamp that is applicable to all messages that are sent in the current second.
 
@@ -4309,7 +4309,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.system_time_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.data = {}
@@ -4340,7 +4340,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.data.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_message = {}
@@ -4397,7 +4397,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.application_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Response Message: Sent by MIAX Sapphire over the cToM Retransmission Interface (SesM
 -- Unsequenced Data Packet) carrying one Application Message that satisfies a previous Refresh
 -- Request. Note: MIAX Sapphire PDF assigns Response Type "R" (uppercase) to this message, colliding
@@ -4461,7 +4461,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_response_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Sent by the firm over the cToM Retransmission Interface (SesM
 -- Unsequenced Data Packet) to request a Last Value Refresh of a particular data set identified by
 -- Refresh Message Type.
@@ -4505,7 +4505,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.refresh_request_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_message = {}
@@ -4527,7 +4527,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_message.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-lever protocol
 
@@ -4583,7 +4583,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.unsequenced_data_packet.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
 -- be recoverable by the client in case of a connection loss
 
@@ -4645,7 +4645,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sequenced_data_packet.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_payload = {}
@@ -4676,7 +4676,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_payload.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_header = {}
@@ -4722,7 +4722,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_packet_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.sesm_tcp_packet = {}
@@ -4803,7 +4803,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: SesM Packet
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.tcp_packet = {}
@@ -4857,7 +4857,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.tcp_packet.dissect = functio
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_session = {}
@@ -4876,7 +4876,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.end_of_session.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach Start of session
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_of_session = {}
@@ -4895,7 +4895,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.start_of_session.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.heartbeat = {}
@@ -4914,7 +4914,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.payload = {}
@@ -4937,7 +4937,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_packet_header = {}
@@ -4991,7 +4991,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_packet_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_message = {}
@@ -5051,7 +5051,7 @@ miax_sapphireoptions_complextopofmarket_mach_v1_0_a.mach_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet
 
 miax_sapphireoptions_complextopofmarket_mach_v1_0_a.udp_packet = {}

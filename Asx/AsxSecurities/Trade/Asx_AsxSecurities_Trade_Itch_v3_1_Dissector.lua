@@ -236,7 +236,7 @@ end
 -- Asx AsxSecurities Trade Itch 3.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity: Total Ask Quantity available for execution.
 
 asx_asxsecurities_trade_itch_v3_1.ask_quantity = {}
@@ -264,7 +264,7 @@ asx_asxsecurities_trade_itch_v3_1.ask_quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Price: Best Ask Price.
 
 asx_asxsecurities_trade_itch_v3_1.best_ask_price = {}
@@ -298,7 +298,7 @@ asx_asxsecurities_trade_itch_v3_1.best_ask_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Quantity: Quantity at Best Ask Price.
 
 asx_asxsecurities_trade_itch_v3_1.best_ask_quantity = {}
@@ -326,7 +326,7 @@ asx_asxsecurities_trade_itch_v3_1.best_ask_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: Best Bid Price.
 
 asx_asxsecurities_trade_itch_v3_1.best_bid_price = {}
@@ -360,7 +360,7 @@ asx_asxsecurities_trade_itch_v3_1.best_bid_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Quantity: Quantity at Best Bid Price.
 
 asx_asxsecurities_trade_itch_v3_1.best_bid_quantity = {}
@@ -388,7 +388,7 @@ asx_asxsecurities_trade_itch_v3_1.best_bid_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity: Total Bid Quantity available for execution.
 
 asx_asxsecurities_trade_itch_v3_1.bid_quantity = {}
@@ -416,7 +416,7 @@ asx_asxsecurities_trade_itch_v3_1.bid_quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Indicates the number of securities that represent a block lot for the order book.
 
 asx_asxsecurities_trade_itch_v3_1.block_lot_size = {}
@@ -444,7 +444,7 @@ asx_asxsecurities_trade_itch_v3_1.block_lot_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price: The price at which matching will occur.
 
 asx_asxsecurities_trade_itch_v3_1.equilibrium_price = {}
@@ -478,7 +478,7 @@ asx_asxsecurities_trade_itch_v3_1.equilibrium_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Event code value
 
 asx_asxsecurities_trade_itch_v3_1.event_code = {}
@@ -511,7 +511,7 @@ asx_asxsecurities_trade_itch_v3_1.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The traded quantity.
 
 asx_asxsecurities_trade_itch_v3_1.executed_quantity = {}
@@ -539,7 +539,7 @@ asx_asxsecurities_trade_itch_v3_1.executed_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Financial Product value
 
 asx_asxsecurities_trade_itch_v3_1.financial_product = {}
@@ -574,7 +574,7 @@ asx_asxsecurities_trade_itch_v3_1.financial_product.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code identifying the instrument.
 
 asx_asxsecurities_trade_itch_v3_1.isin = {}
@@ -599,7 +599,7 @@ asx_asxsecurities_trade_itch_v3_1.isin.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Relative numbers of contracts in comparison to other legs
 
 asx_asxsecurities_trade_itch_v3_1.leg_ratio = {}
@@ -627,7 +627,7 @@ asx_asxsecurities_trade_itch_v3_1.leg_ratio.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 asx_asxsecurities_trade_itch_v3_1.leg_side = {}
@@ -660,7 +660,7 @@ asx_asxsecurities_trade_itch_v3_1.leg_side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: The unique series name of the leg
 
 asx_asxsecurities_trade_itch_v3_1.leg_symbol = {}
@@ -685,7 +685,7 @@ asx_asxsecurities_trade_itch_v3_1.leg_symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Additional instrument series information. May be blank and may not necessarily be
 -- unique across all series (long_ins_id_s in ASX Trade).
 
@@ -721,7 +721,7 @@ asx_asxsecurities_trade_itch_v3_1.long_name.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type: Lot Type value
 
 asx_asxsecurities_trade_itch_v3_1.lot_type = {}
@@ -757,7 +757,7 @@ asx_asxsecurities_trade_itch_v3_1.lot_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Assigned by the system to each match executed.
 
 asx_asxsecurities_trade_itch_v3_1.match_id = {}
@@ -785,7 +785,7 @@ asx_asxsecurities_trade_itch_v3_1.match_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 asx_asxsecurities_trade_itch_v3_1.message_count = {}
@@ -813,7 +813,7 @@ asx_asxsecurities_trade_itch_v3_1.message_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 asx_asxsecurities_trade_itch_v3_1.message_length = {}
@@ -841,7 +841,7 @@ asx_asxsecurities_trade_itch_v3_1.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 asx_asxsecurities_trade_itch_v3_1.message_type = {}
@@ -886,7 +886,7 @@ asx_asxsecurities_trade_itch_v3_1.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp.
 
 asx_asxsecurities_trade_itch_v3_1.nanoseconds = {}
@@ -914,7 +914,7 @@ asx_asxsecurities_trade_itch_v3_1.nanoseconds.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Book Position: New rank within the order book.
 
 asx_asxsecurities_trade_itch_v3_1.new_order_book_position = {}
@@ -942,7 +942,7 @@ asx_asxsecurities_trade_itch_v3_1.new_order_book_position.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value
 
 asx_asxsecurities_trade_itch_v3_1.nominal_value = {}
@@ -970,7 +970,7 @@ asx_asxsecurities_trade_itch_v3_1.nominal_value.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Nominal Value: This value defines the number of decimals used in the
 -- nominal value for this order book.
 
@@ -999,7 +999,7 @@ asx_asxsecurities_trade_itch_v3_1.number_of_decimals_in_nominal_value.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals In Price: This value defines the number of decimals used in price for this
 -- order book.
 
@@ -1028,7 +1028,7 @@ asx_asxsecurities_trade_itch_v3_1.number_of_decimals_in_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occurred At Cross: Indicates if an order was executed in an auction.
 
 asx_asxsecurities_trade_itch_v3_1.occurred_at_cross = {}
@@ -1061,7 +1061,7 @@ asx_asxsecurities_trade_itch_v3_1.occurred_at_cross.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size: Indicates the number of securities that represent an odd lot for the order book.
 
 asx_asxsecurities_trade_itch_v3_1.odd_lot_size = {}
@@ -1089,7 +1089,7 @@ asx_asxsecurities_trade_itch_v3_1.odd_lot_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Denotes the primary identifier of an order book (instrument).
 
 asx_asxsecurities_trade_itch_v3_1.order_book_id = {}
@@ -1117,7 +1117,7 @@ asx_asxsecurities_trade_itch_v3_1.order_book_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Rank within the order book. See Building an Order Book View for details.
 
 asx_asxsecurities_trade_itch_v3_1.order_book_position = {}
@@ -1145,7 +1145,7 @@ asx_asxsecurities_trade_itch_v3_1.order_book_position.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The identifier assigned to the new order. Note that the number is only unique per order
 -- book and side.
 
@@ -1174,7 +1174,7 @@ asx_asxsecurities_trade_itch_v3_1.order_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Participant identifier associated with the entered order
 
 asx_asxsecurities_trade_itch_v3_1.participant_id = {}
@@ -1199,7 +1199,7 @@ asx_asxsecurities_trade_itch_v3_1.participant_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Counterparty: Participant identifier of the counterparty to the execution. Blank
 -- for anonymous instruments.
 
@@ -1235,7 +1235,7 @@ asx_asxsecurities_trade_itch_v3_1.participant_id_counterparty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Owner: Participant identifier of the owner of the order. Blank for anonymous
 -- instruments.
 
@@ -1271,7 +1271,7 @@ asx_asxsecurities_trade_itch_v3_1.participant_id_owner.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the new order. Refer to Data Types for field processing notes.
 
 asx_asxsecurities_trade_itch_v3_1.price = {}
@@ -1305,7 +1305,7 @@ asx_asxsecurities_trade_itch_v3_1.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry.
 
 asx_asxsecurities_trade_itch_v3_1.price_from = {}
@@ -1339,7 +1339,7 @@ asx_asxsecurities_trade_itch_v3_1.price_from.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry.
 
 asx_asxsecurities_trade_itch_v3_1.price_to = {}
@@ -1373,7 +1373,7 @@ asx_asxsecurities_trade_itch_v3_1.price_to.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be included in trade tickers and volume
 -- calculations.
 
@@ -1407,7 +1407,7 @@ asx_asxsecurities_trade_itch_v3_1.printable.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The visible quantity of the order.
 
 asx_asxsecurities_trade_itch_v3_1.quantity = {}
@@ -1435,7 +1435,7 @@ asx_asxsecurities_trade_itch_v3_1.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the number of shares that represent a round lot for the order book.
 
 asx_asxsecurities_trade_itch_v3_1.round_lot_size = {}
@@ -1463,7 +1463,7 @@ asx_asxsecurities_trade_itch_v3_1.round_lot_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix time (number of seconds since 1970-01-01 00:00:00 UTC).
 
 asx_asxsecurities_trade_itch_v3_1.second = {}
@@ -1503,7 +1503,7 @@ asx_asxsecurities_trade_itch_v3_1.second.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 asx_asxsecurities_trade_itch_v3_1.sequence_number = {}
@@ -1531,7 +1531,7 @@ asx_asxsecurities_trade_itch_v3_1.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 asx_asxsecurities_trade_itch_v3_1.session = {}
@@ -1572,7 +1572,7 @@ asx_asxsecurities_trade_itch_v3_1.session.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The type of order being added.
 
 asx_asxsecurities_trade_itch_v3_1.side = {}
@@ -1615,7 +1615,7 @@ asx_asxsecurities_trade_itch_v3_1.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of the session state.
 
 asx_asxsecurities_trade_itch_v3_1.state_name = {}
@@ -1640,7 +1640,7 @@ asx_asxsecurities_trade_itch_v3_1.state_name.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: The unique instrument series name (ins_id_s in ASX Trade).
 
 asx_asxsecurities_trade_itch_v3_1.symbol = {}
@@ -1665,7 +1665,7 @@ asx_asxsecurities_trade_itch_v3_1.symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the given price range.
 
 asx_asxsecurities_trade_itch_v3_1.tick_size = {}
@@ -1693,7 +1693,7 @@ asx_asxsecurities_trade_itch_v3_1.tick_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: The traded price.
 
 asx_asxsecurities_trade_itch_v3_1.trade_price = {}
@@ -1727,7 +1727,7 @@ asx_asxsecurities_trade_itch_v3_1.trade_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 asx_asxsecurities_trade_itch_v3_1.trading_currency = {}
@@ -1752,7 +1752,7 @@ asx_asxsecurities_trade_itch_v3_1.trading_currency.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 asx_asxsecurities_trade_itch_v3_1.timestamp = {}
@@ -1807,7 +1807,7 @@ end
 -- Dissect Asx AsxSecurities Trade Itch 3.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price Update Message: This message is used when auctions occur. The message provides
 -- the changes in equilibrium (auction) price. Note that subtracting the Ask Quantity from the Bid
 -- Quantity will yield the Surplus Volume.
@@ -1883,7 +1883,7 @@ asx_asxsecurities_trade_itch_v3_1.equilibrium_price_update_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: The Trade Message is designed to provide details for executions in dark order
 -- books and reporting the individual legs of traded combinations.
 
@@ -1962,7 +1962,7 @@ asx_asxsecurities_trade_itch_v3_1.trade_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: This message is sent whenever an order in the book is deleted. There will
 -- be no remaining quantity, so the order should be removed from the book.
 
@@ -2017,7 +2017,7 @@ asx_asxsecurities_trade_itch_v3_1.order_delete_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Order Type: Order Attributes
 
 asx_asxsecurities_trade_itch_v3_1.exchange_order_type = {}
@@ -2095,7 +2095,7 @@ asx_asxsecurities_trade_itch_v3_1.exchange_order_type.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: This message is sent whenever an order in the book has been replaced. The
 -- remaining quantity from the original order is no longer accessible and must be removed.
 
@@ -2166,7 +2166,7 @@ asx_asxsecurities_trade_itch_v3_1.order_replace_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: This message is sent when an order in the book is executed in
 -- whole or in part with a price different than the initial display price.
 
@@ -2249,7 +2249,7 @@ asx_asxsecurities_trade_itch_v3_1.order_executed_with_price_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever an order in the book is executed in whole
 -- or in part.
 
@@ -2320,7 +2320,7 @@ asx_asxsecurities_trade_itch_v3_1.order_executed_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Participant Id Message: This message will be generated for non-anonymous instruments in
 -- ASX Trade
 
@@ -2399,7 +2399,7 @@ asx_asxsecurities_trade_itch_v3_1.add_order_participant_id_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order No Participant Id Message: This message will be generated for anonymous instruments in
 -- ASX Trade
 
@@ -2474,7 +2474,7 @@ asx_asxsecurities_trade_itch_v3_1.add_order_no_participant_id_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: The Order Book State message relays information on session state
 -- changes.
 
@@ -2525,7 +2525,7 @@ asx_asxsecurities_trade_itch_v3_1.order_book_state_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2572,7 +2572,7 @@ asx_asxsecurities_trade_itch_v3_1.system_event_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry Message: This message contains information on a tick size for a price
 -- range. Together, all Tick Size messages with the same Order Book ID form a complete Tick Size
 -- Table. Each order book has a set of Tick Size Table Entries to define its tick size table.
@@ -2632,7 +2632,7 @@ asx_asxsecurities_trade_itch_v3_1.tick_size_table_entry_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 4
 
 asx_asxsecurities_trade_itch_v3_1.leg_4 = {}
@@ -2682,7 +2682,7 @@ asx_asxsecurities_trade_itch_v3_1.leg_4.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 3
 
 asx_asxsecurities_trade_itch_v3_1.leg_3 = {}
@@ -2732,7 +2732,7 @@ asx_asxsecurities_trade_itch_v3_1.leg_3.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2
 
 asx_asxsecurities_trade_itch_v3_1.leg_2 = {}
@@ -2782,7 +2782,7 @@ asx_asxsecurities_trade_itch_v3_1.leg_2.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1
 
 asx_asxsecurities_trade_itch_v3_1.leg_1 = {}
@@ -2832,7 +2832,7 @@ asx_asxsecurities_trade_itch_v3_1.leg_1.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Directory Message: The Combination Order Book Directory is a specialised
 -- directory message used for combinations. It represents both standard combinations defined by ASX,
 -- and tailor-made combinations created by customers.
@@ -2940,7 +2940,7 @@ asx_asxsecurities_trade_itch_v3_1.combination_order_book_directory_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory Message: At the start of each trading day, Order Book Directory messages are
 -- disseminated for all active instruments.
 
@@ -3031,7 +3031,7 @@ asx_asxsecurities_trade_itch_v3_1.order_book_directory_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: This message is sent every second for which at least one ASX ITCH message is
 -- being generated. The message contains the number of seconds since the start of 1970-01-01
 -- 00:00:00 UTC, also called Unix Time.
@@ -3082,7 +3082,7 @@ asx_asxsecurities_trade_itch_v3_1.seconds_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 asx_asxsecurities_trade_itch_v3_1.payload = {}
@@ -3115,7 +3115,7 @@ asx_asxsecurities_trade_itch_v3_1.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 asx_asxsecurities_trade_itch_v3_1.message_header = {}
@@ -3161,7 +3161,7 @@ asx_asxsecurities_trade_itch_v3_1.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 asx_asxsecurities_trade_itch_v3_1.message = {}
@@ -3231,7 +3231,7 @@ asx_asxsecurities_trade_itch_v3_1.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 asx_asxsecurities_trade_itch_v3_1.end_of_session = {}
@@ -3250,7 +3250,7 @@ asx_asxsecurities_trade_itch_v3_1.end_of_session.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 asx_asxsecurities_trade_itch_v3_1.heartbeat = {}
@@ -3269,7 +3269,7 @@ asx_asxsecurities_trade_itch_v3_1.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 asx_asxsecurities_trade_itch_v3_1.messages = {}
@@ -3301,7 +3301,7 @@ asx_asxsecurities_trade_itch_v3_1.messages.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 asx_asxsecurities_trade_itch_v3_1.packet_header = {}
@@ -3354,7 +3354,7 @@ asx_asxsecurities_trade_itch_v3_1.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 asx_asxsecurities_trade_itch_v3_1.packet = {}

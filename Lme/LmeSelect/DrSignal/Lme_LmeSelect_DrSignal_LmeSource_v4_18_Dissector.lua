@@ -113,7 +113,7 @@ local tree = {
 -- Lme LmeSelect DrSignal LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dr Status: Status during site failover.
 
 lme_lmeselect_drsignal_lmesource_v4_18.dr_status = {}
@@ -146,7 +146,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.dr_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Filler aligning the sequence number to a four byte boundary
 
 lme_lmeselect_drsignal_lmesource_v4_18.filler = {}
@@ -174,7 +174,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.filler.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 lme_lmeselect_drsignal_lmesource_v4_18.msg_count = {}
@@ -202,7 +202,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.msg_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Message length, including this field
 
 lme_lmeselect_drsignal_lmesource_v4_18.msg_size = {}
@@ -230,7 +230,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.msg_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of message, selecting the payload that follows the message header
 
 lme_lmeselect_drsignal_lmesource_v4_18.msg_type = {}
@@ -263,7 +263,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.msg_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no = {}
@@ -291,7 +291,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet, including this field
 
 lme_lmeselect_drsignal_lmesource_v4_18.pkt_size = {}
@@ -319,7 +319,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.pkt_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
 -- to the nearest microsecond
 
@@ -348,7 +348,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.send_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 lme_lmeselect_drsignal_lmesource_v4_18.seq_num = {}
@@ -381,7 +381,7 @@ end
 -- Dissect Lme LmeSelect DrSignal LmeSource 4.18
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disaster Recovery Signal Message: Sent on a dedicated multicast channel whenever a site failover
 -- is triggered intraday, periodically within the heartbeat interval until the end of the business
 -- day. DRStatus 1 indicates the DR process has been activated, upon which clients should clear all
@@ -427,7 +427,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.disaster_recovery_signal_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
 -- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
 -- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
@@ -472,7 +472,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.sequence_reset_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lme_lmeselect_drsignal_lmesource_v4_18.payload = {}
@@ -493,7 +493,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: LMEsource message header, giving the size of the message and its type
 
 lme_lmeselect_drsignal_lmesource_v4_18.message_header = {}
@@ -539,7 +539,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: LMEsource application messages carried by this packet; a message is never fragmented
 -- across packets
 
@@ -603,7 +603,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
 -- carries, the sequence number of the first of them and the time the packet was sent
 
@@ -662,7 +662,7 @@ lme_lmeselect_drsignal_lmesource_v4_18.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
 
 lme_lmeselect_drsignal_lmesource_v4_18.packet = {}

@@ -167,7 +167,7 @@ end
 -- Lme LmeSelect RingData LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell: Buy or Sell.
 
 lme_lmeselect_ringdata_lmesource_v4_18.buy_sell = {}
@@ -205,7 +205,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.buy_sell.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancellation Reason: Indicates that the event relates to an order cancellation. Space if not
 -- applicable.
 
@@ -248,7 +248,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.cancellation_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Filler aligning the sequence number to a four byte boundary
 
 lme_lmeselect_ringdata_lmesource_v4_18.filler = {}
@@ -276,7 +276,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.filler.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price Type: Indicative trade price type.
 
 lme_lmeselect_ringdata_lmesource_v4_18.indicative_price_type = {}
@@ -309,7 +309,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.indicative_price_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Trade Price: The price of the trade, in implicit six decimal place format.
 
 lme_lmeselect_ringdata_lmesource_v4_18.indicative_trade_price = {}
@@ -343,7 +343,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.indicative_trade_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Buy Sell: Leg direction.
 
 lme_lmeselect_ringdata_lmesource_v4_18.leg_buy_sell = {}
@@ -376,7 +376,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.leg_buy_sell.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Match Id: Leg Match ID.
 
 lme_lmeselect_ringdata_lmesource_v4_18.leg_match_id = {}
@@ -404,7 +404,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.leg_match_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price: Price allocated to this leg of the strategy, in implicit six decimal place format.
 
 lme_lmeselect_ringdata_lmesource_v4_18.leg_price = {}
@@ -438,7 +438,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.leg_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Trade At Reference Price: Indicates whether the leg price is differential or substituted.
 
 lme_lmeselect_ringdata_lmesource_v4_18.leg_trade_at_reference_price = {}
@@ -476,7 +476,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.leg_trade_at_reference_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Volume: Quantity allocated to this leg of the strategy.
 
 lme_lmeselect_ringdata_lmesource_v4_18.leg_volume = {}
@@ -504,7 +504,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.leg_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Assigned trade match identifier for the matched trade.
 
 lme_lmeselect_ringdata_lmesource_v4_18.match_id = {}
@@ -532,7 +532,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.match_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matched Time: Time the trade was matched in LMEsmart. Null until such time.
 
 lme_lmeselect_ringdata_lmesource_v4_18.matched_time = {}
@@ -567,7 +567,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.matched_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 lme_lmeselect_ringdata_lmesource_v4_18.msg_count = {}
@@ -595,7 +595,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.msg_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Message length, including this field
 
 lme_lmeselect_ringdata_lmesource_v4_18.msg_size = {}
@@ -623,7 +623,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.msg_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of message, selecting the payload that follows the message header
 
 lme_lmeselect_ringdata_lmesource_v4_18.msg_type = {}
@@ -659,7 +659,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.msg_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 lme_lmeselect_ringdata_lmesource_v4_18.new_seq_no = {}
@@ -687,7 +687,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.new_seq_no.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet, including this field
 
 lme_lmeselect_ringdata_lmesource_v4_18.pkt_size = {}
@@ -715,7 +715,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.pkt_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order, in implicit six decimal place format. Can be null for a strategy
 -- market data order originating from LMEsmart.
 
@@ -760,7 +760,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: Product code.
 
 lme_lmeselect_ringdata_lmesource_v4_18.product_code = {}
@@ -785,7 +785,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.product_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Count: The number of records in this message.
 
 lme_lmeselect_ringdata_lmesource_v4_18.record_count = {}
@@ -813,7 +813,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.record_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Records: Number of remaining records to be published. When the value of
 -- RemainingRecords equals RecordCount this is the last message.
 
@@ -842,7 +842,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.remaining_records.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ring Session: This identifies the ring trading session.
 
 lme_lmeselect_ringdata_lmesource_v4_18.ring_session = {}
@@ -908,7 +908,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.ring_session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
 -- to the nearest microsecond
 
@@ -937,7 +937,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.send_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 lme_lmeselect_ringdata_lmesource_v4_18.seq_num = {}
@@ -965,7 +965,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.seq_num.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Leg Count: Number of legs present.
 
 lme_lmeselect_ringdata_lmesource_v4_18.strategy_leg_count = {}
@@ -993,7 +993,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.strategy_leg_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Type Of Trade: Sub type of trade.
 
 lme_lmeselect_ringdata_lmesource_v4_18.sub_type_of_trade = {}
@@ -1029,7 +1029,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.sub_type_of_trade.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timeof Event: Time of event. The specification spells this field TimeofEvent, where every other
 -- message spells it TimeOfEvent; the name is carried as the specification gives it.
 
@@ -1058,7 +1058,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.timeof_event.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable Instrument Id: Tradable Instrument ID.
 
 lme_lmeselect_ringdata_lmesource_v4_18.tradable_instrument_id = {}
@@ -1086,7 +1086,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.tradable_instrument_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade At Reference Price Type: For a TaR, indicates whether the price is differential or
 -- substituted. Defaults to space, meaning not applicable.
 
@@ -1125,7 +1125,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.trade_at_reference_price_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Flag: Trade Cancel Flag.
 
 lme_lmeselect_ringdata_lmesource_v4_18.trade_cancel_flag = {}
@@ -1158,7 +1158,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.trade_cancel_flag.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Trading State.
 
 lme_lmeselect_ringdata_lmesource_v4_18.trading_state = {}
@@ -1194,7 +1194,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.trading_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Venue: Trading venue.
 
 lme_lmeselect_ringdata_lmesource_v4_18.trading_venue = {}
@@ -1225,7 +1225,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.trading_venue.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Order quantity. Can be null for a strategy market data order originating from LMEsmart.
 
 lme_lmeselect_ringdata_lmesource_v4_18.volume = {}
@@ -1263,7 +1263,7 @@ end
 -- Dissect Lme LmeSelect RingData LmeSource 4.18
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Legs: One leg record of a strategy trade, counted by RecordCount rather than by
 -- StrategyLegCount, which states the total legs of the strategy
 
@@ -1324,7 +1324,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.trade_legs.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Trade Message: Generated each time a trade has been performed in the Electronic,
 -- Inter Office or Ring venues. When an incoming order matches against multiple resting orders there
 -- is one Market Data Trade published for each matched trade.
@@ -1447,7 +1447,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.market_data_trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Trade Price Message: Generated each time there is a trade price and when a price has
 -- been deleted.
 
@@ -1510,7 +1510,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.indicative_trade_price_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Legs: One strategy leg record of a market data order, counted by RecordCount rather than by
 -- StrategyLegCount: the specification's length formula gives the repeat as the value of
 -- RecordCount, StrategyLegCount being the number of legs present in the strategy
@@ -1568,7 +1568,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.order_legs.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Order Message: Generated each time there is a new order price and when Ring prices
 -- are withdrawn or deleted. Prices can be withdrawn if they are no longer being quoted by traders
 -- in the Ring, and deleted if incorrectly entered.
@@ -1681,7 +1681,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.market_data_order_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State Product Message: Indicates the trading state of the product on the Ring and includes
 -- the ring session.
 
@@ -1740,7 +1740,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.market_state_product_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
 -- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
 -- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
@@ -1785,7 +1785,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.sequence_reset_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lme_lmeselect_ringdata_lmesource_v4_18.payload = {}
@@ -1809,7 +1809,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: LMEsource message header, giving the size of the message and its type
 
 lme_lmeselect_ringdata_lmesource_v4_18.message_header = {}
@@ -1855,7 +1855,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: LMEsource application messages carried by this packet; a message is never fragmented
 -- across packets
 
@@ -1919,7 +1919,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
 -- carries, the sequence number of the first of them and the time the packet was sent
 
@@ -1978,7 +1978,7 @@ lme_lmeselect_ringdata_lmesource_v4_18.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
 
 lme_lmeselect_ringdata_lmesource_v4_18.packet = {}

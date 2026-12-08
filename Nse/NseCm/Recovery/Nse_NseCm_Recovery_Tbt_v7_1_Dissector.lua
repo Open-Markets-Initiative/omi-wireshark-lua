@@ -176,7 +176,7 @@ end
 -- Nse NseCm Recovery Tbt 7.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Id: Day Unique Order Reference Number for Buy-Side Order
 
 nse_nsecm_recovery_tbt_v7_1.buy_order_id = {}
@@ -204,7 +204,7 @@ nse_nsecm_recovery_tbt_v7_1.buy_order_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Type: cMsgType. Code identifying message type [1, Char]
 
 nse_nsecm_recovery_tbt_v7_1.client_message_type = {}
@@ -236,7 +236,7 @@ nse_nsecm_recovery_tbt_v7_1.client_message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Requested Message Sequence Number
 
 nse_nsecm_recovery_tbt_v7_1.end_sequence_number = {}
@@ -264,7 +264,7 @@ nse_nsecm_recovery_tbt_v7_1.end_sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sequence No: Last sent data sequence no. of the Stream
 
 nse_nsecm_recovery_tbt_v7_1.last_sequence_no = {}
@@ -292,7 +292,7 @@ nse_nsecm_recovery_tbt_v7_1.last_sequence_no.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total size of the packet including Stream Header and Stream Data [2, Short]
 
 nse_nsecm_recovery_tbt_v7_1.message_length = {}
@@ -320,7 +320,7 @@ nse_nsecm_recovery_tbt_v7_1.message_length.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: cMsgType. Code identifying message type [1, Char]
 
 nse_nsecm_recovery_tbt_v7_1.message_type = {}
@@ -362,7 +362,7 @@ nse_nsecm_recovery_tbt_v7_1.message_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day Unique Order Reference Number
 
 nse_nsecm_recovery_tbt_v7_1.order_id = {}
@@ -390,7 +390,7 @@ nse_nsecm_recovery_tbt_v7_1.order_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Order Type Values
 
 nse_nsecm_recovery_tbt_v7_1.order_type = {}
@@ -423,7 +423,7 @@ nse_nsecm_recovery_tbt_v7_1.order_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order (In Paise)
 
 nse_nsecm_recovery_tbt_v7_1.price = {}
@@ -457,7 +457,7 @@ nse_nsecm_recovery_tbt_v7_1.price.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quantity of the order
 
 nse_nsecm_recovery_tbt_v7_1.quantity = {}
@@ -485,7 +485,7 @@ nse_nsecm_recovery_tbt_v7_1.quantity.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Status
 
 nse_nsecm_recovery_tbt_v7_1.request_status = {}
@@ -518,7 +518,7 @@ nse_nsecm_recovery_tbt_v7_1.request_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Id: Day Unique Order Reference Number for Sell-Side Order
 
 nse_nsecm_recovery_tbt_v7_1.sell_order_id = {}
@@ -546,7 +546,7 @@ nse_nsecm_recovery_tbt_v7_1.sell_order_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the packet for this Stream Id. For Equity Derivative (FO)
 -- segment, this field is unsigned int [4, Uint]
 
@@ -575,7 +575,7 @@ nse_nsecm_recovery_tbt_v7_1.sequence_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Requested Message Sequence Number
 
 nse_nsecm_recovery_tbt_v7_1.start_sequence_number = {}
@@ -603,7 +603,7 @@ nse_nsecm_recovery_tbt_v7_1.start_sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Unique Stream Reference
 
 nse_nsecm_recovery_tbt_v7_1.stream_id = {}
@@ -631,7 +631,7 @@ nse_nsecm_recovery_tbt_v7_1.stream_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time in nanoseconds from 01-Jan-1980 00:00:00
 
 nse_nsecm_recovery_tbt_v7_1.timestamp = {}
@@ -669,7 +669,7 @@ nse_nsecm_recovery_tbt_v7_1.timestamp.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Unique Contract Identifier
 
 nse_nsecm_recovery_tbt_v7_1.token = {}
@@ -697,7 +697,7 @@ nse_nsecm_recovery_tbt_v7_1.token.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Trade Price (In Paise)
 
 nse_nsecm_recovery_tbt_v7_1.trade_price = {}
@@ -731,7 +731,7 @@ nse_nsecm_recovery_tbt_v7_1.trade_price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Quantity
 
 nse_nsecm_recovery_tbt_v7_1.trade_quantity = {}
@@ -764,7 +764,7 @@ end
 -- Dissect Nse NseCm Recovery Tbt 7.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Data Recovery Request Message: Sent to the Recovery Server whenever tick data is missed.
 
 nse_nsecm_recovery_tbt_v7_1.tick_data_recovery_request_message = {}
@@ -814,7 +814,7 @@ nse_nsecm_recovery_tbt_v7_1.tick_data_recovery_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nse_nsecm_recovery_tbt_v7_1.client_payload = {}
@@ -834,7 +834,7 @@ nse_nsecm_recovery_tbt_v7_1.client_payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Client request. First field is always Message Type and must be read/interpreted
 -- first.
 
@@ -899,7 +899,7 @@ nse_nsecm_recovery_tbt_v7_1.client_message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Recovery request sent by the client. No header is required for this message.
 
 nse_nsecm_recovery_tbt_v7_1.client_packet = {}
@@ -919,7 +919,7 @@ nse_nsecm_recovery_tbt_v7_1.client_packet.dissect = function(buffer, packet, par
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Data Recovery Response Message: First message sent by the Recovery Server, indicating
 -- whether the request was processed successfully.
 
@@ -962,7 +962,7 @@ nse_nsecm_recovery_tbt_v7_1.tick_data_recovery_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Heartbeat message will be sent when there is no data available for a few
 -- seconds. Only applicable for UDP TBT multicast channels.
 
@@ -1005,7 +1005,7 @@ nse_nsecm_recovery_tbt_v7_1.heartbeat_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: For CM and FO segments only. This message is sent whenever a Trade gets
 -- cancelled.
 
@@ -1068,7 +1068,7 @@ nse_nsecm_recovery_tbt_v7_1.trade_cancel_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Trade Message: FO and CD segments only. This message is sent whenever a spread order in
 -- the order book gets executed fully or partially.
 
@@ -1131,7 +1131,7 @@ nse_nsecm_recovery_tbt_v7_1.spread_trade_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Cancellation Message: FO and CD segments only. For every spread order cancellation
 -- request, this message is sent.
 
@@ -1194,7 +1194,7 @@ nse_nsecm_recovery_tbt_v7_1.spread_order_cancellation_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Modification Message: FO and CD segments only. For every spread order modification
 -- request, this message is sent.
 
@@ -1257,7 +1257,7 @@ nse_nsecm_recovery_tbt_v7_1.spread_order_modification_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Spread Order Message: FO and CD segments only. For every new spread order request, this
 -- message is sent.
 
@@ -1320,7 +1320,7 @@ nse_nsecm_recovery_tbt_v7_1.new_spread_order_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: This message is sent whenever an order in the order book gets executed fully or
 -- partially.
 
@@ -1383,7 +1383,7 @@ nse_nsecm_recovery_tbt_v7_1.trade_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Message: For every order cancellation request, this message is sent.
 
 nse_nsecm_recovery_tbt_v7_1.order_cancellation_message = {}
@@ -1445,7 +1445,7 @@ nse_nsecm_recovery_tbt_v7_1.order_cancellation_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modification Message: For every order modification request, this message is sent.
 
 nse_nsecm_recovery_tbt_v7_1.order_modification_message = {}
@@ -1507,7 +1507,7 @@ nse_nsecm_recovery_tbt_v7_1.order_modification_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message: For every new order request, this message is sent.
 
 nse_nsecm_recovery_tbt_v7_1.new_order_message = {}
@@ -1569,7 +1569,7 @@ nse_nsecm_recovery_tbt_v7_1.new_order_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nse_nsecm_recovery_tbt_v7_1.payload = {}
@@ -1599,7 +1599,7 @@ nse_nsecm_recovery_tbt_v7_1.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: STREAM_DATA. First field is always Message Type and must be read/interpreted first.
 
 nse_nsecm_recovery_tbt_v7_1.message = {}
@@ -1663,7 +1663,7 @@ nse_nsecm_recovery_tbt_v7_1.message.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Header: STREAM_HEADER
 
 nse_nsecm_recovery_tbt_v7_1.stream_header = {}
@@ -1713,7 +1713,7 @@ nse_nsecm_recovery_tbt_v7_1.stream_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Packet: Mtbt Tcp Packet. One STREAM_DATA message per packet, same framing as the multicast
 -- feed.
 
@@ -1792,7 +1792,7 @@ local stream_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Mtbt Tcp Recovery root. The stream carries Stream-Header framed packets back to back.
 
 nse_nsecm_recovery_tbt_v7_1.packet = {}

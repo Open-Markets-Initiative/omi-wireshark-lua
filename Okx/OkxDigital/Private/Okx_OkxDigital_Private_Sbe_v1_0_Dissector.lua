@@ -138,7 +138,7 @@ local tree = {
 -- Okx OkxDigital Private Sbe 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Acc Fill Sz Mantissa
 
 okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa = {}
@@ -171,7 +171,7 @@ okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Result
 
 okx_okxdigital_private_sbe_v1_0.amend_result = {}
@@ -215,7 +215,7 @@ okx_okxdigital_private_sbe_v1_0.amend_result.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amend Source
 
 okx_okxdigital_private_sbe_v1_0.amend_source = {}
@@ -259,7 +259,7 @@ okx_okxdigital_private_sbe_v1_0.amend_source.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the message root block, excluding this header and any repeating groups or
 -- variable-length fields
 
@@ -288,7 +288,7 @@ okx_okxdigital_private_sbe_v1_0.block_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- C Time
 
 okx_okxdigital_private_sbe_v1_0.c_time = {}
@@ -316,7 +316,7 @@ okx_okxdigital_private_sbe_v1_0.c_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Source
 
 okx_okxdigital_private_sbe_v1_0.cancel_source = {}
@@ -438,7 +438,7 @@ okx_okxdigital_private_sbe_v1_0.cancel_source.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category
 
 okx_okxdigital_private_sbe_v1_0.category = {}
@@ -497,7 +497,7 @@ okx_okxdigital_private_sbe_v1_0.category.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id
 
 okx_okxdigital_private_sbe_v1_0.cl_ord_id = {}
@@ -530,7 +530,7 @@ okx_okxdigital_private_sbe_v1_0.cl_ord_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count
 
 okx_okxdigital_private_sbe_v1_0.count = {}
@@ -558,7 +558,7 @@ okx_okxdigital_private_sbe_v1_0.count.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type
 
 okx_okxdigital_private_sbe_v1_0.exec_type = {}
@@ -591,7 +591,7 @@ okx_okxdigital_private_sbe_v1_0.exec_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type Optional: execType
 
 okx_okxdigital_private_sbe_v1_0.exec_type_optional = {}
@@ -629,7 +629,7 @@ okx_okxdigital_private_sbe_v1_0.exec_type_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fee Exponent
 
 okx_okxdigital_private_sbe_v1_0.fee_exponent = {}
@@ -657,7 +657,7 @@ okx_okxdigital_private_sbe_v1_0.fee_exponent.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fee Mantissa
 
 okx_okxdigital_private_sbe_v1_0.fee_mantissa = {}
@@ -690,7 +690,7 @@ okx_okxdigital_private_sbe_v1_0.fee_mantissa.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Fee Mantissa
 
 okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa = {}
@@ -723,7 +723,7 @@ okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Px Exponent
 
 okx_okxdigital_private_sbe_v1_0.fill_px_exponent = {}
@@ -751,7 +751,7 @@ okx_okxdigital_private_sbe_v1_0.fill_px_exponent.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Px Mantissa
 
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa = {}
@@ -779,7 +779,7 @@ okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Px Mantissa Optional: fillPxMantissa
 
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional = {}
@@ -812,7 +812,7 @@ okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Sz Exponent
 
 okx_okxdigital_private_sbe_v1_0.fill_sz_exponent = {}
@@ -840,7 +840,7 @@ okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Sz Mantissa
 
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa = {}
@@ -868,7 +868,7 @@ okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Sz Mantissa Optional: fillSzMantissa
 
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional = {}
@@ -901,7 +901,7 @@ okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Time
 
 okx_okxdigital_private_sbe_v1_0.fill_time = {}
@@ -936,7 +936,7 @@ okx_okxdigital_private_sbe_v1_0.fill_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Id Code
 
 okx_okxdigital_private_sbe_v1_0.inst_id_code = {}
@@ -964,7 +964,7 @@ okx_okxdigital_private_sbe_v1_0.inst_id_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Id
 
 okx_okxdigital_private_sbe_v1_0.ord_id = {}
@@ -992,7 +992,7 @@ okx_okxdigital_private_sbe_v1_0.ord_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Px Exponent
 
 okx_okxdigital_private_sbe_v1_0.px_exponent = {}
@@ -1020,7 +1020,7 @@ okx_okxdigital_private_sbe_v1_0.px_exponent.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Px Mantissa
 
 okx_okxdigital_private_sbe_v1_0.px_mantissa = {}
@@ -1053,7 +1053,7 @@ okx_okxdigital_private_sbe_v1_0.px_mantissa.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Req Id
 
 okx_okxdigital_private_sbe_v1_0.req_id = {}
@@ -1086,7 +1086,7 @@ okx_okxdigital_private_sbe_v1_0.req_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Bypass Result
 
 okx_okxdigital_private_sbe_v1_0.risk_bypass_result = {}
@@ -1151,7 +1151,7 @@ okx_okxdigital_private_sbe_v1_0.risk_bypass_result.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema the message belongs to
 
 okx_okxdigital_private_sbe_v1_0.schema_id = {}
@@ -1183,7 +1183,7 @@ okx_okxdigital_private_sbe_v1_0.schema_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 okx_okxdigital_private_sbe_v1_0.side = {}
@@ -1216,7 +1216,7 @@ okx_okxdigital_private_sbe_v1_0.side.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State
 
 okx_okxdigital_private_sbe_v1_0.state = {}
@@ -1252,7 +1252,7 @@ okx_okxdigital_private_sbe_v1_0.state.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sz Exponent
 
 okx_okxdigital_private_sbe_v1_0.sz_exponent = {}
@@ -1280,7 +1280,7 @@ okx_okxdigital_private_sbe_v1_0.sz_exponent.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sz Mantissa
 
 okx_okxdigital_private_sbe_v1_0.sz_mantissa = {}
@@ -1313,7 +1313,7 @@ okx_okxdigital_private_sbe_v1_0.sz_mantissa.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tag
 
 okx_okxdigital_private_sbe_v1_0.tag = {}
@@ -1346,7 +1346,7 @@ okx_okxdigital_private_sbe_v1_0.tag.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Td Mode
 
 okx_okxdigital_private_sbe_v1_0.td_mode = {}
@@ -1381,7 +1381,7 @@ okx_okxdigital_private_sbe_v1_0.td_mode.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template id of the message
 
 okx_okxdigital_private_sbe_v1_0.template_id = {}
@@ -1414,7 +1414,7 @@ okx_okxdigital_private_sbe_v1_0.template_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 okx_okxdigital_private_sbe_v1_0.trade_id = {}
@@ -1442,7 +1442,7 @@ okx_okxdigital_private_sbe_v1_0.trade_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id Optional: tradeId
 
 okx_okxdigital_private_sbe_v1_0.trade_id_optional = {}
@@ -1475,7 +1475,7 @@ okx_okxdigital_private_sbe_v1_0.trade_id_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts
 
 okx_okxdigital_private_sbe_v1_0.ts = {}
@@ -1503,7 +1503,7 @@ okx_okxdigital_private_sbe_v1_0.ts.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- U Time
 
 okx_okxdigital_private_sbe_v1_0.u_time = {}
@@ -1531,7 +1531,7 @@ okx_okxdigital_private_sbe_v1_0.u_time.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 okx_okxdigital_private_sbe_v1_0.version = {}
@@ -1568,7 +1568,7 @@ end
 -- Dissect Okx OkxDigital Private Sbe 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fills Channel Event Message
 
 okx_okxdigital_private_sbe_v1_0.fills_channel_event_message = {}
@@ -1654,7 +1654,7 @@ okx_okxdigital_private_sbe_v1_0.fills_channel_event_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orders Channel Event Message
 
 okx_okxdigital_private_sbe_v1_0.orders_channel_event_message = {}
@@ -1804,7 +1804,7 @@ okx_okxdigital_private_sbe_v1_0.orders_channel_event_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 okx_okxdigital_private_sbe_v1_0.payload = {}
@@ -1825,7 +1825,7 @@ okx_okxdigital_private_sbe_v1_0.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Okx Sbe message header — block length, template id, schema id and version of the
 -- message root
 
@@ -1880,7 +1880,7 @@ okx_okxdigital_private_sbe_v1_0.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message: Okx Sbe message
 
 okx_okxdigital_private_sbe_v1_0.sbe_message = {}
@@ -1938,7 +1938,7 @@ okx_okxdigital_private_sbe_v1_0.sbe_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Okx WebSocket binary frame payload: one Sbe message
 
 okx_okxdigital_private_sbe_v1_0.frame = {}

@@ -187,7 +187,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.conversation.current = nil
 -- Nyse ArcaEquities ArcaBook Pillar 2.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Time: Projected Auction Time (hhmm)
 
 nyse_arcaequities_arcabook_pillar_v2_2.auction_time = {}
@@ -218,7 +218,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.auction_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type indicator
 
 nyse_arcaequities_arcabook_pillar_v2_2.auction_type = {}
@@ -269,7 +269,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.auction_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only Clearing Price: Not supported, defaulted to 0.
 
 nyse_arcaequities_arcabook_pillar_v2_2.closing_only_clearing_price = {}
@@ -297,7 +297,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.closing_only_clearing_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price: Not supported, defaulted to 0.
 
 nyse_arcaequities_arcabook_pillar_v2_2.continuous_book_clearing_price = {}
@@ -325,7 +325,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.continuous_book_clearing_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Reason Code: Delete Reason
 
 nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code = {}
@@ -360,7 +360,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or 'replayed'
 -- message
 
@@ -403,7 +403,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.delivery_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Reason Code: Execution Reason
 
 nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code = {}
@@ -437,7 +437,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: This field provides market participant's firm ID
 
 nyse_arcaequities_arcabook_pillar_v2_2.firm_id = {}
@@ -465,7 +465,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.firm_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: Not supported, defaulted to 0.
 
 nyse_arcaequities_arcabook_pillar_v2_2.imbalance_side = {}
@@ -503,7 +503,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.imbalance_side.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price: The best price at which the maximum volume of shares is executable in the
 -- applicable auction, subject to Auction Collars.
 
@@ -532,7 +532,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.indicative_match_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: The total market order imbalance at the Indicative Match Price. If the
 -- value is negative, the imbalance is on the Sell side, otherwise, the Buy side.
 
@@ -561,7 +561,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.market_imbalance_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_arcaequities_arcabook_pillar_v2_2.message_size = {}
@@ -589,7 +589,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.message_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_arcaequities_arcabook_pillar_v2_2.message_type = {}
@@ -628,7 +628,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Reason Code: Modify Reason
 
 nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code = {}
@@ -663,7 +663,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_arcaequities_arcabook_pillar_v2_2.nanoseconds = {}
@@ -691,7 +691,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.nanoseconds.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_arcaequities_arcabook_pillar_v2_2.number_msgs = {}
@@ -719,7 +719,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.number_msgs.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The Order ID identifies a unique order.
 
 nyse_arcaequities_arcabook_pillar_v2_2.order_id = {}
@@ -747,7 +747,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.order_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Idgtc Indicator: This field specifies if Trade Order ID is a GTC order
 
 nyse_arcaequities_arcabook_pillar_v2_2.order_idgtc_indicator = {}
@@ -780,7 +780,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.order_idgtc_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: The number of shares paired off at the Indicative Match Price.
 
 nyse_arcaequities_arcabook_pillar_v2_2.paired_qty = {}
@@ -808,7 +808,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.paired_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_arcaequities_arcabook_pillar_v2_2.pkt_size = {}
@@ -836,7 +836,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.pkt_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: This field contains the price point. Use the Price scale from the symbol-mapping index.
 
 nyse_arcaequities_arcabook_pillar_v2_2.price = {}
@@ -864,7 +864,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_arcaequities_arcabook_pillar_v2_2.seconds = {}
@@ -892,7 +892,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.seconds.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_arcaequities_arcabook_pillar_v2_2.seq_num = {}
@@ -920,7 +920,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.seq_num.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: This field indicates the side of the order.
 
 nyse_arcaequities_arcabook_pillar_v2_2.side = {}
@@ -965,7 +965,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.side.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -1006,7 +1006,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.source_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: This field represents the nanosecond offset from the time reference second in UTC
 -- time (EPOCH)
 
@@ -1035,7 +1035,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.source_time_ns.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Filing Price: Not supported, defaulted to 0.
 
 nyse_arcaequities_arcabook_pillar_v2_2.ssr_filing_price = {}
@@ -1063,7 +1063,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.ssr_filing_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: This field identifies the numerical representation of the symbol.
 
 nyse_arcaequities_arcabook_pillar_v2_2.symbol_index = {}
@@ -1091,7 +1091,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.symbol_index.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: This field contains the symbol sequence number
 
 nyse_arcaequities_arcabook_pillar_v2_2.symbol_seq_num = {}
@@ -1119,7 +1119,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.symbol_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: The total imbalance quantity at the Indicative Match Price. If the value is
 -- negative, the imbalance is on the Sell side, otherwise, the Buy side.
 
@@ -1148,7 +1148,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.total_imbalance_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: The TradeID identifies a unique transaction in the matching engine and allows clients
 -- to correlate execution reports to the last sale.
 
@@ -1177,7 +1177,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.trade_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Session: Trade session indicator
 
 nyse_arcaequities_arcabook_pillar_v2_2.trade_session = {}
@@ -1216,7 +1216,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.trade_session.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: This field contains the order quantity in shares.
 
 nyse_arcaequities_arcabook_pillar_v2_2.volume = {}
@@ -1244,7 +1244,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_arcaequities_arcabook_pillar_v2_2.timestamp = {}
@@ -1299,7 +1299,7 @@ end
 -- Dissect Nyse ArcaEquities ArcaBook Pillar 2.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attributed Add Order Refresh Message: ArcaBook Attributed Add Order Refresh Message
 
 nyse_arcaequities_arcabook_pillar_v2_2.attributed_add_order_refresh_message = {}
@@ -1388,7 +1388,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.attributed_add_order_refresh_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attributed Add Order Message: ArcaBook Attributed Add Order Message
 
 nyse_arcaequities_arcabook_pillar_v2_2.attributed_add_order_message = {}
@@ -1466,7 +1466,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.attributed_add_order_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Refresh Message: ArcaBook Add Order Refresh Message
 
 nyse_arcaequities_arcabook_pillar_v2_2.add_order_refresh_message = {}
@@ -1551,7 +1551,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.add_order_refresh_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: ArcaBook Imbalance Message
 
 nyse_arcaequities_arcabook_pillar_v2_2.imbalance_message = {}
@@ -1652,7 +1652,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.imbalance_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Message: ArcaBook Execution Message
 
 nyse_arcaequities_arcabook_pillar_v2_2.execution_message = {}
@@ -1726,7 +1726,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.execution_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: ArcaBook Delete Order Message
 
 nyse_arcaequities_arcabook_pillar_v2_2.delete_order_message = {}
@@ -1792,7 +1792,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.delete_order_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: ArcaBook Modify Order Message
 
 nyse_arcaequities_arcabook_pillar_v2_2.modify_order_message = {}
@@ -1866,7 +1866,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.modify_order_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: ArcaBook Add Order Message
 
 nyse_arcaequities_arcabook_pillar_v2_2.add_order_message = {}
@@ -1940,7 +1940,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.add_order_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_arcaequities_arcabook_pillar_v2_2.payload = {}
@@ -1967,7 +1967,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: ArcaBook message header
 
 nyse_arcaequities_arcabook_pillar_v2_2.message_header = {}
@@ -2013,7 +2013,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: ArcaBook message
 
 nyse_arcaequities_arcabook_pillar_v2_2.message = {}
@@ -2083,7 +2083,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: ArcaBook heartbeat, a packet header with no messages behind it
 
 nyse_arcaequities_arcabook_pillar_v2_2.heartbeat = {}
@@ -2102,7 +2102,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_arcaequities_arcabook_pillar_v2_2.messages = {}
@@ -2130,7 +2130,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.messages.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_arcaequities_arcabook_pillar_v2_2.send_time = {}
@@ -2193,7 +2193,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.send_time.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: ArcaBook common client udp packet header
 
 nyse_arcaequities_arcabook_pillar_v2_2.packet_header = {}
@@ -2254,7 +2254,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: ArcaBook common client udp packet
 
 nyse_arcaequities_arcabook_pillar_v2_2.packet = {}

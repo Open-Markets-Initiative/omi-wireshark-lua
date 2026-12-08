@@ -175,7 +175,7 @@ end
 -- BlueOceanAts BlueEquities MemoirTopOfBook Sbe 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- As Of Sequence Number: The sequence number on the real time multicast channel the snapshot is
 -- based upon; discard buffered messages at or below it and apply those above it
 
@@ -204,7 +204,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.as_of_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The best bid price, a signed mantissa scaled by a constant exponent of -6
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.bid_price = {}
@@ -238,7 +238,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.bid_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: The best bid price, a signed mantissa scaled by a constant exponent of -2
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.bid_price_short = {}
@@ -272,7 +272,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.bid_price_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: The best bid size
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.bid_size = {}
@@ -300,7 +300,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.bid_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: The best bid size, in the short form carried by Best Bid Short
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.bid_size_short = {}
@@ -328,7 +328,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.bid_size_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Blue Ocean Udp Block length
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.block_length = {}
@@ -356,7 +356,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.block_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.header_length = {}
@@ -384,7 +384,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.header_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Test Symbol: Determines if this security is a test instrument
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.is_test_symbol = {}
@@ -417,7 +417,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.is_test_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.message_count = {}
@@ -445,7 +445,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.message_count.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.message_length = {}
@@ -473,7 +473,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.message_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The kind of datagram that follows the header, a heartbeat, a session shutdown or a
 -- sequenced message
 
@@ -508,7 +508,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum price variation for an instrument, the smallest price increment of the stock
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.mpv = {}
@@ -542,7 +542,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.mpv.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price: The best offer price, a signed mantissa scaled by a constant exponent of -6
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.offer_price = {}
@@ -576,7 +576,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.offer_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Short: The best offer price, a signed mantissa scaled by a constant exponent of -2
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.offer_price_short = {}
@@ -610,7 +610,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.offer_price_short.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size: The best offer size
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.offer_size = {}
@@ -638,7 +638,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.offer_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Short: The best offer size, in the short form carried by Best Offer Short
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.offer_size_short = {}
@@ -666,7 +666,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.offer_size_short.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: The number of shares in a round lot for the instrument
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.round_lot = {}
@@ -694,7 +694,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.round_lot.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.schema_id = {}
@@ -726,7 +726,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.schema_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: An instrument code uniquely identifying the security from the Instrument Directory
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.security_id = {}
@@ -754,7 +754,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.security_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status: The current trading state
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.security_trading_status = {}
@@ -805,7 +805,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.security_trading_status.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Reason: The source of the trading status change
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.security_trading_status_reason = {}
@@ -853,7 +853,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.security_trading_status_reaso
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message in the datagram; on a heartbeat or a
 -- session shutdown it is instead the highest sequence published so far, zero before any message is
 -- published
@@ -883,7 +883,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Identifier of the data session the datagram belongs to; heartbeats on the session
 -- report it as active
 
@@ -912,7 +912,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.session_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction: Identifies if this security is subject to the Regulation SHO short sales
 -- restrictions
 
@@ -946,7 +946,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.short_sale_restriction.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: The Cms root for the tradable instrument
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.symbol = {}
@@ -987,7 +987,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx: The Cms suffix for the tradable instrument
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.symbol_sfx = {}
@@ -1028,7 +1028,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.symbol_sfx.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.template_id = {}
@@ -1070,7 +1070,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.template_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: The timestamp when the event occurred, nanoseconds since the unix epoch
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.timestamp = {}
@@ -1098,7 +1098,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.timestamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session: The trading session which was entered
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.trading_session = {}
@@ -1149,7 +1149,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.trading_session.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.version = {}
@@ -1186,7 +1186,7 @@ end
 -- Dissect BlueOceanAts BlueEquities MemoirTopOfBook Sbe 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clear Book Message: An operational or regulatory action has resulted in the book being cleared
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.clear_book_message = {}
@@ -1232,7 +1232,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.clear_book_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Short Message: Only the offer side of a security has changed, in the short form sent
 -- when the price is at most 327.67 and the size is under 65535
 
@@ -1287,7 +1287,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.best_offer_short_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Short Message: Only the bid side of a security has changed, in the short form sent when
 -- the price is at most 327.67 and the size is under 65535
 
@@ -1342,7 +1342,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.best_bid_short_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Message: Only the offer side of a security has changed
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.best_offer_message = {}
@@ -1396,7 +1396,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.best_offer_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Message: Only the bid side of a security has changed
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.best_bid_message = {}
@@ -1450,7 +1450,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.best_bid_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Offer Message: An entire top of book update for a security, sent during the snapshot
 -- procedure only and never on the incremental feed
 
@@ -1513,7 +1513,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.best_bid_offer_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message: The trading system has entered a new trading session
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.trading_session_status_message = {}
@@ -1559,7 +1559,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.trading_session_status_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Message: End of the snapshot, every message has been sent; disconnect from the
 -- snapshot feed and reconcile against the incremental feed
 
@@ -1606,7 +1606,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.snapshot_complete_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Message: Current trading status of a security, halted or paused by the
 -- listing market over the Sip or by the exchange itself; assume Halted until one is received
 
@@ -1661,7 +1661,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.security_trading_status_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Restriction Message: Indicates that a security is subject to the Rule 201 Regulation SHO
 -- short sale price restriction; may follow the Instrument Directory message when the restriction is
 -- already in effect
@@ -1713,7 +1713,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.reg_sho_restriction_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Maps a tradable security to the Security ID used in place of its
 -- ticker on every later message of the session; sent for all tradable securities at the start of
 -- the trading day
@@ -1781,7 +1781,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.instrument_directory_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.payload = {}
@@ -1811,7 +1811,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.sbe_header = {}
@@ -1865,7 +1865,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.sbe_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.sbe_message = {}
@@ -1925,7 +1925,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.sbe_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: One element of the message list, its length followed by that many bytes of payload
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.message = {}
@@ -2000,7 +2000,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: A datagram carrying one or more business messages; the first has the sequence
 -- in the common header and each one after it adds one, so the next datagram starts at this sequence
 -- plus this message count
@@ -2066,7 +2066,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.sequenced_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: Memx Udp session shutdown: no further sequenced message will be sent for this
 -- session id
 
@@ -2086,7 +2086,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.session_shutdown.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Memx Udp heartbeat: the session is alive and no sequenced message follows the header
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.heartbeat = {}
@@ -2105,7 +2105,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.sequenced_messages = {}
@@ -2127,7 +2127,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.sequenced_messages.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: The header every datagram opens with, naming the message type, the data session
 -- and the sequence the payload starts at
 
@@ -2185,7 +2185,7 @@ blueoceanats_blueequities_memoirtopofbook_sbe_v1_3.common_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A Memx Udp datagram, a common header followed by the payload its message type calls for;
 -- the protocol is broadcast only, nothing is sent back to the source and missed data is recovered
 -- out of band over Memx Tcp

@@ -206,7 +206,7 @@ end
 -- Nasdaq NsmEquities Aggregated Itch 2.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Shares: Reflects the total number of shares displayed in the Nasdaq execution system
 -- for ALL participants at this price level
 
@@ -235,7 +235,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.aggregate_shares.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Extension: Indicates the number of the extensions to the Reopening Auction
 
 nasdaq_nsmequities_aggregated_itch_v2_0.auction_collar_extension = {}
@@ -263,7 +263,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.auction_collar_extension.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Reference Price: Reference price used to set the Auction Collars
 
 nasdaq_nsmequities_aggregated_itch_v2_0.auction_collar_reference_price = {}
@@ -297,7 +297,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.auction_collar_reference_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set up in live/production,
 -- test, or demo state
 
@@ -331,7 +331,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.authenticity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached
 
 nasdaq_nsmequities_aggregated_itch_v2_0.breached_level = {}
@@ -365,7 +365,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.breached_level.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The type of Nasdaq cross for which the NOII message is being generated
 
 nasdaq_nsmequities_aggregated_itch_v2_0.cross_type = {}
@@ -400,7 +400,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.cross_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Reference Price: The price at which the NOII shares are being calculated
 
 nasdaq_nsmequities_aggregated_itch_v2_0.current_reference_price = {}
@@ -434,7 +434,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.current_reference_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product
 
 nasdaq_nsmequities_aggregated_itch_v2_0.etp_flag = {}
@@ -472,7 +472,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.etp_flag.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index
 
 nasdaq_nsmequities_aggregated_itch_v2_0.etp_leverage_factor = {}
@@ -500,7 +500,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.etp_leverage_factor.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes below
 
 nasdaq_nsmequities_aggregated_itch_v2_0.event_code = {}
@@ -538,7 +538,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.event_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: A hypothetical auction-clearing price for cross orders only
 
 nasdaq_nsmequities_aggregated_itch_v2_0.far_price = {}
@@ -572,7 +572,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.far_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For Nasdaq-listed issues, indicates when a firm is not in compliance
 -- with Nasdaq continued listing requirements
 
@@ -635,7 +635,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.financial_status_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: The market side of the order imbalance
 
 nasdaq_nsmequities_aggregated_itch_v2_0.imbalance_direction = {}
@@ -671,7 +671,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.imbalance_direction.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Shares: The number of shares not paired at the Current Reference Price
 
 nasdaq_nsmequities_aggregated_itch_v2_0.imbalance_shares = {}
@@ -699,7 +699,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.imbalance_shares.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Flag: Indicates the side(s) on which RPI orders are available
 
 nasdaq_nsmequities_aggregated_itch_v2_0.interest_flag = {}
@@ -734,7 +734,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.interest_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and Underlying index
 
 nasdaq_nsmequities_aggregated_itch_v2_0.inverse_indicator = {}
@@ -767,7 +767,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.inverse_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release
 
 nasdaq_nsmequities_aggregated_itch_v2_0.ipo_flag = {}
@@ -808,7 +808,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.ipo_flag.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Price: Denotes the IPO Price to be used for intraday net change calculations
 
 nasdaq_nsmequities_aggregated_itch_v2_0.ipo_price = {}
@@ -842,7 +842,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.ipo_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Qualifier: Indicates the status of the IPO quotation release
 
 nasdaq_nsmequities_aggregated_itch_v2_0.ipo_quotation_release_qualifier = {}
@@ -875,7 +875,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.ipo_quotation_release_qualifier.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Time: Denotes the IPO release time, in seconds since midnight, for
 -- quotation to the nearest second
 
@@ -904,7 +904,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.ipo_quotation_release_time.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq
 
 nasdaq_nsmequities_aggregated_itch_v2_0.issue_classification = {}
@@ -951,7 +951,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.issue_classification.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq
 
 nasdaq_nsmequities_aggregated_itch_v2_0.issue_sub_type = {}
@@ -1037,7 +1037,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.issue_sub_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value
 
 nasdaq_nsmequities_aggregated_itch_v2_0.level_1 = {}
@@ -1071,7 +1071,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.level_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value
 
 nasdaq_nsmequities_aggregated_itch_v2_0.level_2 = {}
@@ -1105,7 +1105,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.level_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value
 
 nasdaq_nsmequities_aggregated_itch_v2_0.level_3 = {}
@@ -1139,7 +1139,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.level_3.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Auction Collar Price: Indicates the price of the Lower Auction Collar Threshold
 
 nasdaq_nsmequities_aggregated_itch_v2_0.lower_auction_collar_price = {}
@@ -1173,7 +1173,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.lower_auction_collar_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Range Collar: Indicates the price of the Lower Auction Collar Threshold (10% below
 -- the Near Execution Price)
 
@@ -1208,7 +1208,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.lower_price_range_collar.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument
 
@@ -1247,7 +1247,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.luld_reference_price_tier.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue
 
 nasdaq_nsmequities_aggregated_itch_v2_0.market_category = {}
@@ -1306,7 +1306,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.market_category.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Identifies the Market Center for which the Operational Halt is declared
 
 nasdaq_nsmequities_aggregated_itch_v2_0.market_code = {}
@@ -1340,7 +1340,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.market_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Mode: Indicates the quoting participant's registration status in relation to SEC
 -- Rules 101 and 104 of Regulation M
 
@@ -1377,7 +1377,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.market_maker_mode.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant State: Indicates the market participant's current registration status in the
 -- issue
 
@@ -1414,7 +1414,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.market_participant_state.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Side: Denotes the side of the market associated with the price level update
 
 nasdaq_nsmequities_aggregated_itch_v2_0.market_side = {}
@@ -1447,7 +1447,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.market_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Allowable Price: 80% above Registration Statement Highest Price
 
 nasdaq_nsmequities_aggregated_itch_v2_0.maximum_allowable_price = {}
@@ -1481,7 +1481,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.maximum_allowable_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nsmequities_aggregated_itch_v2_0.message_count = {}
@@ -1509,7 +1509,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nsmequities_aggregated_itch_v2_0.message_length = {}
@@ -1537,7 +1537,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.message_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_aggregated_itch_v2_0.message_type = {}
@@ -1582,7 +1582,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Allowable Price: 20% below Registration Statement Lower Price
 
 nasdaq_nsmequities_aggregated_itch_v2_0.minimum_allowable_price = {}
@@ -1616,7 +1616,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.minimum_allowable_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Denotes the market participant identifier for which the position message is being generated
 
 nasdaq_nsmequities_aggregated_itch_v2_0.mpid = {}
@@ -1641,7 +1641,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.mpid.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Execution Price: The current reference price when the DLCR volatility test has successfully
 -- passed
 
@@ -1676,7 +1676,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.near_execution_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Execution Time: The time at which the near execution price was set
 
 nasdaq_nsmequities_aggregated_itch_v2_0.near_execution_time = {}
@@ -1704,7 +1704,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.near_execution_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Price: A hypothetical auction-clearing price for cross orders as well as continuous orders
 
 nasdaq_nsmequities_aggregated_itch_v2_0.near_price = {}
@@ -1738,7 +1738,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.near_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Eligibility Status: Indicates if the security is eligible to be released for trading
 
 nasdaq_nsmequities_aggregated_itch_v2_0.open_eligibility_status = {}
@@ -1771,7 +1771,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.open_eligibility_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Indicates the current operational halt status
 
 nasdaq_nsmequities_aggregated_itch_v2_0.operational_halt_action = {}
@@ -1804,7 +1804,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.operational_halt_action.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Shares: The total number of shares that are eligible to be matched at the Current
 -- Reference Price
 
@@ -1833,7 +1833,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.paired_shares.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Shares: Reflects the current number of shares displayed by this participant at this
 -- price level
 
@@ -1862,7 +1862,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.participant_shares.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Reflects the price associated with the update
 
 nasdaq_nsmequities_aggregated_itch_v2_0.price = {}
@@ -1896,7 +1896,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Variation Indicator: Indicates the absolute value of the percentage of deviation of the
 -- Near Indicative Clearing Price to the nearest Current Reference Price
 
@@ -1968,7 +1968,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.price_variation_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Market Maker: Indicates if the market participant firm qualifies as a Primary Market
 -- Maker in accordance with Nasdaq marketplace rules
 
@@ -2002,7 +2002,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.primary_market_maker.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Trading Action reason
 
 nasdaq_nsmequities_aggregated_itch_v2_0.reason = {}
@@ -2130,7 +2130,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue
 
 nasdaq_nsmequities_aggregated_itch_v2_0.reg_sho_action = {}
@@ -2164,7 +2164,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.reg_sho_action.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue
 
 nasdaq_nsmequities_aggregated_itch_v2_0.round_lot_size = {}
@@ -2192,7 +2192,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.round_lot_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue
 
 nasdaq_nsmequities_aggregated_itch_v2_0.round_lots_only = {}
@@ -2225,7 +2225,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.round_lots_only.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nsmequities_aggregated_itch_v2_0.sequence_number = {}
@@ -2253,7 +2253,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nsmequities_aggregated_itch_v2_0.session = {}
@@ -2294,7 +2294,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.session.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3)
 
@@ -2333,7 +2333,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.short_sale_threshold_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the Nasdaq execution system
 
 nasdaq_nsmequities_aggregated_itch_v2_0.stock = {}
@@ -2358,7 +2358,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.stock.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight
 
 nasdaq_nsmequities_aggregated_itch_v2_0.timestamp = {}
@@ -2417,7 +2417,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.timestamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq internal tracking number
 
 nasdaq_nsmequities_aggregated_itch_v2_0.tracking_number = {}
@@ -2445,7 +2445,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.tracking_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Indicates the current trading state for the stock
 
 nasdaq_nsmequities_aggregated_itch_v2_0.trading_state = {}
@@ -2480,7 +2480,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.trading_state.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Auction Collar Price: Indicates the price of the Upper Auction Collar Threshold
 
 nasdaq_nsmequities_aggregated_itch_v2_0.upper_auction_collar_price = {}
@@ -2514,7 +2514,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.upper_auction_collar_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Range Collar: Indicates the price of the Upper Auction Collar Threshold (10% above
 -- the Near Execution Price)
 
@@ -2554,7 +2554,7 @@ end
 -- Dissect Nasdaq NsmEquities Aggregated Itch 2.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direct Listing With Capital Raise Price Discovery Message: Disseminated only for Direct Listing
 -- with Capital Raise securities once per second after the DLCR volatility test has successfully
 -- passed
@@ -2634,7 +2634,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.direct_listing_with_capital_raise_price_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement Indicator Message: Identifies a retail interest indication of the Bid,
 -- Ask or both for Nasdaq-listed securities
 
@@ -2689,7 +2689,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.retail_price_improvement_indicator_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Order Imbalance Indicator Message: Net Order Imbalance Indicator disseminated for Opening,
 -- Closing, Halt/IPO/Pause, and Extended Trading Close crosses
 
@@ -2772,7 +2772,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.net_order_imbalance_indicator_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level Update Message: Disseminated whenever the aggregated position at a price level
 -- changes
 
@@ -2843,7 +2843,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.price_level_update_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: Indicates the current Operational Status of a security specific to the
 -- designated Market Center
 
@@ -2902,7 +2902,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.operational_halt_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Auction Collar Message: Indicates the auction collar thresholds within which a paused
 -- security can reopen following a LULD Trading Pause
 
@@ -2969,7 +2969,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.luld_auction_collar_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quoting Period Update Message: Indicates the anticipated IPO quotation release time of a
 -- security
 
@@ -3032,7 +3032,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.ipo_quoting_period_update_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Message: Informs data recipients when a MWCB has breached one of the established
 -- levels
 
@@ -3083,7 +3083,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.mwcb_status_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day
 
@@ -3142,7 +3142,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.mwcb_decline_level_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Position Message: Provides the Primary Market Maker status, Market Maker mode
 -- and Market Participant state for each Nasdaq market participant firm registered in an issue
 
@@ -3209,7 +3209,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.market_participant_position_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Indicates the Reg SHO Short Sale
 -- Price Test Restriction status for a security
 
@@ -3264,7 +3264,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.reg_sho_short_sale_price_test_restricted
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Indicates the current trading status of a security to the trading
 -- community
 
@@ -3323,7 +3323,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.stock_trading_action_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: Disseminates stock directory information for all active symbols in the
 -- Nasdaq execution system
 
@@ -3426,7 +3426,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.stock_directory_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signal a market or data feed handler event
 
 nasdaq_nsmequities_aggregated_itch_v2_0.system_event_message = {}
@@ -3476,7 +3476,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.system_event_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nsmequities_aggregated_itch_v2_0.payload = {}
@@ -3509,7 +3509,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nsmequities_aggregated_itch_v2_0.message_header = {}
@@ -3555,7 +3555,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nsmequities_aggregated_itch_v2_0.message = {}
@@ -3625,7 +3625,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nsmequities_aggregated_itch_v2_0.end_of_session = {}
@@ -3644,7 +3644,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.end_of_session.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nsmequities_aggregated_itch_v2_0.heartbeat = {}
@@ -3663,7 +3663,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nsmequities_aggregated_itch_v2_0.messages = {}
@@ -3695,7 +3695,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.messages.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nsmequities_aggregated_itch_v2_0.packet_header = {}
@@ -3748,7 +3748,7 @@ nasdaq_nsmequities_aggregated_itch_v2_0.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nsmequities_aggregated_itch_v2_0.packet = {}

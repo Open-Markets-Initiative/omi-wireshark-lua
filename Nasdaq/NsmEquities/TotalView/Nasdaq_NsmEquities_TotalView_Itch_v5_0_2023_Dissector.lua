@@ -368,7 +368,7 @@ end
 -- Nasdaq NsmEquities TotalView Itch 5.0.2023 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -409,7 +409,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.accepted_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.accepted_session = {}
@@ -434,7 +434,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.accepted_session.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Nasdaq market participant identifier associated with the entered order
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.attribution = {}
@@ -459,7 +459,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.attribution.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Extension: Indicates the number of extensions to the Reopening Auction
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.auction_collar_extension = {}
@@ -487,7 +487,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.auction_collar_extension.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Reference Price: Reference price used to set the auction collars
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.auction_collar_reference_price = {}
@@ -521,7 +521,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.auction_collar_reference_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in NASDAQ systems in a
 -- live/production, test, or demo state
 
@@ -555,7 +555,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.authenticity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.breached_level = {}
@@ -589,7 +589,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.breached_level.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of order being added
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.buy_sell_indicator = {}
@@ -622,7 +622,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.buy_sell_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Shares: The number of shares being removed from the display size of the order as the
 -- result of a cancellation
 
@@ -651,7 +651,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.cancelled_shares.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.client_packet_type = {}
@@ -687,7 +687,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.client_packet_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Price: The price at which the cross occurred
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.cross_price = {}
@@ -721,7 +721,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.cross_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Shares: The number of shares matched in the Nasdaq Cross
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.cross_shares = {}
@@ -749,7 +749,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.cross_shares.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The Nasdaq cross session for which the message is being generated
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.cross_type = {}
@@ -784,7 +784,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.cross_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Reference Price: The price at which the NOII shares are being calculated
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.current_reference_price = {}
@@ -818,7 +818,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.current_reference_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.debug_text = {}
@@ -839,7 +839,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.debug_text.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.etp_flag = {}
@@ -877,7 +877,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.etp_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.etp_leverage_factor = {}
@@ -905,7 +905,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.etp_leverage_factor.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System Event Codes
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.event_code = {}
@@ -942,7 +942,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.event_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: The number of shares executed
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.executed_shares = {}
@@ -970,7 +970,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.executed_shares.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The price at which the order execution occurred
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.execution_price = {}
@@ -1004,7 +1004,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.execution_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: A hypothetical auction-clearing price for cross orders only
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.far_price = {}
@@ -1038,7 +1038,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.far_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: Indicates when a firm is not in compliance with NASDAQ continued
 -- listing requirements
 
@@ -1101,7 +1101,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.financial_status_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: The market side of the order imbalance
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.imbalance_direction = {}
@@ -1137,7 +1137,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.imbalance_direction.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Shares: The number of shares not paired at the Current Reference Price
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.imbalance_shares = {}
@@ -1165,7 +1165,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.imbalance_shares.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Flag
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.interest_flag = {}
@@ -1200,7 +1200,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.interest_flag.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 -- Example: An ETP Leverage Factor of 3 and an Inverse value of 'Y' indicates the ETP will decrease
 -- by a value of 3.
@@ -1235,7 +1235,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.inverse_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the NASDAQ security is set up for IPO release
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.ipo_flag = {}
@@ -1273,7 +1273,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.ipo_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Price: Denotes the IPO price to be used for intraday net change calculations
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.ipo_price = {}
@@ -1307,7 +1307,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.ipo_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Qualifier
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.ipo_quotation_release_qualifier = {}
@@ -1340,7 +1340,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.ipo_quotation_release_qualifier.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Time: Denotes the IPO release time, in seconds since midnight, for
 -- quotation to the nearest second
 
@@ -1369,7 +1369,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.ipo_quotation_release_time.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by NASDAQ
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.issue_classification = {}
@@ -1416,7 +1416,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.issue_classification.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by NASDAQ
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.issue_sub_type = {}
@@ -1502,7 +1502,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.issue_sub_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.level_1 = {}
@@ -1536,7 +1536,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.level_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.level_2 = {}
@@ -1570,7 +1570,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.level_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.level_3 = {}
@@ -1604,7 +1604,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.level_3.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Code: Locate code identifying the security
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.locate_code = {}
@@ -1728,7 +1728,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.locate_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Auction Collar Price: Indicates the price of the lower auction collar threshold
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.lower_auction_collar_price = {}
@@ -1762,7 +1762,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.lower_auction_collar_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Range Collar: Indicates the price of the Lower Auction Collar Threshold
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.lower_price_range_collar = {}
@@ -1796,7 +1796,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.lower_price_range_collar.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument
 
@@ -1835,7 +1835,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.luld_reference_price_tier.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates listing market or listing market tier for the issue
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.market_category = {}
@@ -1891,7 +1891,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.market_category.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.market_code = {}
@@ -1925,7 +1925,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.market_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Mode: Indicates the quoting participant's registration status in relation to SEC
 -- Rules 101 and 104 of Regulation M
 
@@ -1962,7 +1962,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.market_maker_mode.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant State: Indicates the market participant's current registration status in the
 -- issue
 
@@ -1999,7 +1999,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.market_participant_state.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The Nasdaq generated day-unique Match Number of this execution
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.match_number = {}
@@ -2027,7 +2027,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.match_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Allowable Price: 80% above Registration Statement Highest Price
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.maximum_allowable_price = {}
@@ -2061,7 +2061,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.maximum_allowable_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.message_count = {}
@@ -2089,7 +2089,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.message_length = {}
@@ -2117,7 +2117,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.message_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.message_type = {}
@@ -2171,7 +2171,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Allowable Price: 20% below Registration Statement Lower Price
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.minimum_allowable_price = {}
@@ -2205,7 +2205,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.minimum_allowable_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Denotes the market participant identifier for which the position message is being generated
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.mpid = {}
@@ -2230,7 +2230,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.mpid.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Execution Price: The current reference price when the DLCR volatility test has successfully
 -- passed
 
@@ -2265,7 +2265,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.near_execution_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Execution Time: The time at which the Near Execution Price was determined
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.near_execution_time = {}
@@ -2324,7 +2324,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.near_execution_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Price: A hypothetical auction-clearing price for cross orders as well as continuous orders
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.near_price = {}
@@ -2358,7 +2358,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.near_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Reference Number: The new reference number for this order at time of replacement
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.new_order_reference_number = {}
@@ -2386,7 +2386,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.new_order_reference_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Eligibility Status: Indicates if the security is eligible to be released for trading
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.open_eligibility_status = {}
@@ -2419,7 +2419,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.open_eligibility_status.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Indicates the operational halt action for the security
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.operational_halt_action = {}
@@ -2452,7 +2452,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.operational_halt_action.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order at the time of
 -- receipt
 
@@ -2481,7 +2481,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.order_reference_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number: The original reference number of the order being replaced
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.original_order_reference_number = {}
@@ -2509,7 +2509,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.original_order_reference_number.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.packet_length = {}
@@ -2537,7 +2537,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.packet_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Shares: The total number of shares that are eligible to be matched at the Current
 -- Reference Price
 
@@ -2566,7 +2566,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.paired_shares.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.password = {}
@@ -2591,7 +2591,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.password.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.price = {}
@@ -2625,7 +2625,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Variation Indicator: Indicates the absolute value of the percentage of deviation of the
 -- Near Indicative Clearing Price to the nearest Current Reference Price
 
@@ -2697,7 +2697,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.price_variation_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Market Maker: Indicates if the market participant firm qualifies as a Primary Market
 -- Maker in accordance with NASDAQ marketplace rules
 
@@ -2731,7 +2731,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.primary_market_maker.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected on time and sale displays and volume
 -- calculations
 
@@ -2765,7 +2765,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.printable.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Trading Action reason
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.reason_code = {}
@@ -2893,7 +2893,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.reason_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination
 
@@ -2928,7 +2928,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.reg_sho_action.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.reject_reason_code = {}
@@ -2961,7 +2961,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.reject_reason_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -3002,7 +3002,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.requested_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -3028,7 +3028,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.requested_session.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.reserved = {}
@@ -3056,7 +3056,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.reserved.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.round_lot_size = {}
@@ -3084,7 +3084,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.round_lot_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.round_lots_only = {}
@@ -3117,7 +3117,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.round_lots_only.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.sequence_number = {}
@@ -3145,7 +3145,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.sequenced_message_type = {}
@@ -3173,7 +3173,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.sequenced_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.server_packet_type = {}
@@ -3210,7 +3210,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.server_packet_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.session = {}
@@ -3251,7 +3251,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: The total number of shares associated with the order being added to the book
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.shares = {}
@@ -3279,7 +3279,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.shares.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -3318,7 +3318,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.short_sale_threshold_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the NASDAQ execution system.
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.stock = {}
@@ -3343,7 +3343,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.stock.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Locate: Locate Code uniquely assigned to the security symbol for the day
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.stock_locate = {}
@@ -3467,7 +3467,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.stock_locate.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.timestamp = {}
@@ -3526,7 +3526,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq internal tracking number
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.tracking_number = {}
@@ -3554,7 +3554,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.tracking_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Indicates the current trading state for the stock
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.trading_state = {}
@@ -3589,7 +3589,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.trading_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -3611,7 +3611,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.unsequenced_message.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.unsequenced_message_type = {}
@@ -3639,7 +3639,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.unsequenced_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Auction Collar Price: Indicates the price of the upper auction collar threshold
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.upper_auction_collar_price = {}
@@ -3673,7 +3673,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.upper_auction_collar_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Range Collar: Indicates the price of the Upper Auction Collar Threshold
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.upper_price_range_collar = {}
@@ -3707,7 +3707,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.upper_price_range_collar.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.username = {}
@@ -3737,7 +3737,7 @@ end
 -- Dissect Nasdaq NsmEquities TotalView Itch 5.0.2023
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direct Listing With Capital Raise Price Discovery Message: This message is disseminated only for
 -- Direct Listing with Capital Raise (DLCR) securities
 
@@ -3820,7 +3820,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.direct_listing_with_capital_raise_pr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement Indicator Message: Identifies a retail interest indication of the Bid,
 -- Ask or both the Bid and Ask for NASDAQ-listed securities.
 
@@ -3879,7 +3879,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.retail_price_improvement_indicator_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Order Imbalance Indicator Message: NASDAQ disseminates NOII data
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.net_order_imbalance_indicator_message = {}
@@ -3965,7 +3965,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.net_order_imbalance_indicator_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: The Broken Trade Message is sent whenever an execution on Nasdaq is broken
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.broken_trade_message = {}
@@ -4019,7 +4019,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.broken_trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Trade Message: Cross Trade message indicates that Nasdaq has completed its cross process
 -- for a specific security
 
@@ -4090,7 +4090,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.cross_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Cross Trade Message: Trade Messages should be included in NASDAQ time-and-sales displays as
 -- well as volume and other market statistics
 
@@ -4165,7 +4165,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.non_cross_trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: This message is sent whenever an order on the book has been
 -- cancel-replaced
 
@@ -4232,7 +4232,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.order_replace_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: This message is sent whenever an order on the book is being cancelled
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.order_delete_message = {}
@@ -4286,7 +4286,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.order_delete_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of a partial cancellation
 
@@ -4345,7 +4345,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.order_cancel_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: This message is sent whenever an order on the book is executed
 -- in whole or in part at a price different from the initial display price
 
@@ -4416,7 +4416,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.order_executed_with_price_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever an order on the book is executed in whole
 -- or in part
 
@@ -4479,7 +4479,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.order_executed_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order With Mpid Attribution Message: This message will be generated for attributed orders and
 -- quotations accepted by the Nasdaq system
 
@@ -4554,7 +4554,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.add_order_with_mpid_attribution_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order No Mpid Attribution Message: This message will be generated for unattributed orders
 -- accepted by the Nasdaq system
 
@@ -4625,7 +4625,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.add_order_no_mpid_attribution_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: An Operational Halt means that there has been an interruption of
 -- service on the identified security impacting only the designated Market Center
 
@@ -4688,7 +4688,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.operational_halt_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Auction Collar Message: Indicates the auction collar thresholds within which a paused
 -- security can reopen following a LULD trading pause
 
@@ -4759,7 +4759,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.luld_auction_collar_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quoting Period Update: Indicates the anticipated IPO quotation release time of a security.
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.ipo_quoting_period_update = {}
@@ -4825,7 +4825,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.ipo_quoting_period_update.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Level Message: Informs data recipients when a MWCB has breached one of the
 -- established levels
 
@@ -4880,7 +4880,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.mwcb_status_level_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -4943,7 +4943,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.mwcb_decline_level_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Position Message: Nasdaq will send out this message only if Nasdaq Operations
 -- changes the status of a market participant firm in an issue
 
@@ -5014,7 +5014,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.market_participant_position_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Nasaq processes orders based on the
 -- most Reg SHO Restriction status value
 
@@ -5073,7 +5073,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.reg_sho_short_sale_price_test_restri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Nasdaq uses this administrative message to indicate the current
 -- trading status of a security to the trading community
 
@@ -5144,7 +5144,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.stock_trading_action_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: Market data redistributors should process this message to populate the
 -- Financial Status Indicator (required display field) and the Market Category (recommended display
 -- field) for NASDAQ-listed issues.
@@ -5276,7 +5276,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.stock_directory_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event
 
@@ -5331,7 +5331,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.system_event_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- File Payload: Branch
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.file_payload = {}
@@ -5373,7 +5373,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.file_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.message_header = {}
@@ -5419,7 +5419,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- File Message: Nasdaq historical file message: its length, then the message
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.file_message = {}
@@ -5500,7 +5500,7 @@ local file_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- File: Nasdaq historical file: every message of the day, each preceded by its length
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.file = {}
@@ -5552,7 +5552,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.file.dissect = function(buffer, pack
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.payload = {}
@@ -5594,7 +5594,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.message = {}
@@ -5664,7 +5664,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.end_of_session = {}
@@ -5683,7 +5683,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.end_of_session.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.heartbeat = {}
@@ -5702,7 +5702,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.messages = {}
@@ -5734,7 +5734,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.messages.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.packet_header = {}
@@ -5787,7 +5787,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.packet = {}
@@ -5819,7 +5819,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.packet.dissect = function(buffer, pa
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -5839,7 +5839,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.server_heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -5882,7 +5882,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.sequenced_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -5976,7 +5976,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.sequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -6019,7 +6019,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.login_rejected_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -6073,7 +6073,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.login_accepted_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -6129,7 +6129,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.debug_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.server_payload = {}
@@ -6154,7 +6154,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.server_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.server_packet_header = {}
@@ -6200,7 +6200,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.server_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.server_soup_bin_tcp_packet = {}
@@ -6281,7 +6281,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.server_packet = {}
@@ -6335,7 +6335,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.server_packet.dissect = function(buf
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -6355,7 +6355,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.logout_request.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -6375,7 +6375,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.client_heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -6437,7 +6437,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.unsequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -6492,7 +6492,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.login_request_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.client_payload = {}
@@ -6516,7 +6516,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.client_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.client_packet_header = {}
@@ -6562,7 +6562,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2023.client_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.client_soup_bin_tcp_packet = {}
@@ -6643,7 +6643,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nsmequities_totalview_itch_v5_0_2023.client_packet = {}

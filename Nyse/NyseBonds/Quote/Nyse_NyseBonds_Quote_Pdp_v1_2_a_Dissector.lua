@@ -150,7 +150,7 @@ end
 -- Nyse NyseBonds Quote Pdp 1.2.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Numerator: Ask price for the quote, scaled by the PriceScaleCode.
 
 nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator = {}
@@ -178,7 +178,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Size of the quote on the ask side, in shares.
 
 nyse_nysebonds_quote_pdp_v1_2_a.ask_size = {}
@@ -206,7 +206,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.ask_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The first sequence number that is unavailable.
 
 nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num = {}
@@ -234,7 +234,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Numerator: Bid price for the quote, scaled by the PriceScaleCode.
 
 nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator = {}
@@ -262,7 +262,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Size of the quote on the bid side, in shares.
 
 nyse_nysebonds_quote_pdp_v1_2_a.bid_size = {}
@@ -290,7 +290,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.bid_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cusip: The bond Cusip.
 
 nyse_nysebonds_quote_pdp_v1_2_a.cusip = {}
@@ -331,7 +331,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.cusip.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The last sequence number that is unavailable.
 
 nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num = {}
@@ -359,7 +359,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Id: The originating exchange of the quote.
 
 nyse_nysebonds_quote_pdp_v1_2_a.exchange_id = {}
@@ -404,7 +404,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.exchange_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Reserved for future use
 
 nyse_nysebonds_quote_pdp_v1_2_a.filler = {}
@@ -432,7 +432,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.filler.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Ascii 2: Reserved for future use.
 
 nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_2 = {}
@@ -473,7 +473,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler Ascii 4: Reserved for future use.
 
 nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_4 = {}
@@ -514,7 +514,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.filler_ascii_4.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flat Pricing: Whether flat pricing or interest pricing is in effect.
 
 nyse_nysebonds_quote_pdp_v1_2_a.flat_pricing = {}
@@ -556,7 +556,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.flat_pricing.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num: The message sequence number assigned by Pdp for each product, used for gap
 -- detection. Also known as the Line Sequence Number
 
@@ -585,7 +585,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: The size of the message, header and body, in bytes. The value does not account for the
 -- MsgSize field size
 
@@ -614,7 +614,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.msg_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: The type of this message
 
 nyse_nysebonds_quote_pdp_v1_2_a.msg_type = {}
@@ -651,7 +651,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.msg_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq Number: The sequence number the recipient should expect in the immediately succeeding
 -- data packet.
 
@@ -680,7 +680,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Body Entries: The number of times the message body repeats in the message
 
 nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries = {}
@@ -708,7 +708,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: The power of ten that is the common denominator for the price numerators in
 -- this message. A price of 27.56 is a numerator of 2756 with a PriceScaleCode of 2.
 
@@ -737,7 +737,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The product value in the Pdp header. 117 identifies the Nyse Bonds Quotes feed
 
 nyse_nysebonds_quote_pdp_v1_2_a.product_id = {}
@@ -765,7 +765,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.product_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: The condition of the quote. Nyse Arca will only send quote condition R.
 
 nyse_nysebonds_quote_pdp_v1_2_a.quote_condition = {}
@@ -837,7 +837,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.quote_condition.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Link Id: Identifies a unique quote, allowing quotes to be correlated to the last sale. For
 -- future use.
 
@@ -866,7 +866,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retrans Flag: Whether this is an original, retransmitted or replayed message. 1 is original, 2
 -- retransmitted, 5 a refresh retransmission
 
@@ -895,7 +895,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: The security type for this message.
 
 nyse_nysebonds_quote_pdp_v1_2_a.security_type = {}
@@ -937,7 +937,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.security_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time the message was created by Pdp, in milliseconds since midnight of the same
 -- day
 
@@ -997,7 +997,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.send_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The quote generation time, in milliseconds since midnight of the same day.
 
 nyse_nysebonds_quote_pdp_v1_2_a.source_time = {}
@@ -1049,7 +1049,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.source_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: The bond symbol.
 
 nyse_nysebonds_quote_pdp_v1_2_a.symbol = {}
@@ -1090,7 +1090,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The numerical representation of the symbol.
 
 nyse_nysebonds_quote_pdp_v1_2_a.symbol_index = {}
@@ -1118,7 +1118,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action: The current state of trading for this bond.
 
 nyse_nysebonds_quote_pdp_v1_2_a.trading_action = {}
@@ -1165,7 +1165,7 @@ end
 -- Dissect Nyse NyseBonds Quote Pdp 1.2.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message: The L1 top of book quote for a bond.
 
 nyse_nysebonds_quote_pdp_v1_2_a.quote_message = {}
@@ -1259,7 +1259,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.quote_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: Maps a symbol index to its bond symbol and Cusip.
 
 nyse_nysebonds_quote_pdp_v1_2_a.symbol_index_mapping_message = {}
@@ -1313,7 +1313,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.symbol_index_mapping_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Quote Message: Sent in response to a Refresh Quote Request, and automatically when there
 -- are intraday symbol additions. The same body as a Quote message with the symbol and Cusip
 -- appended.
@@ -1417,7 +1417,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.refresh_quote_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: Sent when the requested messages cannot be retransmitted.
 
 nyse_nysebonds_quote_pdp_v1_2_a.message_unavailable_message = {}
@@ -1463,7 +1463,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.message_unavailable_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Sent to subscribers connected to the Tcp retransmission server to show the
 -- connection is still alive. There is no message body.
 
@@ -1483,7 +1483,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.heartbeat_message.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: Sent to reset the sequence number at start of day and in response
 -- to failures. The message carries its own valid sequence number in the header.
 
@@ -1526,7 +1526,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.sequence_number_reset_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nysebonds_quote_pdp_v1_2_a.payload = {}
@@ -1551,7 +1551,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Nyse Pdp common message header
 
 nyse_nysebonds_quote_pdp_v1_2_a.message_header = {}
@@ -1621,7 +1621,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Nyse Pdp message
 
 nyse_nysebonds_quote_pdp_v1_2_a.message = {}
@@ -1681,7 +1681,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Nyse Pdp udp packet
 
 nyse_nysebonds_quote_pdp_v1_2_a.packet = {}

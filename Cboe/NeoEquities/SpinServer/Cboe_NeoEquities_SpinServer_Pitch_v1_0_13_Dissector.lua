@@ -130,7 +130,7 @@ end
 -- Cboe NeoEquities SpinServer Pitch 1.0.13 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled).
 
 cboe_neoequities_spinserver_pitch_v1_0_13.filler = {}
@@ -155,7 +155,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.filler.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Count: Number of Instrument Directory messages which will be contained in this spin.
 
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count = {}
@@ -183,7 +183,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -212,7 +212,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_neoequities_spinserver_pitch_v1_0_13.message_count = {}
@@ -240,7 +240,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_neoequities_spinserver_pitch_v1_0_13.message_length = {}
@@ -268,7 +268,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_neoequities_spinserver_pitch_v1_0_13.message_type = {}
@@ -333,7 +333,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of Add Order and Single Side Update messages which will be contained in this
 -- spin.
 
@@ -362,7 +362,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.order_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe Canada.
 
 cboe_neoequities_spinserver_pitch_v1_0_13.password = {}
@@ -387,7 +387,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.password.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_neoequities_spinserver_pitch_v1_0_13.sequence = {}
@@ -415,7 +415,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.sequence.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe Canada.
 
 cboe_neoequities_spinserver_pitch_v1_0_13.session_sub_id = {}
@@ -440,7 +440,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.session_sub_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Accepted or reason for reject.
 
 cboe_neoequities_spinserver_pitch_v1_0_13.status = {}
@@ -476,7 +476,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Count: Number of Trade, Trade Break, and Trade Correction messages which will be contained
 -- in this spin.
 
@@ -505,7 +505,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_neoequities_spinserver_pitch_v1_0_13.unit = {}
@@ -533,7 +533,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.unit.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe Canada.
 
 cboe_neoequities_spinserver_pitch_v1_0_13.username = {}
@@ -563,7 +563,7 @@ end
 -- Dissect Cboe NeoEquities SpinServer Pitch 1.0.13
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Replay Finished Message: Indicates that all messages for the spin requested have been sent.
 -- A Trade Replay Finished message is only sent if a Trade Replay Request message was not rejected.
 
@@ -583,7 +583,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_finished_message.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Replay Response Message: Indicates whether a spin will be sent in response to a Member's
 -- Trade Replay Request message.
 
@@ -634,7 +634,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Replay Request Message: Used by a Member's process to request transmission of this unit's
 -- Trade, Trade Break, and Trade Correction messages. Note Order Executed messages will be converted
 -- to Trade messages.
@@ -678,7 +678,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.trade_replay_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Finished Message: Indicates that all messages for the spin requested have
 -- been sent. An Instrument Definition Finished message is only sent if an Instrument Definition
 -- Request was not rejected.
@@ -699,7 +699,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_finished_message
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Message: Indicates whether a spin will be sent in response to a
 -- Member's Instrument Definition Request message.
 
@@ -750,7 +750,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_response_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Request Message: Used by a Member's process to request transmission of this
 -- unit's Instrument Directory messages.
 
@@ -793,7 +793,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.instrument_definition_request_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: Indicates that all messages for the spin requested have been sent. A Spin
 -- Finished message is only sent if a Spin Request was not rejected. Upon receipt of a Spin Finished
 -- message, any buffered multicast messages should be applied to the Member's copy of the book to
@@ -838,7 +838,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.spin_finished_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: Sent in response to a Member's Spin Request message indicating whether a
 -- spin will be sent.
 
@@ -889,7 +889,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.spin_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: Used by a Member's process to request transmission of a spin of the unit's
 -- order book.
 
@@ -932,7 +932,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.spin_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: Sent once per second and indicates through what sequence number a
 -- spin is available.
 
@@ -975,7 +975,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.spin_image_available_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Sent by the Spin Server to a Member's process in response to a Login
 -- message. The Status field reflects an accepted login or the reason the session was not accepted.
 -- If login fails, the connection will be dropped after the Login Response message is sent.
@@ -1019,7 +1019,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.login_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The first message the Member process sends to the Spin Server after connection to
 -- the Spin Server is established. Failure to login before sending any other message type will
 -- result in the connection being dropped by the Spin Server. The format is identical to the GRP
@@ -1076,7 +1076,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.login_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_neoequities_spinserver_pitch_v1_0_13.payload = {}
@@ -1135,7 +1135,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_neoequities_spinserver_pitch_v1_0_13.message_header = {}
@@ -1181,7 +1181,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_neoequities_spinserver_pitch_v1_0_13.message = {}
@@ -1245,7 +1245,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_neoequities_spinserver_pitch_v1_0_13.heartbeat = {}
@@ -1264,7 +1264,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_neoequities_spinserver_pitch_v1_0_13.messages = {}
@@ -1292,7 +1292,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.messages.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_neoequities_spinserver_pitch_v1_0_13.packet_header = {}
@@ -1346,7 +1346,7 @@ cboe_neoequities_spinserver_pitch_v1_0_13.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_neoequities_spinserver_pitch_v1_0_13.packet = {}

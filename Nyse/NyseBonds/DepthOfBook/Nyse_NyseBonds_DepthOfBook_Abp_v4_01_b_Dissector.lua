@@ -201,7 +201,7 @@ end
 -- Nyse NyseBonds DepthOfBook Abp 4.01.b Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Time: Projected auction time, formatted hhmm.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time = {}
@@ -240,7 +240,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Which auction this imbalance is for.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.auction_type = {}
@@ -291,7 +291,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.auction_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Subscription: Whether the session subscribes to bond trades. Y is yes, N is no
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription = {}
@@ -319,7 +319,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Whether this is a buy or a sell order.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.buy_sell_indicator = {}
@@ -364,7 +364,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.buy_sell_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Type: Alpha character indicating the type of message the client is sending
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type = {}
@@ -392,7 +392,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cusip Isin: Cusip or Isin for the bond. Null unless the client requested the data and holds a
 -- licence.
 
@@ -439,7 +439,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.cusip_isin.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Subscription: Reserved for future use
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription = {}
@@ -467,7 +467,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etx: Message terminating character, 0x03
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.etx = {}
@@ -495,7 +495,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.etx.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: What type of event has occurred.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.event_code = {}
@@ -546,7 +546,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.event_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: Whether this is a Nyse listed bond.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.exchange_code = {}
@@ -588,7 +588,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.exchange_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flat Pricing: Whether flat pricing or interest pricing is in effect.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.flat_pricing = {}
@@ -630,7 +630,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.flat_pricing.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Otc Subscription: Legacy ArcaBook for Equities subscription flag. Y is yes, N is no
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription = {}
@@ -658,7 +658,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listed Subscription: Reserved for future use
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription = {}
@@ -686,7 +686,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Sequence Number: Recovery sequence number, or 0 to receive current updates. 0 to
 -- 2147483647. Written as text, not binary
 
@@ -715,7 +715,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.login_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance: The market imbalance volume.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance = {}
@@ -743,7 +743,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Quantity: The indicative match volume.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity = {}
@@ -771,7 +771,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body Length: The size of the message body in bytes, excluding this four byte header
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length = {}
@@ -799,7 +799,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Alpha character indicating the type of message
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.message_type = {}
@@ -839,7 +839,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: For an All or None order the size of the order, for a Minimum Quantity order
 -- the minimum size of the order, and 0 for other order types.
 
@@ -868,7 +868,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.minimum_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Expected Sequence Number: The sequence number that subscribers should expect next.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number = {}
@@ -896,7 +896,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nyse Bond Symbol: A Nyse Bonds specific identity for this bond.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.nyse_bond_symbol = {}
@@ -937,7 +937,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.nyse_bond_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number per order book (system code) assigned to this
 -- order.
 
@@ -966,7 +966,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.order_reference_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Whether the order is All or None, Minimum Quantity, or unspecified.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.order_type = {}
@@ -1000,7 +1000,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.order_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Subscription: Reserved for future use
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription = {}
@@ -1028,7 +1028,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding: Not used
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.padding = {}
@@ -1056,7 +1056,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.padding.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding Ascii 1: Not used.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.padding_ascii_1 = {}
@@ -1094,7 +1094,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.padding_ascii_1.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding Ascii 2: Not used.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.padding_ascii_2 = {}
@@ -1135,7 +1135,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.padding_ascii_2.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding Ascii 3: Not used.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.padding_ascii_3 = {}
@@ -1176,7 +1176,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.padding_ascii_3.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password authenticating the session
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.password = {}
@@ -1204,7 +1204,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.password.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The limit price of the bond order. See Bond Price Types.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.price = {}
@@ -1232,7 +1232,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: The power of ten dividing the price fields in this message.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.price_scale_code = {}
@@ -1292,7 +1292,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.price_scale_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The size of the order.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.quantity = {}
@@ -1320,7 +1320,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Reserved for future use.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition = {}
@@ -1348,7 +1348,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id: 'A' plus the Mmid when attributed, otherwise 'ARCAX'.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.quote_id = {}
@@ -1389,7 +1389,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.quote_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Code: The reason the login was rejected.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.reject_code = {}
@@ -1443,7 +1443,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.reject_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: The type of bond. Additional types will be supported in future releases.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.security_type = {}
@@ -1475,7 +1475,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.security_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Message sequence number, 1 to 2147483647.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number = {}
@@ -1503,7 +1503,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Code: Which order book this order belongs to.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.system_code = {}
@@ -1545,7 +1545,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.system_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Message: Text sent in the Test Request message.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.test_message = {}
@@ -1586,7 +1586,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.test_message.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Text: Optional text for the exchange to echo back
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text = {}
@@ -1614,7 +1614,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Message creation timestamp in milliseconds since midnight.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.time = {}
@@ -1666,7 +1666,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance: The total imbalance volume.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance = {}
@@ -1694,7 +1694,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action: The current state of trading for this bond.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action = {}
@@ -1735,7 +1735,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username authenticating the session
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.username = {}
@@ -1763,7 +1763,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.username.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version Id: Version of the Nyse ArcaBook protocol, formatted vv.vv.
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.version_id = {}
@@ -1804,7 +1804,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.version_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price = {}
@@ -1870,7 +1870,7 @@ end
 -- Dissect Nyse NyseBonds DepthOfBook Abp 4.01.b
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Message: Signals or tests that the Tcp connection is open. Any text given is echoed
 -- back in a Test Response
 
@@ -1917,7 +1917,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Answers a Heartbeat Request. The exchange closes the connection if no
 -- response arrives within 60 seconds. Table 9 of the specification labels the second field
 -- "Username", which is a copy and paste slip - its own description reads "Message Terminating
@@ -1962,7 +1962,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.heartbeat_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logoff Message: Closes the session. Carries only its type code and the terminator
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.logoff_message = {}
@@ -2004,7 +2004,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.logoff_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: Authenticates the subscriber and names which order data the session subscribes to.
 -- A starting sequence number of 0 requests current data; a greater number than the exchange holds
 -- is treated as 0, and a negative one is rejected
@@ -2080,7 +2080,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.login_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data: Session message body sent by the client, dispatched on the message type
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.client_data = {}
@@ -2103,7 +2103,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.client_data.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Header: The single Ascii type code that opens every client message
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_header = {}
@@ -2145,7 +2145,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Nyse Abp Tcp packet sent by the client to the exchange
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.client_packet = {}
@@ -2171,7 +2171,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.client_packet.dissect = function(buffer, 
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate a special system event to an order book. The Event Code
 -- says what happened and the System Code which book is affected. Also carries the next sequence
 -- number subscribers should expect, which is generally the current one plus one but may restart at
@@ -2244,7 +2244,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.system_event_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: Sent in response to orders submitted during pending auctions, at the
 -- conclusion of the Opening, Market Order and Closing Auctions, and for Halt Auctions. Total and
 -- market imbalance volumes are negative for a sell imbalance.
@@ -2351,7 +2351,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.imbalance_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: Sent when an order is taken off the open order book because it was
 -- cancelled, expired, routed to an away market, or filled.
 
@@ -2442,7 +2442,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.delete_order_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: Sent when an order in a Nyse Bonds book is modified: its price or size
 -- changes, it is partially filled, or it is routed away with shares remaining. The Order Reference
 -- Number refers to the original Add Order.
@@ -2553,7 +2553,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.modify_order_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Sent for a new open order. The Order Reference Number is unique per order
 -- book, while the Sequence Number is unique across all order books.
 
@@ -2663,7 +2663,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.add_order_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Response Message: Sent in response to a Test Request, echoing back any text the request
 -- carried.
 
@@ -2706,7 +2706,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.test_response_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Sent every 60 seconds during periods of client inactivity, so that firewalls
 -- do not time the connection out. The client must answer with a Heartbeat Response. There is no
 -- message body, and the header length is always zero.
@@ -2727,7 +2727,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.heartbeat_message.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: Sent when login fails authentication, the client does not log in within 5
 -- seconds, no order data feed was subscribed to, the sequence number was invalid, no connections
 -- are available, or a timeout occurred. The socket is closed afterwards.
@@ -2775,7 +2775,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.login_rejected_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: Sent to indicate a successful login. Carries the current version of the
 -- Nyse ArcaBook protocol.
 
@@ -2822,7 +2822,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.login_accepted_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.payload = {}
@@ -2850,7 +2850,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Nyse Arca Binary Protocol message header
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.message_header = {}
@@ -2900,7 +2900,7 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Nyse Abp message sent by the exchange
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.message = {}
@@ -2981,7 +2981,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Nyse Abp Tcp packet sent by the exchange to the client
 
 nyse_nysebonds_depthofbook_abp_v4_01_b.server_packet = {}

@@ -252,7 +252,7 @@ end
 -- Moex Spectra OrderEntry Twime 9.12.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account
 
 moex_spectra_orderentry_twime_v9_12_0.account = {}
@@ -293,7 +293,7 @@ moex_spectra_orderentry_twime_v9_12_0.account.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Message body length
 
 moex_spectra_orderentry_twime_v9_12_0.block_length = {}
@@ -321,7 +321,7 @@ moex_spectra_orderentry_twime_v9_12_0.block_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id
 
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_id = {}
@@ -354,7 +354,7 @@ moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Link Id
 
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id = {}
@@ -387,7 +387,7 @@ moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compliance Id
 
 moex_spectra_orderentry_twime_v9_12_0.compliance_id = {}
@@ -444,7 +444,7 @@ moex_spectra_orderentry_twime_v9_12_0.compliance_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count
 
 moex_spectra_orderentry_twime_v9_12_0.count = {}
@@ -477,7 +477,7 @@ moex_spectra_orderentry_twime_v9_12_0.count.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credentials
 
 moex_spectra_orderentry_twime_v9_12_0.credentials = {}
@@ -518,7 +518,7 @@ moex_spectra_orderentry_twime_v9_12_0.credentials.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Order Id
 
 moex_spectra_orderentry_twime_v9_12_0.display_order_id = {}
@@ -551,7 +551,7 @@ moex_spectra_orderentry_twime_v9_12_0.display_order_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty
 
 moex_spectra_orderentry_twime_v9_12_0.display_qty = {}
@@ -584,7 +584,7 @@ moex_spectra_orderentry_twime_v9_12_0.display_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Variance Qty
 
 moex_spectra_orderentry_twime_v9_12_0.display_variance_qty = {}
@@ -617,7 +617,7 @@ moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establishment Reject Code
 
 moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code = {}
@@ -655,7 +655,7 @@ moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id
 
 moex_spectra_orderentry_twime_v9_12_0.event_id = {}
@@ -688,7 +688,7 @@ moex_spectra_orderentry_twime_v9_12_0.event_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Date
 
 moex_spectra_orderentry_twime_v9_12_0.expire_date = {}
@@ -723,7 +723,7 @@ moex_spectra_orderentry_twime_v9_12_0.expire_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- From Seq No
 
 moex_spectra_orderentry_twime_v9_12_0.from_seq_no = {}
@@ -756,7 +756,7 @@ moex_spectra_orderentry_twime_v9_12_0.from_seq_no.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Keepalive Interval
 
 moex_spectra_orderentry_twime_v9_12_0.keepalive_interval = {}
@@ -784,7 +784,7 @@ moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 moex_spectra_orderentry_twime_v9_12_0.last_px = {}
@@ -818,7 +818,7 @@ moex_spectra_orderentry_twime_v9_12_0.last_px.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty
 
 moex_spectra_orderentry_twime_v9_12_0.last_qty = {}
@@ -851,7 +851,7 @@ moex_spectra_orderentry_twime_v9_12_0.last_qty.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price
 
 moex_spectra_orderentry_twime_v9_12_0.leg_price = {}
@@ -885,7 +885,7 @@ moex_spectra_orderentry_twime_v9_12_0.leg_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mode
 
 moex_spectra_orderentry_twime_v9_12_0.mode = {}
@@ -920,7 +920,7 @@ moex_spectra_orderentry_twime_v9_12_0.mode.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq No
 
 moex_spectra_orderentry_twime_v9_12_0.next_seq_no = {}
@@ -953,7 +953,7 @@ moex_spectra_orderentry_twime_v9_12_0.next_seq_no.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Rej Reason
 
 moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason = {}
@@ -986,7 +986,7 @@ moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 moex_spectra_orderentry_twime_v9_12_0.order_id = {}
@@ -1019,7 +1019,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 moex_spectra_orderentry_twime_v9_12_0.order_qty = {}
@@ -1052,7 +1052,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Penalty Remain
 
 moex_spectra_orderentry_twime_v9_12_0.penalty_remain = {}
@@ -1085,7 +1085,7 @@ moex_spectra_orderentry_twime_v9_12_0.penalty_remain.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Order Id
 
 moex_spectra_orderentry_twime_v9_12_0.prev_order_id = {}
@@ -1118,7 +1118,7 @@ moex_spectra_orderentry_twime_v9_12_0.prev_order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 moex_spectra_orderentry_twime_v9_12_0.price = {}
@@ -1152,7 +1152,7 @@ moex_spectra_orderentry_twime_v9_12_0.price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Queue Size
 
 moex_spectra_orderentry_twime_v9_12_0.queue_size = {}
@@ -1185,7 +1185,7 @@ moex_spectra_orderentry_twime_v9_12_0.queue_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Tag Id
 
 moex_spectra_orderentry_twime_v9_12_0.ref_tag_id = {}
@@ -1218,7 +1218,7 @@ moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Timestamp
 
 moex_spectra_orderentry_twime_v9_12_0.request_timestamp = {}
@@ -1253,7 +1253,7 @@ moex_spectra_orderentry_twime_v9_12_0.request_timestamp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Message scheme ID
 
 moex_spectra_orderentry_twime_v9_12_0.schema_id = {}
@@ -1285,7 +1285,7 @@ moex_spectra_orderentry_twime_v9_12_0.schema_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group
 
 moex_spectra_orderentry_twime_v9_12_0.security_group = {}
@@ -1326,7 +1326,7 @@ moex_spectra_orderentry_twime_v9_12_0.security_group.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 moex_spectra_orderentry_twime_v9_12_0.security_id = {}
@@ -1359,7 +1359,7 @@ moex_spectra_orderentry_twime_v9_12_0.security_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Reject Reason
 
 moex_spectra_orderentry_twime_v9_12_0.session_reject_reason = {}
@@ -1394,7 +1394,7 @@ moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 moex_spectra_orderentry_twime_v9_12_0.side = {}
@@ -1428,7 +1428,7 @@ moex_spectra_orderentry_twime_v9_12_0.side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Message ID
 
 moex_spectra_orderentry_twime_v9_12_0.template_id = {}
@@ -1487,7 +1487,7 @@ moex_spectra_orderentry_twime_v9_12_0.template_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Termination Code
 
 moex_spectra_orderentry_twime_v9_12_0.termination_code = {}
@@ -1530,7 +1530,7 @@ moex_spectra_orderentry_twime_v9_12_0.termination_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 moex_spectra_orderentry_twime_v9_12_0.time_in_force = {}
@@ -1566,7 +1566,7 @@ moex_spectra_orderentry_twime_v9_12_0.time_in_force.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 moex_spectra_orderentry_twime_v9_12_0.timestamp = {}
@@ -1601,7 +1601,7 @@ moex_spectra_orderentry_twime_v9_12_0.timestamp.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Affected Orders
 
 moex_spectra_orderentry_twime_v9_12_0.total_affected_orders = {}
@@ -1634,7 +1634,7 @@ moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Event
 
 moex_spectra_orderentry_twime_v9_12_0.trad_ses_event = {}
@@ -1672,7 +1672,7 @@ moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 moex_spectra_orderentry_twime_v9_12_0.trading_session_id = {}
@@ -1705,7 +1705,7 @@ moex_spectra_orderentry_twime_v9_12_0.trading_session_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id
 
 moex_spectra_orderentry_twime_v9_12_0.trd_match_id = {}
@@ -1738,7 +1738,7 @@ moex_spectra_orderentry_twime_v9_12_0.trd_match_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Message scheme version
 
 moex_spectra_orderentry_twime_v9_12_0.version = {}
@@ -1775,7 +1775,7 @@ end
 -- Dissect Moex Spectra OrderEntry Twime 9.12.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message
 
 moex_spectra_orderentry_twime_v9_12_0.system_event_message = {}
@@ -1829,7 +1829,7 @@ moex_spectra_orderentry_twime_v9_12_0.system_event_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Empty Book Message
 
 moex_spectra_orderentry_twime_v9_12_0.empty_book_message = {}
@@ -1875,7 +1875,7 @@ moex_spectra_orderentry_twime_v9_12_0.empty_book_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags 2: Flags2Set bit set
 
 moex_spectra_orderentry_twime_v9_12_0.flags_2 = {}
@@ -1923,7 +1923,7 @@ moex_spectra_orderentry_twime_v9_12_0.flags_2.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: FlagsSet bit set
 
 moex_spectra_orderentry_twime_v9_12_0.flags = {}
@@ -2196,7 +2196,7 @@ moex_spectra_orderentry_twime_v9_12_0.flags.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Multileg Report Message
 
 moex_spectra_orderentry_twime_v9_12_0.execution_multileg_report_message = {}
@@ -2290,7 +2290,7 @@ moex_spectra_orderentry_twime_v9_12_0.execution_multileg_report_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Single Report Message
 
 moex_spectra_orderentry_twime_v9_12_0.execution_single_report_message = {}
@@ -2380,7 +2380,7 @@ moex_spectra_orderentry_twime_v9_12_0.execution_single_report_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Response Message
 
 moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_response_message = {}
@@ -2430,7 +2430,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Response Message
 
 moex_spectra_orderentry_twime_v9_12_0.order_replace_response_message = {}
@@ -2512,7 +2512,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_replace_response_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Response Message
 
 moex_spectra_orderentry_twime_v9_12_0.order_cancel_response_message = {}
@@ -2582,7 +2582,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_cancel_response_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Iceberg Response Message
 
 moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_response_message = {}
@@ -2684,7 +2684,7 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Response Message
 
 moex_spectra_orderentry_twime_v9_12_0.new_order_single_response_message = {}
@@ -2774,7 +2774,7 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_single_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Message Reject Message
 
 moex_spectra_orderentry_twime_v9_12_0.business_message_reject_message = {}
@@ -2824,7 +2824,7 @@ moex_spectra_orderentry_twime_v9_12_0.business_message_reject_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Reject Message
 
 moex_spectra_orderentry_twime_v9_12_0.session_reject_message = {}
@@ -2874,7 +2874,7 @@ moex_spectra_orderentry_twime_v9_12_0.session_reject_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flood Reject Message
 
 moex_spectra_orderentry_twime_v9_12_0.flood_reject_message = {}
@@ -2924,7 +2924,7 @@ moex_spectra_orderentry_twime_v9_12_0.flood_reject_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Message
 
 moex_spectra_orderentry_twime_v9_12_0.sequence_message = {}
@@ -2966,7 +2966,7 @@ moex_spectra_orderentry_twime_v9_12_0.sequence_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Message
 
 moex_spectra_orderentry_twime_v9_12_0.retransmission_message = {}
@@ -3016,7 +3016,7 @@ moex_spectra_orderentry_twime_v9_12_0.retransmission_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Terminate Message
 
 moex_spectra_orderentry_twime_v9_12_0.terminate_message = {}
@@ -3058,7 +3058,7 @@ moex_spectra_orderentry_twime_v9_12_0.terminate_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establishment Reject Message
 
 moex_spectra_orderentry_twime_v9_12_0.establishment_reject_message = {}
@@ -3104,7 +3104,7 @@ moex_spectra_orderentry_twime_v9_12_0.establishment_reject_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establishment Ack Message
 
 moex_spectra_orderentry_twime_v9_12_0.establishment_ack_message = {}
@@ -3154,7 +3154,7 @@ moex_spectra_orderentry_twime_v9_12_0.establishment_ack_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Twime message body sent by the gateway
 
 moex_spectra_orderentry_twime_v9_12_0.server_payload = {}
@@ -3190,7 +3190,7 @@ moex_spectra_orderentry_twime_v9_12_0.server_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Message body length, message id, message scheme id and message scheme version
 
 moex_spectra_orderentry_twime_v9_12_0.sbe_header = {}
@@ -3244,7 +3244,7 @@ moex_spectra_orderentry_twime_v9_12_0.sbe_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: One Sbe message sent by the gateway: the unit the Tcp stream repeats
 
 moex_spectra_orderentry_twime_v9_12_0.server_message = {}
@@ -3325,7 +3325,7 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Moex Twime Messages Sent By The Gateway
 
 moex_spectra_orderentry_twime_v9_12_0.server_packet = {}
@@ -3365,7 +3365,7 @@ moex_spectra_orderentry_twime_v9_12_0.server_packet.dissect = function(buffer, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel By Bf Limit Request Message
 
 moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_by_bf_limit_request_message = {}
@@ -3411,7 +3411,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_by_bf_limit_request_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: SecurityTypeSet bit set
 
 moex_spectra_orderentry_twime_v9_12_0.security_type = {}
@@ -3473,7 +3473,7 @@ moex_spectra_orderentry_twime_v9_12_0.security_type.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Request Message
 
 moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_request_message = {}
@@ -3539,7 +3539,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_mass_cancel_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Flags: ClientFlagsSet bit set
 
 moex_spectra_orderentry_twime_v9_12_0.client_flags = {}
@@ -3594,7 +3594,7 @@ moex_spectra_orderentry_twime_v9_12_0.client_flags.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Iceberg Replace Request Message
 
 moex_spectra_orderentry_twime_v9_12_0.order_iceberg_replace_request_message = {}
@@ -3664,7 +3664,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_iceberg_replace_request_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Request Message
 
 moex_spectra_orderentry_twime_v9_12_0.order_replace_request_message = {}
@@ -3742,7 +3742,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_replace_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Iceberg Cancel Request Message
 
 moex_spectra_orderentry_twime_v9_12_0.order_iceberg_cancel_request_message = {}
@@ -3800,7 +3800,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_iceberg_cancel_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message
 
 moex_spectra_orderentry_twime_v9_12_0.order_cancel_request_message = {}
@@ -3858,7 +3858,7 @@ moex_spectra_orderentry_twime_v9_12_0.order_cancel_request_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Iceberg X Message
 
 moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_x_message = {}
@@ -3948,7 +3948,7 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_x_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Iceberg Message
 
 moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_message = {}
@@ -4034,7 +4034,7 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_iceberg_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Message
 
 moex_spectra_orderentry_twime_v9_12_0.new_order_single_message = {}
@@ -4116,7 +4116,7 @@ moex_spectra_orderentry_twime_v9_12_0.new_order_single_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Request Message
 
 moex_spectra_orderentry_twime_v9_12_0.retransmit_request_message = {}
@@ -4166,7 +4166,7 @@ moex_spectra_orderentry_twime_v9_12_0.retransmit_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establish Message
 
 moex_spectra_orderentry_twime_v9_12_0.establish_message = {}
@@ -4216,7 +4216,7 @@ moex_spectra_orderentry_twime_v9_12_0.establish_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Twime message body sent by the firm
 
 moex_spectra_orderentry_twime_v9_12_0.client_payload = {}
@@ -4248,7 +4248,7 @@ moex_spectra_orderentry_twime_v9_12_0.client_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: One Sbe message sent by the firm: the unit the Tcp stream repeats
 
 moex_spectra_orderentry_twime_v9_12_0.client_message = {}
@@ -4329,7 +4329,7 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Moex Twime Messages Sent By The Firm
 
 moex_spectra_orderentry_twime_v9_12_0.client_packet = {}

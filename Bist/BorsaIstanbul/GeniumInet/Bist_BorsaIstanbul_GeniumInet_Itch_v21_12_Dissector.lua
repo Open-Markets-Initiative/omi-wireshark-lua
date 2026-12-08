@@ -268,7 +268,7 @@ end
 -- Bist BorsaIstanbul GeniumInet Itch 21.12 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Ask Quantity At Equilibrium Price: Quantity at equilibrium price on the ask side
 
 bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price = {}
@@ -296,7 +296,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Bid Quantity At Equilibrium Price: Quantity at equilibrium price on the bid side
 
 bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price = {}
@@ -324,7 +324,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Price
 
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price = {}
@@ -357,7 +357,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Quantity
 
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity = {}
@@ -385,7 +385,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price
 
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price = {}
@@ -418,7 +418,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Quantity
 
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity = {}
@@ -446,7 +446,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size: Indicates the number of securities that represents a block lot for the order
 -- book. A value of 0 indicates that this lot type is undefined for the order book
 
@@ -475,7 +475,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Id: Denotes the primary identifier of the combination order book
 
 bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id = {}
@@ -503,7 +503,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Group Id: Used to group combination order book executions and the trades in the constituent
 -- order books together
 
@@ -532,7 +532,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Nominal Value: Number of decimals in Nominal Value
 
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value = {}
@@ -573,7 +573,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Price: Number of decimals used in price for this order book. A value of 256 means
 -- that the instrument is traded in fractions (each fraction is 1/256)
 
@@ -602,7 +602,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Strike Price: Number of decimals used in Strike Price for this order book. Only
 -- applicable for derivative instruments
 
@@ -644,7 +644,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price: Equilibrium Price. If bit 31 is set (MIN_INT) it means that no price is
 -- available
 
@@ -678,7 +678,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: The system supports the following event codes on a daily basis
 
 bist_borsaistanbul_geniuminet_itch_v21_12.event_code = {}
@@ -711,7 +711,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.event_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The quantity being executed
 
 bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity = {}
@@ -739,7 +739,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Date of order expiration. Only applicable for derivative instruments. Valid
 -- format is YYYYMMDD
 
@@ -771,7 +771,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Financial product type of the order book
 
 bist_borsaistanbul_geniuminet_itch_v21_12.financial_product = {}
@@ -818,7 +818,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code identifying security
 
 bist_borsaistanbul_geniuminet_itch_v21_12.isin = {}
@@ -843,7 +843,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.isin.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Order Book Id: Order book ID of the leg instrument
 
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id = {}
@@ -871,7 +871,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio = {}
@@ -899,7 +899,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Leg side of the combination
 
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_side = {}
@@ -932,7 +932,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human-readable long name of security
 
 bist_borsaistanbul_geniuminet_itch_v21_12.long_name = {}
@@ -957,7 +957,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.long_name.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type
 
 bist_borsaistanbul_geniuminet_itch_v21_12.lot_type = {}
@@ -989,7 +989,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Assigned by the system to each match executed
 
 bist_borsaistanbul_geniuminet_itch_v21_12.match_id = {}
@@ -1017,7 +1017,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.match_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 bist_borsaistanbul_geniuminet_itch_v21_12.message_count = {}
@@ -1045,7 +1045,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 bist_borsaistanbul_geniuminet_itch_v21_12.message_length = {}
@@ -1073,7 +1073,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 bist_borsaistanbul_geniuminet_itch_v21_12.message_type = {}
@@ -1120,7 +1120,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion of the timestamp
 
 bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds = {}
@@ -1148,7 +1148,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Book Position: New rank within order book. Superseded by ranking time/ranking sequence
 -- number logic; not shown in current ranking logic
 
@@ -1177,7 +1177,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value
 
 bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value = {}
@@ -1205,7 +1205,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs. Only applicable for combination instruments
 
 bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs = {}
@@ -1233,7 +1233,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occurred At Cross: Whether the trade occurred at the cross
 
 bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross = {}
@@ -1266,7 +1266,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size: Indicates the number of securities that represents an odd lot for the order book. A
 -- value of 0 indicates that this lot type is undefined for the order book
 
@@ -1295,7 +1295,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Denotes the primary identifier of an order book. Expired Order book IDs may be
 -- reused for new instruments.
 
@@ -1361,7 +1361,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The identifier assigned to the new order. Only unique per order book and side
 
 bist_borsaistanbul_geniuminet_itch_v21_12.order_id = {}
@@ -1389,7 +1389,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Market participant identifier associated with the entered order
 
 bist_borsaistanbul_geniuminet_itch_v21_12.participant_id = {}
@@ -1414,7 +1414,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.participant_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order. If bit 31 is set (MIN_INT), this represents a market
 -- order
 
@@ -1448,7 +1448,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range for this entry
 
 bist_borsaistanbul_geniuminet_itch_v21_12.price_from = {}
@@ -1481,7 +1481,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.price_from.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range for this entry. Zero (0) means infinity
 
 bist_borsaistanbul_geniuminet_itch_v21_12.price_to = {}
@@ -1517,7 +1517,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.price_to.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the trade should be included in trade tickers and volume calculations
 
 bist_borsaistanbul_geniuminet_itch_v21_12.printable = {}
@@ -1550,7 +1550,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.printable.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Option type. A value of 0 indicates that Put or Call is undefined for the order book
 
 bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call = {}
@@ -1584,7 +1584,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The visible quantity of the order. Orders with an undisclosed quantity will have this
 -- field set to 0
 
@@ -1613,7 +1613,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Sequence Number: Transaction-based and sequential number starting from 1. Used only in
 -- ranking logic with ranking time. Does not show order book position
 
@@ -1642,7 +1642,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Time: Ranking timestamp, in nanoseconds
 
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time = {}
@@ -1670,7 +1670,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Type: Specifies what ranking type should be used. 1 = Price Time
 
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type = {}
@@ -1702,7 +1702,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 14: Reserved
 
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14 = {}
@@ -1730,7 +1730,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved
 
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4 = {}
@@ -1758,7 +1758,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Indicates the quantity that represents a round lot for the issue
 
 bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size = {}
@@ -1786,7 +1786,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Unix seconds
 
 bist_borsaistanbul_geniuminet_itch_v21_12.second = {}
@@ -1826,7 +1826,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.second.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number = {}
@@ -1854,7 +1854,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 bist_borsaistanbul_geniuminet_itch_v21_12.session = {}
@@ -1895,7 +1895,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction: Specifies Short Sell status and what Short Sell validation rule should be
 -- used
 
@@ -1930,7 +1930,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Buy or sell order
 
 bist_borsaistanbul_geniuminet_itch_v21_12.side = {}
@@ -1963,7 +1963,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.side.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of Order Book State
 
 bist_borsaistanbul_geniuminet_itch_v21_12.state_name = {}
@@ -1988,7 +1988,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.state_name.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Only applicable for derivative instruments
 
 bist_borsaistanbul_geniuminet_itch_v21_12.strike_price = {}
@@ -2021,7 +2021,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security short name
 
 bist_borsaistanbul_geniuminet_itch_v21_12.symbol = {}
@@ -2046,7 +2046,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the given price range
 
 bist_borsaistanbul_geniuminet_itch_v21_12.tick_size = {}
@@ -2074,7 +2074,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Execution price
 
 bist_borsaistanbul_geniuminet_itch_v21_12.trade_price = {}
@@ -2107,7 +2107,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 bist_borsaistanbul_geniuminet_itch_v21_12.trading_currency = {}
@@ -2132,7 +2132,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.trading_currency.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Order Book Id: Order book ID of underlying instrument. Only applicable for derivative
 -- instruments except for combinations
 
@@ -2161,7 +2161,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Ask Price
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_ask_price = {}
@@ -2228,7 +2228,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_ask_price.dissect = functi
   return bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Bid Price
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_bid_price = {}
@@ -2295,7 +2295,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_best_bid_price.dissect = functi
   return bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Equilibrium Price
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_equilibrium_price = {}
@@ -2362,7 +2362,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_equilibrium_price.dissect = fun
   return bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 bist_borsaistanbul_geniuminet_itch_v21_12.timestamp = {}
@@ -2412,7 +2412,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.timestamp.dissect = function(buffer, o
   return bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Nominal Value
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_nominal_value = {}
@@ -2481,7 +2481,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_nominal_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price = {}
@@ -2548,7 +2548,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price.dissect = function(buffer
   return bist_borsaistanbul_geniuminet_itch_v21_12.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price From
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_from = {}
@@ -2615,7 +2615,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_from.dissect = function(b
   return bist_borsaistanbul_geniuminet_itch_v21_12.price_from.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price To
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_to = {}
@@ -2689,7 +2689,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_price_to.dissect = function(buf
   return bist_borsaistanbul_geniuminet_itch_v21_12.price_to.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_strike_price = {}
@@ -2766,7 +2766,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_strike_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Tick Size
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_tick_size = {}
@@ -2823,7 +2823,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.scaled_tick_size.dissect = function(bu
   return bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Trade Price
 
 bist_borsaistanbul_geniuminet_itch_v21_12.scaled_trade_price = {}
@@ -2895,7 +2895,7 @@ end
 -- Dissect Bist BorsaIstanbul GeniumInet Itch 21.12
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price Update: Used when auctions occur. Provides the changes in equilibrium price.
 -- Markets by order dissemination may be disabled during auctions by configuration.
 
@@ -2970,7 +2970,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price_update.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Designed to provide execution details for normal match events involving
 -- non-displayable order types. Also used to publish individual cross trades. Since no Add Order
 -- Message is generated when a non-displayed order is initially received, the Order Executed message
@@ -3057,7 +3057,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.trade_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Flush Message: Sent whenever an order book is flushed. All remaining orders are no
 -- longer accessible and should be removed from the book. Markets by order dissemination may be
 -- disabled during auctions by configuration; in such cases every existing order of the order book
@@ -3108,7 +3108,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_flush_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Sent whenever an order on the book is being deleted. There will be no
 -- remaining quantity, so the order should be removed from the book. Normally, no Order Delete
 -- message is sent when an order is completely filled.
@@ -3164,7 +3164,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_delete_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Attributes: Additional order attributes. Applicable types may be defined by the marketplace
 
 bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes = {}
@@ -3215,7 +3215,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: Note: This message is not used, it remains in the ITCH specification for
 -- future reference and is not applicable for BIST markets. A replace of an existing order would be
 -- represented by an Order Delete Message followed by an Order Add Message but the original order ID
@@ -3289,7 +3289,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_replace_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: Sent in the relatively rare event that an order on the book is
 -- executed in whole or in part with a price different than the initial display price. Combination
 -- orders on the book that execute will always be represented by this message, with the Printable
@@ -3378,7 +3378,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_with_price_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent whenever an order on the book is executed in whole or in part.
 -- Modify Order messages always include the Order ID, Order book ID and Side of the Add Order to
 -- which the update applies.
@@ -3454,7 +3454,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_executed_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order With Mpid Attribution: Note: This message is not used, it remains in the ITCH
 -- specification for future reference and is not applicable for BIST markets. Would be generated for
 -- attributed orders and quotations entered into the Genium INET Trading system.
@@ -3538,7 +3538,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.add_order_with_mpid_attribution.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order No Mpid Attribution: Indicates that a new order has been accepted by the Genium INET
 -- Trading system and was added to the displayable book. Generated for unattributed orders. The
 -- message includes an Order ID that is unique per order book and side.
@@ -3618,7 +3618,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.add_order_no_mpid_attribution.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: Relays information on order book state changes.
 
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_state_message = {}
@@ -3668,7 +3668,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_state_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Used to signal a market or data feed handler event.
 
 bist_borsaistanbul_geniuminet_itch_v21_12.system_event_message = {}
@@ -3714,7 +3714,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.system_event_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Status: Indicates the short sell rules of an order book. Sent for order books which
 -- might have short sell allowing prior to the start of system. If an order book is absent from this
 -- message, clients should assume that the order book has no short selling rules at the start-of-day
@@ -3768,7 +3768,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.short_sell_status.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry: Contains information on a tick size for a price range. Together, all Tick
 -- Size messages with the same order book ID form a complete Tick Size Table.
 
@@ -3827,7 +3827,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.tick_size_table_entry.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Order Book Leg: Provides a mapping between a combination order book and one of the
 -- combination leg order books. One message is generated per leg that the combination consists of.
 
@@ -3886,7 +3886,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_leg.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory: At the start of each trading day, Order book directory messages are
 -- disseminated for all active securities, including halted securities. Intra-day transmissions may
 -- occur when new order books are added or updates to existing order books occur.
@@ -4016,7 +4016,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_directory.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Sent every second for which at least one ITCH message is being generated.
 -- Contains the number of seconds since the start of 1970-01-01 00:00:00 UTC, also called Unix Time.
 
@@ -4066,7 +4066,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.seconds_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bist_borsaistanbul_geniuminet_itch_v21_12.payload = {}
@@ -4101,7 +4101,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 bist_borsaistanbul_geniuminet_itch_v21_12.message_header = {}
@@ -4147,7 +4147,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 bist_borsaistanbul_geniuminet_itch_v21_12.message = {}
@@ -4217,7 +4217,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 bist_borsaistanbul_geniuminet_itch_v21_12.end_of_session = {}
@@ -4236,7 +4236,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 bist_borsaistanbul_geniuminet_itch_v21_12.heartbeat = {}
@@ -4255,7 +4255,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 bist_borsaistanbul_geniuminet_itch_v21_12.messages = {}
@@ -4287,7 +4287,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.messages.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 bist_borsaistanbul_geniuminet_itch_v21_12.packet_header = {}
@@ -4340,7 +4340,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 bist_borsaistanbul_geniuminet_itch_v21_12.packet = {}

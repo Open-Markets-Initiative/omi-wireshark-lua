@@ -283,7 +283,7 @@ end
 -- Odx OdxEquities Pts Ouch 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -324,7 +324,7 @@ odx_odxequities_pts_ouch_v1_0.accepted_sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 odx_odxequities_pts_ouch_v1_0.accepted_session = {}
@@ -349,7 +349,7 @@ odx_odxequities_pts_ouch_v1_0.accepted_session.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of order
 
 odx_odxequities_pts_ouch_v1_0.buy_sell_indicator = {}
@@ -384,7 +384,7 @@ odx_odxequities_pts_ouch_v1_0.buy_sell_indicator.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Designates the capacity of the firm placing the order
 
 odx_odxequities_pts_ouch_v1_0.capacity = {}
@@ -417,7 +417,7 @@ odx_odxequities_pts_ouch_v1_0.capacity.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Margin Type: Cash margin type of the order
 
 odx_odxequities_pts_ouch_v1_0.cash_margin_type = {}
@@ -453,7 +453,7 @@ odx_odxequities_pts_ouch_v1_0.cash_margin_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 odx_odxequities_pts_ouch_v1_0.client_packet_type = {}
@@ -489,7 +489,7 @@ odx_odxequities_pts_ouch_v1_0.client_packet_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Reference: Assigned by the client
 
 odx_odxequities_pts_ouch_v1_0.client_reference = {}
@@ -514,7 +514,7 @@ odx_odxequities_pts_ouch_v1_0.client_reference.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 odx_odxequities_pts_ouch_v1_0.debug_text = {}
@@ -535,7 +535,7 @@ odx_odxequities_pts_ouch_v1_0.debug_text.dissect = function(buffer, offset, pack
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decrement Quantity: Number of shares decremented from the order
 
 odx_odxequities_pts_ouch_v1_0.decrement_quantity = {}
@@ -563,7 +563,7 @@ odx_odxequities_pts_ouch_v1_0.decrement_quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display: Instructions for order handling
 
 odx_odxequities_pts_ouch_v1_0.display = {}
@@ -595,7 +595,7 @@ odx_odxequities_pts_ouch_v1_0.display.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Incremental number of shares executed
 
 odx_odxequities_pts_ouch_v1_0.executed_quantity = {}
@@ -623,7 +623,7 @@ odx_odxequities_pts_ouch_v1_0.executed_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: Price at which the trade would have occurred
 
 odx_odxequities_pts_ouch_v1_0.execution_price = {}
@@ -657,7 +657,7 @@ odx_odxequities_pts_ouch_v1_0.execution_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Order Token: Must match exactly with that of the current live order
 
 odx_odxequities_pts_ouch_v1_0.existing_order_token = {}
@@ -685,7 +685,7 @@ odx_odxequities_pts_ouch_v1_0.existing_order_token.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Identifier for the order entry firm
 
 odx_odxequities_pts_ouch_v1_0.firm_id = {}
@@ -713,7 +713,7 @@ odx_odxequities_pts_ouch_v1_0.firm_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Orderbook group identifier
 
 odx_odxequities_pts_ouch_v1_0.group = {}
@@ -738,7 +738,7 @@ odx_odxequities_pts_ouch_v1_0.group.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Identifies whether this would-be trade was a result of a liquidity provider
 -- providing or liquidity taker taking the liquidity
 
@@ -772,7 +772,7 @@ odx_odxequities_pts_ouch_v1_0.liquidity_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Day unique reference number of the match
 
 odx_odxequities_pts_ouch_v1_0.match_number = {}
@@ -800,7 +800,7 @@ odx_odxequities_pts_ouch_v1_0.match_number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: Specifies the minimum acceptable quantity to execute
 
 odx_odxequities_pts_ouch_v1_0.minimum_quantity = {}
@@ -828,7 +828,7 @@ odx_odxequities_pts_ouch_v1_0.minimum_quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Reason: Reason the order was reduced or canceled
 
 odx_odxequities_pts_ouch_v1_0.order_canceled_reason = {}
@@ -875,7 +875,7 @@ odx_odxequities_pts_ouch_v1_0.order_canceled_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Classification: High Frequency Trading order classification
 
 odx_odxequities_pts_ouch_v1_0.order_classification = {}
@@ -911,7 +911,7 @@ odx_odxequities_pts_ouch_v1_0.order_classification.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Day unique reference number of the order
 
 odx_odxequities_pts_ouch_v1_0.order_number = {}
@@ -939,7 +939,7 @@ odx_odxequities_pts_ouch_v1_0.order_number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Reason: Reason the order was rejected
 
 odx_odxequities_pts_ouch_v1_0.order_rejected_reason = {}
@@ -985,7 +985,7 @@ odx_odxequities_pts_ouch_v1_0.order_rejected_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State: Order state upon acceptance
 
 odx_odxequities_pts_ouch_v1_0.order_state = {}
@@ -1018,7 +1018,7 @@ odx_odxequities_pts_ouch_v1_0.order_state.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Token: Must be unique per Ouch account within a trading day and increasing
 
 odx_odxequities_pts_ouch_v1_0.order_token = {}
@@ -1046,7 +1046,7 @@ odx_odxequities_pts_ouch_v1_0.order_token.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Id: 4 digit Quick code
 
 odx_odxequities_pts_ouch_v1_0.orderbook_id = {}
@@ -1074,7 +1074,7 @@ odx_odxequities_pts_ouch_v1_0.orderbook_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 odx_odxequities_pts_ouch_v1_0.packet_length = {}
@@ -1102,7 +1102,7 @@ odx_odxequities_pts_ouch_v1_0.packet_length.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 odx_odxequities_pts_ouch_v1_0.password = {}
@@ -1127,7 +1127,7 @@ odx_odxequities_pts_ouch_v1_0.password.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Order Token: Order token of the replaced order
 
 odx_odxequities_pts_ouch_v1_0.previous_order_token = {}
@@ -1155,7 +1155,7 @@ odx_odxequities_pts_ouch_v1_0.previous_order_token.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order
 
 odx_odxequities_pts_ouch_v1_0.price = {}
@@ -1189,7 +1189,7 @@ odx_odxequities_pts_ouch_v1_0.price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares
 
 odx_odxequities_pts_ouch_v1_0.quantity = {}
@@ -1217,7 +1217,7 @@ odx_odxequities_pts_ouch_v1_0.quantity.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Prevented From Trading: Number of shares that would have executed if the trade had
 -- occurred
 
@@ -1246,7 +1246,7 @@ odx_odxequities_pts_ouch_v1_0.quantity_prevented_from_trading.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 odx_odxequities_pts_ouch_v1_0.reject_reason_code = {}
@@ -1279,7 +1279,7 @@ odx_odxequities_pts_ouch_v1_0.reject_reason_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replacement Order Token: Must be unique per Ouch account within a trading day and increasing
 
 odx_odxequities_pts_ouch_v1_0.replacement_order_token = {}
@@ -1307,7 +1307,7 @@ odx_odxequities_pts_ouch_v1_0.replacement_order_token.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1348,7 +1348,7 @@ odx_odxequities_pts_ouch_v1_0.requested_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1374,7 +1374,7 @@ odx_odxequities_pts_ouch_v1_0.requested_session.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 odx_odxequities_pts_ouch_v1_0.sequenced_message_type = {}
@@ -1412,7 +1412,7 @@ odx_odxequities_pts_ouch_v1_0.sequenced_message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 odx_odxequities_pts_ouch_v1_0.server_packet_type = {}
@@ -1449,7 +1449,7 @@ odx_odxequities_pts_ouch_v1_0.server_packet_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: System event code
 
 odx_odxequities_pts_ouch_v1_0.system_event = {}
@@ -1482,7 +1482,7 @@ odx_odxequities_pts_ouch_v1_0.system_event.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Specifies how long the order remains in effect
 
 odx_odxequities_pts_ouch_v1_0.time_in_force = {}
@@ -1515,7 +1515,7 @@ odx_odxequities_pts_ouch_v1_0.time_in_force.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Number of nanoseconds past midnight
 
 odx_odxequities_pts_ouch_v1_0.timestamp = {}
@@ -1574,7 +1574,7 @@ odx_odxequities_pts_ouch_v1_0.timestamp.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 odx_odxequities_pts_ouch_v1_0.unsequenced_message_type = {}
@@ -1608,7 +1608,7 @@ odx_odxequities_pts_ouch_v1_0.unsequenced_message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 odx_odxequities_pts_ouch_v1_0.username = {}
@@ -1638,7 +1638,7 @@ end
 -- Dissect Odx OdxEquities Pts Ouch 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1658,7 +1658,7 @@ odx_odxequities_pts_ouch_v1_0.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1678,7 +1678,7 @@ odx_odxequities_pts_ouch_v1_0.server_heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Message: An Order Rejected Message may be sent in response to an Enter Order
 -- Message if the order cannot be accepted
 
@@ -1729,7 +1729,7 @@ odx_odxequities_pts_ouch_v1_0.order_rejected_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An Order Executed Message informs that all or part of an order has been
 -- executed
 
@@ -1792,7 +1792,7 @@ odx_odxequities_pts_ouch_v1_0.order_executed_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Aiq Canceled Message: An Order AIQ Canceled Message informs that an order has been canceled
 -- by the ODX PTS trading system to prevent a self-trade
 
@@ -1859,7 +1859,7 @@ odx_odxequities_pts_ouch_v1_0.order_aiq_canceled_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Message: An Order Canceled Message informs that an order has been canceled
 
 odx_odxequities_pts_ouch_v1_0.order_canceled_message = {}
@@ -1913,7 +1913,7 @@ odx_odxequities_pts_ouch_v1_0.order_canceled_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: An Order Replaced Message acknowledges the receipt and acceptance of a
 -- valid Replace Order Message
 
@@ -2004,7 +2004,7 @@ odx_odxequities_pts_ouch_v1_0.order_replaced_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Accepted Message: An Order Accepted Message acknowledges the receipt and acceptance of a
 -- valid Enter Order Message
 
@@ -2111,7 +2111,7 @@ odx_odxequities_pts_ouch_v1_0.order_accepted_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: A System Event Message signals a ODX PTS system wide event
 
 odx_odxequities_pts_ouch_v1_0.system_event_message = {}
@@ -2157,7 +2157,7 @@ odx_odxequities_pts_ouch_v1_0.system_event_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2184,7 +2184,7 @@ odx_odxequities_pts_ouch_v1_0.sequenced_message.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2278,7 +2278,7 @@ odx_odxequities_pts_ouch_v1_0.sequenced_data_packet.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2321,7 +2321,7 @@ odx_odxequities_pts_ouch_v1_0.login_rejected_packet.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2375,7 +2375,7 @@ odx_odxequities_pts_ouch_v1_0.login_accepted_packet.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2431,7 +2431,7 @@ odx_odxequities_pts_ouch_v1_0.debug_packet.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 odx_odxequities_pts_ouch_v1_0.server_payload = {}
@@ -2456,7 +2456,7 @@ odx_odxequities_pts_ouch_v1_0.server_payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 odx_odxequities_pts_ouch_v1_0.server_packet_header = {}
@@ -2502,7 +2502,7 @@ odx_odxequities_pts_ouch_v1_0.server_packet_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 odx_odxequities_pts_ouch_v1_0.server_soup_bin_tcp_packet = {}
@@ -2583,7 +2583,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 odx_odxequities_pts_ouch_v1_0.server_packet = {}
@@ -2637,7 +2637,7 @@ odx_odxequities_pts_ouch_v1_0.server_packet.dissect = function(buffer, packet, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2657,7 +2657,7 @@ odx_odxequities_pts_ouch_v1_0.logout_request.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2677,7 +2677,7 @@ odx_odxequities_pts_ouch_v1_0.client_heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message: A Cancel Order Message is used to request that an order be canceled
 
 odx_odxequities_pts_ouch_v1_0.cancel_order_message = {}
@@ -2723,7 +2723,7 @@ odx_odxequities_pts_ouch_v1_0.cancel_order_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: A Replace Order Message is used to modify an existing order
 
 odx_odxequities_pts_ouch_v1_0.replace_order_message = {}
@@ -2789,7 +2789,7 @@ odx_odxequities_pts_ouch_v1_0.replace_order_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message: An Enter Order Message is used to enter a new order into the ODX PTS
 -- execution system
 
@@ -2884,7 +2884,7 @@ odx_odxequities_pts_ouch_v1_0.enter_order_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2907,7 +2907,7 @@ odx_odxequities_pts_ouch_v1_0.unsequenced_message.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -2963,7 +2963,7 @@ odx_odxequities_pts_ouch_v1_0.unsequenced_data_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3018,7 +3018,7 @@ odx_odxequities_pts_ouch_v1_0.login_request_packet.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 odx_odxequities_pts_ouch_v1_0.client_payload = {}
@@ -3042,7 +3042,7 @@ odx_odxequities_pts_ouch_v1_0.client_payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 odx_odxequities_pts_ouch_v1_0.client_packet_header = {}
@@ -3088,7 +3088,7 @@ odx_odxequities_pts_ouch_v1_0.client_packet_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 odx_odxequities_pts_ouch_v1_0.client_soup_bin_tcp_packet = {}
@@ -3169,7 +3169,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 odx_odxequities_pts_ouch_v1_0.client_packet = {}

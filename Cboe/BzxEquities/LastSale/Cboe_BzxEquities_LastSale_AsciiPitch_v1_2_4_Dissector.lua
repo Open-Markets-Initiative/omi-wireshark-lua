@@ -231,7 +231,7 @@ end
 -- Cboe BzxEquities LastSale AsciiPitch 1.2.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: Number of shares executed
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.executed_shares = {}
@@ -271,7 +271,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.executed_shares.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the Trade Break message.
 
@@ -300,7 +300,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.execution_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Code identifying this packet type
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.packet_type = {}
@@ -340,7 +340,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.packet_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.password = {}
@@ -365,7 +365,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.password.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The execution price of the order
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_long = {}
@@ -412,7 +412,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The execution price of the order
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_short = {}
@@ -452,7 +452,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.price_short.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.reject_reason_code = {}
@@ -480,7 +480,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.reject_reason_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -506,7 +506,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.requested_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -532,7 +532,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.requested_session.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent. Left
 -- padded with spaces.
 
@@ -558,7 +558,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_type = {}
@@ -592,7 +592,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.session = {}
@@ -617,7 +617,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soup Lf: Terminating line feed character
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.soup_lf = {}
@@ -649,7 +649,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.soup_lf.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Symbol: Stock symbol right padded with spaces
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.stock_symbol = {}
@@ -674,7 +674,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.stock_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free form human readable text
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.text = {}
@@ -702,7 +702,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.text.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.timestamp = {}
@@ -780,7 +780,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Raw unsequenced message bytes
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_message = {}
@@ -801,7 +801,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_message.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.username = {}
@@ -831,7 +831,7 @@ end
 -- Dissect Cboe BzxEquities LastSale AsciiPitch 1.2.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server. These messages are not sequenced and
 -- may be lost in the event of a socket failure.
@@ -884,7 +884,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.unsequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The Soup 2.0 client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server.
 
@@ -939,7 +939,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_request_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution on Cboe is broken.
 -- Trade breaks are rare and only affect applications that rely upon Cboe execution-based data.
 
@@ -982,7 +982,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.trade_break_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Extended Message: The extended version of the Last Sale message accommodates larger
 -- prices.
 
@@ -1037,7 +1037,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_extended_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Message: Last Sale messages are sent when an order on the Cboe book is executed in
 -- whole or in part.
 
@@ -1092,7 +1092,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.last_sale_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message = {}
@@ -1114,7 +1114,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Header
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_header = {}
@@ -1160,7 +1160,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol.
@@ -1220,7 +1220,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.sequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The Soup 2.0 server sends this packet in response to an invalid Login
 -- Request Packet from the client.
 
@@ -1263,7 +1263,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_rejected_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The Soup 2.0 server sends a Login Accepted Packet in response to receiving
 -- a valid Login Request from the client.
 
@@ -1310,7 +1310,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.login_accepted_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems.
 
@@ -1353,7 +1353,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.debug_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.payload = {}
@@ -1378,7 +1378,7 @@ cboe_bzxequities_lastsale_asciipitch_v1_2_4.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Soup 2.0 Lf terminated record
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.frame = {}
@@ -1461,7 +1461,7 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Soup 2.0 Packet
 
 cboe_bzxequities_lastsale_asciipitch_v1_2_4.packet = {}

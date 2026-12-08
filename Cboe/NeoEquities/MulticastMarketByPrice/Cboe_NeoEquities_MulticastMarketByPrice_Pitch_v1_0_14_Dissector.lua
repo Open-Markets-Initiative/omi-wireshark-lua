@@ -189,7 +189,7 @@ end
 -- Cboe NeoEquities MulticastMarketByPrice Pitch 1.0.14 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Market Maker: The active market maker broker id who will be carrying our market maker
 -- obligations for the instrument.
 
@@ -218,7 +218,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.active_market_maker.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker Id: Trading participant identity of the buyer of the trade (or 1 for anonymous).
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.buy_broker_id = {}
@@ -246,7 +246,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.buy_broker_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Price: Corrected price of the execution.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.corrected_price = {}
@@ -280,7 +280,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.corrected_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Quantity: Corrected number of shares executed or reported.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.corrected_quantity = {}
@@ -308,7 +308,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.corrected_quantity.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Settlement Date: Corrected date the order would settle.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.corrected_settlement_date = {}
@@ -339,7 +339,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.corrected_settlement_date.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Settlement Type: Corrected settlement terms of the order.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.corrected_settlement_type = {}
@@ -367,7 +367,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.corrected_settlement_type.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The type of the Cross order.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.cross_type = {}
@@ -407,7 +407,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.cross_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: The possible values will be the ISO 4217 codes for currency.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.currency = {}
@@ -432,7 +432,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.currency.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe Canada NEO generated day-unique execution identifier of this execution.
 -- Execution Id is also referenced in the Trade Break and Trade Correction messages.
 
@@ -461,7 +461,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.execution_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Name: The unique long name assigned to the symbol.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.full_name = {}
@@ -486,7 +486,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.full_name.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason: Reason code for a halt condition.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.halt_reason = {}
@@ -533,7 +533,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.halt_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -562,7 +562,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Indicates the minimum quantity/nominal value tradable on the market for a security.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.lot_size = {}
@@ -590,7 +590,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.lot_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message_count = {}
@@ -618,7 +618,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message_count.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message_length = {}
@@ -646,7 +646,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message_length.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message_type = {}
@@ -699,7 +699,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book to which the trading status applies.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.order_book_type = {}
@@ -736,7 +736,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.order_book_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Price: Original price of the execution.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.original_price = {}
@@ -770,7 +770,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.original_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Quantity: Original number of shares executed or reported.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.original_quantity = {}
@@ -798,7 +798,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.original_quantity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Settlement Date: Original date the order would settle.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.original_settlement_date = {}
@@ -829,7 +829,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.original_settlement_date.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Settlement Type: Original settlement terms of the order.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.original_settlement_type = {}
@@ -857,7 +857,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.original_settlement_type.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Close: The previous day's closing price.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.previous_close = {}
@@ -891,7 +891,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.previous_close.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the trade.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.price = {}
@@ -925,7 +925,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Incremental number of shares executed or reported.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.quantity = {}
@@ -953,7 +953,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved (undefined).
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.reserved_1 = {}
@@ -981,7 +981,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.reserved_1.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved (undefined).
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.reserved_4 = {}
@@ -1009,7 +1009,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.reserved_4.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: The security type of the instrument.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.security_type = {}
@@ -1050,7 +1050,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.security_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the symbol is assigned to (right padded with spaces).
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.segment = {}
@@ -1084,7 +1084,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.segment.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker Id: Trading participant identity of the seller of the trade (or 1 for anonymous).
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.sell_broker_id = {}
@@ -1112,7 +1112,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.sell_broker_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.sequence = {}
@@ -1140,7 +1140,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.sequence.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: The date the order would settle.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.settlement_date = {}
@@ -1171,7 +1171,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.settlement_date.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement terms of the order.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.settlement_type = {}
@@ -1206,7 +1206,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.settlement_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Order side indicator.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.side_indicator = {}
@@ -1239,7 +1239,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.side_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol (right padded with spaces).
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.symbol = {}
@@ -1264,7 +1264,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.timestamp = {}
@@ -1292,7 +1292,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.timestamp.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current trading status code.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trading_status = {}
@@ -1332,7 +1332,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trading_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Sub Status: Current trading sub-status code.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trading_sub_status = {}
@@ -1379,7 +1379,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trading_sub_status.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.unit = {}
@@ -1412,7 +1412,7 @@ end
 -- Dissect Cboe NeoEquities MulticastMarketByPrice Pitch 1.0.14
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: Sent for each unit when the unit shuts down. No additional sequenced
 -- messages will be delivered for this unit, but heartbeats from the unit may be received.
 
@@ -1459,7 +1459,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.end_of_session_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Message: Provides an updated displayed price and size for a single side of a
 -- Symbol. Used on NEO-N (market by price book).
 
@@ -1530,7 +1530,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.single_side_update_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: Sent whenever an execution on Cboe Canada NEO is corrected.
 -- Applications that simply build a Cboe Canada NEO book can ignore Trade Correction messages.
 
@@ -1617,7 +1617,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trade_correction_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: Sent whenever an execution on Cboe Canada NEO is cancelled. Applications
 -- that simply build a Cboe Canada NEO book can ignore Trade Break messages.
 
@@ -1680,7 +1680,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trade_break_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Trade flags.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trade_flags = {}
@@ -1735,7 +1735,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trade_flags.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Provides information about executions of orders not displayed on any Cboe Canada
 -- trading book. Trade messages may also provide information about displayed orders that are traded
 -- at a price other than their displayed price. Trade messages do not alter the book and can be
@@ -1832,7 +1832,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: Indicates the current trading status of a security on the Cboe Canada NEO
 -- system. Sequenced Trading Status messages are sent upon system startup for all active securities
 -- with Trading Status = S (suspended).
@@ -1896,7 +1896,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.trading_status_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Flags: Instrument flags.
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.instrument_flags = {}
@@ -1951,7 +1951,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.instrument_flags.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order book types allowed for the symbol. 0 means not allowed and
 -- 1 means allowed.
 
@@ -2028,7 +2028,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.allowed_book_types.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Disseminates information for each symbol. A separate Trading Status
 -- message indicates the status of each symbol. If no Trading Status message is received for a
 -- symbol, it is assumed to be Suspended.
@@ -2112,7 +2112,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.instrument_directory_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: Instructs feed recipients to clear all orders for the Cboe Canada order book
 -- in the unit specified in the Sequenced Unit Header. Distributed in rare recovery events such as a
 -- data center fail-over.
@@ -2160,7 +2160,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.unit_clear_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.payload = {}
@@ -2203,7 +2203,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message_header = {}
@@ -2249,7 +2249,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message = {}
@@ -2319,7 +2319,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.heartbeat = {}
@@ -2338,7 +2338,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.messages = {}
@@ -2366,7 +2366,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.messages.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.packet_header = {}
@@ -2423,7 +2423,7 @@ cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_neoequities_multicastmarketbyprice_pitch_v1_0_14.packet = {}

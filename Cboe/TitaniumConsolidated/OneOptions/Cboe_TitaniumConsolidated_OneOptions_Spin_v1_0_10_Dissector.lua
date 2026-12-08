@@ -138,7 +138,7 @@ end
 -- Cboe TitaniumConsolidated OneOptions Spin 1.0.10 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.feed_symbol = {}
@@ -163,7 +163,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.feed_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.filler = {}
@@ -188,7 +188,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.filler.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Count: Number of Symbol Mapping messages which will be contained in this spin.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count = {}
@@ -216,7 +216,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Status: Accepted or reason for reject.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status = {}
@@ -250,7 +250,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -279,7 +279,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status = {}
@@ -314,7 +314,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count = {}
@@ -342,7 +342,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length = {}
@@ -370,7 +370,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type = {}
@@ -438,7 +438,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Always zero.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count = {}
@@ -466,7 +466,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol: OSI Symbol.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.osi_symbol = {}
@@ -491,7 +491,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.osi_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.password = {}
@@ -516,7 +516,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.password.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence = {}
@@ -544,7 +544,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.session_sub_id = {}
@@ -569,7 +569,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.session_sub_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status = {}
@@ -603,7 +603,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: Symbol condition indicator.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition = {}
@@ -636,7 +636,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Replay Message Count: Number of Trade and Trade Break messages which will be contained in
 -- this spin.
 
@@ -665,7 +665,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Replay Response Status: Accepted or reason for reject.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status = {}
@@ -700,7 +700,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.underlying = {}
@@ -725,7 +725,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.underlying.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit = {}
@@ -753,7 +753,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe.
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.username = {}
@@ -783,7 +783,7 @@ end
 -- Dissect Cboe TitaniumConsolidated OneOptions Spin 1.0.10
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Replay Finished Message: The Trade Replay Finished message is sent to indicate that all
 -- Trade and Trade Break messages for this unit have been sent. A Trade Replay Finished message is
 -- only sent if a Trade Replay Request message was not rejected.
@@ -804,7 +804,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_finished_message.
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Replay Response Message: The Trade Replay Response message is sent in response to a user's
 -- Trade Replay Request message indicating whether a spin will be sent.
 
@@ -855,7 +855,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Replay Request Message: The Trade Replay Request message is used by a user's process to
 -- request transmission of all Trade and Trade Break messages previously emitted by this unit prior
 -- to receiving the user's Trade Replay Request message.
@@ -899,7 +899,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: Symbol Mapping messages are sent in response to an Accepted Instrument
 -- Definition Request message.
 
@@ -954,7 +954,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_mapping_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Finished Message: The Instrument Definition Finished message is sent to
 -- indicate that all Symbol Mapping messages for this unit have been sent. An Instrument Definition
 -- Finished message is only sent if an Instrument Definition Request message was not rejected.
@@ -975,7 +975,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_finished
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Message: The Instrument Definition Response message is sent in
 -- response to a user's Instrument Definition Request message indicating whether a spin will be
 -- sent.
@@ -1027,7 +1027,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Request Message: The Instrument Definition Request message is used by a
 -- user's process to request transmission of this unit's Symbol Mappings.
 
@@ -1070,7 +1070,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_request_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
 -- spin requested have been sent. A Spin Finished message is only sent if a Spin Request message was
 -- not rejected.
@@ -1114,7 +1114,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_finished_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: The Spin Response message is sent in response to a user's Spin Request
 -- message indicating whether a spin will be sent.
 
@@ -1165,7 +1165,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: The Spin Request message is used by a user's process to request
 -- transmission of a spin of the unit's order book.
 
@@ -1208,7 +1208,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: The Spin Image Available message is sent once per second and
 -- indicates through what sequence number a spin is available.
 
@@ -1251,7 +1251,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_image_available_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
 -- in response to a Login message. The status field is used to reflect an accepted login or the
 -- reason the session was not accepted. If login fails, the connection will be dropped after the
@@ -1296,7 +1296,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is the first message sent to the Spin Server by a user's process
 -- after the connection to the Spin Server is established. Failure to login before sending any other
 -- message type will result in the connection being dropped by the Spin Server. The format of the
@@ -1353,7 +1353,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.payload = {}
@@ -1416,7 +1416,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_header = {}
@@ -1462,7 +1462,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message = {}
@@ -1526,7 +1526,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.heartbeat = {}
@@ -1545,7 +1545,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.messages = {}
@@ -1573,7 +1573,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.messages.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet_header = {}
@@ -1627,7 +1627,7 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.packet = {}

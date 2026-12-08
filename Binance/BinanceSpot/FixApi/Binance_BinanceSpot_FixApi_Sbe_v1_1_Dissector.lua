@@ -483,7 +483,7 @@ end
 -- Binance BinanceSpot FixApi Sbe 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregated Book
 
 binance_binancespot_fixapi_sbe_v1_1.aggregated_book = {}
@@ -521,7 +521,7 @@ binance_binancespot_fixapi_sbe_v1_1.aggregated_book.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Indicator
 
 binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator = {}
@@ -559,7 +559,7 @@ binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side
 
 binance_binancespot_fixapi_sbe_v1_1.aggressor_side = {}
@@ -615,7 +615,7 @@ binance_binancespot_fixapi_sbe_v1_1.aggressor_side.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Id
 
 binance_binancespot_fixapi_sbe_v1_1.alloc_id = {}
@@ -648,7 +648,7 @@ binance_binancespot_fixapi_sbe_v1_1.alloc_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the root block of the message
 
 binance_binancespot_fixapi_sbe_v1_1.block_length = {}
@@ -676,7 +676,7 @@ binance_binancespot_fixapi_sbe_v1_1.block_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length uint 16: blockLength
 
 binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16 = {}
@@ -704,7 +704,7 @@ binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length uint 8: blockLength
 
 binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8 = {}
@@ -732,7 +732,7 @@ binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Cl Ord Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_data = {}
@@ -753,7 +753,7 @@ binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_data.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Cl Ord Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length = {}
@@ -781,7 +781,7 @@ binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Restrictions
 
 binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions = {}
@@ -822,7 +822,7 @@ binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Order Qty
 
 binance_binancespot_fixapi_sbe_v1_1.cash_order_qty = {}
@@ -855,7 +855,7 @@ binance_binancespot_fixapi_sbe_v1_1.cash_order_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl List Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.cl_list_id_data = {}
@@ -876,7 +876,7 @@ binance_binancespot_fixapi_sbe_v1_1.cl_list_id_data.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl List Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length = {}
@@ -904,7 +904,7 @@ binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_data = {}
@@ -925,7 +925,7 @@ binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_data.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length = {}
@@ -953,7 +953,7 @@ binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contingency Type
 
 binance_binancespot_fixapi_sbe_v1_1.contingency_type = {}
@@ -987,7 +987,7 @@ binance_binancespot_fixapi_sbe_v1_1.contingency_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contingency Type Optional: ContingencyType
 
 binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional = {}
@@ -1028,7 +1028,7 @@ binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counter Order Id
 
 binance_binancespot_fixapi_sbe_v1_1.counter_order_id = {}
@@ -1061,7 +1061,7 @@ binance_binancespot_fixapi_sbe_v1_1.counter_order_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counter Symbol Data
 
 binance_binancespot_fixapi_sbe_v1_1.counter_symbol_data = {}
@@ -1082,7 +1082,7 @@ binance_binancespot_fixapi_sbe_v1_1.counter_symbol_data.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counter Symbol Length
 
 binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length = {}
@@ -1110,7 +1110,7 @@ binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty
 
 binance_binancespot_fixapi_sbe_v1_1.cum_qty = {}
@@ -1138,7 +1138,7 @@ binance_binancespot_fixapi_sbe_v1_1.cum_qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Quote Qty
 
 binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty = {}
@@ -1171,7 +1171,7 @@ binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Data
 
 binance_binancespot_fixapi_sbe_v1_1.currency_data = {}
@@ -1192,7 +1192,7 @@ binance_binancespot_fixapi_sbe_v1_1.currency_data.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Length
 
 binance_binancespot_fixapi_sbe_v1_1.currency_length = {}
@@ -1220,7 +1220,7 @@ binance_binancespot_fixapi_sbe_v1_1.currency_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Response To
 
 binance_binancespot_fixapi_sbe_v1_1.cxl_rej_response_to = {}
@@ -1265,7 +1265,7 @@ binance_binancespot_fixapi_sbe_v1_1.cxl_rej_response_to.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Drop Copy Flag
 
 binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag = {}
@@ -1303,7 +1303,7 @@ binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type: Sbe little endian encoding type: only 0xEB50 is supported
 
 binance_binancespot_fixapi_sbe_v1_1.encoding_type = {}
@@ -1335,7 +1335,7 @@ binance_binancespot_fixapi_sbe_v1_1.encoding_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encrypt Method
 
 binance_binancespot_fixapi_sbe_v1_1.encrypt_method = {}
@@ -1368,7 +1368,7 @@ binance_binancespot_fixapi_sbe_v1_1.encrypt_method.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Price Range
 
 binance_binancespot_fixapi_sbe_v1_1.end_price_range = {}
@@ -1401,7 +1401,7 @@ binance_binancespot_fixapi_sbe_v1_1.end_price_range.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code
 
 binance_binancespot_fixapi_sbe_v1_1.error_code = {}
@@ -1429,7 +1429,7 @@ binance_binancespot_fixapi_sbe_v1_1.error_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code Optional: ErrorCode
 
 binance_binancespot_fixapi_sbe_v1_1.error_code_optional = {}
@@ -1462,7 +1462,7 @@ binance_binancespot_fixapi_sbe_v1_1.error_code_optional.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Text Data
 
 binance_binancespot_fixapi_sbe_v1_1.error_text_data = {}
@@ -1483,7 +1483,7 @@ binance_binancespot_fixapi_sbe_v1_1.error_text_data.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Text Length
 
 binance_binancespot_fixapi_sbe_v1_1.error_text_length = {}
@@ -1511,7 +1511,7 @@ binance_binancespot_fixapi_sbe_v1_1.error_text_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id
 
 binance_binancespot_fixapi_sbe_v1_1.exec_id = {}
@@ -1544,7 +1544,7 @@ binance_binancespot_fixapi_sbe_v1_1.exec_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst
 
 binance_binancespot_fixapi_sbe_v1_1.exec_inst = {}
@@ -1597,7 +1597,7 @@ binance_binancespot_fixapi_sbe_v1_1.exec_inst.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type
 
 binance_binancespot_fixapi_sbe_v1_1.exec_type = {}
@@ -1657,7 +1657,7 @@ binance_binancespot_fixapi_sbe_v1_1.exec_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Type
 
 binance_binancespot_fixapi_sbe_v1_1.execution_report_type = {}
@@ -1698,7 +1698,7 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Reason
 
 binance_binancespot_fixapi_sbe_v1_1.expiry_reason = {}
@@ -1757,7 +1757,7 @@ binance_binancespot_fixapi_sbe_v1_1.expiry_reason.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exponent
 
 binance_binancespot_fixapi_sbe_v1_1.exponent = {}
@@ -1795,7 +1795,7 @@ binance_binancespot_fixapi_sbe_v1_1.exponent.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Book Update Id
 
 binance_binancespot_fixapi_sbe_v1_1.first_book_update_id = {}
@@ -1823,7 +1823,7 @@ binance_binancespot_fixapi_sbe_v1_1.first_book_update_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline Data
 
 binance_binancespot_fixapi_sbe_v1_1.headline_data = {}
@@ -1844,7 +1844,7 @@ binance_binancespot_fixapi_sbe_v1_1.headline_data.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline Length
 
 binance_binancespot_fixapi_sbe_v1_1.headline_length = {}
@@ -1872,7 +1872,7 @@ binance_binancespot_fixapi_sbe_v1_1.headline_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int
 
 binance_binancespot_fixapi_sbe_v1_1.heart_bt_int = {}
@@ -1900,7 +1900,7 @@ binance_binancespot_fixapi_sbe_v1_1.heart_bt_int.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument List Request Type
 
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type = {}
@@ -1934,7 +1934,7 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Req Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_data = {}
@@ -1955,7 +1955,7 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_data.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Req Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length = {}
@@ -1983,7 +1983,7 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Book Update Id
 
 binance_binancespot_fixapi_sbe_v1_1.last_book_update_id = {}
@@ -2011,7 +2011,7 @@ binance_binancespot_fixapi_sbe_v1_1.last_book_update_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Book Update Id Optional: LastBookUpdateID
 
 binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional = {}
@@ -2044,7 +2044,7 @@ binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Prevented Qty
 
 binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty = {}
@@ -2077,7 +2077,7 @@ binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 binance_binancespot_fixapi_sbe_v1_1.last_px = {}
@@ -2110,7 +2110,7 @@ binance_binancespot_fixapi_sbe_v1_1.last_px.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty
 
 binance_binancespot_fixapi_sbe_v1_1.last_qty = {}
@@ -2138,7 +2138,7 @@ binance_binancespot_fixapi_sbe_v1_1.last_qty.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 binance_binancespot_fixapi_sbe_v1_1.leaves_qty = {}
@@ -2171,7 +2171,7 @@ binance_binancespot_fixapi_sbe_v1_1.leaves_qty.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Count
 
 binance_binancespot_fixapi_sbe_v1_1.limit_count = {}
@@ -2199,7 +2199,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Max
 
 binance_binancespot_fixapi_sbe_v1_1.limit_max = {}
@@ -2227,7 +2227,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_max.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Reset Interval
 
 binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval = {}
@@ -2260,7 +2260,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Reset Interval Resolution
 
 binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval_resolution = {}
@@ -2322,7 +2322,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval_resolution.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Type
 
 binance_binancespot_fixapi_sbe_v1_1.limit_type = {}
@@ -2373,7 +2373,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Id
 
 binance_binancespot_fixapi_sbe_v1_1.list_id = {}
@@ -2406,7 +2406,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Order Status
 
 binance_binancespot_fixapi_sbe_v1_1.list_order_status = {}
@@ -2441,7 +2441,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_order_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Reject Reason
 
 binance_binancespot_fixapi_sbe_v1_1.list_reject_reason = {}
@@ -2479,7 +2479,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_reject_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Status Type
 
 binance_binancespot_fixapi_sbe_v1_1.list_status_type = {}
@@ -2515,7 +2515,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Trigger Action
 
 binance_binancespot_fixapi_sbe_v1_1.list_trigger_action = {}
@@ -2563,7 +2563,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_trigger_action.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Trigger Trigger Index
 
 binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index = {}
@@ -2591,7 +2591,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Trigger Type
 
 binance_binancespot_fixapi_sbe_v1_1.list_trigger_type = {}
@@ -2642,7 +2642,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_trigger_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Depth
 
 binance_binancespot_fixapi_sbe_v1_1.market_depth = {}
@@ -2675,7 +2675,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_depth.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Max Trade Vol
 
 binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol = {}
@@ -2708,7 +2708,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Min Qty Increment
 
 binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment = {}
@@ -2741,7 +2741,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Min Trade Vol
 
 binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol = {}
@@ -2774,7 +2774,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason
 
 binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason = {}
@@ -2812,7 +2812,7 @@ binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Type
 
 binance_binancespot_fixapi_sbe_v1_1.mass_cancel_request_type = {}
@@ -2857,7 +2857,7 @@ binance_binancespot_fixapi_sbe_v1_1.mass_cancel_request_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response
 
 binance_binancespot_fixapi_sbe_v1_1.mass_cancel_response = {}
@@ -2905,7 +2905,7 @@ binance_binancespot_fixapi_sbe_v1_1.mass_cancel_response.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Type
 
 binance_binancespot_fixapi_sbe_v1_1.match_type = {}
@@ -2961,7 +2961,7 @@ binance_binancespot_fixapi_sbe_v1_1.match_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor
 
 binance_binancespot_fixapi_sbe_v1_1.max_floor = {}
@@ -2994,7 +2994,7 @@ binance_binancespot_fixapi_sbe_v1_1.max_floor.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Trade Vol
 
 binance_binancespot_fixapi_sbe_v1_1.max_trade_vol = {}
@@ -3027,7 +3027,7 @@ binance_binancespot_fixapi_sbe_v1_1.max_trade_vol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px
 
 binance_binancespot_fixapi_sbe_v1_1.md_entry_px = {}
@@ -3055,7 +3055,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_px.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size
 
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size = {}
@@ -3083,7 +3083,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size Optional: MDEntrySize
 
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional = {}
@@ -3116,7 +3116,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type
 
 binance_binancespot_fixapi_sbe_v1_1.md_entry_type = {}
@@ -3167,7 +3167,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.md_req_id_data = {}
@@ -3188,7 +3188,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_req_id_data.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.md_req_id_length = {}
@@ -3216,7 +3216,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_req_id_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Rej Reason
 
 binance_binancespot_fixapi_sbe_v1_1.md_req_rej_reason = {}
@@ -3272,7 +3272,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_req_rej_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Handling
 
 binance_binancespot_fixapi_sbe_v1_1.message_handling = {}
@@ -3313,7 +3313,7 @@ binance_binancespot_fixapi_sbe_v1_1.message_handling.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message, the framing header included
 
 binance_binancespot_fixapi_sbe_v1_1.message_length = {}
@@ -3341,7 +3341,7 @@ binance_binancespot_fixapi_sbe_v1_1.message_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment
 
 binance_binancespot_fixapi_sbe_v1_1.min_price_increment = {}
@@ -3374,7 +3374,7 @@ binance_binancespot_fixapi_sbe_v1_1.min_price_increment.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty Increment
 
 binance_binancespot_fixapi_sbe_v1_1.min_qty_increment = {}
@@ -3407,7 +3407,7 @@ binance_binancespot_fixapi_sbe_v1_1.min_qty_increment.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Trade Vol
 
 binance_binancespot_fixapi_sbe_v1_1.min_trade_vol = {}
@@ -3440,7 +3440,7 @@ binance_binancespot_fixapi_sbe_v1_1.min_trade_vol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Misc Fee Amt
 
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt = {}
@@ -3468,7 +3468,7 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Misc Fee Curr Data
 
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_data = {}
@@ -3489,7 +3489,7 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_data.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Misc Fee Curr Length
 
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length = {}
@@ -3517,7 +3517,7 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Misc Fee Type
 
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_type = {}
@@ -3550,7 +3550,7 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group uint 16: numInGroup
 
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16 = {}
@@ -3578,7 +3578,7 @@ binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group uint 32: numInGroup
 
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32 = {}
@@ -3606,7 +3606,7 @@ binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group uint 8: numInGroup
 
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8 = {}
@@ -3634,7 +3634,7 @@ binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opo
 
 binance_binancespot_fixapi_sbe_v1_1.opo = {}
@@ -3672,7 +3672,7 @@ binance_binancespot_fixapi_sbe_v1_1.opo.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Rej Reason
 
 binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason = {}
@@ -3710,7 +3710,7 @@ binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status
 
 binance_binancespot_fixapi_sbe_v1_1.ord_status = {}
@@ -3776,7 +3776,7 @@ binance_binancespot_fixapi_sbe_v1_1.ord_status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 binance_binancespot_fixapi_sbe_v1_1.ord_type = {}
@@ -3833,7 +3833,7 @@ binance_binancespot_fixapi_sbe_v1_1.ord_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request And New Order Single Mode
 
 binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mode = {}
@@ -3867,7 +3867,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mo
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 binance_binancespot_fixapi_sbe_v1_1.order_capacity = {}
@@ -3923,7 +3923,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_capacity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Creation Time
 
 binance_binancespot_fixapi_sbe_v1_1.order_creation_time = {}
@@ -3958,7 +3958,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_creation_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 binance_binancespot_fixapi_sbe_v1_1.order_id = {}
@@ -3991,7 +3991,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 binance_binancespot_fixapi_sbe_v1_1.order_qty = {}
@@ -4019,7 +4019,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty Optional: OrderQty
 
 binance_binancespot_fixapi_sbe_v1_1.order_qty_optional = {}
@@ -4052,7 +4052,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_qty_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rate Limit Exceeded Mode
 
 binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode = {}
@@ -4093,7 +4093,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl List Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_data = {}
@@ -4114,7 +4114,7 @@ binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_data.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl List Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length = {}
@@ -4142,7 +4142,7 @@ binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_data = {}
@@ -4163,7 +4163,7 @@ binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_data.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length = {}
@@ -4191,7 +4191,7 @@ binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Move Type
 
 binance_binancespot_fixapi_sbe_v1_1.peg_move_type = {}
@@ -4229,7 +4229,7 @@ binance_binancespot_fixapi_sbe_v1_1.peg_move_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset Type
 
 binance_binancespot_fixapi_sbe_v1_1.peg_offset_type = {}
@@ -4282,7 +4282,7 @@ binance_binancespot_fixapi_sbe_v1_1.peg_offset_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset Value
 
 binance_binancespot_fixapi_sbe_v1_1.peg_offset_value = {}
@@ -4315,7 +4315,7 @@ binance_binancespot_fixapi_sbe_v1_1.peg_offset_value.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Price Type
 
 binance_binancespot_fixapi_sbe_v1_1.peg_price_type = {}
@@ -4371,7 +4371,7 @@ binance_binancespot_fixapi_sbe_v1_1.peg_price_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pegged Price
 
 binance_binancespot_fixapi_sbe_v1_1.pegged_price = {}
@@ -4404,7 +4404,7 @@ binance_binancespot_fixapi_sbe_v1_1.pegged_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevented Execution Price
 
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price = {}
@@ -4437,7 +4437,7 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevented Execution Qty
 
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty = {}
@@ -4470,7 +4470,7 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevented Match Id
 
 binance_binancespot_fixapi_sbe_v1_1.prevented_match_id = {}
@@ -4503,7 +4503,7 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_match_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevented Qty
 
 binance_binancespot_fixapi_sbe_v1_1.prevented_qty = {}
@@ -4536,7 +4536,7 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 binance_binancespot_fixapi_sbe_v1_1.price = {}
@@ -4569,7 +4569,7 @@ binance_binancespot_fixapi_sbe_v1_1.price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Exponent
 
 binance_binancespot_fixapi_sbe_v1_1.price_exponent = {}
@@ -4607,7 +4607,7 @@ binance_binancespot_fixapi_sbe_v1_1.price_exponent.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qty Exponent
 
 binance_binancespot_fixapi_sbe_v1_1.qty_exponent = {}
@@ -4645,7 +4645,7 @@ binance_binancespot_fixapi_sbe_v1_1.qty_exponent.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data Data
 
 binance_binancespot_fixapi_sbe_v1_1.raw_data_data = {}
@@ -4666,7 +4666,7 @@ binance_binancespot_fixapi_sbe_v1_1.raw_data_data.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data Length
 
 binance_binancespot_fixapi_sbe_v1_1.raw_data_length = {}
@@ -4694,7 +4694,7 @@ binance_binancespot_fixapi_sbe_v1_1.raw_data_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recv Window
 
 binance_binancespot_fixapi_sbe_v1_1.recv_window = {}
@@ -4727,7 +4727,7 @@ binance_binancespot_fixapi_sbe_v1_1.recv_window.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type Data
 
 binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_data = {}
@@ -4748,7 +4748,7 @@ binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_data.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type Length
 
 binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length = {}
@@ -4776,7 +4776,7 @@ binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Num
 
 binance_binancespot_fixapi_sbe_v1_1.ref_seq_num = {}
@@ -4809,7 +4809,7 @@ binance_binancespot_fixapi_sbe_v1_1.ref_seq_num.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Tag Id
 
 binance_binancespot_fixapi_sbe_v1_1.ref_tag_id = {}
@@ -4842,7 +4842,7 @@ binance_binancespot_fixapi_sbe_v1_1.ref_tag_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Req Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.req_id_data = {}
@@ -4863,7 +4863,7 @@ binance_binancespot_fixapi_sbe_v1_1.req_id_data.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Req Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.req_id_length = {}
@@ -4891,7 +4891,7 @@ binance_binancespot_fixapi_sbe_v1_1.req_id_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset Seq Num Flag
 
 binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag = {}
@@ -4929,7 +4929,7 @@ binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Mode
 
 binance_binancespot_fixapi_sbe_v1_1.response_mode = {}
@@ -4970,7 +4970,7 @@ binance_binancespot_fixapi_sbe_v1_1.response_mode.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Schema Id Version Deprecated
 
 binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated = {}
@@ -5003,7 +5003,7 @@ binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Id of the schema the message belongs to
 
 binance_binancespot_fixapi_sbe_v1_1.schema_id = {}
@@ -5035,7 +5035,7 @@ binance_binancespot_fixapi_sbe_v1_1.schema_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary External Account Id
 
 binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id = {}
@@ -5068,7 +5068,7 @@ binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id
 
 binance_binancespot_fixapi_sbe_v1_1.secondary_order_id = {}
@@ -5101,7 +5101,7 @@ binance_binancespot_fixapi_sbe_v1_1.secondary_order_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Symbol Data
 
 binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_data = {}
@@ -5122,7 +5122,7 @@ binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_data.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Symbol Length
 
 binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length = {}
@@ -5150,7 +5150,7 @@ binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Prevention Mode
 
 binance_binancespot_fixapi_sbe_v1_1.self_trade_prevention_mode = {}
@@ -5218,7 +5218,7 @@ binance_binancespot_fixapi_sbe_v1_1.self_trade_prevention_mode.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Comp Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_data = {}
@@ -5239,7 +5239,7 @@ binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_data.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Comp Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length = {}
@@ -5267,7 +5267,7 @@ binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: UTC timestamp in microseconds of the message
 
 binance_binancespot_fixapi_sbe_v1_1.sending_time = {}
@@ -5295,7 +5295,7 @@ binance_binancespot_fixapi_sbe_v1_1.sending_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Message sequence number
 
 binance_binancespot_fixapi_sbe_v1_1.seq_num = {}
@@ -5323,7 +5323,7 @@ binance_binancespot_fixapi_sbe_v1_1.seq_num.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Reject Reason
 
 binance_binancespot_fixapi_sbe_v1_1.session_reject_reason = {}
@@ -5397,7 +5397,7 @@ binance_binancespot_fixapi_sbe_v1_1.session_reject_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 binance_binancespot_fixapi_sbe_v1_1.side = {}
@@ -5445,7 +5445,7 @@ binance_binancespot_fixapi_sbe_v1_1.side.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sor
 
 binance_binancespot_fixapi_sbe_v1_1.sor = {}
@@ -5483,7 +5483,7 @@ binance_binancespot_fixapi_sbe_v1_1.sor.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Price Range
 
 binance_binancespot_fixapi_sbe_v1_1.start_price_range = {}
@@ -5516,7 +5516,7 @@ binance_binancespot_fixapi_sbe_v1_1.start_price_range.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id
 
 binance_binancespot_fixapi_sbe_v1_1.strategy_id = {}
@@ -5549,7 +5549,7 @@ binance_binancespot_fixapi_sbe_v1_1.strategy_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Request Type
 
 binance_binancespot_fixapi_sbe_v1_1.subscription_request_type = {}
@@ -5597,7 +5597,7 @@ binance_binancespot_fixapi_sbe_v1_1.subscription_request_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Data
 
 binance_binancespot_fixapi_sbe_v1_1.symbol_data = {}
@@ -5618,7 +5618,7 @@ binance_binancespot_fixapi_sbe_v1_1.symbol_data.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Length
 
 binance_binancespot_fixapi_sbe_v1_1.symbol_length = {}
@@ -5646,7 +5646,7 @@ binance_binancespot_fixapi_sbe_v1_1.symbol_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Comp Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.target_comp_id_data = {}
@@ -5667,7 +5667,7 @@ binance_binancespot_fixapi_sbe_v1_1.target_comp_id_data.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Comp Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length = {}
@@ -5695,7 +5695,7 @@ binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Strategy
 
 binance_binancespot_fixapi_sbe_v1_1.target_strategy = {}
@@ -5728,7 +5728,7 @@ binance_binancespot_fixapi_sbe_v1_1.target_strategy.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template id of the message
 
 binance_binancespot_fixapi_sbe_v1_1.template_id = {}
@@ -5788,7 +5788,7 @@ binance_binancespot_fixapi_sbe_v1_1.template_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Req Id Data
 
 binance_binancespot_fixapi_sbe_v1_1.test_req_id_data = {}
@@ -5809,7 +5809,7 @@ binance_binancespot_fixapi_sbe_v1_1.test_req_id_data.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Req Id Length
 
 binance_binancespot_fixapi_sbe_v1_1.test_req_id_length = {}
@@ -5837,7 +5837,7 @@ binance_binancespot_fixapi_sbe_v1_1.test_req_id_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Data
 
 binance_binancespot_fixapi_sbe_v1_1.text_data = {}
@@ -5858,7 +5858,7 @@ binance_binancespot_fixapi_sbe_v1_1.text_data.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Length
 
 binance_binancespot_fixapi_sbe_v1_1.text_length = {}
@@ -5886,7 +5886,7 @@ binance_binancespot_fixapi_sbe_v1_1.text_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 binance_binancespot_fixapi_sbe_v1_1.time_in_force = {}
@@ -5945,7 +5945,7 @@ binance_binancespot_fixapi_sbe_v1_1.time_in_force.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Affected Orders
 
 binance_binancespot_fixapi_sbe_v1_1.total_affected_orders = {}
@@ -5978,7 +5978,7 @@ binance_binancespot_fixapi_sbe_v1_1.total_affected_orders.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Group Id
 
 binance_binancespot_fixapi_sbe_v1_1.trade_group_id = {}
@@ -6011,7 +6011,7 @@ binance_binancespot_fixapi_sbe_v1_1.trade_group_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 binance_binancespot_fixapi_sbe_v1_1.trade_id = {}
@@ -6039,7 +6039,7 @@ binance_binancespot_fixapi_sbe_v1_1.trade_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id Optional: TradeID
 
 binance_binancespot_fixapi_sbe_v1_1.trade_id_optional = {}
@@ -6072,7 +6072,7 @@ binance_binancespot_fixapi_sbe_v1_1.trade_id_optional.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trailing Time
 
 binance_binancespot_fixapi_sbe_v1_1.trailing_time = {}
@@ -6107,7 +6107,7 @@ binance_binancespot_fixapi_sbe_v1_1.trailing_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 binance_binancespot_fixapi_sbe_v1_1.transact_time = {}
@@ -6135,7 +6135,7 @@ binance_binancespot_fixapi_sbe_v1_1.transact_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time Optional: TransactTime
 
 binance_binancespot_fixapi_sbe_v1_1.transact_time_optional = {}
@@ -6170,7 +6170,7 @@ binance_binancespot_fixapi_sbe_v1_1.transact_time_optional.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Action
 
 binance_binancespot_fixapi_sbe_v1_1.trigger_action = {}
@@ -6223,7 +6223,7 @@ binance_binancespot_fixapi_sbe_v1_1.trigger_action.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price
 
 binance_binancespot_fixapi_sbe_v1_1.trigger_price = {}
@@ -6256,7 +6256,7 @@ binance_binancespot_fixapi_sbe_v1_1.trigger_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price Direction
 
 binance_binancespot_fixapi_sbe_v1_1.trigger_price_direction = {}
@@ -6312,7 +6312,7 @@ binance_binancespot_fixapi_sbe_v1_1.trigger_price_direction.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price Type
 
 binance_binancespot_fixapi_sbe_v1_1.trigger_price_type = {}
@@ -6365,7 +6365,7 @@ binance_binancespot_fixapi_sbe_v1_1.trigger_price_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Trailing Delta Bips
 
 binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips = {}
@@ -6398,7 +6398,7 @@ binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Type
 
 binance_binancespot_fixapi_sbe_v1_1.trigger_type = {}
@@ -6451,7 +6451,7 @@ binance_binancespot_fixapi_sbe_v1_1.trigger_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username Data
 
 binance_binancespot_fixapi_sbe_v1_1.username_data = {}
@@ -6472,7 +6472,7 @@ binance_binancespot_fixapi_sbe_v1_1.username_data.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username Length
 
 binance_binancespot_fixapi_sbe_v1_1.username_length = {}
@@ -6500,7 +6500,7 @@ binance_binancespot_fixapi_sbe_v1_1.username_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uuid Data
 
 binance_binancespot_fixapi_sbe_v1_1.uuid_data = {}
@@ -6521,7 +6521,7 @@ binance_binancespot_fixapi_sbe_v1_1.uuid_data.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uuid Length
 
 binance_binancespot_fixapi_sbe_v1_1.uuid_length = {}
@@ -6549,7 +6549,7 @@ binance_binancespot_fixapi_sbe_v1_1.uuid_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of the schema
 
 binance_binancespot_fixapi_sbe_v1_1.version = {}
@@ -6581,7 +6581,7 @@ binance_binancespot_fixapi_sbe_v1_1.version.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Floor
 
 binance_binancespot_fixapi_sbe_v1_1.working_floor = {}
@@ -6625,7 +6625,7 @@ binance_binancespot_fixapi_sbe_v1_1.working_floor.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Indicator
 
 binance_binancespot_fixapi_sbe_v1_1.working_indicator = {}
@@ -6663,7 +6663,7 @@ binance_binancespot_fixapi_sbe_v1_1.working_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Working Time
 
 binance_binancespot_fixapi_sbe_v1_1.working_time = {}
@@ -6698,7 +6698,7 @@ binance_binancespot_fixapi_sbe_v1_1.working_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Order Qty Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.cash_order_qty_calculate = {}
@@ -6744,7 +6744,7 @@ binance_binancespot_fixapi_sbe_v1_1.cash_order_qty_calculate.dissect = function(
   return binance_binancespot_fixapi_sbe_v1_1.cash_order_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.cum_qty_calculate = {}
@@ -6785,7 +6785,7 @@ binance_binancespot_fixapi_sbe_v1_1.cum_qty_calculate.dissect = function(buffer,
   return binance_binancespot_fixapi_sbe_v1_1.cum_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Quote Qty Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty_calculate = {}
@@ -6831,7 +6831,7 @@ binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty_calculate.dissect = function(b
   return binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Price Range Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.end_price_range_calculate = {}
@@ -6877,7 +6877,7 @@ binance_binancespot_fixapi_sbe_v1_1.end_price_range_calculate.dissect = function
   return binance_binancespot_fixapi_sbe_v1_1.end_price_range.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Prevented Qty Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty_calculate = {}
@@ -6923,7 +6923,7 @@ binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty_calculate.dissect = funct
   return binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.last_px_calculate = {}
@@ -6969,7 +6969,7 @@ binance_binancespot_fixapi_sbe_v1_1.last_px_calculate.dissect = function(buffer,
   return binance_binancespot_fixapi_sbe_v1_1.last_px.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.last_qty_calculate = {}
@@ -7010,7 +7010,7 @@ binance_binancespot_fixapi_sbe_v1_1.last_qty_calculate.dissect = function(buffer
   return binance_binancespot_fixapi_sbe_v1_1.last_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.leaves_qty_calculate = {}
@@ -7056,7 +7056,7 @@ binance_binancespot_fixapi_sbe_v1_1.leaves_qty_calculate.dissect = function(buff
   return binance_binancespot_fixapi_sbe_v1_1.leaves_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Max Trade Vol Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol_calculate = {}
@@ -7102,7 +7102,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol_calculate.dissect = fun
   return binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Min Qty Increment Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment_calculate = {}
@@ -7148,7 +7148,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment_calculate.dissect =
   return binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Min Trade Vol Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol_calculate = {}
@@ -7194,7 +7194,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol_calculate.dissect = fun
   return binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Floor Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.max_floor_calculate = {}
@@ -7240,7 +7240,7 @@ binance_binancespot_fixapi_sbe_v1_1.max_floor_calculate.dissect = function(buffe
   return binance_binancespot_fixapi_sbe_v1_1.max_floor.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Trade Vol Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.max_trade_vol_calculate = {}
@@ -7286,7 +7286,7 @@ binance_binancespot_fixapi_sbe_v1_1.max_trade_vol_calculate.dissect = function(b
   return binance_binancespot_fixapi_sbe_v1_1.max_trade_vol.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MD Entry Px Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.md_entry_px_calculate = {}
@@ -7327,7 +7327,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_px_calculate.dissect = function(buf
   return binance_binancespot_fixapi_sbe_v1_1.md_entry_px.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MD Entry Size Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size_calculate = {}
@@ -7368,7 +7368,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_size_calculate.dissect = function(b
   return binance_binancespot_fixapi_sbe_v1_1.md_entry_size.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- MD Entry Size Optional Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional_calculate = {}
@@ -7414,7 +7414,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional_calculate.dissect = f
   return binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.min_price_increment_calculate = {}
@@ -7460,7 +7460,7 @@ binance_binancespot_fixapi_sbe_v1_1.min_price_increment_calculate.dissect = func
   return binance_binancespot_fixapi_sbe_v1_1.min_price_increment.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty Increment Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.min_qty_increment_calculate = {}
@@ -7506,7 +7506,7 @@ binance_binancespot_fixapi_sbe_v1_1.min_qty_increment_calculate.dissect = functi
   return binance_binancespot_fixapi_sbe_v1_1.min_qty_increment.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Trade Vol Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.min_trade_vol_calculate = {}
@@ -7552,7 +7552,7 @@ binance_binancespot_fixapi_sbe_v1_1.min_trade_vol_calculate.dissect = function(b
   return binance_binancespot_fixapi_sbe_v1_1.min_trade_vol.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Misc Fee Amt Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt_calculate = {}
@@ -7593,7 +7593,7 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt_calculate.dissect = function(bu
   return binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.order_qty_calculate = {}
@@ -7634,7 +7634,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_qty_calculate.dissect = function(buffe
   return binance_binancespot_fixapi_sbe_v1_1.order_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty Optional Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.order_qty_optional_calculate = {}
@@ -7680,7 +7680,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_qty_optional_calculate.dissect = funct
   return binance_binancespot_fixapi_sbe_v1_1.order_qty_optional.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pegged Price Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.pegged_price_calculate = {}
@@ -7726,7 +7726,7 @@ binance_binancespot_fixapi_sbe_v1_1.pegged_price_calculate.dissect = function(bu
   return binance_binancespot_fixapi_sbe_v1_1.pegged_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevented Execution Price Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price_calculate = {}
@@ -7772,7 +7772,7 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price_calculate.dissect 
   return binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevented Execution Qty Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty_calculate = {}
@@ -7818,7 +7818,7 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty_calculate.dissect = 
   return binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prevented Qty Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.prevented_qty_calculate = {}
@@ -7864,7 +7864,7 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_qty_calculate.dissect = function(b
   return binance_binancespot_fixapi_sbe_v1_1.prevented_qty.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.price_calculate = {}
@@ -7910,7 +7910,7 @@ binance_binancespot_fixapi_sbe_v1_1.price_calculate.dissect = function(buffer, o
   return binance_binancespot_fixapi_sbe_v1_1.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Price Range Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.start_price_range_calculate = {}
@@ -7956,7 +7956,7 @@ binance_binancespot_fixapi_sbe_v1_1.start_price_range_calculate.dissect = functi
   return binance_binancespot_fixapi_sbe_v1_1.start_price_range.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price Calculate
 
 binance_binancespot_fixapi_sbe_v1_1.trigger_price_calculate = {}
@@ -8007,7 +8007,7 @@ end
 -- Dissect Binance BinanceSpot FixApi Sbe 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: Headline data struct
 
 binance_binancespot_fixapi_sbe_v1_1.headline = {}
@@ -8080,7 +8080,7 @@ binance_binancespot_fixapi_sbe_v1_1.headline.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Message
 
 binance_binancespot_fixapi_sbe_v1_1.news_message = {}
@@ -8127,7 +8127,7 @@ binance_binancespot_fixapi_sbe_v1_1.news_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol data struct
 
 binance_binancespot_fixapi_sbe_v1_1.symbol = {}
@@ -8200,7 +8200,7 @@ binance_binancespot_fixapi_sbe_v1_1.symbol.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Depth Message M D Entries Asks Group: MDEntriesAsks
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_group = {}
@@ -8252,7 +8252,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_en
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Small Group Size 16 Encoding
 
 binance_binancespot_fixapi_sbe_v1_1.small_group_size_16_encoding = {}
@@ -8298,7 +8298,7 @@ binance_binancespot_fixapi_sbe_v1_1.small_group_size_16_encoding.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Depth Message M D Entries Asks Groups: MDEntriesAsks Block
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_asks_groups = {}
@@ -8357,7 +8357,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_en
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Depth Message M D Entries Bids Group: MDEntriesBids
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_group = {}
@@ -8409,7 +8409,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_en
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Depth Message M D Entries Bids Groups: MDEntriesBids Block
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_entries_bids_groups = {}
@@ -8468,7 +8468,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message_m_d_en
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Depth Message
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message = {}
@@ -8559,7 +8559,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_depth_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Book Ticker Message M D Entries Asks Group: MDEntriesAsks
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_group = {}
@@ -8611,7 +8611,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Small Group Size 8 Encoding
 
 binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding = {}
@@ -8657,7 +8657,7 @@ binance_binancespot_fixapi_sbe_v1_1.small_group_size_8_encoding.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Book Ticker Message M D Entries Asks Groups: MDEntriesAsks Block
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_asks_groups = {}
@@ -8716,7 +8716,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Book Ticker Message M D Entries Bids Group: MDEntriesBids
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_group = {}
@@ -8768,7 +8768,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Book Ticker Message M D Entries Bids Groups: MDEntriesBids Block
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_m_d_entries_bids_groups = {}
@@ -8827,7 +8827,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Book Ticker Message
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message = {}
@@ -8913,7 +8913,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_book_ticker_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Trade Message M D Entries Group: MDEntries
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_group = {}
@@ -8973,7 +8973,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_en
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size 32 Encoding
 
 binance_binancespot_fixapi_sbe_v1_1.group_size_32_encoding = {}
@@ -9019,7 +9019,7 @@ binance_binancespot_fixapi_sbe_v1_1.group_size_32_encoding.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Trade Message M D Entries Groups: MDEntries Block
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_entries_groups = {}
@@ -9078,7 +9078,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message_m_d_en
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Incremental Trade Message
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message = {}
@@ -9159,7 +9159,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_incremental_trade_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Message M D Entries Asks Group: MDEntriesAsks
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_group = {}
@@ -9211,7 +9211,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_ask
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Message M D Entries Asks Groups: MDEntriesAsks Block
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_asks_groups = {}
@@ -9270,7 +9270,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_ask
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Message M D Entries Bids Group: MDEntriesBids
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_group = {}
@@ -9322,7 +9322,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bid
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Message M D Entries Bids Groups: MDEntriesBids Block
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bids_groups = {}
@@ -9381,7 +9381,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message_m_d_entries_bid
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Snapshot Message
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message = {}
@@ -9467,7 +9467,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_snapshot_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Text data struct
 
 binance_binancespot_fixapi_sbe_v1_1.text = {}
@@ -9540,7 +9540,7 @@ binance_binancespot_fixapi_sbe_v1_1.text.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Req Id: MDReqID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.md_req_id = {}
@@ -9613,7 +9613,7 @@ binance_binancespot_fixapi_sbe_v1_1.md_req_id.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Reject Message
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_request_reject_message = {}
@@ -9675,7 +9675,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_reject_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Message M D Entry Types Group: MDEntryTypes
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_group = {}
@@ -9723,7 +9723,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Message M D Entry Types Groups: MDEntryTypes Block
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_groups = {}
@@ -9782,7 +9782,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_m_d_entry_types_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Message Related Sym Group: RelatedSym
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_group = {}
@@ -9835,7 +9835,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size 16 Encoding
 
 binance_binancespot_fixapi_sbe_v1_1.group_size_16_encoding = {}
@@ -9881,7 +9881,7 @@ binance_binancespot_fixapi_sbe_v1_1.group_size_16_encoding.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Message Related Sym Groups: RelatedSym Block
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_groups = {}
@@ -9941,7 +9941,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message_related_sym_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Request Message
 
 binance_binancespot_fixapi_sbe_v1_1.market_data_request_message = {}
@@ -10013,7 +10013,7 @@ binance_binancespot_fixapi_sbe_v1_1.market_data_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Req Id: InstrumentReqID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.instrument_req_id = {}
@@ -10086,7 +10086,7 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_req_id.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency data struct
 
 binance_binancespot_fixapi_sbe_v1_1.currency = {}
@@ -10159,7 +10159,7 @@ binance_binancespot_fixapi_sbe_v1_1.currency.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument List Message Related Sym Group: RelatedSym
 
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group = {}
@@ -10286,7 +10286,7 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_group.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument List Message Related Sym Groups: RelatedSym Block
 
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups = {}
@@ -10346,7 +10346,7 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_message_related_sym_groups.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument List Message
 
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_message = {}
@@ -10398,7 +10398,7 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument List Request Message
 
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_message = {}
@@ -10455,7 +10455,7 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Req Id: ReqID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.req_id = {}
@@ -10528,7 +10528,7 @@ binance_binancespot_fixapi_sbe_v1_1.req_id.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Response Message Limit Indicators Group: LimitIndicators
 
 binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_group = {}
@@ -10592,7 +10592,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Response Message Limit Indicators Groups: LimitIndicators Block
 
 binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_groups = {}
@@ -10651,7 +10651,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_response_message_limit_indicators_grou
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Response Message
 
 binance_binancespot_fixapi_sbe_v1_1.limit_response_message = {}
@@ -10703,7 +10703,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_response_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Query Message
 
 binance_binancespot_fixapi_sbe_v1_1.limit_query_message = {}
@@ -10750,7 +10750,7 @@ binance_binancespot_fixapi_sbe_v1_1.limit_query_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Text: ErrorText data struct
 
 binance_binancespot_fixapi_sbe_v1_1.error_text = {}
@@ -10823,7 +10823,7 @@ binance_binancespot_fixapi_sbe_v1_1.error_text.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: OrigClOrdID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id = {}
@@ -10896,7 +10896,7 @@ binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: ClOrdID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.cl_ord_id = {}
@@ -10969,7 +10969,7 @@ binance_binancespot_fixapi_sbe_v1_1.cl_ord_id.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Amend Reject Message
 
 binance_binancespot_fixapi_sbe_v1_1.order_amend_reject_message = {}
@@ -11058,7 +11058,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_amend_reject_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Amend Keep Priority Request Message
 
 binance_binancespot_fixapi_sbe_v1_1.order_amend_keep_priority_request_message = {}
@@ -11137,7 +11137,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_amend_keep_priority_request_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Report Message
 
 binance_binancespot_fixapi_sbe_v1_1.order_mass_cancel_report_message = {}
@@ -11219,7 +11219,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_mass_cancel_report_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Request Message
 
 binance_binancespot_fixapi_sbe_v1_1.order_mass_cancel_request_message = {}
@@ -11276,7 +11276,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_mass_cancel_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl List Id: OrigClListID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id = {}
@@ -11349,7 +11349,7 @@ binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl List Id: ClListID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.cl_list_id = {}
@@ -11422,7 +11422,7 @@ binance_binancespot_fixapi_sbe_v1_1.cl_list_id.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Status Message List Triggering Instructions Group: ListTriggeringInstructions
 
 binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_group = {}
@@ -11478,7 +11478,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instruct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Status Message List Triggering Instructions Groups: ListTriggeringInstructions Block
 
 binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instructions_groups = {}
@@ -11537,7 +11537,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_list_triggering_instruct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Status Message Orders Group: Orders
 
 binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group = {}
@@ -11620,7 +11620,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_group.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Status Message Orders Groups: Orders Block
 
 binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups = {}
@@ -11680,7 +11680,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message_orders_groups.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Status Message
 
 binance_binancespot_fixapi_sbe_v1_1.list_status_message = {}
@@ -11767,7 +11767,7 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message
 
 binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_message = {}
@@ -11844,7 +11844,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order List Message List Triggering Instructions Group: ListTriggeringInstructions
 
 binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_group = {}
@@ -11900,7 +11900,7 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order List Message List Triggering Instructions Groups: ListTriggeringInstructions Block
 
 binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instructions_groups = {}
@@ -11959,7 +11959,7 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_list_triggering_instr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order List Message Orders Group: Orders
 
 binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group = {}
@@ -12151,7 +12151,7 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_group.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size 8 Encoding
 
 binance_binancespot_fixapi_sbe_v1_1.group_size_8_encoding = {}
@@ -12197,7 +12197,7 @@ binance_binancespot_fixapi_sbe_v1_1.group_size_8_encoding.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order List Message Orders Groups: Orders Block
 
 binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups = {}
@@ -12257,7 +12257,7 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message_orders_groups.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order List Message
 
 binance_binancespot_fixapi_sbe_v1_1.new_order_list_message = {}
@@ -12319,7 +12319,7 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_list_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Message
 
 binance_binancespot_fixapi_sbe_v1_1.new_order_single_message = {}
@@ -12505,7 +12505,7 @@ binance_binancespot_fixapi_sbe_v1_1.new_order_single_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uuid: UUID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.uuid = {}
@@ -12578,7 +12578,7 @@ binance_binancespot_fixapi_sbe_v1_1.uuid.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Ack Message
 
 binance_binancespot_fixapi_sbe_v1_1.logon_ack_message = {}
@@ -12640,7 +12640,7 @@ binance_binancespot_fixapi_sbe_v1_1.logon_ack_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username data struct
 
 binance_binancespot_fixapi_sbe_v1_1.username = {}
@@ -12713,7 +12713,7 @@ binance_binancespot_fixapi_sbe_v1_1.username.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data: RawData data struct
 
 binance_binancespot_fixapi_sbe_v1_1.raw_data = {}
@@ -12786,7 +12786,7 @@ binance_binancespot_fixapi_sbe_v1_1.raw_data.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Comp Id: TargetCompId data struct
 
 binance_binancespot_fixapi_sbe_v1_1.target_comp_id = {}
@@ -12859,7 +12859,7 @@ binance_binancespot_fixapi_sbe_v1_1.target_comp_id.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Comp Id: SenderCompId data struct
 
 binance_binancespot_fixapi_sbe_v1_1.sender_comp_id = {}
@@ -12932,7 +12932,7 @@ binance_binancespot_fixapi_sbe_v1_1.sender_comp_id.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message
 
 binance_binancespot_fixapi_sbe_v1_1.logon_message = {}
@@ -13034,7 +13034,7 @@ binance_binancespot_fixapi_sbe_v1_1.logon_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Cl Ord Id: CancelClOrdID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id = {}
@@ -13107,7 +13107,7 @@ binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request And New Order Single Message
 
 binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_message = {}
@@ -13318,7 +13318,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message
 
 binance_binancespot_fixapi_sbe_v1_1.order_cancel_reject_message = {}
@@ -13410,7 +13410,7 @@ binance_binancespot_fixapi_sbe_v1_1.order_cancel_reject_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counter Symbol: CounterSymbol data struct
 
 binance_binancespot_fixapi_sbe_v1_1.counter_symbol = {}
@@ -13483,7 +13483,7 @@ binance_binancespot_fixapi_sbe_v1_1.counter_symbol.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Symbol: SecondarySymbol data struct
 
 binance_binancespot_fixapi_sbe_v1_1.secondary_symbol = {}
@@ -13556,7 +13556,7 @@ binance_binancespot_fixapi_sbe_v1_1.secondary_symbol.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Misc Fee Curr: MiscFeeCurr data struct
 
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr = {}
@@ -13629,7 +13629,7 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message Misc Fees Group: MiscFees
 
 binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group = {}
@@ -13704,7 +13704,7 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_group.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message Misc Fees Groups: MiscFees Block
 
 binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups = {}
@@ -13764,7 +13764,7 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_message_misc_fees_groups.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Message
 
 binance_binancespot_fixapi_sbe_v1_1.execution_report_message = {}
@@ -14145,7 +14145,7 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Ack Message
 
 binance_binancespot_fixapi_sbe_v1_1.execution_report_ack_message = {}
@@ -14237,7 +14237,7 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_ack_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message
 
 binance_binancespot_fixapi_sbe_v1_1.logout_message = {}
@@ -14284,7 +14284,7 @@ binance_binancespot_fixapi_sbe_v1_1.logout_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type: RefMsgType data struct
 
 binance_binancespot_fixapi_sbe_v1_1.ref_msg_type = {}
@@ -14357,7 +14357,7 @@ binance_binancespot_fixapi_sbe_v1_1.ref_msg_type.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message
 
 binance_binancespot_fixapi_sbe_v1_1.reject_message = {}
@@ -14429,7 +14429,7 @@ binance_binancespot_fixapi_sbe_v1_1.reject_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Req Id: TestReqID data struct
 
 binance_binancespot_fixapi_sbe_v1_1.test_req_id = {}
@@ -14502,7 +14502,7 @@ binance_binancespot_fixapi_sbe_v1_1.test_req_id.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Message
 
 binance_binancespot_fixapi_sbe_v1_1.test_request_message = {}
@@ -14549,7 +14549,7 @@ binance_binancespot_fixapi_sbe_v1_1.test_request_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 binance_binancespot_fixapi_sbe_v1_1.heartbeat_message = {}
@@ -14596,7 +14596,7 @@ binance_binancespot_fixapi_sbe_v1_1.heartbeat_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: FIX SBE message body
 
 binance_binancespot_fixapi_sbe_v1_1.payload = {}
@@ -14644,7 +14644,7 @@ binance_binancespot_fixapi_sbe_v1_1.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Template ID and length of message root
 
 binance_binancespot_fixapi_sbe_v1_1.message_header = {}
@@ -14706,7 +14706,7 @@ binance_binancespot_fixapi_sbe_v1_1.message_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Open Framing Header: Framing header so that FIX SBE servers and clients know the length of
 -- each message
 
@@ -14753,7 +14753,7 @@ binance_binancespot_fixapi_sbe_v1_1.simple_open_framing_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: One FIX SBE message: the unit the Tcp stream repeats
 
 binance_binancespot_fixapi_sbe_v1_1.message = {}
@@ -14837,7 +14837,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Binance Spot FIX SBE messages carried by a Tcp segment
 
 binance_binancespot_fixapi_sbe_v1_1.packet = {}

@@ -251,7 +251,7 @@ end
 -- Six SixSwissExchange TotalView Itch 1.24.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side: Indicates if aggressor was a buyer or a seller
 
 six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side = {}
@@ -284,7 +284,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid: The current best buy price
 
 six_sixswissexchange_totalview_itch_v1_24_0.best_bid = {}
@@ -317,7 +317,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.best_bid.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer: The current best sell price
 
 six_sixswissexchange_totalview_itch_v1_24_0.best_offer = {}
@@ -350,7 +350,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.best_offer.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Condition: Shows the SIX Swiss Exchange book condition
 
 six_sixswissexchange_totalview_itch_v1_24_0.book_condition = {}
@@ -392,7 +392,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.book_condition.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type
 
 six_sixswissexchange_totalview_itch_v1_24_0.book_type = {}
@@ -428,7 +428,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.book_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: Cross type code
 
 six_sixswissexchange_totalview_itch_v1_24_0.cross_type = {}
@@ -462,7 +462,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.cross_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency
 
 six_sixswissexchange_totalview_itch_v1_24_0.currency = {}
@@ -487,7 +487,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.currency.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: YYYYMMDD; 0 represents no delisting date
 
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_date = {}
@@ -523,7 +523,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Time: HHMMSS; ignore if delisting date is 0
 
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_time = {}
@@ -555,7 +555,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 six_sixswissexchange_totalview_itch_v1_24_0.event_code = {}
@@ -626,7 +626,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.event_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The number of units executed
 
 six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity = {}
@@ -654,7 +654,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The price at which the execution occurred
 
 six_sixswissexchange_totalview_itch_v1_24_0.execution_price = {}
@@ -682,7 +682,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.execution_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Time: In case of delayed trade publication the nanoseconds since epoch (UTC); 0 in case
 -- of immediate trade publication
 
@@ -718,7 +718,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.execution_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: Worst price executed in the matching cycle in CLOB/QDM
 
 six_sixswissexchange_totalview_itch_v1_24_0.far_price = {}
@@ -751,7 +751,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.far_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Quantity Remaining: The CLOB/QDM quantity remaining at Far Price
 
 six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining = {}
@@ -779,7 +779,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Side: Indicates the side of the CLOB/QDM orderbook for Far Price and Far Quantity Remaining
 
 six_sixswissexchange_totalview_itch_v1_24_0.far_side = {}
@@ -817,7 +817,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.far_side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Id for symbol grouping (board level only); left blank if at system level
 
 six_sixswissexchange_totalview_itch_v1_24_0.group = {}
@@ -842,7 +842,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.group.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code
 
 six_sixswissexchange_totalview_itch_v1_24_0.isin = {}
@@ -867,7 +867,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.isin.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The day unique match identifier
 
 six_sixswissexchange_totalview_itch_v1_24_0.match_number = {}
@@ -895,7 +895,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.match_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 six_sixswissexchange_totalview_itch_v1_24_0.message_count = {}
@@ -923,7 +923,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 six_sixswissexchange_totalview_itch_v1_24_0.message_length = {}
@@ -951,7 +951,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 six_sixswissexchange_totalview_itch_v1_24_0.message_type = {}
@@ -997,7 +997,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity
 
 six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity = {}
@@ -1025,7 +1025,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Number: The new reference number for the order at the time of replacement
 
 six_sixswissexchange_totalview_itch_v1_24_0.new_order_number = {}
@@ -1053,7 +1053,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Executions: Total number of (partial) executions in CLOB/QDM, MPOB and EBBO book
 -- summarized in the message (1 or more)
 
@@ -1082,7 +1082,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: The day unique reference number assigned to the new order
 
 six_sixswissexchange_totalview_itch_v1_24_0.order_number = {}
@@ -1161,7 +1161,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price: The price of the new order
 
 six_sixswissexchange_totalview_itch_v1_24_0.order_price = {}
@@ -1194,7 +1194,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Quantity: The total quantity of the order being added to the book; zero indicates a
 -- reference price update
 
@@ -1223,7 +1223,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Verb: Buy or Sell; blank if reference price update
 
 six_sixswissexchange_totalview_itch_v1_24_0.order_verb = {}
@@ -1261,7 +1261,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_verb.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook: Identifies whether the event applies to a single Orderbook within the Group; 0 if the
 -- event applies at Group level
 
@@ -1334,7 +1334,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.orderbook.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Number: The original order number of the order being replaced
 
 six_sixswissexchange_totalview_itch_v1_24_0.original_order_number = {}
@@ -1413,7 +1413,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals
 
 six_sixswissexchange_totalview_itch_v1_24_0.price_decimals = {}
@@ -1441,7 +1441,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of Price for this Tick Size
 
 six_sixswissexchange_totalview_itch_v1_24_0.price_start = {}
@@ -1469,7 +1469,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_start.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size
 
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size = {}
@@ -1497,7 +1497,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Table Id: Indicates the Tick Size Table Id
 
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id = {}
@@ -1525,7 +1525,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Indicates U ('per unit' price type) or P (price as percentage)
 
 six_sixswissexchange_totalview_itch_v1_24_0.price_type = {}
@@ -1558,7 +1558,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected in volume calculations
 
 six_sixswissexchange_totalview_itch_v1_24_0.printable = {}
@@ -1591,7 +1591,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.printable.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qod Price Decimals: Price Decimals for QOD book; 0x7FFFFFFF if the security has no QOD book
 
 six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals = {}
@@ -1624,7 +1624,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Start: Start of Quantity for this Tick Size
 
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_start = {}
@@ -1652,7 +1652,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size
 
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size = {}
@@ -1680,7 +1680,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Table Id: Indicates the Tick Size Table Id
 
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id = {}
@@ -1708,7 +1708,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: The reason the trade was broken
 
 six_sixswissexchange_totalview_itch_v1_24_0.reason = {}
@@ -1741,7 +1741,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Exchange: MIC of the primary listing venue of the security; spaces unless an ETF
 -- multi-currency security trades in QOD
 
@@ -1767,7 +1767,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.reference_exchange.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resting Cancelled Quantity: Sum of resting displayed CLOB/QDM quantity cancelled due to the
 -- matching cycle
 
@@ -1796,7 +1796,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resting Hidden Quantity: Sum of quantity executed in CLOB/QDM which was hidden
 
 six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity = {}
@@ -1824,7 +1824,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight Central European Time (CET) or Central European Summer
 -- Time (CEST)
 
@@ -1863,7 +1863,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.second.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: MIC of the SIX trading venue of the security
 
 six_sixswissexchange_totalview_itch_v1_24_0.security_exchange = {}
@@ -1888,7 +1888,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.security_exchange.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 six_sixswissexchange_totalview_itch_v1_24_0.sequence_number = {}
@@ -1916,7 +1916,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 six_sixswissexchange_totalview_itch_v1_24_0.session = {}
@@ -1957,7 +1957,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Price: The current theoretical opening price for this Orderbook
 
 six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price = {}
@@ -1990,7 +1990,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Opening Quantity: The total quantity eligible to be matched at the current
 -- Theoretical Opening Price
 
@@ -2019,7 +2019,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since last Time Stamp Seconds Message
 
 six_sixswissexchange_totalview_itch_v1_24_0.timestamp = {}
@@ -2047,7 +2047,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Clobqdm Quantity: Sum of resting CLOB/QDM quantity executed in the matching cycle including
 -- resting hidden quantity
 
@@ -2076,7 +2076,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Ebbo Book Quantity: Sum of resting EBBO book quantity executed in the matching cycle
 
 six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity = {}
@@ -2104,7 +2104,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Mpob Quantity: Sum of resting MPOB quantity executed in the matching cycle
 
 six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity = {}
@@ -2132,7 +2132,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id = {}
@@ -2168,7 +2168,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state for Orderbook
 
 six_sixswissexchange_totalview_itch_v1_24_0.trading_state = {}
@@ -2209,7 +2209,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.trading_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Bid
 
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_bid = {}
@@ -2259,7 +2259,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_bid.dissect = function(b
   return six_sixswissexchange_totalview_itch_v1_24_0.best_bid.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Offer
 
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_offer = {}
@@ -2309,7 +2309,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_best_offer.dissect = function
   return six_sixswissexchange_totalview_itch_v1_24_0.best_offer.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Execution Price
 
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_execution_price = {}
@@ -2349,7 +2349,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_execution_price.dissect = fun
   return six_sixswissexchange_totalview_itch_v1_24_0.execution_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Far Price
 
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_far_price = {}
@@ -2399,7 +2399,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_far_price.dissect = function(
   return six_sixswissexchange_totalview_itch_v1_24_0.far_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Order Price
 
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_order_price = {}
@@ -2449,7 +2449,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_order_price.dissect = functio
   return six_sixswissexchange_totalview_itch_v1_24_0.order_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Theoretical Opening Price
 
 six_sixswissexchange_totalview_itch_v1_24_0.scaled_theoretical_opening_price = {}
@@ -2499,7 +2499,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.scaled_theoretical_opening_price.dis
   return six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time
 
 six_sixswissexchange_totalview_itch_v1_24_0.event_time = {}
@@ -2573,7 +2573,7 @@ end
 -- Dissect Six SixSwissExchange TotalView Itch 1.24.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price Quantity Message: Sent during non-automatic matching periods telling the users
 -- what would happen if the book was uncrossed now
 
@@ -2640,7 +2640,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.indicative_price_quantity_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: Sent whenever an order on the Orderbook has been cancel-replaced
 
 six_sixswissexchange_totalview_itch_v1_24_0.order_replace_message = {}
@@ -2710,7 +2710,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_replace_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Sent whenever an order on the Orderbook is being cancelled
 
 six_sixswissexchange_totalview_itch_v1_24_0.order_delete_message = {}
@@ -2756,7 +2756,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_delete_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: Informs about a SIX Swiss Exchange mistrade decision
 
 six_sixswissexchange_totalview_itch_v1_24_0.broken_trade_message = {}
@@ -2806,7 +2806,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.broken_trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Informs about a trade without pre-trade transparency
 
 six_sixswissexchange_totalview_itch_v1_24_0.trade_message = {}
@@ -2876,7 +2876,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Summary Message: Sent prior to the individual order execution and trade messages for an
 -- incoming order that executes in the CLOB or QDM order book
 
@@ -2963,7 +2963,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.execution_summary_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: An order on the book has been executed at a price different
 -- from its initial display price
 
@@ -3026,7 +3026,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_executed_with_price_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An order on the book has been executed in whole or in part
 
 six_sixswissexchange_totalview_itch_v1_24_0.order_executed_message = {}
@@ -3080,7 +3080,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_executed_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: A new order has been accepted and added to the book; an Order Number and
 -- Quantity of zero carries the reference price
 
@@ -3152,7 +3152,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.add_order_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Trading Action Message: Sent as a result of an Orderbook state or condition change
 
 six_sixswissexchange_totalview_itch_v1_24_0.orderbook_trading_action_message = {}
@@ -3206,7 +3206,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.orderbook_trading_action_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Provides the basic reference data for the active Orderbooks for a
 -- specific OBM partition
 
@@ -3316,7 +3316,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.orderbook_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: Shows the Price Tick (Category) of a Security
 
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size_message = {}
@@ -3370,7 +3370,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Message: Shows the Quantity Tick (Category) of a Security
 
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size_message = {}
@@ -3424,7 +3424,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent as a result of trade events at the system, group and Orderbook level
 
 six_sixswissexchange_totalview_itch_v1_24_0.system_event_message = {}
@@ -3478,7 +3478,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.system_event_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp Seconds Message: Timestamp of seconds since midnight, used in combination with the
 -- nanoseconds timestamp of each message
 
@@ -3528,7 +3528,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.time_stamp_seconds_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 six_sixswissexchange_totalview_itch_v1_24_0.payload = {}
@@ -3562,7 +3562,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 six_sixswissexchange_totalview_itch_v1_24_0.message_header = {}
@@ -3608,7 +3608,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 six_sixswissexchange_totalview_itch_v1_24_0.message = {}
@@ -3678,7 +3678,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 six_sixswissexchange_totalview_itch_v1_24_0.end_of_session = {}
@@ -3697,7 +3697,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.end_of_session.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 six_sixswissexchange_totalview_itch_v1_24_0.heartbeat = {}
@@ -3716,7 +3716,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 six_sixswissexchange_totalview_itch_v1_24_0.messages = {}
@@ -3748,7 +3748,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.messages.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 six_sixswissexchange_totalview_itch_v1_24_0.packet_header = {}
@@ -3801,7 +3801,7 @@ six_sixswissexchange_totalview_itch_v1_24_0.packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 six_sixswissexchange_totalview_itch_v1_24_0.packet = {}

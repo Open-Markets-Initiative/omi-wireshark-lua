@@ -254,7 +254,7 @@ end
 -- Nasdaq NordicEquities TotalView Itch 3.04.X Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quantity: Lit volume of the aggressive order added to the book
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.add_quantity = {}
@@ -282,7 +282,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.add_quantity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressing Side: Side of the incoming aggressive order
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.aggressing_side = {}
@@ -320,7 +320,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.aggressing_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aod Mic: Venue Mic if an auction on demand order book applies
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.aod_mic = {}
@@ -345,7 +345,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.aod_mic.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Market participant identifier of the order
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.attribution = {}
@@ -370,7 +370,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.attribution.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Price: Best ask price, or zero if the book is crossed
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.best_ask_price = {}
@@ -404,7 +404,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.best_ask_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Quantity: Ask volume at top of book
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.best_ask_quantity = {}
@@ -432,7 +432,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.best_ask_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: Best bid price, or zero if the book is crossed
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.best_bid_price = {}
@@ -466,7 +466,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.best_bid_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Quantity: Bid volume at top of book
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.best_bid_quantity = {}
@@ -494,7 +494,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.best_bid_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of order being added
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.buy_sell_indicator = {}
@@ -527,7 +527,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.buy_sell_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity: Number of shares removed from the display size
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.canceled_quantity = {}
@@ -555,7 +555,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.canceled_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Level: The level the cross is being generated for
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.cross_level = {}
@@ -590,7 +590,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.cross_level.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Price: The price at which the cross occurred
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.cross_price = {}
@@ -624,7 +624,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.cross_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The cross session the message is generated for
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.cross_type = {}
@@ -660,7 +660,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.cross_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency of the notional amount
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.currency = {}
@@ -685,7 +685,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.currency.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price: Equilibrium price if the order book is crossed
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.equilibrium_price = {}
@@ -719,7 +719,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.equilibrium_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System event code
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.event_code = {}
@@ -752,7 +752,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.event_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The number of shares executed
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.executed_quantity = {}
@@ -780,7 +780,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.executed_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extension: Whether the cross has been extended
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.extension = {}
@@ -812,7 +812,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.extension.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: Highest or lowest price of the match
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.far_price = {}
@@ -846,7 +846,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.far_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Type of financial product
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.financial_product = {}
@@ -886,7 +886,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.financial_product.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hidden Quantity: Total hidden quantity matched
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.hidden_quantity = {}
@@ -914,7 +914,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.hidden_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: The market side of the order imbalance
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.imbalance_direction = {}
@@ -949,7 +949,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.imbalance_direction.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Quantity: Shares not paired at the reference price
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.imbalance_quantity = {}
@@ -977,7 +977,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.imbalance_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: Isin code identifying security
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.isin = {}
@@ -1002,7 +1002,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.isin.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Market segment this order book belongs to
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.market_segment_id = {}
@@ -1030,7 +1030,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.market_segment_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Day unique match number of this execution
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.match_number = {}
@@ -1058,7 +1058,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.match_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.message_count = {}
@@ -1086,7 +1086,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.message_count.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.message_length = {}
@@ -1114,7 +1114,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.message_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.message_type = {}
@@ -1162,7 +1162,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: Market identifier code
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.mic = {}
@@ -1187,7 +1187,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.mic.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: The Mpid of the order, if public
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.mpid = {}
@@ -1212,7 +1212,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.mpid.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Counterparty: The Mpid of the counterparty, if public
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.mpid_counterparty = {}
@@ -1237,7 +1237,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.mpid_counterparty.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Owner: The Mpid of the order, if public
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.mpid_owner = {}
@@ -1262,7 +1262,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.mpid_owner.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier For Calculating Quantity In Measurement Unit: Multiplier to calculate quantity in
 -- measurement units
 
@@ -1297,7 +1297,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.multiplier_for_calculating_quantity
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Reference Number: New reference number for this order
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.new_order_reference_number = {}
@@ -1325,7 +1325,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.new_order_reference_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nordic Mid Mic: Venue Mic if a Nordic At Mid order book applies
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.nordic_mid_mic = {}
@@ -1350,7 +1350,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.nordic_mid_mic.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notation Of Qty: Measurement units the quantity is expressed in
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.notation_of_qty = {}
@@ -1375,7 +1375,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.notation_of_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Notional amount if specified
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.notional_amount = {}
@@ -1409,7 +1409,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.notional_amount.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Lit Executions: Total number of partial lit executions
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.number_of_lit_executions = {}
@@ -1437,7 +1437,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.number_of_lit_executions.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Number of trades in the cross
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.number_of_trades = {}
@@ -1465,7 +1465,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.number_of_trades.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book: Order book id
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.order_book = {}
@@ -1493,7 +1493,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_book.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: Unique reference number assigned to the new order
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.order_reference_number = {}
@@ -1521,7 +1521,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_reference_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number: Reference number of the order being replaced
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.original_order_reference_number = {}
@@ -1549,7 +1549,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.original_order_reference_number.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Quantity: Shares eligible to match at the reference price
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.paired_quantity = {}
@@ -1577,7 +1577,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.paired_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Buyer: The Mpid of the buyer, if public
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.participant_id_buyer = {}
@@ -1602,7 +1602,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.participant_id_buyer.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Seller: The Mpid of the seller, if public
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.participant_id_seller = {}
@@ -1627,7 +1627,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.participant_id_seller.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Display price of the new order
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.price = {}
@@ -1661,7 +1661,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation: Populated with M if price is monetary value
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.price_notation = {}
@@ -1693,7 +1693,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.price_notation.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Whether the execution should be reflected in statistics
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.printable = {}
@@ -1726,7 +1726,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.printable.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pure Stream Mic: Venue Mic if a PureStream order book applies
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.pure_stream_mic = {}
@@ -1751,7 +1751,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.pure_stream_mic.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total number of shares in the order
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.quantity = {}
@@ -1779,7 +1779,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Halt reason code
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.reason = {}
@@ -1841,7 +1841,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares representing a round lot
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.round_lot_size = {}
@@ -1869,7 +1869,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.round_lot_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.sequence_number = {}
@@ -1897,7 +1897,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.session = {}
@@ -1938,7 +1938,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.session.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Cancel Quantity: Quantity deleted due to self trade prevention
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.stp_cancel_quantity = {}
@@ -1966,7 +1966,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.stp_cancel_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Human readable name of the security
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.symbol = {}
@@ -1991,7 +1991,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol State: Trading state of the order book
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.symbol_state = {}
@@ -2032,7 +2032,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.symbol_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.timestamp = {}
@@ -2084,7 +2084,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.timestamp.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq Nordic internal tracking number
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.tracking_number = {}
@@ -2112,7 +2112,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.tracking_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: The price at which the order execution occurred
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.trade_price = {}
@@ -2146,7 +2146,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.trade_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Where a non displayed order has been executed
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.trade_type = {}
@@ -2179,7 +2179,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.trade_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.trading_currency = {}
@@ -2209,7 +2209,7 @@ end
 -- Dissect Nasdaq NordicEquities TotalView Itch 3.04.X
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Summary Message: Summary information disseminated before the individual trades
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.execution_summary_message = {}
@@ -2287,7 +2287,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.execution_summary_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moii Message: Auction on demand order imbalance indicator
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.moii_message = {}
@@ -2353,7 +2353,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.moii_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Noii Message: Net order imbalance indicator disseminated during a cross auction
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.noii_message = {}
@@ -2439,7 +2439,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.noii_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: An execution has been broken and cannot be reinstated
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.broken_trade_message = {}
@@ -2489,7 +2489,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.broken_trade_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Trade Message: The cross process has completed for a specific security
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.cross_trade_message = {}
@@ -2559,7 +2559,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.cross_trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Execution details for a match involving non displayable order types
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.trade_message = {}
@@ -2637,7 +2637,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: An order on the book has been cancel replaced
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.order_replace_message = {}
@@ -2699,7 +2699,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_replace_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Flush Message: An order book is flushed and all orders removed
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.order_book_flush_message = {}
@@ -2749,7 +2749,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_book_flush_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: An order on the book being cancelled in full
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.order_delete_message = {}
@@ -2799,7 +2799,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_delete_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: An order on the book modified by a partial cancellation
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.order_cancel_message = {}
@@ -2853,7 +2853,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_cancel_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: An order executed at a price different to its display price
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.order_executed_with_price_message = {}
@@ -2927,7 +2927,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_executed_with_price_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent whenever an order on the book is executed in whole or in part
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.order_executed_message = {}
@@ -2993,7 +2993,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_executed_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Mpid Attribution Message: An order added to the book with Mpid attribution
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.add_order_mpid_attribution_message = {}
@@ -3063,7 +3063,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.add_order_mpid_attribution_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An order added to the book without Mpid attribution
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.add_order_message = {}
@@ -3129,7 +3129,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.add_order_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 8: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_8 = {}
@@ -3170,7 +3170,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_8.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 7: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_7 = {}
@@ -3211,7 +3211,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_7.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 6: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_6 = {}
@@ -3252,7 +3252,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_6.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 5: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_5 = {}
@@ -3321,7 +3321,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_5.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 4: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_4 = {}
@@ -3400,7 +3400,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_4.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 3: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_3 = {}
@@ -3494,7 +3494,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_3.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 2: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_2 = {}
@@ -3588,7 +3588,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_2.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Note Codes Bit Field 1: Note codes, logical Or is used to identify multiple note codes
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_1 = {}
@@ -3682,7 +3682,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.note_codes_bit_field_1.dissect = fu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory Message: Disseminated for all active order books at the start of each
 -- trading day
 
@@ -3825,7 +3825,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_book_directory_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Trading Action Message: Indicates the current trading status of a security
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.order_book_trading_action_message = {}
@@ -3887,7 +3887,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.order_book_trading_action_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signals a market or data feed handler event
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.system_event_message = {}
@@ -3937,7 +3937,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.system_event_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.payload = {}
@@ -3973,7 +3973,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.message_header = {}
@@ -4019,7 +4019,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.message_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.message = {}
@@ -4089,7 +4089,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.end_of_session = {}
@@ -4108,7 +4108,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.end_of_session.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.heartbeat = {}
@@ -4127,7 +4127,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.heartbeat.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.messages = {}
@@ -4159,7 +4159,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.messages.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.packet_header = {}
@@ -4212,7 +4212,7 @@ nasdaq_nordicequities_totalview_itch_v3_04_x.packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nordicequities_totalview_itch_v3_04_x.packet = {}

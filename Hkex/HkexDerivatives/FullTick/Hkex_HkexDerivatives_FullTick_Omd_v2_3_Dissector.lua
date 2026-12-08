@@ -284,7 +284,7 @@ end
 -- Hkex HkexDerivatives FullTick Omd 2.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Actual Start Date: UTC Start Date
 
 hkex_hkexderivatives_fulltick_omd_v2_3.actual_start_date = {}
@@ -309,7 +309,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.actual_start_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Actual Start Time
 
 hkex_hkexderivatives_fulltick_omd_v2_3.actual_start_time = {}
@@ -334,7 +334,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.actual_start_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alert Id: The reference ID for this alert, unique for any given day
 
 hkex_hkexderivatives_fulltick_omd_v2_3.alert_id = {}
@@ -362,7 +362,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.alert_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amendment Execution Time: Date and time of the trade amendment execution. UTC nanoseconds since
 -- 1970-01-01 00:00:00 GMT, precision to nearest microsecond.
 
@@ -391,7 +391,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.amendment_execution_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Currency: Defines the trading currency
 
 hkex_hkexderivatives_fulltick_omd_v2_3.base_currency = {}
@@ -416,7 +416,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.base_currency.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ask Flag: Indicates if the quote request is for a Bid or Ask or both
 
 hkex_hkexderivatives_fulltick_omd_v2_3.bid_ask_flag = {}
@@ -450,7 +450,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.bid_ask_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Time: Transaction time. UTC nanoseconds since 1970-01-01 00:00:00 GMT, precision to
 -- nearest microsecond. Null means N/A.
 
@@ -479,7 +479,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.business_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ca Created: Whether it is created by Capital Adjustment (CA) process
 
 hkex_hkexderivatives_fulltick_omd_v2_3.ca_created = {}
@@ -507,7 +507,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.ca_created.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculated Opening Price
 
 hkex_hkexderivatives_fulltick_omd_v2_3.calculated_opening_price = {}
@@ -540,7 +540,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.calculated_opening_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculated Opening Quantity: Shows the quantity available at Calculated Opening Price
 
 hkex_hkexderivatives_fulltick_omd_v2_3.calculated_opening_quantity = {}
@@ -568,7 +568,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.calculated_opening_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Orderbook Id: Uniquely identifies a combination instrument
 
 hkex_hkexderivatives_fulltick_omd_v2_3.combo_orderbook_id = {}
@@ -596,7 +596,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.combo_orderbook_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Code: Numerical identifier of the Underlying
 
 hkex_hkexderivatives_fulltick_omd_v2_3.commodity_code = {}
@@ -624,7 +624,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.commodity_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Id: Commodity ID of the underlying
 
 hkex_hkexderivatives_fulltick_omd_v2_3.commodity_id = {}
@@ -649,7 +649,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.commodity_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Name: Descriptive Name of the underlying
 
 hkex_hkexderivatives_fulltick_omd_v2_3.commodity_name = {}
@@ -674,7 +674,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.commodity_name.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compression Mode: Indicates if compression is applied on messages in the packet
 
 hkex_hkexderivatives_fulltick_omd_v2_3.compression_mode = {}
@@ -707,7 +707,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.compression_mode.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Content: Market Alert Content
 
 hkex_hkexderivatives_fulltick_omd_v2_3.content = {}
@@ -735,7 +735,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.content.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Number of Underlying entities per contract
 
 hkex_hkexderivatives_fulltick_omd_v2_3.contract_size = {}
@@ -763,7 +763,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.contract_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cooling Off End Time: Time when the cooling off period ends (UTC timestamp)
 
 hkex_hkexderivatives_fulltick_omd_v2_3.cooling_off_end_time = {}
@@ -791,7 +791,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.cooling_off_end_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cooling Off Start Time: Time when the cooling off period starts (UTC timestamp)
 
 hkex_hkexderivatives_fulltick_omd_v2_3.cooling_off_start_time = {}
@@ -819,7 +819,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.cooling_off_start_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Time First Trading: The first trading time of the instrument in UTC timestamp (nanoseconds
 -- since 1970)
 
@@ -848,7 +848,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.date_time_first_trading.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Time Last Trading: The last trading time of the instrument in UTC timestamp (nanoseconds
 -- since 1970)
 
@@ -877,7 +877,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.date_time_last_trading.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal In Contract Size: Implicit decimals in Contract Size and Price Quotation Factor
 
 hkex_hkexderivatives_fulltick_omd_v2_3.decimal_in_contract_size = {}
@@ -905,7 +905,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.decimal_in_contract_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal In Price: Number of implicit decimals in Price fields and Tick Size
 
 hkex_hkexderivatives_fulltick_omd_v2_3.decimal_in_price = {}
@@ -933,7 +933,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.decimal_in_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal In Strike Price: Number of implicit decimals in the Strike Price
 
 hkex_hkexderivatives_fulltick_omd_v2_3.decimal_in_strike_price = {}
@@ -961,7 +961,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.decimal_in_strike_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal In Underlying Price: Number of implicit decimals in the underlying price
 
 hkex_hkexderivatives_fulltick_omd_v2_3.decimal_in_underlying_price = {}
@@ -989,7 +989,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.decimal_in_underlying_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dr Status: Status during site failover
 
 hkex_hkexderivatives_fulltick_omd_v2_3.dr_status = {}
@@ -1022,7 +1022,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.dr_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Last Trading Date: Sets the effective last trading date
 
 hkex_hkexderivatives_fulltick_omd_v2_3.effective_last_trading_date = {}
@@ -1058,7 +1058,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.effective_last_trading_date.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Tomorrow: Declaration for instrument to be traded the next day
 
 hkex_hkexderivatives_fulltick_omd_v2_3.effective_tomorrow = {}
@@ -1091,7 +1091,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.effective_tomorrow.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange: Exchange Identifier
 
 hkex_hkexderivatives_fulltick_omd_v2_3.exchange = {}
@@ -1119,7 +1119,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.exchange.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Padding
 
 hkex_hkexderivatives_fulltick_omd_v2_3.filler_1 = {}
@@ -1147,7 +1147,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.filler_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Padding
 
 hkex_hkexderivatives_fulltick_omd_v2_3.filler_2 = {}
@@ -1175,7 +1175,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.filler_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 3: Padding
 
 hkex_hkexderivatives_fulltick_omd_v2_3.filler_3 = {}
@@ -1203,7 +1203,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.filler_3.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Padding
 
 hkex_hkexderivatives_fulltick_omd_v2_3.filler_4 = {}
@@ -1231,7 +1231,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.filler_4.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 6: Padding
 
 hkex_hkexderivatives_fulltick_omd_v2_3.filler_6 = {}
@@ -1259,7 +1259,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.filler_6.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 7: Padding
 
 hkex_hkexderivatives_fulltick_omd_v2_3.filler_7 = {}
@@ -1287,7 +1287,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.filler_7.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 8: Padding
 
 hkex_hkexderivatives_fulltick_omd_v2_3.filler_8 = {}
@@ -1315,7 +1315,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.filler_8.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product
 
 hkex_hkexderivatives_fulltick_omd_v2_3.financial_product = {}
@@ -1371,7 +1371,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.financial_product.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header: Header. In the case of multiple fragments, this field is only populated in the first
 -- fragment.
 
@@ -1400,7 +1400,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.header.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Price: Implied Price. Decimal places determined from Class Definition field
 -- “DecimalInPrice”. Null means N/A
 
@@ -1434,7 +1434,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.implied_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Quantity: Aggregated Implied Volume at Implied Price
 
 hkex_hkexderivatives_fulltick_omd_v2_3.implied_quantity = {}
@@ -1462,7 +1462,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.implied_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Info Type: Information Type
 
 hkex_hkexderivatives_fulltick_omd_v2_3.info_type = {}
@@ -1498,7 +1498,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.info_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Class Id: The ASCII representation of the instrument class
 
 hkex_hkexderivatives_fulltick_omd_v2_3.instrument_class_id = {}
@@ -1523,7 +1523,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.instrument_class_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Class Key: A short-cut key of the Instrument Class
 
 hkex_hkexderivatives_fulltick_omd_v2_3.instrument_class_key = {}
@@ -1551,7 +1551,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.instrument_class_key.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Class Name: The full ASCII representation
 
 hkex_hkexderivatives_fulltick_omd_v2_3.instrument_class_name = {}
@@ -1576,7 +1576,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.instrument_class_name.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Group
 
 hkex_hkexderivatives_fulltick_omd_v2_3.instrument_group = {}
@@ -1641,7 +1641,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.instrument_group.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Code: The actual status of the instrument
 
 hkex_hkexderivatives_fulltick_omd_v2_3.instrument_status_code = {}
@@ -1675,7 +1675,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.instrument_status_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: International Securities Identification Number
 
 hkex_hkexderivatives_fulltick_omd_v2_3.isin_code = {}
@@ -1700,7 +1700,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.isin_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Fragment: Indicates whether this message is the last in a sequence of messages.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.last_fragment = {}
@@ -1733,7 +1733,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.last_fragment.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Sequence number with which
 
 hkex_hkexderivatives_fulltick_omd_v2_3.last_seq_num = {}
@@ -1761,7 +1761,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.last_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Date: Last trading date of the instrument
 
 hkex_hkexderivatives_fulltick_omd_v2_3.last_trading_date = {}
@@ -1797,7 +1797,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.last_trading_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Orderbook Id: Uniquely identifies a leg instrument
 
 hkex_hkexderivatives_fulltick_omd_v2_3.leg_orderbook_id = {}
@@ -1825,7 +1825,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.leg_orderbook_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Relative numbers of bid and ask contracts between legs
 
 hkex_hkexderivatives_fulltick_omd_v2_3.leg_ratio = {}
@@ -1853,7 +1853,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.leg_ratio.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Identifies the leg side within the combination
 
 hkex_hkexderivatives_fulltick_omd_v2_3.leg_side = {}
@@ -1886,7 +1886,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.leg_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type
 
 hkex_hkexderivatives_fulltick_omd_v2_3.lot_type = {}
@@ -1918,7 +1918,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.lot_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: Market Code
 
 hkex_hkexderivatives_fulltick_omd_v2_3.market = {}
@@ -1991,7 +1991,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.market.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: An identifier that links all trade which are executed as part of a single execution
 -- operation involving an aggressing order.
 
@@ -2020,7 +2020,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.match_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Type
 
 hkex_hkexderivatives_fulltick_omd_v2_3.match_type = {}
@@ -2054,7 +2054,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.match_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modifier: Value is incremented by one each time the instrument is involved in an issue, split,
 -- etc
 
@@ -2083,7 +2083,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.modifier.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 hkex_hkexderivatives_fulltick_omd_v2_3.msg_count = {}
@@ -2111,7 +2111,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.msg_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Length of the message
 
 hkex_hkexderivatives_fulltick_omd_v2_3.msg_size = {}
@@ -2139,7 +2139,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.msg_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Code identifying this message type
 
 hkex_hkexderivatives_fulltick_omd_v2_3.msg_type = {}
@@ -2192,7 +2192,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.msg_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number
 
 hkex_hkexderivatives_fulltick_omd_v2_3.new_seq_no = {}
@@ -2220,7 +2220,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.new_seq_no.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Noof Lines: Maximum 3 lines
 
 hkex_hkexderivatives_fulltick_omd_v2_3.noof_lines = {}
@@ -2248,7 +2248,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.noof_lines.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the instrument
 
 hkex_hkexderivatives_fulltick_omd_v2_3.number_of_legs = {}
@@ -2276,7 +2276,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.number_of_legs.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Order rank information for the order position within the order book
 
 hkex_hkexderivatives_fulltick_omd_v2_3.order_book_position = {}
@@ -2304,7 +2304,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.order_book_position.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier per instrument and side for each order
 
 hkex_hkexderivatives_fulltick_omd_v2_3.order_id = {}
@@ -2332,7 +2332,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.order_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Additional order attributes
 
 hkex_hkexderivatives_fulltick_omd_v2_3.order_type = {}
@@ -2366,7 +2366,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.order_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Id: Uniquely identifies an instrument available for trading
 
 hkex_hkexderivatives_fulltick_omd_v2_3.orderbook_id = {}
@@ -2394,7 +2394,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.orderbook_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet including this field
 
 hkex_hkexderivatives_fulltick_omd_v2_3.pkt_size = {}
@@ -2422,7 +2422,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.pkt_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Planned Start Date: UTC next planned Date
 
 hkex_hkexderivatives_fulltick_omd_v2_3.planned_start_date = {}
@@ -2447,7 +2447,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.planned_start_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Planned Start Time: Next planned time
 
 hkex_hkexderivatives_fulltick_omd_v2_3.planned_start_time = {}
@@ -2472,7 +2472,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.planned_start_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price. Decimal places determined from Class Definition field DecimalInPrice. Null means
 -- N/A.
 
@@ -2506,7 +2506,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Quotation Factor: Implies the contracted value of the product
 
 hkex_hkexderivatives_fulltick_omd_v2_3.price_quotation_factor = {}
@@ -2534,7 +2534,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.price_quotation_factor.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority
 
 hkex_hkexderivatives_fulltick_omd_v2_3.priority = {}
@@ -2568,7 +2568,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.priority.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Identifies whether the series is a put or call type
 
 hkex_hkexderivatives_fulltick_omd_v2_3.put_or_call = {}
@@ -2602,7 +2602,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.put_or_call.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of contracts
 
 hkex_hkexderivatives_fulltick_omd_v2_3.quantity = {}
@@ -2630,7 +2630,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Quantity: Quantity
 
 hkex_hkexderivatives_fulltick_omd_v2_3.quote_quantity = {}
@@ -2658,7 +2658,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.quote_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time of segment
 
 hkex_hkexderivatives_fulltick_omd_v2_3.send_time = {}
@@ -2686,7 +2686,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.send_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 hkex_hkexderivatives_fulltick_omd_v2_3.seq_num = {}
@@ -2714,7 +2714,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.seq_num.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Currency Id: Full descriptive name of the Settlement Currency
 
 hkex_hkexderivatives_fulltick_omd_v2_3.settlement_currency_id = {}
@@ -2739,7 +2739,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.settlement_currency_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 hkex_hkexderivatives_fulltick_omd_v2_3.side = {}
@@ -2772,7 +2772,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.side.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Source ID for this alert message
 
 hkex_hkexderivatives_fulltick_omd_v2_3.source = {}
@@ -2805,7 +2805,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.source.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State: Numeric identification of the State Type
 
 hkex_hkexderivatives_fulltick_omd_v2_3.state = {}
@@ -2853,7 +2853,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.state.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Level: Indicates the level which a state applies to
 
 hkex_hkexderivatives_fulltick_omd_v2_3.state_level = {}
@@ -2889,7 +2889,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.state_level.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Update: Statistics update indicator.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.statistics_update = {}
@@ -2923,7 +2923,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.statistics_update.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Price at which a specific options instrument can be exercised
 
 hkex_hkexderivatives_fulltick_omd_v2_3.strike_price = {}
@@ -2951,7 +2951,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.strike_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspended: Defines if the commodity or instrument class is suspended or not
 
 hkex_hkexderivatives_fulltick_omd_v2_3.suspended = {}
@@ -2984,7 +2984,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.suspended.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspension Indicator: Indicates if the instrument is suspended or not
 
 hkex_hkexderivatives_fulltick_omd_v2_3.suspension_indicator = {}
@@ -3017,7 +3017,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.suspension_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 hkex_hkexderivatives_fulltick_omd_v2_3.symbol = {}
@@ -3042,7 +3042,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.symbol.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Thm Status: Status of the THM
 
 hkex_hkexderivatives_fulltick_omd_v2_3.thm_status = {}
@@ -3074,7 +3074,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.thm_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Minimum Fluctuation of the product
 
 hkex_hkexderivatives_fulltick_omd_v2_3.tick_size = {}
@@ -3102,7 +3102,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.tick_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Defines if the instrument is a tradable instrument
 
 hkex_hkexderivatives_fulltick_omd_v2_3.tradable = {}
@@ -3135,7 +3135,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.tradable.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique trade identification.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.trade_id = {}
@@ -3163,7 +3163,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.trade_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade State
 
 hkex_hkexderivatives_fulltick_omd_v2_3.trade_state = {}
@@ -3196,7 +3196,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.trade_state.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Subtype: The condition in which a trade was executed.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.trade_subtype = {}
@@ -3230,7 +3230,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.trade_subtype.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Date and time of the trade. UTC nanoseconds since 1970-01-01 00:00:00 GMT, precision
 -- to nearest microsecond.
 
@@ -3259,7 +3259,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.trade_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 hkex_hkexderivatives_fulltick_omd_v2_3.trade_type = {}
@@ -3292,7 +3292,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.trade_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session: Business Trading State
 
 hkex_hkexderivatives_fulltick_omd_v2_3.trading_session = {}
@@ -3327,7 +3327,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.trading_session.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Code: Underlying Code of the Commodity
 
 hkex_hkexderivatives_fulltick_omd_v2_3.underlying_code = {}
@@ -3352,7 +3352,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.underlying_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Source: Underlying Code Reference source
 
 hkex_hkexderivatives_fulltick_omd_v2_3.underlying_source = {}
@@ -3381,7 +3381,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.underlying_source.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type: Type of the underlying
 
 hkex_hkexderivatives_fulltick_omd_v2_3.underlying_type = {}
@@ -3418,7 +3418,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.underlying_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Flag: Indicate whether Volatility Control Mechanism (VCM) is applicable
 
 hkex_hkexderivatives_fulltick_omd_v2_3.vcm_flag = {}
@@ -3451,7 +3451,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.vcm_flag.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Lower Price: Lower price in the price band allowed during the cooling off period
 
 hkex_hkexderivatives_fulltick_omd_v2_3.vcm_lower_price = {}
@@ -3479,7 +3479,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.vcm_lower_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Reference Price: Reference Price
 
 hkex_hkexderivatives_fulltick_omd_v2_3.vcm_reference_price = {}
@@ -3507,7 +3507,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.vcm_reference_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Upper Price: Upper price in the price band allowed during the cooling off period
 
 hkex_hkexderivatives_fulltick_omd_v2_3.vcm_upper_price = {}
@@ -3540,7 +3540,7 @@ end
 -- Dissect Hkex HkexDerivatives FullTick Omd 2.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Amendment Message: Represents a trade amendment or cancellation.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.trade_amendment_message = {}
@@ -3610,7 +3610,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.trade_amendment_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade: The trade message is generated each time a trade has been performed.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.trade = {}
@@ -3700,7 +3700,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.trade.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Thm Trigger: Generated when trading halt is triggered on a particular instrument class.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.thm_trigger = {}
@@ -3770,7 +3770,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.thm_trigger.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vcm Trigger: Generated when VCM is triggered on a particular instrument.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.vcm_trigger = {}
@@ -3840,7 +3840,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.vcm_trigger.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity And Class Status: Generated whenever a commodity and / or instrument class status
 -- changes.
 
@@ -3899,7 +3899,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.commodity_and_class_status.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status: Generated whenever there is a change to suspension indicator or instrument
 -- status.
 
@@ -3958,7 +3958,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.instrument_status.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status: Indicates the state of the Market, Instrument Type, or Class.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.market_status = {}
@@ -4056,7 +4056,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.market_status.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complete
 
 hkex_hkexderivatives_fulltick_omd_v2_3.refresh_complete = {}
@@ -4098,7 +4098,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.refresh_complete.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Definition: Describes the composition of a combination instrument.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.combination_definition = {}
@@ -4160,7 +4160,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.combination_definition.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition: Describes instrument static data.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.instrument_definition = {}
@@ -4310,7 +4310,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.instrument_definition.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class Definition: Describes individual instrument classes available from the OMD-D system.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.class_definition = {}
@@ -4436,7 +4436,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.class_definition.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Definition: Describes individual commodities available from the OMD-D system
 
 hkex_hkexderivatives_fulltick_omd_v2_3.commodity_definition = {}
@@ -4522,7 +4522,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.commodity_definition.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request: The Quote Request message is generated whenever market participants request a new
 -- quotation
 
@@ -4581,7 +4581,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.quote_request.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Clear Message: The Orderbook Clear message is used to inform clients that all existing
 -- orders should be removed from both the bid and ask sides of the specified orderbook
 
@@ -4624,7 +4624,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.orderbook_clear_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order: Generated when an existing normal order identified by the OrderID is modified.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.modify_order = {}
@@ -4702,7 +4702,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.modify_order.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Alert Message: The Market Alert message is generated periodically to relay market
 -- announcements and alerts.
 
@@ -4789,7 +4789,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.market_alert_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order: Generated when an existing normal order identified by OrderBookID, OrderID and Side
 -- is deleted.
 
@@ -4852,7 +4852,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.delete_order.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disaster Recovery Signal Message: The Disaster Recovery Signal message is sent on a dedicated
 -- multicast channel whenever a site failover scenario is triggered
 
@@ -4895,7 +4895,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.disaster_recovery_signal_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset: The Sequence Reset message is sent on each multicast channel at start of day
 
 hkex_hkexderivatives_fulltick_omd_v2_3.sequence_reset = {}
@@ -4937,7 +4937,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.sequence_reset.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculated Opening Price Message: The Calculated Opening Price (COP) message indicates an
 -- instrument's theoretical opening price during the pre-opening phases of the market prior to an
 -- auction
@@ -4997,7 +4997,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.calculated_opening_price_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Implied Order: Generated whenever there is an update on implied order at the given
 -- implied price.
 
@@ -5060,7 +5060,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.aggregate_implied_order.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order: Generated when a new normal order is inserted into the order book.
 
 hkex_hkexderivatives_fulltick_omd_v2_3.add_order = {}
@@ -5142,7 +5142,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.add_order.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 hkex_hkexderivatives_fulltick_omd_v2_3.payload = {}
@@ -5183,7 +5183,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Header: Omd message header
 
 hkex_hkexderivatives_fulltick_omd_v2_3.msg_header = {}
@@ -5229,7 +5229,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.msg_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 hkex_hkexderivatives_fulltick_omd_v2_3.message = {}
@@ -5295,7 +5295,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
 
 hkex_hkexderivatives_fulltick_omd_v2_3.message_buffer = {}
@@ -5342,7 +5342,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.message_buffer.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Omd packet header (byte 3 is Compression Mode indicator)
 
 hkex_hkexderivatives_fulltick_omd_v2_3.packet_header = {}
@@ -5400,7 +5400,7 @@ hkex_hkexderivatives_fulltick_omd_v2_3.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Omd Udp Packet
 
 hkex_hkexderivatives_fulltick_omd_v2_3.packet = {}

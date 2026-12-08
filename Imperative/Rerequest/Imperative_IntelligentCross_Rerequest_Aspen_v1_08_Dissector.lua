@@ -72,7 +72,7 @@ local tree = {
 -- Imperative IntelligentCross Rerequest Aspen 1.08 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages requested
 
 imperative_intelligentcross_rerequest_aspen_v1_08.count = {}
@@ -100,7 +100,7 @@ imperative_intelligentcross_rerequest_aspen_v1_08.count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Identifier: Must match Feed Identifier of rerequest server
 
 imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier = {}
@@ -128,7 +128,7 @@ imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Day Identifier: Must match current Market Day Identifier
 
 imperative_intelligentcross_rerequest_aspen_v1_08.market_day_identifier = {}
@@ -168,7 +168,7 @@ imperative_intelligentcross_rerequest_aspen_v1_08.market_day_identifier.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence number for the first requested message
 
 imperative_intelligentcross_rerequest_aspen_v1_08.sequence = {}
@@ -201,7 +201,7 @@ end
 -- Dissect Imperative IntelligentCross Rerequest Aspen 1.08
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rerequest Packet: Udp rerequest for missed IQX messages
 
 imperative_intelligentcross_rerequest_aspen_v1_08.rerequest_packet = {}

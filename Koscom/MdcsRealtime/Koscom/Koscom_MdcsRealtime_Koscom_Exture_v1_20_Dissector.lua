@@ -423,7 +423,7 @@ end
 -- Koscom MdcsRealtime Koscom Exture 1.20 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appraised Value: Appraised Value.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.appraised_value = {}
@@ -463,7 +463,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.appraised_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Best Order: Ask best order.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.ask_best_order = {}
@@ -503,7 +503,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_best_order.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quote Number: quote number for each issue.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.ask_quote_number = {}
@@ -543,7 +543,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_quote_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Value Institution: Unit:Thousand KRW.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_value_institution = {}
@@ -583,7 +583,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_value_institution.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Value Investor: Ask Trading Value.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_value_investor = {}
@@ -623,7 +623,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_value_investor.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Volume Institution: Unit:Thousand KRW.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_volume_institution = {}
@@ -663,7 +663,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_volume_institution.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Trading Volume Investor: Ask Trading Volume.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_volume_investor = {}
@@ -703,7 +703,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_volume_investor.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Yield Institution: 9999V9999.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.ask_yield_institution = {}
@@ -750,7 +750,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_yield_institution.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Yield Investor: 99999V99999.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.ask_yield_investor = {}
@@ -797,7 +797,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_yield_investor.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Lending Quantity: Available stock-lending quantity (10 ASCII digits). Workbook field
 -- name: 대주가능수량.
 
@@ -838,7 +838,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.available_lending_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Convexity: Average convexity (6 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.average_convexity = {}
@@ -885,7 +885,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_convexity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Duration: Average duration.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.average_duration = {}
@@ -932,7 +932,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_duration.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Duration Nullable: Average duration (6 ASCII digits with 3 implied decimal places). Not
 -- calculated for MKF; set to '0'.
 
@@ -997,7 +997,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_duration_nullable.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Forward Ytm: Average forward yield to maturity (6 ASCII digits with 3 implied decimal
 -- places). Unit: percent.
 
@@ -1045,7 +1045,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_forward_ytm.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Forward Ytm Nullable: Average forward YTM. Unit: percent. Not calculated; set to '0'.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.average_forward_ytm_nullable = {}
@@ -1109,7 +1109,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_forward_ytm_nullable.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Ytm: Average yield to maturity (6 ASCII digits with 3 implied decimal places). Unit:
 -- percent.
 
@@ -1157,7 +1157,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_ytm.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Based Fx: 9999V9999(KRW/USD, KRW/YEN, KRW/EURO, KRW/CNY, KRW/GBP, KRW/HKD, KRW/AUD, KRW/SGD,
 -- KRW/miscellaneous).
 
@@ -1205,7 +1205,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.based_fx.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basis Price After Action: Unit: KRW (in case that data type is not 01, then "0").
 
 koscom_mdcsrealtime_koscom_exture_v1_20.basis_price_after_action = {}
@@ -1250,7 +1250,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.basis_price_after_action.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basis Price Before Action: Unit: KRW (in case that data type is not 01, then "0").
 
 koscom_mdcsrealtime_koscom_exture_v1_20.basis_price_before_action = {}
@@ -1295,7 +1295,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.basis_price_before_action.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Order: Best ask order.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.best_ask_order = {}
@@ -1335,7 +1335,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.best_ask_order.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Order: Best bid order.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.best_bid_order = {}
@@ -1375,7 +1375,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.best_bid_order.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Best Order: Bid best order.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bid_best_order = {}
@@ -1415,7 +1415,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_best_order.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quote Number: quote number for each issue.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bid_quote_number = {}
@@ -1455,7 +1455,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_quote_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Value Institution: Unit:Thousand KRW.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_value_institution = {}
@@ -1495,7 +1495,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_value_institution.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Value Investor: Bid Trading Value.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_value_investor = {}
@@ -1535,7 +1535,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_value_investor.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Volume Institution: Unit:Thousand KRW.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_volume_institution = {}
@@ -1575,7 +1575,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_volume_institution.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Trading Volume Investor: Bid Trading Volume.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_volume_investor = {}
@@ -1615,7 +1615,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_volume_investor.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Yield Institution: 9999V9999.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bid_yield_institution = {}
@@ -1662,7 +1662,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_yield_institution.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Yield Investor: 99999V99999.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bid_yield_investor = {}
@@ -1709,7 +1709,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_yield_investor.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bidask Type: 1: ask, 2:bid.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type = {}
@@ -1742,7 +1742,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Type Code: 1:KTB 2:MB 3:Special Bond 4:MSB 5:Financial Bond 6:Corporate Bond.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bond_type_code = {}
@@ -1767,7 +1767,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bond_type_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Type Name: Traded Bond Type Name.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.bond_type_name = {}
@@ -1792,7 +1792,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bond_type_name.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Name: SPACE.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.branch_name = {}
@@ -1827,7 +1827,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.branch_name.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Code: Business code identifying the disclosure type. 001 = Loan transaction available
 -- quantity public disclosure. Workbook field name: 업무코드.
 
@@ -1853,7 +1853,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.business_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re Investment Index: Call re-investment index (10 ASCII digits with 4 implied decimal
 -- places).
 
@@ -1901,7 +1901,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.call_re_investment_index.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Category: 1:Newly added, 2:Update a current announcemet, 3:Deleted.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.change_category = {}
@@ -1929,7 +1929,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.change_category.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Date: YYYYMMDD(in case that data type is not 01, then "0").
 
 koscom_mdcsrealtime_koscom_exture_v1_20.change_date = {}
@@ -1963,7 +1963,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.change_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Time: HHMMSSMM(in case that data type is not 01, then "0").
 
 koscom_mdcsrealtime_koscom_exture_v1_20.change_time = {}
@@ -2000,7 +2000,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.change_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index: Clean price index (10 ASCII digits with 4 implied decimal places). Standard
 -- 10,000.
 
@@ -2048,7 +2048,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.clean_price_index.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Closing Price.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.closing_price = {}
@@ -2088,7 +2088,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.closing_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compared To Previous Day: Compared to previous day.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day = {}
@@ -2113,7 +2113,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compared To Previous Day Type: +: up -: down space: steadiness.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type = {}
@@ -2151,7 +2151,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comparison: Magnitude of the index change against the previous day (9 ASCII digits with 2 implied
 -- decimal places).
 
@@ -2199,7 +2199,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.comparison.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composition Constituents Code: ISIN Standard Code Overseas constituents '0' or can set by Space.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.composition_constituents_code = {}
@@ -2234,7 +2234,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_constituents_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composition Constituents Name: Name of constitution.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.composition_constituents_name = {}
@@ -2259,7 +2259,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_constituents_name.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composition Constituents Number: Unit: constituents (including cash).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.composition_constituents_number = {}
@@ -2299,7 +2299,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_constituents_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composition Issue Code: KRD010010001:KRW CASH listed futures: isin code, in case of non-listed,
 -- separated definition: futures in case of non-listed, separate definition CP added : KRZ + 9
 -- digits FXFWD0000USD : FX Forward(USD.
@@ -2326,7 +2326,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composition Issue Market Type: 0: KOSPI(Including cash,KSP200T00001,FKSP200T0001) 1:KOSDAQ 2:
 -- Others 3:Bond 4: Futures 2010.04.09 5: spot.
 
@@ -2355,7 +2355,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_market_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composition Issue Name: In case of foreign issue is issue name. For others, '0' or SPACE.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_name = {}
@@ -2390,7 +2390,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_name.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composition Issue Number: Unit: issue (including cash).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_number = {}
@@ -2430,7 +2430,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composition Ratio: Composition ratio within Indices 99999V99 Unit:%.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.composition_ratio = {}
@@ -2477,7 +2477,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_ratio.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Category: 1:Bid 2:Ask 3: Trading.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.contract_category = {}
@@ -2505,7 +2505,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.contract_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Date: 1:Outstanding Negotiation, 2:T+0, 3:T+1, 4:T+2, ~ 32:T+30.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.contract_date = {}
@@ -2530,7 +2530,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.contract_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW): ※1cu unit share/number
 -- of contract/krw cash/usd cash/warehouse warrant unit is defined by the composion issue code(7th
 -- field) - stock→unit:share (if the first field is "-"(minus signal), it means shor.
@@ -2572,7 +2572,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Process Category: I:Normal D:Delete E:End.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category = {}
@@ -2600,7 +2600,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Seq Number: Transmission seq. number.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.data_seq_number = {}
@@ -2640,7 +2640,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.data_seq_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Small Category: H1:Quotes /Trading H2:Quotes /Trading Change Detail.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.data_small_category = {}
@@ -2665,7 +2665,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.data_small_category.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Source Type: SPACE set to FILLER.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.data_source_type = {}
@@ -2708,7 +2708,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.data_source_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Type: 01: change of basis price and upper/lower limit price 02: temporary halt, 03:
 -- resumption after temporary halt.
 
@@ -2734,7 +2734,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.data_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date: YYYMMDD:Last business day.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.date = {}
@@ -2763,7 +2763,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Before Previous Days Non Taxable Base Price For Overseas Stocks: 9999999V99.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.day_before_previous_days_non_taxable_base_price_for_overseas_stocks = {}
@@ -2810,7 +2810,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.day_before_previous_days_non_taxable_bas
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disparate Ratio: 9(7)V9(2), Unit:%.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio = {}
@@ -2857,7 +2857,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disparate Ratio Sign: SPACE:0, '+':>0, '-':<0.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign = {}
@@ -2885,7 +2885,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- During Market Hours Final Iv: 9(7)V9(2).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.during_market_hours_final_iv = {}
@@ -2932,7 +2932,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.during_market_hours_final_iv.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- During Marketfinal Market Nav: 9(7)V9(2) Information Category 03S: Fund unit, 05S: TU unit.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.during_marketfinal_market_nav = {}
@@ -2979,7 +2979,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.during_marketfinal_market_nav.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- During Marketfinal Nav: 9(7)V9(2) Information Category 03S: Fund unit, 05S: TU unit.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.during_marketfinal_nav = {}
@@ -3026,7 +3026,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.during_marketfinal_nav.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Keyword: End of text sentinel (0xFF). Workbook field name: 정보분배메세지종료키워드.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword = {}
@@ -3058,7 +3058,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Cu Quantity: Unit: Securities.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etf_cu_quantity = {}
@@ -3098,7 +3098,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_cu_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Flow Net Asset Total Amount: ETF Flow Net Asset total amount.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etf_flow_net_asset_total_amount = {}
@@ -3138,7 +3138,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_flow_net_asset_total_amount.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Foreign Final Net Asset Value: 9(7)V9(2).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_final_net_asset_value = {}
@@ -3185,7 +3185,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_final_net_asset_value.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Foreign Flow Net Asset Total Amount: ETF Foreign Flow Net Asset Total Amount.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_flow_net_asset_total_amount = {}
@@ -3225,7 +3225,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_flow_net_asset_total_amount.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Foreign Net Asset Total: ETF Foreign Net Asset Total.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_net_asset_total = {}
@@ -3250,7 +3250,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_net_asset_total.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Foreign Net Asset Value Amount: Unit: KRW.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_net_asset_value_amount = {}
@@ -3290,7 +3290,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_net_asset_value_amount.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Net Asset Value Amount: 9(7)V9(2) Information Category 03S: Final NAV of the previous
 -- business day, Fund unit Information Category 05S: TU unit Information Category 01Q: Final NAV of
 -- the previous business day, Fund unit.
@@ -3339,7 +3339,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_net_asset_value_amount.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Reserved filler. ASCII space.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_1 = {}
@@ -3367,7 +3367,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 10: SPACE 2026.08.10 changed.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_10 = {}
@@ -3395,7 +3395,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_10.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 11: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_11 = {}
@@ -3423,7 +3423,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_11.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 19: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_19 = {}
@@ -3451,7 +3451,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_19.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_2 = {}
@@ -3479,7 +3479,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 28: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_28 = {}
@@ -3507,7 +3507,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_28.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 33: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_33 = {}
@@ -3535,7 +3535,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_33.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 38: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_38 = {}
@@ -3563,7 +3563,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_38.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_4 = {}
@@ -3591,7 +3591,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_4.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 40: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_40 = {}
@@ -3619,7 +3619,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_40.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 46: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_46 = {}
@@ -3647,7 +3647,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_46.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 5: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_5 = {}
@@ -3675,7 +3675,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_5.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 56: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_56 = {}
@@ -3703,7 +3703,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_56.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 6: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_6 = {}
@@ -3731,7 +3731,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_6.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 60: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_60 = {}
@@ -3759,7 +3759,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_60.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 7: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_7 = {}
@@ -3787,7 +3787,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_7.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 8: Reserved filler. ASCII spaces.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_8 = {}
@@ -3815,7 +3815,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_8.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Basis Price: Futures basis price (9 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.futures_basis_price = {}
@@ -3862,7 +3862,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.futures_basis_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Basis Price Nullable: Futures basis price. Not calculated; set to '0'.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.futures_basis_price_nullable = {}
@@ -3926,7 +3926,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.futures_basis_price_nullable.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fx Category: 1:KRW 2:USD 3:YEN 4:EURO 5:CNY 6:GBP 7:HKD 8:AUD 9:SGD 0:miscellaneous.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.fx_category = {}
@@ -3954,7 +3954,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.fx_category.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: High price.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.high_price = {}
@@ -3994,7 +3994,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.high_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hours: HHMMSS:During Market hours JUNJJJ:Market Closure.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.hours = {}
@@ -4026,7 +4026,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.hours.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index: Current MKF Index value (9 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.index = {}
@@ -4073,7 +4073,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.index.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Id: MKF Bond Index identifier. Refer to the Code Table sheet.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.index_id = {}
@@ -4098,7 +4098,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.index_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Input Date: YYYYMMDD.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.input_date = {}
@@ -4127,7 +4127,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.input_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Institution Code: Refer to Code Table.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.institution_code = {}
@@ -4152,7 +4152,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.institution_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intrinsic Volatility: 9(3)V9(2) "0" for Early Closed ELW.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.intrinsic_volatility = {}
@@ -4199,7 +4199,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.intrinsic_volatility.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Category: Refer to Code Table.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.investor_category = {}
@@ -4224,7 +4224,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.investor_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: Standard Code(ISIN) ISIN ← ETN Symbol Code.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.isin = {}
@@ -4259,7 +4259,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.isin.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Nullable: Standard Code(ISIN) ISIN ← Issue code (in case that data type is not 01, then
 -- "0").
 
@@ -4290,7 +4290,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.isin_nullable.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Code: Standard Code (ISIN) of the issue. Workbook field name: 종목코드.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.issue_code = {}
@@ -4315,7 +4315,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.issue_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Low price.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.low_price = {}
@@ -4355,7 +4355,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.low_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Price After Action: Unit: KRW (in case that data type is not 01, then "0").
 
 koscom_mdcsrealtime_koscom_exture_v1_20.lower_limit_price_after_action = {}
@@ -4400,7 +4400,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.lower_limit_price_after_action.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Price Before Action: Unit: KRW (in case that data type is not 01, then "0").
 
 koscom_mdcsrealtime_koscom_exture_v1_20.lower_limit_price_before_action = {}
@@ -4445,7 +4445,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.lower_limit_price_before_action.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Base Rate: 999V99999, FRN.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.market_base_rate = {}
@@ -4492,7 +4492,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.market_base_rate.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Type: 1:Profit rate, 2:Price.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type = {}
@@ -4520,7 +4520,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index: Market price index (10 ASCII digits with 4 implied decimal places). Standard
 -- 10,000.
 
@@ -4568,7 +4568,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.market_price_index.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name Of Counterparty: Name of counterparty.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.name_of_counterparty = {}
@@ -4593,7 +4593,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.name_of_counterparty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Assets Amount: Unit:Won.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.net_assets_amount = {}
@@ -4633,7 +4633,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.net_assets_amount.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Free Floating Etf Shares: Information Category 03S: Fund unit, 05S: TU unit.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.number_of_free_floating_etf_shares = {}
@@ -4673,7 +4673,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.number_of_free_floating_etf_shares.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Office Consignment Companys Registration Number: 049: Korea Fund Partners ← Mirae Asset Fund
 -- Services 905: Shinhan Fund Partners ← Shinhanaitas 906: WOORI FUND SERVICES 2023.04.10 new 907:
 -- HANA FUND SERVICES 2024.09.09 new 909: KB FUND PARTNERS 2024.
@@ -4700,7 +4700,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.office_consignment_companys_registration
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operator Abbreviated Name English: Operator Abbreviated Name (English).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.operator_abbreviated_name_english = {}
@@ -4725,7 +4725,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.operator_abbreviated_name_english.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operator Abbreviated Name Korean: Operator Abbreviated Name (Korean).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.operator_abbreviated_name_korean = {}
@@ -4750,7 +4750,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.operator_abbreviated_name_korean.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operator Code: Operator Code.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.operator_code = {}
@@ -4775,7 +4775,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.operator_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Price Compare Remaining Quantity Of Order: Normal: 0, in case of
 -- correction/cancellation, original remaining quantity.
 
@@ -4816,7 +4816,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.original_price_compare_remaining_quantit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Quote Number: Normal: 0, in case of correction/cancellation, relevant original quote is
 -- number.
 
@@ -4842,7 +4842,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.original_quote_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Quote Price: Normal: 0, in case of correction/cancellation, original price.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.original_quote_price = {}
@@ -4867,7 +4867,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.original_quote_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sequence Number: In case of H1 data : 00000000 Original Sequence Number ← Previous ISIN.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.original_sequence_number = {}
@@ -4907,7 +4907,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.original_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Originally Registered Number: 0:Normal Originally Registered Number:Change/Cancel.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.originally_registered_number = {}
@@ -4947,7 +4947,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.originally_registered_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Derivatives Type: 0:funded 1:Unfunded.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type = {}
@@ -4975,7 +4975,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Par Value Amount Cash Amount Converted Amount Krw: in case of par value, composition issue code
 -- is bond, futures, swap,FX Forward cash amount set:in case cu unit set redemption, possible cash
 -- setting is displayed based o etf code, current stock index .
@@ -5017,7 +5017,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.par_value_amount_cash_amount_converted_a
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prerequisite Cost: 9(8)V9(2) "0" for Standard ELW.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.prerequisite_cost = {}
@@ -5064,7 +5064,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.prerequisite_cost.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pretax Unit Price: 999999V99(Unit:1 KRW, 1 USD, 1YEN, 1 EURO, 1CNY, 1GBP, 1HKD, 1AUD, 1SGD,
 -- miscellaneous).
 
@@ -5112,7 +5112,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.pretax_unit_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pretax Yield: 999V99999.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.pretax_yield = {}
@@ -5159,7 +5159,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.pretax_yield.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Cash Dividend Amount: 9999999999V99 Information Category 03S: Fund unit, 05S: TU
 -- unit.
 
@@ -5207,7 +5207,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_cash_dividend_amount.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Iv: 9(7)V9(2).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_iv = {}
@@ -5254,7 +5254,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_iv.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Non Taxable Base Price Before Dividend For Overseas Stocks: 9999999V99.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_non_taxable_base_price_before_dividend_for_overseas_stocks = {}
@@ -5301,7 +5301,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_non_taxable_base_price_bef
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Non Taxable Base Price For Overseas Stocks: 9999999V99.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_non_taxable_base_price_for_overseas_stocks = {}
@@ -5348,7 +5348,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_non_taxable_base_price_for
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Tax Base Nav: 9999999V99 Information Category 03S: Fund unit, 05S: TU unit.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_tax_base_nav = {}
@@ -5395,7 +5395,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_tax_base_nav.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Tax Base Nav Before Dividend: 9999999V99 Information Category 03S: Fund unit, 05S:
 -- TU unit.
 
@@ -5443,7 +5443,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_tax_base_nav_before_divide
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Isin Of Replacement: Except for the second price of replacement order : 00000000.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.previous_isin_of_replacement = {}
@@ -5483,7 +5483,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_isin_of_replacement.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Nav: 9(7)V9(2) Information Category 03S: Fund unit, 05S: TU unit.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.previous_nav = {}
@@ -5530,7 +5530,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_nav.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Normal: order price Correction: correction price.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.price = {}
@@ -5570,7 +5570,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Compare Remaining Quantity Of Order: Normal: remaining quantity of order Correction:
 -- remaining quantity of correction.
 
@@ -5611,7 +5611,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.price_compare_remaining_quantity_of_orde
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Quotes Trading: 99999V999 Unit: KRW.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.price_quotes_trading = {}
@@ -5658,7 +5658,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.price_quotes_trading.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Process Category: 1:Normal 2:Amended 3:Cancel.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.process_category = {}
@@ -5686,7 +5686,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.process_category.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Process Type: 1: normal 2: correction 3: cancellation.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.process_type = {}
@@ -5720,7 +5720,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.process_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Profit Distribution Basis Date: only for bond etf. date when profit distribution occurs for the
 -- following etf. same value about the special date's duplicate etf code default : space or "0",
 -- yyyymmdd.
@@ -5751,7 +5751,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.profit_distribution_basis_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Profit Rate Quotes Trading: 999V99999.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.profit_rate_quotes_trading = {}
@@ -5798,7 +5798,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.profit_rate_quotes_trading.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Normal: order quantity Correction/cancellation: actual correction/cancellation
 -- quantity.
 
@@ -5839,7 +5839,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Category: 0:Weighted Avg Price,1:Quotation,2:No Trade.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category = {}
@@ -5873,7 +5873,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Number: Quote number in case of normal process.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.quote_number = {}
@@ -5898,7 +5898,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.quote_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotes Amount: KRW(Data transmitted only for Bid(1)/Ask(2) on 'Contract category' field).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.quotes_amount = {}
@@ -5923,7 +5923,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.quotes_amount.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotes Offer Time: Quotes generated time(HHMMSS).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time = {}
@@ -5955,7 +5955,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.reason = {}
@@ -5980,7 +5980,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registered Number: Registered Number.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.registered_number = {}
@@ -6020,7 +6020,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.registered_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registered Time: HHMMSS.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.registered_time = {}
@@ -6052,7 +6052,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.registered_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity Of Ask Best Order: Remaining quantity of ask best order.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_ask_best_order = {}
@@ -6092,7 +6092,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_ask_best_order.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity Of Best Ask Order: Remaining quantity of best ask order.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_best_ask_order = {}
@@ -6132,7 +6132,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_best_ask_order.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity Of Best Bid Order: Remaining quantity of Best bid order.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_best_bid_order = {}
@@ -6172,7 +6172,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_best_bid_order.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity Of Bid Best Order: Remaining quantity of bid best order.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_bid_best_order = {}
@@ -6212,7 +6212,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_bid_best_order.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replacement Type: 0:ordinary order, 1:replacement order.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type = {}
@@ -6240,7 +6240,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Appraisal Amount: 단위:원.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.risk_appraisal_amount = {}
@@ -6280,7 +6280,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.risk_appraisal_amount.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Appraisal Amount Rate: 99999V99 Unit:%.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.risk_appraisal_amount_rate = {}
@@ -6327,7 +6327,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.risk_appraisal_amount_rate.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Company Number: Refer to trading original type code.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.securities_company_number = {}
@@ -6367,7 +6367,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.securities_company_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Appraisal Amount: Unit:Won.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.security_appraisal_amount = {}
@@ -6407,7 +6407,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.security_appraisal_amount.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Rate: 99999V99 Unit:%.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.security_rate = {}
@@ -6454,7 +6454,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.security_rate.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Delta: 9V9(6).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta = {}
@@ -6501,7 +6501,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Delta Sign: "+", "-", " ".
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign = {}
@@ -6529,7 +6529,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Gamma: 9V9(6).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma = {}
@@ -6576,7 +6576,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Gamma Sign: "+", "-", " ".
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign = {}
@@ -6604,7 +6604,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Rho: 9(6)V9(6).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho = {}
@@ -6651,7 +6651,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Rho Sign: "+", "-", " ".
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign = {}
@@ -6679,7 +6679,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Theta: 9(6)V9(6).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta = {}
@@ -6726,7 +6726,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Theta Sign: "+", "-", " ".
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign = {}
@@ -6754,7 +6754,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Vega: 9(6)V9(6).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega = {}
@@ -6801,7 +6801,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sensitivity Vega Sign: "+", "-", " ".
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign = {}
@@ -6829,7 +6829,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Number: 1~99999999 Transmission Sequence Number to check number of orders.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.seq_number = {}
@@ -6869,7 +6869,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.seq_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: 1~99999999 Records Checking Purpose.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.sequence_number = {}
@@ -6909,7 +6909,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date K Bond: 2:T+0(On one day), 3:T+1(Next day), 4:T+2, ~ 32:T+30.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.settlement_date_k_bond = {}
@@ -6934,7 +6934,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.settlement_date_k_bond.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date Otc: YYYYMMDD.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.settlement_date_otc = {}
@@ -6963,7 +6963,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.settlement_date_otc.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign: Sign of the index change against the previous day. '+' ascended, ' ' steadiness, '-'
 -- declined.
 
@@ -7002,7 +7002,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sign.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Standard Date: Standard date for the index calculation in YYYYMMDD format.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.standard_date = {}
@@ -7031,7 +7031,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.standard_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Standard Time: Standard time in HHMMSS. Range 09:00:00 to ~15:30. Cycle: 1 min.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.standard_time = {}
@@ -7063,7 +7063,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.standard_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subcategory: 51:Today's Trading History in OTC 52:Previous Day's Trading History in OTC
 -- 53:Omitted Info. in past OTC Trading History 54:Changed/Canceled Info. in past OTC Trading
 -- History.
@@ -7090,7 +7090,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.subcategory.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Time: Subscription time.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.subscription_time = {}
@@ -7115,7 +7115,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.subscription_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tax Base Nav As Of The Day Before The Previous Day: 9999999V99 Information Category 03S: Fund
 -- unit, 05S: TU unit.
 
@@ -7163,7 +7163,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.tax_base_nav_as_of_the_day_before_the_pr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Warrant Price: 9(8)9V9(2).
 
 koscom_mdcsrealtime_koscom_exture_v1_20.theoretical_warrant_price = {}
@@ -7210,7 +7210,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.theoretical_warrant_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: During market: HHMMSS (Time:min:Sec) 090000 ~ Market Closing: JUNJJJ.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.time = {}
@@ -7242,7 +7242,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Danger Exposure Amount: Unit:Won.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.total_danger_exposure_amount = {}
@@ -7282,7 +7282,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_danger_exposure_amount.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Profit Index: Total profit index (10 ASCII digits with 4 implied decimal places). Standard
 -- 10,000.
 
@@ -7330,7 +7330,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_profit_index.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Remaining Quantity Of Ask: Total remaining quantity of ask.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.total_remaining_quantity_of_ask = {}
@@ -7370,7 +7370,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_remaining_quantity_of_ask.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Remaining Quantity Of Bid: Total remaining quantity of bid.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.total_remaining_quantity_of_bid = {}
@@ -7410,7 +7410,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_remaining_quantity_of_bid.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Trading Accumulated Value: Total trading accumulated value.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.total_trading_accumulated_value = {}
@@ -7450,7 +7450,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_trading_accumulated_value.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Trading Accumulated Volume: Total trading accumulated Volume.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.total_trading_accumulated_volume = {}
@@ -7490,7 +7490,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_trading_accumulated_volume.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tr Code: Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by
 -- concatenating a 2-character Data Category (message family, e.g. "IA" Krx Index, "B6" Quote, "C4"
 -- Negotiated Trade, "A7" Market Operation TS) with a 3-character Information Category
@@ -7558,7 +7558,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.tr_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Error: 9(7)V9(2), Unit:%.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.tracking_error = {}
@@ -7605,7 +7605,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.tracking_error.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Category: 2:Brokerage 4:Direct Participant.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_category = {}
@@ -7633,7 +7633,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_category.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date: YYYYMMDD.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_date = {}
@@ -7662,7 +7662,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Number: Trading number for each issue.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_number = {}
@@ -7702,7 +7702,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Price: Trading price.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_price = {}
@@ -7742,7 +7742,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Price Compare Remaining Quantity Of Ask: Trading price compare remaining quantity of ask.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_price_compare_remaining_quantity_of_ask = {}
@@ -7782,7 +7782,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_price_compare_remaining_quantity
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Price Compare Remaining Quantity Of Bid: Trading price compare remaining quantity of bid.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_price_compare_remaining_quantity_of_bid = {}
@@ -7822,7 +7822,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_price_compare_remaining_quantity
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Time: Trading time.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_time = {}
@@ -7851,7 +7851,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Type Category: 1:Self-dealings 2:Cross Trading 3:Brokerage 9:Other.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category = {}
@@ -7879,7 +7879,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Value: Accumulated trading value (12 ASCII digits). Unit: 1,000,000 KRW.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_value = {}
@@ -7919,7 +7919,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_value.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume Long: Accumulated trading volume (12 ASCII digits). Unit: 1,000 shares.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_volume_long = {}
@@ -7959,7 +7959,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_volume_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume Short: Trading volume for each issue.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_volume_short = {}
@@ -7999,7 +7999,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_volume_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type: 1:trading halt 2: lift after trading halt.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.type = {}
@@ -8032,7 +8032,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Price After Action: Unit: KRW (in case that data type is not 01, then "0").
 
 koscom_mdcsrealtime_koscom_exture_v1_20.upper_limit_price_after_action = {}
@@ -8077,7 +8077,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.upper_limit_price_after_action.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Price Before Action: Unit: KRW (in case that data type is not 01, then "0").
 
 koscom_mdcsrealtime_koscom_exture_v1_20.upper_limit_price_before_action = {}
@@ -8122,7 +8122,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.upper_limit_price_before_action.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Unit: 1 KRW, 1 USD, 1 YEN, 1 EURO, 1 CNY, 1 GBP, 1 HKD, 1 AUD, 1 SGD, miscellaneous.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.volume = {}
@@ -8162,7 +8162,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Average Stock Price: Weighted average stock price.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.weighted_average_stock_price = {}
@@ -8202,7 +8202,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.weighted_average_stock_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re Investment Index: Zero re-investment index (10 ASCII digits with 4 implied decimal
 -- places).
 
@@ -8255,7 +8255,7 @@ end
 -- Dissect Koscom MdcsRealtime Koscom Exture 1.20
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Loan Transaction Available Quantity Message: Loan transaction available quantity public
 -- disclosure. Reports the available stock lending quantity for one issue (ISIN) in shares.
 
@@ -8318,7 +8318,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.loan_transaction_available_quantity_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etn Disparate Ratio Message: ETN signed disparate ratio per ETN.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etn_disparate_ratio_message = {}
@@ -8388,7 +8388,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etn_disparate_ratio_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etn Iiv Message: ETN intraday indicative value. Previous-day and during-market/final iIV per ETN.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etn_iiv_message = {}
@@ -8454,7 +8454,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etn_iiv_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Elw Investment Indicator Sensitivity Message: ELW Investment Indicator Sensitivity. Theoretical
 -- warrant price plus signed Delta/Gamma/Theta/Vega/Rho sensitivities, intrinsic volatility, and
 -- prerequisite cost.
@@ -8566,7 +8566,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.elw_investment_indicator_sensitivity_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synthetic Etf Constituents Message: Synthetic ETF basic index composition constituents.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.synthetic_etf_constituents_message = {}
@@ -8648,7 +8648,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.synthetic_etf_constituents_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Risk Appraisement Message: Synthetic ETF risk appraisement daily trading data.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etf_risk_appraisement_message = {}
@@ -8746,7 +8746,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_risk_appraisement_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Transfer Agent Batch Message: ETP/BDC transfer agent batch data.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etp_transfer_agent_batch_message = {}
@@ -8872,7 +8872,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etp_transfer_agent_batch_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Operator Information Message: ETP/BDC operator information. Office consignment company,
 -- operator code, and abbreviated names in Korean and English.
 
@@ -8947,7 +8947,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etp_operator_information_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Pdf Message: ETP Portfolio Deposit File. One record per composition issue: unit share, market
 -- type, issue name, par value, appraised value, profit distribution basis date.
 
@@ -9046,7 +9046,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etp_pdf_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Etf Tracking Error Message: Global ETF tracking error and signed disparate ratio.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.global_etf_tracking_error_message = {}
@@ -9120,7 +9120,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.global_etf_tracking_error_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etf Tracking Error Message: ETF tracking error and signed disparate ratio per ETF.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.etf_tracking_error_message = {}
@@ -9194,7 +9194,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_tracking_error_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Etf Inav Message: Global ETF intraday NAV per ETF ISIN.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.global_etf_inav_message = {}
@@ -9260,7 +9260,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.global_etf_inav_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Domestic Etf Estimated Inav Message: Domestic ETF Estimated iNAV. Carries previous-day and
 -- during-market/final estimated NAV.
 
@@ -9327,7 +9327,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.domestic_etf_estimated_inav_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Domestic Etf Inav Message: Domestic ETF intraday NAV (1-second interval). Carries previous-day
 -- and during-market/final NAV per ETF ISIN.
 
@@ -9394,7 +9394,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.domestic_etf_inav_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nicepni Bond Index Message: NicePNI Bond Index real-time message. Identical field layout to the
 -- Mkf Bond Index Message.
 
@@ -9505,7 +9505,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.nicepni_bond_index_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kabi Bond Index Message: KABI Bond Index real-time message. Same field layout as the Mkf Bond
 -- Index Message; KABI uses standard 100 rather than 10,000 for the various indices.
 
@@ -9616,7 +9616,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.kabi_bond_index_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kebi Bond Index Message: KEBI Bond Index real-time message. Identical field layout to the Mkf
 -- Bond Index Message.
 
@@ -9727,7 +9727,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.kebi_bond_index_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kis Bond Index Message: KIS Bond Index real-time message. Identical field layout to the Mkf Bond
 -- Index Message.
 
@@ -9838,7 +9838,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.kis_bond_index_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkf Bond Index Message: MKF Bond Index real-time message. Carries total profit / clean price /
 -- market price / call and zero re-investment indices, futures basis price, duration, convexity, and
 -- YTM for one bond index identifier.
@@ -9950,7 +9950,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.mkf_bond_index_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kis Index Message: KIS equity index real-time message. Identical field layout to the Mkf Index
 -- Message.
 
@@ -10033,7 +10033,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.kis_index_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wisefn Index Message: WISEfn equity index real-time message. Identical field layout to the Mkf
 -- Index Message.
 
@@ -10116,7 +10116,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.wisefn_index_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkf Index Jpy Message: MKF Index real-time message with the Japanese Yen exchange rate reflected.
 -- Identical field layout to the Mkf Index Message.
 
@@ -10199,7 +10199,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.mkf_index_jpy_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkf Index Message: MKF Index real-time message. Reports current index value, sign and magnitude
 -- of change against the previous day, and accumulated trading volume and value for one MKF index
 -- identifier.
@@ -10283,7 +10283,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.mkf_index_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- K Bond Message: K-BOND dissemination. Quotes and trades with profit rate or price, contract
 -- category, settlement date, and replacement order details.
 
@@ -10406,7 +10406,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.k_bond_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Bond Types Per Investor Message: OTC Bond trade aggregates per investor category. Bid/ask
 -- yields and trading volumes/values per ISIN and investor category.
 
@@ -10497,7 +10497,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.otc_bond_types_per_investor_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Bond Trades Per Institution Message: OTC Bond trade aggregates per institution. Reports bid
 -- and ask yields and trading volumes/values per institution code and bond type.
 
@@ -10588,7 +10588,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.otc_bond_trades_per_institution_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Bond Traded Info Message: OTC Bond Traded Information. Reports today's or prior-day trading
 -- history with volume, pretax unit price, yield, settlement date, and FX category.
 
@@ -10695,7 +10695,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.otc_bond_traded_info_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- K Otc Order Filled Message: K-OTC Order Filled. Trade prints with running totals, high/low,
 -- weighted average price, and previous-day comparison.
 
@@ -10838,7 +10838,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.k_otc_order_filled_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- K Otc Quote Message: K-OTC Quote. Bid/ask quote with remaining quantity at the best price.
 
 koscom_mdcsrealtime_koscom_exture_v1_20.k_otc_quote_message = {}
@@ -10968,7 +10968,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.k_otc_quote_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- K Otc Market Action Message: K-OTC Market Action. Basis price and upper/lower limit price
 -- changes.
 
@@ -11059,7 +11059,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.k_otc_market_action_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- K Otc Market Operation Message: K-OTC Market Operation. Trading halt / lift-after-halt events
 -- with reason code.
 
@@ -11126,7 +11126,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.k_otc_market_operation_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- K Otc Issue Closing Message: K-OTC Issue Closing. Reports closing price and the quotation
 -- category per ISIN.
 
@@ -11193,7 +11193,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.k_otc_issue_closing_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 koscom_mdcsrealtime_koscom_exture_v1_20.payload = {}
@@ -11248,7 +11248,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Koscom MDCS Exture Udp Packet
 
 koscom_mdcsrealtime_koscom_exture_v1_20.packet = {}

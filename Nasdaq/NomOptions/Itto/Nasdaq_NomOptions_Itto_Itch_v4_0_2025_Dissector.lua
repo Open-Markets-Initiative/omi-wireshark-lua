@@ -348,7 +348,7 @@ end
 -- Nasdaq NomOptions Itto Itch 4.0.2025 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -389,7 +389,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.accepted_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.accepted_session = {}
@@ -414,7 +414,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.accepted_session.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask: The display ask price of the new quote.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.ask = {}
@@ -448,7 +448,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.ask.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: The display ask price of the replaced quote.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.ask_price_long = {}
@@ -482,7 +482,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.ask_price_long.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: The display ask price of the new quote. NOTE: When converted to a decimal
 -- format, this price is in fixed point format with 3 whole number places followed by 2 decimal
 -- digits.
@@ -518,7 +518,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.ask_price_short.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Reference Number: The ask reference number associated with the new quote
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.ask_reference_number = {}
@@ -546,7 +546,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.ask_reference_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Long: The ask contracts of the new quote.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.ask_size_long = {}
@@ -574,7 +574,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.ask_size_long.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Short: The ask contracts of the new quote.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.ask_size_short = {}
@@ -602,7 +602,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.ask_size_short.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Uniquely identifies the Auction for the trading day.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.auction_id = {}
@@ -630,7 +630,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.auction_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of Auction:
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.auction_type = {}
@@ -665,7 +665,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.auction_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid: The display bid price of the new quote.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.bid = {}
@@ -699,7 +699,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.bid.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: The display bid price of the replaced quote.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.bid_price_long = {}
@@ -733,7 +733,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.bid_price_long.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: The display bid price of the new quote. NOTE: When converted to a decimal
 -- format, this price is in fixed point format with 3 whole number places followed by 2 decimal
 -- digits.
@@ -769,7 +769,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.bid_price_short.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Reference Number: The bid reference number associated with the new quote.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.bid_reference_number = {}
@@ -797,7 +797,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.bid_reference_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: The bid contracts of the new quote.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.bid_size_long = {}
@@ -825,7 +825,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.bid_size_long.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: The bid contracts of the new quote.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.bid_size_short = {}
@@ -853,7 +853,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.bid_size_short.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of non-display order on the book being matched.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.buy_sell_indicator = {}
@@ -886,7 +886,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.buy_sell_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Contracts: The number of contracts to be removed from the display size of the order as
 -- the result of a cancellation.
 
@@ -915,7 +915,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.cancelled_contracts.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Change Reason
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.change_reason = {}
@@ -949,7 +949,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.change_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.client_packet_type = {}
@@ -985,7 +985,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.client_packet_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Number: Trade Group Id. Ties together all trades of a given atomic transaction in the
 -- matching engine.
 
@@ -1014,7 +1014,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.cross_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The NASDAQ auction session for which the message is being generated.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.cross_type = {}
@@ -1047,7 +1047,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.cross_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the options security in the NASDAQ
 -- Options Market. The allowable values are:
 
@@ -1083,7 +1083,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.current_trading_state.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Firm Indicator: For Order Exposure (AuctionType=I) only. Indicates the order capacity:
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.customer_firm_indicator = {}
@@ -1119,7 +1119,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.customer_firm_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.debug_text = {}
@@ -1140,7 +1140,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.debug_text.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Number: Use this sequence number to resume on the real time Mold channel.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.end_of_replay_sequence_number = {}
@@ -1165,7 +1165,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.end_of_replay_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.event_code = {}
@@ -1203,7 +1203,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.event_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Contracts: The number of contracts executed.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.executed_contracts = {}
@@ -1231,7 +1231,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.executed_contracts.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Day of the Month of expiration (1-31)
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.expiration_date = {}
@@ -1259,7 +1259,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.expiration_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month (1-12)
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.expiration_month = {}
@@ -1287,7 +1287,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.expiration_month.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.expiration_year = {}
@@ -1315,7 +1315,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.expiration_year.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.explicit_strike_price = {}
@@ -1349,7 +1349,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.explicit_strike_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Indicates the market side of the imbalance
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.imbalance_direction = {}
@@ -1382,7 +1382,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.imbalance_direction.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Price: The imbalance price. 0 for Price Improvement (PRISM) Auction
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.imbalance_price = {}
@@ -1416,7 +1416,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.imbalance_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Volume: The imbalance volume.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.imbalance_volume = {}
@@ -1444,7 +1444,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.imbalance_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Side: The type of order being added.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.market_side = {}
@@ -1477,7 +1477,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.market_side.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Execution Id. Identifies the component of an execution. Unique for a given day. The
 -- match number is also referenced in the Trade Break Message.
 
@@ -1506,7 +1506,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.match_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.message_count = {}
@@ -1534,7 +1534,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.message_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.message_length = {}
@@ -1562,7 +1562,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.message_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.message_type = {}
@@ -1615,7 +1615,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation for this option. See Notes below for further explanation:
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.mpv = {}
@@ -1649,7 +1649,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.mpv.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Reference Number: The new reference number associated with the new order.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.new_reference_number = {}
@@ -1677,7 +1677,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.new_reference_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open State: The allowable values are:
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.open_state = {}
@@ -1710,7 +1710,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.open_state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID assigned daily, valid for trading day.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.option_id = {}
@@ -1738,7 +1738,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.option_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.option_type = {}
@@ -1771,7 +1771,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.option_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Closing Type: Denotes which System Event is used to trigger the option closing process.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.options_closing_type = {}
@@ -1804,7 +1804,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.options_closing_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order. The order
 -- reference number is Increasing, but not necessarily sequential.
 
@@ -1833,7 +1833,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.order_reference_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Ask Reference Number: The original ask reference number that is replaced
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.original_ask_reference_number = {}
@@ -1861,7 +1861,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.original_ask_reference_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Bid Reference Number: The original bid reference number that is replaced
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.original_bid_reference_number = {}
@@ -1889,7 +1889,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.original_bid_reference_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Reference Number: The original reference number associated with the order being
 -- replaced.
 
@@ -1918,7 +1918,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.original_reference_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.packet_length = {}
@@ -1946,7 +1946,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.packet_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Contracts: The total number of contracts that are eligible to be matched at the Current
 -- Reference Price. 0 for Price Improvement (PRISM) Auction.
 
@@ -1975,7 +1975,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.paired_contracts.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.password = {}
@@ -2000,7 +2000,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.password.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The display price of the new order being added to the book.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.price_long = {}
@@ -2034,7 +2034,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.price_long.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The display price of the new order being added to the book. NOTE: When converted to
 -- a decimal format, this price is in fixed point format with 3 whole number places followed by 2
 -- decimal digits.
@@ -2070,7 +2070,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.price_short.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected on time and sale displays and volume
 -- calculations.
 
@@ -2104,7 +2104,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.printable.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Number: The order/quote reference number associated with the executed order.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.reference_number = {}
@@ -2132,7 +2132,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.reference_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.reject_reason_code = {}
@@ -2165,7 +2165,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.reject_reason_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -2206,7 +2206,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.requested_sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -2232,7 +2232,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.requested_session.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.reserved_3 = {}
@@ -2260,7 +2260,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.reserved_3.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the security symbol.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.security_symbol = {}
@@ -2285,7 +2285,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.security_symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.sequence_number = {}
@@ -2313,7 +2313,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.sequenced_message_type = {}
@@ -2367,7 +2367,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.sequenced_message_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.server_packet_type = {}
@@ -2404,7 +2404,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.server_packet_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.session = {}
@@ -2445,7 +2445,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.session.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Identifies the source of the Option, valid for the trading day
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.source = {}
@@ -2473,7 +2473,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.source.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.timestamp = {}
@@ -2532,7 +2532,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.timestamp.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq Internal tracking number
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.tracking_number = {}
@@ -2560,7 +2560,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.tracking_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Denotes whether or not this option is tradable at the exchange. The allowable values
 -- are:
 
@@ -2594,7 +2594,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.tradable.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within exchange.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.underlying_symbol = {}
@@ -2619,7 +2619,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.underlying_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2641,7 +2641,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.unsequenced_message.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.unsequenced_message_type = {}
@@ -2669,7 +2669,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.unsequenced_message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.username = {}
@@ -2694,7 +2694,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.username.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Long: The total number of contracts of the new order being added to the book.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.volume_long = {}
@@ -2722,7 +2722,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.volume_long.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Short: The total number of contracts of the new order being added to the book.
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.volume_short = {}
@@ -2755,7 +2755,7 @@ end
 -- Dissect Nasdaq NomOptions Itto Itch 4.0.2025
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Noii Message: For the NASDAQ Opening Auction, NASDAQ will begin the dissemination of NOII
 -- messages for a put or a call option five minutes prior to the start of opening process event and
 -- two minutes prior to the halt resumption (reopening) process event.
@@ -2843,7 +2843,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.noii_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Order Executed Message: The Broken Trade Message is sent whenever an execution on
 -- NASDAQ is broken. An execution may be broken if it is found to be “clearly erroneous” pursuant to
 -- NASDAQ’s Clearly Erroneous Policy. A trade break is final; once a trade is broken, it cannot be
@@ -2900,7 +2900,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.broken_trade_order_executed_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Cross Trade Message: This message will also be used to report all executions within a
 -- price improvement (PRISM) auction.
 
@@ -2971,7 +2971,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.options_cross_trade_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Trade Messages Non Auction: This Options Trade Message is designed to provide execution
 -- details for normal match events involving non-displayable order types. (Note: There is a separate
 -- message for NASDAQ Option auction events.)
@@ -3043,7 +3043,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.options_trade_messages_non_auction.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Delete Message: The message is sent when a single quote is being cancelled. All remaining
 -- contracts are no longer accessible so the quote should be removed from the book.
 
@@ -3098,7 +3098,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.quote_delete_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Replace Message Long Form: This message is sent whenever a quote on the book is replaced.
 -- The replaced quote has new sequence numbers on both sides. These new sequence numbers replace the
 -- prior sequence numbers on the quote.
@@ -3178,7 +3178,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.quote_replace_message_long_form.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Replace Message Short Form: This message is sent whenever a quote on the book is replaced.
 -- The replaced quote has new sequence numbers on both sides. These new sequence numbers replace the
 -- prior sequence numbers on the quote.
@@ -3258,7 +3258,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.quote_replace_message_short_form.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Change Message: This message is sent whenever an order or a side of a quote is being
 -- updated for price and (or) contracts. The reference number associated with the order quote is
 -- unchanged.
@@ -3322,7 +3322,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.single_side_change_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Delete Message: The message is sent when an order or a side of a quote is being
 -- cancelled. All remaining contracts are no longer accessible so the side should be removed from
 -- the book.
@@ -3374,7 +3374,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.single_side_delete_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Message Long Form: This message is sent whenever an order or one side of a
 -- quote on the book is replaced. The replacement has a new sequence number and replaces the prior
 -- sequence number.
@@ -3438,7 +3438,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.single_side_replace_message_long_form.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Replace Message Short Form: This message is sent whenever an order or one side of a
 -- quote on the book is replaced. The replacement has a new sequence number and replaces the prior
 -- sequence number.
@@ -3502,7 +3502,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.single_side_replace_message_short_form.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of a partial cancellation.
 
@@ -3557,7 +3557,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.order_cancel_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Executed With Price Message: These executions may be marked as non-printable. If the
 -- execution is marked as non-printed, it means that the contracts will be included into a later
 -- bulk print (e.g., in the case of auction executions). If a firm is looking to use the ITTO data
@@ -3631,7 +3631,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.single_side_executed_with_price_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Executed Message: This message is sent whenever a Side order is executed in whole or
 -- in part. It is possible to receive several Single Side Executed Messages for the same Side order
 -- if that Side order is executed in several parts. The multiple Single Side Executed Messages on
@@ -3699,7 +3699,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.single_side_executed_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Message Long Form Message: For bandwidth efficiency reasons, this message can be
 -- published in either short or long format.
 
@@ -3774,7 +3774,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.add_quote_message_long_form_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Quote Message Short Form Message: For bandwidth efficiency reasons, this message can be
 -- published in either short or long format.
 
@@ -3849,7 +3849,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.add_quote_message_short_form_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message Long Form Message: For bandwidth efficiency reasons, this message can be
 -- published in either short or long format.
 
@@ -3916,7 +3916,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.add_order_message_long_form_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message Short Message Form: For bandwidth efficiency reasons, this message can be
 -- published in either short or long format.
 
@@ -3983,7 +3983,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.add_order_message_short_message_form.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Open Message: NASDAQ plans to disseminate the Option Open Message for each option as
 -- soon as the opening is completed. Upon receipt of the open state message, firms should be advised
 -- that the option denoted in the message is now available for auto execution within the NASDAQ
@@ -4041,7 +4041,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.security_open_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: After the start of system hours, NASDAQ will use the Trading Action
 -- message to relay changes in trading status for an individual option. Messages will be sent when
 -- an option is halted, is released for quotation, released for trading, or temporarily suspended
@@ -4098,7 +4098,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.trading_action_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Directory Message: At the start of each trading day, NASDAQ disseminates options symbol
 -- directory messages for all active options symbols in the NASDAQ option system.
 
@@ -4193,7 +4193,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.options_directory_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -4244,7 +4244,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.system_event_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Payload: Branch
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.udp_payload = {}
@@ -4285,7 +4285,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.udp_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.message_header = {}
@@ -4331,7 +4331,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.message_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.message = {}
@@ -4401,7 +4401,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.end_of_session = {}
@@ -4420,7 +4420,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.end_of_session.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.heartbeat = {}
@@ -4439,7 +4439,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.messages = {}
@@ -4471,7 +4471,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.messages.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.packet_header = {}
@@ -4524,7 +4524,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.packet_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.packet = {}
@@ -4550,7 +4550,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.packet.dissect = function(buffer, packet, 
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -4570,7 +4570,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.end_of_session_packet.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -4590,7 +4590,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.server_heartbeat_packet.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Message: The End of replay Sequence message reflects the sequence number
 -- at the time replay of existing messages is complete. The firms can then use this sequence number
 -- to resume on the real time Mold channel.
@@ -4634,7 +4634,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.end_of_replay_sequence_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -4677,7 +4677,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.sequenced_message.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -4771,7 +4771,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.sequenced_data_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -4814,7 +4814,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.login_rejected_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -4868,7 +4868,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.login_accepted_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -4924,7 +4924,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.debug_packet.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.server_payload = {}
@@ -4949,7 +4949,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.server_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.server_packet_header = {}
@@ -4995,7 +4995,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.server_packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.server_soup_bin_tcp_packet = {}
@@ -5076,7 +5076,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.server_packet = {}
@@ -5130,7 +5130,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.server_packet.dissect = function(buffer, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -5150,7 +5150,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.logout_request_packet.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -5170,7 +5170,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.client_heartbeat_packet.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -5232,7 +5232,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.unsequenced_data_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -5287,7 +5287,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.login_request_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.client_payload = {}
@@ -5311,7 +5311,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.client_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.client_packet_header = {}
@@ -5357,7 +5357,7 @@ nasdaq_nomoptions_itto_itch_v4_0_2025.client_packet_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.client_soup_bin_tcp_packet = {}
@@ -5438,7 +5438,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_nomoptions_itto_itch_v4_0_2025.client_packet = {}

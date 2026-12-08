@@ -301,7 +301,7 @@ end
 -- Lseg Lse Mifid2PostTradeReplay Gtp 27.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agency Cross Indicator: Indicates whether the trade was an agency cross.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.agency_cross_indicator = {}
@@ -348,7 +348,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.agency_cross_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Indicator: Indicates whether the trade was algorithmic.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.algorithmic_indicator = {}
@@ -398,7 +398,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.algorithmic_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: The value in this field is only relevant when Trade Type is 1.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.auction_type = {}
@@ -460,7 +460,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.auction_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Daily Turnover Adt: Not Applicable to LSE.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.average_daily_turnover_adt = {}
@@ -491,7 +491,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.average_daily_turnover_adt.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages to be resent.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.count = {}
@@ -519,7 +519,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency Code as per ISO 4217.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.currency = {}
@@ -554,7 +554,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.currency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Enrichment Type: Type of deferral or enrichment applied.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.deferral_enrichment_type = {}
@@ -601,7 +601,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.deferral_enrichment_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duplicative Indicator: Indicates whether the trade report is duplicative.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.duplicative_indicator = {}
@@ -648,7 +648,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.duplicative_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.dynamic_circuit_breaker_tolerances = {}
@@ -679,7 +679,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.dynamic_circuit_breaker_tolerances.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Start or end of day event code.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.event_code = {}
@@ -729,7 +729,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.event_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Message: Sequence number of the first message in range to be retransmitted.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.first_message = {}
@@ -757,7 +757,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.first_message.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for future use.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.fourth_reserved_8 = {}
@@ -785,7 +785,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.fourth_reserved_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.instrument = {}
@@ -813,7 +813,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.instrument.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code: Instrument identification number (ISIN code).
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.instrument_identification_code = {}
@@ -848,7 +848,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.instrument_identification_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code Type: Only relevant for non-equity instruments. Empty for equity
 -- and equity-like instruments.
 
@@ -888,7 +888,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.instrument_identification_code_type.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of an instrument.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.isin = {}
@@ -923,7 +923,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.isin.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.length = {}
@@ -951,7 +951,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status of the login request.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.login_status = {}
@@ -1016,7 +1016,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.login_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Closing Price Flag: Market closing price flag.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.market_closing_price_flag = {}
@@ -1055,7 +1055,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.market_closing_price_flag.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.market_data_group = {}
@@ -1083,7 +1083,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.market_data_group.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Mechanism: Market mechanism the trade was executed under.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.market_mechanism = {}
@@ -1133,7 +1133,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.market_mechanism.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.message_count = {}
@@ -1161,7 +1161,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.message_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.message_length = {}
@@ -1189,7 +1189,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.message_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.message_type = {}
@@ -1245,7 +1245,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Price: MiFID compliant Price field populated using either Price or Percentage.
 -- {DECIMAL-18/13} in case the price is expressed as monetary value. {DECIMAL-11/10} in case the
 -- price is expressed as percentage.
@@ -1294,7 +1294,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.mifid_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Quantity: Number of units of the financial instrument. {DECIMAL-18/17} Will be set to
 -- default value (20 spaces) if the traded security is a bond.
 
@@ -1342,7 +1342,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.mifid_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Trade Type: Type of the trade.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.mifid_trade_type = {}
@@ -1381,7 +1381,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.mifid_trade_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Indicator: Indicates whether the report cancels or amends a previous report.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.modification_indicator = {}
@@ -1434,7 +1434,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.modification_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Indicator: Indicates whether the trade was negotiated.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.negotiation_indicator = {}
@@ -1481,7 +1481,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.negotiation_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. The field will contain only spaces if Session Change
 -- Reason is '0' or the Session Change Reason is not present. New End Time will be in terms of the
 -- local time on the server (i.e., not UTC).
@@ -1522,7 +1522,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.new_end_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Notional value relevant to the security. {DECIMAL-18/5} Only relevant for
 -- non-equity instruments.
 
@@ -1570,7 +1570,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.notional_amount.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency: Major Currency in which the notional amount is denominated. Only relevant for
 -- non-equity instruments.
 
@@ -1606,7 +1606,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.notional_currency.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Automated Indicator: Indicates whether the off book trade was automated.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.off_book_automated_indicator = {}
@@ -1653,7 +1653,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.off_book_automated_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book the status applies to.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.order_book_type = {}
@@ -1688,7 +1688,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.order_book_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Trading System's partition in which the instrument is traded.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.partition_id = {}
@@ -1731,7 +1731,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.partition_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Trade Deferral Reason: Reason publication of the trade was deferred.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.post_trade_deferral_reason = {}
@@ -1778,7 +1778,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.post_trade_deferral_reason.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Formation Indicator: Indicates how the price was formed.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.price_formation_indicator = {}
@@ -1825,7 +1825,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.price_formation_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Major Currency: Major currency in which the price is expressed (applicable if the price is
 -- expressed as monetary value). Currency Code as per ISO 4217.
 
@@ -1861,7 +1861,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.price_major_currency.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation: Indicates if the price is expressed in monetary value or in percentage. Only
 -- relevant for non-equity instruments.
 
@@ -1904,7 +1904,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.price_notation.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Algo Trade: Algorithmic trade flag.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.pt_algo_trade = {}
@@ -1943,7 +1943,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.pt_algo_trade.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Amendment Flag: Trade amendment flag.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.pt_amendment_flag = {}
@@ -1982,7 +1982,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.pt_amendment_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Cancellation Flag: Trade cancellation flag.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.pt_cancellation_flag = {}
@@ -2021,7 +2021,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.pt_cancellation_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Ref Price Waiver Flag: Not Applicable to LSE.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.pt_ref_price_waiver_flag = {}
@@ -2060,7 +2060,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.pt_ref_price_waiver_flag.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Date And Time: Date and time when the transaction was published.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.publication_date_and_time = {}
@@ -2095,7 +2095,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.publication_date_and_time.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Indicator: Indicates whether the trade was a reference price trade.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.reference_price_indicator = {}
@@ -2148,7 +2148,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.reference_price_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Status: Status of the replay request.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.replay_status = {}
@@ -2210,7 +2210,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.replay_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: The value set in this will be echoed back in the corresponding Replay Response. The
 -- system will not validate uniqueness of the set value.
 
@@ -2239,7 +2239,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.request_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_1 = {}
@@ -2267,7 +2267,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_12 = {}
@@ -2295,7 +2295,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_12.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 20: Reserved for future use.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_20 = {}
@@ -2323,7 +2323,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_20.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_3 = {}
@@ -2351,7 +2351,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_3.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_4 = {}
@@ -2379,7 +2379,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_8 = {}
@@ -2407,7 +2407,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.reserved_8.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.second_reserved_8 = {}
@@ -2435,7 +2435,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.second_reserved_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Not Applicable to LSE
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.security_exchange = {}
@@ -2470,7 +2470,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.security_exchange.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.segment = {}
@@ -2505,7 +2505,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.segment.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first payload message
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.sequence_number = {}
@@ -2533,7 +2533,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason the trading session changed.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.session_change_reason = {}
@@ -2571,7 +2571,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.session_change_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Venue from which market data is received for the instrument.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.source_venue = {}
@@ -2603,7 +2603,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.source_venue.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Dividend Indicator: Indicates whether the trade was a special dividend trade.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.special_dividend_indicator = {}
@@ -2650,7 +2650,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.special_dividend_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.static_circuit_breaker_tolerances = {}
@@ -2681,7 +2681,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.static_circuit_breaker_tolerances.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.third_reserved_8 = {}
@@ -2709,7 +2709,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.third_reserved_8.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: The tick structure applicable for the instrument.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.tick_id = {}
@@ -2744,7 +2744,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.tick_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.timestamp = {}
@@ -2772,7 +2772,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.timestamp.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: Qualifier of the trade.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.trade_qualifier = {}
@@ -2825,7 +2825,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.trade_qualifier.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date And Time: Date and time when the transaction was executed/agreed upon. If a trade is
 -- cancelled or amended, this field will contain the Trading Date and Time of the original trade.
 
@@ -2861,7 +2861,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.trading_date_and_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mode: Trading mode the trade was executed under.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.trading_mode = {}
@@ -2923,7 +2923,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.trading_mode.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
 -- at the end of individual order book snapshots during a trading session.
 
@@ -3034,7 +3034,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.trading_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System: Not Applicable to LSE
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.trading_system = {}
@@ -3069,7 +3069,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.trading_system.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category: Category of the transaction.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.transaction_category = {}
@@ -3119,7 +3119,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.transaction_category.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Identification Code: A unique trade identifier. The value will be right aligned.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.transaction_identification_code = {}
@@ -3154,7 +3154,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.transaction_identification_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.username = {}
@@ -3189,7 +3189,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.username.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.venue_instrument_id = {}
@@ -3224,7 +3224,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.venue_instrument_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution: Identification of the venue where the transaction was executed.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.venue_of_execution = {}
@@ -3280,7 +3280,7 @@ end
 -- Dissect Lseg Lse Mifid2PostTradeReplay Gtp 27.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Ii Trade Message: Sent to represent different types of MiFID compliant trades published by
 -- markets.
 
@@ -3503,7 +3503,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.mifid_ii_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate scheduled and unscheduled session changes. When
 -- sent in the recovery channel, used to indicate the current trading status of an instrument.
 
@@ -3570,7 +3570,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.instrument_status_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order-book types that are allowed for the instrument
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.allowed_book_types = {}
@@ -3642,7 +3642,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.allowed_book_types.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Used to disseminate a common and limited set of data for all
 -- configured instrument types, except strategy instruments, on the real-time channels.
 
@@ -3793,7 +3793,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.instrument_directory_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.system_event_message = {}
@@ -3843,7 +3843,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.system_event_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
 -- servicing a message replay or a recovery request.
 
@@ -3890,7 +3890,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.replay_and_recovery_complete_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Response Message: Used by the server to respond to a retransmission request on the replay
 -- channel.
 
@@ -3945,7 +3945,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.replay_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Used by the server to accept or reject a login request to the replay or
 -- recovery channel.
 
@@ -3988,7 +3988,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.login_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Used by the client to request a retransmission of messages on the replay
 -- channel.
 
@@ -4039,7 +4039,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.replay_request_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Used by the client to log in to the replay or recovery channel.
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.login_request_message = {}
@@ -4081,7 +4081,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.login_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.payload = {}
@@ -4128,7 +4128,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Tcp Message Header
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.message_header = {}
@@ -4174,7 +4174,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.message_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Gtp Tcp Message
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.message = {}
@@ -4240,7 +4240,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header: Gtp Tcp Unit Header
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.unit_header = {}
@@ -4294,7 +4294,7 @@ lseg_lse_mifid2posttradereplay_gtp_v27_3.unit_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.tcp_unit = {}
@@ -4407,7 +4407,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Tcp Packet
 
 lseg_lse_mifid2posttradereplay_gtp_v27_3.packet = {}

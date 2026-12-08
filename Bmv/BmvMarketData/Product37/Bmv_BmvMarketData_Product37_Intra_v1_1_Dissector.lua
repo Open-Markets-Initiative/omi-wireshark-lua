@@ -169,7 +169,7 @@ end
 -- Bmv BmvMarketData Product37 Intra 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date: Addition order date
 
 bmv_bmvmarketdata_product37_intra_v1_1.date = {}
@@ -197,7 +197,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.date.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date And Hour: Date and time for the order adition
 
 bmv_bmvmarketdata_product37_intra_v1_1.date_and_hour = {}
@@ -225,7 +225,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.date_and_hour.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime: Date and time the packet is created
 
 bmv_bmvmarketdata_product37_intra_v1_1.datetime = {}
@@ -253,7 +253,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.datetime.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direction: C - Bid V - Ask
 
 bmv_bmvmarketdata_product37_intra_v1_1.direction = {}
@@ -286,7 +286,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.direction.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: Price
 
 bmv_bmvmarketdata_product37_intra_v1_1.execution_price = {}
@@ -320,7 +320,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.execution_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Folio: Assigned number to the order when registered
 
 bmv_bmvmarketdata_product37_intra_v1_1.folio = {}
@@ -348,7 +348,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.folio.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id Instrument: Unique code during instrument life
 
 bmv_bmvmarketdata_product37_intra_v1_1.id_instrument = {}
@@ -376,7 +376,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.id_instrument.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Packet length, including header and all attached messages
 
 bmv_bmvmarketdata_product37_intra_v1_1.length = {}
@@ -404,7 +404,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: See Market Data Groups Catalog
 
 bmv_bmvmarketdata_product37_intra_v1_1.market_data_group = {}
@@ -471,7 +471,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.market_data_group.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Indicates message length contained in this message block
 
 bmv_bmvmarketdata_product37_intra_v1_1.message_length = {}
@@ -499,7 +499,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.message_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the message
 
 bmv_bmvmarketdata_product37_intra_v1_1.message_type = {}
@@ -540,7 +540,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Date: New date and time of the order
 
 bmv_bmvmarketdata_product37_intra_v1_1.new_date = {}
@@ -568,7 +568,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.new_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Folio: New Folio of the order
 
 bmv_bmvmarketdata_product37_intra_v1_1.new_folio = {}
@@ -596,7 +596,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.new_folio.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operation Type: Operation type, see operation type table in page 2
 
 bmv_bmvmarketdata_product37_intra_v1_1.operation_type = {}
@@ -632,7 +632,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.operation_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Date: Date and time of the original order
 
 bmv_bmvmarketdata_product37_intra_v1_1.original_date = {}
@@ -660,7 +660,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.original_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Folio: Folio of the original order
 
 bmv_bmvmarketdata_product37_intra_v1_1.original_folio = {}
@@ -688,7 +688,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.original_folio.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Short key of participant (empty field)
 
 bmv_bmvmarketdata_product37_intra_v1_1.participant = {}
@@ -723,7 +723,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.participant.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price
 
 bmv_bmvmarketdata_product37_intra_v1_1.price = {}
@@ -757,7 +757,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message attached to header
 
 bmv_bmvmarketdata_product37_intra_v1_1.sequence_number = {}
@@ -785,7 +785,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Current session identifier
 
 bmv_bmvmarketdata_product37_intra_v1_1.session = {}
@@ -813,7 +813,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.session.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Messages: Number of messages after the header
 
 bmv_bmvmarketdata_product37_intra_v1_1.total_messages = {}
@@ -841,7 +841,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.total_messages.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number
 
 bmv_bmvmarketdata_product37_intra_v1_1.trade_number = {}
@@ -869,7 +869,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.trade_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Order Volume
 
 bmv_bmvmarketdata_product37_intra_v1_1.volume = {}
@@ -902,7 +902,7 @@ end
 -- Dissect Bmv BmvMarketData Product37 Intra 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Change Message: Message sent when the order modifies any of its data, the system assigns it
 -- a new priority in the electronic book, the order to be replaced is identified with the original
 -- Instrument, Date, and Folio, and the new priority assignment in the electronic book appears in
@@ -979,7 +979,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.order_change_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Message: This message indicates the fully elimination of an order in the
 -- trading floor
 
@@ -1034,7 +1034,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.order_cancellation_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Of Orders Message: The message is disseminated as soon as there is a match in the BMV's
 -- electronic system.
 
@@ -1101,7 +1101,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.execution_of_orders_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Adition Message: When the order is accepted by the BMV central system, this message is
 -- disseminated to the relevant media.
 
@@ -1172,7 +1172,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.order_adition_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bmv_bmvmarketdata_product37_intra_v1_1.payload = {}
@@ -1199,7 +1199,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message length and message type
 
 bmv_bmvmarketdata_product37_intra_v1_1.message_header = {}
@@ -1245,7 +1245,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: BMV INTRA Multicast message block
 
 bmv_bmvmarketdata_product37_intra_v1_1.message_block = {}
@@ -1311,7 +1311,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.message_block.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- INTRA Multicast Header: BMV INTRA Multicast Header
 
 bmv_bmvmarketdata_product37_intra_v1_1.intra_multicast_header = {}
@@ -1373,7 +1373,7 @@ bmv_bmvmarketdata_product37_intra_v1_1.intra_multicast_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bmv INTRA Multicast Udp Packet
 
 bmv_bmvmarketdata_product37_intra_v1_1.packet = {}

@@ -182,7 +182,7 @@ end
 -- BlueOceanAts BlueEquities MemoirLastSale Sbe 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Blue Ocean Udp Block length
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.block_length = {}
@@ -210,7 +210,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.block_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 1: The corrected sale condition code level 1, Settlement Type
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_1 = {}
@@ -252,7 +252,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_1.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 2: The corrected sale condition code level 2, Trade Through Exemption
 -- Type
 
@@ -298,7 +298,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_2.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 3: The corrected sale condition code level 3, Extended Hours Type
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_3 = {}
@@ -343,7 +343,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_3.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 4: The corrected sale condition code level 4, Sro Trade Detail Type
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_4 = {}
@@ -394,7 +394,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_4.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: The corrected trade price, a signed mantissa scaled by a constant exponent
 -- of -6
 
@@ -429,7 +429,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_trade_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Qty: The corrected trade quantity
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_trade_qty = {}
@@ -457,7 +457,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.corrected_trade_qty.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.header_length = {}
@@ -485,7 +485,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.header_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Test Symbol: Determines if this security is a test instrument
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.is_test_symbol = {}
@@ -518,7 +518,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.is_test_symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: The price of the trade being cancelled, a signed mantissa scaled by a constant
 -- exponent of -6
 
@@ -553,7 +553,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.last_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.message_count = {}
@@ -581,7 +581,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.message_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.message_length = {}
@@ -609,7 +609,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.message_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The kind of datagram that follows the header, a heartbeat, a session shutdown or a
 -- sequenced message
 
@@ -644,7 +644,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum price variation for an instrument, the smallest price increment of the stock
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.mpv = {}
@@ -678,7 +678,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.mpv.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 1: The original sale condition code level 1, Settlement Type
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_sale_condition_1 = {}
@@ -720,7 +720,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_sale_condition_1.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 2: The original sale condition code level 2, Trade Through Exemption Type
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_sale_condition_2 = {}
@@ -765,7 +765,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_sale_condition_2.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 3: The original sale condition code level 3, Extended Hours Type
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_sale_condition_3 = {}
@@ -810,7 +810,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_sale_condition_3.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 4: The original sale condition code level 4, Sro Trade Detail Type
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_sale_condition_4 = {}
@@ -861,7 +861,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_sale_condition_4.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: The original price of the trade being corrected, a signed mantissa scaled
 -- by a constant exponent of -6
 
@@ -896,7 +896,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_trade_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Qty: The original quantity of the trade being corrected
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_trade_qty = {}
@@ -924,7 +924,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.original_trade_qty.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: The number of shares in a round lot for the instrument
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.round_lot = {}
@@ -952,7 +952,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.round_lot.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 1: The sale condition code level 1, Settlement Type, as transmitted by the Utp and
 -- Cts
 
@@ -995,7 +995,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sale_condition_1.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 2: The sale condition code level 2, Trade Through Exemption Type, the exemption
 -- rule that allowed a trade through
 
@@ -1041,7 +1041,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sale_condition_2.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 3: The sale condition code level 3, Extended Hours Type, the extended trading hour
 -- sale condition from the Cts
 
@@ -1087,7 +1087,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sale_condition_3.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 4: The sale condition code level 4, Sro Trade Detail Type, the self regulatory
 -- organization trade reporting category
 
@@ -1139,7 +1139,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sale_condition_4.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.schema_id = {}
@@ -1171,7 +1171,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.schema_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: An instrument code uniquely identifying the security from the Instrument Directory
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.security_id = {}
@@ -1199,7 +1199,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.security_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status: The current trading state
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.security_trading_status = {}
@@ -1250,7 +1250,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.security_trading_status.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Reason: The source of the trading status change
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.security_trading_status_reason = {}
@@ -1298,7 +1298,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.security_trading_status_reason
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message in the datagram; on a heartbeat or a
 -- session shutdown it is instead the highest sequence published so far, zero before any message is
 -- published
@@ -1328,7 +1328,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Identifier of the data session the datagram belongs to; heartbeats on the session
 -- report it as active
 
@@ -1357,7 +1357,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.session_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction: Identifies if this security is subject to the Regulation SHO short sales
 -- restrictions
 
@@ -1391,7 +1391,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.short_sale_restriction.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: The Cms root for the tradable instrument
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.symbol = {}
@@ -1432,7 +1432,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx: The Cms suffix for the tradable instrument
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.symbol_sfx = {}
@@ -1473,7 +1473,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.symbol_sfx.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.template_id = {}
@@ -1511,7 +1511,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.template_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: The timestamp when the event occurred, nanoseconds since the unix epoch
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.timestamp = {}
@@ -1539,7 +1539,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.timestamp.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: The unique identifier of the execution message
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trade_id = {}
@@ -1567,7 +1567,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trade_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: The price of the trade, a signed mantissa scaled by a constant exponent of -6
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trade_price = {}
@@ -1601,7 +1601,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trade_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qty: The quantity of the trade
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trade_qty = {}
@@ -1629,7 +1629,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trade_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session: The trading session which was entered
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trading_session = {}
@@ -1680,7 +1680,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trading_session.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.version = {}
@@ -1717,7 +1717,7 @@ end
 -- Dissect BlueOceanAts BlueEquities MemoirLastSale Sbe 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correct Message: Trade cancellation or correction policy has altered the details of an
 -- existing trade, carrying both the original and the corrected values
 
@@ -1816,7 +1816,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trade_correct_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: The exchange busted an execution found to be clearly erroneous; a broken
 -- trade cannot be reinstated
 
@@ -1891,7 +1891,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trade_cancel_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: An order on the book was executed in part or whole, reported with its sale
 -- conditions
 
@@ -1966,7 +1966,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trade_report_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message: The trading system has entered a new trading session
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trading_session_status_message = {}
@@ -2012,7 +2012,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.trading_session_status_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Message: Current trading status of a security, halted or paused by the
 -- listing market over the Sip or by the exchange itself; assume Halted until one is received
 
@@ -2067,7 +2067,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.security_trading_status_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Restriction Message: Indicates that a security is subject to the Rule 201 Regulation SHO
 -- short sale price restriction; may follow the Instrument Directory message when the restriction is
 -- already in effect
@@ -2119,7 +2119,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.reg_sho_restriction_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message: Maps a tradable security to the Security ID used in place of its
 -- ticker on every later message of the session; sent for all tradable securities at the start of
 -- the trading day
@@ -2187,7 +2187,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.instrument_directory_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.payload = {}
@@ -2213,7 +2213,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sbe_header = {}
@@ -2267,7 +2267,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sbe_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sbe_message = {}
@@ -2327,7 +2327,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sbe_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: One element of the message list, its length followed by that many bytes of payload
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.message = {}
@@ -2402,7 +2402,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: A datagram carrying one or more business messages; the first has the sequence
 -- in the common header and each one after it adds one, so the next datagram starts at this sequence
 -- plus this message count
@@ -2468,7 +2468,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sequenced_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: Memx Udp session shutdown: no further sequenced message will be sent for this
 -- session id
 
@@ -2488,7 +2488,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.session_shutdown.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Memx Udp heartbeat: the session is alive and no sequenced message follows the header
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.heartbeat = {}
@@ -2507,7 +2507,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sequenced_messages = {}
@@ -2529,7 +2529,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.sequenced_messages.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: The header every datagram opens with, naming the message type, the data session
 -- and the sequence the payload starts at
 
@@ -2587,7 +2587,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.common_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A Memx Udp datagram, a common header followed by the payload its message type calls for;
 -- the protocol is broadcast only, nothing is sent back to the source and missed data is recovered
 -- out of band over Memx Tcp

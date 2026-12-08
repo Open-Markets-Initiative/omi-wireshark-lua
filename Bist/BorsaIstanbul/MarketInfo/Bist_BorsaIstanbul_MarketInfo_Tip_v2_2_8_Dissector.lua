@@ -55,6 +55,15 @@ omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unsequenced_data_packet = Pr
 omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "bist.borsaistanbul.marketinfo.tip.v2.2.8.sequenceddatapacketsequencenumber", ftypes.UINT64)
 
 -----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.not_a_number = ProtoExpert.new("bist.borsaistanbul.marketinfo.tip.v2.2.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded = ProtoExpert.new("bist.borsaistanbul.marketinfo.tip.v2.2.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes = ProtoExpert.new("bist.borsaistanbul.marketinfo.tip.v2.2.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.packet_length_too_small = ProtoExpert.new("bist.borsaistanbul.marketinfo.tip.v2.2.8.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+
+-----------------------------------------------------------------------
 -- Declare Tip Fields
 -----------------------------------------------------------------------
 
@@ -10770,7 +10779,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.messages = {
 -- Bist BorsaIstanbul MarketInfo Tip 2.2.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -10811,7 +10820,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_session = {}
@@ -10836,7 +10845,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type = {}
@@ -10872,7 +10881,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_text = {}
@@ -10893,7 +10902,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_text.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length = {}
@@ -10921,7 +10930,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.password = {}
@@ -10946,7 +10955,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.password.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code = {}
@@ -10979,7 +10988,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -11020,7 +11029,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.requested_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -11046,7 +11055,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.requested_session.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Raw sequenced message bytes
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message = {}
@@ -11067,7 +11076,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type = {}
@@ -11095,7 +11104,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type = {}
@@ -11132,7 +11141,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Raw unsequenced message bytes
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message = {}
@@ -11153,7 +11162,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type = {}
@@ -11181,7 +11190,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.username = {}
@@ -11211,7 +11220,7 @@ end
 -- Dissect Bist BorsaIstanbul MarketInfo Tip 2.2.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -11231,7 +11240,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.end_of_session.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -11285,7 +11294,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_data_packet.dissect = functio
   return offset + size, type
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -11328,7 +11337,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.login_rejected_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -11382,7 +11391,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.login_accepted_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -11438,7 +11447,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.debug_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_payload = {}
@@ -11463,7 +11472,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_header = {}
@@ -11509,7 +11518,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet = {}
@@ -11590,7 +11599,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet = {}
@@ -11644,7 +11653,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet.dissect = function(buffer
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -11664,7 +11673,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.logout_request.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -11684,7 +11693,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_heartbeat.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -11746,7 +11755,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_data_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -11801,7 +11810,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.login_request_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_payload = {}
@@ -11825,7 +11834,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_header = {}
@@ -11871,7 +11880,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet = {}
@@ -11952,7 +11961,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet = {}

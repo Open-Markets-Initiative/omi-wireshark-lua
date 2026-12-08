@@ -170,7 +170,7 @@ end
 -- Cme BrokerTec UsTreasury Sbe 10.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 cme_brokertec_ustreasury_sbe_v10_1.block_length = {}
@@ -198,7 +198,7 @@ cme_brokertec_ustreasury_sbe_v10_1.block_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type
 
 cme_brokertec_ustreasury_sbe_v10_1.encoding_type = {}
@@ -230,7 +230,7 @@ cme_brokertec_ustreasury_sbe_v10_1.encoding_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exponent
 
 cme_brokertec_ustreasury_sbe_v10_1.exponent = {}
@@ -263,7 +263,7 @@ cme_brokertec_ustreasury_sbe_v10_1.exponent.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mantissa
 
 cme_brokertec_ustreasury_sbe_v10_1.mantissa = {}
@@ -296,7 +296,7 @@ cme_brokertec_ustreasury_sbe_v10_1.mantissa.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mantissa 32: mantissa
 
 cme_brokertec_ustreasury_sbe_v10_1.mantissa_32 = {}
@@ -329,7 +329,7 @@ cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Instrument Maturity Date
 
 cme_brokertec_ustreasury_sbe_v10_1.maturity_date = {}
@@ -362,7 +362,7 @@ cme_brokertec_ustreasury_sbe_v10_1.maturity_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size: Quantity or volume represented by the Market Data Entry
 
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_size = {}
@@ -395,7 +395,7 @@ cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Indicates the type of Market Data entry
 
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_type = {}
@@ -467,7 +467,7 @@ cme_brokertec_ustreasury_sbe_v10_1.md_entry_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Price Level: Price level in the book
 
 cme_brokertec_ustreasury_sbe_v10_1.md_price_level = {}
@@ -500,7 +500,7 @@ cme_brokertec_ustreasury_sbe_v10_1.md_price_level.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action: Indicates the type of Market Data update action
 
 cme_brokertec_ustreasury_sbe_v10_1.md_update_action = {}
@@ -534,7 +534,7 @@ cme_brokertec_ustreasury_sbe_v10_1.md_update_action.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: Packet Sequence Number
 
 cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number = {}
@@ -562,7 +562,7 @@ cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size
 
 cme_brokertec_ustreasury_sbe_v10_1.message_size = {}
@@ -590,7 +590,7 @@ cme_brokertec_ustreasury_sbe_v10_1.message_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 cme_brokertec_ustreasury_sbe_v10_1.num_in_group = {}
@@ -618,7 +618,7 @@ cme_brokertec_ustreasury_sbe_v10_1.num_in_group.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number
 
 cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number = {}
@@ -646,7 +646,7 @@ cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Price type condition. 9=Yield
 
 cme_brokertec_ustreasury_sbe_v10_1.price_type = {}
@@ -679,7 +679,7 @@ cme_brokertec_ustreasury_sbe_v10_1.price_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id
 
 cme_brokertec_ustreasury_sbe_v10_1.schema_id = {}
@@ -711,7 +711,7 @@ cme_brokertec_ustreasury_sbe_v10_1.schema_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id: CUSIP
 
 cme_brokertec_ustreasury_sbe_v10_1.security_alt_id = {}
@@ -752,7 +752,7 @@ cme_brokertec_ustreasury_sbe_v10_1.security_alt_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Alt Id Source: Identifies class or source of the SecurityAltID (455) value
 
 cme_brokertec_ustreasury_sbe_v10_1.security_alt_id_source = {}
@@ -790,7 +790,7 @@ cme_brokertec_ustreasury_sbe_v10_1.security_alt_id_source.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Packet Sending Time
 
 cme_brokertec_ustreasury_sbe_v10_1.sending_time = {}
@@ -818,7 +818,7 @@ cme_brokertec_ustreasury_sbe_v10_1.sending_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Contract symbol, name
 
 cme_brokertec_ustreasury_sbe_v10_1.symbol = {}
@@ -859,7 +859,7 @@ cme_brokertec_ustreasury_sbe_v10_1.symbol.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Sending Time: Packet Sending Time
 
 cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time = {}
@@ -887,7 +887,7 @@ cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 cme_brokertec_ustreasury_sbe_v10_1.template_id = {}
@@ -920,7 +920,7 @@ cme_brokertec_ustreasury_sbe_v10_1.template_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: List of conditions describing a trade. H= Hit, T=Take
 
 cme_brokertec_ustreasury_sbe_v10_1.trade_condition = {}
@@ -958,7 +958,7 @@ cme_brokertec_ustreasury_sbe_v10_1.trade_condition.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date
 
 cme_brokertec_ustreasury_sbe_v10_1.trade_date = {}
@@ -991,7 +991,7 @@ cme_brokertec_ustreasury_sbe_v10_1.trade_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume: Total traded volume since the beginning of the session. If this tag is not present,
 -- then there is no volume
 
@@ -1025,7 +1025,7 @@ cme_brokertec_ustreasury_sbe_v10_1.trade_volume.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Event processing time (UTC), sent in number of nanoseconds since Unix epoch
 
 cme_brokertec_ustreasury_sbe_v10_1.transact_time = {}
@@ -1053,7 +1053,7 @@ cme_brokertec_ustreasury_sbe_v10_1.transact_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version
 
 cme_brokertec_ustreasury_sbe_v10_1.version = {}
@@ -1090,7 +1090,7 @@ end
 -- Dissect Cme BrokerTec UsTreasury Sbe 10.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Admin Heartbeat
 
 cme_brokertec_ustreasury_sbe_v10_1.admin_heartbeat = {}
@@ -1109,7 +1109,7 @@ cme_brokertec_ustreasury_sbe_v10_1.admin_heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: Number of data blocks
 
 cme_brokertec_ustreasury_sbe_v10_1.coupon_rate = {}
@@ -1165,7 +1165,7 @@ cme_brokertec_ustreasury_sbe_v10_1.coupon_rate.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px: Number of data blocks
 
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_px = {}
@@ -1221,7 +1221,7 @@ cme_brokertec_ustreasury_sbe_v10_1.md_entry_px.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Btec Group: Number of data blocks
 
 cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_group = {}
@@ -1317,7 +1317,7 @@ cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size: Repeating group dimensions
 
 cme_brokertec_ustreasury_sbe_v10_1.group_size = {}
@@ -1363,7 +1363,7 @@ cme_brokertec_ustreasury_sbe_v10_1.group_size.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Btec Groups: NoMDEntries Block
 
 cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_groups = {}
@@ -1422,7 +1422,7 @@ cme_brokertec_ustreasury_sbe_v10_1.incremental_refresh_btec_groups.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Incremental Refresh Btec
 
 cme_brokertec_ustreasury_sbe_v10_1.md_incremental_refresh_btec = {}
@@ -1479,7 +1479,7 @@ cme_brokertec_ustreasury_sbe_v10_1.md_incremental_refresh_btec.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cme_brokertec_ustreasury_sbe_v10_1.payload = {}
@@ -1500,7 +1500,7 @@ cme_brokertec_ustreasury_sbe_v10_1.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Binary Header: Template ID and length of message root
 
 cme_brokertec_ustreasury_sbe_v10_1.simple_binary_header = {}
@@ -1554,7 +1554,7 @@ cme_brokertec_ustreasury_sbe_v10_1.simple_binary_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message Size followed by the Simple Binary Header
 
 cme_brokertec_ustreasury_sbe_v10_1.message_header = {}
@@ -1600,7 +1600,7 @@ cme_brokertec_ustreasury_sbe_v10_1.message_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Message: Cme Market Data Message
 
 cme_brokertec_ustreasury_sbe_v10_1.tcp_message = {}
@@ -1658,7 +1658,7 @@ cme_brokertec_ustreasury_sbe_v10_1.tcp_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Header: Cme Technical Header
 
 cme_brokertec_ustreasury_sbe_v10_1.technical_header = {}
@@ -1708,7 +1708,7 @@ cme_brokertec_ustreasury_sbe_v10_1.technical_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Frame: One technical header framed Cme Sbe message
 
 cme_brokertec_ustreasury_sbe_v10_1.tcp_frame = {}
@@ -1786,7 +1786,7 @@ local tcp_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Packet: Cme Sbe Tcp Packet
 
 cme_brokertec_ustreasury_sbe_v10_1.tcp_packet = {}
@@ -1832,7 +1832,7 @@ cme_brokertec_ustreasury_sbe_v10_1.tcp_packet.dissect = function(buffer, packet,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mdp3 Message: Cme Market Data Message
 
 cme_brokertec_ustreasury_sbe_v10_1.mdp3_message = {}
@@ -1892,7 +1892,7 @@ cme_brokertec_ustreasury_sbe_v10_1.mdp3_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Packet Header: Cme Mdp Packet Header
 
 cme_brokertec_ustreasury_sbe_v10_1.binary_packet_header = {}
@@ -1938,7 +1938,7 @@ cme_brokertec_ustreasury_sbe_v10_1.binary_packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Cme Mdp Packet
 
 cme_brokertec_ustreasury_sbe_v10_1.udp_packet = {}

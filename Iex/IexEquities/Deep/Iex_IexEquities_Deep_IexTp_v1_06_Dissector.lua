@@ -197,7 +197,7 @@ end
 -- Iex IexEquities Deep IexTp 1.06 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Poc Price: Corporate action adjusted previous official closing price
 
 iex_iexequities_deep_iextp_v1_06.adjusted_poc_price = {}
@@ -231,7 +231,7 @@ iex_iexequities_deep_iextp_v1_06.adjusted_poc_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Book Clearing Price: Clearing price using orders on the Auction Book
 
 iex_iexequities_deep_iextp_v1_06.auction_book_clearing_price = {}
@@ -265,7 +265,7 @@ iex_iexequities_deep_iextp_v1_06.auction_book_clearing_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type identifier
 
 iex_iexequities_deep_iextp_v1_06.auction_type = {}
@@ -301,7 +301,7 @@ iex_iexequities_deep_iextp_v1_06.auction_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Identifies the stream of bytes sequenced messages
 
 iex_iexequities_deep_iextp_v1_06.channel_id = {}
@@ -329,7 +329,7 @@ iex_iexequities_deep_iextp_v1_06.channel_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Reference Price: Reference priced used for the auction collar, if any
 
 iex_iexequities_deep_iextp_v1_06.collar_reference_price = {}
@@ -363,7 +363,7 @@ iex_iexequities_deep_iextp_v1_06.collar_reference_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Detail: Detail of the Reg. SHO short sale price test restriction status
 
 iex_iexequities_deep_iextp_v1_06.detail = {}
@@ -407,7 +407,7 @@ iex_iexequities_deep_iextp_v1_06.detail.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Flags: Identifies event processing by the System
 
 iex_iexequities_deep_iextp_v1_06.event_flags = {}
@@ -440,7 +440,7 @@ iex_iexequities_deep_iextp_v1_06.event_flags.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extension Number: Number of extensions an auction received
 
 iex_iexequities_deep_iextp_v1_06.extension_number = {}
@@ -468,7 +468,7 @@ iex_iexequities_deep_iextp_v1_06.extension_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Message Sequence Number: Sequence of the first message in the segment
 
 iex_iexequities_deep_iextp_v1_06.first_message_sequence_number = {}
@@ -496,7 +496,7 @@ iex_iexequities_deep_iextp_v1_06.first_message_sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Shares: Number of unpaired shares at the Reference Price using orders on the Auction
 -- Book
 
@@ -525,7 +525,7 @@ iex_iexequities_deep_iextp_v1_06.imbalance_shares.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: Side of the unpaired shares at the Reference Price using orders on the Auction
 -- Book
 
@@ -560,7 +560,7 @@ iex_iexequities_deep_iextp_v1_06.imbalance_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Clearing Price: Clearing price using Eligible Auction Orders
 
 iex_iexequities_deep_iextp_v1_06.indicative_clearing_price = {}
@@ -594,7 +594,7 @@ iex_iexequities_deep_iextp_v1_06.indicative_clearing_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Auction Collar: Lower threshold price of the auction collar, if any
 
 iex_iexequities_deep_iextp_v1_06.lower_auction_collar = {}
@@ -628,7 +628,7 @@ iex_iexequities_deep_iextp_v1_06.lower_auction_collar.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Tier: Indicates which Limit Up-Limit Down price band calculation parameter is to be used
 
 iex_iexequities_deep_iextp_v1_06.luld_tier = {}
@@ -662,7 +662,7 @@ iex_iexequities_deep_iextp_v1_06.luld_tier.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in the payload
 
 iex_iexequities_deep_iextp_v1_06.message_count = {}
@@ -690,7 +690,7 @@ iex_iexequities_deep_iextp_v1_06.message_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message
 
 iex_iexequities_deep_iextp_v1_06.message_length = {}
@@ -718,7 +718,7 @@ iex_iexequities_deep_iextp_v1_06.message_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Protocol Id: Unique identifier of the higher layer protocol
 
 iex_iexequities_deep_iextp_v1_06.message_protocol_id = {}
@@ -750,7 +750,7 @@ iex_iexequities_deep_iextp_v1_06.message_protocol_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 iex_iexequities_deep_iextp_v1_06.message_type = {}
@@ -793,7 +793,7 @@ iex_iexequities_deep_iextp_v1_06.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Price: Official opening or closing price, as specified
 
 iex_iexequities_deep_iextp_v1_06.official_price = {}
@@ -827,7 +827,7 @@ iex_iexequities_deep_iextp_v1_06.official_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Status: Operational halt status identifier
 
 iex_iexequities_deep_iextp_v1_06.operational_halt_status = {}
@@ -860,7 +860,7 @@ iex_iexequities_deep_iextp_v1_06.operational_halt_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Shares: Number of shares paired at the Reference Price using orders on the Auction Book
 
 iex_iexequities_deep_iextp_v1_06.paired_shares = {}
@@ -888,7 +888,7 @@ iex_iexequities_deep_iextp_v1_06.paired_shares.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload Length: Byte length of the payload
 
 iex_iexequities_deep_iextp_v1_06.payload_length = {}
@@ -916,7 +916,7 @@ iex_iexequities_deep_iextp_v1_06.payload_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price level to add/update in the IEX Order Book
 
 iex_iexequities_deep_iextp_v1_06.price = {}
@@ -950,7 +950,7 @@ iex_iexequities_deep_iextp_v1_06.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Price type identifier
 
 iex_iexequities_deep_iextp_v1_06.price_type = {}
@@ -983,7 +983,7 @@ iex_iexequities_deep_iextp_v1_06.price_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for the trading status change
 
 iex_iexequities_deep_iextp_v1_06.reason = {}
@@ -1008,7 +1008,7 @@ iex_iexequities_deep_iextp_v1_06.reason.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Clearing price at or within the Reference Price Range using orders on the
 -- Auction Book
 
@@ -1043,7 +1043,7 @@ iex_iexequities_deep_iextp_v1_06.reference_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved byte
 
 iex_iexequities_deep_iextp_v1_06.reserved = {}
@@ -1071,7 +1071,7 @@ iex_iexequities_deep_iextp_v1_06.reserved.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares that represent a round lot
 
 iex_iexequities_deep_iextp_v1_06.round_lot_size = {}
@@ -1099,7 +1099,7 @@ iex_iexequities_deep_iextp_v1_06.round_lot_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Auction Time: Projected time of the auction match
 
 iex_iexequities_deep_iextp_v1_06.scheduled_auction_time = {}
@@ -1127,7 +1127,7 @@ iex_iexequities_deep_iextp_v1_06.scheduled_auction_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Event: Security event identifier
 
 iex_iexequities_deep_iextp_v1_06.security_event = {}
@@ -1160,7 +1160,7 @@ iex_iexequities_deep_iextp_v1_06.security_event.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time of segment
 
 iex_iexequities_deep_iextp_v1_06.send_time = {}
@@ -1188,7 +1188,7 @@ iex_iexequities_deep_iextp_v1_06.send_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Identifies the session
 
 iex_iexequities_deep_iextp_v1_06.session_id = {}
@@ -1216,7 +1216,7 @@ iex_iexequities_deep_iextp_v1_06.session_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Price Test Status: Reg. SHO short sale price test restriction status
 
 iex_iexequities_deep_iextp_v1_06.short_sale_price_test_status = {}
@@ -1249,7 +1249,7 @@ iex_iexequities_deep_iextp_v1_06.short_sale_price_test_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Aggregate quoted size
 
 iex_iexequities_deep_iextp_v1_06.size = {}
@@ -1277,7 +1277,7 @@ iex_iexequities_deep_iextp_v1_06.size.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Offset: Byte offset of the data stream
 
 iex_iexequities_deep_iextp_v1_06.stream_offset = {}
@@ -1305,7 +1305,7 @@ iex_iexequities_deep_iextp_v1_06.stream_offset.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security identifier
 
 iex_iexequities_deep_iextp_v1_06.symbol = {}
@@ -1330,7 +1330,7 @@ iex_iexequities_deep_iextp_v1_06.symbol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: System event identifier
 
 iex_iexequities_deep_iextp_v1_06.system_event = {}
@@ -1366,7 +1366,7 @@ iex_iexequities_deep_iextp_v1_06.system_event.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time stamp of the system event
 
 iex_iexequities_deep_iextp_v1_06.timestamp = {}
@@ -1394,7 +1394,7 @@ iex_iexequities_deep_iextp_v1_06.timestamp.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: IEX Generated Identifier. Trade ID is also
 
 iex_iexequities_deep_iextp_v1_06.trade_id = {}
@@ -1422,7 +1422,7 @@ iex_iexequities_deep_iextp_v1_06.trade_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status identifier
 
 iex_iexequities_deep_iextp_v1_06.trading_status = {}
@@ -1456,7 +1456,7 @@ iex_iexequities_deep_iextp_v1_06.trading_status.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Auction Collar: Upper threshold price of the auction collar, if any
 
 iex_iexequities_deep_iextp_v1_06.upper_auction_collar = {}
@@ -1490,7 +1490,7 @@ iex_iexequities_deep_iextp_v1_06.upper_auction_collar.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of transport specification
 
 iex_iexequities_deep_iextp_v1_06.version = {}
@@ -1527,7 +1527,7 @@ end
 -- Dissect Iex IexEquities Deep IexTp 1.06
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Information Message: Broadcasts an Auction Information Message every one second between
 -- the Lock-in Time and the auction match for Opening and Closing Auctions, and during the Display
 -- Only Period for IPO, Halt, and Volatility Auctions.
@@ -1623,7 +1623,7 @@ iex_iexequities_deep_iextp_v1_06.auction_information_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Flags
 
 iex_iexequities_deep_iextp_v1_06.sale_condition_flags = {}
@@ -1699,7 +1699,7 @@ iex_iexequities_deep_iextp_v1_06.sale_condition_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: Trade Break Messages are sent when an execution on IEX is broken on that
 -- same trading day
 
@@ -1762,7 +1762,7 @@ iex_iexequities_deep_iextp_v1_06.trade_break_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Price Message: Official Price Messages are sent for each IEX-listed security to indicate
 -- the IEX Official Opening Price and IEX Official Closing Price.
 
@@ -1817,7 +1817,7 @@ iex_iexequities_deep_iextp_v1_06.official_price_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: Trade Report Messages are sent when an order on the IEX Order Book is
 -- executed in whole or in part
 
@@ -1880,7 +1880,7 @@ iex_iexequities_deep_iextp_v1_06.trade_report_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level Sell Update Message: Deep broadcasts a real-time Price Level Update Message each time
 -- a displayed price level on IEX is updated during the trading day
 
@@ -1939,7 +1939,7 @@ iex_iexequities_deep_iextp_v1_06.price_level_sell_update_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level Buy Update Message: Deep broadcasts a real-time Price Level Update Message each time
 -- a displayed price level on IEX is updated during the trading day
 
@@ -1998,7 +1998,7 @@ iex_iexequities_deep_iextp_v1_06.price_level_buy_update_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Event Message: The Security Event Message is used to indicate events that apply to a
 -- security
 
@@ -2049,7 +2049,7 @@ iex_iexequities_deep_iextp_v1_06.security_event_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Price Test Status Message: The Short Sale Price Test Message is used to indicate when
 -- a short sale price test restriction is in effect for a security.
 
@@ -2104,7 +2104,7 @@ iex_iexequities_deep_iextp_v1_06.short_sale_price_test_status_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Status Message: The Exchange may suspend trading of one or more securities on
 -- IEX for operational reasons and indicates such operational halt using the Operational Halt Status
 -- Message.
@@ -2156,7 +2156,7 @@ iex_iexequities_deep_iextp_v1_06.operational_halt_status_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status Message is used to indicate the current trading status
 -- of a security.
 
@@ -2211,7 +2211,7 @@ iex_iexequities_deep_iextp_v1_06.trading_status_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Directory Flags
 
 iex_iexequities_deep_iextp_v1_06.security_directory_flags = {}
@@ -2273,7 +2273,7 @@ iex_iexequities_deep_iextp_v1_06.security_directory_flags.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Directory Message: The System Event Message is used to indicate events that apply to the
 -- market or the data feed.
 
@@ -2336,7 +2336,7 @@ iex_iexequities_deep_iextp_v1_06.security_directory_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The System Event Message is used to indicate events that apply to the
 -- market or the data feed.
 
@@ -2383,7 +2383,7 @@ iex_iexequities_deep_iextp_v1_06.system_event_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Branch
 
 iex_iexequities_deep_iextp_v1_06.message_data = {}
@@ -2414,7 +2414,7 @@ iex_iexequities_deep_iextp_v1_06.message_data.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: IexTp message header
 
 iex_iexequities_deep_iextp_v1_06.message_header = {}
@@ -2460,7 +2460,7 @@ iex_iexequities_deep_iextp_v1_06.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: IexTp message
 
 iex_iexequities_deep_iextp_v1_06.message = {}
@@ -2530,7 +2530,7 @@ iex_iexequities_deep_iextp_v1_06.message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: IexTp heartbeat packet
 
 iex_iexequities_deep_iextp_v1_06.heartbeat = {}
@@ -2549,7 +2549,7 @@ iex_iexequities_deep_iextp_v1_06.heartbeat.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 iex_iexequities_deep_iextp_v1_06.messages = {}
@@ -2580,7 +2580,7 @@ iex_iexequities_deep_iextp_v1_06.messages.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iextp Header: IexTp packet header
 
 iex_iexequities_deep_iextp_v1_06.iextp_header = {}
@@ -2665,7 +2665,7 @@ iex_iexequities_deep_iextp_v1_06.iextp_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: IexTp Udp Packet
 
 iex_iexequities_deep_iextp_v1_06.packet = {}

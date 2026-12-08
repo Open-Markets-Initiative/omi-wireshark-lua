@@ -211,7 +211,7 @@ end
 -- Cboe EdgaEquities MulticastDepthOfBook Pitch 2.41.29 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity: Instrument quantity canceled
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.canceled_quantity = {}
@@ -239,7 +239,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.canceled_quantity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Short: Instrument quantity canceled
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.canceled_quantity_short = {}
@@ -267,7 +267,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.canceled_quantity_short.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.customer_indicator = {}
@@ -310,7 +310,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.customer_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares/contracts executed
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.executed_quantity = {}
@@ -338,7 +338,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.executed_quantity.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the Trade Break message
 
@@ -367,7 +367,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.execution_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -396,7 +396,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message_count = {}
@@ -424,7 +424,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message_count.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message_length = {}
@@ -452,7 +452,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message_length.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message_type = {}
@@ -535,7 +535,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.order_id = {}
@@ -563,7 +563,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.order_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Padding: Reserved
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.padding = {}
@@ -591,7 +591,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.padding.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Optionally specified. If specified the Executing Broker of firm attributed to
 -- this quote.
 
@@ -627,7 +627,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.participant_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The limit order price
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.price = {}
@@ -661,7 +661,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The limit order price
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.price_short = {}
@@ -695,7 +695,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.price_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Instrument quantity added to the complex book (may be less than the number entered).
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.quantity = {}
@@ -723,7 +723,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Instrument quantity being added to the complex book (may be less than the number
 -- entered).
 
@@ -752,7 +752,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.quantity_short.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Reg SHO Action Values
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.reg_sho_action = {}
@@ -785,7 +785,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.reg_sho_action.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares/contracts remaining after the execution
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.remaining_quantity = {}
@@ -813,7 +813,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.remaining_quantity.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.sequence = {}
@@ -841,7 +841,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.sequence.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Order Side
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.side_indicator = {}
@@ -874,7 +874,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.side_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Symbol
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.symbol_long = {}
@@ -899,7 +899,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.symbol_long.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Symbol
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.symbol_short = {}
@@ -924,7 +924,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.symbol_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds from midnight Eastern Time
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.time = {}
@@ -962,7 +962,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.time_offset = {}
@@ -990,7 +990,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.time_offset.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.trading_status = {}
@@ -1026,7 +1026,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.trading_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.unit = {}
@@ -1054,7 +1054,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.unit.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.timestamp = {}
@@ -1128,7 +1128,7 @@ end
 -- Dissect Cboe EdgaEquities MulticastDepthOfBook Pitch 2.41.29
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a complex instrument.
 
@@ -1191,7 +1191,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.trading_status_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The End of Session message is sent for each unit when the unit shuts down
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.end_of_session = {}
@@ -1233,7 +1233,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.end_of_session.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution on Cboe is broken.
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.trade_break_message = {}
@@ -1279,7 +1279,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.trade_break_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Expanded Message: The Trade message provides information about executions of complex order
 -- auctions on the Cboe complex book.
 
@@ -1346,7 +1346,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.trade_expanded_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Short Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers.
 
@@ -1413,7 +1413,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.trade_short_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Long Message: The Trade message provides information about executions of complex order
 -- auctions on the Cboe complex book.
 
@@ -1480,7 +1480,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.trade_long_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: The Delete Order message is sent whenever an open order is completely
 -- canceled. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -1527,7 +1527,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.delete_order_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Flags
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.modify_flags = {}
@@ -1582,7 +1582,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.modify_flags.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -1641,7 +1641,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.modify_order_short_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Long Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -1700,7 +1700,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.modify_order_long_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Short Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced
 
@@ -1751,7 +1751,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.reduce_size_short_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Long Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced.
 
@@ -1802,7 +1802,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.reduce_size_long_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed At Price Size Message: Order Executed at Price/Size messages are sent when a
 -- visible order on the Cboe book is executed in whole or in part at a different price than the
 -- limit price on the original Add Order message or the limit order price in the latest Modify Order
@@ -1867,7 +1867,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.order_executed_at_price_si
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed messages are sent when a visible order on the Cboe book is
 -- executed in whole or in part
 
@@ -1922,7 +1922,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.order_executed_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Flags
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.add_flags = {}
@@ -1970,7 +1970,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.add_flags.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Expanded Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book. Expanded version accommodates larger symbol sizes possible through the ISRA plan.
 
@@ -2045,7 +2045,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.add_order_expanded_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book.
 
@@ -2112,7 +2112,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.add_order_short_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book
 
@@ -2179,7 +2179,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.add_order_long_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
 -- Cboe book in the unit specified in the Sequenced Unit Header
 
@@ -2222,7 +2222,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.unit_clear_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
 -- given clock second
 
@@ -2272,7 +2272,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.time_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.payload = {}
@@ -2355,7 +2355,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message_header = {}
@@ -2401,7 +2401,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message = {}
@@ -2471,7 +2471,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.heartbeat = {}
@@ -2490,7 +2490,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.messages = {}
@@ -2518,7 +2518,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.messages.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.packet_header = {}
@@ -2575,7 +2575,7 @@ cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_edgaequities_multicastdepthofbook_pitch_v2_41_29.packet = {}

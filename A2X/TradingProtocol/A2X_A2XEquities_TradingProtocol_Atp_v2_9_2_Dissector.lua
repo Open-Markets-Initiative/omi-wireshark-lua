@@ -197,7 +197,7 @@ end
 -- A2X A2XEquities TradingProtocol Atp 2.9.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Clearing account identifier
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.account = {}
@@ -225,7 +225,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.account.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Atp Seq No: The next sequence number from A2X that the trading Member is expecting. After a drop
 -- or break in the session this can be used by A2X to identify a gap and trigger any missed messages
 -- to be re-sent (see Login Response).
@@ -255,7 +255,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.atp_seq_no.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bust Timestamp: Time that the trade was busted by A2X Market Operations
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.bust_timestamp = {}
@@ -283,7 +283,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.bust_timestamp.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Account: Clearing account identifier of the buy side
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.buy_account = {}
@@ -311,7 +311,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.buy_account.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Capacity: Order capacity of the buy side
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.buy_order_capacity = {}
@@ -344,7 +344,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.buy_order_capacity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancellation Timestamp: Time that the cancellation was accepted or rejected by the A2X system
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.cancellation_timestamp = {}
@@ -372,7 +372,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.cancellation_timestamp.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccp Code: Clearing CCP code
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.ccp_code = {}
@@ -405,7 +405,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.ccp_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Seq No: Next sequence number A2X expects to receive
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.client_seq_no = {}
@@ -433,7 +433,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.client_seq_no.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity: Display quantity for an iceberg order
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.display_quantity = {}
@@ -466,7 +466,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.display_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inactivity Timeout: Optional inactivity timeout in seconds. If there are no messages received for
 -- this period of time then A2X will close the session (triggering cancel on disconnect)
 
@@ -495,7 +495,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.inactivity_timeout.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of message including this header
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.length = {}
@@ -523,7 +523,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liq Indicator: Liquidity indicator
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.liq_indicator = {}
@@ -557,7 +557,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.liq_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason Code: Reason code for logout
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.logout_reason_code = {}
@@ -595,7 +595,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.logout_reason_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Id: The id of this order as seen in the A2X market data
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.market_data_id = {}
@@ -628,7 +628,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.market_data_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum quantity (shares) of an order to be executed. Only valid when OrderType = 2 or 3
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.min_qty = {}
@@ -656,7 +656,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.min_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Timestamp: Time that the modification was accepted or rejected by the A2X system
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.modification_timestamp = {}
@@ -684,7 +684,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.modification_timestamp.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq No: Message sequence number from the user or A2X
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.msg_seq_no = {}
@@ -712,7 +712,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.msg_seq_no.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.msg_type = {}
@@ -761,7 +761,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.msg_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New A2X Ord Id: The ID of the Iceberg order refresh as seen in the A2X market data
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.new_a2x_ord_id = {}
@@ -789,7 +789,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.new_a2x_ord_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_capacity = {}
@@ -823,7 +823,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_capacity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Ref: Order reference number
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_ref = {}
@@ -851,7 +851,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_ref.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_type = {}
@@ -888,7 +888,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig A2X Ord Id: The ID of the original order as seen in the A2X market data
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.orig_a2x_ord_id = {}
@@ -916,7 +916,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.orig_a2x_ord_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password as agreed with A2X to verify the user
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.password = {}
@@ -957,7 +957,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order or trade
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.price = {}
@@ -1001,7 +1001,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: A two byte field to represent the version of the ATP protocol that the user
 -- conforms to with major version number in the most significant byte and minor version number in
 -- the least significant byte. i.e. The current version v2.9 is LSB =9 MSB = 2 represented by value
@@ -1032,7 +1032,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.protocol_version.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.quantity = {}
@@ -1060,7 +1060,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Text: Text describing reason for logout
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.reason_text = {}
@@ -1101,7 +1101,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.reason_text.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Ref: Sequence number (msgSeqNo) of the trading Member's request message
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.request_ref = {}
@@ -1134,7 +1134,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.request_ref.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.reserved_1 = {}
@@ -1162,7 +1162,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.reserved_16 = {}
@@ -1190,7 +1190,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.reserved_16.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.reserved_8 = {}
@@ -1218,7 +1218,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.reserved_8.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Long 2
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.reserved_long_2 = {}
@@ -1246,7 +1246,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.reserved_long_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Result Code: Login result code
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.result_code = {}
@@ -1283,7 +1283,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.result_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Long: Numeric security identifier
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.security_id_long = {}
@@ -1311,7 +1311,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.security_id_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Short: Numeric security identifier
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.security_id_short = {}
@@ -1339,7 +1339,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.security_id_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Account: Clearing account identifier of the sell side
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.sell_account = {}
@@ -1367,7 +1367,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.sell_account.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Capacity: Order capacity of the sell side
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.sell_order_capacity = {}
@@ -1400,7 +1400,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.sell_order_capacity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Id: Value as agreed with A2X to identify the Members ATP session
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.sender_id = {}
@@ -1441,7 +1441,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.sender_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.side = {}
@@ -1474,7 +1474,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Time in force for this order
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.time_in_force = {}
@@ -1509,7 +1509,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.time_in_force.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time that the order was accepted or rejected by the A2X system
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.timestamp = {}
@@ -1537,7 +1537,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Type
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_capture_type = {}
@@ -1571,7 +1571,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_capture_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Ref: Trade reference number.
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_ref = {}
@@ -1604,7 +1604,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_ref.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Timestamp: Time that the trade occurred on the A2X system
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_timestamp = {}
@@ -1632,7 +1632,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_timestamp.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity: Number of shares traded if any
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.traded_quantity = {}
@@ -1660,7 +1660,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.traded_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Tag: Free form tag assigned by trading Member
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.user_tag = {}
@@ -1693,7 +1693,7 @@ end
 -- Dissect A2X A2XEquities TradingProtocol Atp 2.9.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message: If a trade is invalidated, a Trade Bust message is sent to notify the trading
 -- Member.
 
@@ -1756,7 +1756,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_bust_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: The Trade message is published when an order executes. The Trade message is also
 -- used to communicate indicative trade reports at lock time for Market at Close orders. Note that
 -- the price and tradeRef values will be zero for indicative trade reports published when MaC orders
@@ -1837,7 +1837,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Status of order and reject or cancel code
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.status = {}
@@ -1885,7 +1885,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.status.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Response Message: A2X sends a Trade Capture Response Message to accept or reject a
 -- Trade Capture Message.
 
@@ -1940,7 +1940,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_capture_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Message: A2X uses a Trade Capture Report message for the purpose of allowing
 -- members to submit Large in Scale (LS), Negotiated Benchmark Cross (NBC) and Matched Principal
 -- (MP) trades to the exchange.
@@ -2040,7 +2040,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.trade_capture_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iceberg Order Refresh Message: A2X sends an Iceberg Order Refresh message to notify the Member
 -- when an iceberg order is refreshed from the non-displayed reserve quantity.
 
@@ -2095,7 +2095,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.iceberg_order_refresh_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Modification Reason: Order status and reason code
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.status_modification_reason = {}
@@ -2143,7 +2143,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.status_modification_reason.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Reject Reason: Order status and reason code
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.status_reject_reason = {}
@@ -2191,7 +2191,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.status_reject_reason.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Response Status: Status of order and reject or cancel code
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_modify_response_status = {}
@@ -2216,7 +2216,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_modify_response_status.dissect 
   return a2x_a2xequities_tradingprotocol_atp_v2_9_2.status_modification_reason.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Response Message: A2X sends an Order Modify Response to accept or reject an Order
 -- Modify or an Order Modify Extended message.
 
@@ -2275,7 +2275,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_modify_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Extended Message: The Order Modify Extended message is sent when a user wants to
 -- modify an open Order Add Extended. Order quantity and/or limit price and/or display quantity
 -- and/or minimum quantity may be modified. All values must be included, even if some are unchanged.
@@ -2347,7 +2347,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_modify_extended_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Message: The Order Modify message is sent when a user wishes to modify an open
 -- order. Order quantity and/or limit price may be modified. Both values must be included, even if
 -- one of them is unchanged.
@@ -2415,7 +2415,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_modify_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Cancel Reason: Order status and reason code
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.status_cancel_reason = {}
@@ -2463,7 +2463,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.status_cancel_reason.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Response Status: Status of order and reject or cancel code
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_cancel_response_status = {}
@@ -2489,7 +2489,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_cancel_response_status.dissect 
   return a2x_a2xequities_tradingprotocol_atp_v2_9_2.status.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Response Message: A2X sends an Order Cancel Response to accept or reject an Order
 -- Cancel message. The message is also used if an order is cancelled by Market Operations or due to
 -- cancel on disconnect.
@@ -2549,7 +2549,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_cancel_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: The Order Cancel message is sent when a user wishes to cancel an open
 -- order.
 
@@ -2604,7 +2604,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_cancel_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Response Status: Status of order and reject or cancel code
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_add_response_status = {}
@@ -2630,7 +2630,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_add_response_status.dissect = f
   return a2x_a2xequities_tradingprotocol_atp_v2_9_2.status.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Response Message: A2X sends an Add Order Response message to acknowledge the receipt of
 -- an Order Add message.
 
@@ -2693,7 +2693,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_add_response_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Extended Message: The Order Add Extended message is sent by the trading Member to enter
 -- an order for a particular security with additional attributes.
 
@@ -2784,7 +2784,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_add_extended_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: The Add Order message is sent by the trading Member to enter an order for a
 -- particular security.
 
@@ -2867,7 +2867,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.order_add_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: The Logout message is usually sent as a response to the Logout Request however it
 -- may also be sent by A2X in case of a low sequence number or other protocol violation, or for
 -- other reasons. The TCP/IP connection is closed immediately after this message has been sent.
@@ -2915,7 +2915,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.logout_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message: The Logout Request message is used by the trading Member to request the
 -- closure of a trading session.
 
@@ -2935,7 +2935,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.logout_request_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: A Heartbeat message is simply a message header with a heartbeat id as the message
 -- content. For a heartbeat, msgType is set to 0 and msgSeqNo is set to the sequence number that
 -- will be set on the next business message.
@@ -2956,7 +2956,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by A2X to acknowledge a Login request,
 -- and either accept or reject it.
 
@@ -3003,7 +3003,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.login_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is the initial message used to establish a trading session. It
 -- is also used to re-establish a session after a break.
 
@@ -3062,7 +3062,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.login_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.payload = {}
@@ -3099,7 +3099,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: A2X Atp message header
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.message_header = {}
@@ -3149,7 +3149,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_2.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: A2X Atp Message
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.message = {}
@@ -3230,7 +3230,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A2X Atp Tcp Message Block
 
 a2x_a2xequities_tradingprotocol_atp_v2_9_2.packet = {}

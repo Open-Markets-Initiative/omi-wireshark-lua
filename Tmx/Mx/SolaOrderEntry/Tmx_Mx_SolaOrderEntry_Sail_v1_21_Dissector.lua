@@ -428,7 +428,7 @@ end
 -- Tmx Mx SolaOrderEntry Sail 1.21 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type: Identifies the type of account: 1 = Customer 2 = House 4 = Pro 5 = Non Client D =
 -- Non Client Shareholder H = Customer Shareholder I = Customer Insider L = Pro Shareholder N =
 -- House Insider O = House Shareholder R = Non Client Insider S = Pro Insider A combination of the
@@ -475,7 +475,7 @@ tmx_mx_solaorderentry_sail_v1_21.account_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type Filter: List of account types: ‘24’ for both House and Pro ‘12’ for both Customer
 -- and House
 
@@ -509,7 +509,7 @@ tmx_mx_solaorderentry_sail_v1_21.account_type_filter.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Y On N Off: Y = Yes N = No
 
 tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off = {}
@@ -542,7 +542,7 @@ tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Price: If Special Price Term is equal to ‘S’, this field represents the trigger price:
 -- i.e., the price from which a STOP order will be triggered. Note: Mandatory if Special Price Term
 -- is different from spaces.
@@ -572,7 +572,7 @@ tmx_mx_solaorderentry_sail_v1_21.additional_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Quantity: Minimum Quantity Indicates the number of contracts that the trader wishes to
 -- trade on the market as soon as the order is introduced. If the market situation allows this
 -- minimum amount to be filled immediately, the balance of the order is put in the order book.
@@ -622,7 +622,7 @@ tmx_mx_solaorderentry_sail_v1_21.additional_quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alignment Padding: Spaces for alignment, up to three bytes
 
 tmx_mx_solaorderentry_sail_v1_21.alignment_padding = {}
@@ -650,7 +650,7 @@ tmx_mx_solaorderentry_sail_v1_21.alignment_padding.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anti Wash Id: Anti-Wash ID for the Wash Trade Protection. Note: This field cannot be empty if the
 -- AntiWashInstruction is set to a value.
 
@@ -679,7 +679,7 @@ tmx_mx_solaorderentry_sail_v1_21.anti_wash_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Anti Wash Instruction: Anti-Wash instruction to indicate how to handle the trade situation: B =
 -- CancelBothInboundOrderAndOpposite RestingOrder I = CancelInboundOrder O =
 -- CancelOppositeRestingOrder Note: This field is not provided if the AntiWashId field is empty.
@@ -726,7 +726,7 @@ tmx_mx_solaorderentry_sail_v1_21.anti_wash_instruction.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Assigned Price: Price assigned by the system
 
 tmx_mx_solaorderentry_sail_v1_21.assigned_price = {}
@@ -754,7 +754,7 @@ tmx_mx_solaorderentry_sail_v1_21.assigned_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Time Interval: Stated inline as Numeric (8)
 
 tmx_mx_solaorderentry_sail_v1_21.calculation_time_interval = {}
@@ -799,7 +799,7 @@ tmx_mx_solaorderentry_sail_v1_21.calculation_time_interval.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Cancel Reason for emitting the NP:Cancellation of All Quotes Notice message: A =
 -- Cancelled by Trader C = Cancelled by Circuit Breaker G = Cancelled by Supervisor I = Eliminated
 -- by Disconnection M = Cancelled by MOD N = BQM - Maximum Delta Volume has been reached P = BQM -
@@ -847,7 +847,7 @@ tmx_mx_solaorderentry_sail_v1_21.cancel_reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Order Id: Identifies an order. Associated with Group ID and Instrument ID. It is the
 -- order key identifier.
 
@@ -876,7 +876,7 @@ tmx_mx_solaorderentry_sail_v1_21.cancelled_order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Instruction: Client account number
 
 tmx_mx_solaorderentry_sail_v1_21.clearing_instruction = {}
@@ -904,7 +904,7 @@ tmx_mx_solaorderentry_sail_v1_21.clearing_instruction.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Command Number: Stated inline as Numeric (4)
 
 tmx_mx_solaorderentry_sail_v1_21.command_number = {}
@@ -944,7 +944,7 @@ tmx_mx_solaorderentry_sail_v1_21.command_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterpart Order Id: Identifies an order. Associated with Group ID and Instrument ID. It is the
 -- order key identifier.
 
@@ -973,7 +973,7 @@ tmx_mx_solaorderentry_sail_v1_21.counterpart_order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterpart Trader Id: Identifies the Trader: 4 first characters = Firm identifier 4 last
 -- characters = Trader identifier
 
@@ -1002,7 +1002,7 @@ tmx_mx_solaorderentry_sail_v1_21.counterpart_trader_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Creation Status: Stated inline as String (1)
 
 tmx_mx_solaorderentry_sail_v1_21.creation_status = {}
@@ -1035,7 +1035,7 @@ tmx_mx_solaorderentry_sail_v1_21.creation_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Session Id: Identifies the current Session ID. If set to blank spaces, means that the
 -- Participant wants to connect to the current Session ID.
 
@@ -1064,7 +1064,7 @@ tmx_mx_solaorderentry_sail_v1_21.current_session_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Usage: Represents price or quantity. Actual container type is context dependent. Note:
 -- Price or Quantity field contains a price when limit type is an Exposure Limit, o a quantity when
 -- limit type is a Position Limit.
@@ -1094,7 +1094,7 @@ tmx_mx_solaorderentry_sail_v1_21.current_usage.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Long Exposure Action: Action related to the corresponding limit: ? = Not Set (message
 -- does not modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is
 -- reached) N = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message
@@ -1132,7 +1132,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_action.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Long Exposure Limit: Price format with format indicator and price mantissa: Format
 -- indicator (1) • Alpha: the price is negative (‘A’ means negative value with no decimal, ‘B’ means
 -- negative value with 1 decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the
@@ -1175,7 +1175,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_limit.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Long Position Action: Action related to the corresponding limit: ? = Not Set (message
 -- does not modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is
 -- reached) N = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message
@@ -1213,7 +1213,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_long_position_action.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Long Position Limit: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.default_long_position_limit = {}
@@ -1258,7 +1258,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_long_position_limit.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Maximum Order Quantity: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.default_maximum_order_quantity = {}
@@ -1298,7 +1298,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_maximum_order_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Net Exposure Action: Action related to the corresponding limit: ? = Not Set (message does
 -- not modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is
 -- reached) N = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message
@@ -1336,7 +1336,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_action.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Net Exposure Limit: Price format with format indicator and price mantissa: Format
 -- indicator (1) • Alpha: the price is negative (‘A’ means negative value with no decimal, ‘B’ means
 -- negative value with 1 decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the
@@ -1379,7 +1379,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_limit.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Net Position Action: Action related to the corresponding limit: ? = Not Set (message does
 -- not modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is
 -- reached) N = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message
@@ -1417,7 +1417,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_net_position_action.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Net Position Limit: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.default_net_position_limit = {}
@@ -1462,7 +1462,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_net_position_limit.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Short Exposure Action: Action related to the corresponding limit: ? = Not Set (message
 -- does not modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is
 -- reached) N = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message
@@ -1500,7 +1500,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_action.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Short Exposure Limit: Price format with format indicator and price mantissa: Format
 -- indicator (1) • Alpha: the price is negative (‘A’ means negative value with no decimal, ‘B’ means
 -- negative value with 1 decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the
@@ -1543,7 +1543,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_limit.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Short Position Action: Action related to the corresponding limit: ? = Not Set (message
 -- does not modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is
 -- reached) N = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message
@@ -1581,7 +1581,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_short_position_action.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Short Position Limit: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.default_short_position_limit = {}
@@ -1626,7 +1626,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_short_position_limit.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Maximum Value: Stated inline as Numeric (8)
 
 tmx_mx_solaorderentry_sail_v1_21.delta_maximum_value = {}
@@ -1671,7 +1671,7 @@ tmx_mx_solaorderentry_sail_v1_21.delta_maximum_value.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Maximum Volume: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.delta_maximum_volume = {}
@@ -1716,7 +1716,7 @@ tmx_mx_solaorderentry_sail_v1_21.delta_maximum_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Instruction Note Cancel Quotes Only Q Quotes Only: Type of cancellation: A = All Q
 -- = QuotesOnly O = OrdersOnly S = StopOrdersOnly M = MarketOrdersOnly
 
@@ -1753,7 +1753,7 @@ tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_note_cancel_quotes_on
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duration Type: Indicates the order validity duration: D = Valid until GTD date (GTD) E =
 -- Immediate order, cannot be booked (FAK) F = Valid until Instrument expiration (GTC) J = Valid for
 -- the current Day only (Day) P = Valid during current pre-opening W = While Connected
@@ -1792,7 +1792,7 @@ tmx_mx_solaorderentry_sail_v1_21.duration_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Text: End of Text character closing each business message
 
 tmx_mx_solaorderentry_sail_v1_21.end_of_text = {}
@@ -1824,7 +1824,7 @@ tmx_mx_solaorderentry_sail_v1_21.end_of_text.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ended Session Id: Identifies the current Session ID. If set to blank spaces, means that the
 -- Participant wants to connect to the current Session ID.
 
@@ -1853,7 +1853,7 @@ tmx_mx_solaorderentry_sail_v1_21.ended_session_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Numeric identifier of the error
 
 tmx_mx_solaorderentry_sail_v1_21.error_code = {}
@@ -1988,7 +1988,7 @@ tmx_mx_solaorderentry_sail_v1_21.error_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Description: Stated inline as String (100)
 
 tmx_mx_solaorderentry_sail_v1_21.error_description = {}
@@ -2013,7 +2013,7 @@ tmx_mx_solaorderentry_sail_v1_21.error_description.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Message: First 100 characters of an erroneous message
 
 tmx_mx_solaorderentry_sail_v1_21.error_message = {}
@@ -2038,7 +2038,7 @@ tmx_mx_solaorderentry_sail_v1_21.error_message.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Position: Determines the bytes at which an error has been detected
 
 tmx_mx_solaorderentry_sail_v1_21.error_position = {}
@@ -2078,7 +2078,7 @@ tmx_mx_solaorderentry_sail_v1_21.error_position.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message Id: Identifies a message sent by the exchange for a Participant connection. It
 -- represents the exchange identifier of the message for the current session. It is used in a
 -- connection message as a retransmission starting point. • Zeroes = start from 1st message of the
@@ -2116,7 +2116,7 @@ tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Participant: Identifies a firm referenced in the system
 
 tmx_mx_solaorderentry_sail_v1_21.executing_participant = {}
@@ -2149,7 +2149,7 @@ tmx_mx_solaorderentry_sail_v1_21.executing_participant.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Last User Sequence Id: Identifies all the incoming business messages for one connection.
 -- Must be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in
 -- message sequence.
@@ -2191,7 +2191,7 @@ tmx_mx_solaorderentry_sail_v1_21.expected_last_user_sequence_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Stated inline as String (1)
 
 tmx_mx_solaorderentry_sail_v1_21.filler_1 = {}
@@ -2219,7 +2219,7 @@ tmx_mx_solaorderentry_sail_v1_21.filler_1.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Stated inline as String (2)
 
 tmx_mx_solaorderentry_sail_v1_21.filler_2 = {}
@@ -2247,7 +2247,7 @@ tmx_mx_solaorderentry_sail_v1_21.filler_2.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 20: Stated inline as String (20)
 
 tmx_mx_solaorderentry_sail_v1_21.filler_20 = {}
@@ -2275,7 +2275,7 @@ tmx_mx_solaorderentry_sail_v1_21.filler_20.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Stated inline as String (4)
 
 tmx_mx_solaorderentry_sail_v1_21.filler_4 = {}
@@ -2303,7 +2303,7 @@ tmx_mx_solaorderentry_sail_v1_21.filler_4.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 5: Stated inline as String (5)
 
 tmx_mx_solaorderentry_sail_v1_21.filler_5 = {}
@@ -2331,7 +2331,7 @@ tmx_mx_solaorderentry_sail_v1_21.filler_5.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 6: Stated inline as Numeric (6)
 
 tmx_mx_solaorderentry_sail_v1_21.filler_6 = {}
@@ -2359,7 +2359,7 @@ tmx_mx_solaorderentry_sail_v1_21.filler_6.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Level Risk Option: Configures the Risk Netting Options: ‘ ’ = Netting is disabled T = Cancel
 -- post Trader-Team level netting N = Netting is enabled P = Cancel post Firm level netting
 
@@ -2401,7 +2401,7 @@ tmx_mx_solaorderentry_sail_v1_21.firm_level_risk_option.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Sequence Id: A numeric sequence (base 10) used to track gaps, running from 0 to 99 over and
 -- over. If the Participant detects a gap, they must reconnect with a Trader Connection message.
 
@@ -2442,7 +2442,7 @@ tmx_mx_solaorderentry_sail_v1_21.gap_sequence_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Net Exposure Action: Action related to the corresponding limit: ? = Not Set (message does
 -- not modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is
 -- reached) N = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message
@@ -2480,7 +2480,7 @@ tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Net Exposure Limit: Price format with format indicator and price mantissa: Format
 -- indicator (1) • Alpha: the price is negative (‘A’ means negative value with no decimal, ‘B’ means
 -- negative value with 1 decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the
@@ -2523,7 +2523,7 @@ tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_limit.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Group identification within the system. A group is composed of instruments.
 
 tmx_mx_solaorderentry_sail_v1_21.group = {}
@@ -2551,7 +2551,7 @@ tmx_mx_solaorderentry_sail_v1_21.group.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Filter: Group identification within the system. A group is composed of instruments.
 
 tmx_mx_solaorderentry_sail_v1_21.group_filter = {}
@@ -2584,7 +2584,7 @@ tmx_mx_solaorderentry_sail_v1_21.group_filter.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group State: Indicates the new status of the group. For message type NG, it contains one of the
 -- following values: • C = Consultation Start • E = No Cancel Period • P = Pre-opening • O = Opening
 -- • S = Continuous Trading Session • F = Consultation End • N = MOD Intervention • M = Mini-Batch •
@@ -2629,7 +2629,7 @@ tmx_mx_solaorderentry_sail_v1_21.group_state.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gtd Date: Year, Month and Day (YYYYMMDD)
 
 tmx_mx_solaorderentry_sail_v1_21.gtd_date = {}
@@ -2663,7 +2663,7 @@ tmx_mx_solaorderentry_sail_v1_21.gtd_date.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Spec: • H = Hedger • S = Speculator
 
 tmx_mx_solaorderentry_sail_v1_21.hedge_spec = {}
@@ -2696,7 +2696,7 @@ tmx_mx_solaorderentry_sail_v1_21.hedge_spec.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id Code For The Counterpart Participant: Blank, except for cross trades. For cross trades, it
 -- will be Firm ID unless Participant requests it to be hidden.
 
@@ -2730,7 +2730,7 @@ tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inactivity Interval: Number of missed heartbeats before considering the user disconnected. If set
 -- to 0, the user is never considered as disconnected by the system.
 
@@ -2771,7 +2771,7 @@ tmx_mx_solaorderentry_sail_v1_21.inactivity_interval.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: Instrument identification within a group
 
 tmx_mx_solaorderentry_sail_v1_21.instrument = {}
@@ -2799,7 +2799,7 @@ tmx_mx_solaorderentry_sail_v1_21.instrument.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Filter: Instrument identification within a group
 
 tmx_mx_solaorderentry_sail_v1_21.instrument_filter = {}
@@ -2832,7 +2832,7 @@ tmx_mx_solaorderentry_sail_v1_21.instrument_filter.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State: Instrument state: N = Normal. The instrument follows group state processing. F
 -- = Forbidden. Trading is forbidden for this instrument. Orders and quotes are rejected. R = Orders
 -- and quotes are processed in pre- opening if the group is in trading status.
@@ -2868,7 +2868,7 @@ tmx_mx_solaorderentry_sail_v1_21.instrument_state.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Exchange Message Id Sent To Participant: Identifies a message sent by the exchange for a
 -- Participant connection. It represents the exchange identifier of the message for the current
 -- session. It is used in a connection message as a retransmission starting point. • Zeroes = start
@@ -2901,7 +2901,7 @@ tmx_mx_solaorderentry_sail_v1_21.last_exchange_message_id_sent_to_participant.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last User Sequence Id Received: Identifies all the incoming business messages for one connection.
 -- Must be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in
 -- message sequence.
@@ -2948,7 +2948,7 @@ tmx_mx_solaorderentry_sail_v1_21.last_user_sequence_id_received.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last User Sequence Id Received If No Business Message Has Been Received On This Connection This
 -- Field Is Equal To Zeroes: Identifies all the incoming business messages for one connection. Must
 -- be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in message
@@ -2996,7 +2996,7 @@ tmx_mx_solaorderentry_sail_v1_21.last_user_sequence_id_received_if_no_business_m
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Group: Group identification within the system. A group is composed of instruments.
 
 tmx_mx_solaorderentry_sail_v1_21.leg_group = {}
@@ -3024,7 +3024,7 @@ tmx_mx_solaorderentry_sail_v1_21.leg_group.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument: Instrument identification within a group
 
 tmx_mx_solaorderentry_sail_v1_21.leg_instrument = {}
@@ -3052,7 +3052,7 @@ tmx_mx_solaorderentry_sail_v1_21.leg_instrument.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Number: ID of the leg of the strategy instrument. Maximum value of 40.
 
 tmx_mx_solaorderentry_sail_v1_21.leg_number = {}
@@ -3092,7 +3092,7 @@ tmx_mx_solaorderentry_sail_v1_21.leg_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Quantity Ratio: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.leg_quantity_ratio = {}
@@ -3132,7 +3132,7 @@ tmx_mx_solaorderentry_sail_v1_21.leg_quantity_ratio.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Verb: Identifies an order/quote side: B = Buy S = Sell
 
 tmx_mx_solaorderentry_sail_v1_21.leg_verb = {}
@@ -3165,7 +3165,7 @@ tmx_mx_solaorderentry_sail_v1_21.leg_verb.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Type: Type of limit: 1 = Net Exposure 2 = Long Exposure 3 = Short Exposure 4 = Net Position
 -- 5 = Long Position 6 = Short Position
 
@@ -3203,7 +3203,7 @@ tmx_mx_solaorderentry_sail_v1_21.limit_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Value: Represents price or quantity. Actual container type is context dependent. Note:
 -- Price or Quantity field contains a price when limit type is an Exposure Limit, o a quantity when
 -- limit type is a Position Limit.
@@ -3233,7 +3233,7 @@ tmx_mx_solaorderentry_sail_v1_21.limit_value.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Exposure Action: Action related to the corresponding limit: ? = Not Set (message does not
 -- modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is reached) N
 -- = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message when Limit is
@@ -3271,7 +3271,7 @@ tmx_mx_solaorderentry_sail_v1_21.long_exposure_action.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Exposure Limit: Price format with format indicator and price mantissa: Format indicator (1)
 -- • Alpha: the price is negative (‘A’ means negative value with no decimal, ‘B’ means negative
 -- value with 1 decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the price is
@@ -3314,7 +3314,7 @@ tmx_mx_solaorderentry_sail_v1_21.long_exposure_limit.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Position Action: Action related to the corresponding limit: ? = Not Set (message does not
 -- modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is reached) N
 -- = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message when Limit is
@@ -3352,7 +3352,7 @@ tmx_mx_solaorderentry_sail_v1_21.long_position_action.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Position Limit: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.long_position_limit = {}
@@ -3397,7 +3397,7 @@ tmx_mx_solaorderentry_sail_v1_21.long_position_limit.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Side: The market side of interest. Must be equal either to ‘B’ (Buy), ‘S’ (Sell) or ‘2’
 -- (Both)
 
@@ -3444,7 +3444,7 @@ tmx_mx_solaorderentry_sail_v1_21.market_side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Number Trades: Stated inline as Numeric (2)
 
 tmx_mx_solaorderentry_sail_v1_21.maximum_number_trades = {}
@@ -3484,7 +3484,7 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_number_trades.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Order Quantity: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.maximum_order_quantity = {}
@@ -3524,7 +3524,7 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_order_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Total Value: Stated inline as Numeric (8)
 
 tmx_mx_solaorderentry_sail_v1_21.maximum_total_value = {}
@@ -3569,7 +3569,7 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_total_value.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Total Volume: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.maximum_total_volume = {}
@@ -3614,7 +3614,7 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_total_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo: Free text zone, which can be used to transmit additional information for processing. No
 -- validations are carried out on this field.
 
@@ -3650,7 +3650,7 @@ tmx_mx_solaorderentry_sail_v1_21.memo.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the business message in bytes
 
 tmx_mx_solaorderentry_sail_v1_21.message_length = {}
@@ -3678,7 +3678,7 @@ tmx_mx_solaorderentry_sail_v1_21.message_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Type of message
 
 tmx_mx_solaorderentry_sail_v1_21.message_type = {}
@@ -3774,7 +3774,7 @@ tmx_mx_solaorderentry_sail_v1_21.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Types To Be Received: Type of message
 
 tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received = {}
@@ -3802,7 +3802,7 @@ tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Volume: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.minimum_volume = {}
@@ -3847,7 +3847,7 @@ tmx_mx_solaorderentry_sail_v1_21.minimum_volume.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modified Order Id: Identifies an order. Associated with Group ID and Instrument ID. It is the
 -- order key identifier.
 
@@ -3876,7 +3876,7 @@ tmx_mx_solaorderentry_sail_v1_21.modified_order_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nb Of Instruments: Stated inline as Numeric (4)
 
 tmx_mx_solaorderentry_sail_v1_21.nb_of_instruments = {}
@@ -3916,7 +3916,7 @@ tmx_mx_solaorderentry_sail_v1_21.nb_of_instruments.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Exposure Action: Action related to the corresponding limit: ? = Not Set (message does not
 -- modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is reached) N
 -- = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message when Limit is
@@ -3954,7 +3954,7 @@ tmx_mx_solaorderentry_sail_v1_21.net_exposure_action.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Exposure Limit: Price format with format indicator and price mantissa: Format indicator (1) •
 -- Alpha: the price is negative (‘A’ means negative value with no decimal, ‘B’ means negative value
 -- with 1 decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the price is positive
@@ -3997,7 +3997,7 @@ tmx_mx_solaorderentry_sail_v1_21.net_exposure_limit.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Position Action: Action related to the corresponding limit: ? = Not Set (message does not
 -- modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is reached) N
 -- = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message when Limit is
@@ -4035,7 +4035,7 @@ tmx_mx_solaorderentry_sail_v1_21.net_position_action.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Position Limit: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.net_position_limit = {}
@@ -4080,7 +4080,7 @@ tmx_mx_solaorderentry_sail_v1_21.net_position_limit.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Commands: Stated inline as Numeric (4)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_commands = {}
@@ -4120,7 +4120,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_commands.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Group Limits: Stated inline as Numeric (3)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_group_limits = {}
@@ -4160,7 +4160,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_group_limits.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Instructions Present In The Message: Stated inline as Numeric (2)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_instructions_present_in_the_message = {}
@@ -4200,7 +4200,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_instructions_present_in_the_message.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Stated inline as Numeric (2)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_legs = {}
@@ -4240,7 +4240,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_legs.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Message Types To Be Received: Stated inline as Numeric (2)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_message_types_to_be_received = {}
@@ -4280,7 +4280,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_message_types_to_be_received.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Quotes: Stated inline as Numeric (3)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_quotes = {}
@@ -4320,7 +4320,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_quotes.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Quotes In Error: Stated inline as Numeric (3)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_quotes_in_error = {}
@@ -4360,7 +4360,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_quotes_in_error.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trader Teams: Stated inline as Numeric (3)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_trader_teams = {}
@@ -4400,7 +4400,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_trader_teams.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Traders In Team: Stated inline as Numeric (3)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_traders_in_team = {}
@@ -4440,7 +4440,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_traders_in_team.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Usage Blocks: Stated inline as Numeric (4)
 
 tmx_mx_solaorderentry_sail_v1_21.number_of_usage_blocks = {}
@@ -4480,7 +4480,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_usage_blocks.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Indicates how the Participant's position will be handled by the clearing system:
 
 tmx_mx_solaorderentry_sail_v1_21.open_close = {}
@@ -4535,7 +4535,7 @@ tmx_mx_solaorderentry_sail_v1_21.open_close.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Identifies an order. Associated with Group ID and Instrument ID. It is the order key
 -- identifier.
 
@@ -4564,7 +4564,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Indicates the order type: O = Order Q = Quote
 
 tmx_mx_solaorderentry_sail_v1_21.order_type = {}
@@ -4597,7 +4597,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Message Type Af Gz Ml Ox Or Rq: Type of message
 
 tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq = {}
@@ -4625,7 +4625,7 @@ tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Id: First Order ID assigned to the order by the system
 
 tmx_mx_solaorderentry_sail_v1_21.original_order_id = {}
@@ -4653,7 +4653,7 @@ tmx_mx_solaorderentry_sail_v1_21.original_order_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Reference Id: References either the Original Order ID of the traded order, or the Quote
 -- ID of the quote that has traded
 
@@ -4682,7 +4682,7 @@ tmx_mx_solaorderentry_sail_v1_21.original_reference_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Md 5 Encryption: Contact MX’s Technical Help Desk for details. (MD5 Encryption)
 
 tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption = {}
@@ -4710,7 +4710,7 @@ tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Preceding User Sequence Id Received Zeroes If None: Identifies all the incoming business messages
 -- for one connection. Must be sequential and start at 1 at the beginning of the day. Used by SOLA®
 -- to track gaps in message sequence.
@@ -4752,7 +4752,7 @@ tmx_mx_solaorderentry_sail_v1_21.preceding_user_sequence_id_received_zeroes_if_n
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price format with format indicator and price mantissa: Format indicator (1) • Alpha: the
 -- price is negative (‘A’ means negative value with no decimal, ‘B’ means negative value with 1
 -- decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the price is positive (‘0’
@@ -4795,7 +4795,7 @@ tmx_mx_solaorderentry_sail_v1_21.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 4: Price format with format indicator and price mantissa
 
 tmx_mx_solaorderentry_sail_v1_21.price_4 = {}
@@ -4830,7 +4830,7 @@ tmx_mx_solaorderentry_sail_v1_21.price_4.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 6: Price format with format indicator and price mantissa
 
 tmx_mx_solaorderentry_sail_v1_21.price_6 = {}
@@ -4865,7 +4865,7 @@ tmx_mx_solaorderentry_sail_v1_21.price_6.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 8: Price format with format indicator and price mantissa
 
 tmx_mx_solaorderentry_sail_v1_21.price_8 = {}
@@ -4900,7 +4900,7 @@ tmx_mx_solaorderentry_sail_v1_21.price_8.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Must contain one of the following Price Types: C = Committed L = Limit (price set in
 -- message) O = At opening price M = At best opposite price (Top Order)
 
@@ -4936,7 +4936,7 @@ tmx_mx_solaorderentry_sail_v1_21.price_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protection Type Advanced Protection Advanced Protection Disabled: Type of protection requested by
 -- the Bulk Quote Participant (BQP): A = Advanced Protection N = Advanced Protection Disabled Note:
 -- If no RP: Bulk Quote Participant (BQP) Protection Subscription message is sent, MX will assume
@@ -4973,7 +4973,7 @@ tmx_mx_solaorderentry_sail_v1_21.protection_type_advanced_protection_advanced_pr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Id: Version of the protocol used by this connection
 
 tmx_mx_solaorderentry_sail_v1_21.protocol_id = {}
@@ -5001,7 +5001,7 @@ tmx_mx_solaorderentry_sail_v1_21.protocol_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.quantity = {}
@@ -5046,7 +5046,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity 2: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.quantity_2 = {}
@@ -5091,7 +5091,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_2.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity 4: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.quantity_4 = {}
@@ -5136,7 +5136,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_4.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity 6: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.quantity_6 = {}
@@ -5181,7 +5181,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_6.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Remaining: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.quantity_remaining = {}
@@ -5221,7 +5221,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_remaining.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Sign: For an order or quote update, it identifies how to handle the quantity: ‘+’ adds
 -- the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the booked
 -- quantity ‘=’ replaces the booked quantity with the incoming quantity
@@ -5257,7 +5257,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_sign.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Sign Or: For an order or quote update, it identifies how to handle the quantity: ‘+’
 -- adds the incoming quantity to the booked quantity ‘-’ subtracts the incoming quantity from the
 -- booked quantity ‘=’ replaces the booked quantity with the incoming quantity
@@ -5293,7 +5293,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_sign_or.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Term: If included, must contain one of the following values: ‘ ’ = None D = Disclosed M
 -- = Minimum
 
@@ -5332,7 +5332,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_term.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Traded: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.quantity_traded = {}
@@ -5372,7 +5372,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_traded.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id Identifies Traders Quote On This Group: Identifies an order. Associated with Group ID
 -- and Instrument ID. It is the order key identifier.
 
@@ -5401,7 +5401,7 @@ tmx_mx_solaorderentry_sail_v1_21.quote_id_identifies_traders_quote_on_this_group
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Identifier On This Group: Identifies an order. Associated with Group ID and Instrument ID.
 -- It is the order key identifier.
 
@@ -5430,7 +5430,7 @@ tmx_mx_solaorderentry_sail_v1_21.quote_identifier_on_this_group.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Number: Stated inline as Numeric (3)
 
 tmx_mx_solaorderentry_sail_v1_21.quote_number = {}
@@ -5470,7 +5470,7 @@ tmx_mx_solaorderentry_sail_v1_21.quote_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Received Message Type: Type of message
 
 tmx_mx_solaorderentry_sail_v1_21.received_message_type = {}
@@ -5498,7 +5498,7 @@ tmx_mx_solaorderentry_sail_v1_21.received_message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Received User Sequence Id: Identifies all the incoming business messages for one connection. Must
 -- be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in message
 -- sequence.
@@ -5540,7 +5540,7 @@ tmx_mx_solaorderentry_sail_v1_21.received_user_sequence_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Id Order Id Or Quote Id: Identifies an order. Associated with Group ID and Instrument
 -- ID. It is the order key identifier.
 
@@ -5569,7 +5569,7 @@ tmx_mx_solaorderentry_sail_v1_21.reference_id_order_id_or_quote_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset All Groups: Y = Yes N = No
 
 tmx_mx_solaorderentry_sail_v1_21.reset_all_groups = {}
@@ -5602,7 +5602,7 @@ tmx_mx_solaorderentry_sail_v1_21.reset_all_groups.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Identifies the current Session ID. If set to blank spaces, means that the Participant
 -- wants to connect to the current Session ID.
 
@@ -5636,7 +5636,7 @@ tmx_mx_solaorderentry_sail_v1_21.session_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Exposure Action: Action related to the corresponding limit: ? = Not Set (message does not
 -- modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is reached) N
 -- = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message when Limit is
@@ -5674,7 +5674,7 @@ tmx_mx_solaorderentry_sail_v1_21.short_exposure_action.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Exposure Limit: Price format with format indicator and price mantissa: Format indicator (1)
 -- • Alpha: the price is negative (‘A’ means negative value with no decimal, ‘B’ means negative
 -- value with 1 decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the price is
@@ -5717,7 +5717,7 @@ tmx_mx_solaorderentry_sail_v1_21.short_exposure_limit.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Position Action: Action related to the corresponding limit: ? = Not Set (message does not
 -- modify the Limit) E = Enforce Limit (by rejecting and eliminating orders when Limit is reached) N
 -- = None (Limit is disabled) W = Warning (by sending an MN: Risk Limits Usage message when Limit is
@@ -5755,7 +5755,7 @@ tmx_mx_solaorderentry_sail_v1_21.short_position_action.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Position Limit: Number of contracts or shares
 
 tmx_mx_solaorderentry_sail_v1_21.short_position_limit = {}
@@ -5800,7 +5800,7 @@ tmx_mx_solaorderentry_sail_v1_21.short_position_limit.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Price Term: If included, must contain one of the following values: ‘ ’ = None S = Stop
 -- order
 
@@ -5836,7 +5836,7 @@ tmx_mx_solaorderentry_sail_v1_21.special_price_term.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Trade Indicator: Identifies a particular TradeType: ‘ ’ = Normal Trade A = As Of Trade B
 -- = Block Trade C = Contingent Trade D = Cross E = Exchange For Physical H = Hidden Trade I =
 -- Implied J = Delta Trade K = Committed Block L = Late Trade M = For future use N = For future use
@@ -5929,7 +5929,7 @@ tmx_mx_solaorderentry_sail_v1_21.special_trade_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message In Error: Stated inline as String (100)
 
 tmx_mx_solaorderentry_sail_v1_21.start_of_message_in_error = {}
@@ -5954,7 +5954,7 @@ tmx_mx_solaorderentry_sail_v1_21.start_of_message_in_error.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Provides the outcome reserved for the order that is the subject of the entry,
 -- modification, or cancellation: ‘ ’ = Put in the order book (having possibly been partially
 -- executed) A = Cancelled by the Trader C = Eliminated by the Circuit Breaker E = Order eliminated
@@ -6036,7 +6036,7 @@ tmx_mx_solaorderentry_sail_v1_21.status.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Group: Group identification within the system. A group is composed of instruments.
 
 tmx_mx_solaorderentry_sail_v1_21.strategy_group = {}
@@ -6064,7 +6064,7 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_group.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Instrument: Instrument identification within a group
 
 tmx_mx_solaorderentry_sail_v1_21.strategy_instrument = {}
@@ -6092,7 +6092,7 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_instrument.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Instrument Id: Identifies the strategy Instrument ID that has traded in the system
 
 tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id = {}
@@ -6120,7 +6120,7 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trade Number: Trade number of the strategy order as specified in the NT message of the
 -- strategy
 
@@ -6161,7 +6161,7 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_trade_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Verb Side: Verb of the strategy order as specified in the NT: Execution Notice message
 -- of the strategy
 
@@ -6190,7 +6190,7 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_verb_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Team Level Risk Option: Configures the Risk Netting Options: ‘ ’ = Netting is disabled T = Cancel
 -- post Trader-Team level netting N = Netting is enabled P = Cancel post Firm level netting
 
@@ -6232,7 +6232,7 @@ tmx_mx_solaorderentry_sail_v1_21.team_level_risk_option.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Memo: Text entered by the MOD when it is a manual trade entry
 
 tmx_mx_solaorderentry_sail_v1_21.trade_memo = {}
@@ -6257,7 +6257,7 @@ tmx_mx_solaorderentry_sail_v1_21.trade_memo.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Identifies the trade number for an Instrument and one day
 
 tmx_mx_solaorderentry_sail_v1_21.trade_number = {}
@@ -6297,7 +6297,7 @@ tmx_mx_solaorderentry_sail_v1_21.trade_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price format with format indicator and price mantissa: Format indicator (1) • Alpha:
 -- the price is negative (‘A’ means negative value with no decimal, ‘B’ means negative value with 1
 -- decimal, ‘C’ means negative value with 2 decimals, etc.) • Numeric: the price is positive (‘0’
@@ -6340,7 +6340,7 @@ tmx_mx_solaorderentry_sail_v1_21.trade_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Identifies the origin of the Trade: F = Traded during continuous trading following
 -- FIFO algorithm M = Trade entered by MOD O = Traded during opening
 
@@ -6375,7 +6375,7 @@ tmx_mx_solaorderentry_sail_v1_21.trade_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader: Last four (4) Characters of the Trader ID
 
 tmx_mx_solaorderentry_sail_v1_21.trader = {}
@@ -6403,7 +6403,7 @@ tmx_mx_solaorderentry_sail_v1_21.trader.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: Identifies the Trader: 4 first characters = Firm identifier 4 last characters = Trader
 -- identifier
 
@@ -6432,7 +6432,7 @@ tmx_mx_solaorderentry_sail_v1_21.trader_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Engine Timestamp Local Hhmmss: User message or trading engine timestamp, Local, HHMMSS
 
 tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss = {}
@@ -6469,7 +6469,7 @@ tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Engine Timestamp Of The Trade Local Hhmmss: User message or trading engine timestamp,
 -- Local, HHMMSS
 
@@ -6507,7 +6507,7 @@ tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhm
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Cancellation: Type of cancellation: A = All Q = QuotesOnly O = OrdersOnly S =
 -- StopOrdersOnly M = MarketOrdersOnly
 
@@ -6544,7 +6544,7 @@ tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Cancellation Only Q Quotes Only Can Be Returned: Type of cancellation: A = All Q =
 -- QuotesOnly O = OrdersOnly S = StopOrdersOnly M = MarketOrdersOnly
 
@@ -6581,7 +6581,7 @@ tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_only_q_quotes_only_can_be_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Cancellation Q Quotes Only: Type of cancellation: A = All Q = QuotesOnly O = OrdersOnly S
 -- = StopOrdersOnly M = MarketOrdersOnly
 
@@ -6618,7 +6618,7 @@ tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_q_quotes_only.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usage Group: Group identification within the system. A group is composed of instruments.
 
 tmx_mx_solaorderentry_sail_v1_21.usage_group = {}
@@ -6651,7 +6651,7 @@ tmx_mx_solaorderentry_sail_v1_21.usage_group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usage Status: Status of current usage vs limit: I = Info (current usage is below the warning
 -- level) L = Limit (usage is at or above the limit) R = Rejection (an order was rejected because
 -- either the limit is reached, or accepting the order would cause the limit to be exceeded) W =
@@ -6689,7 +6689,7 @@ tmx_mx_solaorderentry_sail_v1_21.usage_status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Usage Trader: Last four (4) Characters of the Trader ID
 
 tmx_mx_solaorderentry_sail_v1_21.usage_trader = {}
@@ -6722,7 +6722,7 @@ tmx_mx_solaorderentry_sail_v1_21.usage_trader.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: Identifies the Participant for a given connection. User ID must be referenced in the
 -- SOLA® configuration database.
 
@@ -6751,7 +6751,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Message Timestamp Local Hhmmss: User message or trading engine timestamp, Local, HHMMSS
 
 tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss = {}
@@ -6788,7 +6788,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Sequence Id: Identifies all the incoming business messages for one connection. Must be
 -- sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in message
 -- sequence.
@@ -6835,7 +6835,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_sequence_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Sequence Id First User Sequence Id For Nextcurrent Heartbeat Period: Identifies all the
 -- incoming business messages for one connection. Must be sequential and start at 1 at the beginning
 -- of the day. Used by SOLA® to track gaps in message sequence.
@@ -6877,7 +6877,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_sequence_id_first_user_sequence_id_for_nex
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Timestamp Local Hhmmss: User message or trading engine timestamp, Local, HHMMSS
 
 tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss = {}
@@ -6914,7 +6914,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Verb: Identifies an order/quote side: B = Buy S = Sell
 
 tmx_mx_solaorderentry_sail_v1_21.verb = {}
@@ -6947,7 +6947,7 @@ tmx_mx_solaorderentry_sail_v1_21.verb.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Verb Side: Identifies an order/quote side: B = Buy S = Sell
 
 tmx_mx_solaorderentry_sail_v1_21.verb_side = {}
@@ -6985,7 +6985,7 @@ end
 -- Dissect Tmx Mx SolaOrderEntry Sail 1.21
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outgoing Messages Header: The guide states these fields once, as the Outgoing Messages Header,
 -- for every business message the Exchange sends. Message Type is read by the packet before the
 -- branch, so it is not repeated here.
@@ -7041,7 +7041,7 @@ tmx_mx_solaorderentry_sail_v1_21.outgoing_messages_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Quote With Side Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.request_for_quote_with_side_acknowledgement = {}
@@ -7099,7 +7099,7 @@ tmx_mx_solaorderentry_sail_v1_21.request_for_quote_with_side_acknowledgement.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Data: The guide states this field once, as Owner Data, for every message that carries it.
 
 tmx_mx_solaorderentry_sail_v1_21.owner_data = {}
@@ -7141,7 +7141,7 @@ tmx_mx_solaorderentry_sail_v1_21.owner_data.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Data: The guide states these fields once, as Clearing Data, for every message that
 -- carries them.
 
@@ -7204,7 +7204,7 @@ tmx_mx_solaorderentry_sail_v1_21.clearing_data.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Notice By Mod Or System: This triggered message is sent by the Exchange to
 -- report the cancellation of an order by the MOD or by the System. This message has the same number
 -- of bytes and format as the KE: Order Acknowledgement, KM: Order Modification Acknowledgement and
@@ -7301,7 +7301,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_cancellation_notice_by_mod_or_system.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Execution Cancellation Notice: This message is sent by the Exchange to report the execution
 -- of a cancellation by the MOD for a leg of the strategy trade. This message has the same number of
 -- bytes and format as the NL: Leg Execution Notice message.
@@ -7441,7 +7441,7 @@ tmx_mx_solaorderentry_sail_v1_21.leg_execution_cancellation_notice.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Cancellation Notice: This message is sent by the Exchange to report the execution of a
 -- trade cancellation by the MOD. This message has the same number of bytes and format as the NT:
 -- SAIL Execution Notice messages.
@@ -7561,7 +7561,7 @@ tmx_mx_solaorderentry_sail_v1_21.execution_cancellation_notice.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Notice
 
 tmx_mx_solaorderentry_sail_v1_21.execution_notice = {}
@@ -7679,7 +7679,7 @@ tmx_mx_solaorderentry_sail_v1_21.execution_notice.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancellation Of All Quotes Notice
 
 tmx_mx_solaorderentry_sail_v1_21.cancellation_of_all_quotes_notice = {}
@@ -7737,7 +7737,7 @@ tmx_mx_solaorderentry_sail_v1_21.cancellation_of_all_quotes_notice.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterpart Owner Data: Owner Data of the counterpart, which NO: Overstepped Order or Quote
 -- Notice carries.
 
@@ -7780,7 +7780,7 @@ tmx_mx_solaorderentry_sail_v1_21.counterpart_owner_data.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Overstepped Order Or Quote Notice
 
 tmx_mx_solaorderentry_sail_v1_21.overstepped_order_or_quote_notice = {}
@@ -7858,7 +7858,7 @@ tmx_mx_solaorderentry_sail_v1_21.overstepped_order_or_quote_notice.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Execution Notice
 
 tmx_mx_solaorderentry_sail_v1_21.leg_execution_notice = {}
@@ -7996,7 +7996,7 @@ tmx_mx_solaorderentry_sail_v1_21.leg_execution_notice.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State Change
 
 tmx_mx_solaorderentry_sail_v1_21.instrument_state_change = {}
@@ -8050,7 +8050,7 @@ tmx_mx_solaorderentry_sail_v1_21.instrument_state_change.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group State Change
 
 tmx_mx_solaorderentry_sail_v1_21.group_state_change = {}
@@ -8100,7 +8100,7 @@ tmx_mx_solaorderentry_sail_v1_21.group_state_change.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Excluded Instrument Notice Occurrence: The guide states this block as (1 to 200 occurrences).
 
 tmx_mx_solaorderentry_sail_v1_21.excluded_instrument_notice_occurrence = {}
@@ -8148,7 +8148,7 @@ tmx_mx_solaorderentry_sail_v1_21.excluded_instrument_notice_occurrence.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Excluded Instrument Notice: This message is sent by the Exchange to specify a list of instruments
 -- excluded from the next KG: Global Cancellation Confirmation or NP: Cancellation of All Quotes
 -- Notice messages.
@@ -8239,7 +8239,7 @@ tmx_mx_solaorderentry_sail_v1_21.excluded_instrument_notice.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Limits Usage Occurrence: The guide states this block as (1 to 350 occurrences).
 
 tmx_mx_solaorderentry_sail_v1_21.risk_limits_usage_occurrence = {}
@@ -8307,7 +8307,7 @@ tmx_mx_solaorderentry_sail_v1_21.risk_limits_usage_occurrence.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Limits Usage
 
 tmx_mx_solaorderentry_sail_v1_21.risk_limits_usage = {}
@@ -8368,7 +8368,7 @@ tmx_mx_solaorderentry_sail_v1_21.risk_limits_usage.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Command Acknowledgement Occurrence: The guide states this block as (1 to 1000 occurrences).
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_command_acknowledgement_occurrence = {}
@@ -8420,7 +8420,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_command_acknowledgement_occurrence.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Command Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_command_acknowledgement = {}
@@ -8481,7 +8481,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_command_acknowledgement.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Acknowledgement Occurrence: The guide states this block as (1 to 280 occurrences).
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_acknowledgement_occurrence = {}
@@ -8533,7 +8533,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_acknowledgement_occurrence.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_acknowledgement = {}
@@ -8604,7 +8604,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_acknowledgement.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Acknowledgement: This message is to acknowledge an XE: Order Cancellation
 -- message. This message has the same number of bytes and format as the KE: Order Acknowledgement
 -- (the extensive list of fields is only described there), the KM: Order Modification
@@ -8701,7 +8701,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_cancellation_acknowledgement.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Standard Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.standard_acknowledgement = {}
@@ -8751,7 +8751,7 @@ tmx_mx_solaorderentry_sail_v1_21.standard_acknowledgement.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Strategy Instrument Acknowledgement Leg Definition Repeating Block: The guide states this
 -- block as (2 to 4 occurrences).
 
@@ -8820,7 +8820,7 @@ tmx_mx_solaorderentry_sail_v1_21.new_strategy_instrument_acknowledgement_leg_def
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Strategy Instrument Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.new_strategy_instrument_acknowledgement = {}
@@ -8896,7 +8896,7 @@ tmx_mx_solaorderentry_sail_v1_21.new_strategy_instrument_acknowledgement.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modification Acknowledgement: This message is sent by the Exchange to acknowledge an OM:
 -- Order Modification message. This message has the same format as the KE: Order Acknowledgement
 -- (the extensive list of fields is only described there), KZ: Order Cancellation Acknowledgement
@@ -8993,7 +8993,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_modification_acknowledgement.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Cancellation Confirmation
 
 tmx_mx_solaorderentry_sail_v1_21.global_cancellation_confirmation = {}
@@ -9047,7 +9047,7 @@ tmx_mx_solaorderentry_sail_v1_21.global_cancellation_confirmation.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.order_acknowledgement = {}
@@ -9141,7 +9141,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_acknowledgement.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Data Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_data_acknowledgement = {}
@@ -9195,7 +9195,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_data_acknowledgement.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Notice
 
 tmx_mx_solaorderentry_sail_v1_21.error_notice = {}
@@ -9245,7 +9245,7 @@ tmx_mx_solaorderentry_sail_v1_21.error_notice.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reply
 
 tmx_mx_solaorderentry_sail_v1_21.order_reply = {}
@@ -9327,7 +9327,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_reply.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmission
 
 tmx_mx_solaorderentry_sail_v1_21.end_of_transmission = {}
@@ -9377,7 +9377,7 @@ tmx_mx_solaorderentry_sail_v1_21.end_of_transmission.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.disconnection_acknowledgement = {}
@@ -9423,7 +9423,7 @@ tmx_mx_solaorderentry_sail_v1_21.disconnection_acknowledgement.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Error Notice
 
 tmx_mx_solaorderentry_sail_v1_21.technical_error_notice = {}
@@ -9485,7 +9485,7 @@ tmx_mx_solaorderentry_sail_v1_21.technical_error_notice.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Out Of Sequence
 
 tmx_mx_solaorderentry_sail_v1_21.out_of_sequence = {}
@@ -9535,7 +9535,7 @@ tmx_mx_solaorderentry_sail_v1_21.out_of_sequence.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Question
 
 tmx_mx_solaorderentry_sail_v1_21.heartbeat_question = {}
@@ -9585,7 +9585,7 @@ tmx_mx_solaorderentry_sail_v1_21.heartbeat_question.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Instruction Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_acknowledgement = {}
@@ -9631,7 +9631,7 @@ tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_acknowledgement.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Connection Acknowledgement
 
 tmx_mx_solaorderentry_sail_v1_21.connection_acknowledgement = {}
@@ -9677,7 +9677,7 @@ tmx_mx_solaorderentry_sail_v1_21.connection_acknowledgement.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message: The message the header dispatches to, chosen by its message type.
 
 tmx_mx_solaorderentry_sail_v1_21.exchange_message = {}
@@ -9726,7 +9726,7 @@ tmx_mx_solaorderentry_sail_v1_21.exchange_message.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Packet: Mx Sail Tcp packet the Exchange sends
 
 tmx_mx_solaorderentry_sail_v1_21.exchange_packet = {}
@@ -9769,7 +9769,7 @@ tmx_mx_solaorderentry_sail_v1_21.exchange_packet.dissect = function(buffer, pack
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incoming Messages Header: The guide states these fields once, as the Incoming Messages Header,
 -- for every business message a Participant sends. Message Type is read by the packet before the
 -- branch, so it is not repeated here.
@@ -9821,7 +9821,7 @@ tmx_mx_solaorderentry_sail_v1_21.incoming_messages_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation
 
 tmx_mx_solaorderentry_sail_v1_21.order_cancellation = {}
@@ -9875,7 +9875,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_cancellation.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Quote
 
 tmx_mx_solaorderentry_sail_v1_21.request_for_quote = {}
@@ -9929,7 +9929,7 @@ tmx_mx_solaorderentry_sail_v1_21.request_for_quote.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Participant Bqp Protection Subscription
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_participant_bqp_protection_subscription = {}
@@ -9979,7 +9979,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_participant_bqp_protection_subscript
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sail Request For Quote With Side
 
 tmx_mx_solaorderentry_sail_v1_21.sail_request_for_quote_with_side = {}
@@ -10037,7 +10037,7 @@ tmx_mx_solaorderentry_sail_v1_21.sail_request_for_quote_with_side.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_occurrence = {}
@@ -10105,7 +10105,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_occurrence.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote: This is a set of messages sent by the Participant to enter Bulk Quotes. The second
 -- letter of Message Type indicates the quantity and price formats. It is acknowledged by the LA:
 -- Bulk Quote Acknowledgement message.
@@ -10178,7 +10178,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 8 Quantity 8 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_8_occurrence = {}
@@ -10246,7 +10246,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_8_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 8 Quantity 8: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -10319,7 +10319,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_8.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 6 Quantity 8 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_8_occurrence = {}
@@ -10387,7 +10387,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_8_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 6 Quantity 8: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -10460,7 +10460,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_8.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 4 Quantity 8 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_8_occurrence = {}
@@ -10528,7 +10528,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_8_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 4 Quantity 8: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -10601,7 +10601,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_8.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 10 Quantity 6 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_10_quantity_6_occurrence = {}
@@ -10669,7 +10669,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_10_quantity_6_occurrence.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 10 Quantity 6: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -10742,7 +10742,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_10_quantity_6.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 8 Quantity 6 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_6_occurrence = {}
@@ -10810,7 +10810,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_6_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 8 Quantity 6: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -10883,7 +10883,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_6.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 6 Quantity 6 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_6_occurrence = {}
@@ -10951,7 +10951,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_6_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 6 Quantity 6: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -11024,7 +11024,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_6.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 4 Quantity 6 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_6_occurrence = {}
@@ -11092,7 +11092,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_6_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 4 Quantity 6: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -11165,7 +11165,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_6.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 10 Quantity 4 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_10_quantity_4_occurrence = {}
@@ -11233,7 +11233,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_10_quantity_4_occurrence.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 10 Quantity 4: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -11306,7 +11306,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_10_quantity_4.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 8 Quantity 4 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_4_occurrence = {}
@@ -11374,7 +11374,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_4_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 8 Quantity 4: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -11447,7 +11447,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_4.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 6 Quantity 4 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_4_occurrence = {}
@@ -11515,7 +11515,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_4_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 6 Quantity 4: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -11588,7 +11588,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_4.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 4 Quantity 4 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_4_occurrence = {}
@@ -11656,7 +11656,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_4_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 4 Quantity 4: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -11729,7 +11729,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_4.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 10 Quantity 2 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_10_quantity_2_occurrence = {}
@@ -11797,7 +11797,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_10_quantity_2_occurrence.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 10 Quantity 2: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -11870,7 +11870,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_10_quantity_2.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 8 Quantity 2 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_2_occurrence = {}
@@ -11938,7 +11938,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_2_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 8 Quantity 2: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -12011,7 +12011,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_8_quantity_2.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 6 Quantity 2 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_2_occurrence = {}
@@ -12079,7 +12079,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_2_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 6 Quantity 2: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -12152,7 +12152,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_6_quantity_2.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 4 Quantity 2 Occurrence: 1 to 280 occurrences
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_2_occurrence = {}
@@ -12220,7 +12220,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_2_occurrence.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Price 4 Quantity 2: This is a set of messages sent by the Participant to enter Bulk
 -- Quotes. The second letter of Message Type indicates the quantity and price formats. It is
 -- acknowledged by the LA: Bulk Quote Acknowledgement message.
@@ -12293,7 +12293,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_price_4_quantity_2.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Selling Owner Data: Owner Data for the selling side, which OX: Cross Entry carries alongside the
 -- other side.
 
@@ -12336,7 +12336,7 @@ tmx_mx_solaorderentry_sail_v1_21.selling_owner_data.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Owner Data: Owner Data for the buying side, which OX: Cross Entry carries alongside the
 -- other side.
 
@@ -12379,7 +12379,7 @@ tmx_mx_solaorderentry_sail_v1_21.buying_owner_data.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Selling Clearing Data: Clearing Data for the selling side, which OX: Cross Entry carries
 -- alongside the other side.
 
@@ -12442,7 +12442,7 @@ tmx_mx_solaorderentry_sail_v1_21.selling_clearing_data.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Clearing Data: Clearing Data for the buying side, which OX: Cross Entry carries alongside
 -- the other side.
 
@@ -12505,7 +12505,7 @@ tmx_mx_solaorderentry_sail_v1_21.buying_clearing_data.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Entry
 
 tmx_mx_solaorderentry_sail_v1_21.cross_entry = {}
@@ -12595,7 +12595,7 @@ tmx_mx_solaorderentry_sail_v1_21.cross_entry.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Strategy Instrument Leg Definition Repeating Block: The guide states this block as (2 to 4
 -- occurrences).
 
@@ -12664,7 +12664,7 @@ tmx_mx_solaorderentry_sail_v1_21.new_strategy_instrument_leg_definition_repeatin
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Strategy Instrument
 
 tmx_mx_solaorderentry_sail_v1_21.new_strategy_instrument = {}
@@ -12725,7 +12725,7 @@ tmx_mx_solaorderentry_sail_v1_21.new_strategy_instrument.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modification
 
 tmx_mx_solaorderentry_sail_v1_21.order_modification = {}
@@ -12863,7 +12863,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_modification.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry
 
 tmx_mx_solaorderentry_sail_v1_21.order_entry = {}
@@ -12989,7 +12989,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_entry.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set Global Risk Limits
 
 tmx_mx_solaorderentry_sail_v1_21.set_global_risk_limits = {}
@@ -13091,7 +13091,7 @@ tmx_mx_solaorderentry_sail_v1_21.set_global_risk_limits.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set Group Risk Limits Occurrence: The guide states this block as (1 to 100 occurrences).
 
 tmx_mx_solaorderentry_sail_v1_21.set_group_risk_limits_occurrence = {}
@@ -13203,7 +13203,7 @@ tmx_mx_solaorderentry_sail_v1_21.set_group_risk_limits_occurrence.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Set Group Risk Limits
 
 tmx_mx_solaorderentry_sail_v1_21.set_group_risk_limits = {}
@@ -13269,7 +13269,7 @@ tmx_mx_solaorderentry_sail_v1_21.set_group_risk_limits.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Global Cancellation
 
 tmx_mx_solaorderentry_sail_v1_21.user_global_cancellation = {}
@@ -13327,7 +13327,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_global_cancellation.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Cancellation
 
 tmx_mx_solaorderentry_sail_v1_21.global_cancellation = {}
@@ -13377,7 +13377,7 @@ tmx_mx_solaorderentry_sail_v1_21.global_cancellation.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Risk Config Trader Team Trader: The guide states this block as (1 to 200 occurrences).
 
 tmx_mx_solaorderentry_sail_v1_21.firm_risk_config_trader_team_trader = {}
@@ -13425,7 +13425,7 @@ tmx_mx_solaorderentry_sail_v1_21.firm_risk_config_trader_team_trader.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Risk Config Trader Team: The guide states this block as (1 to 5 occurrences).
 
 tmx_mx_solaorderentry_sail_v1_21.firm_risk_config_trader_team = {}
@@ -13492,7 +13492,7 @@ tmx_mx_solaorderentry_sail_v1_21.firm_risk_config_trader_team.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Risk Config: This message is sent by the Participant to configure Trader Teams and Risk
 -- Netting options. It is acknowledged by the LB: Bulk Command Acknowledgement message.
 
@@ -13560,7 +13560,7 @@ tmx_mx_solaorderentry_sail_v1_21.firm_risk_config.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Data
 
 tmx_mx_solaorderentry_sail_v1_21.bulk_quote_data = {}
@@ -13662,7 +13662,7 @@ tmx_mx_solaorderentry_sail_v1_21.bulk_quote_data.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Request
 
 tmx_mx_solaorderentry_sail_v1_21.order_request = {}
@@ -13704,7 +13704,7 @@ tmx_mx_solaorderentry_sail_v1_21.order_request.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Disconnection
 
 tmx_mx_solaorderentry_sail_v1_21.user_disconnection = {}
@@ -13750,7 +13750,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_disconnection.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response
 
 tmx_mx_solaorderentry_sail_v1_21.heartbeat_response = {}
@@ -13800,7 +13800,7 @@ tmx_mx_solaorderentry_sail_v1_21.heartbeat_response.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Instruction Occurrence: The guide states this block as (1 to 99 occurrences).
 
 tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_occurrence = {}
@@ -13856,7 +13856,7 @@ tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_occurrence.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Instruction
 
 tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction = {}
@@ -13912,7 +13912,7 @@ tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Connection Occurrence: The guide states this block as (1 to 99 occurrences).
 
 tmx_mx_solaorderentry_sail_v1_21.user_connection_occurrence = {}
@@ -13960,7 +13960,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_connection_occurrence.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Connection
 
 tmx_mx_solaorderentry_sail_v1_21.user_connection = {}
@@ -14051,7 +14051,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_connection.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message: The message the header dispatches to, chosen by its message type.
 
 tmx_mx_solaorderentry_sail_v1_21.firm_message = {}
@@ -14105,7 +14105,7 @@ tmx_mx_solaorderentry_sail_v1_21.firm_message.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Packet: Mx Sail Tcp packet a Participant sends
 
 tmx_mx_solaorderentry_sail_v1_21.firm_packet = {}

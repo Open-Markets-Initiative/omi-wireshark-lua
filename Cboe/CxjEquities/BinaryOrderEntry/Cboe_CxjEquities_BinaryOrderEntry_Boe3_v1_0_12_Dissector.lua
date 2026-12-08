@@ -213,7 +213,7 @@ local tree = {
 -- Cboe CxjEquities BinaryOrderEntry Boe3 1.0.12 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Used by a trading participant to provide a broker cross reference
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.account = {}
@@ -259,7 +259,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.account.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Liquidity Indicator: Indicates whether the trade added or removed liquidity
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.base_liquidity_indicator = {}
@@ -312,7 +312,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.base_liquidity_indicator.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Orig On Reject: Cancel original order if modification fails
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_orig_on_reject = {}
@@ -365,7 +365,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_orig_on_reject.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: See Section 4.5 - Order Reason Codes
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_reason = {}
@@ -454,7 +454,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Reason: See Section 4.5 - Order Reason Codes
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_reject_reason = {}
@@ -543,7 +543,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_reject_reason.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Order Count: Number of orders cancelled
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancelled_order_count = {}
@@ -571,7 +571,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancelled_order_count.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: The capacity for the order. Required on all orders
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.capacity = {}
@@ -621,7 +621,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.capacity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Margin: Indicates the type of cash or margin order
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cash_margin = {}
@@ -674,7 +674,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cash_margin.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: Unique Id chosen by the participant
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cl_ord_id = {}
@@ -720,7 +720,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cl_ord_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sequence: Last inbound (TPH to CFE) message sequence number processed by CFE on this port.
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.client_sequence = {}
@@ -748,7 +748,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.client_sequence.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Company Id: Up to 4 alphanumeric characters to identify the order entry firm. This field is not
 -- validated
 
@@ -795,7 +795,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.company_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message Type: type of message
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_type = {}
@@ -840,7 +840,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Execution Id. Unique across all matching units on a given day
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exec_id = {}
@@ -868,7 +868,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exec_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: Required for GTD order (TimeInForce = 6), ExpireTime specifies the date-time (in
 -- UTC) when the order expires
 
@@ -897,7 +897,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.expire_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message Type: type of message
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_type = {}
@@ -935,7 +935,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Capacity: Capacity of the order
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_capacity = {}
@@ -991,7 +991,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_capacity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of this fill
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_px = {}
@@ -1025,7 +1025,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_px.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares: Executed quantity
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_shares = {}
@@ -1053,7 +1053,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.last_shares.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity still open for further execution. If zero, the order is complete
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.leaves_qty = {}
@@ -1081,7 +1081,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.leaves_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted, or the reason for the rejection.
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_status = {}
@@ -1120,7 +1120,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Text: Human-readable text with additional information about the reason for
 -- rejection. ASCII NUL (0x00) filled on the right, if necessary.
 
@@ -1167,7 +1167,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_text.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: reason for the logout
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason = {}
@@ -1201,7 +1201,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason Text: Human-readable text with additional information about the reason for logout
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason_text = {}
@@ -1247,7 +1247,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_reason_text.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Margin Transaction Type: Specifies if a margin order is a Negotiable or a Standardized
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.margin_transaction_type = {}
@@ -1300,7 +1300,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.margin_transaction_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Id: User-defined identifier of the mass cancel or purge request
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_id = {}
@@ -1346,7 +1346,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Inst: At least one character must be provided (Firm Filter)
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst = {}
@@ -1392,7 +1392,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.mass_cancel_inst.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Unit: The matching unit which created this message. Matching units in BOE correspond to
 -- matching units on Multicast PITCH
 
@@ -1421,7 +1421,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.matching_unit.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes for the message, including this field but not including the two
 -- bytes of the StartOfMessage field
 
@@ -1450,7 +1450,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.message_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Reject Reason: See Section 4.5 - Order Reason Codes
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_reject_reason = {}
@@ -1539,7 +1539,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_reject_reason.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Trade Feat: Ignored if NoTradeKey is not set. Declares the handling of self-trading
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.no_trade_feat = {}
@@ -1607,7 +1607,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.no_trade_feat.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Trade Key: Interactions of orders from the same participant with the same NoTradeKey value
 -- will be managed by the newer order's NoTradeFeat instruction
 
@@ -1654,7 +1654,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.no_trade_key.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Units: The number (possibly 0) of unit/sequence pairs to follow, one per unit from
 -- which the TPH has received messages over this port. The value must be 0 or 1 since all BOEv3
 -- ports are associated to a single unit.
@@ -1684,7 +1684,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.number_of_units.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Order type
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.ord_type = {}
@@ -1731,7 +1731,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.ord_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Classification: Specify the order classification
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_classification = {}
@@ -1796,7 +1796,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_classification.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Order identifier supplied by Cboe Japan
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_id = {}
@@ -1824,7 +1824,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Order quantity. System limit is 999,999,999
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_qty = {}
@@ -1852,7 +1852,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: See Section 4.5 - Order Reason Codes
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_reject_reason = {}
@@ -1941,7 +1941,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_reject_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: The ClOrdID of the original order
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.orig_cl_ord_id = {}
@@ -1987,7 +1987,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.orig_cl_ord_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: The password associated with the SessionId and SessionSubId.
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.password = {}
@@ -2033,7 +2033,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.password.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Posting Instruction
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.posting_instruction = {}
@@ -2083,7 +2083,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.posting_instruction.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price must be an applicable minimum trading increment
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.price = {}
@@ -2117,7 +2117,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Reject Reason: Reason for the purge rejection. See Section 4.5 - Order Reason Codes
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_reject_reason = {}
@@ -2206,7 +2206,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_reject_reason.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Unspecified Unit: Controls replay behavior for unknown units.
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.replay_unspecified_unit = {}
@@ -2240,7 +2240,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.replay_unspecified_unit.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Field: Reserved header field
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.reserved_field = {}
@@ -2268,7 +2268,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.reserved_field.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restatement Reason: The reason for this Order Restated message
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.restatement_reason = {}
@@ -2315,7 +2315,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.restatement_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Group Id: Used to group orders for use in order purges where multiple orders can be
 -- cancelled by specifying a list of RiskGroupIDs
 
@@ -2344,7 +2344,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Group Id Cnt: Number of repeating RiskGroupID included in this message. Value 0 to 10
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id_cnt = {}
@@ -2372,7 +2372,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.risk_group_id_cnt.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Order Id: Present on a Self-Trade Protection triggered restatement. Cboe OrderID of
 -- contra side of prevented match
 
@@ -2401,7 +2401,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.secondary_order_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Last Received Sequence number for the unit.
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.sequence_number = {}
@@ -2429,7 +2429,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Session Id as supplied by CFE
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.session_id = {}
@@ -2475,7 +2475,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.session_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: Session Sub Id as supplied by CFE
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.session_sub_id = {}
@@ -2521,7 +2521,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.session_sub_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.side = {}
@@ -2577,7 +2577,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message: B0 E3 (58288)
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.start_of_message = {}
@@ -2605,7 +2605,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.start_of_message.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument symbol (QUICK symbology)
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.symbol = {}
@@ -2651,7 +2651,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Human readable text with more information
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.text = {}
@@ -2697,7 +2697,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.text.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.time_in_force = {}
@@ -2753,7 +2753,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.time_in_force.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Firm: The four-character identifier of the trading firm
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.trading_firm = {}
@@ -2799,7 +2799,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.trading_firm.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time the event occurred in the Matching Engine (not the time the message
 -- was sent)
 
@@ -2828,7 +2828,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.transaction_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Number: A unit number.
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_number = {}
@@ -2861,7 +2861,7 @@ end
 -- Dissect Cboe CxjEquities BinaryOrderEntry Boe3 1.0.12
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Rejected Jp Equities V 1: A Purge Rejected message is sent in response to a Purge Orders
 -- message to indicate that the mass cancellation cannot occur
 
@@ -2916,7 +2916,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_rejected_jp_equities_v_1.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Acknowledgement Jp Equities V 1: A Purge Acknowledgment is an unsequenced message sent when
 -- a Purge Orders message requesting an order purge has completed cancelling all individual orders
 
@@ -2967,7 +2967,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_acknowledgement_jp_equities
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Rejected Jp Equities V 1: A Cancel Rejected message is sent in response to a Cancel Order
 -- message to indicate that the cancellation cannot occur
 
@@ -3026,7 +3026,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_rejected_jp_equities_v_1.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancelled Jp Equities V 1: Order Cancelled message
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_cancelled_jp_equities_v_1 = {}
@@ -3080,7 +3080,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_cancelled_jp_equities_v_1.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Jp Equities V 1: An Order Execution is sent for each fill on an order
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_execution_jp_equities_v_1 = {}
@@ -3162,7 +3162,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_execution_jp_equities_v_1.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restated Jp Equities V 1: If an order is cancelled or reduced due to Self-Trade Protection
 -- instructions, the order will be restated with reductions to OrderQty and/or LeavesQty
 
@@ -3249,7 +3249,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_restated_jp_equities_v_1.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Rejected Jp Equities V 1: Modify Rejected messages are sent in response to a Modify Order
 -- for an order which cannot be modified
 
@@ -3312,7 +3312,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_rejected_jp_equities_v_1.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Jp Equities V 1: Order Modified messages are sent in response to a Modify Order to
 -- indicate that the order has been successfully modified
 
@@ -3391,7 +3391,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_modified_jp_equities_v_1.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejected Jp Equities V 1: Order Rejected messages are sent in response to a New Order which
 -- must be rejected
 
@@ -3450,7 +3450,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_rejected_jp_equities_v_1.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgement Jp Equities V 1: Order Acknowledgement messages are sent in response to a
 -- New Order message
 
@@ -3577,7 +3577,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.order_acknowledgement_jp_equities
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: Boe3 server sends a heartbeat to indicate the connection is alive; carries no
 -- payload
 
@@ -3597,7 +3597,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.server_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Response Message: A Logout Response is usually sent in response to a Logout Request
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_response_message = {}
@@ -3643,7 +3643,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_response_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete: Boe3 server signals that the replay of missed messages is complete; carries no
 -- payload
 
@@ -3663,7 +3663,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.replay_complete.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Sequence
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_sequence = {}
@@ -3715,7 +3715,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.unit_sequence.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: A Login Response message is sent in response to a Login Request message
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_message = {}
@@ -3786,7 +3786,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_response_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message: Branch
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message = {}
@@ -3819,7 +3819,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message Header: Message header of a packet sent by the exchange
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_header = {}
@@ -3885,7 +3885,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_message_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Packet: Binary Order Entry Tcp Packet sent by the exchange
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_packet = {}
@@ -3911,7 +3911,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_packet.dissect = functio
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Orders Jp Equities V 1: Request to cancel a group of orders across all of the participant's
 -- sessions
 
@@ -3988,7 +3988,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.purge_orders_jp_equities_v_1.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Jp Equities V 1: Request to cancel a single order
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_order_jp_equities_v_1 = {}
@@ -4034,7 +4034,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.cancel_order_jp_equities_v_1.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Jp Equities V 1: Request to modify an order. Only Price and OrderQty may be adjusted
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_order_jp_equities_v_1 = {}
@@ -4096,7 +4096,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.modify_order_jp_equities_v_1.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Jp Equities V 1: Submission of a new order to Cboe Japan
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.new_order_jp_equities_v_1 = {}
@@ -4210,7 +4210,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.new_order_jp_equities_v_1.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: Boe3 client sends a heartbeat to indicate the connection is alive; carries no
 -- payload
 
@@ -4230,7 +4230,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.client_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: Boe3 client requests session logout; server completes any in-flight messages then
 -- closes. Carries no payload
 
@@ -4250,7 +4250,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.logout_request.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: A Login Request message must be sent as the first message upon connection
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_request_message = {}
@@ -4326,7 +4326,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.login_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message: Branch
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message = {}
@@ -4352,7 +4352,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message Header: Message header of a packet sent by the firm
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_header = {}
@@ -4418,7 +4418,7 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_message_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Packet: Binary Order Entry Tcp Packet sent by the firm
 
 cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_packet = {}

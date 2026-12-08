@@ -229,7 +229,7 @@ end
 -- Cboe BzxOptions MulticastTop Pitch 1.2.54 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Quantity Long: Number of customer contracts on the inside ask. A zero value denotes
 -- there are no customer contracts at the inside price. If Customer bit is set, this will be the
 -- number of customer contracts on the inside ask considering only customer firm quotes. Will always
@@ -260,7 +260,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_long.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Quantity Short: Number of customer contracts on the inside ask. A zero value denotes
 -- there are no customer contracts at the inside price. If Customer bit is set, this will be the
 -- number of customer contracts on the inside ask considering only customer firm quotes. Will always
@@ -291,7 +291,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_short.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: Ask Price.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.ask_price_long = {}
@@ -325,7 +325,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.ask_price_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: Ask Price.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.ask_price_short = {}
@@ -359,7 +359,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.ask_price_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Long: Total number of contracts on the inside ask (customer and non-customer). A
 -- zero value indicates there is no ask. If Customer bit is set, this will be zero.
 
@@ -388,7 +388,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.ask_quantity_long.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Short: Total number of contracts on the inside ask (customer and non-customer). A
 -- zero value indicates there is no ask. If Customer bit is set, this will be zero.
 
@@ -417,7 +417,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.ask_quantity_short.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Uncollared VMIM price computed on the queuing book only.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.auction_only_price = {}
@@ -451,7 +451,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.auction_only_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V =
 -- Volatility Opening.
 
@@ -487,7 +487,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.auction_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Quantity Long: Number of customer contracts on the inside bid. A zero value denotes
 -- there are no customer contracts at the inside price. If Customer bit is set, this will be the
 -- number of customer contracts on the inside bid considering only customer firm quotes. Will always
@@ -518,7 +518,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_long.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Quantity Short: Number of customer contracts on the inside bid. A zero value denotes
 -- there are no customer contracts at the inside price. If Customer bit is set, this will be the
 -- number of customer contracts on the inside bid considering only customer firm quotes. Will always
@@ -549,7 +549,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_short.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Bid Price.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.bid_price_long = {}
@@ -583,7 +583,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.bid_price_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Bid Price.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.bid_price_short = {}
@@ -617,7 +617,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.bid_price_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Long: Total number of contracts on the inside bid (customer and non-customer). A
 -- zero value indicates there is no bid. If Customer bit is set, this will be zero.
 
@@ -646,7 +646,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.bid_quantity_long.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Short: Total number of contracts on the inside bid (customer and non-customer). A
 -- zero value indicates there is no bid. If Customer bit is set, this will be zero.
 
@@ -675,7 +675,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.bid_quantity_short.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Contracts: Cumulative Buy contracts at the Reference Price and above.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.buy_contracts = {}
@@ -703,7 +703,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.buy_contracts.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Bid Price: Bid Price of the prevailing Composite Market.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price = {}
@@ -737,7 +737,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Offer Price: Offer Price of the prevailing Composite Market.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price = {}
@@ -771,7 +771,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Quantity Long: Number of customer contracts on the inside book. A zero value denotes
 -- that there are no customer contracts at the inside price. If Customer bit is set, this will be
 -- the number of customer contracts on the inside book considering only customer firm quotes. Will
@@ -802,7 +802,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.customer_quantity_long.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Quantity Short: Number of customer contracts on the inside book. A zero value denotes
 -- that there are no customer contracts at the inside price. If Customer bit is set, this will be
 -- the number of customer contracts on the inside book considering only customer firm quotes. Will
@@ -833,7 +833,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.customer_quantity_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this trade. Execution Id is also
 -- referenced in the Trade Break message.
 
@@ -862,7 +862,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.execution_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expanded Symbol: Symbol right padded with spaces.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.expanded_symbol = {}
@@ -887,7 +887,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.expanded_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.feed_symbol = {}
@@ -912,7 +912,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.feed_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gth Trading Status: C1 Only. H = Halted, Q = Quote-Only, R = Opening Rotation, T = Trading.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.gth_trading_status = {}
@@ -947,7 +947,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.gth_trading_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Collared VMIM price computed on the combined queueing book and the continuous
 -- book. Equal to Reference Price for options that do not have a GTH trading session.
 
@@ -982,7 +982,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.indicative_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -1011,7 +1011,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.message_count = {}
@@ -1039,7 +1039,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.message_length = {}
@@ -1067,7 +1067,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.message_type = {}
@@ -1132,7 +1132,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Condition: O = Would open, Q = Need quote to open, B = Need more buyers (C1 Only), S =
 -- Need more sellers (C1 Only), C = Crossed Composite Market.
 
@@ -1169,7 +1169,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.opening_condition.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol: OSI Symbol.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.osi_symbol = {}
@@ -1194,7 +1194,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.osi_symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Price.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.price_long = {}
@@ -1228,7 +1228,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.price_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Price.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.price_short = {}
@@ -1262,7 +1262,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.price_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Total number of contracts on the inside book (customer and non-customer). If
 -- Customer bit is set, this will be zero.
 
@@ -1291,7 +1291,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.quantity_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Total number of contracts on the inside book (customer and non-customer). If
 -- Customer bit is set, this will be zero.
 
@@ -1320,7 +1320,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.quantity_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Collared VMIM price computed on the queuing book only.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.reference_price = {}
@@ -1354,7 +1354,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.reference_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.reserved_1 = {}
@@ -1382,7 +1382,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.reserved_2 = {}
@@ -1410,7 +1410,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.reserved_2.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.second_reserved_1 = {}
@@ -1438,7 +1438,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.second_reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Contracts: Cumulative Sell contracts at the Reference Price and below.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.sell_contracts = {}
@@ -1466,7 +1466,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.sell_contracts.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.sequence = {}
@@ -1494,7 +1494,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.sequence.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B = Bid Side, S = Ask Side.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.side = {}
@@ -1527,7 +1527,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.symbol = {}
@@ -1552,7 +1552,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: N = Normal, C = Closing Only.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.symbol_condition = {}
@@ -1585,7 +1585,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.symbol_condition.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol right padded with spaces.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.symbol_id = {}
@@ -1610,7 +1610,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.symbol_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
 -- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.
 
@@ -1649,7 +1649,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.time_offset = {}
@@ -1677,7 +1677,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.time_offset.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total number of contracts traded on the current trading session (may decrease if
 -- the Trade Condition field indicates a canceled trade).
 
@@ -1706,7 +1706,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.total_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: See Options Trade Condition Codes for details.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.trade_condition = {}
@@ -1760,7 +1760,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.trade_condition.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, R = Opening Rotation, T =
 -- RTH Trading.
 
@@ -1797,7 +1797,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.trading_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces.
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.underlying = {}
@@ -1822,7 +1822,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.underlying.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.unit = {}
@@ -1850,7 +1850,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.unit.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.timestamp = {}
@@ -1924,7 +1924,7 @@ end
 -- Dissect Cboe BzxOptions MulticastTop Pitch 1.2.54
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
 -- down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit
 -- may be received.
@@ -1968,7 +1968,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.end_of_session_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of an options contract. A Trading Status message will be sent whenever a security's trading
 -- status changes. The Trading Status field will be used to represent the status of the RTH (9:30
@@ -2051,7 +2051,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.trading_status_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
 -- auction. An Opening or Re-Opening Auction Summary message for each symbol is sent at the
 -- conclusion of its Opening or Re-Opening auction and represents the Cboe opening price.
@@ -2111,7 +2111,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.auction_summary_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Auction Update Message: Options Auction Update messages are used to disseminate price and
 -- size information and Composite Market bid and offer prices during Opening and Re-Opening (halt)
 -- auctions. The Auction Update messages are sent every five seconds during an opening period.
@@ -2195,7 +2195,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.options_auction_update_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Trade Message: The Top Trade message provides information about executions of orders on the
 -- book. Top Trade messages are necessary to calculate execution-based data. Top Trade messages do
 -- not alter the book. One or more Single Side Update Expanded or Two Side Update Expanded messages
@@ -2268,7 +2268,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.top_trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bit Fields: Bit field used in Single Side Update Expanded and Two Side Update Expanded messages.
 -- Bit 3 indicates AON (All or None) price level; Bit 4 (C1 Only) indicates the price level is
 -- specifically for firm customer quotes.
@@ -2328,7 +2328,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.bit_fields.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Side Update Expanded Long Message: Two Side Update Expanded (Long) message is used when the
 -- Price cannot be represented by a Binary Short Price or the Quantity cannot be represented by an
 -- unsigned 16-bit integer.
@@ -2404,7 +2404,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.two_side_update_expanded_long_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Side Update Expanded Short Message: Two Side Update messages provide an updated price and
 -- size for both sides of a Symbol. One Two Side Update message may reflect one or more updates to
 -- the inside book that were processed at the same time, but will only be done so in a way that can
@@ -2482,7 +2482,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.two_side_update_expanded_short_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Expanded Long Message: Single Side Update Expanded (Long) message is used when
 -- the Price cannot be represented by a Binary Short Price or the Quantity cannot be represented by
 -- an unsigned 16-bit integer.
@@ -2550,7 +2550,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.single_side_update_expanded_long_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Expanded Short Message: Single Side Update messages provide an updated price
 -- and size for a single side of a Symbol. The side is denoted by the Side field. One Single Side
 -- Update message may reflect one or more updates to the inside book that were processed at the same
@@ -2620,7 +2620,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.single_side_update_expanded_short_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A Symbol Mapping message is sent as an unsequenced message. One
 -- unsequenced Symbol Mapping message for each Symbol is sent in a continuous loop as bandwidth
 -- allows.
@@ -2676,7 +2676,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.symbol_mapping_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all market
 -- snapshots for the book in the unit specified in the Sequenced Unit Header. This message will be
 -- sent at startup each day. It would also be distributed in certain recovery events such as a data
@@ -2721,7 +2721,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.unit_clear_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a Top event for a
 -- given clock second. If there is no Top event for a given clock second, then no Time message is
 -- sent for that second. All subsequent time offset fields for the same unit will use the new Time
@@ -2777,7 +2777,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.time_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.payload = {}
@@ -2836,7 +2836,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.message_header = {}
@@ -2882,7 +2882,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.message = {}
@@ -2952,7 +2952,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.heartbeat = {}
@@ -2971,7 +2971,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.messages = {}
@@ -2999,7 +2999,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.messages.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.packet_header = {}
@@ -3056,7 +3056,7 @@ cboe_bzxoptions_multicasttop_pitch_v1_2_54.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_bzxoptions_multicasttop_pitch_v1_2_54.packet = {}

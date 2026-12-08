@@ -500,7 +500,7 @@ end
 -- Cme Globex iLink3 Sbe 8.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Access Key Id: Contains the AccessKeyID assigned to this session on this port.
 
 cme_globex_ilink3_sbe_v8_4.access_key_id = {}
@@ -541,7 +541,7 @@ cme_globex_ilink3_sbe_v8_4.access_key_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Affected Order Id: Order ID of an order cancelled by a mass action request.
 
 cme_globex_ilink3_sbe_v8_4.affected_order_id = {}
@@ -569,7 +569,7 @@ cme_globex_ilink3_sbe_v8_4.affected_order_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Indicator: Indicates if order was incoming or resting for the match event
 
 cme_globex_ilink3_sbe_v8_4.aggressor_indicator = {}
@@ -602,7 +602,7 @@ cme_globex_ilink3_sbe_v8_4.aggressor_indicator.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auto Quote Request: Boolean flag (0/1) to automatically send a quote request message following
 -- the security definition (35=d) message.
 
@@ -636,7 +636,7 @@ cme_globex_ilink3_sbe_v8_4.auto_quote_request.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Avg Px Group Id: Used by submitting firm to group trades being allocated into an average price
 -- group. The trades in average price group will be used to calculate an average price for the group
 
@@ -678,7 +678,7 @@ cme_globex_ilink3_sbe_v8_4.avg_px_group_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Avg Px Indicator: Average pricing indicator
 
 cme_globex_ilink3_sbe_v8_4.avg_px_indicator = {}
@@ -719,7 +719,7 @@ cme_globex_ilink3_sbe_v8_4.avg_px_indicator.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px: Bid price/rate. This goes together with bid size (tag 134). Note that either BidPx,
 -- OfferPx or both must be specified for a new quote. Resting quote can be cancelled by not
 -- providing either of these four parameters
@@ -765,7 +765,7 @@ cme_globex_ilink3_sbe_v8_4.bid_px.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Quantity of bid. This goes together with bid price (tag 132).
 
 cme_globex_ilink3_sbe_v8_4.bid_size = {}
@@ -798,7 +798,7 @@ cme_globex_ilink3_sbe_v8_4.bid_size.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 cme_globex_ilink3_sbe_v8_4.block_length = {}
@@ -826,7 +826,7 @@ cme_globex_ilink3_sbe_v8_4.block_length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reason: Code to identify reason for a Business Message Reject message
 
 cme_globex_ilink3_sbe_v8_4.business_reject_reason = {}
@@ -854,7 +854,7 @@ cme_globex_ilink3_sbe_v8_4.business_reject_reason.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Ref Id: The value of the business-level ID field on the message being referenced.
 -- Required unless the corresponding ID field was not specified.
 
@@ -888,7 +888,7 @@ cme_globex_ilink3_sbe_v8_4.business_reject_ref_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Symbol: Instrument Group cancelled for a Quote Cancel acknowledgement.
 
 cme_globex_ilink3_sbe_v8_4.cancelled_symbol = {}
@@ -929,7 +929,7 @@ cme_globex_ilink3_sbe_v8_4.cancelled_symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Account Type: Designates the account type to be used for the order when submitted to
 -- clearing
 
@@ -968,7 +968,7 @@ cme_globex_ilink3_sbe_v8_4.clearing_account_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Trade Price Type: Indicates to recipient whether trade is clearing at execution prices
 -- LastPx (tag 31) or alternate clearing price (prior day settlement price)
 
@@ -1007,7 +1007,7 @@ cme_globex_ilink3_sbe_v8_4.clearing_trade_price_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ClOrdId: Unique identifier for Order as assigned by the buy-side (institution, broker,
 -- intermediary etc.). Uniqueness must be guaranteed within a single trading day. Firms,
 -- particularly those which electronically submit multi-day orders, trade globally or throughout
@@ -1052,7 +1052,7 @@ cme_globex_ilink3_sbe_v8_4.clordid.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta Giveup Cd: Indicates if the order is a give-up or SGX offset. Reject if greater than max
 -- length or not containing valid value.
 
@@ -1103,7 +1103,7 @@ cme_globex_ilink3_sbe_v8_4.cmta_giveup_cd.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credentials Data: Variable Length Data
 
 cme_globex_ilink3_sbe_v8_4.credentials_data = {}
@@ -1124,7 +1124,7 @@ cme_globex_ilink3_sbe_v8_4.credentials_data.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credentials Length: Length Field
 
 cme_globex_ilink3_sbe_v8_4.credentials_length = {}
@@ -1152,7 +1152,7 @@ cme_globex_ilink3_sbe_v8_4.credentials_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Identifier for a cross order. Must be unique during a given trading day
 
 cme_globex_ilink3_sbe_v8_4.cross_id = {}
@@ -1180,7 +1180,7 @@ cme_globex_ilink3_sbe_v8_4.cross_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id Optional: Identifier for a cross order. Will be present if execution report is in
 -- response to a cross order
 
@@ -1214,7 +1214,7 @@ cme_globex_ilink3_sbe_v8_4.cross_id_optional.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: ype of cross being submitted to a market. (if in response to a cross order)
 
 cme_globex_ilink3_sbe_v8_4.cross_type = {}
@@ -1247,7 +1247,7 @@ cme_globex_ilink3_sbe_v8_4.cross_type.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Total quantity filled
 
 cme_globex_ilink3_sbe_v8_4.cum_qty = {}
@@ -1275,7 +1275,7 @@ cme_globex_ilink3_sbe_v8_4.cum_qty.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Identifies the currency for the price
 
 cme_globex_ilink3_sbe_v8_4.currency = {}
@@ -1316,7 +1316,7 @@ cme_globex_ilink3_sbe_v8_4.currency.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Capacity: Capacity of customer placing the order. Used by futures exchanges to
 -- indicate the CTICode (customer type indicator) as required by the US CFTC (Commodity Futures
 -- Trading Commission)
@@ -1362,7 +1362,7 @@ cme_globex_ilink3_sbe_v8_4.cust_order_capacity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Handling Inst: Codes that apply special information that the Broker / Dealer needs to
 -- report, as specified by the customer. Defines source of the order
 
@@ -1425,7 +1425,7 @@ cme_globex_ilink3_sbe_v8_4.cust_order_handling_inst.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Quantity: Total quantity cancelled for this order.
 
 cme_globex_ilink3_sbe_v8_4.cxl_quantity = {}
@@ -1453,7 +1453,7 @@ cme_globex_ilink3_sbe_v8_4.cxl_quantity.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Reason: Code to identify reason for cancel rejection
 
 cme_globex_ilink3_sbe_v8_4.cxl_rej_reason = {}
@@ -1481,7 +1481,7 @@ cme_globex_ilink3_sbe_v8_4.cxl_rej_reason.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: DD
 
 cme_globex_ilink3_sbe_v8_4.day = {}
@@ -1514,7 +1514,7 @@ cme_globex_ilink3_sbe_v8_4.day.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delay Duration: Indicates the amount of time that a message was delayed as a result of being
 -- split (9553=0) or as a result of being out of order due to TCP retransmission (9553=1) or as a
 -- result of being queued behind a split message (9553=2). Represented as number of nanoseconds in
@@ -1551,7 +1551,7 @@ cme_globex_ilink3_sbe_v8_4.delay_duration.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delay To Time: Indicates the amount of time that a message was delayed as a result of being split
 -- (9553=0) or as a result of being out of order due to TCP retransmission (9553=1) or as a result
 -- of being queued behind a split message (9553=2). Represented as number of nanoseconds in unix
@@ -1588,7 +1588,7 @@ cme_globex_ilink3_sbe_v8_4.delay_to_time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: The quantity to be displayed . Required for iceberg orders. On orders specifies the
 -- qty to be displayed, on execution reports the currently displayed quantity
 
@@ -1622,7 +1622,7 @@ cme_globex_ilink3_sbe_v8_4.display_qty.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dk Reason: Reason for execution rejection
 
 cme_globex_ilink3_sbe_v8_4.dk_reason = {}
@@ -1690,7 +1690,7 @@ cme_globex_ilink3_sbe_v8_4.dk_reason.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Encoding Type
 
 cme_globex_ilink3_sbe_v8_4.encoding_type = {}
@@ -1722,7 +1722,7 @@ cme_globex_ilink3_sbe_v8_4.encoding_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Date: End date of a financing deal, i.e. the date the seller reimburses the buyer and takes
 -- back control of the collateral
 
@@ -1756,7 +1756,7 @@ cme_globex_ilink3_sbe_v8_4.end_date.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Codes: Error code for reject reason
 
 cme_globex_ilink3_sbe_v8_4.error_codes = {}
@@ -1784,7 +1784,7 @@ cme_globex_ilink3_sbe_v8_4.error_codes.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Quote Req Id: CME Globex generated QuoteID
 
 cme_globex_ilink3_sbe_v8_4.exchange_quote_req_id = {}
@@ -1825,7 +1825,7 @@ cme_globex_ilink3_sbe_v8_4.exchange_quote_req_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ack Status: Indicates the status of the execution acknowledgement
 
 cme_globex_ilink3_sbe_v8_4.exec_ack_status = {}
@@ -1858,7 +1858,7 @@ cme_globex_ilink3_sbe_v8_4.exec_ack_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Unique identifier of execution message as assigned by the exchange and is unique per day
 -- across all instruments and across all good till orders.
 
@@ -1900,7 +1900,7 @@ cme_globex_ilink3_sbe_v8_4.exec_id.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason: Used to communicate unsolicited cancels
 
 cme_globex_ilink3_sbe_v8_4.exec_restatement_reason = {}
@@ -1959,7 +1959,7 @@ cme_globex_ilink3_sbe_v8_4.exec_restatement_reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Describes the specific ExecutionRpt as trade cancellation or correction
 
 cme_globex_ilink3_sbe_v8_4.exec_type = {}
@@ -2004,7 +2004,7 @@ cme_globex_ilink3_sbe_v8_4.exec_type.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Mode: Identifies whether the order should be treated as passive (will not match when
 -- entered) or aggressive (could match when entered); default behavior when absent is aggressive
 
@@ -2055,7 +2055,7 @@ cme_globex_ilink3_sbe_v8_4.execution_mode.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executor: Will be populated with a short code for the person or algo identified in FIX tag 5392
 -- which will be mapped to National ID or Algo at reporting time. Applicable for EU fixed income
 -- markets only
@@ -2090,7 +2090,7 @@ cme_globex_ilink3_sbe_v8_4.executor.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Cycle: For tag 827-ExpirationCycle=2, instrument expires as indicated in market data
 -- Security Definition (tag 35-MsgType=d) repeating block: Tag 865-EventType=7 (Last Eligible Trade
 -- Date) Tag 1145-EventTime
@@ -2130,7 +2130,7 @@ cme_globex_ilink3_sbe_v8_4.expiration_cycle.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Date: Date of order expiration (last day the order can trade), always expressed in terms
 -- of the local market date. Applicable only to GTD orders which expire at the end of the trading
 -- session specified. This has to be a future or current session date and cannot be in the past.
@@ -2165,7 +2165,7 @@ cme_globex_ilink3_sbe_v8_4.expire_date.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exponent
 
 cme_globex_ilink3_sbe_v8_4.exponent = {}
@@ -2198,7 +2198,7 @@ cme_globex_ilink3_sbe_v8_4.exponent.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fault Tolerance Indicator: Indicates whether the connection is primary or backup
 
 cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator = {}
@@ -2236,7 +2236,7 @@ cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Exec Id: Used as an identifier for each fill reason or allocation reported in single
 -- Execution Report. Required if NoFills(1362) > 0. Append FillExecID with ExecID to derive unique
 -- identifier for each fill reason or allocation
@@ -2279,7 +2279,7 @@ cme_globex_ilink3_sbe_v8_4.fill_exec_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Px: Price of this fill reason or allocation. Required if NoFills(1362) > 0. Same as
 -- LastPx(31)
 
@@ -2314,7 +2314,7 @@ cme_globex_ilink3_sbe_v8_4.fill_px.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Qty: Quantity bought/sold for this fill reason
 
 cme_globex_ilink3_sbe_v8_4.fill_qty = {}
@@ -2342,7 +2342,7 @@ cme_globex_ilink3_sbe_v8_4.fill_qty.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Yield Type: Enumeration of the Fill Reason field using Integer. This identifies the type of
 -- match algorithm
 
@@ -2371,7 +2371,7 @@ cme_globex_ilink3_sbe_v8_4.fill_yield_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Instrument Full Name: Long name of the instrument for TM Repo
 
 cme_globex_ilink3_sbe_v8_4.financial_instrument_full_name = {}
@@ -2412,7 +2412,7 @@ cme_globex_ilink3_sbe_v8_4.financial_instrument_full_name.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: Firm ID
 
 cme_globex_ilink3_sbe_v8_4.firm = {}
@@ -2453,7 +2453,7 @@ cme_globex_ilink3_sbe_v8_4.firm.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- From Seq No: Sequence number of the first business message requested. This should not be greater
 -- than the latest sequence number from CME
 
@@ -2482,7 +2482,7 @@ cme_globex_ilink3_sbe_v8_4.from_seq_no.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hmac Signature
 
 cme_globex_ilink3_sbe_v8_4.hmac_signature = {}
@@ -2510,7 +2510,7 @@ cme_globex_ilink3_sbe_v8_4.hmac_signature.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Host Cross Id: Host assigned entity ID that can be used to reference all components of a cross;
 -- sides + strategy + legs. The HostCrossID will also be used to link together components of the
 -- cross order. For example, each individual execution report associated with the order will carry
@@ -2546,7 +2546,7 @@ cme_globex_ilink3_sbe_v8_4.host_cross_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Idm Short Code: Represents the Investment Decision Maker Short Code. Applicable for EU fixed
 -- income markets only
 
@@ -2580,7 +2580,7 @@ cme_globex_ilink3_sbe_v8_4.idm_short_code.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Keep Alive Interval: The longest time in milliseconds the customer or CME could remain silent
 -- before sending a keep alive message
 
@@ -2609,7 +2609,7 @@ cme_globex_ilink3_sbe_v8_4.keep_alive_interval.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Keep Alive Interval Lapsed: This indicates if the Sequence message being sent by CME is to warn
 -- that one keep alive interval has lapsed without any message received from customer (this can also
 -- be sent from customer to CME)
@@ -2644,7 +2644,7 @@ cme_globex_ilink3_sbe_v8_4.keep_alive_interval_lapsed.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Fragment: Indicates whether the message is the last message in a sequence of messages to
 -- support fragmentation
 
@@ -2678,7 +2678,7 @@ cme_globex_ilink3_sbe_v8_4.last_fragment.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of this (last) fill
 
 cme_globex_ilink3_sbe_v8_4.last_px = {}
@@ -2712,7 +2712,7 @@ cme_globex_ilink3_sbe_v8_4.last_px.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Quantity of shares bought/sold on this (last) fill
 
 cme_globex_ilink3_sbe_v8_4.last_qty = {}
@@ -2740,7 +2740,7 @@ cme_globex_ilink3_sbe_v8_4.last_qty.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Rpt Requested: Indicates whether this message is the last report message in response to an
 -- Order Mass Status Request. Required if responding to a Order Mass Status Request.
 
@@ -2779,7 +2779,7 @@ cme_globex_ilink3_sbe_v8_4.last_rpt_requested.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Uuid: If RetransmitRequest is for a previous UUID then put that here otherwise put default
 -- null value
 
@@ -2813,7 +2813,7 @@ cme_globex_ilink3_sbe_v8_4.last_uuid.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity open for further execution; LeavesQty = OrderQty (38) - CumQty (14); Only
 -- present for outrights and spreads and not spread legs
 
@@ -2842,7 +2842,7 @@ cme_globex_ilink3_sbe_v8_4.leaves_qty.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Exec Id: The ExecID (17) value corresponding to a trade leg.
 
 cme_globex_ilink3_sbe_v8_4.leg_exec_id = {}
@@ -2870,7 +2870,7 @@ cme_globex_ilink3_sbe_v8_4.leg_exec_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Exec Ref Id: The original ExecID(17) value corresponding to trade leg which is being
 -- corrected
 
@@ -2904,7 +2904,7 @@ cme_globex_ilink3_sbe_v8_4.leg_exec_ref_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Last Px: Execution price assigned to a leg of a multileg instrument
 
 cme_globex_ilink3_sbe_v8_4.leg_last_px = {}
@@ -2938,7 +2938,7 @@ cme_globex_ilink3_sbe_v8_4.leg_last_px.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Last Qty: Fill quantity for the leg instrument
 
 cme_globex_ilink3_sbe_v8_4.leg_last_qty = {}
@@ -2966,7 +2966,7 @@ cme_globex_ilink3_sbe_v8_4.leg_last_qty.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price: Price of the futures contract as part of UDS Covered
 
 cme_globex_ilink3_sbe_v8_4.leg_price = {}
@@ -3010,7 +3010,7 @@ cme_globex_ilink3_sbe_v8_4.leg_price.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: Specifies ratio for the instrument defined in this repeating group. Required for
 -- any UDS options leg. Optional for Covereds leg
 
@@ -3044,7 +3044,7 @@ cme_globex_ilink3_sbe_v8_4.leg_ratio_qty.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id: Multileg instrument's individual security's SecurityID
 
 cme_globex_ilink3_sbe_v8_4.leg_security_id = {}
@@ -3072,7 +3072,7 @@ cme_globex_ilink3_sbe_v8_4.leg_security_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: The side of this individual leg of a multileg security
 
 cme_globex_ilink3_sbe_v8_4.leg_side = {}
@@ -3105,7 +3105,7 @@ cme_globex_ilink3_sbe_v8_4.leg_side.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Trade Id: The TradeID value corresponding to a trade leg
 
 cme_globex_ilink3_sbe_v8_4.leg_trade_id = {}
@@ -3133,7 +3133,7 @@ cme_globex_ilink3_sbe_v8_4.leg_trade_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Trade Ref Id: Refers to the original LegTradeID of the leg trade being corrected
 
 cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id = {}
@@ -3166,7 +3166,7 @@ cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Flag: New field added to capture if an order was submitted for market making obligation
 -- or not. Applicable only for EU fixed income markets
 
@@ -3205,7 +3205,7 @@ cme_globex_ilink3_sbe_v8_4.liquidity_flag.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Update Action: Indicates if all of the information sent in this message with a unique new
 -- PartyDetailsListRequestID is a new addition or deletion of existing information associated with
 -- an existing PartyDetailsListRequestID. For PartyDetailsListRequestID=FFFFFFFF this should always
@@ -3253,7 +3253,7 @@ cme_globex_ilink3_sbe_v8_4.list_update_action.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Location: Text describing sender's location (i.e. geopraphic location and/or desk)
 
 cme_globex_ilink3_sbe_v8_4.location = {}
@@ -3294,7 +3294,7 @@ cme_globex_ilink3_sbe_v8_4.location.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Location Optional: Text describing sender's location (i.e. geopraphic location and/or desk)
 
 cme_globex_ilink3_sbe_v8_4.location_optional = {}
@@ -3335,7 +3335,7 @@ cme_globex_ilink3_sbe_v8_4.location_optional.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Managed Order: Boolean: flags a managed order
 
 cme_globex_ilink3_sbe_v8_4.managed_order = {}
@@ -3373,7 +3373,7 @@ cme_globex_ilink3_sbe_v8_4.managed_order.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mantissa
 
 cme_globex_ilink3_sbe_v8_4.mantissa = {}
@@ -3406,7 +3406,7 @@ cme_globex_ilink3_sbe_v8_4.mantissa.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mantissa 32: mantissa
 
 cme_globex_ilink3_sbe_v8_4.mantissa_32 = {}
@@ -3439,7 +3439,7 @@ cme_globex_ilink3_sbe_v8_4.mantissa_32.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Order Indicator: Indicates if the order was initially received manually (as opposed to
 -- electronically)
 
@@ -3473,7 +3473,7 @@ cme_globex_ilink3_sbe_v8_4.manual_order_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Manual Order Indicator Optional: Indicates if order was sent manually or generated by automated
 -- trading logi
 
@@ -3512,7 +3512,7 @@ cme_globex_ilink3_sbe_v8_4.manual_order_indicator_optional.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Specifies the market segment (physical match engine partition) for which
 -- working orders should be cancelled. Conditionally Required if MassActionScope="Market Segment"
 -- (Tag 1374=9). Will be ignored if present for any other criteria specified in MassActionScope
@@ -3548,7 +3548,7 @@ cme_globex_ilink3_sbe_v8_4.market_segment_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Ord Typ: If provided then only orders of this type will be cancelled. If absent then
 -- all order types will be cancelled
 
@@ -3599,7 +3599,7 @@ cme_globex_ilink3_sbe_v8_4.mass_action_ord_typ.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Reject Reason: Reason Order Mass Action Request was rejected. Required if Mass Action
 -- Response=0.
 
@@ -3633,7 +3633,7 @@ cme_globex_ilink3_sbe_v8_4.mass_action_reject_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Report Id: Unique ID of Order Mass Action Report as assigned by CME. If fragmented
 -- then all messages must have the same value.
 
@@ -3662,7 +3662,7 @@ cme_globex_ilink3_sbe_v8_4.mass_action_report_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Response: Specifies the action taken by CME when it received the Order Mass Action
 -- Request.
 
@@ -3696,7 +3696,7 @@ cme_globex_ilink3_sbe_v8_4.mass_action_response.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Action Scope: Specifies the scope of the action
 
 cme_globex_ilink3_sbe_v8_4.mass_action_scope = {}
@@ -3732,7 +3732,7 @@ cme_globex_ilink3_sbe_v8_4.mass_action_scope.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Type: If present — specifies the scope of the OrderMassActionRequest within
 -- the context of Session and Firm. If absent then all orders belonging to Session and Firm
 -- combination will be cancelled for specified MassActionScope
@@ -3772,7 +3772,7 @@ cme_globex_ilink3_sbe_v8_4.mass_cancel_request_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Tif: If provided then only orders with this qualifier will be cancelled. If absent
 -- then all Day & GT orders will be cancelled
 
@@ -3814,7 +3814,7 @@ cme_globex_ilink3_sbe_v8_4.mass_cancel_tif.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Status Req Id: Unique ID of OrderMassStatusRequest as assigned by the customer and present
 -- in Execution Report as well
 
@@ -3843,7 +3843,7 @@ cme_globex_ilink3_sbe_v8_4.mass_status_req_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Status Req Id Optional: Unique ID of Order Mass Status Request as assigned by the client
 -- system
 
@@ -3877,7 +3877,7 @@ cme_globex_ilink3_sbe_v8_4.mass_status_req_id_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Status Req Type: Specifies the scope of the OrderMassStatusRequest within the context of
 -- working orders only. Status will be returned for all orders matching the criteria specified here
 -- for Session and Firm
@@ -3913,7 +3913,7 @@ cme_globex_ilink3_sbe_v8_4.mass_status_req_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Status Tif: Specifies the scope of the OrderMassStatusRequest within the context of
 -- MassStatusRequestType (585) if present. Absence of this field is interpreted as Day & GTC & GTD.
 -- FAK is excluded since scope is limited to working orders only
@@ -3956,7 +3956,7 @@ cme_globex_ilink3_sbe_v8_4.mass_status_tif.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max No Of Substitutions: Max number of substitutions allowed. The value of 0 indicates that
 -- substitutions are not allowed.
 
@@ -3990,7 +3990,7 @@ cme_globex_ilink3_sbe_v8_4.max_no_of_substitutions.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Trade Entry Id: Market Data Trade Entry ID. This identifier is assigned to all trades that
 -- take place for an instrument at a particular price level
 
@@ -4019,7 +4019,7 @@ cme_globex_ilink3_sbe_v8_4.md_trade_entry_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo: This general purpose text field could be mapped from iLink to Clearing STP for trades. Not
 -- available for use with the short format where PartyDetailsListRequestID not equal to FFFFFFFF.
 -- Available for use only with the long format where PartyDetailsListRequestID=FFFFFFFF
@@ -4062,7 +4062,7 @@ cme_globex_ilink3_sbe_v8_4.memo.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length
 
 cme_globex_ilink3_sbe_v8_4.message_length = {}
@@ -4090,7 +4090,7 @@ cme_globex_ilink3_sbe_v8_4.message_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum quantity of an order to be executed
 
 cme_globex_ilink3_sbe_v8_4.min_qty = {}
@@ -4123,7 +4123,7 @@ cme_globex_ilink3_sbe_v8_4.min_qty.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Protection Reset: When market maker protection is triggered CME will not accept any new quotes
 -- from the market maker for that product group until it receives a mass quote message with the
 -- MMProtectionReset flag set to true
@@ -4158,7 +4158,7 @@ cme_globex_ilink3_sbe_v8_4.mm_protection_reset.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: MM
 
 cme_globex_ilink3_sbe_v8_4.month = {}
@@ -4191,7 +4191,7 @@ cme_globex_ilink3_sbe_v8_4.month.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Count of how many messages have not been applied
 
 cme_globex_ilink3_sbe_v8_4.msg_count = {}
@@ -4219,7 +4219,7 @@ cme_globex_ilink3_sbe_v8_4.msg_count.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count 16: Count of business messages requested
 
 cme_globex_ilink3_sbe_v8_4.msg_count_16 = {}
@@ -4247,7 +4247,7 @@ cme_globex_ilink3_sbe_v8_4.msg_count_16.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq No: Next expected message sequence number
 
 cme_globex_ilink3_sbe_v8_4.next_seq_no = {}
@@ -4275,7 +4275,7 @@ cme_globex_ilink3_sbe_v8_4.next_seq_no.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Processed Entries: Number of quotes that have been accepted from the corresponding inbound
 -- message
 
@@ -4304,7 +4304,7 @@ cme_globex_ilink3_sbe_v8_4.no_processed_entries.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 cme_globex_ilink3_sbe_v8_4.num_in_group = {}
@@ -4332,7 +4332,7 @@ cme_globex_ilink3_sbe_v8_4.num_in_group.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px: Offer price/rate. This goes together with offer size (tag 135). Note that either BidPx,
 -- OfferPx or both must be specified for a new quote. Resting quote can be cancelled by not
 -- providing either of these four parameters
@@ -4378,7 +4378,7 @@ cme_globex_ilink3_sbe_v8_4.offer_px.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size: Quantity of offer. This goes together with offer price (tag 133).
 
 cme_globex_ilink3_sbe_v8_4.offer_size = {}
@@ -4411,7 +4411,7 @@ cme_globex_ilink3_sbe_v8_4.offer_size.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ofm Override: Flag indicating whether the order quantity stipulated on replace request should be
 -- entered into the market as stated without reduction for any fills that have occurred. Also once
 -- enabled in the order chain it cannot be disabled
@@ -4446,7 +4446,7 @@ cme_globex_ilink3_sbe_v8_4.ofm_override.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Rej Reason: Code to identify reason for order rejection
 
 cme_globex_ilink3_sbe_v8_4.ord_rej_reason = {}
@@ -4474,7 +4474,7 @@ cme_globex_ilink3_sbe_v8_4.ord_rej_reason.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status: Identifies status of order
 
 cme_globex_ilink3_sbe_v8_4.ord_status = {}
@@ -4537,7 +4537,7 @@ cme_globex_ilink3_sbe_v8_4.ord_status.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status Req Id: Used to uniquely identify a specific Order Status Request message. Echoed back
 -- on Execution Report as well
 
@@ -4566,7 +4566,7 @@ cme_globex_ilink3_sbe_v8_4.ord_status_req_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status Req Id Optional: Used to uniquely identify a specific Order Status Request message
 
 cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional = {}
@@ -4599,7 +4599,7 @@ cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status Req Type: If present — specifies the scope of the OrderMassStatusRequest within the
 -- context of MassStatusRequestType (585) and Session and Firm for working orders only. Status will
 -- be returned for all orders matching the criteria specified here for Session and Firm combination
@@ -4639,7 +4639,7 @@ cme_globex_ilink3_sbe_v8_4.ord_status_req_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status Trd: Identifies status of order as partially filled or completely filled
 
 cme_globex_ilink3_sbe_v8_4.ord_status_trd = {}
@@ -4672,7 +4672,7 @@ cme_globex_ilink3_sbe_v8_4.ord_status_trd.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status Trd Cxl: Identifies status of order as trade cancellation or correction
 
 cme_globex_ilink3_sbe_v8_4.ord_status_trd_cxl = {}
@@ -4717,7 +4717,7 @@ cme_globex_ilink3_sbe_v8_4.ord_status_trd_cxl.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Order type
 
 cme_globex_ilink3_sbe_v8_4.ord_type = {}
@@ -4771,7 +4771,7 @@ cme_globex_ilink3_sbe_v8_4.ord_type.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type Optional: Order type.
 
 cme_globex_ilink3_sbe_v8_4.ord_type_optional = {}
@@ -4822,7 +4822,7 @@ cme_globex_ilink3_sbe_v8_4.ord_type_optional.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Event Exec Id: This is a unique ID which ties together a specific fill between two orders;
 -- It will be unique per instrument per day
 
@@ -4851,7 +4851,7 @@ cme_globex_ilink3_sbe_v8_4.order_event_exec_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Event Px: Refers to the fill price; same as LastPx (Tag 31)
 
 cme_globex_ilink3_sbe_v8_4.order_event_px = {}
@@ -4885,7 +4885,7 @@ cme_globex_ilink3_sbe_v8_4.order_event_px.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Event Qty: Refers to the specific fill quantity between this order and the opposite order
 
 cme_globex_ilink3_sbe_v8_4.order_event_qty = {}
@@ -4913,7 +4913,7 @@ cme_globex_ilink3_sbe_v8_4.order_event_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Event Reason: Action that caused the event to ocurr. 100=Binary Trade Reporting
 
 cme_globex_ilink3_sbe_v8_4.order_event_reason = {}
@@ -4941,7 +4941,7 @@ cme_globex_ilink3_sbe_v8_4.order_event_reason.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Event Text: Will not be present for BrokerTec US; Will be populated with the firm ID of the
 -- opposite order for BrokerTec EU bilateral trades
 
@@ -4983,7 +4983,7 @@ cme_globex_ilink3_sbe_v8_4.order_event_text.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Event Type: The type of event affecting an order
 
 cme_globex_ilink3_sbe_v8_4.order_event_type = {}
@@ -5021,7 +5021,7 @@ cme_globex_ilink3_sbe_v8_4.order_event_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier for order as assigned by the exchange. Uniqueness is guaranteed
 -- within a single trading day across all instruments.
 
@@ -5050,7 +5050,7 @@ cme_globex_ilink3_sbe_v8_4.order_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Number of shares or contracts ordered
 
 cme_globex_ilink3_sbe_v8_4.order_qty = {}
@@ -5078,7 +5078,7 @@ cme_globex_ilink3_sbe_v8_4.order_qty.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty Optional: RFQ quantity
 
 cme_globex_ilink3_sbe_v8_4.order_qty_optional = {}
@@ -5111,7 +5111,7 @@ cme_globex_ilink3_sbe_v8_4.order_qty_optional.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Request Id: Use OrderRequestID to identify a request to enter, modify or delete an order
 -- and echo the value on the ExecutionReport representing the response
 
@@ -5140,7 +5140,7 @@ cme_globex_ilink3_sbe_v8_4.order_request_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Secondary Execution Id: Unique identifier of the fill which is being corrected
 
 cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id = {}
@@ -5173,7 +5173,7 @@ cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Side Trade Id: Refers back to the unique ID assigned to the corrected trade
 
 cme_globex_ilink3_sbe_v8_4.orig_side_trade_id = {}
@@ -5206,7 +5206,7 @@ cme_globex_ilink3_sbe_v8_4.orig_side_trade_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId: Contains the ClOrd of the cancelled order
 
 cme_globex_ilink3_sbe_v8_4.origclordid = {}
@@ -5247,7 +5247,7 @@ cme_globex_ilink3_sbe_v8_4.origclordid.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Event Exec Id: Contains the previous OrderEventExecID value (Tag 1797) of the
 -- trade being adjusted or busted
 
@@ -5281,7 +5281,7 @@ cme_globex_ilink3_sbe_v8_4.original_order_event_exec_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ownership: Specifies the owner of the work up private phase
 
 cme_globex_ilink3_sbe_v8_4.ownership = {}
@@ -5309,7 +5309,7 @@ cme_globex_ilink3_sbe_v8_4.ownership.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Detail Definition Status: Status of party detail definition for one party
 
 cme_globex_ilink3_sbe_v8_4.party_detail_definition_status = {}
@@ -5337,7 +5337,7 @@ cme_globex_ilink3_sbe_v8_4.party_detail_definition_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Detail Id: The identification of the party. Required when NoPartyDetails(1671) > 0
 
 cme_globex_ilink3_sbe_v8_4.party_detail_id = {}
@@ -5378,7 +5378,7 @@ cme_globex_ilink3_sbe_v8_4.party_detail_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Detail Request Status: Status of party details definition request
 
 cme_globex_ilink3_sbe_v8_4.party_detail_request_status = {}
@@ -5406,7 +5406,7 @@ cme_globex_ilink3_sbe_v8_4.party_detail_request_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Detail Role: Identifies the type of PartyDetailID. Required when NoPartyDetails(1671) > 0
 
 cme_globex_ilink3_sbe_v8_4.party_detail_role = {}
@@ -5442,7 +5442,7 @@ cme_globex_ilink3_sbe_v8_4.party_detail_role.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Details List Report Id: Refers to the unique identifier of the
 -- PartyDetailsListRequest(35=CF) message used to request this PartyDetailsListReport
 
@@ -5471,7 +5471,7 @@ cme_globex_ilink3_sbe_v8_4.party_details_list_report_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Details List Req Id: Refers to the ID of the related PartyDetailsDefinitionRequest message
 -- which will logically be tied to this message
 
@@ -5500,7 +5500,7 @@ cme_globex_ilink3_sbe_v8_4.party_details_list_req_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Details List Req Id Optional: Refers to the ID of the related PartyDetailsDefinitionRequest
 -- message which will logically be tied to this message
 
@@ -5534,7 +5534,7 @@ cme_globex_ilink3_sbe_v8_4.party_details_list_req_id_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id: Required if NoPartyIDs(453) > 0. Identification of the PartyDetailsListRequestID of
 -- PartyDetailsDefinitionRequestAck
 
@@ -5563,7 +5563,7 @@ cme_globex_ilink3_sbe_v8_4.party_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Source: Required if NoPartyIDs(453) > 0. Used to identify classification source.
 -- Constant value
 
@@ -5602,7 +5602,7 @@ cme_globex_ilink3_sbe_v8_4.party_id_source.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role: Required if NoPartyIDs(453) > 0. Identifies the type of PartyID(448)
 
 cme_globex_ilink3_sbe_v8_4.party_role = {}
@@ -5630,7 +5630,7 @@ cme_globex_ilink3_sbe_v8_4.party_role.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Poss Retrans Flag: Flags message as possible retransmission. This will convey whether a message
 -- is an original transmission or duplicate in response to RetransmissionRequest. This will become
 -- pertinent when original messages get interleaved with Retransmission responses
@@ -5665,7 +5665,7 @@ cme_globex_ilink3_sbe_v8_4.poss_retrans_flag.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Seq No: Refers to the SeqNum sent in the previous message before this one from CME
 
 cme_globex_ilink3_sbe_v8_4.previous_seq_no = {}
@@ -5693,7 +5693,7 @@ cme_globex_ilink3_sbe_v8_4.previous_seq_no.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Uuid: Refers to the UUID sent in the previous message before this one from CME
 
 cme_globex_ilink3_sbe_v8_4.previous_uuid = {}
@@ -5721,7 +5721,7 @@ cme_globex_ilink3_sbe_v8_4.previous_uuid.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price per share or contract
 
 cme_globex_ilink3_sbe_v8_4.price = {}
@@ -5755,7 +5755,7 @@ cme_globex_ilink3_sbe_v8_4.price.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Optional: Price per share or contract. Conditionally required if the order type requires a
 -- price (not market orders)
 
@@ -5800,7 +5800,7 @@ cme_globex_ilink3_sbe_v8_4.price_optional.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Status: Identifies the status of the quote acknowledgement.
 
 cme_globex_ilink3_sbe_v8_4.quote_ack_status = {}
@@ -5833,7 +5833,7 @@ cme_globex_ilink3_sbe_v8_4.quote_ack_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Type: Identifies the type of Quote Cancel. A working quote can be cancelled by
 -- providing either it's instrument, instrument group or by cancelling all.
 
@@ -5869,7 +5869,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cxl Status: Identifies the type of Quote Cancel. A working quote can be cancelled by
 -- providing either it's instrument, quote set, product group, or by cancelling all
 
@@ -5906,7 +5906,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cxl_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Id: Unique identifier for a quote. The QuoteEntryID stays with the quote as a static
 -- identifier even if the quote is updated. For fills this value is transposed into client order ID
 -- (tag 11)
@@ -5936,7 +5936,7 @@ cme_globex_ilink3_sbe_v8_4.quote_entry_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entry Reject Reason: Reason (error code) quote has been rejected
 
 cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason = {}
@@ -5964,7 +5964,7 @@ cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Error Code: Reason (error code) quote set cancel has been rejected.
 
 cme_globex_ilink3_sbe_v8_4.quote_error_code = {}
@@ -5992,7 +5992,7 @@ cme_globex_ilink3_sbe_v8_4.quote_error_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id: Unique identifier for mass quote populated by the client system
 
 cme_globex_ilink3_sbe_v8_4.quote_id = {}
@@ -6020,7 +6020,7 @@ cme_globex_ilink3_sbe_v8_4.quote_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Reject Reason: Contains reason (error code) the corresponding MassQuote message has been
 -- rejected. When this tag is returned, all quotes in the corresponding Mass Quote message are
 -- rejected.
@@ -6055,7 +6055,7 @@ cme_globex_ilink3_sbe_v8_4.quote_reject_reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id: Unique identifier for quote request message
 
 cme_globex_ilink3_sbe_v8_4.quote_req_id = {}
@@ -6083,7 +6083,7 @@ cme_globex_ilink3_sbe_v8_4.quote_req_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id Optional: Unique identifier for quote request being responded to
 
 cme_globex_ilink3_sbe_v8_4.quote_req_id_optional = {}
@@ -6116,7 +6116,7 @@ cme_globex_ilink3_sbe_v8_4.quote_req_id_optional.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Set Id: Unique id for the Quote Set
 
 cme_globex_ilink3_sbe_v8_4.quote_set_id = {}
@@ -6144,7 +6144,7 @@ cme_globex_ilink3_sbe_v8_4.quote_set_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Type: Type of quote requested
 
 cme_globex_ilink3_sbe_v8_4.quote_type = {}
@@ -6179,7 +6179,7 @@ cme_globex_ilink3_sbe_v8_4.quote_type.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reject reason details
 
 cme_globex_ilink3_sbe_v8_4.reason = {}
@@ -6220,7 +6220,7 @@ cme_globex_ilink3_sbe_v8_4.reason.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type: The MsgType of the FIX message being referenced.
 
 cme_globex_ilink3_sbe_v8_4.ref_msg_type = {}
@@ -6261,7 +6261,7 @@ cme_globex_ilink3_sbe_v8_4.ref_msg_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Num: Tag 9726 - SeqNum of the rejected message
 
 cme_globex_ilink3_sbe_v8_4.ref_seq_num = {}
@@ -6294,7 +6294,7 @@ cme_globex_ilink3_sbe_v8_4.ref_seq_num.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Tag Id: The tag number of the FIX/FIXP field being referenced which is invalid
 
 cme_globex_ilink3_sbe_v8_4.ref_tag_id = {}
@@ -6327,7 +6327,7 @@ cme_globex_ilink3_sbe_v8_4.ref_tag_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Result: Status of party details list request
 
 cme_globex_ilink3_sbe_v8_4.request_result = {}
@@ -6362,7 +6362,7 @@ cme_globex_ilink3_sbe_v8_4.request_result.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Time: Information carried on a response to convey the time (UTC) when the request was
 -- received by the MSGW application. UTC timestamps are sent in number of nanoseconds since the UNIX
 -- epoch with microsecond precision
@@ -6392,7 +6392,7 @@ cme_globex_ilink3_sbe_v8_4.request_time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Timestamp: Time of request; recommended to use timestamp as number of nanoseconds since
 -- epoch (Jan 1, 1970)
 
@@ -6421,7 +6421,7 @@ cme_globex_ilink3_sbe_v8_4.request_timestamp.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requesting Party Id: Party identifier for the requesting party. Required when
 -- NoRequestingPartyIDs(1657) > 0
 
@@ -6463,7 +6463,7 @@ cme_globex_ilink3_sbe_v8_4.requesting_party_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requesting Party Id Source: Identifies the source of the RequestingPartyID(1658) value. Required
 -- when NoRequestingPartyIDs(1657) > 0. Constant value
 
@@ -6502,7 +6502,7 @@ cme_globex_ilink3_sbe_v8_4.requesting_party_id_source.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requesting Party Role: Identifies the type or role of the RequestingPartyID(1658) specified.
 -- Constant value
 
@@ -6541,7 +6541,7 @@ cme_globex_ilink3_sbe_v8_4.requesting_party_role.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Side
 
 cme_globex_ilink3_sbe_v8_4.rfq_side = {}
@@ -6582,7 +6582,7 @@ cme_globex_ilink3_sbe_v8_4.rfq_side.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id
 
 cme_globex_ilink3_sbe_v8_4.schema_id = {}
@@ -6614,7 +6614,7 @@ cme_globex_ilink3_sbe_v8_4.schema_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Exec Id: Unique identifier that allows linking id spread summary fill notice with leg fill
 -- notice and trade cancel messages
 
@@ -6643,7 +6643,7 @@ cme_globex_ilink3_sbe_v8_4.sec_exec_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secret Key Secure Id Expiration: This indicates in how many days the HMAC secret key will expire
 
 cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration = {}
@@ -6676,7 +6676,7 @@ cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group: Specifies the Product Group for which working orders should be cancelled.
 -- Conditionally required if MassActionScope="Product Group" (Tag1374=10). Will be ignored if
 -- present for any other criteria specified in MassActionScope besides Product Group
@@ -6719,7 +6719,7 @@ cme_globex_ilink3_sbe_v8_4.security_group.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Security ID as defined by CME. For the security ID list, see the security definition
 -- messages
 
@@ -6748,7 +6748,7 @@ cme_globex_ilink3_sbe_v8_4.security_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Optional: Conditionally required if MassActionScope="Instrument" (Tag 1374=1). Will
 -- be ignored if present for any other criteria specified in MassActionScope besides Instrument
 
@@ -6782,7 +6782,7 @@ cme_globex_ilink3_sbe_v8_4.security_id_optional.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Req Id: Unique identifier for a security definition request. It is incumbent on the
 -- market participant to maintain uniqueness
 
@@ -6811,7 +6811,7 @@ cme_globex_ilink3_sbe_v8_4.security_req_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Response Id: Unique ID of a SecurityDefinition message
 
 cme_globex_ilink3_sbe_v8_4.security_response_id = {}
@@ -6839,7 +6839,7 @@ cme_globex_ilink3_sbe_v8_4.security_response_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Response Type: Type of security definition message response.
 
 cme_globex_ilink3_sbe_v8_4.security_response_type = {}
@@ -6873,7 +6873,7 @@ cme_globex_ilink3_sbe_v8_4.security_response_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type: Identifies specific type of UDS; valid values are COMBO, COVERED and REPO
 
 cme_globex_ilink3_sbe_v8_4.security_sub_type = {}
@@ -6914,7 +6914,7 @@ cme_globex_ilink3_sbe_v8_4.security_sub_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Indicates type of security
 
 cme_globex_ilink3_sbe_v8_4.security_type = {}
@@ -6955,7 +6955,7 @@ cme_globex_ilink3_sbe_v8_4.security_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Id: Identifies an order or trade that should not be matched to an opposite
 -- order or trade if both buy and sell orders for the same asset contain the same
 -- SelfMatchPreventionID (2362) and submitted by the same firm
@@ -6990,7 +6990,7 @@ cme_globex_ilink3_sbe_v8_4.self_match_prevention_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Match Prevention Instruction: Used to act upon the outcome when a self-match is detected and
 -- an order is prevented from trading against another order with the same SelfMatchPreventionID (Tag
 -- 2362). 1=Cancel newest signifies that incoming order is cancelled. 2=Cancel Oldest signifies that
@@ -7044,7 +7044,7 @@ cme_globex_ilink3_sbe_v8_4.self_match_prevention_instruction.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Id: Operator ID. Should be unique per Firm ID. Assigned value used to identify specific
 -- message originator. Represents last individual or team in charge of the system which modifies the
 -- order before submission to the Globex platform, or if not modified from initiator (party
@@ -7089,7 +7089,7 @@ cme_globex_ilink3_sbe_v8_4.sender_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Id Optional: Operator ID. Should be unique per Firm ID. Assigned value used to identify
 -- specific message originator. Represents last individual or team in charge of the system which
 -- modifies the order before submission to the Globex platform, or if not modified from initiator
@@ -7134,7 +7134,7 @@ cme_globex_ilink3_sbe_v8_4.sender_id_optional.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time Epoch: Time when the message is sent. 64-bit integer expressing the number of nano
 -- seconds since midnight January 1, 1970.
 
@@ -7163,7 +7163,7 @@ cme_globex_ilink3_sbe_v8_4.sending_time_epoch.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number as assigned to message
 
 cme_globex_ilink3_sbe_v8_4.seq_num = {}
@@ -7191,7 +7191,7 @@ cme_globex_ilink3_sbe_v8_4.seq_num.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Session ID
 
 cme_globex_ilink3_sbe_v8_4.session = {}
@@ -7232,7 +7232,7 @@ cme_globex_ilink3_sbe_v8_4.session.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Type: Indicates the type of short sale. Will not be used for Buy orders but Sell
 -- orders should have this tag populated for MiFID
 
@@ -7277,7 +7277,7 @@ cme_globex_ilink3_sbe_v8_4.short_sale_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of order
 
 cme_globex_ilink3_sbe_v8_4.side = {}
@@ -7310,7 +7310,7 @@ cme_globex_ilink3_sbe_v8_4.side.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: If provided then only orders belonging to one side will be cancelled. If absent
 -- then orders belonging to both sides will be cancelled
 
@@ -7349,7 +7349,7 @@ cme_globex_ilink3_sbe_v8_4.side_optional.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Time In Force: Indicates how long the order as specified in the side stays in effect.
 -- SideTimeInForce allows a two-sided cross order to specify order behavior separately for each
 -- side. Defaults to Day if absent.
@@ -7384,7 +7384,7 @@ cme_globex_ilink3_sbe_v8_4.side_time_in_force.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Trade Id: The unique ID assigned to the trade once it is received or matched by the exchange
 
 cme_globex_ilink3_sbe_v8_4.side_trade_id = {}
@@ -7412,7 +7412,7 @@ cme_globex_ilink3_sbe_v8_4.side_trade_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Repo Id: Represents the source repo instrument on which the new tailor made repo should be
 -- modeled on
 
@@ -7446,7 +7446,7 @@ cme_globex_ilink3_sbe_v8_4.source_repo_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Split Msg: Indicates whether a message was delayed as a result of being split among multiple
 -- packets (0) or if a message was delayed as a result of TCP re-transmission (1) or if a complete
 -- message was delayed due to a previously submitted split or out of order message (2). If absent
@@ -7490,7 +7490,7 @@ cme_globex_ilink3_sbe_v8_4.split_msg.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date: Start date of a financing deal, i.e. the date the buyer pays the seller cash and
 -- takes control of the collateral
 
@@ -7524,7 +7524,7 @@ cme_globex_ilink3_sbe_v8_4.start_date.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px: The stop price of a stop protect or stop limit order. (Conditionally required if OrdType
 -- = 3 or 4).
 
@@ -7569,7 +7569,7 @@ cme_globex_ilink3_sbe_v8_4.stop_px.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument Short Name for TM Repo
 
 cme_globex_ilink3_sbe_v8_4.symbol = {}
@@ -7610,7 +7610,7 @@ cme_globex_ilink3_sbe_v8_4.symbol.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 cme_globex_ilink3_sbe_v8_4.template_id = {}
@@ -7689,7 +7689,7 @@ cme_globex_ilink3_sbe_v8_4.template_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Termination Type: Represents the term code
 
 cme_globex_ilink3_sbe_v8_4.termination_type = {}
@@ -7730,7 +7730,7 @@ cme_globex_ilink3_sbe_v8_4.termination_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Reject reason details. Will be used only for descriptive rejects
 
 cme_globex_ilink3_sbe_v8_4.text = {}
@@ -7771,7 +7771,7 @@ cme_globex_ilink3_sbe_v8_4.text.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Specifies how long the order remains in effect
 
 cme_globex_ilink3_sbe_v8_4.time_in_force = {}
@@ -7818,7 +7818,7 @@ cme_globex_ilink3_sbe_v8_4.time_in_force.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot No Quote Entries: Total number of quotes for the quote set across all messages. Should be the
 -- sum of all NoQuoteEntries in each message that has repeating quotes that are part of the same
 -- quote set. Required if NoQuoteEntries > 0. Since fragmentation is not supported in practice this
@@ -7849,7 +7849,7 @@ cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot No Quote Entries Optional: Total number of quotes for the quote set across all messages.
 -- Should be the sum of all NoQuoteEntries in each message that has repeating quotes that are part
 -- of the same quote set. Required if NoQuoteEntries > 0. Since fragmentation is not supported in
@@ -7885,7 +7885,7 @@ cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries_optional.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot Num Parties: Indicates total number of PartyDetailsListReports being returned in response to
 -- PartyDetailsListRequest
 
@@ -7914,7 +7914,7 @@ cme_globex_ilink3_sbe_v8_4.tot_num_parties.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Affected Orders: Total number of orders affected by the Order Mass Action Request. Will be
 -- returned as zero for rejects or if request is accepted but no orders could be cancelled. If
 -- fragmented then this is the sum of NoAffectedOrders across all messages with the same
@@ -7946,7 +7946,7 @@ cme_globex_ilink3_sbe_v8_4.total_affected_orders.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Num Securities: Indicates total number of leg fills for the spread; Will represent total
 -- number of ExecutionReportTradeSpreadLeg messages sent for the spread and will be set to 0 when
 -- spread leg fills are consolidated with spread fill
@@ -7976,7 +7976,7 @@ cme_globex_ilink3_sbe_v8_4.total_num_securities.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Addendum: The type of event affecting an order
 
 cme_globex_ilink3_sbe_v8_4.trade_addendum = {}
@@ -8011,7 +8011,7 @@ cme_globex_ilink3_sbe_v8_4.trade_addendum.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Indicates date of trading day (expressed in local time at place of trade).
 
 cme_globex_ilink3_sbe_v8_4.trade_date = {}
@@ -8044,7 +8044,7 @@ cme_globex_ilink3_sbe_v8_4.trade_date.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Link Id: Contains the workup ID; unique per instrument per day
 
 cme_globex_ilink3_sbe_v8_4.trade_link_id = {}
@@ -8077,7 +8077,7 @@ cme_globex_ilink3_sbe_v8_4.trade_link_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System Name: Provides the name of the application system being used to generate FIX
 -- application messages.
 
@@ -8119,7 +8119,7 @@ cme_globex_ilink3_sbe_v8_4.trading_system_name.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System Vendor: Provides the vendor of the application system
 
 cme_globex_ilink3_sbe_v8_4.trading_system_vendor = {}
@@ -8160,7 +8160,7 @@ cme_globex_ilink3_sbe_v8_4.trading_system_vendor.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System Version: Provides the version of the application system being used to initiate FIX
 -- application messages.
 
@@ -8202,7 +8202,7 @@ cme_globex_ilink3_sbe_v8_4.trading_system_version.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trans Bkd Time: For derivatives a date and time stamp to indicate when this order was booked with
 -- the agent prior to submission to the exchange. Indicates the time at which the order was
 -- finalized between the buyer and seller prior to submission. Expressed as nanoseconds since epoch
@@ -8233,7 +8233,7 @@ cme_globex_ilink3_sbe_v8_4.trans_bkd_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Time the transaction represented by this ExecutionReport (35=8) occurred.
 -- Expressed as nanoseconds since epoch time
 
@@ -8262,7 +8262,7 @@ cme_globex_ilink3_sbe_v8_4.transact_time.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Publication Reason: Additional reason for trade publication type specified in
 -- TrdRegPublicationType (2669). Reasons may be specific to regulatory trade publication rules.
 -- 12=Exempted due to European System of Central Banks (ESCB) policy transaction
@@ -8292,7 +8292,7 @@ cme_globex_ilink3_sbe_v8_4.trd_reg_publication_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Publication Type: Specifies the type of regulatory trade publication. Additional reasons
 -- for the publication type will be specified in TrdRegPublicationReason (2670). 2=Exempt from
 -- Publication. There are allowable exemptions for the post-trade publication of trade transactions
@@ -8322,7 +8322,7 @@ cme_globex_ilink3_sbe_v8_4.trd_reg_publication_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Px: Underlying price associated with a derivative instrument. Price for the future
 -- used in calculating the conversion of vol. to premium for the option. Only applicable for vol
 -- quoted option trades.
@@ -8368,7 +8368,7 @@ cme_globex_ilink3_sbe_v8_4.underlying_px.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Security Id: Underlying Security ID. This value will be the same as that contained in
 -- Security Definition Tag 48-SecurityID of the underlying instrument
 
@@ -8402,7 +8402,7 @@ cme_globex_ilink3_sbe_v8_4.underlying_security_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsolicited Cancel Type: Type of quote cancel generated by CME -- returned only for unsolicited
 -- quote cancels
 
@@ -8441,7 +8441,7 @@ cme_globex_ilink3_sbe_v8_4.unsolicited_cancel_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Uuid: Session Identifier defined as type long (uInt64); recommended to use timestamp as number of
 -- microseconds since epoch (Jan 1, 1970)
 
@@ -8470,7 +8470,7 @@ cme_globex_ilink3_sbe_v8_4.uuid.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version
 
 cme_globex_ilink3_sbe_v8_4.version = {}
@@ -8502,7 +8502,7 @@ cme_globex_ilink3_sbe_v8_4.version.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Week: WW
 
 cme_globex_ilink3_sbe_v8_4.week = {}
@@ -8535,7 +8535,7 @@ cme_globex_ilink3_sbe_v8_4.week.dissect = function(buffer, offset, packet, paren
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: YYYY
 
 cme_globex_ilink3_sbe_v8_4.year = {}
@@ -8573,7 +8573,7 @@ end
 -- Dissect Cme Globex iLink3 Sbe 8.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Option Delta: Up to 26 legs (i.e., repeating groups) supported for UDS for options. Up to 40
 -- legs (i.e., repeating groups) supported for UDS for futures. Will be set to 0 for REPO
 
@@ -8630,7 +8630,7 @@ cme_globex_ilink3_sbe_v8_4.leg_option_delta.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Legs Group: Number of legs (repeating groups).
 
 cme_globex_ilink3_sbe_v8_4.response_legs_group = {}
@@ -8694,7 +8694,7 @@ cme_globex_ilink3_sbe_v8_4.response_legs_group.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size: Repeating group dimensions
 
 cme_globex_ilink3_sbe_v8_4.group_size = {}
@@ -8740,7 +8740,7 @@ cme_globex_ilink3_sbe_v8_4.group_size.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Legs Groups: NoLegs Block
 
 cme_globex_ilink3_sbe_v8_4.response_legs_groups = {}
@@ -8799,7 +8799,7 @@ cme_globex_ilink3_sbe_v8_4.response_legs_groups.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month Year: SecurityDefinitionResponse
 
 cme_globex_ilink3_sbe_v8_4.maturity_month_year = {}
@@ -8862,7 +8862,7 @@ cme_globex_ilink3_sbe_v8_4.maturity_month_year.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Response: This message is sent in response to an attempt to create a new
 -- security definition.
 
@@ -9050,7 +9050,7 @@ cme_globex_ilink3_sbe_v8_4.security_definition_response.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Affected Orders Group: Total number of order identifiers affected by the OrderMass Action
 -- Request. Only used if orders could actually be cancelled otherwise will be set to zero. Must be
 -- followed by OrigCIOrdID
@@ -9108,7 +9108,7 @@ cme_globex_ilink3_sbe_v8_4.affected_orders_group.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Affected Orders Groups: NoAffectedOrders Block
 
 cme_globex_ilink3_sbe_v8_4.affected_orders_groups = {}
@@ -9167,7 +9167,7 @@ cme_globex_ilink3_sbe_v8_4.affected_orders_groups.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Action Report: An Order Mass Action Report is used to acknowledge an Order Mass Action
 -- Request.
 
@@ -9350,7 +9350,7 @@ cme_globex_ilink3_sbe_v8_4.order_mass_action_report.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Leg Trade Events Group: Number of fills which comprise fill quantity
 
 cme_globex_ilink3_sbe_v8_4.spread_leg_trade_events_group = {}
@@ -9422,7 +9422,7 @@ cme_globex_ilink3_sbe_v8_4.spread_leg_trade_events_group.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Leg Trade Events Groups: NoOrderEvents Block
 
 cme_globex_ilink3_sbe_v8_4.spread_leg_trade_events_groups = {}
@@ -9481,7 +9481,7 @@ cme_globex_ilink3_sbe_v8_4.spread_leg_trade_events_groups.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fills Group: Specifies the number of fill reasons included in this Execution Report
 
 cme_globex_ilink3_sbe_v8_4.fills_group = {}
@@ -9541,7 +9541,7 @@ cme_globex_ilink3_sbe_v8_4.fills_group.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fills Groups: NoFills Block
 
 cme_globex_ilink3_sbe_v8_4.fills_groups = {}
@@ -9600,7 +9600,7 @@ cme_globex_ilink3_sbe_v8_4.fills_groups.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Addendum Spread Leg: The Execution Report - Trade Addendum Spread Leg
 -- message notifies client system of trade cancellation or correction for spread legs.
 
@@ -9763,7 +9763,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_trade_addendum_spread_leg.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Trade Events Group: Number of fills which comprise fill quantity
 
 cme_globex_ilink3_sbe_v8_4.spread_trade_events_group = {}
@@ -9835,7 +9835,7 @@ cme_globex_ilink3_sbe_v8_4.spread_trade_events_group.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Trade Events Groups: NoOrderEvents Block
 
 cme_globex_ilink3_sbe_v8_4.spread_trade_events_groups = {}
@@ -9894,7 +9894,7 @@ cme_globex_ilink3_sbe_v8_4.spread_trade_events_groups.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Addendum Legs Group: Number of legs (repeating groups).
 
 cme_globex_ilink3_sbe_v8_4.trade_addendum_legs_group = {}
@@ -9970,7 +9970,7 @@ cme_globex_ilink3_sbe_v8_4.trade_addendum_legs_group.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Addendum Legs Groups: NoLegs Block
 
 cme_globex_ilink3_sbe_v8_4.trade_addendum_legs_groups = {}
@@ -10029,7 +10029,7 @@ cme_globex_ilink3_sbe_v8_4.trade_addendum_legs_groups.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst: ExecInst bit set
 
 cme_globex_ilink3_sbe_v8_4.exec_inst = {}
@@ -10091,7 +10091,7 @@ cme_globex_ilink3_sbe_v8_4.exec_inst.dissect = function(buffer, offset, packet, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Addendum Spread: The Execution Report - Trade Addendum Spread message
 -- notifies client system of trade cancellation or correction for spreads.
 
@@ -10304,7 +10304,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_trade_addendum_spread.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Trade Events Group: Number of fills which comprise fill quantity
 
 cme_globex_ilink3_sbe_v8_4.outright_trade_events_group = {}
@@ -10376,7 +10376,7 @@ cme_globex_ilink3_sbe_v8_4.outright_trade_events_group.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Trade Events Groups: NoOrderEvents Block
 
 cme_globex_ilink3_sbe_v8_4.outright_trade_events_groups = {}
@@ -10435,7 +10435,7 @@ cme_globex_ilink3_sbe_v8_4.outright_trade_events_groups.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Addendum Outright: The Execution Report - Trade Addendum Outright message
 -- notifies client systems of trade cancellation or correction for outrights.
 
@@ -10628,7 +10628,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_trade_addendum_outright.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Ack Sets Group: The number of sets of quotes in the message. Will be populated only
 -- for enumerated rejects for Cancel By Quote Set
 
@@ -10681,7 +10681,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_ack_sets_group.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Ack Sets Groups: NoQuoteSets Block
 
 cme_globex_ilink3_sbe_v8_4.quote_cancel_ack_sets_groups = {}
@@ -10740,7 +10740,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_ack_sets_groups.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Ack Entries Group: The number of quote entries for a quote set. Will be populated
 -- only for enumerated rejects for Cancel By Instrument
 
@@ -10797,7 +10797,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_ack_entries_group.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Ack Entries Groups: NoQuoteEntries Block
 
 cme_globex_ilink3_sbe_v8_4.quote_cancel_ack_entries_groups = {}
@@ -10856,7 +10856,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_ack_entries_groups.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Ack: Quote Cancel Acknowledgment message is used in response to a Quote Cancel
 -- message to either accept it or reject it. This message can also be unsolicited in a scenario
 -- where CME Globex initiates the cancellation.
@@ -11020,7 +11020,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_ack.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Quote Ack: Request for Quote Acknowledgment message is used in response to a Request
 -- for Quote message to either accept it or reject it.
 
@@ -11127,7 +11127,7 @@ cme_globex_ilink3_sbe_v8_4.request_for_quote_ack.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Entries Group: The number of quoute entries for a quote set.
 
 cme_globex_ilink3_sbe_v8_4.quote_ack_entries_group = {}
@@ -11187,7 +11187,7 @@ cme_globex_ilink3_sbe_v8_4.quote_ack_entries_group.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Entries Groups: NoQuoteEntries Block
 
 cme_globex_ilink3_sbe_v8_4.quote_ack_entries_groups = {}
@@ -11246,7 +11246,7 @@ cme_globex_ilink3_sbe_v8_4.quote_ack_entries_groups.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Ack: The Mass Quote Acknowledgment message is used as the response to a Mass Quote to
 -- notify customers of accepted and rejected quotes.
 
@@ -11404,7 +11404,7 @@ cme_globex_ilink3_sbe_v8_4.mass_quote_ack.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Publications Group: Number of regulatory publication rules in repeating group. Should
 -- always be "1" if being used otherwise set to 0
 
@@ -11457,7 +11457,7 @@ cme_globex_ilink3_sbe_v8_4.trd_reg_publications_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Publications Groups: NoTrdRegPublications Block
 
 cme_globex_ilink3_sbe_v8_4.trd_reg_publications_groups = {}
@@ -11516,7 +11516,7 @@ cme_globex_ilink3_sbe_v8_4.trd_reg_publications_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Details Group: Number of party details. More than one occurrence of the same party role is
 -- not allowed and will be rejected
 
@@ -11569,7 +11569,7 @@ cme_globex_ilink3_sbe_v8_4.party_details_group.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Details Groups: NoPartyDetails Block
 
 cme_globex_ilink3_sbe_v8_4.party_details_groups = {}
@@ -11628,7 +11628,7 @@ cme_globex_ilink3_sbe_v8_4.party_details_groups.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Details List Report: Used to replay Party Details Definition information such as clearing
 -- instructions, order source, self-match parameters, etc. for a particular Firm ID.
 
@@ -11786,7 +11786,7 @@ cme_globex_ilink3_sbe_v8_4.party_details_list_report.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Reject: The Order Cancel Replace Reject message is issued upon receipt of a
 -- cancel replace request message that cannot be honored.
 
@@ -11901,7 +11901,7 @@ cme_globex_ilink3_sbe_v8_4.order_cancel_replace_reject.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject: The Order Cancel Reject message is issued upon receipt of a cancel request
 -- message which cannot be honored.
 
@@ -12016,7 +12016,7 @@ cme_globex_ilink3_sbe_v8_4.order_cancel_reject.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Cancel: Execution Report - Cancel message is sent in response to Order Cancel
 -- Request as well as to report unsolicited cancellation of orders.
 
@@ -12199,7 +12199,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_cancel.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Status: Execution Report - Status message is sent in response to Order Status
 -- Request or Order Mass Status Request.
 
@@ -12390,7 +12390,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_status.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Modify: Execution Report - Modify message is sent in response to Order Cancel
 -- Replace Request.
 
@@ -12573,7 +12573,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_modify.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Leg Order Events Group: Number of fills which comprise fill quantity
 
 cme_globex_ilink3_sbe_v8_4.spread_leg_order_events_group = {}
@@ -12641,7 +12641,7 @@ cme_globex_ilink3_sbe_v8_4.spread_leg_order_events_group.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Leg Order Events Groups: NoOrderEvents Block
 
 cme_globex_ilink3_sbe_v8_4.spread_leg_order_events_groups = {}
@@ -12700,7 +12700,7 @@ cme_globex_ilink3_sbe_v8_4.spread_leg_order_events_groups.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Free Rate: ExecutionReportTradeSpreadLeg
 
 cme_globex_ilink3_sbe_v8_4.risk_free_rate = {}
@@ -12756,7 +12756,7 @@ cme_globex_ilink3_sbe_v8_4.risk_free_rate.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time To Expiration: ExecutionReportTradeSpreadLeg
 
 cme_globex_ilink3_sbe_v8_4.time_to_expiration = {}
@@ -12812,7 +12812,7 @@ cme_globex_ilink3_sbe_v8_4.time_to_expiration.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Delta: ExecutionReportTradeSpreadLeg
 
 cme_globex_ilink3_sbe_v8_4.option_delta = {}
@@ -12868,7 +12868,7 @@ cme_globex_ilink3_sbe_v8_4.option_delta.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: ExecutionReportTradeSpreadLeg
 
 cme_globex_ilink3_sbe_v8_4.volatility = {}
@@ -12924,7 +12924,7 @@ cme_globex_ilink3_sbe_v8_4.volatility.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Spread Leg: The Execution Report - Trade Spread Leg message is sent upon
 -- fill or partial fill of a client order for spread leg instruments.
 
@@ -13107,7 +13107,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_trade_spread_leg.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Events Group: Number of fills which comprise fill quantity
 
 cme_globex_ilink3_sbe_v8_4.spread_order_events_group = {}
@@ -13175,7 +13175,7 @@ cme_globex_ilink3_sbe_v8_4.spread_order_events_group.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Order Events Groups: NoOrderEvents Block
 
 cme_globex_ilink3_sbe_v8_4.spread_order_events_groups = {}
@@ -13234,7 +13234,7 @@ cme_globex_ilink3_sbe_v8_4.spread_order_events_groups.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Legs Group: Number of Leg executions; Will currently be set to 0 and in future will contain
 -- the leg fills for the spread when spread leg fills are consolidated with the spread fill as a
 -- single message
@@ -13304,7 +13304,7 @@ cme_globex_ilink3_sbe_v8_4.trade_legs_group.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Legs Groups: NoLegs Block
 
 cme_globex_ilink3_sbe_v8_4.trade_legs_groups = {}
@@ -13363,7 +13363,7 @@ cme_globex_ilink3_sbe_v8_4.trade_legs_groups.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Spread: The Execution Report - Trade Spread message is sent upon fill or
 -- partial fill of a client order for spread instruments.
 
@@ -13616,7 +13616,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_trade_spread.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Order Events Group: Number of fills which comprise fill quantity
 
 cme_globex_ilink3_sbe_v8_4.outright_order_events_group = {}
@@ -13684,7 +13684,7 @@ cme_globex_ilink3_sbe_v8_4.outright_order_events_group.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outright Order Events Groups: NoOrderEvents Block
 
 cme_globex_ilink3_sbe_v8_4.outright_order_events_groups = {}
@@ -13743,7 +13743,7 @@ cme_globex_ilink3_sbe_v8_4.outright_order_events_groups.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Outright: The Execution Report - Trade Outright message is sent upon fill
 -- or partial fill of a client order for outright instruments.
 
@@ -14001,7 +14001,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_trade_outright.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Elimination: The Execution Report - Elimination message is sent at order
 -- elimination.
 
@@ -14168,7 +14168,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_elimination.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Reject: The Execution Report - Reject message notifies the client system of a
 -- rejected order.
 
@@ -14351,7 +14351,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_reject.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report New: Execution Report - New message is sent in response to New Order Single as
 -- well as activation of stop orders.
 
@@ -14526,7 +14526,7 @@ cme_globex_ilink3_sbe_v8_4.execution_report_new.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject: The Business Message Reject message can reject an application-level message,
 -- which fulfills session level rules but fails the business rules.
 
@@ -14625,7 +14625,7 @@ cme_globex_ilink3_sbe_v8_4.business_reject.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Details Definition Request Ack: Used to respond to the Party Details Definition Request
 -- message indicating whether the request has been accepted.
 
@@ -14783,7 +14783,7 @@ cme_globex_ilink3_sbe_v8_4.party_details_definition_request_ack.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Applied: The Not Applied message is sent when CME detects a sequence gap from the customer.
 
 cme_globex_ilink3_sbe_v8_4.not_applied = {}
@@ -14837,7 +14837,7 @@ cme_globex_ilink3_sbe_v8_4.not_applied.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Reject: CME Globex sends a Retransmit Reject message when a Retransmit Request message
 -- from the customer is rejected.
 
@@ -14900,7 +14900,7 @@ cme_globex_ilink3_sbe_v8_4.retransmit_reject.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission: The Retransmission message is sent when a Retransmit Request message from the
 -- customer is accepted by CME.
 
@@ -14963,7 +14963,7 @@ cme_globex_ilink3_sbe_v8_4.retransmission.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Terminate: The Terminate message is sent to indicate that the sender is going to disconnect the
 -- TCP socket connection.
 
@@ -15022,7 +15022,7 @@ cme_globex_ilink3_sbe_v8_4.terminate.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: The Sequence message is used in both Recoverable (CME to customer) and Idempotent
 -- (customer to CME) flows.
 
@@ -15077,7 +15077,7 @@ cme_globex_ilink3_sbe_v8_4.sequence.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establishment Reject: The Establishment Reject message is sent when an Establish message from the
 -- customer is rejected by CME.
 
@@ -15144,7 +15144,7 @@ cme_globex_ilink3_sbe_v8_4.establishment_reject.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establishment Ack: The Establishment Acknowledgment message is sent when an Establish message
 -- from a customer is accepted by CME.
 
@@ -15219,7 +15219,7 @@ cme_globex_ilink3_sbe_v8_4.establishment_ack.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Reject: The Negotiation Reject message is sent when CME rejects a Negotiate message
 -- sent by the customer.
 
@@ -15282,7 +15282,7 @@ cme_globex_ilink3_sbe_v8_4.negotiation_reject.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credentials: Not used and will be set to 0
 
 cme_globex_ilink3_sbe_v8_4.credentials = {}
@@ -15355,7 +15355,7 @@ cme_globex_ilink3_sbe_v8_4.credentials.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Response: The Negotiation Response message is sent when a Negotiate message from the
 -- customer is accepted by CME.
 
@@ -15438,7 +15438,7 @@ cme_globex_ilink3_sbe_v8_4.negotiation_response.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: iLink3 message body sent by Cme to the firm
 
 cme_globex_ilink3_sbe_v8_4.server_payload = {}
@@ -15488,7 +15488,7 @@ cme_globex_ilink3_sbe_v8_4.server_payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Template ID and length of message root
 
 cme_globex_ilink3_sbe_v8_4.message_header = {}
@@ -15542,7 +15542,7 @@ cme_globex_ilink3_sbe_v8_4.message_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Open Framing Header
 
 cme_globex_ilink3_sbe_v8_4.simple_open_framing_header = {}
@@ -15588,7 +15588,7 @@ cme_globex_ilink3_sbe_v8_4.simple_open_framing_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Simple Open Frame: Simple Open Frame sent by Cme to the firm
 
 cme_globex_ilink3_sbe_v8_4.server_simple_open_frame = {}
@@ -15672,7 +15672,7 @@ local server_simple_open_frame_bytes_remaining = function(buffer, index, availab
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Simple Open Frame Packet sent by Cme to the firm
 
 cme_globex_ilink3_sbe_v8_4.server_packet = {}
@@ -15718,7 +15718,7 @@ cme_globex_ilink3_sbe_v8_4.server_packet.dissect = function(buffer, packet, pare
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Legs Group: Up to 26 legs (i.e., repeating groups) supported for UDS for options. Up to
 -- 40 legs (i.e., repeating groups) supported for UDS for futures. Will be set to 0 for REPO
 
@@ -15783,7 +15783,7 @@ cme_globex_ilink3_sbe_v8_4.request_legs_group.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Legs Groups: NoLegs Block
 
 cme_globex_ilink3_sbe_v8_4.request_legs_groups = {}
@@ -15842,7 +15842,7 @@ cme_globex_ilink3_sbe_v8_4.request_legs_groups.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Request: The Security Definition Request message creates a User Defined
 -- Spread (UDS) instrument.
 
@@ -15950,7 +15950,7 @@ cme_globex_ilink3_sbe_v8_4.security_definition_request.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sides Group: Number of Side repeating group instances
 
 cme_globex_ilink3_sbe_v8_4.sides_group = {}
@@ -16014,7 +16014,7 @@ cme_globex_ilink3_sbe_v8_4.sides_group.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sides Groups: NoSides Block
 
 cme_globex_ilink3_sbe_v8_4.sides_groups = {}
@@ -16073,7 +16073,7 @@ cme_globex_ilink3_sbe_v8_4.sides_groups.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Cross: The New Order Cross message submits a Cross on CME Globex, a two-sided order
 -- submitted by a single party/broker at the same price and quantity.
 
@@ -16171,7 +16171,7 @@ cme_globex_ilink3_sbe_v8_4.new_order_cross.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Sym Group: Specifies the number of repeating symbols specified.
 
 cme_globex_ilink3_sbe_v8_4.related_sym_group = {}
@@ -16227,7 +16227,7 @@ cme_globex_ilink3_sbe_v8_4.related_sym_group.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Sym Groups: NoRelatedSym Block
 
 cme_globex_ilink3_sbe_v8_4.related_sym_groups = {}
@@ -16286,7 +16286,7 @@ cme_globex_ilink3_sbe_v8_4.related_sym_groups.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Quote: The Request for Quote message generates a Request for Quote to solicit a quote
 -- on an instrument.
 
@@ -16374,7 +16374,7 @@ cme_globex_ilink3_sbe_v8_4.request_for_quote.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Ack: The Execution Acknowledgment message notifies CME that a given fill has either
 -- been accepted or rejected by a counterparty for EU bilateral trades.
 
@@ -16461,7 +16461,7 @@ cme_globex_ilink3_sbe_v8_4.execution_ack.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Ids Group: Number of PartyID (448), PartyIDSource (447), and PartyRole (452) entries.
 -- Applicable only if specific PartyDetailsDefinitions are being requested otherwise set to 0
 
@@ -16518,7 +16518,7 @@ cme_globex_ilink3_sbe_v8_4.party_ids_group.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Ids Groups: NoPartyIDs Block
 
 cme_globex_ilink3_sbe_v8_4.party_ids_groups = {}
@@ -16577,7 +16577,7 @@ cme_globex_ilink3_sbe_v8_4.party_ids_groups.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requesting Party Ids Group: Number of requesting party identifiers. Will be zero if specific
 -- PartyDetailsDefinitionID's are being requested. Will be populated only if all
 -- PartyDetailsDefinitions are being requested for a specific Firm
@@ -16635,7 +16635,7 @@ cme_globex_ilink3_sbe_v8_4.requesting_party_ids_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requesting Party Ids Groups: NoRequestingPartyIDs Block
 
 cme_globex_ilink3_sbe_v8_4.requesting_party_ids_groups = {}
@@ -16694,7 +16694,7 @@ cme_globex_ilink3_sbe_v8_4.requesting_party_ids_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Details List Request: The Party Details List Request message is used to request all of the
 -- Party Details Definition information such as clearing instructions, order source, self-match
 -- parameters, etc. for a particular Firm ID. Only one Party Details List Request is allowed at a
@@ -16764,7 +16764,7 @@ cme_globex_ilink3_sbe_v8_4.party_details_list_request.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status Request: Submitted by the client system to obtain the current status of a specific
 -- order; CME Globex returns the order status in the form of an Execution Report (MsgType=8) with
 -- the status listed in tag 39-OrdStatus.
@@ -16836,7 +16836,7 @@ cme_globex_ilink3_sbe_v8_4.order_status_request.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Status Request: The Order Mass Status Request message requests the status for orders
 -- matching criteria specified within the request.
 
@@ -16927,7 +16927,7 @@ cme_globex_ilink3_sbe_v8_4.order_mass_status_request.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Action Request: An Order Mass Action Request is sent by the client system to cancel
 -- working orders for a particular SenderCompID for futures, options on futures, and BrokerTec
 -- markets on CME Globex.
@@ -17031,7 +17031,7 @@ cme_globex_ilink3_sbe_v8_4.order_mass_action_request.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Sets Group: The number of sets of quotes in the message. Conditionally required if
 -- 298=100
 
@@ -17088,7 +17088,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_sets_group.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Sets Groups: NoQuoteSets Block
 
 cme_globex_ilink3_sbe_v8_4.quote_cancel_sets_groups = {}
@@ -17147,7 +17147,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_sets_groups.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Entries Group: The number of quote entries for quote sets, instruments, product
 -- group, cancel all; 298=1 (1 to 100); 298=3 (1); 298=4 (1); 298=100 (1 to 15)
 
@@ -17200,7 +17200,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_entries_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Entries Groups: NoQuoteEntries Block
 
 cme_globex_ilink3_sbe_v8_4.quote_cancel_entries_groups = {}
@@ -17259,7 +17259,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_entries_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel: The Quote Cancel message is used by a market maker to cancel all quotes or a
 -- partial set of quotes submitted during a specific session which are still tradeable and have not
 -- been rejected or expired. Quote Cancel messages are processed upon receipt by CME regardless of
@@ -17359,7 +17359,7 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Details Definition Request: The Party Details Definition Request message is used to provide
 -- all customer information, clearing instructions, order source, self-match parameters, etc. Only
 -- one party update is allowed per message.
@@ -17493,7 +17493,7 @@ cme_globex_ilink3_sbe_v8_4.party_details_definition_request.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entries Group: The number of quoute entries for a quote set
 
 cme_globex_ilink3_sbe_v8_4.quote_entries_group = {}
@@ -17569,7 +17569,7 @@ cme_globex_ilink3_sbe_v8_4.quote_entries_group.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Entries Groups: NoQuoteEntries Block
 
 cme_globex_ilink3_sbe_v8_4.quote_entries_groups = {}
@@ -17628,7 +17628,7 @@ cme_globex_ilink3_sbe_v8_4.quote_entries_groups.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote: Authorized market makers use the Mass Quote message to submit bid/ask pairs and
 -- generate two-sided markets for multiple instruments for options.
 
@@ -17736,7 +17736,7 @@ cme_globex_ilink3_sbe_v8_4.mass_quote.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request: Sent by client system to cancel an existing order; an order may be
 -- cancelled by referencing the Order ID.
 
@@ -17823,7 +17823,7 @@ cme_globex_ilink3_sbe_v8_4.order_cancel_request.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Request: Sent by client system to replace an existing order.
 
 cme_globex_ilink3_sbe_v8_4.order_cancel_replace_request = {}
@@ -17961,7 +17961,7 @@ cme_globex_ilink3_sbe_v8_4.order_cancel_replace_request.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single: Used to enter an order in the system; the behavior of an order can be affected
 -- by many parameters such as order type and order type qualifier.
 
@@ -18092,7 +18092,7 @@ cme_globex_ilink3_sbe_v8_4.new_order_single.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Request: Customers can send the Retransmit Request message to recover missed messages.
 
 cme_globex_ilink3_sbe_v8_4.retransmit_request = {}
@@ -18150,7 +18150,7 @@ cme_globex_ilink3_sbe_v8_4.retransmit_request.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Establish: After negotiation is complete, the customer must send an Establish message to start
 -- assigning sequence numbers. Once established, customers can submit orders and quotes.
 
@@ -18253,7 +18253,7 @@ cme_globex_ilink3_sbe_v8_4.establish.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiate: The customer sends the Negotiate message to CME to initiate a connection.
 
 cme_globex_ilink3_sbe_v8_4.negotiate = {}
@@ -18330,7 +18330,7 @@ cme_globex_ilink3_sbe_v8_4.negotiate.dissect = function(buffer, offset, packet, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: iLink3 message body sent by the firm to Cme
 
 cme_globex_ilink3_sbe_v8_4.client_payload = {}
@@ -18368,7 +18368,7 @@ cme_globex_ilink3_sbe_v8_4.client_payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Simple Open Frame: Simple Open Frame sent by the firm to Cme
 
 cme_globex_ilink3_sbe_v8_4.client_simple_open_frame = {}
@@ -18452,7 +18452,7 @@ local client_simple_open_frame_bytes_remaining = function(buffer, index, availab
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Simple Open Frame Packet sent by the firm to Cme
 
 cme_globex_ilink3_sbe_v8_4.client_packet = {}

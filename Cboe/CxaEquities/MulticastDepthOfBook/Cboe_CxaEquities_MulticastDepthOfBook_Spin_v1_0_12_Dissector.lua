@@ -165,7 +165,7 @@ end
 -- Cboe CxaEquities MulticastDepthOfBook Spin 1.0.12 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_type = {}
@@ -199,7 +199,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Shares: Number of shares on buy side eligible to trade at the auction indicative price.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.buy_shares = {}
@@ -227,7 +227,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.buy_shares.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Space filled.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.filler = {}
@@ -252,7 +252,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.filler.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Indicative Auction Price at which the continuous book would match.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.indicative_price = {}
@@ -286,7 +286,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.indicative_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -315,7 +315,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_status = {}
@@ -350,7 +350,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_status.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id Code: Market Identifier Code (right padded with spaces).
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.market_id_code = {}
@@ -383,7 +383,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.market_id_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_count = {}
@@ -411,7 +411,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_count.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_length = {}
@@ -439,7 +439,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_type = {}
@@ -498,7 +498,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of Add Order messages which will be contained in this spin.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_count = {}
@@ -526,7 +526,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_count.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_id = {}
@@ -554,7 +554,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by CXA.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.password = {}
@@ -579,7 +579,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.password.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pid: Participant ID (right padded with spaces). Blank (spaces) if not attributed.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.pid = {}
@@ -614,7 +614,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.pid.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the order.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.price = {}
@@ -648,7 +648,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares on the book. For undisclosed orders, the number of shares is zero.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.quantity = {}
@@ -676,7 +676,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved (undefined).
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.reserved_1 = {}
@@ -704,7 +704,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Shares: Number of shares on sell side eligible to trade at the auction indicative price.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sell_shares = {}
@@ -732,7 +732,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sell_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sequence = {}
@@ -760,7 +760,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.sequence.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by CXA.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.session_sub_id = {}
@@ -785,7 +785,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.session_sub_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Side of the order.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.side_indicator = {}
@@ -818,7 +818,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.side_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_status = {}
@@ -852,7 +852,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_status.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol (right padded with spaces).
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.symbol = {}
@@ -877,7 +877,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since epoch.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.timestamp = {}
@@ -905,7 +905,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.timestamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the session for the symbol.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status = {}
@@ -945,7 +945,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.unit = {}
@@ -973,7 +973,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.unit.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by CXA.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.username = {}
@@ -998,7 +998,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.username.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: The calculated value.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value = {}
@@ -1032,7 +1032,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Category: Category of the calculated value.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value_category = {}
@@ -1067,7 +1067,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value_category.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Timestamp: Timestamp when the calculated value was generated in nanoseconds since epoch.
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.value_timestamp = {}
@@ -1100,7 +1100,7 @@ end
 -- Dissect Cboe CxaEquities MulticastDepthOfBook Spin 1.0.12
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update Message: Provides the latest indicative auction price and eligible shares for a
 -- symbol in an overlapping order book state. Included in a spin response so the client can populate
 -- the current auction state.
@@ -1168,7 +1168,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.auction_update_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculated Value Message: Carries the latest calculated market value for a specified symbol.
 -- Included in a spin response so the client can populate the latest index, iNAV, or closing price
 -- value.
@@ -1228,7 +1228,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.calculated_value_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Represents an open order on the CXA book. Included in a spin response to
 -- reconstruct the open order book at the spin sequence number.
 
@@ -1299,7 +1299,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.add_order_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: Indicates the current trading status of a security. Included in a spin
 -- response so the client can populate trading state for each symbol.
 
@@ -1358,7 +1358,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.trading_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: Sent to indicate that all messages for the spin requested have been sent.
 -- A Spin Finished message is only sent if a Spin Request was not rejected. Upon receipt, any
 -- buffered multicast messages should be applied to the client's copy of the book to make it
@@ -1403,7 +1403,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_finished_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: Sent by the Spin Server in response to a client's Spin Request message
 -- indicating whether a spin will be sent.
 
@@ -1454,7 +1454,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: Used by a client's process to request transmission of a spin of the unit's
 -- order book.
 
@@ -1497,7 +1497,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: Sent once per second by the Spin Server, indicating through what
 -- sequence number a spin is available.
 
@@ -1540,7 +1540,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.spin_image_available_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Sent by the Spin Server to the client process in response to a Login
 -- message. The Status field reflects an accepted login or the reason the session was not accepted.
 -- If login fails, the connection will be dropped after the Login Response message is sent.
@@ -1584,7 +1584,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: First message sent to the Spin Server by the client process after the connection
 -- to the Spin Server is established. Failure to login before sending any other message type will
 -- result in the connection being dropped by the Spin Server. Identical format to the GRP Login
@@ -1641,7 +1641,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.login_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.payload = {}
@@ -1692,7 +1692,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_header = {}
@@ -1738,7 +1738,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message = {}
@@ -1802,7 +1802,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.heartbeat = {}
@@ -1821,7 +1821,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.messages = {}
@@ -1849,7 +1849,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.messages.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet_header = {}
@@ -1903,7 +1903,7 @@ cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.packet = {}

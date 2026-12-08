@@ -173,7 +173,7 @@ end
 -- Hkex HkexSecurities Index Omd 1.45 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Value: Last value for an index. 4 implied decimal places.
 
 hkex_hkexsecurities_index_omd_v1_45.closing_value = {}
@@ -217,7 +217,7 @@ hkex_hkexsecurities_index_omd_v1_45.closing_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code: Currency code of Index Turnover. Can be blank if not defined by third party index
 -- compilers.
 
@@ -243,7 +243,7 @@ hkex_hkexsecurities_index_omd_v1_45.currency_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dr Status: Status during site failover.
 
 hkex_hkexsecurities_index_omd_v1_45.dr_status = {}
@@ -276,7 +276,7 @@ hkex_hkexsecurities_index_omd_v1_45.dr_status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eas Value: Estimated Average Settlement Value. 2 implied decimal places.
 
 hkex_hkexsecurities_index_omd_v1_45.eas_value = {}
@@ -320,7 +320,7 @@ hkex_hkexsecurities_index_omd_v1_45.eas_value.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exception: Exception indicator.
 
 hkex_hkexsecurities_index_omd_v1_45.exception = {}
@@ -355,7 +355,7 @@ hkex_hkexsecurities_index_omd_v1_45.exception.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Reserved filler byte (OMD does not use payload compression)
 
 hkex_hkexsecurities_index_omd_v1_45.filler = {}
@@ -383,7 +383,7 @@ hkex_hkexsecurities_index_omd_v1_45.filler.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Padding.
 
 hkex_hkexsecurities_index_omd_v1_45.filler_1 = {}
@@ -411,7 +411,7 @@ hkex_hkexsecurities_index_omd_v1_45.filler_1.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 3: Padding.
 
 hkex_hkexsecurities_index_omd_v1_45.filler_3 = {}
@@ -439,7 +439,7 @@ hkex_hkexsecurities_index_omd_v1_45.filler_3.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Value: Highest value for an index. 4 implied decimal places.
 
 hkex_hkexsecurities_index_omd_v1_45.high_value = {}
@@ -483,7 +483,7 @@ hkex_hkexsecurities_index_omd_v1_45.high_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Code: Upstream source's index code or market information identifier.
 
 hkex_hkexsecurities_index_omd_v1_45.index_code = {}
@@ -508,7 +508,7 @@ hkex_hkexsecurities_index_omd_v1_45.index_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Source: Index or market information source.
 
 hkex_hkexsecurities_index_omd_v1_45.index_source = {}
@@ -542,7 +542,7 @@ hkex_hkexsecurities_index_omd_v1_45.index_source.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Status: Index status. Can be blank if not defined by third party index compilers.
 
 hkex_hkexsecurities_index_omd_v1_45.index_status = {}
@@ -590,7 +590,7 @@ hkex_hkexsecurities_index_omd_v1_45.index_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Time: Publisher timestamp. Nanoseconds since Unix epoch UTC, precision to the nearest
 -- second.
 
@@ -626,7 +626,7 @@ hkex_hkexsecurities_index_omd_v1_45.index_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Turnover: Current turnover of underlying constituents. 4 implied decimal places.
 
 hkex_hkexsecurities_index_omd_v1_45.index_turnover = {}
@@ -670,7 +670,7 @@ hkex_hkexsecurities_index_omd_v1_45.index_turnover.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value: Current value of the index. 4 implied decimal places.
 
 hkex_hkexsecurities_index_omd_v1_45.index_value = {}
@@ -714,7 +714,7 @@ hkex_hkexsecurities_index_omd_v1_45.index_value.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Volume: Index volume of underlying constituents. Only applicable for CSI and CES.
 
 hkex_hkexsecurities_index_omd_v1_45.index_volume = {}
@@ -747,7 +747,7 @@ hkex_hkexsecurities_index_omd_v1_45.index_volume.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Sequence number with which the refresh is synchronized.
 
 hkex_hkexsecurities_index_omd_v1_45.last_seq_num = {}
@@ -775,7 +775,7 @@ hkex_hkexsecurities_index_omd_v1_45.last_seq_num.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Value: Lowest value for an index. 4 implied decimal places.
 
 hkex_hkexsecurities_index_omd_v1_45.low_value = {}
@@ -819,7 +819,7 @@ hkex_hkexsecurities_index_omd_v1_45.low_value.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 hkex_hkexsecurities_index_omd_v1_45.msg_count = {}
@@ -847,7 +847,7 @@ hkex_hkexsecurities_index_omd_v1_45.msg_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Length of the message including this field
 
 hkex_hkexsecurities_index_omd_v1_45.msg_size = {}
@@ -875,7 +875,7 @@ hkex_hkexsecurities_index_omd_v1_45.msg_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Code identifying this message type
 
 hkex_hkexsecurities_index_omd_v1_45.msg_type = {}
@@ -911,7 +911,7 @@ hkex_hkexsecurities_index_omd_v1_45.msg_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Chg Prev Day: Net change of IndexValue from the previous close, as provided in index source.
 -- 4 implied decimal places.
 
@@ -956,7 +956,7 @@ hkex_hkexsecurities_index_omd_v1_45.net_chg_prev_day.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Chg Prev Day Pct: Percentage change of IndexValue from the previous close. 4 implied decimal
 -- places.
 
@@ -991,7 +991,7 @@ hkex_hkexsecurities_index_omd_v1_45.net_chg_prev_day_pct.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 hkex_hkexsecurities_index_omd_v1_45.new_seq_no = {}
@@ -1019,7 +1019,7 @@ hkex_hkexsecurities_index_omd_v1_45.new_seq_no.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Value: First value for an index. 4 implied decimal places.
 
 hkex_hkexsecurities_index_omd_v1_45.opening_value = {}
@@ -1063,7 +1063,7 @@ hkex_hkexsecurities_index_omd_v1_45.opening_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet including this field
 
 hkex_hkexsecurities_index_omd_v1_45.pkt_size = {}
@@ -1091,7 +1091,7 @@ hkex_hkexsecurities_index_omd_v1_45.pkt_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Ses Close: Previous session closing value (previous day for CSI, CES, S&P; previous
 -- session for HSI and TR). 4 implied decimal places.
 
@@ -1136,7 +1136,7 @@ hkex_hkexsecurities_index_omd_v1_45.previous_ses_close.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time of the packet — nanoseconds since Unix epoch UTC (precision to millisecond)
 
 hkex_hkexsecurities_index_omd_v1_45.send_time = {}
@@ -1164,7 +1164,7 @@ hkex_hkexsecurities_index_omd_v1_45.send_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 hkex_hkexsecurities_index_omd_v1_45.seq_num = {}
@@ -1197,7 +1197,7 @@ end
 -- Dissect Hkex HkexSecurities Index Omd 1.45
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complete Message: This message is published to mark the end of a refresh.
 
 hkex_hkexsecurities_index_omd_v1_45.refresh_complete_message = {}
@@ -1239,7 +1239,7 @@ hkex_hkexsecurities_index_omd_v1_45.refresh_complete_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Data Message: The Index Data message contains all the real-time data for a given index.
 -- Fields may be populated with null values to indicate when an update is not provided.
 
@@ -1346,7 +1346,7 @@ hkex_hkexsecurities_index_omd_v1_45.index_data_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Definition Message: The Index Definition message contains the static referential data for
 -- the given index and is generated at the start of the business day. May be re-disseminated during
 -- trading hours.
@@ -1406,7 +1406,7 @@ hkex_hkexsecurities_index_omd_v1_45.index_definition_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disaster Recovery Signal Message: The Disaster Recovery (DR) Signal message is sent on a
 -- dedicated multicast channel whenever a site failover scenario is triggered.
 
@@ -1449,7 +1449,7 @@ hkex_hkexsecurities_index_omd_v1_45.disaster_recovery_signal_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: The Sequence Reset message is sent on each multicast channel at start of
 -- day. It may also be sent when there is a need for the rectification of stock reference data
 -- before market open.
@@ -1493,7 +1493,7 @@ hkex_hkexsecurities_index_omd_v1_45.sequence_reset_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 hkex_hkexsecurities_index_omd_v1_45.payload = {}
@@ -1517,7 +1517,7 @@ hkex_hkexsecurities_index_omd_v1_45.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Header: Omd message header
 
 hkex_hkexsecurities_index_omd_v1_45.msg_header = {}
@@ -1563,7 +1563,7 @@ hkex_hkexsecurities_index_omd_v1_45.msg_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 hkex_hkexsecurities_index_omd_v1_45.message = {}
@@ -1629,7 +1629,7 @@ hkex_hkexsecurities_index_omd_v1_45.message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Omd packet header (no payload compression; byte 3 is Filler)
 
 hkex_hkexsecurities_index_omd_v1_45.packet_header = {}
@@ -1691,7 +1691,7 @@ hkex_hkexsecurities_index_omd_v1_45.packet_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Omd Udp Packet
 
 hkex_hkexsecurities_index_omd_v1_45.packet = {}

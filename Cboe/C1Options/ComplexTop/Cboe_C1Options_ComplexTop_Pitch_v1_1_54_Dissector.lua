@@ -266,7 +266,7 @@ end
 -- Cboe C1Options ComplexTop Pitch 1.1.54 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Quantity Long: Number of customer contracts on the inside ask. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -295,7 +295,7 @@ cboe_c1options_complextop_pitch_v1_1_54.ask_customer_quantity_long.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Customer Quantity Short: Number of customer contracts on the inside ask. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -324,7 +324,7 @@ cboe_c1options_complextop_pitch_v1_1_54.ask_customer_quantity_short.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: Ask Price (may be a zero or negative price for some instruments).
 
 cboe_c1options_complextop_pitch_v1_1_54.ask_price_long = {}
@@ -358,7 +358,7 @@ cboe_c1options_complextop_pitch_v1_1_54.ask_price_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: Ask Price (may be a zero or negative price for some instruments).
 
 cboe_c1options_complextop_pitch_v1_1_54.ask_price_short = {}
@@ -392,7 +392,7 @@ cboe_c1options_complextop_pitch_v1_1_54.ask_price_short.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Long: Total number of contracts on the inside ask (customer and non-customer). A
 -- zero value denotes there is no ask.
 
@@ -421,7 +421,7 @@ cboe_c1options_complextop_pitch_v1_1_54.ask_quantity_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Short: Total number of contracts on the inside ask (customer and non-customer). A
 -- zero value denotes there is no ask.
 
@@ -450,7 +450,7 @@ cboe_c1options_complextop_pitch_v1_1_54.ask_quantity_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Not used for complex series. Will contain zero value.
 
 cboe_c1options_complextop_pitch_v1_1_54.auction_only_price = {}
@@ -484,7 +484,7 @@ cboe_c1options_complextop_pitch_v1_1_54.auction_only_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening.
 
 cboe_c1options_complextop_pitch_v1_1_54.auction_type = {}
@@ -518,7 +518,7 @@ cboe_c1options_complextop_pitch_v1_1_54.auction_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Quantity Long: Number of customer contracts on the inside bid. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -547,7 +547,7 @@ cboe_c1options_complextop_pitch_v1_1_54.bid_customer_quantity_long.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Customer Quantity Short: Number of customer contracts on the inside bid. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -576,7 +576,7 @@ cboe_c1options_complextop_pitch_v1_1_54.bid_customer_quantity_short.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Bid Price (may be a zero or negative price for some instruments).
 
 cboe_c1options_complextop_pitch_v1_1_54.bid_price_long = {}
@@ -610,7 +610,7 @@ cboe_c1options_complextop_pitch_v1_1_54.bid_price_long.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Bid Price (may be a zero or negative price for some instruments).
 
 cboe_c1options_complextop_pitch_v1_1_54.bid_price_short = {}
@@ -644,7 +644,7 @@ cboe_c1options_complextop_pitch_v1_1_54.bid_price_short.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Long: Total number of contracts on the inside bid (customer and non-customer). A
 -- zero value denotes there is no bid.
 
@@ -673,7 +673,7 @@ cboe_c1options_complextop_pitch_v1_1_54.bid_quantity_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Short: Total number of contracts on the inside bid (customer and non-customer). A
 -- zero value denotes there is no bid.
 
@@ -702,7 +702,7 @@ cboe_c1options_complextop_pitch_v1_1_54.bid_quantity_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Contracts: Cumulative Buy interest at the Indicative Price.
 
 cboe_c1options_complextop_pitch_v1_1_54.buy_contracts = {}
@@ -730,7 +730,7 @@ cboe_c1options_complextop_pitch_v1_1_54.buy_contracts.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Id Long: Complex Instrument right padded with spaces.
 
 cboe_c1options_complextop_pitch_v1_1_54.complex_instrument_id_long = {}
@@ -755,7 +755,7 @@ cboe_c1options_complextop_pitch_v1_1_54.complex_instrument_id_long.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Id Short: Complex Instrument Id right padded with spaces.
 
 cboe_c1options_complextop_pitch_v1_1_54.complex_instrument_id_short = {}
@@ -780,7 +780,7 @@ cboe_c1options_complextop_pitch_v1_1_54.complex_instrument_id_short.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Type: Character field; each field describes a characteristic. Character 1:
 -- Complex Option Type. Characters 2-4: Reserved.
 
@@ -806,7 +806,7 @@ cboe_c1options_complextop_pitch_v1_1_54.complex_instrument_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Underlying: Complex Instrument Underlying right padded with spaces.
 
 cboe_c1options_complextop_pitch_v1_1_54.complex_instrument_underlying = {}
@@ -831,7 +831,7 @@ cboe_c1options_complextop_pitch_v1_1_54.complex_instrument_underlying.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Bid Price: Not used for Complex series. Will contain zero value.
 
 cboe_c1options_complextop_pitch_v1_1_54.composite_market_bid_price = {}
@@ -865,7 +865,7 @@ cboe_c1options_complextop_pitch_v1_1_54.composite_market_bid_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Offer Price: Not used for Complex series. Will contain zero value.
 
 cboe_c1options_complextop_pitch_v1_1_54.composite_market_offer_price = {}
@@ -899,7 +899,7 @@ cboe_c1options_complextop_pitch_v1_1_54.composite_market_offer_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Quantity Long: Number of customer contracts on the inside book. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -928,7 +928,7 @@ cboe_c1options_complextop_pitch_v1_1_54.customer_quantity_long.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Quantity Short: Number of customer contracts on the inside book. A zero value denotes
 -- that there are no customer contracts at the inside price.
 
@@ -957,7 +957,7 @@ cboe_c1options_complextop_pitch_v1_1_54.customer_quantity_short.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Edci Subtype: Exchange Designated Complex Instrument subtype right padded with spaces.
 
 cboe_c1options_complextop_pitch_v1_1_54.edci_subtype = {}
@@ -982,7 +982,7 @@ cboe_c1options_complextop_pitch_v1_1_54.edci_subtype.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Edci Type: Exchange Designated Complex Instrument type right padded with spaces.
 
 cboe_c1options_complextop_pitch_v1_1_54.edci_type = {}
@@ -1007,7 +1007,7 @@ cboe_c1options_complextop_pitch_v1_1_54.edci_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Epoch Time: C1 Options Only. Number of whole seconds since the Epoch (midnight January 1, 1970
 -- UTC).
 
@@ -1036,7 +1036,7 @@ cboe_c1options_complextop_pitch_v1_1_54.epoch_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this trade. Execution Id is also
 -- referenced in the Trade Break message.
 
@@ -1065,7 +1065,7 @@ cboe_c1options_complextop_pitch_v1_1_54.execution_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_c1options_complextop_pitch_v1_1_54.feed_symbol = {}
@@ -1090,7 +1090,7 @@ cboe_c1options_complextop_pitch_v1_1_54.feed_symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gth Trading Status: C1 only. H = Halted, Q = Quote-Only, T = Trading.
 
 cboe_c1options_complextop_pitch_v1_1_54.gth_trading_status = {}
@@ -1124,7 +1124,7 @@ cboe_c1options_complextop_pitch_v1_1_54.gth_trading_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: SNBBO Collared Volume Maximizing Imbalance Minimizing Price computed on
 -- combined Auction-Only and Continuous Book (if any).
 
@@ -1159,7 +1159,7 @@ cboe_c1options_complextop_pitch_v1_1_54.indicative_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Count: The number of legs in the complex instrument. The maximum number of legs is 16.
 
 cboe_c1options_complextop_pitch_v1_1_54.leg_count = {}
@@ -1187,7 +1187,7 @@ cboe_c1options_complextop_pitch_v1_1_54.leg_count.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio (positive for buy-side, negative for sell-side). For options this is the
 -- number of contracts, for equities this is the number of shares.
 
@@ -1216,7 +1216,7 @@ cboe_c1options_complextop_pitch_v1_1_54.leg_ratio.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type: O = Leg is an Option instrument, E = Leg is an Equity instrument.
 
 cboe_c1options_complextop_pitch_v1_1_54.leg_security_type = {}
@@ -1249,7 +1249,7 @@ cboe_c1options_complextop_pitch_v1_1_54.leg_security_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol Long: Option or Equity Symbol of leg, right padded with spaces.
 
 cboe_c1options_complextop_pitch_v1_1_54.leg_symbol_long = {}
@@ -1274,7 +1274,7 @@ cboe_c1options_complextop_pitch_v1_1_54.leg_symbol_long.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol Short: Option symbol of leg, right padded with spaces.
 
 cboe_c1options_complextop_pitch_v1_1_54.leg_symbol_short = {}
@@ -1299,7 +1299,7 @@ cboe_c1options_complextop_pitch_v1_1_54.leg_symbol_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -1328,7 +1328,7 @@ cboe_c1options_complextop_pitch_v1_1_54.length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_c1options_complextop_pitch_v1_1_54.message_count = {}
@@ -1356,7 +1356,7 @@ cboe_c1options_complextop_pitch_v1_1_54.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_c1options_complextop_pitch_v1_1_54.message_length = {}
@@ -1384,7 +1384,7 @@ cboe_c1options_complextop_pitch_v1_1_54.message_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_c1options_complextop_pitch_v1_1_54.message_type = {}
@@ -1458,7 +1458,7 @@ cboe_c1options_complextop_pitch_v1_1_54.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Midnight Reference: Midnight Eastern Time reference time for subsequent Time messages, expressed
 -- as number of whole seconds since the Epoch (midnight January 1, 1970 UTC).
 
@@ -1507,7 +1507,7 @@ cboe_c1options_complextop_pitch_v1_1_54.midnight_reference.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Condition: Not used for Complex series. Will contain zero value.
 
 cboe_c1options_complextop_pitch_v1_1_54.opening_condition = {}
@@ -1535,7 +1535,7 @@ cboe_c1options_complextop_pitch_v1_1_54.opening_condition.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol: OSI Symbol.
 
 cboe_c1options_complextop_pitch_v1_1_54.osi_symbol = {}
@@ -1560,7 +1560,7 @@ cboe_c1options_complextop_pitch_v1_1_54.osi_symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Price (may be a zero or negative price for some instruments).
 
 cboe_c1options_complextop_pitch_v1_1_54.price_long = {}
@@ -1594,7 +1594,7 @@ cboe_c1options_complextop_pitch_v1_1_54.price_long.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Price (may be a zero or negative price for some instruments).
 
 cboe_c1options_complextop_pitch_v1_1_54.price_short = {}
@@ -1628,7 +1628,7 @@ cboe_c1options_complextop_pitch_v1_1_54.price_short.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Total number of contracts on the inside book (customer and non-customer). A zero
 -- value denotes there is no Bid/Ask.
 
@@ -1657,7 +1657,7 @@ cboe_c1options_complextop_pitch_v1_1_54.quantity_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Total number of contracts on the inside book (customer and non-customer). A zero
 -- value denotes there is no Bid/Ask.
 
@@ -1686,7 +1686,7 @@ cboe_c1options_complextop_pitch_v1_1_54.quantity_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Not used for complex series. Will contain zero value.
 
 cboe_c1options_complextop_pitch_v1_1_54.reference_price = {}
@@ -1720,7 +1720,7 @@ cboe_c1options_complextop_pitch_v1_1_54.reference_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 cboe_c1options_complextop_pitch_v1_1_54.reserved_1 = {}
@@ -1748,7 +1748,7 @@ cboe_c1options_complextop_pitch_v1_1_54.reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 cboe_c1options_complextop_pitch_v1_1_54.reserved_2 = {}
@@ -1776,7 +1776,7 @@ cboe_c1options_complextop_pitch_v1_1_54.reserved_2.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved
 
 cboe_c1options_complextop_pitch_v1_1_54.second_reserved_1 = {}
@@ -1804,7 +1804,7 @@ cboe_c1options_complextop_pitch_v1_1_54.second_reserved_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Contracts: Cumulative Sell interest at the Indicative Price.
 
 cboe_c1options_complextop_pitch_v1_1_54.sell_contracts = {}
@@ -1832,7 +1832,7 @@ cboe_c1options_complextop_pitch_v1_1_54.sell_contracts.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_c1options_complextop_pitch_v1_1_54.sequence = {}
@@ -1860,7 +1860,7 @@ cboe_c1options_complextop_pitch_v1_1_54.sequence.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B = Bid Side, S = Ask Side.
 
 cboe_c1options_complextop_pitch_v1_1_54.side = {}
@@ -1893,7 +1893,7 @@ cboe_c1options_complextop_pitch_v1_1_54.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: N = Normal, C = Closing Only.
 
 cboe_c1options_complextop_pitch_v1_1_54.symbol_condition = {}
@@ -1926,7 +1926,7 @@ cboe_c1options_complextop_pitch_v1_1_54.symbol_condition.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
 -- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds. On Daylight
 -- Saving Time transition days, Time reflects wall clock seconds and does not adjust for the UTC
@@ -1967,7 +1967,7 @@ cboe_c1options_complextop_pitch_v1_1_54.time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_c1options_complextop_pitch_v1_1_54.time_offset = {}
@@ -1995,7 +1995,7 @@ cboe_c1options_complextop_pitch_v1_1_54.time_offset.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total quantity traded on the current business day (may decrease if the Trade
 -- Condition field indicates a cancelled trade).
 
@@ -2024,7 +2024,7 @@ cboe_c1options_complextop_pitch_v1_1_54.total_volume.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: See Options Trade Condition Codes for details.
 
 cboe_c1options_complextop_pitch_v1_1_54.trade_condition = {}
@@ -2068,7 +2068,7 @@ cboe_c1options_complextop_pitch_v1_1_54.trade_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Current Trade Date
 
 cboe_c1options_complextop_pitch_v1_1_54.trade_date = {}
@@ -2099,7 +2099,7 @@ cboe_c1options_complextop_pitch_v1_1_54.trade_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, T = RTH Trading.
 
 cboe_c1options_complextop_pitch_v1_1_54.trading_status = {}
@@ -2134,7 +2134,7 @@ cboe_c1options_complextop_pitch_v1_1_54.trading_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces. All spaces if not available or
 -- not applicable.
 
@@ -2170,7 +2170,7 @@ cboe_c1options_complextop_pitch_v1_1_54.underlying.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_c1options_complextop_pitch_v1_1_54.unit = {}
@@ -2198,7 +2198,7 @@ cboe_c1options_complextop_pitch_v1_1_54.unit.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_c1options_complextop_pitch_v1_1_54.timestamp = {}
@@ -2252,7 +2252,7 @@ end
 -- Dissect Cboe C1Options ComplexTop Pitch 1.1.54
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
 -- down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit
 -- may be received.
@@ -2296,7 +2296,7 @@ cboe_c1options_complextop_pitch_v1_1_54.end_of_session_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a complex instrument. A Trading Status message will be sent whenever a complex instrument
 -- trading status changes. The Trading Status field will be used to represent the status of the RTH
@@ -2379,7 +2379,7 @@ cboe_c1options_complextop_pitch_v1_1_54.trading_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
 -- auction of a complex instrument. An Opening or Re-Opening Auction Summary message for each
 -- complex instrument is sent at the conclusion of its Opening or Re-Opening auction and represents
@@ -2440,7 +2440,7 @@ cboe_c1options_complextop_pitch_v1_1_54.auction_summary_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Auction Update Message: Options Auction Update messages are used to disseminate price and
 -- size information during Opening and Re-Opening (halt) auctions for complex instruments. The
 -- Options Auction Update messages are sent every five seconds during an opening period.
@@ -2524,7 +2524,7 @@ cboe_c1options_complextop_pitch_v1_1_54.options_auction_update_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Trade Message: The TOP Trade message provides information about executions of complex orders.
 -- TOP Trade messages are necessary to calculate Cboe execution-based data. TOP Trade messages do
 -- not alter the complex book. One or more Single Side Update Expanded or Two Side Update Expanded
@@ -2595,7 +2595,7 @@ cboe_c1options_complextop_pitch_v1_1_54.top_trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bit Fields: Reserved bit field used in Single Side Update and Two Side Update messages. All 8
 -- bits are reserved for Complex Multicast TOP.
 
@@ -2637,7 +2637,7 @@ cboe_c1options_complextop_pitch_v1_1_54.bit_fields.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Side Update Expanded Long Message: Two Side Update messages provide an updated price and size
 -- for both sides of a Complex Instrument ID. The Two Side Update Expanded (Long) message is used
 -- when the Price cannot be represented by a Binary Short Price or the Quantity cannot be
@@ -2714,7 +2714,7 @@ cboe_c1options_complextop_pitch_v1_1_54.two_side_update_expanded_long_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Side Update Expanded Short Message: Two Side Update messages provide an updated price and
 -- size for both sides of a Complex Instrument ID. One Two Side Update message may reflect one or
 -- more updates to the inside book that were processed at the same time, but will only be done so in
@@ -2792,7 +2792,7 @@ cboe_c1options_complextop_pitch_v1_1_54.two_side_update_expanded_short_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Expanded Long Message: Single Side Update messages provide an updated price
 -- and size for a single side of a Complex Instrument ID. The Single Side Update Expanded (Long)
 -- message is used when the Price cannot be represented by a Binary Short Price or the Quantity
@@ -2861,7 +2861,7 @@ cboe_c1options_complextop_pitch_v1_1_54.single_side_update_expanded_long_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Side Update Expanded Short Message: Single Side Update messages provide an updated price
 -- and size for a single side of a Complex Instrument ID. The side is denoted by the Side field. One
 -- Single Side Update message may reflect one or more updates to the inside book that were processed
@@ -2931,7 +2931,7 @@ cboe_c1options_complextop_pitch_v1_1_54.single_side_update_expanded_short_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A Symbol Mapping message is used to map the 6 character simple instrument
 -- multicast feed symbol field to an OSI symbol and Underlying. These messages are not sequenced
 -- (sequence = 0) and are sent continuously through the day at variable rates as bandwidth allows.
@@ -2987,7 +2987,7 @@ cboe_c1options_complextop_pitch_v1_1_54.symbol_mapping_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Edcid Leg: Repeating leg definition group inside the Exchange Designated Complex Instrument
 -- Definition message. Repeats Leg Count times.
 
@@ -3040,7 +3040,7 @@ cboe_c1options_complextop_pitch_v1_1_54.edcid_leg.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Designated Complex Instrument Definition Message: C1 Options Only. The Exchange
 -- Designated Complex Instrument Definition (EDCID) message represents supplemental information
 -- associated with an exchange-designated complex instrument and is sent as a sequenced message the
@@ -3136,7 +3136,7 @@ cboe_c1options_complextop_pitch_v1_1_54.exchange_designated_complex_instrument_d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Leg: Repeating leg definition group inside the Complex Instrument Definition Expanded
 -- message. Repeats Leg Count times.
 
@@ -3193,7 +3193,7 @@ cboe_c1options_complextop_pitch_v1_1_54.complex_leg.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Definition Expanded Message: A Complex Instrument Definition Expanded message
 -- represents a complex instrument that is available to place orders. It is sent as a sequenced
 -- message. Complex Instrument Definition Expanded messages will be sent in a continuous loop
@@ -3274,7 +3274,7 @@ cboe_c1options_complextop_pitch_v1_1_54.complex_instrument_definition_expanded_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all Cboe complex
 -- books in the unit specified in the Sequenced Unit Header. This message will be sent at startup
 -- each day. It would also be distributed in certain recovery events such as a data center
@@ -3319,7 +3319,7 @@ cboe_c1options_complextop_pitch_v1_1_54.unit_clear_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a Top event for a
 -- given clock second. If there is no Top event for a given clock second, then no Time message is
 -- sent for that second. All subsequent time offset fields for the same unit will use the new Time
@@ -3377,7 +3377,7 @@ cboe_c1options_complextop_pitch_v1_1_54.time_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Reference Message: The Time Reference message is used to provide a midnight reference point
 -- for recipients of the feed. It is sent whenever the system starts up and when the system crosses
 -- a midnight boundary. All subsequent Time messages for the same unit will use the last Midnight
@@ -3450,7 +3450,7 @@ cboe_c1options_complextop_pitch_v1_1_54.time_reference_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c1options_complextop_pitch_v1_1_54.payload = {}
@@ -3521,7 +3521,7 @@ cboe_c1options_complextop_pitch_v1_1_54.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_c1options_complextop_pitch_v1_1_54.message_header = {}
@@ -3567,7 +3567,7 @@ cboe_c1options_complextop_pitch_v1_1_54.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_c1options_complextop_pitch_v1_1_54.message = {}
@@ -3637,7 +3637,7 @@ cboe_c1options_complextop_pitch_v1_1_54.message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_c1options_complextop_pitch_v1_1_54.heartbeat = {}
@@ -3656,7 +3656,7 @@ cboe_c1options_complextop_pitch_v1_1_54.heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_c1options_complextop_pitch_v1_1_54.messages = {}
@@ -3684,7 +3684,7 @@ cboe_c1options_complextop_pitch_v1_1_54.messages.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_c1options_complextop_pitch_v1_1_54.packet_header = {}
@@ -3741,7 +3741,7 @@ cboe_c1options_complextop_pitch_v1_1_54.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_c1options_complextop_pitch_v1_1_54.packet = {}

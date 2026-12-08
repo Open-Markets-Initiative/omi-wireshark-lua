@@ -169,7 +169,7 @@ end
 -- Nasdaq NordicEquities LastSale Itch 1.2.9 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price: Previous trading day closing price adjusted for corporate actions
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.adjusted_closing_price = {}
@@ -203,7 +203,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.adjusted_closing_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agreement Date: Date of agreement
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.agreement_date = {}
@@ -234,7 +234,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.agreement_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agreement Time: Time of agreement
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.agreement_time = {}
@@ -266,7 +266,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.agreement_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Date: Date of execution
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.execution_date = {}
@@ -297,7 +297,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.execution_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Time: Time of execution
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.execution_time = {}
@@ -329,7 +329,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.execution_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code: Isin code identifying the instrument
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.instrument_identification_code = {}
@@ -354,7 +354,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.instrument_identification_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code Type: Type of instrument identifier
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.instrument_identification_code_type = {}
@@ -384,7 +384,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.instrument_identification_code_type.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.message_count = {}
@@ -412,7 +412,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.message_length = {}
@@ -440,7 +440,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.message_type = {}
@@ -474,7 +474,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmt Trade Flags: Market model typology trade flags
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.mmt_trade_flags = {}
@@ -499,7 +499,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.mmt_trade_flags.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Buyer: The Mpid of the buyer, if public
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.mpid_buyer = {}
@@ -524,7 +524,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.mpid_buyer.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Seller: The Mpid of the seller, if public
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.mpid_seller = {}
@@ -549,7 +549,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.mpid_seller.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notation Of The Quantity In Measurement Unit: Measurement units the quantity is expressed in
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.notation_of_the_quantity_in_measurement_unit = {}
@@ -574,7 +574,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.notation_of_the_quantity_in_measureme
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Notional amount with runtime decimal places
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_amount = {}
@@ -602,7 +602,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_amount.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount Fraction: Number of fractional digits in Notional amount
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_amount_fraction = {}
@@ -630,7 +630,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_amount_fraction.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency: Iso currency code of the notional amount
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_currency = {}
@@ -655,7 +655,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.notional_currency.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book: Order book id
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.order_book = {}
@@ -683,7 +683,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.order_book.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Currency: Iso currency code of the price
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.price_currency = {}
@@ -708,7 +708,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.price_currency.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Fraction: Number of fractional digits in Price
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.price_fraction = {}
@@ -736,7 +736,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.price_fraction.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation: How the price is expressed
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.price_notation = {}
@@ -768,7 +768,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.price_notation.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price On Exchange: Execution price
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.price_on_exchange = {}
@@ -802,7 +802,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.price_on_exchange.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Otc: Execution price with runtime decimal places
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.price_otc = {}
@@ -830,7 +830,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.price_otc.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Execution quantity with runtime decimal places
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.quantity = {}
@@ -858,7 +858,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Fraction: Number of fractional digits in Quantity
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.quantity_fraction = {}
@@ -886,7 +886,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.quantity_fraction.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity In Measurement Unit: Quantity expressed in measurement units
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.quantity_in_measurement_unit = {}
@@ -914,7 +914,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.quantity_in_measurement_unit.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity In Measurement Unit Fraction: Number of fractional digits in Quantity in measurement
 -- unit
 
@@ -943,7 +943,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.quantity_in_measurement_unit_fraction
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.sequence_number = {}
@@ -971,7 +971,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.session = {}
@@ -1012,7 +1012,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Country Trading Venue Of Execution: Mic code of a third country execution venue
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.third_country_trading_venue_of_execution = {}
@@ -1037,7 +1037,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.third_country_trading_venue_of_execut
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight, the publication time
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.timestamp = {}
@@ -1089,7 +1089,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq Nordic internal tracking number
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.tracking_number = {}
@@ -1117,7 +1117,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.tracking_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Type of negotiated trade
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.trade_type = {}
@@ -1166,7 +1166,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.trade_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Identifier Code: Trade match id assigned to each trade
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.transaction_identifier_code = {}
@@ -1191,7 +1191,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.transaction_identifier_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction To Be Cleared: Whether the transaction is to be cleared
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.transaction_to_be_cleared = {}
@@ -1224,7 +1224,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.transaction_to_be_cleared.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type: Emission allowance type, for emission allowance derivatives only
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.type = {}
@@ -1257,7 +1257,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution: Mic code of the execution venue
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.venue_of_execution = {}
@@ -1287,7 +1287,7 @@ end
 -- Dissect Nasdaq NordicEquities LastSale Itch 1.2.9
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Otc Trade Message: Relays over the counter and systematic internaliser trade transactions
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.otc_trade_message = {}
@@ -1425,7 +1425,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.otc_trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- On Exchange Trade Message: Relays on exchange trade transactions executed or deferred to the
 -- current business day
 
@@ -1528,7 +1528,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.on_exchange_trade_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price Message: Adjusted closing price disseminated for all active symbols at the
 -- start of each trading day
 
@@ -1583,7 +1583,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.adjusted_closing_price_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.payload = {}
@@ -1605,7 +1605,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.message_header = {}
@@ -1651,7 +1651,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.message = {}
@@ -1721,7 +1721,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.end_of_session = {}
@@ -1740,7 +1740,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.heartbeat = {}
@@ -1759,7 +1759,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.messages = {}
@@ -1791,7 +1791,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.messages.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.packet_header = {}
@@ -1844,7 +1844,7 @@ nasdaq_nordicequities_lastsale_itch_v1_2_9.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nordicequities_lastsale_itch_v1_2_9.packet = {}

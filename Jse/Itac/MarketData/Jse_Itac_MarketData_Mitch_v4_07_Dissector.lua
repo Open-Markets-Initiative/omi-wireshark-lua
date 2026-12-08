@@ -335,7 +335,7 @@ end
 -- Jse Itac MarketData Mitch 4.07 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Whether the update revises or removes the price level.
 
 jse_itac_marketdata_mitch_v4_07.action = {}
@@ -368,7 +368,7 @@ jse_itac_marketdata_mitch_v4_07.action.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Type: Whether the message reports a trade or the cancellation of one.
 
 jse_itac_marketdata_mitch_v4_07.action_type = {}
@@ -401,7 +401,7 @@ jse_itac_marketdata_mitch_v4_07.action_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Identity of the firm that submitted the order.
 
 jse_itac_marketdata_mitch_v4_07.attribution = {}
@@ -426,7 +426,7 @@ jse_itac_marketdata_mitch_v4_07.attribution.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of auction that produced the trade.
 
 jse_itac_marketdata_mitch_v4_07.auction_type = {}
@@ -474,7 +474,7 @@ jse_itac_marketdata_mitch_v4_07.auction_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Level: Whether the book being cleared is order by order or top of book.
 
 jse_itac_marketdata_mitch_v4_07.book_level = {}
@@ -507,7 +507,7 @@ jse_itac_marketdata_mitch_v4_07.book_level.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type: Order book the status applies to.
 
 jse_itac_marketdata_mitch_v4_07.book_type = {}
@@ -543,7 +543,7 @@ jse_itac_marketdata_mitch_v4_07.book_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: Multiplier of the instrument. Zero if the instrument has no contract
 -- multiplier. Derivative market data groups only.
 
@@ -578,7 +578,7 @@ jse_itac_marketdata_mitch_v4_07.contract_multiplier.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Action: Ex marker and annotation information associated with the instrument, if any.
 
 jse_itac_marketdata_mitch_v4_07.corporate_action = {}
@@ -603,7 +603,7 @@ jse_itac_marketdata_mitch_v4_07.corporate_action.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages to be resent.
 
 jse_itac_marketdata_mitch_v4_07.count = {}
@@ -631,7 +631,7 @@ jse_itac_marketdata_mitch_v4_07.count.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon: Rate of interest applied to the face value, as a percentage where 0.05 represents five
 -- percent. Zero if the instrument is not a fixed income instrument.
 
@@ -666,7 +666,7 @@ jse_itac_marketdata_mitch_v4_07.coupon.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta: Delta value of the options trade.
 
 jse_itac_marketdata_mitch_v4_07.delta = {}
@@ -700,7 +700,7 @@ jse_itac_marketdata_mitch_v4_07.delta.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity: Displayed quantity of the order after the execution.
 
 jse_itac_marketdata_mitch_v4_07.display_quantity = {}
@@ -728,7 +728,7 @@ jse_itac_marketdata_mitch_v4_07.display_quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: The system event being signalled.
 
 jse_itac_marketdata_mitch_v4_07.event_code = {}
@@ -761,7 +761,7 @@ jse_itac_marketdata_mitch_v4_07.event_code.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Quantity executed.
 
 jse_itac_marketdata_mitch_v4_07.executed_quantity = {}
@@ -789,7 +789,7 @@ jse_itac_marketdata_mitch_v4_07.executed_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style: Exercise style of an options instrument. Contains a space if the instrument is
 -- not an option. Derivative market data groups only.
 
@@ -828,7 +828,7 @@ jse_itac_marketdata_mitch_v4_07.exercise_style.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Date the instrument expires or matures. Contains only spaces if the instrument
 -- is not a derivative or fixed income instrument.
 
@@ -868,7 +868,7 @@ jse_itac_marketdata_mitch_v4_07.expiration_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Message: Sequence number of the first message in the range to be retransmitted.
 
 jse_itac_marketdata_mitch_v4_07.first_message = {}
@@ -896,7 +896,7 @@ jse_itac_marketdata_mitch_v4_07.first_message.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gamma: Gamma value of the options trade.
 
 jse_itac_marketdata_mitch_v4_07.gamma = {}
@@ -930,7 +930,7 @@ jse_itac_marketdata_mitch_v4_07.gamma.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: Headline or subject of the announcement.
 
 jse_itac_marketdata_mitch_v4_07.headline = {}
@@ -955,7 +955,7 @@ jse_itac_marketdata_mitch_v4_07.headline.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: High price of the instrument.
 
 jse_itac_marketdata_mitch_v4_07.high_price = {}
@@ -989,7 +989,7 @@ jse_itac_marketdata_mitch_v4_07.high_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Direction of the imbalance, or that there are insufficient orders for the
 -- auction.
 
@@ -1022,7 +1022,7 @@ jse_itac_marketdata_mitch_v4_07.imbalance_direction.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Bid Price: Indicative price of the quotes on the buy side for the request for quote.
 
 jse_itac_marketdata_mitch_v4_07.indicative_bid_price = {}
@@ -1056,7 +1056,7 @@ jse_itac_marketdata_mitch_v4_07.indicative_bid_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Offer Price: Indicative price of the quotes on the sell side for the request for
 -- quote.
 
@@ -1091,7 +1091,7 @@ jse_itac_marketdata_mitch_v4_07.indicative_offer_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument the request relates to. Contains only spaces if it does not relate to
 -- an instrument and the Segment field is populated.
 
@@ -1120,7 +1120,7 @@ jse_itac_marketdata_mitch_v4_07.instrument_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Sub Category: Instrument sub category the instrument belongs to. Derivative market
 -- data groups only.
 
@@ -1146,7 +1146,7 @@ jse_itac_marketdata_mitch_v4_07.instrument_sub_category.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instruments: Pipe separated list of the instruments the announcement was sent for.
 
 jse_itac_marketdata_mitch_v4_07.instruments = {}
@@ -1171,7 +1171,7 @@ jse_itac_marketdata_mitch_v4_07.instruments.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: International Securities Identifying Number.
 
 jse_itac_marketdata_mitch_v4_07.isin = {}
@@ -1196,7 +1196,7 @@ jse_itac_marketdata_mitch_v4_07.isin.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date: Date the instrument was issued. Contains all spaces if the instrument is not a fixed
 -- income instrument.
 
@@ -1236,7 +1236,7 @@ jse_itac_marketdata_mitch_v4_07.issue_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer: Issuer of the instrument. Contains all spaces if the instrument is not a fixed income
 -- instrument.
 
@@ -1272,7 +1272,7 @@ jse_itac_marketdata_mitch_v4_07.issuer.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Opt Px: Converted price of the executed volatility of the options instrument. Blank for
 -- equity instruments.
 
@@ -1307,7 +1307,7 @@ jse_itac_marketdata_mitch_v4_07.last_opt_px.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 1 Symbol: Symbol of the leg 1 instrument. Contains only spaces if the instrument is not multi
 -- legged. Derivative market data groups only.
 
@@ -1343,7 +1343,7 @@ jse_itac_marketdata_mitch_v4_07.leg_1_symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg 2 Symbol: Symbol of the leg 2 instrument. Contains only spaces if the instrument is not multi
 -- legged. Derivative market data groups only.
 
@@ -1379,7 +1379,7 @@ jse_itac_marketdata_mitch_v4_07.leg_2_symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 jse_itac_marketdata_mitch_v4_07.length = {}
@@ -1407,7 +1407,7 @@ jse_itac_marketdata_mitch_v4_07.length.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Low price of the instrument.
 
 jse_itac_marketdata_mitch_v4_07.low_price = {}
@@ -1441,7 +1441,7 @@ jse_itac_marketdata_mitch_v4_07.low_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the replay request relates to.
 
 jse_itac_marketdata_mitch_v4_07.market_data_group = {}
@@ -1469,7 +1469,7 @@ jse_itac_marketdata_mitch_v4_07.market_data_group.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Quantity: Cumulative visible size of market orders.
 
 jse_itac_marketdata_mitch_v4_07.market_order_quantity = {}
@@ -1497,7 +1497,7 @@ jse_itac_marketdata_mitch_v4_07.market_order_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that follow the header. Zero marks a heartbeat
 
 jse_itac_marketdata_mitch_v4_07.message_count = {}
@@ -1525,7 +1525,7 @@ jse_itac_marketdata_mitch_v4_07.message_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 jse_itac_marketdata_mitch_v4_07.message_length = {}
@@ -1553,7 +1553,7 @@ jse_itac_marketdata_mitch_v4_07.message_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 jse_itac_marketdata_mitch_v4_07.message_type = {}
@@ -1669,7 +1669,7 @@ jse_itac_marketdata_mitch_v4_07.message_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanosecond: Nanoseconds since the last Time message.
 
 jse_itac_marketdata_mitch_v4_07.nanosecond = {}
@@ -1697,7 +1697,7 @@ jse_itac_marketdata_mitch_v4_07.nanosecond.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New session end time in local server time, formatted HH:MM:SS:sss. Contains only
 -- spaces when Session Change Reason is scheduled transition or unavailable.
 
@@ -1726,7 +1726,7 @@ jse_itac_marketdata_mitch_v4_07.new_end_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Price: New limit price of the order.
 
 jse_itac_marketdata_mitch_v4_07.new_price = {}
@@ -1760,7 +1760,7 @@ jse_itac_marketdata_mitch_v4_07.new_price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quantity: New displayed quantity of the order.
 
 jse_itac_marketdata_mitch_v4_07.new_quantity = {}
@@ -1788,7 +1788,7 @@ jse_itac_marketdata_mitch_v4_07.new_quantity.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Delta Exposure: Notional exposure updated by the delta of the option based on trade
 -- executions, carrying four implied decimal places rather than eight.
 
@@ -1823,7 +1823,7 @@ jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Exposure: Notional exposure, carrying four implied decimal places rather than eight.
 
 jse_itac_marketdata_mitch_v4_07.notional_exposure = {}
@@ -1857,7 +1857,7 @@ jse_itac_marketdata_mitch_v4_07.notional_exposure.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Number of trades for this instrument.
 
 jse_itac_marketdata_mitch_v4_07.number_of_trades = {}
@@ -1885,7 +1885,7 @@ jse_itac_marketdata_mitch_v4_07.number_of_trades.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Rfq Trade Type: Type of off book or request for quote trade. Contains only spaces for on
 -- book trades.
 
@@ -1921,7 +1921,7 @@ jse_itac_marketdata_mitch_v4_07.off_book_rfq_trade_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Trade Type: Type of off book trade.
 
 jse_itac_marketdata_mitch_v4_07.off_book_trade_type = {}
@@ -1970,7 +1970,7 @@ jse_itac_marketdata_mitch_v4_07.off_book_trade_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Indicator: How the opening or closing price was derived.
 
 jse_itac_marketdata_mitch_v4_07.open_close_indicator = {}
@@ -2014,7 +2014,7 @@ jse_itac_marketdata_mitch_v4_07.open_close_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Open interest of the specified instrument.
 
 jse_itac_marketdata_mitch_v4_07.open_interest = {}
@@ -2048,7 +2048,7 @@ jse_itac_marketdata_mitch_v4_07.open_interest.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Whether the instrument is a call or a put. Contains a space if the instrument is not
 -- an option.
 
@@ -2087,7 +2087,7 @@ jse_itac_marketdata_mitch_v4_07.option_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of orders that will be transmitted. Zero if Status is not A, and ignored if
 -- Snapshot Type is not Order Book.
 
@@ -2116,7 +2116,7 @@ jse_itac_marketdata_mitch_v4_07.order_count.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 jse_itac_marketdata_mitch_v4_07.order_id = {}
@@ -2144,7 +2144,7 @@ jse_itac_marketdata_mitch_v4_07.order_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Quantity: Quantity that will be matched at the indicative price.
 
 jse_itac_marketdata_mitch_v4_07.paired_quantity = {}
@@ -2172,7 +2172,7 @@ jse_itac_marketdata_mitch_v4_07.paired_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password assigned to the CompID.
 
 jse_itac_marketdata_mitch_v4_07.password = {}
@@ -2197,7 +2197,7 @@ jse_itac_marketdata_mitch_v4_07.password.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Close Price: Previous close price of the instrument.
 
 jse_itac_marketdata_mitch_v4_07.previous_close_price = {}
@@ -2231,7 +2231,7 @@ jse_itac_marketdata_mitch_v4_07.previous_close_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order.
 
 jse_itac_marketdata_mitch_v4_07.price = {}
@@ -2265,7 +2265,7 @@ jse_itac_marketdata_mitch_v4_07.price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Whether the execution should be included in trade statistics.
 
 jse_itac_marketdata_mitch_v4_07.printable = {}
@@ -2298,7 +2298,7 @@ jse_itac_marketdata_mitch_v4_07.printable.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Amendment Flag: Indicates the trade represented by the message has been amended. Carries AMND
 -- when set.
 
@@ -2324,7 +2324,7 @@ jse_itac_marketdata_mitch_v4_07.pt_amendment_flag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Cancellation Flag: Indicates the trade represented by the message has been cancelled. Carries
 -- CANC when set.
 
@@ -2350,7 +2350,7 @@ jse_itac_marketdata_mitch_v4_07.pt_cancellation_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Displayed quantity of the order.
 
 jse_itac_marketdata_mitch_v4_07.quantity = {}
@@ -2378,7 +2378,7 @@ jse_itac_marketdata_mitch_v4_07.quantity.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason code for the change in session. Contains only spaces if the reason is unknown.
 
 jse_itac_marketdata_mitch_v4_07.reason = {}
@@ -2403,7 +2403,7 @@ jse_itac_marketdata_mitch_v4_07.reason.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recover From Time: Sending time of the last processed trade in local server time for Trades, or
 -- the last received announcement for News. Ignored for any other snapshot type.
 
@@ -2432,7 +2432,7 @@ jse_itac_marketdata_mitch_v4_07.recover_from_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: Optional identifier used by the client to track requests sent on the recovery
 -- channel.
 
@@ -2461,7 +2461,7 @@ jse_itac_marketdata_mitch_v4_07.request_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserve Field: Reserved for future use.
 
 jse_itac_marketdata_mitch_v4_07.reserve_field = {}
@@ -2489,7 +2489,7 @@ jse_itac_marketdata_mitch_v4_07.reserve_field.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use.
 
 jse_itac_marketdata_mitch_v4_07.reserved_2 = {}
@@ -2517,7 +2517,7 @@ jse_itac_marketdata_mitch_v4_07.reserved_2.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved field.
 
 jse_itac_marketdata_mitch_v4_07.reserved_4 = {}
@@ -2545,7 +2545,7 @@ jse_itac_marketdata_mitch_v4_07.reserved_4.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 jse_itac_marketdata_mitch_v4_07.reserved_8 = {}
@@ -2573,7 +2573,7 @@ jse_itac_marketdata_mitch_v4_07.reserved_8.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved A: Reserved field.
 
 jse_itac_marketdata_mitch_v4_07.reserved_a = {}
@@ -2601,7 +2601,7 @@ jse_itac_marketdata_mitch_v4_07.reserved_a.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved B: Reserved field.
 
 jse_itac_marketdata_mitch_v4_07.reserved_b = {}
@@ -2629,7 +2629,7 @@ jse_itac_marketdata_mitch_v4_07.reserved_b.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Id: Unique identifier assigned to each request for quote in the system.
 
 jse_itac_marketdata_mitch_v4_07.rfq_id = {}
@@ -2654,7 +2654,7 @@ jse_itac_marketdata_mitch_v4_07.rfq_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rho: Rho value of the options trade.
 
 jse_itac_marketdata_mitch_v4_07.rho = {}
@@ -2688,7 +2688,7 @@ jse_itac_marketdata_mitch_v4_07.rho.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since midnight, in local server time rather than Utc.
 
 jse_itac_marketdata_mitch_v4_07.seconds = {}
@@ -2726,7 +2726,7 @@ jse_itac_marketdata_mitch_v4_07.seconds.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the request relates to. Contains only spaces if it does not relate to a segment.
 
 jse_itac_marketdata_mitch_v4_07.segment = {}
@@ -2761,7 +2761,7 @@ jse_itac_marketdata_mitch_v4_07.segment.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number the snapshot should be synchronised with.
 
 jse_itac_marketdata_mitch_v4_07.sequence_number = {}
@@ -2789,7 +2789,7 @@ jse_itac_marketdata_mitch_v4_07.sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Why the session changed.
 
 jse_itac_marketdata_mitch_v4_07.session_change_reason = {}
@@ -2827,7 +2827,7 @@ jse_itac_marketdata_mitch_v4_07.session_change_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Method: Settlement method of the underlying contract. Contains only spaces if the
 -- instrument has no settlement method. Derivative market data groups only.
 
@@ -2866,7 +2866,7 @@ jse_itac_marketdata_mitch_v4_07.settlement_method.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Whether the order is a buy or a sell.
 
 jse_itac_marketdata_mitch_v4_07.side = {}
@@ -2899,7 +2899,7 @@ jse_itac_marketdata_mitch_v4_07.side.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Type: Type of snapshot being requested.
 
 jse_itac_marketdata_mitch_v4_07.snapshot_type = {}
@@ -2937,7 +2937,7 @@ jse_itac_marketdata_mitch_v4_07.snapshot_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Splits: Cumulative visible orders at the best price, including all market orders during auctions.
 -- Zero on a delete action.
 
@@ -2966,7 +2966,7 @@ jse_itac_marketdata_mitch_v4_07.splits.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Type: Whether the price is an opening or a closing price.
 
 jse_itac_marketdata_mitch_v4_07.statistic_type = {}
@@ -2999,7 +2999,7 @@ jse_itac_marketdata_mitch_v4_07.statistic_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Status of the login request.
 
 jse_itac_marketdata_mitch_v4_07.status = {}
@@ -3027,7 +3027,7 @@ jse_itac_marketdata_mitch_v4_07.status.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price of an option. Zero if the instrument is not an option.
 
 jse_itac_marketdata_mitch_v4_07.strike_price = {}
@@ -3061,7 +3061,7 @@ jse_itac_marketdata_mitch_v4_07.strike_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Book: Order book to be cleared.
 
 jse_itac_marketdata_mitch_v4_07.sub_book = {}
@@ -3097,7 +3097,7 @@ jse_itac_marketdata_mitch_v4_07.sub_book.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol of the instrument.
 
 jse_itac_marketdata_mitch_v4_07.symbol = {}
@@ -3122,7 +3122,7 @@ jse_itac_marketdata_mitch_v4_07.symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status: Status of the instrument. Contains a space when the instrument is active.
 
 jse_itac_marketdata_mitch_v4_07.symbol_status = {}
@@ -3163,7 +3163,7 @@ jse_itac_marketdata_mitch_v4_07.symbol_status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Text of the announcement.
 
 jse_itac_marketdata_mitch_v4_07.text = {}
@@ -3188,7 +3188,7 @@ jse_itac_marketdata_mitch_v4_07.text.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Price: Theoretical price of the options trade.
 
 jse_itac_marketdata_mitch_v4_07.theoretical_price = {}
@@ -3222,7 +3222,7 @@ jse_itac_marketdata_mitch_v4_07.theoretical_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theta: Theta value of the options trade.
 
 jse_itac_marketdata_mitch_v4_07.theta = {}
@@ -3256,7 +3256,7 @@ jse_itac_marketdata_mitch_v4_07.theta.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tidm: Tradable Instrument Display Mnemonic. The revision history records that this field is
 -- reclassified as reserved at release 7.8.
 
@@ -3282,7 +3282,7 @@ jse_itac_marketdata_mitch_v4_07.tidm.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Time the announcement was published, in local server time rather than Utc.
 
 jse_itac_marketdata_mitch_v4_07.time = {}
@@ -3310,7 +3310,7 @@ jse_itac_marketdata_mitch_v4_07.time.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Date the off book trade was agreed between the firms.
 
 jse_itac_marketdata_mitch_v4_07.trade_date = {}
@@ -3349,7 +3349,7 @@ jse_itac_marketdata_mitch_v4_07.trade_date.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier of the trade.
 
 jse_itac_marketdata_mitch_v4_07.trade_id = {}
@@ -3377,7 +3377,7 @@ jse_itac_marketdata_mitch_v4_07.trade_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Sub Type: Type of request for quote trade. Applicable only when Sub Book is negotiated
 -- trades.
 
@@ -3410,7 +3410,7 @@ jse_itac_marketdata_mitch_v4_07.trade_sub_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Time the off book trade was agreed between the firms, in local server time.
 
 jse_itac_marketdata_mitch_v4_07.trade_time = {}
@@ -3438,7 +3438,7 @@ jse_itac_marketdata_mitch_v4_07.trade_time.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Indicated only when the message is sent as a book level complete and the Snapshot
 -- Type is Order Book or Statistics.
 
@@ -3489,7 +3489,7 @@ jse_itac_marketdata_mitch_v4_07.trading_status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Turnover of the instrument, carrying four implied decimal places rather than eight.
 
 jse_itac_marketdata_mitch_v4_07.turnover = {}
@@ -3523,7 +3523,7 @@ jse_itac_marketdata_mitch_v4_07.turnover.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of the underlying instrument. Contains only spaces if the instrument is not a
 -- derivative.
 
@@ -3559,7 +3559,7 @@ jse_itac_marketdata_mitch_v4_07.underlying.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Reference Price: Underlying reference price related to the converted value calculated
 -- upon an options instrument trade execution. Blank for equity instruments.
 
@@ -3594,7 +3594,7 @@ jse_itac_marketdata_mitch_v4_07.underlying_reference_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlyings: Pipe separated list of the symbols of the underlyings the announcement relates to.
 
 jse_itac_marketdata_mitch_v4_07.underlyings = {}
@@ -3619,7 +3619,7 @@ jse_itac_marketdata_mitch_v4_07.underlyings.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Urgency: Priority of the announcement.
 
 jse_itac_marketdata_mitch_v4_07.urgency = {}
@@ -3653,7 +3653,7 @@ jse_itac_marketdata_mitch_v4_07.urgency.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 jse_itac_marketdata_mitch_v4_07.username = {}
@@ -3678,7 +3678,7 @@ jse_itac_marketdata_mitch_v4_07.username.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vega: Vega value of the options trade.
 
 jse_itac_marketdata_mitch_v4_07.vega = {}
@@ -3712,7 +3712,7 @@ jse_itac_marketdata_mitch_v4_07.vega.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution: Identification of the venue where the trade was executed, derived from the
 -- instrument level parameter Security Exchange.
 
@@ -3738,7 +3738,7 @@ jse_itac_marketdata_mitch_v4_07.venue_of_execution.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Converted volatility of the executed price of the options instrument. Blank for
 -- equity instruments.
 
@@ -3773,7 +3773,7 @@ jse_itac_marketdata_mitch_v4_07.volatility.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Volume of the instrument.
 
 jse_itac_marketdata_mitch_v4_07.volume = {}
@@ -3801,7 +3801,7 @@ jse_itac_marketdata_mitch_v4_07.volume.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume weighted average price of the instrument.
 
 jse_itac_marketdata_mitch_v4_07.vwap = {}
@@ -3835,7 +3835,7 @@ jse_itac_marketdata_mitch_v4_07.vwap.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 jse_itac_marketdata_mitch_v4_07.timestamp = {}
@@ -3909,7 +3909,7 @@ end
 -- Dissect Jse Itac MarketData Mitch 4.07
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Quote Info Message: Disseminates the indicative bid and offer of a request for quote.
 
 jse_itac_marketdata_mitch_v4_07.indicative_quote_info_message = {}
@@ -3967,7 +3967,7 @@ jse_itac_marketdata_mitch_v4_07.indicative_quote_info_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Book Flags: Order books a message relates to, as a bitmask. The document labels this field
 -- Sub Book, the same label it gives the single valued order book code on the trade and statistics
 -- messages; the two are different encodings. Bit 0 is the rightmost bit of the byte.
@@ -4045,7 +4045,7 @@ jse_itac_marketdata_mitch_v4_07.sub_book_flags.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Message: Disseminates the best price on one side of an instrument for recipients that
 -- do not maintain an order by order book.
 
@@ -4132,7 +4132,7 @@ jse_itac_marketdata_mitch_v4_07.top_of_book_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Message: Carries an exchange announcement and the instruments it relates to.
 
 jse_itac_marketdata_mitch_v4_07.news_message = {}
@@ -4198,7 +4198,7 @@ jse_itac_marketdata_mitch_v4_07.news_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Statistics Message: Disseminates the intraday statistics of an instrument. Values that
 -- are not set or have been withdrawn are negative, except Volume and Number of Trades which are
 -- zero.
@@ -4322,7 +4322,7 @@ jse_itac_marketdata_mitch_v4_07.extended_statistics_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: Disseminates the opening or closing price of an instrument.
 
 jse_itac_marketdata_mitch_v4_07.statistics_message = {}
@@ -4400,7 +4400,7 @@ jse_itac_marketdata_mitch_v4_07.statistics_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Info Message: Disseminates the indicative price and paired quantity of an instrument in
 -- an auction call.
 
@@ -4487,7 +4487,7 @@ jse_itac_marketdata_mitch_v4_07.auction_info_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Trade Flags: Trade level flags carried on the Recovery Trade message.
 
 jse_itac_marketdata_mitch_v4_07.recovery_trade_flags = {}
@@ -4542,7 +4542,7 @@ jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Trade Message: Sent on the recovery channel in place of the individual trade messages,
 -- carrying every trade shape in one layout.
 
@@ -4669,7 +4669,7 @@ jse_itac_marketdata_mitch_v4_07.recovery_trade_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Trade Message: Sent for a trade agreed away from the order book and reported to the
 -- exchange.
 
@@ -4772,7 +4772,7 @@ jse_itac_marketdata_mitch_v4_07.off_book_trade_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message: Sent for a trade that results from an auction uncrossing.
 
 jse_itac_marketdata_mitch_v4_07.auction_trade_message = {}
@@ -4874,7 +4874,7 @@ jse_itac_marketdata_mitch_v4_07.auction_trade_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Trade level flags carried on the Trade message.
 
 jse_itac_marketdata_mitch_v4_07.trade_flags = {}
@@ -4936,7 +4936,7 @@ jse_itac_marketdata_mitch_v4_07.trade_flags.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent for a trade that does not result from an order resting on a displayed order
 -- book.
 
@@ -5047,7 +5047,7 @@ jse_itac_marketdata_mitch_v4_07.trade_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Size Message: Sent when an order on the book executes at a price other
 -- than its display price, or when the execution is not printable.
 
@@ -5130,7 +5130,7 @@ jse_itac_marketdata_mitch_v4_07.order_executed_with_price_size_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent when an order on the book executes in full or in part at its display
 -- price.
 
@@ -5201,7 +5201,7 @@ jse_itac_marketdata_mitch_v4_07.order_executed_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct the recipient to discard every order held for an
 -- instrument on the named book.
 
@@ -5256,7 +5256,7 @@ jse_itac_marketdata_mitch_v4_07.order_book_clear_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Flags: Whether the modified order retained its priority.
 
 jse_itac_marketdata_mitch_v4_07.order_modified_flags = {}
@@ -5304,7 +5304,7 @@ jse_itac_marketdata_mitch_v4_07.order_modified_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Message: Sent when the quantity or price of an order on the book changes.
 
 jse_itac_marketdata_mitch_v4_07.order_modified_message = {}
@@ -5362,7 +5362,7 @@ jse_itac_marketdata_mitch_v4_07.order_modified_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message: Sent when an order is removed from the order book.
 
 jse_itac_marketdata_mitch_v4_07.order_deleted_message = {}
@@ -5408,7 +5408,7 @@ jse_itac_marketdata_mitch_v4_07.order_deleted_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Attributed Order Flags: Order level flags carried on the Add Attributed Order message.
 
 jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags = {}
@@ -5466,7 +5466,7 @@ jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Attributed Order Message: Sent when an order carrying the identity of the submitting firm is
 -- added to the order book.
 
@@ -5537,7 +5537,7 @@ jse_itac_marketdata_mitch_v4_07.add_attributed_order_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Flags: Order level flags carried on the Add Order message.
 
 jse_itac_marketdata_mitch_v4_07.add_order_flags = {}
@@ -5595,7 +5595,7 @@ jse_itac_marketdata_mitch_v4_07.add_order_flags.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Sent when an order is added to the order book.
 
 jse_itac_marketdata_mitch_v4_07.add_order_message = {}
@@ -5681,7 +5681,7 @@ jse_itac_marketdata_mitch_v4_07.add_order_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Flags: Reserved for future use.
 
 jse_itac_marketdata_mitch_v4_07.symbol_status_flags = {}
@@ -5724,7 +5724,7 @@ jse_itac_marketdata_mitch_v4_07.symbol_status_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Message: Disseminates a change in the trading status of an instrument.
 
 jse_itac_marketdata_mitch_v4_07.symbol_status_message = {}
@@ -5810,7 +5810,7 @@ jse_itac_marketdata_mitch_v4_07.symbol_status_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Directory Flags: Instrument level flags carried on the Symbol Directory message.
 
 jse_itac_marketdata_mitch_v4_07.symbol_directory_flags = {}
@@ -5858,7 +5858,7 @@ jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Directory Message: Disseminates the reference data of each instrument carried on the feed.
 -- The six fields from Leg 1 Symbol onward are published only on the derivative market data groups;
 -- on the equity market data groups the message ends after Corporate Action.
@@ -6109,7 +6109,7 @@ jse_itac_marketdata_mitch_v4_07.symbol_directory_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to signal the start and end of the trading day.
 
 jse_itac_marketdata_mitch_v4_07.system_event_message = {}
@@ -6155,7 +6155,7 @@ jse_itac_marketdata_mitch_v4_07.system_event_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: Sent for every second in which at least one application message is generated. All
 -- subsequent messages carry a nanosecond offset from this time.
 
@@ -6205,7 +6205,7 @@ jse_itac_marketdata_mitch_v4_07.time_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Message: Sent by the server to mark the end of a snapshot.
 
 jse_itac_marketdata_mitch_v4_07.snapshot_complete_message = {}
@@ -6279,7 +6279,7 @@ jse_itac_marketdata_mitch_v4_07.snapshot_complete_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Response Message: Sent by the server in response to a Snapshot Request.
 
 jse_itac_marketdata_mitch_v4_07.snapshot_response_message = {}
@@ -6337,7 +6337,7 @@ jse_itac_marketdata_mitch_v4_07.snapshot_response_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Response Message: Sent by the server in response to a Replay Request.
 
 jse_itac_marketdata_mitch_v4_07.replay_response_message = {}
@@ -6391,7 +6391,7 @@ jse_itac_marketdata_mitch_v4_07.replay_response_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Sent by the server in response to a Login Request.
 
 jse_itac_marketdata_mitch_v4_07.login_response_message = {}
@@ -6433,7 +6433,7 @@ jse_itac_marketdata_mitch_v4_07.login_response_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message: Sent by the client to log out of the market data gateway. Carries no
 -- fields beyond the message header.
 
@@ -6453,7 +6453,7 @@ jse_itac_marketdata_mitch_v4_07.logout_request_message.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Request Message: Sent by the client on the recovery channel to request a snapshot of
 -- current state.
 
@@ -6536,7 +6536,7 @@ jse_itac_marketdata_mitch_v4_07.snapshot_request_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Sent by the client on the replay channel to request retransmission of a
 -- range of messages.
 
@@ -6587,7 +6587,7 @@ jse_itac_marketdata_mitch_v4_07.replay_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Sent by the client to log in to the market data gateway.
 
 jse_itac_marketdata_mitch_v4_07.login_request_message = {}
@@ -6633,7 +6633,7 @@ jse_itac_marketdata_mitch_v4_07.login_request_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 jse_itac_marketdata_mitch_v4_07.payload = {}
@@ -6760,7 +6760,7 @@ jse_itac_marketdata_mitch_v4_07.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Jse Mitch Udp Message Header
 
 jse_itac_marketdata_mitch_v4_07.message_header = {}
@@ -6806,7 +6806,7 @@ jse_itac_marketdata_mitch_v4_07.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Jse Mitch Udp Message
 
 jse_itac_marketdata_mitch_v4_07.message = {}
@@ -6872,7 +6872,7 @@ jse_itac_marketdata_mitch_v4_07.message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header: Jse Mitch Udp Unit Header
 
 jse_itac_marketdata_mitch_v4_07.unit_header = {}
@@ -6926,7 +6926,7 @@ jse_itac_marketdata_mitch_v4_07.unit_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Jse Mitch Udp Packet
 
 jse_itac_marketdata_mitch_v4_07.packet = {}

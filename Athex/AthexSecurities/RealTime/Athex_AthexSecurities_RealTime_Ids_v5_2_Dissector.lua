@@ -296,7 +296,7 @@ end
 -- Athex AthexSecurities RealTime Ids 5.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest: For bonds
 
 athex_athexsecurities_realtime_ids_v5_2.accrued_interest = {}
@@ -343,7 +343,7 @@ athex_athexsecurities_realtime_ids_v5_2.accrued_interest.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Orders: The number of orders composing the current ask level
 
 athex_athexsecurities_realtime_ids_v5_2.ask_orders = {}
@@ -383,7 +383,7 @@ athex_athexsecurities_realtime_ids_v5_2.ask_orders.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The best Ask price
 
 athex_athexsecurities_realtime_ids_v5_2.ask_price = {}
@@ -430,7 +430,7 @@ athex_athexsecurities_realtime_ids_v5_2.ask_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: The best Ask volume
 
 athex_athexsecurities_realtime_ids_v5_2.ask_size = {}
@@ -477,7 +477,7 @@ athex_athexsecurities_realtime_ids_v5_2.ask_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Orders: The number of orders composing the current bid level
 
 athex_athexsecurities_realtime_ids_v5_2.bid_orders = {}
@@ -517,7 +517,7 @@ athex_athexsecurities_realtime_ids_v5_2.bid_orders.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The best Bid price
 
 athex_athexsecurities_realtime_ids_v5_2.bid_price = {}
@@ -564,7 +564,7 @@ athex_athexsecurities_realtime_ids_v5_2.bid_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: The best Bid volume
 
 athex_athexsecurities_realtime_ids_v5_2.bid_size = {}
@@ -611,7 +611,7 @@ athex_athexsecurities_realtime_ids_v5_2.bid_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Id: The trading board under which the instrument is being traded
 
 athex_athexsecurities_realtime_ids_v5_2.board_id = {}
@@ -647,7 +647,7 @@ athex_athexsecurities_realtime_ids_v5_2.board_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Algo Flag: Algorithmic transaction flag of the buy side. Y is flag on and any other value is
 -- flag off
 
@@ -680,7 +680,7 @@ athex_athexsecurities_realtime_ids_v5_2.buy_algo_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Date: The date the buy side order was entered into the trading system
 
 athex_athexsecurities_realtime_ids_v5_2.buy_order_date = {}
@@ -709,7 +709,7 @@ athex_athexsecurities_realtime_ids_v5_2.buy_order_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Number: The sequence number of the buy side order being matched
 
 athex_athexsecurities_realtime_ids_v5_2.buy_order_number = {}
@@ -749,7 +749,7 @@ athex_athexsecurities_realtime_ids_v5_2.buy_order_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Type: The type of the buy side order
 
 athex_athexsecurities_realtime_ids_v5_2.buy_order_type = {}
@@ -783,7 +783,7 @@ athex_athexsecurities_realtime_ids_v5_2.buy_order_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Trade Price: The price of the cancelled trade
 
 athex_athexsecurities_realtime_ids_v5_2.cancelled_trade_price = {}
@@ -830,7 +830,7 @@ athex_athexsecurities_realtime_ids_v5_2.cancelled_trade_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Volume: The volume of the cancelled trade
 
 athex_athexsecurities_realtime_ids_v5_2.cancelled_volume = {}
@@ -877,7 +877,7 @@ athex_athexsecurities_realtime_ids_v5_2.cancelled_volume.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ceiling Price: The Instrument's ceiling price
 
 athex_athexsecurities_realtime_ids_v5_2.ceiling_price = {}
@@ -924,7 +924,7 @@ athex_athexsecurities_realtime_ids_v5_2.ceiling_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing: The Instrument's closing price, as Oasis calculated it
 
 athex_athexsecurities_realtime_ids_v5_2.closing = {}
@@ -971,7 +971,7 @@ athex_athexsecurities_realtime_ids_v5_2.closing.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: The Instrument's closing price
 
 athex_athexsecurities_realtime_ids_v5_2.closing_price = {}
@@ -1018,7 +1018,7 @@ athex_athexsecurities_realtime_ids_v5_2.closing_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Condition Volume: The volume pertinent to a special condition of type M or O
 
 athex_athexsecurities_realtime_ids_v5_2.condition_volume = {}
@@ -1065,7 +1065,7 @@ athex_athexsecurities_realtime_ids_v5_2.condition_volume.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dupl Flag: Duplicative Trade reports flag. Y is flag on and any other value is flag off
 
 athex_athexsecurities_realtime_ids_v5_2.dupl_flag = {}
@@ -1097,7 +1097,7 @@ athex_athexsecurities_realtime_ids_v5_2.dupl_flag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- English Notification Text: The notification Text written in the English language
 
 athex_athexsecurities_realtime_ids_v5_2.english_notification_text = {}
@@ -1118,7 +1118,7 @@ athex_athexsecurities_realtime_ids_v5_2.english_notification_text.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etx: Signals the end of the packet's text
 
 athex_athexsecurities_realtime_ids_v5_2.etx = {}
@@ -1150,7 +1150,7 @@ athex_athexsecurities_realtime_ids_v5_2.etx.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Floor Price: The Instrument's floor price
 
 athex_athexsecurities_realtime_ids_v5_2.floor_price = {}
@@ -1197,7 +1197,7 @@ athex_athexsecurities_realtime_ids_v5_2.floor_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Text: The actual message, of any size between one and four hundred characters, written in
 -- English
 
@@ -1219,7 +1219,7 @@ athex_athexsecurities_realtime_ids_v5_2.free_text.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Suspend Reason: The Reason for Halting or Suspending the Instrument
 
 athex_athexsecurities_realtime_ids_v5_2.halt_suspend_reason = {}
@@ -1257,7 +1257,7 @@ athex_athexsecurities_realtime_ids_v5_2.halt_suspend_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High: The highest price with which the given Instrument was traded, during the trading day
 
 athex_athexsecurities_realtime_ids_v5_2.high = {}
@@ -1304,7 +1304,7 @@ athex_athexsecurities_realtime_ids_v5_2.high.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Price: The calculated value of the Index
 
 athex_athexsecurities_realtime_ids_v5_2.index_price = {}
@@ -1351,7 +1351,7 @@ athex_athexsecurities_realtime_ids_v5_2.index_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status: The Instrument's status
 
 athex_athexsecurities_realtime_ids_v5_2.instrument_status = {}
@@ -1386,7 +1386,7 @@ athex_athexsecurities_realtime_ids_v5_2.instrument_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last: The last price with which the given Instrument was traded, during the trading day
 
 athex_athexsecurities_realtime_ids_v5_2.last = {}
@@ -1433,7 +1433,7 @@ athex_athexsecurities_realtime_ids_v5_2.last.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Order Update Date: The date of the last order update or modification
 
 athex_athexsecurities_realtime_ids_v5_2.last_order_update_date = {}
@@ -1462,7 +1462,7 @@ athex_athexsecurities_realtime_ids_v5_2.last_order_update_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Local Notification Text: The notification Text written in the Local language
 
 athex_athexsecurities_realtime_ids_v5_2.local_notification_text = {}
@@ -1483,7 +1483,7 @@ athex_athexsecurities_realtime_ids_v5_2.local_notification_text.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low: The lowest price with which the given Instrument was traded, during the trading day
 
 athex_athexsecurities_realtime_ids_v5_2.low = {}
@@ -1530,7 +1530,7 @@ athex_athexsecurities_realtime_ids_v5_2.low.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lrc: Longitudinal Redundancy Check character signalling the packet's end, the exclusive or of all
 -- message bytes from the header up to and including the Etx
 
@@ -1559,7 +1559,7 @@ athex_athexsecurities_realtime_ids_v5_2.lrc.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: The Market's ID
 
 athex_athexsecurities_realtime_ids_v5_2.market_id = {}
@@ -1587,7 +1587,7 @@ athex_athexsecurities_realtime_ids_v5_2.market_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status: The Market status
 
 athex_athexsecurities_realtime_ids_v5_2.market_status = {}
@@ -1625,7 +1625,7 @@ athex_athexsecurities_realtime_ids_v5_2.market_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matched Volume: The portion of the order's Volume that has been matched thus far
 
 athex_athexsecurities_realtime_ids_v5_2.matched_volume = {}
@@ -1672,7 +1672,7 @@ athex_athexsecurities_realtime_ids_v5_2.matched_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category: Identifies the category of the transmitted message, and selects the Message
 -- Text that follows the header
 
@@ -1718,7 +1718,7 @@ athex_athexsecurities_realtime_ids_v5_2.message_category.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: Sequence number of the packet. The first message sent has a sequence
 -- number of zero and every message thereafter increments it by one, except a Line Verification
 -- control message, which repeats the number of the last message sent. A vendor asks the Ids to
@@ -1762,7 +1762,7 @@ athex_athexsecurities_realtime_ids_v5_2.message_sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Subcategory: Identifies the financial product whose information is conveyed and imposes a
 -- second level of categorization upon it. The Ids sends one space when the packet's category is not
 -- directly related to a specific financial product
@@ -1826,7 +1826,7 @@ athex_athexsecurities_realtime_ids_v5_2.message_subcategory.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The Category's type
 
 athex_athexsecurities_realtime_ids_v5_2.message_type = {}
@@ -1861,7 +1861,7 @@ athex_athexsecurities_realtime_ids_v5_2.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Headline In English: The headline of the notification in the English language
 
 athex_athexsecurities_realtime_ids_v5_2.notification_headline_in_english = {}
@@ -1886,7 +1886,7 @@ athex_athexsecurities_realtime_ids_v5_2.notification_headline_in_english.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Headline In Local: The headline of the notification in the Local language
 
 athex_athexsecurities_realtime_ids_v5_2.notification_headline_in_local = {}
@@ -1911,7 +1911,7 @@ athex_athexsecurities_realtime_ids_v5_2.notification_headline_in_local.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Trade value
 
 athex_athexsecurities_realtime_ids_v5_2.notional_amount = {}
@@ -1958,7 +1958,7 @@ athex_athexsecurities_realtime_ids_v5_2.notional_amount.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Total number of outstanding contracts
 
 athex_athexsecurities_realtime_ids_v5_2.open_interest = {}
@@ -1998,7 +1998,7 @@ athex_athexsecurities_realtime_ids_v5_2.open_interest.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: The Instrument's opening price
 
 athex_athexsecurities_realtime_ids_v5_2.opening_price = {}
@@ -2045,7 +2045,7 @@ athex_athexsecurities_realtime_ids_v5_2.opening_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Date: The date the order entered the trading system
 
 athex_athexsecurities_realtime_ids_v5_2.order_entry_date = {}
@@ -2074,7 +2074,7 @@ athex_athexsecurities_realtime_ids_v5_2.order_entry_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Lifetime: The order's lifetime
 
 athex_athexsecurities_realtime_ids_v5_2.order_lifetime = {}
@@ -2108,7 +2108,7 @@ athex_athexsecurities_realtime_ids_v5_2.order_lifetime.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: The order's sequence number
 
 athex_athexsecurities_realtime_ids_v5_2.order_number = {}
@@ -2148,7 +2148,7 @@ athex_athexsecurities_realtime_ids_v5_2.order_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Release Date: The date the order was released to the Order Book, or for orders that undergo
 -- time priority changes the date when that change occurs
 
@@ -2178,7 +2178,7 @@ athex_athexsecurities_realtime_ids_v5_2.order_release_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Release Time: The time the order was released to the Order Book, or for orders that undergo
 -- time priority changes the time at which that change occurs
 
@@ -2211,7 +2211,7 @@ athex_athexsecurities_realtime_ids_v5_2.order_release_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: The status of the order
 
 athex_athexsecurities_realtime_ids_v5_2.order_status = {}
@@ -2243,7 +2243,7 @@ athex_athexsecurities_realtime_ids_v5_2.order_status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: The type of the order
 
 athex_athexsecurities_realtime_ids_v5_2.order_type = {}
@@ -2277,7 +2277,7 @@ athex_athexsecurities_realtime_ids_v5_2.order_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Price Type: The original price type
 
 athex_athexsecurities_realtime_ids_v5_2.original_price_type = {}
@@ -2312,7 +2312,7 @@ athex_athexsecurities_realtime_ids_v5_2.original_price_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Phase Id: The Instrument's trading phase
 
 athex_athexsecurities_realtime_ids_v5_2.phase_id = {}
@@ -2359,7 +2359,7 @@ athex_athexsecurities_realtime_ids_v5_2.phase_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The trade's price
 
 athex_athexsecurities_realtime_ids_v5_2.price = {}
@@ -2406,7 +2406,7 @@ athex_athexsecurities_realtime_ids_v5_2.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Flag: Which of the three prices the message carries
 
 athex_athexsecurities_realtime_ids_v5_2.price_flag = {}
@@ -2440,7 +2440,7 @@ athex_athexsecurities_realtime_ids_v5_2.price_flag.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Timestamp: Local time the packet was created in the Ids subsystem, as
 -- YYYYMMDDHHMMSSdddddd to the microsecond
 
@@ -2492,7 +2492,7 @@ athex_athexsecurities_realtime_ids_v5_2.publication_timestamp.dissect = function
   return offset + length, text
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Levels: The number of Bid and Ask levels contained in this message for the given instrument
 
 athex_athexsecurities_realtime_ids_v5_2.quote_levels = {}
@@ -2532,7 +2532,7 @@ athex_athexsecurities_realtime_ids_v5_2.quote_levels.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sdiv Flag: Special Dividend transaction flag. Y is flag on and any other value is flag off
 
 athex_athexsecurities_realtime_ids_v5_2.sdiv_flag = {}
@@ -2564,7 +2564,7 @@ athex_athexsecurities_realtime_ids_v5_2.sdiv_flag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Algo Flag: Algorithmic transaction flag of the sell side. Y is flag on and any other value
 -- is flag off
 
@@ -2597,7 +2597,7 @@ athex_athexsecurities_realtime_ids_v5_2.sell_algo_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Date: The date the sell side order was entered into the trading system
 
 athex_athexsecurities_realtime_ids_v5_2.sell_order_date = {}
@@ -2626,7 +2626,7 @@ athex_athexsecurities_realtime_ids_v5_2.sell_order_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Number: The sequence number of the sell side order being matched
 
 athex_athexsecurities_realtime_ids_v5_2.sell_order_number = {}
@@ -2666,7 +2666,7 @@ athex_athexsecurities_realtime_ids_v5_2.sell_order_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Type: The type of the sell side order
 
 athex_athexsecurities_realtime_ids_v5_2.sell_order_type = {}
@@ -2700,7 +2700,7 @@ athex_athexsecurities_realtime_ids_v5_2.sell_order_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The order's side
 
 athex_athexsecurities_realtime_ids_v5_2.side = {}
@@ -2733,7 +2733,7 @@ athex_athexsecurities_realtime_ids_v5_2.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soh: First character of every message packet, signalling the beginning of the packet
 
 athex_athexsecurities_realtime_ids_v5_2.soh = {}
@@ -2765,7 +2765,7 @@ athex_athexsecurities_realtime_ids_v5_2.soh.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Conditions: The condition of the order if available
 
 athex_athexsecurities_realtime_ids_v5_2.special_conditions = {}
@@ -2804,7 +2804,7 @@ athex_athexsecurities_realtime_ids_v5_2.special_conditions.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Price: Usually the previous day's closing price adjusted, if necessary, from various
 -- corporate actions
 
@@ -2852,7 +2852,7 @@ athex_athexsecurities_realtime_ids_v5_2.start_of_day_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: The Instrument's fifteen character symbol
 
 athex_athexsecurities_realtime_ids_v5_2.symbol = {}
@@ -2877,7 +2877,7 @@ athex_athexsecurities_realtime_ids_v5_2.symbol.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Size In English: The size of the notification Text written in the English language
 
 athex_athexsecurities_realtime_ids_v5_2.text_size_in_english = {}
@@ -2917,7 +2917,7 @@ athex_athexsecurities_realtime_ids_v5_2.text_size_in_english.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Size In Local: The size of the notification Text written in the Local language
 
 athex_athexsecurities_realtime_ids_v5_2.text_size_in_local = {}
@@ -2957,7 +2957,7 @@ athex_athexsecurities_realtime_ids_v5_2.text_size_in_local.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp: Time the message was created in the Trading System, as local time to the microsecond
 
 athex_athexsecurities_realtime_ids_v5_2.time_stamp = {}
@@ -3008,7 +3008,7 @@ athex_athexsecurities_realtime_ids_v5_2.time_stamp.dissect = function(buffer, of
   return offset + length, text
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Value: The total value traded in the given Market for the given Instrument, during the
 -- trading day
 
@@ -3056,7 +3056,7 @@ athex_athexsecurities_realtime_ids_v5_2.total_value.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: The total number of stocks or contracts traded up to that point
 
 athex_athexsecurities_realtime_ids_v5_2.total_volume = {}
@@ -3103,7 +3103,7 @@ athex_athexsecurities_realtime_ids_v5_2.total_volume.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Unique for the trading day
 
 athex_athexsecurities_realtime_ids_v5_2.trade_number = {}
@@ -3143,7 +3143,7 @@ athex_athexsecurities_realtime_ids_v5_2.trade_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Source: The system the trade came from
 
 athex_athexsecurities_realtime_ids_v5_2.trade_source = {}
@@ -3176,7 +3176,7 @@ athex_athexsecurities_realtime_ids_v5_2.trade_source.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Whether the trade is new or an edit of one already reported
 
 athex_athexsecurities_realtime_ids_v5_2.trade_type = {}
@@ -3210,7 +3210,7 @@ athex_athexsecurities_realtime_ids_v5_2.trade_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vendor Identifier: Identifies the Data Vendor the packet is intended for: two spaces for every
 -- vendor, which is the value of every packet sent during the trading session, TV for a test vendor,
 -- or a vendor code, which the Ids sends only during retransmission
@@ -3237,7 +3237,7 @@ athex_athexsecurities_realtime_ids_v5_2.vendor_identifier.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue ID: Market Identification Code of the Exchange or Regulated Market publishing the packet's
 -- information, as Iso 10383 defines it. Control message packets such as Line Verification carry
 -- four spaces
@@ -3264,7 +3264,7 @@ athex_athexsecurities_realtime_ids_v5_2.venue_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The trade's volume
 
 athex_athexsecurities_realtime_ids_v5_2.volume = {}
@@ -3316,7 +3316,7 @@ end
 -- Dissect Athex AthexSecurities RealTime Ids 5.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Notifications Message: Transmitted with no predefined triggering event
 
 athex_athexsecurities_realtime_ids_v5_2.exchange_notifications_message = {}
@@ -3390,7 +3390,7 @@ athex_athexsecurities_realtime_ids_v5_2.exchange_notifications_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Order Message: Transmitted whenever an order is cancelled. It is not transmitted for
 -- Combinations
 
@@ -3485,7 +3485,7 @@ athex_athexsecurities_realtime_ids_v5_2.cancelled_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Message: Transmitted at the beginning of the trading session for an order whose lifetime
 -- spans multiple days, when a new order is entered in the trading platform, and when an already
 -- placed order is changed. It is not transmitted for Combinations
@@ -3597,7 +3597,7 @@ athex_athexsecurities_realtime_ids_v5_2.order_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Message: Transmitted whenever the market changes its status
 
 athex_athexsecurities_realtime_ids_v5_2.market_status_message = {}
@@ -3643,7 +3643,7 @@ athex_athexsecurities_realtime_ids_v5_2.market_status_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State Message: Transmitted at the beginning of the trading day, and whenever the
 -- instrument changes its trading phase or its status
 
@@ -3702,7 +3702,7 @@ athex_athexsecurities_realtime_ids_v5_2.instrument_state_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Low Limit Modification Message: Transmitted at the beginning of the trading day, and
 -- whenever the static High and Low limits for the given instrument change
 
@@ -3761,7 +3761,7 @@ athex_athexsecurities_realtime_ids_v5_2.high_low_limit_modification_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Projected Auction Auction Open Projected Close Price Message: Transmitted whenever the trading
 -- platform calculates a Projected Auction, Auction Open or Projected Close price for the instrument
 
@@ -3820,7 +3820,7 @@ athex_athexsecurities_realtime_ids_v5_2.projected_auction_auction_open_projected
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Message: Transmitted for every instrument whose closing price has been calculated
 -- by the trading platform, and again whenever the trading platform recalculates one
 
@@ -3871,7 +3871,7 @@ athex_athexsecurities_realtime_ids_v5_2.closing_price_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Waiver Indicator: Waiver flags for the sell side, a bit mask spelled as four numeric
 -- characters
 
@@ -3959,7 +3959,7 @@ athex_athexsecurities_realtime_ids_v5_2.sell_waiver_indicator.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Waiver Indicator: Waiver flags for the buy side, a bit mask spelled as four numeric
 -- characters
 
@@ -4047,7 +4047,7 @@ athex_athexsecurities_realtime_ids_v5_2.buy_waiver_indicator.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Trade Message: Transmitted when an instrument trade cancellation occurs in the trading
 -- platform or clearing system
 
@@ -4174,7 +4174,7 @@ athex_athexsecurities_realtime_ids_v5_2.cancelled_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Summary Message: Transmitted for each instrument right after the corresponding market
 -- status changes to End of Day
 
@@ -4249,7 +4249,7 @@ athex_athexsecurities_realtime_ids_v5_2.instrument_summary_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Message: Transmitted every time the trading platform calculates the price of a given index
 
 athex_athexsecurities_realtime_ids_v5_2.index_message = {}
@@ -4295,7 +4295,7 @@ athex_athexsecurities_realtime_ids_v5_2.index_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Level: One Bid and Ask level of the given instrument, repeated as many times as the Quote
 -- Levels field states
 
@@ -4364,7 +4364,7 @@ athex_athexsecurities_realtime_ids_v5_2.quote_level.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message: Transmitted when at least one side of the supported Quote levels for the given
 -- instrument becomes changed. The Ids will not send a Quote level that contains no data
 
@@ -4426,7 +4426,7 @@ athex_athexsecurities_realtime_ids_v5_2.quote_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Transmitted when an instrument trade occurs in the trading platform or the
 -- clearing system
 
@@ -4553,7 +4553,7 @@ athex_athexsecurities_realtime_ids_v5_2.trade_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line Verification Control Message: Transmitted on a minute basis while the data dissemination
 -- line remains idle, verifying to the Data Vendors that the Ids continues uninterrupted. It does
 -- not increment the Sequence Number and is excluded from retransmission
@@ -4574,7 +4574,7 @@ athex_athexsecurities_realtime_ids_v5_2.line_verification_control_message.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Control Message: Last message transmitted to the Data Vendors, signalling the end of
 -- the trading day and that the Ids has concluded its operation
 
@@ -4594,7 +4594,7 @@ athex_athexsecurities_realtime_ids_v5_2.end_of_day_control_message.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message: General information that may be of value to the investors, disseminated
 -- whenever the exchange decides
 
@@ -4646,7 +4646,7 @@ athex_athexsecurities_realtime_ids_v5_2.administrative_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Control Message: First message transmitted to the Data Vendors, signalling the start
 -- of the trading day and that the Ids is ready to process information packets sent by the trading
 -- platform
@@ -4667,7 +4667,7 @@ athex_athexsecurities_realtime_ids_v5_2.start_of_day_control_message.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Text: Branch
 
 athex_athexsecurities_realtime_ids_v5_2.control_message_text = {}
@@ -4690,7 +4690,7 @@ athex_athexsecurities_realtime_ids_v5_2.control_message_text.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: System specific information the Ids provides to Data Vendors, of one of four
 -- types
 
@@ -4746,7 +4746,7 @@ athex_athexsecurities_realtime_ids_v5_2.control_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Text: Branch
 
 athex_athexsecurities_realtime_ids_v5_2.message_text = {}
@@ -4779,7 +4779,7 @@ athex_athexsecurities_realtime_ids_v5_2.message_text.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Thirty five character header succeeding the Soh character of every message packet
 
 athex_athexsecurities_realtime_ids_v5_2.message_header = {}
@@ -4841,7 +4841,7 @@ athex_athexsecurities_realtime_ids_v5_2.message_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Athex Ids Tcp Packet
 
 athex_athexsecurities_realtime_ids_v5_2.packet = {}

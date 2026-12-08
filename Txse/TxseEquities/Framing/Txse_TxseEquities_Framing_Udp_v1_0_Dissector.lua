@@ -102,7 +102,7 @@ end
 -- Txse TxseEquities Framing Udp 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in the payload.
 
 txse_txseequities_framing_udp_v1_0.message_count = {}
@@ -130,7 +130,7 @@ txse_txseequities_framing_udp_v1_0.message_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message, exclusive of the length field itself. Note: inclusive of
 -- the streamId byte.
 
@@ -159,7 +159,7 @@ txse_txseequities_framing_udp_v1_0.message_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Higher-level protocol message type code identifying the payload that follows.
 -- Interpretation is protocol-specific.
 
@@ -188,7 +188,7 @@ txse_txseequities_framing_udp_v1_0.message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Enum RakeUdpPacketType. Identifies the Rake Udp packet variant. Informational only.
 
 txse_txseequities_framing_udp_v1_0.packet_type = {}
@@ -225,7 +225,7 @@ txse_txseequities_framing_udp_v1_0.packet_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Raw application payload bytes carried by a Udp Sequenced Message.
 
 txse_txseequities_framing_udp_v1_0.payload = {}
@@ -246,7 +246,7 @@ txse_txseequities_framing_udp_v1_0.payload.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: The message sequence number of the first message in the payload. Members should
 -- increment their message sequence based on the number of messages in the payload.
 
@@ -275,7 +275,7 @@ txse_txseequities_framing_udp_v1_0.sequence.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: The currently active trading session. Changes daily and matches the trading session
 -- fields on other protocols.
 
@@ -304,7 +304,7 @@ txse_txseequities_framing_udp_v1_0.session.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: The internal Exchange StreamID that created this message.
 
 txse_txseequities_framing_udp_v1_0.stream_id = {}
@@ -337,7 +337,7 @@ end
 -- Dissect Txse TxseEquities Framing Udp 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Sequenced Message: Each individual message has a length, a stream id, a message type, and an
 -- application payload.
 
@@ -410,7 +410,7 @@ txse_txseequities_framing_udp_v1_0.udp_sequenced_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Header: Rake Udp packet header
 
 txse_txseequities_framing_udp_v1_0.udp_header = {}
@@ -464,7 +464,7 @@ txse_txseequities_framing_udp_v1_0.udp_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Rake Udp Packet: UdpHeader followed by MessageCount UdpSequencedMessage(s)
 
 txse_txseequities_framing_udp_v1_0.packet = {}

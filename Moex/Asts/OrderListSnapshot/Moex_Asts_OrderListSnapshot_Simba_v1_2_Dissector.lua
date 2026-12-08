@@ -162,7 +162,7 @@ end
 -- Moex Asts OrderListSnapshot Simba 1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 moex_asts_orderlistsnapshot_simba_v1_2.block_length = {}
@@ -190,7 +190,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.block_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board
 
 moex_asts_orderlistsnapshot_simba_v1_2.board = {}
@@ -225,7 +225,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.board.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Processed
 
 moex_asts_orderlistsnapshot_simba_v1_2.last_msg_seq_num_processed = {}
@@ -253,7 +253,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.last_msg_seq_num_processed.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Id
 
 moex_asts_orderlistsnapshot_simba_v1_2.md_entry_id = {}
@@ -286,7 +286,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.md_entry_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px
 
 moex_asts_orderlistsnapshot_simba_v1_2.md_entry_px = {}
@@ -330,7 +330,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.md_entry_px.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size
 
 moex_asts_orderlistsnapshot_simba_v1_2.md_entry_size = {}
@@ -363,7 +363,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.md_entry_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type
 
 moex_asts_orderlistsnapshot_simba_v1_2.md_entry_type = {}
@@ -411,7 +411,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.md_entry_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 moex_asts_orderlistsnapshot_simba_v1_2.msg_seq_num = {}
@@ -439,7 +439,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.msg_seq_num.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size
 
 moex_asts_orderlistsnapshot_simba_v1_2.msg_size = {}
@@ -467,7 +467,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.msg_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 moex_asts_orderlistsnapshot_simba_v1_2.num_in_group = {}
@@ -495,7 +495,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.num_in_group.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Seq
 
 moex_asts_orderlistsnapshot_simba_v1_2.rpt_seq = {}
@@ -523,7 +523,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.rpt_seq.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Message schema identifier
 
 moex_asts_orderlistsnapshot_simba_v1_2.schema_id = {}
@@ -555,7 +555,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.schema_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 moex_asts_orderlistsnapshot_simba_v1_2.sending_time = {}
@@ -590,7 +590,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.sending_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 moex_asts_orderlistsnapshot_simba_v1_2.symbol = {}
@@ -625,7 +625,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.symbol.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Message template identifier
 
 moex_asts_orderlistsnapshot_simba_v1_2.template_id = {}
@@ -671,7 +671,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.template_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 moex_asts_orderlistsnapshot_simba_v1_2.transact_time = {}
@@ -706,7 +706,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.transact_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Message schema version
 
 moex_asts_orderlistsnapshot_simba_v1_2.version = {}
@@ -743,7 +743,7 @@ end
 -- Dissect Moex Asts OrderListSnapshot Simba 1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Flags: MDFlagSet bit set
 
 moex_asts_orderlistsnapshot_simba_v1_2.md_flags = {}
@@ -840,7 +840,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.md_flags.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Snapshot Message No M D Entries Group: NoMDEntries
 
 moex_asts_orderlistsnapshot_simba_v1_2.order_book_snapshot_message_no_m_d_entries_group = {}
@@ -908,7 +908,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.order_book_snapshot_message_no_m_d_entrie
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size
 
 moex_asts_orderlistsnapshot_simba_v1_2.group_size = {}
@@ -954,7 +954,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.group_size.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Snapshot Message No M D Entries Groups: NoMDEntries Block
 
 moex_asts_orderlistsnapshot_simba_v1_2.order_book_snapshot_message_no_m_d_entries_groups = {}
@@ -1013,7 +1013,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.order_book_snapshot_message_no_m_d_entrie
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Snapshot Message
 
 moex_asts_orderlistsnapshot_simba_v1_2.order_book_snapshot_message = {}
@@ -1080,7 +1080,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.order_book_snapshot_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 moex_asts_orderlistsnapshot_simba_v1_2.heartbeat_message = {}
@@ -1099,7 +1099,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.heartbeat_message.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 moex_asts_orderlistsnapshot_simba_v1_2.payload = {}
@@ -1120,7 +1120,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Root block length, message template id, message schema id and schema version
 
 moex_asts_orderlistsnapshot_simba_v1_2.sbe_header = {}
@@ -1174,7 +1174,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.sbe_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Moex Asts Simba Market Data Message
 
 moex_asts_orderlistsnapshot_simba_v1_2.message = {}
@@ -1232,7 +1232,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Flags: MsgFlagsSet bit set
 
 moex_asts_orderlistsnapshot_simba_v1_2.msg_flags = {}
@@ -1301,7 +1301,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.msg_flags.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: MarketDataDummyMessage
 
 moex_asts_orderlistsnapshot_simba_v1_2.market_data_packet_header = {}
@@ -1355,7 +1355,7 @@ moex_asts_orderlistsnapshot_simba_v1_2.market_data_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Moex Asts Simba Snapshot Packet
 
 moex_asts_orderlistsnapshot_simba_v1_2.udp_packet = {}

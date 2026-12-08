@@ -264,7 +264,7 @@ end
 -- Pse PseEquities TotalView Itch 2.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Broker Id: Broker identifier of the active order.
 
 pse_pseequities_totalview_itch_v2_3.active_broker_id = {}
@@ -289,7 +289,7 @@ pse_pseequities_totalview_itch_v2_3.active_broker_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction Type code.
 
 pse_pseequities_totalview_itch_v2_3.auction_type = {}
@@ -323,7 +323,7 @@ pse_pseequities_totalview_itch_v2_3.auction_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid: The current best buy price.
 
 pse_pseequities_totalview_itch_v2_3.best_bid = {}
@@ -351,7 +351,7 @@ pse_pseequities_totalview_itch_v2_3.best_bid.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer: The current best sell price.
 
 pse_pseequities_totalview_itch_v2_3.best_offer = {}
@@ -379,7 +379,7 @@ pse_pseequities_totalview_itch_v2_3.best_offer.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Reason: Refer to reason in table below.
 
 pse_pseequities_totalview_itch_v2_3.broken_trade_reason = {}
@@ -411,7 +411,7 @@ pse_pseequities_totalview_itch_v2_3.broken_trade_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker Id: Broker identifier of the buy side of the trade.
 
 pse_pseequities_totalview_itch_v2_3.buy_broker_id = {}
@@ -436,7 +436,7 @@ pse_pseequities_totalview_itch_v2_3.buy_broker_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cb Limit Decimals: Decimals to apply to the CB Limit Up % and CB Limit Down % values.
 
 pse_pseequities_totalview_itch_v2_3.cb_limit_decimals = {}
@@ -477,7 +477,7 @@ pse_pseequities_totalview_itch_v2_3.cb_limit_decimals.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cb Limit Down: Circuit breaker maximum movement allowed down as a percentage from the Last Traded
 -- Price (dynamic limit).
 
@@ -511,7 +511,7 @@ pse_pseequities_totalview_itch_v2_3.cb_limit_down.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cb Limit Up: Circuit breaker maximum movement allowed up as a percentage from the Last Traded
 -- Price (dynamic limit).
 
@@ -545,7 +545,7 @@ pse_pseequities_totalview_itch_v2_3.cb_limit_up.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency.
 
 pse_pseequities_totalview_itch_v2_3.currency = {}
@@ -570,7 +570,7 @@ pse_pseequities_totalview_itch_v2_3.currency.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: YYYYMMDD.
 
 pse_pseequities_totalview_itch_v2_3.delisting_date = {}
@@ -606,7 +606,7 @@ pse_pseequities_totalview_itch_v2_3.delisting_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Time: HHMMSS.
 
 pse_pseequities_totalview_itch_v2_3.delisting_time = {}
@@ -638,7 +638,7 @@ pse_pseequities_totalview_itch_v2_3.delisting_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Event Code.
 
 pse_pseequities_totalview_itch_v2_3.event_code = {}
@@ -681,7 +681,7 @@ pse_pseequities_totalview_itch_v2_3.event_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The number of shares executed.
 
 pse_pseequities_totalview_itch_v2_3.executed_quantity = {}
@@ -709,7 +709,7 @@ pse_pseequities_totalview_itch_v2_3.executed_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The price at which the execution occurred.
 
 pse_pseequities_totalview_itch_v2_3.execution_price = {}
@@ -737,7 +737,7 @@ pse_pseequities_totalview_itch_v2_3.execution_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Foreign Shares Available: The number of shares currently available for foreign ownership.
 
 pse_pseequities_totalview_itch_v2_3.foreign_shares_available = {}
@@ -765,7 +765,7 @@ pse_pseequities_totalview_itch_v2_3.foreign_shares_available.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Id for symbol grouping (Board level only).
 
 pse_pseequities_totalview_itch_v2_3.group = {}
@@ -796,7 +796,7 @@ pse_pseequities_totalview_itch_v2_3.group.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Collar: Maximum allowed price via static limit.
 
 pse_pseequities_totalview_itch_v2_3.high_collar = {}
@@ -829,7 +829,7 @@ pse_pseequities_totalview_itch_v2_3.high_collar.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Instrument Type.
 
 pse_pseequities_totalview_itch_v2_3.instrument_type = {}
@@ -866,7 +866,7 @@ pse_pseequities_totalview_itch_v2_3.instrument_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code.
 
 pse_pseequities_totalview_itch_v2_3.isin = {}
@@ -891,7 +891,7 @@ pse_pseequities_totalview_itch_v2_3.isin.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Lot size for the orderbook.
 
 pse_pseequities_totalview_itch_v2_3.lot_size = {}
@@ -919,7 +919,7 @@ pse_pseequities_totalview_itch_v2_3.lot_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Collar: Minimum allowed price via static limit.
 
 pse_pseequities_totalview_itch_v2_3.low_collar = {}
@@ -952,7 +952,7 @@ pse_pseequities_totalview_itch_v2_3.low_collar.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The day unique match identifier.
 
 pse_pseequities_totalview_itch_v2_3.match_number = {}
@@ -980,7 +980,7 @@ pse_pseequities_totalview_itch_v2_3.match_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 pse_pseequities_totalview_itch_v2_3.message_count = {}
@@ -1008,7 +1008,7 @@ pse_pseequities_totalview_itch_v2_3.message_count.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 pse_pseequities_totalview_itch_v2_3.message_length = {}
@@ -1036,7 +1036,7 @@ pse_pseequities_totalview_itch_v2_3.message_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 pse_pseequities_totalview_itch_v2_3.message_type = {}
@@ -1087,7 +1087,7 @@ pse_pseequities_totalview_itch_v2_3.message_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Number: The new reference number for the order at the time of replacement.
 
 pse_pseequities_totalview_itch_v2_3.new_order_number = {}
@@ -1115,7 +1115,7 @@ pse_pseequities_totalview_itch_v2_3.new_order_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Price: The price at which the execution occurred.
 
 pse_pseequities_totalview_itch_v2_3.order_execution_price = {}
@@ -1143,7 +1143,7 @@ pse_pseequities_totalview_itch_v2_3.order_execution_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: The day unique reference number assigned to the new order.
 
 pse_pseequities_totalview_itch_v2_3.order_number = {}
@@ -1171,7 +1171,7 @@ pse_pseequities_totalview_itch_v2_3.order_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Verb: Order Verb.
 
 pse_pseequities_totalview_itch_v2_3.order_verb = {}
@@ -1209,7 +1209,7 @@ pse_pseequities_totalview_itch_v2_3.order_verb.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook: Used to identify if the event applies to a single orderbook within the Group.
 
 pse_pseequities_totalview_itch_v2_3.orderbook = {}
@@ -1281,7 +1281,7 @@ pse_pseequities_totalview_itch_v2_3.orderbook.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Number: The original order number of the order being replaced.
 
 pse_pseequities_totalview_itch_v2_3.original_order_number = {}
@@ -1309,7 +1309,7 @@ pse_pseequities_totalview_itch_v2_3.original_order_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ownership Rule Id: Identifier of the foreign ownership rule for which this message applies.
 
 pse_pseequities_totalview_itch_v2_3.ownership_rule_id = {}
@@ -1334,7 +1334,7 @@ pse_pseequities_totalview_itch_v2_3.ownership_rule_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Passive Broker Id: Broker identifier of the passive order.
 
 pse_pseequities_totalview_itch_v2_3.passive_broker_id = {}
@@ -1359,7 +1359,7 @@ pse_pseequities_totalview_itch_v2_3.passive_broker_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the new order, or reference price update.
 
 pse_pseequities_totalview_itch_v2_3.price = {}
@@ -1392,7 +1392,7 @@ pse_pseequities_totalview_itch_v2_3.price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals: Decimals for price fields across all messages for this orderbook.
 
 pse_pseequities_totalview_itch_v2_3.price_decimals = {}
@@ -1420,7 +1420,7 @@ pse_pseequities_totalview_itch_v2_3.price_decimals.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of Price for this Tick Size.
 
 pse_pseequities_totalview_itch_v2_3.price_start = {}
@@ -1448,7 +1448,7 @@ pse_pseequities_totalview_itch_v2_3.price_start.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size: Price Tick Size.
 
 pse_pseequities_totalview_itch_v2_3.price_tick_size = {}
@@ -1476,7 +1476,7 @@ pse_pseequities_totalview_itch_v2_3.price_tick_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price Tick Size Table Id.
 
 pse_pseequities_totalview_itch_v2_3.price_tick_size_table_id = {}
@@ -1504,7 +1504,7 @@ pse_pseequities_totalview_itch_v2_3.price_tick_size_table_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Indicates 'per unit' price type or price as percentage.
 
 pse_pseequities_totalview_itch_v2_3.price_type = {}
@@ -1537,7 +1537,7 @@ pse_pseequities_totalview_itch_v2_3.price_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected in volume calculations.
 
 pse_pseequities_totalview_itch_v2_3.printable = {}
@@ -1570,7 +1570,7 @@ pse_pseequities_totalview_itch_v2_3.printable.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: The product code for the orderbook.
 
 pse_pseequities_totalview_itch_v2_3.product_code = {}
@@ -1595,7 +1595,7 @@ pse_pseequities_totalview_itch_v2_3.product_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The total quantity of the order being added to the book.
 
 pse_pseequities_totalview_itch_v2_3.quantity = {}
@@ -1623,7 +1623,7 @@ pse_pseequities_totalview_itch_v2_3.quantity.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Start: Start of Quantity for this Tick Size.
 
 pse_pseequities_totalview_itch_v2_3.quantity_start = {}
@@ -1651,7 +1651,7 @@ pse_pseequities_totalview_itch_v2_3.quantity_start.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size: Quantity Tick Size.
 
 pse_pseequities_totalview_itch_v2_3.quantity_tick_size = {}
@@ -1679,7 +1679,7 @@ pse_pseequities_totalview_itch_v2_3.quantity_tick_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Table Id: Quantity Tick Size Table.
 
 pse_pseequities_totalview_itch_v2_3.quantity_tick_size_table_id = {}
@@ -1707,7 +1707,7 @@ pse_pseequities_totalview_itch_v2_3.quantity_tick_size_table_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Refer to reason in table below.
 
 pse_pseequities_totalview_itch_v2_3.reason = {}
@@ -1742,7 +1742,7 @@ pse_pseequities_totalview_itch_v2_3.reason.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Price: The price of the new order, or reference price update.
 
 pse_pseequities_totalview_itch_v2_3.replace_price = {}
@@ -1775,7 +1775,7 @@ pse_pseequities_totalview_itch_v2_3.replace_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Time: Number of seconds past midnight that the event is scheduled.
 
 pse_pseequities_totalview_itch_v2_3.scheduled_time = {}
@@ -1803,7 +1803,7 @@ pse_pseequities_totalview_itch_v2_3.scheduled_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Code: Security code.
 
 pse_pseequities_totalview_itch_v2_3.sec_code = {}
@@ -1828,7 +1828,7 @@ pse_pseequities_totalview_itch_v2_3.sec_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight.
 
 pse_pseequities_totalview_itch_v2_3.second = {}
@@ -1866,7 +1866,7 @@ pse_pseequities_totalview_itch_v2_3.second.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker Id: Broker identifier of the sell side of the trade.
 
 pse_pseequities_totalview_itch_v2_3.sell_broker_id = {}
@@ -1891,7 +1891,7 @@ pse_pseequities_totalview_itch_v2_3.sell_broker_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 pse_pseequities_totalview_itch_v2_3.sequence_number = {}
@@ -1919,7 +1919,7 @@ pse_pseequities_totalview_itch_v2_3.sequence_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 pse_pseequities_totalview_itch_v2_3.session = {}
@@ -1960,7 +1960,7 @@ pse_pseequities_totalview_itch_v2_3.session.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: The number of shares outstanding.
 
 pse_pseequities_totalview_itch_v2_3.shares = {}
@@ -1988,7 +1988,7 @@ pse_pseequities_totalview_itch_v2_3.shares.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Eligible: Short Sell Eligible.
 
 pse_pseequities_totalview_itch_v2_3.short_sell_eligible = {}
@@ -2021,7 +2021,7 @@ pse_pseequities_totalview_itch_v2_3.short_sell_eligible.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sign: Whether the foreign shares available value is positive or negative.
 
 pse_pseequities_totalview_itch_v2_3.sign = {}
@@ -2054,7 +2054,7 @@ pse_pseequities_totalview_itch_v2_3.sign.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Auction Price: The indicative auction price for this orderbook.
 
 pse_pseequities_totalview_itch_v2_3.theoretical_auction_price = {}
@@ -2082,7 +2082,7 @@ pse_pseequities_totalview_itch_v2_3.theoretical_auction_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Auction Quantity: The total quantity eligible to be matched at the current
 -- Theoretical Auction Price.
 
@@ -2111,7 +2111,7 @@ pse_pseequities_totalview_itch_v2_3.theoretical_auction_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Id: Indicates the Tick Size Table id.
 
 pse_pseequities_totalview_itch_v2_3.tick_size_table_id = {}
@@ -2139,7 +2139,7 @@ pse_pseequities_totalview_itch_v2_3.tick_size_table_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since last Time Stamp seconds message.
 
 pse_pseequities_totalview_itch_v2_3.timestamp = {}
@@ -2167,7 +2167,7 @@ pse_pseequities_totalview_itch_v2_3.timestamp.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Indicator: Indicates the type of trade.
 
 pse_pseequities_totalview_itch_v2_3.trade_indicator = {}
@@ -2208,7 +2208,7 @@ pse_pseequities_totalview_itch_v2_3.trade_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state for orderbook.
 
 pse_pseequities_totalview_itch_v2_3.trading_state = {}
@@ -2241,7 +2241,7 @@ pse_pseequities_totalview_itch_v2_3.trading_state.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Bid
 
 pse_pseequities_totalview_itch_v2_3.scaled_best_bid = {}
@@ -2281,7 +2281,7 @@ pse_pseequities_totalview_itch_v2_3.scaled_best_bid.dissect = function(buffer, o
   return pse_pseequities_totalview_itch_v2_3.best_bid.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Offer
 
 pse_pseequities_totalview_itch_v2_3.scaled_best_offer = {}
@@ -2321,7 +2321,7 @@ pse_pseequities_totalview_itch_v2_3.scaled_best_offer.dissect = function(buffer,
   return pse_pseequities_totalview_itch_v2_3.best_offer.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled CB Limit Down
 
 pse_pseequities_totalview_itch_v2_3.scaled_cb_limit_down = {}
@@ -2391,7 +2391,7 @@ pse_pseequities_totalview_itch_v2_3.scaled_cb_limit_down.dissect = function(buff
   return offset + length + pse_pseequities_totalview_itch_v2_3.cb_limit_decimals.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled CB Limit Up
 
 pse_pseequities_totalview_itch_v2_3.scaled_cb_limit_up = {}
@@ -2468,7 +2468,7 @@ pse_pseequities_totalview_itch_v2_3.scaled_cb_limit_up.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Execution Price
 
 pse_pseequities_totalview_itch_v2_3.scaled_execution_price = {}
@@ -2508,7 +2508,7 @@ pse_pseequities_totalview_itch_v2_3.scaled_execution_price.dissect = function(bu
   return pse_pseequities_totalview_itch_v2_3.execution_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled High Collar
 
 pse_pseequities_totalview_itch_v2_3.scaled_high_collar = {}
@@ -2558,7 +2558,7 @@ pse_pseequities_totalview_itch_v2_3.scaled_high_collar.dissect = function(buffer
   return pse_pseequities_totalview_itch_v2_3.high_collar.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Low Collar
 
 pse_pseequities_totalview_itch_v2_3.scaled_low_collar = {}
@@ -2608,7 +2608,7 @@ pse_pseequities_totalview_itch_v2_3.scaled_low_collar.dissect = function(buffer,
   return pse_pseequities_totalview_itch_v2_3.low_collar.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 pse_pseequities_totalview_itch_v2_3.scaled_price = {}
@@ -2658,7 +2658,7 @@ pse_pseequities_totalview_itch_v2_3.scaled_price.dissect = function(buffer, offs
   return pse_pseequities_totalview_itch_v2_3.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Theoretical Auction Price
 
 pse_pseequities_totalview_itch_v2_3.scaled_theoretical_auction_price = {}
@@ -2698,7 +2698,7 @@ pse_pseequities_totalview_itch_v2_3.scaled_theoretical_auction_price.dissect = f
   return pse_pseequities_totalview_itch_v2_3.theoretical_auction_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time
 
 pse_pseequities_totalview_itch_v2_3.event_time = {}
@@ -2772,7 +2772,7 @@ end
 -- Dissect Pse PseEquities TotalView Itch 2.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Foreign Shares Available Message: Foreign Shares Available Message.
 
 pse_pseequities_totalview_itch_v2_3.foreign_shares_available_message = {}
@@ -2830,7 +2830,7 @@ pse_pseequities_totalview_itch_v2_3.foreign_shares_available_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade With Broker Id Message: Trade (with Broker ID) Message.
 
 pse_pseequities_totalview_itch_v2_3.trade_with_broker_id_message = {}
@@ -2904,7 +2904,7 @@ pse_pseequities_totalview_itch_v2_3.trade_with_broker_id_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Trade Message.
 
 pse_pseequities_totalview_itch_v2_3.trade_message = {}
@@ -2970,7 +2970,7 @@ pse_pseequities_totalview_itch_v2_3.trade_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price Quantity Message: Indicative Price/Quantity Message.
 
 pse_pseequities_totalview_itch_v2_3.indicative_price_quantity_message = {}
@@ -3036,7 +3036,7 @@ pse_pseequities_totalview_itch_v2_3.indicative_price_quantity_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: Order Replace Message.
 
 pse_pseequities_totalview_itch_v2_3.order_replace_message = {}
@@ -3094,7 +3094,7 @@ pse_pseequities_totalview_itch_v2_3.order_replace_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Order Delete Message.
 
 pse_pseequities_totalview_itch_v2_3.order_delete_message = {}
@@ -3140,7 +3140,7 @@ pse_pseequities_totalview_itch_v2_3.order_delete_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: Broken Trade Message.
 
 pse_pseequities_totalview_itch_v2_3.broken_trade_message = {}
@@ -3190,7 +3190,7 @@ pse_pseequities_totalview_itch_v2_3.broken_trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price And Broker Id Message: Order Executed with Price (and Broker ID)
 -- Message.
 
@@ -3261,7 +3261,7 @@ pse_pseequities_totalview_itch_v2_3.order_executed_with_price_and_broker_id_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: Order Executed with Price Message.
 
 pse_pseequities_totalview_itch_v2_3.order_executed_with_price_message = {}
@@ -3323,7 +3323,7 @@ pse_pseequities_totalview_itch_v2_3.order_executed_with_price_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Broker Id Message: Order Executed (with Broker ID) Message.
 
 pse_pseequities_totalview_itch_v2_3.order_executed_with_broker_id_message = {}
@@ -3385,7 +3385,7 @@ pse_pseequities_totalview_itch_v2_3.order_executed_with_broker_id_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed Message.
 
 pse_pseequities_totalview_itch_v2_3.order_executed_message = {}
@@ -3439,7 +3439,7 @@ pse_pseequities_totalview_itch_v2_3.order_executed_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Add Order Message.
 
 pse_pseequities_totalview_itch_v2_3.add_order_message = {}
@@ -3501,7 +3501,7 @@ pse_pseequities_totalview_itch_v2_3.add_order_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Trading Action Message: Stock Trading Action Message.
 
 pse_pseequities_totalview_itch_v2_3.orderbook_trading_action_message = {}
@@ -3555,7 +3555,7 @@ pse_pseequities_totalview_itch_v2_3.orderbook_trading_action_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Restrictions Message: Orderbook Restrictions Message.
 
 pse_pseequities_totalview_itch_v2_3.orderbook_restrictions_message = {}
@@ -3624,7 +3624,7 @@ pse_pseequities_totalview_itch_v2_3.orderbook_restrictions_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Orderbook Directory Message.
 
 pse_pseequities_totalview_itch_v2_3.orderbook_directory_message = {}
@@ -3737,7 +3737,7 @@ pse_pseequities_totalview_itch_v2_3.orderbook_directory_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Message: Tick Size Table.
 
 pse_pseequities_totalview_itch_v2_3.quantity_tick_size_message = {}
@@ -3791,7 +3791,7 @@ pse_pseequities_totalview_itch_v2_3.quantity_tick_size_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: Tick Size Table.
 
 pse_pseequities_totalview_itch_v2_3.price_tick_size_message = {}
@@ -3845,7 +3845,7 @@ pse_pseequities_totalview_itch_v2_3.price_tick_size_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Schedule Message: Trading Schedule Message.
 
 pse_pseequities_totalview_itch_v2_3.trading_schedule_message = {}
@@ -3903,7 +3903,7 @@ pse_pseequities_totalview_itch_v2_3.trading_schedule_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Message.
 
 pse_pseequities_totalview_itch_v2_3.system_event_message = {}
@@ -3957,7 +3957,7 @@ pse_pseequities_totalview_itch_v2_3.system_event_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp Seconds Message: Time Stamp - Seconds Message.
 
 pse_pseequities_totalview_itch_v2_3.time_stamp_seconds_message = {}
@@ -4006,7 +4006,7 @@ pse_pseequities_totalview_itch_v2_3.time_stamp_seconds_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 pse_pseequities_totalview_itch_v2_3.payload = {}
@@ -4045,7 +4045,7 @@ pse_pseequities_totalview_itch_v2_3.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 pse_pseequities_totalview_itch_v2_3.message_header = {}
@@ -4091,7 +4091,7 @@ pse_pseequities_totalview_itch_v2_3.message_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 pse_pseequities_totalview_itch_v2_3.message = {}
@@ -4161,7 +4161,7 @@ pse_pseequities_totalview_itch_v2_3.message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 pse_pseequities_totalview_itch_v2_3.end_of_session = {}
@@ -4180,7 +4180,7 @@ pse_pseequities_totalview_itch_v2_3.end_of_session.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 pse_pseequities_totalview_itch_v2_3.heartbeat = {}
@@ -4199,7 +4199,7 @@ pse_pseequities_totalview_itch_v2_3.heartbeat.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 pse_pseequities_totalview_itch_v2_3.messages = {}
@@ -4231,7 +4231,7 @@ pse_pseequities_totalview_itch_v2_3.messages.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 pse_pseequities_totalview_itch_v2_3.packet_header = {}
@@ -4284,7 +4284,7 @@ pse_pseequities_totalview_itch_v2_3.packet_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 pse_pseequities_totalview_itch_v2_3.packet = {}

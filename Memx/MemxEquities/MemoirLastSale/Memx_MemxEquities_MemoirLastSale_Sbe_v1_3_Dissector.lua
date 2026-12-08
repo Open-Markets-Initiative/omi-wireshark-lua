@@ -182,7 +182,7 @@ end
 -- Memx MemxEquities MemoirLastSale Sbe 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Message Type
 
 memx_memxequities_memoirlastsale_sbe_v1_3.block_length = {}
@@ -210,7 +210,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.block_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 1
 
 memx_memxequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_1 = {}
@@ -252,7 +252,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_1.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 2
 
 memx_memxequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_2 = {}
@@ -297,7 +297,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_2.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 3
 
 memx_memxequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_3 = {}
@@ -342,7 +342,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_3.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition 4
 
 memx_memxequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_4 = {}
@@ -393,7 +393,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.corrected_sale_condition_4.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price
 
 memx_memxequities_memoirlastsale_sbe_v1_3.corrected_trade_price = {}
@@ -427,7 +427,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.corrected_trade_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Qty
 
 memx_memxequities_memoirlastsale_sbe_v1_3.corrected_trade_qty = {}
@@ -455,7 +455,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.corrected_trade_qty.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 memx_memxequities_memoirlastsale_sbe_v1_3.header_length = {}
@@ -483,7 +483,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.header_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Test Symbol
 
 memx_memxequities_memoirlastsale_sbe_v1_3.is_test_symbol = {}
@@ -516,7 +516,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.is_test_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price
 
 memx_memxequities_memoirlastsale_sbe_v1_3.last_price = {}
@@ -550,7 +550,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.last_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 memx_memxequities_memoirlastsale_sbe_v1_3.message_count = {}
@@ -578,7 +578,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.message_length = {}
@@ -606,7 +606,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type
 
 memx_memxequities_memoirlastsale_sbe_v1_3.message_type = {}
@@ -640,7 +640,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv
 
 memx_memxequities_memoirlastsale_sbe_v1_3.mpv = {}
@@ -674,7 +674,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.mpv.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 1
 
 memx_memxequities_memoirlastsale_sbe_v1_3.original_sale_condition_1 = {}
@@ -716,7 +716,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.original_sale_condition_1.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 2
 
 memx_memxequities_memoirlastsale_sbe_v1_3.original_sale_condition_2 = {}
@@ -761,7 +761,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.original_sale_condition_2.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 3
 
 memx_memxequities_memoirlastsale_sbe_v1_3.original_sale_condition_3 = {}
@@ -806,7 +806,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.original_sale_condition_3.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition 4
 
 memx_memxequities_memoirlastsale_sbe_v1_3.original_sale_condition_4 = {}
@@ -857,7 +857,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.original_sale_condition_4.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price
 
 memx_memxequities_memoirlastsale_sbe_v1_3.original_trade_price = {}
@@ -891,7 +891,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.original_trade_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Qty
 
 memx_memxequities_memoirlastsale_sbe_v1_3.original_trade_qty = {}
@@ -919,7 +919,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.original_trade_qty.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot
 
 memx_memxequities_memoirlastsale_sbe_v1_3.round_lot = {}
@@ -947,7 +947,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.round_lot.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 1
 
 memx_memxequities_memoirlastsale_sbe_v1_3.sale_condition_1 = {}
@@ -989,7 +989,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.sale_condition_1.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 2
 
 memx_memxequities_memoirlastsale_sbe_v1_3.sale_condition_2 = {}
@@ -1034,7 +1034,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.sale_condition_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 3
 
 memx_memxequities_memoirlastsale_sbe_v1_3.sale_condition_3 = {}
@@ -1079,7 +1079,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.sale_condition_3.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition 4
 
 memx_memxequities_memoirlastsale_sbe_v1_3.sale_condition_4 = {}
@@ -1130,7 +1130,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.sale_condition_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 memx_memxequities_memoirlastsale_sbe_v1_3.schema_id = {}
@@ -1162,7 +1162,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.schema_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 memx_memxequities_memoirlastsale_sbe_v1_3.security_id = {}
@@ -1190,7 +1190,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.security_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 memx_memxequities_memoirlastsale_sbe_v1_3.security_trading_status = {}
@@ -1241,7 +1241,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.security_trading_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Reason
 
 memx_memxequities_memoirlastsale_sbe_v1_3.security_trading_status_reason = {}
@@ -1289,7 +1289,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.security_trading_status_reason.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number
 
 memx_memxequities_memoirlastsale_sbe_v1_3.sequence_number = {}
@@ -1317,7 +1317,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Session identifier
 
 memx_memxequities_memoirlastsale_sbe_v1_3.session_id = {}
@@ -1345,7 +1345,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.session_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction
 
 memx_memxequities_memoirlastsale_sbe_v1_3.short_sale_restriction = {}
@@ -1378,7 +1378,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.short_sale_restriction.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 memx_memxequities_memoirlastsale_sbe_v1_3.symbol = {}
@@ -1419,7 +1419,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx
 
 memx_memxequities_memoirlastsale_sbe_v1_3.symbol_sfx = {}
@@ -1460,7 +1460,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.symbol_sfx.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 memx_memxequities_memoirlastsale_sbe_v1_3.template_id = {}
@@ -1498,7 +1498,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.template_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 memx_memxequities_memoirlastsale_sbe_v1_3.timestamp = {}
@@ -1526,7 +1526,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.timestamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 memx_memxequities_memoirlastsale_sbe_v1_3.trade_id = {}
@@ -1554,7 +1554,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.trade_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price
 
 memx_memxequities_memoirlastsale_sbe_v1_3.trade_price = {}
@@ -1588,7 +1588,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.trade_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qty
 
 memx_memxequities_memoirlastsale_sbe_v1_3.trade_qty = {}
@@ -1616,7 +1616,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.trade_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session
 
 memx_memxequities_memoirlastsale_sbe_v1_3.trading_session = {}
@@ -1667,7 +1667,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.trading_session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.version = {}
@@ -1704,7 +1704,7 @@ end
 -- Dissect Memx MemxEquities MemoirLastSale Sbe 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correct Message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.trade_correct_message = {}
@@ -1802,7 +1802,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.trade_correct_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.trade_cancel_message = {}
@@ -1876,7 +1876,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.trade_cancel_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.trade_report_message = {}
@@ -1950,7 +1950,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.trade_report_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.trading_session_status_message = {}
@@ -1996,7 +1996,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.trading_session_status_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status Message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.security_trading_status_message = {}
@@ -2050,7 +2050,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.security_trading_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Restriction Message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.reg_sho_restriction_message = {}
@@ -2100,7 +2100,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.reg_sho_restriction_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.instrument_directory_message = {}
@@ -2166,7 +2166,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.instrument_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 memx_memxequities_memoirlastsale_sbe_v1_3.payload = {}
@@ -2192,7 +2192,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 memx_memxequities_memoirlastsale_sbe_v1_3.sbe_header = {}
@@ -2246,7 +2246,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.sbe_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.sbe_message = {}
@@ -2304,7 +2304,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.sbe_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Message List Element
 
 memx_memxequities_memoirlastsale_sbe_v1_3.message = {}
@@ -2373,7 +2373,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message
 
 memx_memxequities_memoirlastsale_sbe_v1_3.sequenced_message = {}
@@ -2437,7 +2437,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.sequenced_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: No further sequenced messages will be sent for this session
 
 memx_memxequities_memoirlastsale_sbe_v1_3.session_shutdown = {}
@@ -2456,7 +2456,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.session_shutdown.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: The session is active; no data follows the header
 
 memx_memxequities_memoirlastsale_sbe_v1_3.heartbeat = {}
@@ -2475,7 +2475,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 memx_memxequities_memoirlastsale_sbe_v1_3.sequenced_messages = {}
@@ -2497,7 +2497,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.sequenced_messages.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header
 
 memx_memxequities_memoirlastsale_sbe_v1_3.common_header = {}
@@ -2554,7 +2554,7 @@ memx_memxequities_memoirlastsale_sbe_v1_3.common_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Datagram
 
 memx_memxequities_memoirlastsale_sbe_v1_3.packet = {}

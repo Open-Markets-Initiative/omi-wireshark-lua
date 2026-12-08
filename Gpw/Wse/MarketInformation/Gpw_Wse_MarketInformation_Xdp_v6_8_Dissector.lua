@@ -436,7 +436,7 @@ end
 -- Gpw Wse MarketInformation Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Interest: Accumulated interest on the bonds or for mortgage-backed bonds on the day
 -- of settling the transaction
 
@@ -465,7 +465,7 @@ gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Interest Scale Code: Applicable to the accumulated interest
 
 gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code = {}
@@ -493,7 +493,7 @@ gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Affecting State: Code indicating the event that caused a change in the instrument state
 
 gpw_wse_marketinformation_xdp_v6_8.action_affecting_state = {}
@@ -533,7 +533,7 @@ gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo: Indicates which algorithm is used
 
 gpw_wse_marketinformation_xdp_v6_8.algo = {}
@@ -566,7 +566,7 @@ gpw_wse_marketinformation_xdp_v6_8.algo.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auth Shares: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.auth_shares = {}
@@ -594,7 +594,7 @@ gpw_wse_marketinformation_xdp_v6_8.auth_shares.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authority: Indicates the authority which required the short sale change
 
 gpw_wse_marketinformation_xdp_v6_8.authority = {}
@@ -628,7 +628,7 @@ gpw_wse_marketinformation_xdp_v6_8.authority.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Weighted Price: The average weighted by the trading volume price of concluding the
 -- transaction for a particular instrument during a particular stock exchange session
 
@@ -657,7 +657,7 @@ gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Weighted Price Scale Code: Applicable to the average weighted price
 
 gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code = {}
@@ -685,7 +685,7 @@ gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bic Depositary: Identifies the depository organization for the shares of an instrument, or when
 -- the same organization manages several systems, this item identifies the relevant settlement
 -- system for settling trades on a given listed security
@@ -712,7 +712,7 @@ gpw_wse_marketinformation_xdp_v6_8.bic_depositary.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Size: Size of a normal block
 
 gpw_wse_marketinformation_xdp_v6_8.block_size = {}
@@ -740,7 +740,7 @@ gpw_wse_marketinformation_xdp_v6_8.block_size.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Trades Number: The total number of block trades concluded on a particular instrument during
 -- the current trading session
 
@@ -769,7 +769,7 @@ gpw_wse_marketinformation_xdp_v6_8.block_trades_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi: Classification code of a financial instrument defined by the ISO- 10962 standard
 
 gpw_wse_marketinformation_xdp_v6_8.cfi = {}
@@ -794,7 +794,7 @@ gpw_wse_marketinformation_xdp_v6_8.cfi.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class Phase Number: Indicates the number of class phases
 
 gpw_wse_marketinformation_xdp_v6_8.class_phase_number = {}
@@ -822,7 +822,7 @@ gpw_wse_marketinformation_xdp_v6_8.class_phase_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class State: Class status representing the current trading market phase for instruments belonging
 -- to that class and whose status is inherited
 
@@ -888,7 +888,7 @@ gpw_wse_marketinformation_xdp_v6_8.class_state.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class State Time: Indicates the start time of the class phase, format HHMM
 
 gpw_wse_marketinformation_xdp_v6_8.class_state_time = {}
@@ -924,7 +924,7 @@ gpw_wse_marketinformation_xdp_v6_8.class_state_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Single-price quotation: Single-price determined at the last fixing during a
 -- particular session
 
@@ -953,7 +953,7 @@ gpw_wse_marketinformation_xdp_v6_8.closing_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Scale Code: Applicable to the closing price
 
 gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code = {}
@@ -981,7 +981,7 @@ gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Type: Defines the type of collars
 
 gpw_wse_marketinformation_xdp_v6_8.collar_type = {}
@@ -1014,7 +1014,7 @@ gpw_wse_marketinformation_xdp_v6_8.collar_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Coefficient Factor 1: Conversion coefficient value for (1) Treasury Bonds series, a
 -- numeric value with a fixed decimal places of 6
 
@@ -1040,7 +1040,7 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_1.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Coefficient Factor 2: Conversion coefficient value for (2) Treasury Bonds series, a
 -- numeric value with a fixed decimal places of 6
 
@@ -1066,7 +1066,7 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_2.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Coefficient Factor 3: Conversion coefficient value for (3) Treasury Bonds series, a
 -- numeric value with a fixed decimal places of 6
 
@@ -1092,7 +1092,7 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_3.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Coefficient Factor 4: Conversion coefficient value for (4) Treasury Bonds series, a
 -- numeric value with a fixed decimal places of 6
 
@@ -1118,7 +1118,7 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_4.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Coefficient Factor 5: Conversion coefficient value for (5) Treasury Bonds series, a
 -- numeric value with a fixed decimal places of 6
 
@@ -1144,7 +1144,7 @@ gpw_wse_marketinformation_xdp_v6_8.conversion_coefficient_factor_5.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Coef: Change ratio coefficient of currency applied to instrument: Used in conjunction
 -- with one of the change rate indicators in order to apply this coefficient to a currency among two
 -- available currencies defined for the instrument: - Trading currency - Currency code of strike
@@ -1177,7 +1177,7 @@ gpw_wse_marketinformation_xdp_v6_8.currency_coef.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Coef Scale Code: To be combined with CurrencyCoef Not used
 
 gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code = {}
@@ -1205,7 +1205,7 @@ gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Price: The field contains the currency price from the Stock Exchange trading session day
 
 gpw_wse_marketinformation_xdp_v6_8.currency_price = {}
@@ -1233,7 +1233,7 @@ gpw_wse_marketinformation_xdp_v6_8.currency_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Price Scale Code: Applicable to the currency price
 
 gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code = {}
@@ -1261,7 +1261,7 @@ gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date: Stock Exchange date (YYYYMMDD)
 
 gpw_wse_marketinformation_xdp_v6_8.date = {}
@@ -1292,7 +1292,7 @@ gpw_wse_marketinformation_xdp_v6_8.date.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Of First Quotation: Date of first quotation of given futures indicated in field ISIN Code
 
 gpw_wse_marketinformation_xdp_v6_8.date_of_first_quotation = {}
@@ -1317,7 +1317,7 @@ gpw_wse_marketinformation_xdp_v6_8.date_of_first_quotation.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Of Last Trade: Not Available
 
 gpw_wse_marketinformation_xdp_v6_8.date_of_last_trade = {}
@@ -1342,7 +1342,7 @@ gpw_wse_marketinformation_xdp_v6_8.date_of_last_trade.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
 -- is ZliB compressed
 
@@ -1379,7 +1379,7 @@ gpw_wse_marketinformation_xdp_v6_8.delivery_flag.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Type: Indicates the type of delivery for a derivatives instrument only (otherwise left
 -- blank i.e
 
@@ -1423,7 +1423,7 @@ gpw_wse_marketinformation_xdp_v6_8.delivery_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta: Value of Delta indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.delta = {}
@@ -1451,7 +1451,7 @@ gpw_wse_marketinformation_xdp_v6_8.delta.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Scale Code: Applicable to the delta
 
 gpw_wse_marketinformation_xdp_v6_8.delta_scale_code = {}
@@ -1479,7 +1479,7 @@ gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depositary: A depository organization of the instrument, 5 characters padded with zeros. The
 -- document gives Null - Not significant for an entry that is not populated, and '00000' - No
 -- depository organization as a value of its own; its nulls are binary NULLs (page 2, All FILLERs in
@@ -1527,7 +1527,7 @@ gpw_wse_marketinformation_xdp_v6_8.depositary.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend: This field informs that the instruments are traded the first time after determining the
 -- right to dividend
 
@@ -1553,7 +1553,7 @@ gpw_wse_marketinformation_xdp_v6_8.dividend.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Rate: Dividend rate for the company is given on the basis of dividends paid by companies
 -- being the base instrument for futures and options
 
@@ -1582,7 +1582,7 @@ gpw_wse_marketinformation_xdp_v6_8.dividend_rate.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dividend Rate Scale Code: Applicable to the dividend rate
 
 gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code = {}
@@ -1610,7 +1610,7 @@ gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eighth Reserved 1: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1 = {}
@@ -1638,7 +1638,7 @@ gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Trading: End of trading date (YYYYMMDD)
 
 gpw_wse_marketinformation_xdp_v6_8.end_trading = {}
@@ -1669,7 +1669,7 @@ gpw_wse_marketinformation_xdp_v6_8.end_trading.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Date: Date of the last modification of the characteristics of the instrument except the
 -- following ones (which are modified every day)
 
@@ -1699,7 +1699,7 @@ gpw_wse_marketinformation_xdp_v6_8.event_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Type: Indicates the type of exercise for an option only (otherwise left blank i.e
 
 gpw_wse_marketinformation_xdp_v6_8.exercise_type = {}
@@ -1742,7 +1742,7 @@ gpw_wse_marketinformation_xdp_v6_8.exercise_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Instrument expiry date
 
 gpw_wse_marketinformation_xdp_v6_8.expiry_date = {}
@@ -1771,7 +1771,7 @@ gpw_wse_marketinformation_xdp_v6_8.expiry_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifth Reserved 1: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1 = {}
@@ -1799,7 +1799,7 @@ gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Market Code: Not Used
 
 gpw_wse_marketinformation_xdp_v6_8.financial_market_code = {}
@@ -1824,7 +1824,7 @@ gpw_wse_marketinformation_xdp_v6_8.financial_market_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Settlement Date: Represents the first possible settlement date for a given instrument with
 -- the instrument's depository
 
@@ -1850,7 +1850,7 @@ gpw_wse_marketinformation_xdp_v6_8.first_settlement_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 1: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1 = {}
@@ -1878,7 +1878,7 @@ gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 4: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4 = {}
@@ -1906,7 +1906,7 @@ gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gamma: Value of gamma indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.gamma = {}
@@ -1934,7 +1934,7 @@ gpw_wse_marketinformation_xdp_v6_8.gamma.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gamma Scale Code: Applicable to the gamma
 
 gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code = {}
@@ -1962,7 +1962,7 @@ gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason: Indicates the origin of halting for an instrument
 
 gpw_wse_marketinformation_xdp_v6_8.halt_reason = {}
@@ -2018,7 +2018,7 @@ gpw_wse_marketinformation_xdp_v6_8.halt_reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Collar: Higher bound of the collar price range (To be calculated with the HighScaleCode)
 
 gpw_wse_marketinformation_xdp_v6_8.high_collar = {}
@@ -2046,7 +2046,7 @@ gpw_wse_marketinformation_xdp_v6_8.high_collar.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Scale Code: To be combined with HighCollar
 
 gpw_wse_marketinformation_xdp_v6_8.high_scale_code = {}
@@ -2074,7 +2074,7 @@ gpw_wse_marketinformation_xdp_v6_8.high_scale_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Holding Period: Specifies the PRIIPs recommended holding period
 
 gpw_wse_marketinformation_xdp_v6_8.holding_period = {}
@@ -2099,7 +2099,7 @@ gpw_wse_marketinformation_xdp_v6_8.holding_period.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Icb: Identifies for a listed instrument, the economic subsector of the issuing company in the ICB
 -- (Industry Classification Benchmark) classification
 
@@ -2125,7 +2125,7 @@ gpw_wse_marketinformation_xdp_v6_8.icb.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Im Price: Indicative Matching Price: Price at which transaction on a security would occur if
 -- Opening occurred at this moment (To be calculated with the PriceScaleCode)
 
@@ -2154,7 +2154,7 @@ gpw_wse_marketinformation_xdp_v6_8.im_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Im Volume: Indicative Matching Volume: Volume that would be exchanged if Auction occurred at this
 -- moment
 
@@ -2183,7 +2183,7 @@ gpw_wse_marketinformation_xdp_v6_8.im_volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Volatility: Implied volatility of WIG 20 index calculated on the basis of the price of
 -- the last transaction at the session for options on WIG 20 index with the use of Black-Scholes
 -- option pricing model according to algorithm worked out by the WSE, which is available on the
@@ -2214,7 +2214,7 @@ gpw_wse_marketinformation_xdp_v6_8.implied_volatility.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Volatility Scale Code: Applicable to the implied volatility
 
 gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code = {}
@@ -2242,7 +2242,7 @@ gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Set Of Var Price Tick: When the instrument's tick is defined via a Variable Tick Table: The
 -- key for the variable price tick table consists of two data items [the index for a set of variable
 -- price ticks, the lowest value in a range of prices]. The index data item refers to a set of lines
@@ -2271,7 +2271,7 @@ gpw_wse_marketinformation_xdp_v6_8.index_set_of_var_price_tick.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicator: This field indicates the start of the Referential flow
 
 gpw_wse_marketinformation_xdp_v6_8.indicator = {}
@@ -2299,7 +2299,7 @@ gpw_wse_marketinformation_xdp_v6_8.indicator.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Code: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.industry_code = {}
@@ -2324,7 +2324,7 @@ gpw_wse_marketinformation_xdp_v6_8.industry_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Text: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.industry_text = {}
@@ -2349,7 +2349,7 @@ gpw_wse_marketinformation_xdp_v6_8.industry_text.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Category: Indicates to which category, the security belongs
 
 gpw_wse_marketinformation_xdp_v6_8.instrument_category = {}
@@ -2387,7 +2387,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_category.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Code: ISIN Code, International Securities Identification Number, according to the
 -- ISO-6166
 
@@ -2413,7 +2413,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Group Code: Class Identification
 
 gpw_wse_marketinformation_xdp_v6_8.instrument_group_code = {}
@@ -2438,7 +2438,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_group_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Group State: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.instrument_group_state = {}
@@ -2466,7 +2466,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: WSE: TradingCode BS: InstrumentCode 'Space' – not applicable
 
 gpw_wse_marketinformation_xdp_v6_8.instrument_id = {}
@@ -2491,7 +2491,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name: Instrument Name For instrument others than SHARES: Contains a short instrument
 -- name (Formally known as mnemonic)
 
@@ -2517,7 +2517,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_name.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State: Indicates the state of the instrument
 
 gpw_wse_marketinformation_xdp_v6_8.instrument_state = {}
@@ -2555,7 +2555,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State Tcs: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs = {}
@@ -2583,7 +2583,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Status: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status = {}
@@ -2611,7 +2611,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate: Interest rate is determined on the basis of WIBOR/WIBID rates for each expiration
 -- date of options and futures
 
@@ -2640,7 +2640,7 @@ gpw_wse_marketinformation_xdp_v6_8.interest_rate.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate Scale Code: Applicable to the interest rate
 
 gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code = {}
@@ -2668,7 +2668,7 @@ gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interim Dividend Right: This field informs that the shares are traded the first time after
 -- determining the interim dividend rights
 
@@ -2694,7 +2694,7 @@ gpw_wse_marketinformation_xdp_v6_8.interim_dividend_right.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Internal Msg Type: This field specifies the internal message type
 
 gpw_wse_marketinformation_xdp_v6_8.internal_msg_type = {}
@@ -2727,7 +2727,7 @@ gpw_wse_marketinformation_xdp_v6_8.internal_msg_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: Treasury Bond Future ISIN Code
 
 gpw_wse_marketinformation_xdp_v6_8.isin_code = {}
@@ -2752,7 +2752,7 @@ gpw_wse_marketinformation_xdp_v6_8.isin_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuing Country Code: Country code of location for the corporate headquarters of the company that
 -- issued the instrument
 
@@ -2778,7 +2778,7 @@ gpw_wse_marketinformation_xdp_v6_8.issuing_country_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kid Issue Date: Date of creation and first publication of KID for given instrument / Issue date
 
 gpw_wse_marketinformation_xdp_v6_8.kid_issue_date = {}
@@ -2803,7 +2803,7 @@ gpw_wse_marketinformation_xdp_v6_8.kid_issue_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kid Type Of Instrument: Type of instrument / Categorization code
 
 gpw_wse_marketinformation_xdp_v6_8.kid_type_of_instrument = {}
@@ -2828,7 +2828,7 @@ gpw_wse_marketinformation_xdp_v6_8.kid_type_of_instrument.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kid Version: Specifies the version of KID
 
 gpw_wse_marketinformation_xdp_v6_8.kid_version = {}
@@ -2853,7 +2853,7 @@ gpw_wse_marketinformation_xdp_v6_8.kid_version.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Language Version: Field defines the language of the contents of the message
 
 gpw_wse_marketinformation_xdp_v6_8.language_version = {}
@@ -2891,7 +2891,7 @@ gpw_wse_marketinformation_xdp_v6_8.language_version.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Adj Price: Last traded price of the previous trading day after application of the adjustment
 -- coefficient (To be calculated with the LastAdjPriceScaleCode)
 
@@ -2920,7 +2920,7 @@ gpw_wse_marketinformation_xdp_v6_8.last_adj_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Adj Price Scale Code: To be combined with LastAdjPrice
 
 gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code = {}
@@ -2948,7 +2948,7 @@ gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Date: The date of execution of the last trade for the given instrument (YYYYMMDD)
 
 gpw_wse_marketinformation_xdp_v6_8.last_trade_date = {}
@@ -2979,7 +2979,7 @@ gpw_wse_marketinformation_xdp_v6_8.last_trade_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price: The price of the last trade for given instrument
 
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price = {}
@@ -3007,7 +3007,7 @@ gpw_wse_marketinformation_xdp_v6_8.last_trade_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price Scale Code: Applicable to the last trade price
 
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code = {}
@@ -3035,7 +3035,7 @@ gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Support Pge: The field informs if the company entered to Liquidity Support Programme
 
 gpw_wse_marketinformation_xdp_v6_8.liquidity_support_pge = {}
@@ -3060,7 +3060,7 @@ gpw_wse_marketinformation_xdp_v6_8.liquidity_support_pge.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Local Name: Issuing company short name
 
 gpw_wse_marketinformation_xdp_v6_8.local_name = {}
@@ -3085,7 +3085,7 @@ gpw_wse_marketinformation_xdp_v6_8.local_name.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Expressed in number of shares or in an amount or a volume of the capital, of the lot
 -- size
 
@@ -3114,7 +3114,7 @@ gpw_wse_marketinformation_xdp_v6_8.lot_size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Scale Code: To be combined with LotSize
 
 gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code = {}
@@ -3142,7 +3142,7 @@ gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Collar: Lower bound of the collar price range (To be calculated with the LowScaleCode)
 
 gpw_wse_marketinformation_xdp_v6_8.low_collar = {}
@@ -3170,7 +3170,7 @@ gpw_wse_marketinformation_xdp_v6_8.low_collar.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Scale Code: To be combined with LowCollar
 
 gpw_wse_marketinformation_xdp_v6_8.low_scale_code = {}
@@ -3198,7 +3198,7 @@ gpw_wse_marketinformation_xdp_v6_8.low_scale_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Liquidity: The field informs if the company was qualified to Lower Liquidity Space
 
 gpw_wse_marketinformation_xdp_v6_8.lower_liquidity = {}
@@ -3226,7 +3226,7 @@ gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mail Text: Text
 
 gpw_wse_marketinformation_xdp_v6_8.mail_text = {}
@@ -3251,7 +3251,7 @@ gpw_wse_marketinformation_xdp_v6_8.mail_text.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Main Depositary: Identifies the default (or main) depository organisation of the instrument used
 -- by priority for the settlement (e.g.: multi-listed instruments which have several depositories)
 
@@ -3282,7 +3282,7 @@ gpw_wse_marketinformation_xdp_v6_8.main_depositary.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Pct Change Price: The field contains the market of the percentage change of the instrument
 -- closing price from the current session in relation to the reference price
 
@@ -3321,7 +3321,7 @@ gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: Defines the market the instrument belongs to
 
 gpw_wse_marketinformation_xdp_v6_8.market = {}
@@ -3358,7 +3358,7 @@ gpw_wse_marketinformation_xdp_v6_8.market.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Conditions Number: Unique numeric and increasing identifier of Market Conditions during a
 -- day
 
@@ -3384,7 +3384,7 @@ gpw_wse_marketinformation_xdp_v6_8.market_conditions_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Conditions State: Indicates the state of market conditions
 
 gpw_wse_marketinformation_xdp_v6_8.market_conditions_state = {}
@@ -3412,7 +3412,7 @@ gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Feed Code: Not Available
 
 gpw_wse_marketinformation_xdp_v6_8.market_feed_code = {}
@@ -3437,7 +3437,7 @@ gpw_wse_marketinformation_xdp_v6_8.market_feed_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Indicator: Indicates the market regulations governing the market on which the security is
 -- traded
 
@@ -3470,7 +3470,7 @@ gpw_wse_marketinformation_xdp_v6_8.market_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment
 
 gpw_wse_marketinformation_xdp_v6_8.market_segment = {}
@@ -3511,7 +3511,7 @@ gpw_wse_marketinformation_xdp_v6_8.market_segment.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Quantity: Maximum quantity allowed for orders on that instrument
 
 gpw_wse_marketinformation_xdp_v6_8.max_quantity = {}
@@ -3539,7 +3539,7 @@ gpw_wse_marketinformation_xdp_v6_8.max_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Value: Maximum order value allowed for orders on that instrument
 
 gpw_wse_marketinformation_xdp_v6_8.max_value = {}
@@ -3567,7 +3567,7 @@ gpw_wse_marketinformation_xdp_v6_8.max_value.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Block Price: Maximum price of block trades in the instrument during the current trading
 -- session
 
@@ -3596,7 +3596,7 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Block Price Scale Code: Applicable to the maximum block price
 
 gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code = {}
@@ -3624,7 +3624,7 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Price: Single-price quotation: The maximum single-price during the current stock exchange
 -- session
 
@@ -3653,7 +3653,7 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Price Scale Code: Applicable to the maximum price
 
 gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code = {}
@@ -3681,7 +3681,7 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Length of the message body, excluding the 2 byte MsgSize field
 
 gpw_wse_marketinformation_xdp_v6_8.message_size = {}
@@ -3709,7 +3709,7 @@ gpw_wse_marketinformation_xdp_v6_8.message_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 gpw_wse_marketinformation_xdp_v6_8.message_type = {}
@@ -3753,7 +3753,7 @@ gpw_wse_marketinformation_xdp_v6_8.message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: Identifies the market to which an instrument belongs to by its MIC (Market Identification
 -- code), according to ISO 10383
 
@@ -3796,7 +3796,7 @@ gpw_wse_marketinformation_xdp_v6_8.mic.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic List: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.mic_list = {}
@@ -3821,7 +3821,7 @@ gpw_wse_marketinformation_xdp_v6_8.mic_list.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Quantity: Minimum quantity allowed for orders on that instrument
 
 gpw_wse_marketinformation_xdp_v6_8.min_quantity = {}
@@ -3849,7 +3849,7 @@ gpw_wse_marketinformation_xdp_v6_8.min_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Block Price: Minimum price of block trades in the instrument during the current trading
 -- session
 
@@ -3878,7 +3878,7 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Block Price Scale Code: Applicable to the minimum block price
 
 gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code = {}
@@ -3906,7 +3906,7 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Price: Single-price quotation: The minimum single-price during the current session
 
 gpw_wse_marketinformation_xdp_v6_8.minimum_price = {}
@@ -3934,7 +3934,7 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Price Scale Code: Applicable to the minimum price
 
 gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code = {}
@@ -3962,7 +3962,7 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mnemo: Mnemonic code of the instrument
 
 gpw_wse_marketinformation_xdp_v6_8.mnemo = {}
@@ -3987,7 +3987,7 @@ gpw_wse_marketinformation_xdp_v6_8.mnemo.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Serial Num: The message serial number within the framework of the whole given message based
 -- on InternalMsgType
 
@@ -4016,7 +4016,7 @@ gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type Indicator: Field defines the character or nature of the message being sent
 
 gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator = {}
@@ -4054,7 +4054,7 @@ gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier
 
 gpw_wse_marketinformation_xdp_v6_8.multiplier = {}
@@ -4082,7 +4082,7 @@ gpw_wse_marketinformation_xdp_v6_8.multiplier.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier Scale Code: To be combined with Multiplier
 
 gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code = {}
@@ -4110,7 +4110,7 @@ gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ninth Reserved 1: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1 = {}
@@ -4138,7 +4138,7 @@ gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Nominal amount or notional amount
 
 gpw_wse_marketinformation_xdp_v6_8.notional_amount = {}
@@ -4163,7 +4163,7 @@ gpw_wse_marketinformation_xdp_v6_8.notional_amount.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency: Currency in which the notional is denominated as defined by ISO 4217
 
 gpw_wse_marketinformation_xdp_v6_8.notional_currency = {}
@@ -4188,7 +4188,7 @@ gpw_wse_marketinformation_xdp_v6_8.notional_currency.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Instrument Circ: Number of shares issued/bonds outstanding after payments
 
 gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ = {}
@@ -4216,7 +4216,7 @@ gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msg Entries: The number of messages that are contained within the packet
 
 gpw_wse_marketinformation_xdp_v6_8.number_msg_entries = {}
@@ -4244,7 +4244,7 @@ gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Instruments: Number of instruments admitted to trading For European type of warrants,
 -- the number of warrants in trade is equal to the number of issued warrants, while for the American
 -- type of warrants, the number of warrants in trade is equal to the number of issued warrants
@@ -4275,7 +4275,7 @@ gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Position: Number of open positions
 
 gpw_wse_marketinformation_xdp_v6_8.open_position = {}
@@ -4303,7 +4303,7 @@ gpw_wse_marketinformation_xdp_v6_8.open_position.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Position Indicator: The field defines whether: -the NOP value being sent is a value
 -- calculated during the quotation based on the incoming TRANSACTION messages – and thus an
 -- estimated value -the NOP value being sent is the last on a given day -the value being sent is a
@@ -4340,7 +4340,7 @@ gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Positions: Number of open positions after the end of the session
 
 gpw_wse_marketinformation_xdp_v6_8.open_positions = {}
@@ -4368,7 +4368,7 @@ gpw_wse_marketinformation_xdp_v6_8.open_positions.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: Single-price quotation: The first single-price defined at the fixing during a
 -- particular stock exchange session
 
@@ -4397,7 +4397,7 @@ gpw_wse_marketinformation_xdp_v6_8.opening_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Scale Code: Applicable to the opening price
 
 gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code = {}
@@ -4425,7 +4425,7 @@ gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Indicates the type of an option only (otherwise left blank i.e
 
 gpw_wse_marketinformation_xdp_v6_8.option_type = {}
@@ -4468,7 +4468,7 @@ gpw_wse_marketinformation_xdp_v6_8.option_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry Rejection: Indicates whether order entry is allowed or forbidden
 
 gpw_wse_marketinformation_xdp_v6_8.order_entry_rejection = {}
@@ -4516,7 +4516,7 @@ gpw_wse_marketinformation_xdp_v6_8.order_entry_rejection.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet including the 16 byte packet header
 
 gpw_wse_marketinformation_xdp_v6_8.packet_length = {}
@@ -4544,7 +4544,7 @@ gpw_wse_marketinformation_xdp_v6_8.packet_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
 -- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
 -- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
@@ -4575,7 +4575,7 @@ gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
 -- value, 501 for Market Data messages, for every feed the document specifies
 
@@ -4608,7 +4608,7 @@ gpw_wse_marketinformation_xdp_v6_8.packet_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pct Change Price: Percentage change of the instrument closing price at the current session in
 -- relation to the reference price
 
@@ -4637,7 +4637,7 @@ gpw_wse_marketinformation_xdp_v6_8.pct_change_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pct Change Price Scale Code: Applicable to the percentage change price
 
 gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code = {}
@@ -4665,7 +4665,7 @@ gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Period Indicator: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.period_indicator = {}
@@ -4693,7 +4693,7 @@ gpw_wse_marketinformation_xdp_v6_8.period_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Period Side: Indicates the side for an instrument beginning or ending a Bid only or Offer only
 -- situation
 
@@ -4728,7 +4728,7 @@ gpw_wse_marketinformation_xdp_v6_8.period_side.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Day Capital Traded: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded = {}
@@ -4756,7 +4756,7 @@ gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Day Capital Traded Scale Code: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code = {}
@@ -4784,7 +4784,7 @@ gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Volume Traded: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded = {}
@@ -4812,7 +4812,7 @@ gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation: Indication as to whether the price and the strike price is expressed in monetary
 -- value, in percentage or in yield Possible values: - MONE: monetary value
 
@@ -4838,7 +4838,7 @@ gpw_wse_marketinformation_xdp_v6_8.price_notation.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: To be combined with IMPrice
 
 gpw_wse_marketinformation_xdp_v6_8.price_scale_code = {}
@@ -4866,7 +4866,7 @@ gpw_wse_marketinformation_xdp_v6_8.price_scale_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priip Kid Url: Specifies the URL from which the KID can be retrieved, written PRIIP KID/url in
 -- the document
 
@@ -4892,7 +4892,7 @@ gpw_wse_marketinformation_xdp_v6_8.priip_kid_url.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prog Opening Time: Instrument opening (unhalting) time that has been programmed by the Market
 -- Operation Team
 
@@ -4922,7 +4922,7 @@ gpw_wse_marketinformation_xdp_v6_8.prog_opening_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation System: The field informing about the system of listing the instrument
 
 gpw_wse_marketinformation_xdp_v6_8.quotation_system = {}
@@ -4953,7 +4953,7 @@ gpw_wse_marketinformation_xdp_v6_8.quotation_system.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The reference price valid for the current session
 
 gpw_wse_marketinformation_xdp_v6_8.reference_price = {}
@@ -4981,7 +4981,7 @@ gpw_wse_marketinformation_xdp_v6_8.reference_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Scale Code: Applicable to the reference price
 
 gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code = {}
@@ -5009,7 +5009,7 @@ gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Indicator: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.repo_indicator = {}
@@ -5037,7 +5037,7 @@ gpw_wse_marketinformation_xdp_v6_8.repo_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.reserved_1 = {}
@@ -5065,7 +5065,7 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_1.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.reserved_2 = {}
@@ -5093,7 +5093,7 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_2.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 203: Filler
 
 gpw_wse_marketinformation_xdp_v6_8.reserved_203 = {}
@@ -5121,7 +5121,7 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_203.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.reserved_3 = {}
@@ -5149,7 +5149,7 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_3.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.reserved_4 = {}
@@ -5177,7 +5177,7 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_4.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 59: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.reserved_59 = {}
@@ -5205,7 +5205,7 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_59.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rho: Value of rho indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.rho = {}
@@ -5233,7 +5233,7 @@ gpw_wse_marketinformation_xdp_v6_8.rho.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rho Scale Code: Applicable to the rho
 
 gpw_wse_marketinformation_xdp_v6_8.rho_scale_code = {}
@@ -5261,7 +5261,7 @@ gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope
 
 gpw_wse_marketinformation_xdp_v6_8.scope = {}
@@ -5289,7 +5289,7 @@ gpw_wse_marketinformation_xdp_v6_8.scope.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_1 = {}
@@ -5317,7 +5317,7 @@ gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 2: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_2 = {}
@@ -5345,7 +5345,7 @@ gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 4: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_4 = {}
@@ -5373,7 +5373,7 @@ gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector: Defines the sector of the economy that the company belongs to
 
 gpw_wse_marketinformation_xdp_v6_8.sector = {}
@@ -5763,7 +5763,7 @@ gpw_wse_marketinformation_xdp_v6_8.sector.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Informs in which segment the instrument is traded
 
 gpw_wse_marketinformation_xdp_v6_8.segment = {}
@@ -5795,7 +5795,7 @@ gpw_wse_marketinformation_xdp_v6_8.segment.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
 -- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
 -- trait represents, so the field carries no epoch and a reader resolves the absolute time against
@@ -5826,7 +5826,7 @@ gpw_wse_marketinformation_xdp_v6_8.send_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
 -- values are described in the XDP CDE Configuration document, a companion this specification does
 -- not reproduce, so no value set is declared here
@@ -5856,7 +5856,7 @@ gpw_wse_marketinformation_xdp_v6_8.service_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Type: Market Session
 
 gpw_wse_marketinformation_xdp_v6_8.session_type = {}
@@ -5890,7 +5890,7 @@ gpw_wse_marketinformation_xdp_v6_8.session_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Delay: Settlement delay for the trades
 
 gpw_wse_marketinformation_xdp_v6_8.settlement_delay = {}
@@ -5915,7 +5915,7 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_delay.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price: The price defined according to the trading conditions depending on the type of
 -- instrument
 
@@ -5944,7 +5944,7 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Scale Code: Applicable to the settlement price
 
 gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code = {}
@@ -5972,7 +5972,7 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Value: The price defined depending on the type of instrument
 
 gpw_wse_marketinformation_xdp_v6_8.settlement_value = {}
@@ -6000,7 +6000,7 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_value.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Value Scale Code: Applicable to the settlement value
 
 gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code = {}
@@ -6028,7 +6028,7 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seventh Reserved 1: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1 = {}
@@ -6056,7 +6056,7 @@ gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Out: For BondSpot ONLY: Number of quoted instrument For WSE: filled with zero
 
 gpw_wse_marketinformation_xdp_v6_8.shares_out = {}
@@ -6084,7 +6084,7 @@ gpw_wse_marketinformation_xdp_v6_8.shares_out.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Name: Treasury Bond Future short name
 
 gpw_wse_marketinformation_xdp_v6_8.short_name = {}
@@ -6109,7 +6109,7 @@ gpw_wse_marketinformation_xdp_v6_8.short_name.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale: Field should be ignored
 
 gpw_wse_marketinformation_xdp_v6_8.short_sale = {}
@@ -6137,7 +6137,7 @@ gpw_wse_marketinformation_xdp_v6_8.short_sale.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling Trades Number: Field should be ignored
 
 gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number = {}
@@ -6165,7 +6165,7 @@ gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sixth Reserved 1: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1 = {}
@@ -6193,7 +6193,7 @@ gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Data: Source of Data: '1' - UTP Cash '2' - UTP Derivatives '3' - Indexator '4' -BondSpot
 -- '5' – other 'space' - not applicable
 
@@ -6222,7 +6222,7 @@ gpw_wse_marketinformation_xdp_v6_8.source_data.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Seq Num: This field specifies the sequence number assigned by the source system to this
 -- message
 
@@ -6251,7 +6251,7 @@ gpw_wse_marketinformation_xdp_v6_8.source_seq_num.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: This field specifies the message generation time
 
 gpw_wse_marketinformation_xdp_v6_8.source_time = {}
@@ -6303,7 +6303,7 @@ gpw_wse_marketinformation_xdp_v6_8.source_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Micro Secs: Number of micro seconds
 
 gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs = {}
@@ -6331,7 +6331,7 @@ gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Split: This field informs that the securities are traded the first time after the change of the
 -- nominal value of shares
 
@@ -6362,7 +6362,7 @@ gpw_wse_marketinformation_xdp_v6_8.split.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ss Market Maker: Field should be ignored Short sale eligibility for a capacity of a market maker
 
 gpw_wse_marketinformation_xdp_v6_8.ss_market_maker = {}
@@ -6400,7 +6400,7 @@ gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ss Non Market Maker: Field should be ignored Short sale eligibility for a capacity different from
 -- market maker
 
@@ -6439,7 +6439,7 @@ gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date
 
 gpw_wse_marketinformation_xdp_v6_8.start_date = {}
@@ -6468,7 +6468,7 @@ gpw_wse_marketinformation_xdp_v6_8.start_date.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date Halting: Date when suspension of trading started for an instrument
 
 gpw_wse_marketinformation_xdp_v6_8.start_date_halting = {}
@@ -6497,7 +6497,7 @@ gpw_wse_marketinformation_xdp_v6_8.start_date_halting.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time Halting: Time when suspension of trading started for an instrument
 
 gpw_wse_marketinformation_xdp_v6_8.start_time_halting = {}
@@ -6526,7 +6526,7 @@ gpw_wse_marketinformation_xdp_v6_8.start_time_halting.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Indicator: Defines the status of the instrument at the end of the stock exchange session
 
 gpw_wse_marketinformation_xdp_v6_8.status_indicator = {}
@@ -6561,7 +6561,7 @@ gpw_wse_marketinformation_xdp_v6_8.status_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Exchange Code: Indicates the Market Place
 
 gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code = {}
@@ -6596,7 +6596,7 @@ gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Currency: This field contains the currency in which the Warrant Strike Price is expressed
 
 gpw_wse_marketinformation_xdp_v6_8.strike_currency = {}
@@ -6621,7 +6621,7 @@ gpw_wse_marketinformation_xdp_v6_8.strike_currency.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Currency Indicator: Change rate indicator for currency of the strike price Indicates if
 -- the change rate will be applied to the currency defined for strike prices of the instrument
 
@@ -6650,7 +6650,7 @@ gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: The specified price of an option contract at which the contract may be exercised,
 -- whereby a call option buyer can buy the underlying or a put option buyer can sell the underlying
 
@@ -6679,7 +6679,7 @@ gpw_wse_marketinformation_xdp_v6_8.strike_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Scale Code: Applicable to the strike price
 
 gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code = {}
@@ -6707,7 +6707,7 @@ gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Scale Code: To be combined with StrikePrice
 
 gpw_wse_marketinformation_xdp_v6_8.strike_scale_code = {}
@@ -6735,7 +6735,7 @@ gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Right: This field informs that the securities are traded the first time after
 -- determining the subscription right
 
@@ -6761,7 +6761,7 @@ gpw_wse_marketinformation_xdp_v6_8.subscription_right.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Delta: The field contains a symbol of Delta indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.symbol_delta = {}
@@ -6799,7 +6799,7 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_delta.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Gamma: The field contains a symbol of Gamma indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.symbol_gamma = {}
@@ -6837,7 +6837,7 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: UTP-MD proprietary identification of the instrument
 
 gpw_wse_marketinformation_xdp_v6_8.symbol_index = {}
@@ -6865,7 +6865,7 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_index.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Rho: The field contains a symbol of Rho indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.symbol_rho = {}
@@ -6903,7 +6903,7 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_rho.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Theta: The field contains a symbol of Theta indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.symbol_theta = {}
@@ -6941,7 +6941,7 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_theta.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Vega: The field contains a symbol of Vega indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.symbol_vega = {}
@@ -6979,7 +6979,7 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_vega.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: The ID of the originating Exchange/System of the message
 
 gpw_wse_marketinformation_xdp_v6_8.system_id = {}
@@ -7013,7 +7013,7 @@ gpw_wse_marketinformation_xdp_v6_8.system_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tax Code: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.tax_code = {}
@@ -7041,7 +7041,7 @@ gpw_wse_marketinformation_xdp_v6_8.tax_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free text
 
 gpw_wse_marketinformation_xdp_v6_8.text = {}
@@ -7066,7 +7066,7 @@ gpw_wse_marketinformation_xdp_v6_8.text.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theta: Value of theta indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.theta = {}
@@ -7094,7 +7094,7 @@ gpw_wse_marketinformation_xdp_v6_8.theta.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theta Scale Code: Applicable to the theta
 
 gpw_wse_marketinformation_xdp_v6_8.theta_scale_code = {}
@@ -7122,7 +7122,7 @@ gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 1: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_1 = {}
@@ -7150,7 +7150,7 @@ gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 4: For future use
 
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_4 = {}
@@ -7178,7 +7178,7 @@ gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Lag Euronext Utc: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.time_lag_euronext_utc = {}
@@ -7203,7 +7203,7 @@ gpw_wse_marketinformation_xdp_v6_8.time_lag_euronext_utc.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Lag Mi Fid Reg Utc: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.time_lag_mi_fid_reg_utc = {}
@@ -7228,7 +7228,7 @@ gpw_wse_marketinformation_xdp_v6_8.time_lag_mi_fid_reg_utc.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Title
 
 gpw_wse_marketinformation_xdp_v6_8.title = {}
@@ -7253,7 +7253,7 @@ gpw_wse_marketinformation_xdp_v6_8.title.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Code: For WSE: Trading code of the instrument
 
 gpw_wse_marketinformation_xdp_v6_8.trading_code = {}
@@ -7278,7 +7278,7 @@ gpw_wse_marketinformation_xdp_v6_8.trading_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency: Code of the currency in which the instrument is traded
 
 gpw_wse_marketinformation_xdp_v6_8.trading_currency = {}
@@ -7303,7 +7303,7 @@ gpw_wse_marketinformation_xdp_v6_8.trading_currency.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency Indicator: Change rate indicator for currency of Instrument Traded Price
 
 gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator = {}
@@ -7331,7 +7331,7 @@ gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date: Date of trading day (YYYYMMDD)
 
 gpw_wse_marketinformation_xdp_v6_8.trading_date = {}
@@ -7360,7 +7360,7 @@ gpw_wse_marketinformation_xdp_v6_8.trading_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Value: Accumulated value of all transactions concluded on a particular instrument during
 -- the current stock exchange session
 
@@ -7389,7 +7389,7 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Value Currency: The field comprises the trading value expressed in trading currency
 
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency = {}
@@ -7417,7 +7417,7 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Value Currency Scale Code: Applicable to the trading value
 
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code = {}
@@ -7445,7 +7445,7 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Value Scale Code: Applicable to the trading value
 
 gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code = {}
@@ -7473,7 +7473,7 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume: Accumulated trading volume of all transactions concluded on a particular
 -- instrument during the current session
 
@@ -7502,7 +7502,7 @@ gpw_wse_marketinformation_xdp_v6_8.trading_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Number: Number of transactions when OpenPositionIndicator = 0
 
 gpw_wse_marketinformation_xdp_v6_8.transaction_number = {}
@@ -7530,7 +7530,7 @@ gpw_wse_marketinformation_xdp_v6_8.transaction_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transactions Number: The total number of transactions concluded on a particular instrument during
 -- the current market session
 
@@ -7559,7 +7559,7 @@ gpw_wse_marketinformation_xdp_v6_8.transactions_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Bond 1 Isin Code: ISIN Code of (1) Treasury Bond series included in the bond basket
 
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_1_isin_code = {}
@@ -7584,7 +7584,7 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_1_isin_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Bond 2 Isin Code: ISIN Code of (2) Treasury Bond series included in the bond basket
 
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_2_isin_code = {}
@@ -7609,7 +7609,7 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_2_isin_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Bond 3 Isin Code: ISIN Code of (3) Treasury Bond series included in the bond basket
 
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_3_isin_code = {}
@@ -7634,7 +7634,7 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_3_isin_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Bond 4 Isin Code: ISIN Code of (4) Treasury Bond series included in the bond basket
 
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_4_isin_code = {}
@@ -7659,7 +7659,7 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_4_isin_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Bond 5 Isin Code: ISIN Code of (5) Treasury Bond series included in the bond basket
 
 gpw_wse_marketinformation_xdp_v6_8.treasury_bond_5_isin_code = {}
@@ -7684,7 +7684,7 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_5_isin_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Corporate Event: Indicates the last type of corporate event that has occurred on an
 -- instrument, such as detachment of rights, or of coupons
 
@@ -7726,7 +7726,7 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_corporate_event.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Derivatives: Type of derivative instrument associated to the security
 
 gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives = {}
@@ -7761,7 +7761,7 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Instrument
 
 gpw_wse_marketinformation_xdp_v6_8.type_of_instrument = {}
@@ -7831,7 +7831,7 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Market Admission: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission = {}
@@ -7859,7 +7859,7 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Off Recipient: This field defines the class of the recipient of a message being sent This
 -- field assumes one of the below specified values: 'D' – distributors of information 'M' – exchange
 -- members
@@ -7889,7 +7889,7 @@ gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Isin Code: Gives the ISIN Code of a warrant or a derivatives instrument
 
 gpw_wse_marketinformation_xdp_v6_8.underlying_isin_code = {}
@@ -7914,7 +7914,7 @@ gpw_wse_marketinformation_xdp_v6_8.underlying_isin_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Repo Isin Code: Underlying security (security used in the loan quotation system) for
 -- loan contracts at given value on centralized lending market
 
@@ -7940,7 +7940,7 @@ gpw_wse_marketinformation_xdp_v6_8.underlying_repo_isin_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Us Indicators: Not used
 
 gpw_wse_marketinformation_xdp_v6_8.us_indicators = {}
@@ -7965,7 +7965,7 @@ gpw_wse_marketinformation_xdp_v6_8.us_indicators.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value At Risk: Value included in this field depends on the information delivered
 
 gpw_wse_marketinformation_xdp_v6_8.value_at_risk = {}
@@ -7993,7 +7993,7 @@ gpw_wse_marketinformation_xdp_v6_8.value_at_risk.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Block Trades: The total turnover value of block trades concluded on a particular instrument
 -- during the current trading session
 
@@ -8022,7 +8022,7 @@ gpw_wse_marketinformation_xdp_v6_8.value_block_trades.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Block Trades Scale Code: Applicable to the value of the block trades
 
 gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code = {}
@@ -8050,7 +8050,7 @@ gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Short Selling Trades: Field should be ignored
 
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades = {}
@@ -8078,7 +8078,7 @@ gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Short Selling Trades Scale Code: Field should be ignored
 
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code = {}
@@ -8106,7 +8106,7 @@ gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation: Percentage variation of the last IMP against the previous day's reference price for
 -- the stock concerned, ie the last known (signed) price can be the last adjusted closing price or
 -- the last price indication (valuation trade).(To be calculated with the VariationScaleCode)
@@ -8136,7 +8136,7 @@ gpw_wse_marketinformation_xdp_v6_8.variation.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation Scale Code: To be combined with Variation
 
 gpw_wse_marketinformation_xdp_v6_8.variation_scale_code = {}
@@ -8164,7 +8164,7 @@ gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vega: Value of vega indicator from the current session
 
 gpw_wse_marketinformation_xdp_v6_8.vega = {}
@@ -8192,7 +8192,7 @@ gpw_wse_marketinformation_xdp_v6_8.vega.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vega Scale Code: Applicable to the vega
 
 gpw_wse_marketinformation_xdp_v6_8.vega_scale_code = {}
@@ -8220,7 +8220,7 @@ gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Volatility to be calculated is based on the implied volatility (provided in field
 -- ImpliedVolatility) according to algorithm worked out by the WSE, which is available on the
 -- website: www.opcje.gpw.pl
@@ -8250,7 +8250,7 @@ gpw_wse_marketinformation_xdp_v6_8.volatility.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility Scale Code: Applicable to the volatility
 
 gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code = {}
@@ -8278,7 +8278,7 @@ gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Block Trades: The total turnover volume of block trades concluded on a particular
 -- instrument during the current trading session
 
@@ -8307,7 +8307,7 @@ gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Short Selling Trades: Field should be ignored
 
 gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades = {}
@@ -8335,7 +8335,7 @@ gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap Blocktrade: Volume weighted average price of block trades for a particular instrument during
 -- a particular trading session, calculated according the following algorithm: ( TCS trade price *
 -- TCS trade volume ) /  (TCS trade volume) If no block trades were concluded during the trading
@@ -8366,7 +8366,7 @@ gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap Blocktrade Scale Code: Applicable to the VWAP block trade
 
 gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code = {}
@@ -8394,7 +8394,7 @@ gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Threshold Max: Maximum threshold for the warrant underlying
 
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max = {}
@@ -8422,7 +8422,7 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Threshold Max Scale Code: To be combined with WarrantThresholdMax
 
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code = {}
@@ -8450,7 +8450,7 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Threshold Min: Minimum threshold for the warrant underlying
 
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min = {}
@@ -8478,7 +8478,7 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Threshold Min Scale Code: To be combined with WarrantThresholdMin
 
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code = {}
@@ -8511,7 +8511,7 @@ end
 -- Dissect Gpw Wse MarketInformation Xdp 6.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Position Message: The Open Position message indicates the current number of open positions
 -- for a particular instrument
 
@@ -8594,7 +8594,7 @@ gpw_wse_marketinformation_xdp_v6_8.open_position_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Conditions: Body Message for InternalMsgType field = 04, 05, which informs about the
 -- beginning or the end of a Stressed or an Exceptional Market Conditions State for a given
 -- instrument
@@ -8654,7 +8654,7 @@ gpw_wse_marketinformation_xdp_v6_8.market_conditions.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kid: Body Message for InternalMsgType field = 03, which informs about the selected values for
 -- PRIIPs key information for the given trading day and includes the link to the issuer's website
 
@@ -8721,7 +8721,7 @@ gpw_wse_marketinformation_xdp_v6_8.kid.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Treasury Bond Futures Data: Body Message for InternalMsgType = 02, which informs about the
 -- structure of the basket of treasury bonds for a given bond future for the next trading day
 
@@ -8828,7 +8828,7 @@ gpw_wse_marketinformation_xdp_v6_8.treasury_bond_futures_data.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Message: Branch
 
 gpw_wse_marketinformation_xdp_v6_8.body_message = {}
@@ -8851,7 +8851,7 @@ gpw_wse_marketinformation_xdp_v6_8.body_message.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Generic Wse Message: This message is a free format message with a container of 250 bytes
 
 gpw_wse_marketinformation_xdp_v6_8.generic_wse_message = {}
@@ -8966,7 +8966,7 @@ gpw_wse_marketinformation_xdp_v6_8.generic_wse_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Change Message: The Short Sale Change message indicates whether an instrument short
 -- sale is suspended or re-authorized
 
@@ -9049,7 +9049,7 @@ gpw_wse_marketinformation_xdp_v6_8.short_sale_change_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Matching Price Message: The Indicative matching price message indicates an
 -- instrument's theoretical opening price (also known as an indicative opening price):  An
 -- IMP-message is sent if the indicative matching price or – volume varies
@@ -9129,7 +9129,7 @@ gpw_wse_marketinformation_xdp_v6_8.indicative_matching_price_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State Change Message: An 'Instrument State Change' message is generated by the trading
 -- engines to announce a change in the state of an instrument
 
@@ -9244,7 +9244,7 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_state_change_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Summary Message: This message contains statistical data
 
 gpw_wse_marketinformation_xdp_v6_8.session_summary_message = {}
@@ -9738,7 +9738,7 @@ gpw_wse_marketinformation_xdp_v6_8.session_summary_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depositary List: The possible main depository organizations of an instrument. Section 1.2.10.3
 -- gives the entry width, max 5 characters padded with zeros, and the field width, 25 bytes, so the
 -- run is five entries; the document does not state the count in words. Used by the clearing house
@@ -9789,7 +9789,7 @@ gpw_wse_marketinformation_xdp_v6_8.depositary_list.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Referential Message: The referential message indicates the main characteristics of a listed
 -- instrument:  Characteristics of the instrument itself  Trading characteristics of the
 -- instrument  Previous trading day price
@@ -10223,7 +10223,7 @@ gpw_wse_marketinformation_xdp_v6_8.referential_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Referential Message: The End referential message is sent to signal the end of transmission of
 -- the Instrument Reference Data Flow
 
@@ -10274,7 +10274,7 @@ gpw_wse_marketinformation_xdp_v6_8.end_referential_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Referential Message: The Start referential message is sent to signal the start of
 -- transmission of the Instrument Reference Data Flow
 
@@ -10325,7 +10325,7 @@ gpw_wse_marketinformation_xdp_v6_8.start_referential_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class Phase: A class phase of the session timetable, the start time of the phase and the phase
 -- itself, repeated 15 times
 
@@ -10378,7 +10378,7 @@ gpw_wse_marketinformation_xdp_v6_8.class_phase.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Timetable Message: The session timetable message indicates the timetable listing all the
 -- states changes of a Class for the current trading day
 
@@ -10455,7 +10455,7 @@ gpw_wse_marketinformation_xdp_v6_8.session_timetable_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collars Message: A Collars message informs Clients of modifications in authorized price
 -- fluctuations for an instrument
 
@@ -10542,7 +10542,7 @@ gpw_wse_marketinformation_xdp_v6_8.collars_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mail Message: This message supplies a part or a complete electronic message (E-mail), in order to
 -- inform members and rebroadcasting members about quotation conditions on a given listed instrument
 -- or a set of listed instruments or otherwise about a technical problem
@@ -10618,7 +10618,7 @@ gpw_wse_marketinformation_xdp_v6_8.mail_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class State Change Message: The Class State Change message indicates a change in the state of a
 -- class
 
@@ -10697,7 +10697,7 @@ gpw_wse_marketinformation_xdp_v6_8.class_state_change_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 gpw_wse_marketinformation_xdp_v6_8.payload = {}
@@ -10729,7 +10729,7 @@ gpw_wse_marketinformation_xdp_v6_8.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 gpw_wse_marketinformation_xdp_v6_8.message_header = {}
@@ -10775,7 +10775,7 @@ gpw_wse_marketinformation_xdp_v6_8.message_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 gpw_wse_marketinformation_xdp_v6_8.message = {}
@@ -10841,7 +10841,7 @@ gpw_wse_marketinformation_xdp_v6_8.message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
 
 gpw_wse_marketinformation_xdp_v6_8.message_buffer = {}
@@ -10922,7 +10922,7 @@ gpw_wse_marketinformation_xdp_v6_8.message_buffer.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: All messages are preceded by a common packet header format, which section 1.1
 -- states for every Market Information message
 
@@ -10989,7 +10989,7 @@ gpw_wse_marketinformation_xdp_v6_8.packet_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gpw Xdp Udp Packet
 
 gpw_wse_marketinformation_xdp_v6_8.packet = {}

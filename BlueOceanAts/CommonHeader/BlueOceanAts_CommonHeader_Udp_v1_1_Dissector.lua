@@ -112,7 +112,7 @@ end
 -- BlueOceanAts CommonHeader Udp 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Blue Ocean Udp Block length
 
 blueoceanats_commonheader_udp_v1_1.block_length = {}
@@ -140,7 +140,7 @@ blueoceanats_commonheader_udp_v1_1.block_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 blueoceanats_commonheader_udp_v1_1.header_length = {}
@@ -168,7 +168,7 @@ blueoceanats_commonheader_udp_v1_1.header_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 blueoceanats_commonheader_udp_v1_1.message_count = {}
@@ -196,7 +196,7 @@ blueoceanats_commonheader_udp_v1_1.message_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 blueoceanats_commonheader_udp_v1_1.message_length = {}
@@ -224,7 +224,7 @@ blueoceanats_commonheader_udp_v1_1.message_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The kind of datagram that follows the header, a heartbeat, a session shutdown or a
 -- sequenced message
 
@@ -259,7 +259,7 @@ blueoceanats_commonheader_udp_v1_1.message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Raw message bytes
 
 blueoceanats_commonheader_udp_v1_1.payload = {}
@@ -280,7 +280,7 @@ blueoceanats_commonheader_udp_v1_1.payload.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 blueoceanats_commonheader_udp_v1_1.schema_id = {}
@@ -308,7 +308,7 @@ blueoceanats_commonheader_udp_v1_1.schema_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message in the datagram; on a heartbeat or a
 -- session shutdown it is instead the highest sequence published so far, zero before any message is
 -- published
@@ -338,7 +338,7 @@ blueoceanats_commonheader_udp_v1_1.sequence_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Identifier of the data session the datagram belongs to; heartbeats on the session
 -- report it as active
 
@@ -367,7 +367,7 @@ blueoceanats_commonheader_udp_v1_1.session_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 blueoceanats_commonheader_udp_v1_1.template_id = {}
@@ -395,7 +395,7 @@ blueoceanats_commonheader_udp_v1_1.template_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 blueoceanats_commonheader_udp_v1_1.version = {}
@@ -428,7 +428,7 @@ end
 -- Dissect BlueOceanAts CommonHeader Udp 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 blueoceanats_commonheader_udp_v1_1.sbe_header = {}
@@ -482,7 +482,7 @@ blueoceanats_commonheader_udp_v1_1.sbe_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 blueoceanats_commonheader_udp_v1_1.sbe_message = {}
@@ -542,7 +542,7 @@ blueoceanats_commonheader_udp_v1_1.sbe_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: One element of the message list, its length followed by that many bytes of payload
 
 blueoceanats_commonheader_udp_v1_1.message = {}
@@ -611,7 +611,7 @@ blueoceanats_commonheader_udp_v1_1.message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: A datagram carrying one or more business messages; the first has the sequence
 -- in the common header and each one after it adds one, so the next datagram starts at this sequence
 -- plus this message count
@@ -677,7 +677,7 @@ blueoceanats_commonheader_udp_v1_1.sequenced_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: Memx Udp session shutdown: no further sequenced message will be sent for this
 -- session id
 
@@ -697,7 +697,7 @@ blueoceanats_commonheader_udp_v1_1.session_shutdown.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Memx Udp heartbeat: the session is alive and no sequenced message follows the header
 
 blueoceanats_commonheader_udp_v1_1.heartbeat = {}
@@ -716,7 +716,7 @@ blueoceanats_commonheader_udp_v1_1.heartbeat.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 blueoceanats_commonheader_udp_v1_1.sequenced_messages = {}
@@ -738,7 +738,7 @@ blueoceanats_commonheader_udp_v1_1.sequenced_messages.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: The header every datagram opens with, naming the message type, the data session
 -- and the sequence the payload starts at
 
@@ -793,7 +793,7 @@ blueoceanats_commonheader_udp_v1_1.common_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A Memx Udp datagram, a common header followed by the payload its message type calls for;
 -- the protocol is broadcast only, nothing is sent back to the source and missed data is recovered
 -- out of band over Memx Tcp

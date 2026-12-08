@@ -361,7 +361,7 @@ end
 -- Lseg Lse24 Mifid2PostTradeRecovery Gtp 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agency Cross Indicator: Indicates whether the trade was an agency cross.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.agency_cross_indicator = {}
@@ -408,7 +408,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.agency_cross_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Indicator: Indicates whether the trade was algorithmic.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.algorithmic_indicator = {}
@@ -458,7 +458,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.algorithmic_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: The value in this field is only relevant when Trade Type is 1.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.auction_type = {}
@@ -520,7 +520,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.auction_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Ask Price: The best offer price at the time the instrument moves into closing
 -- auction session.
 
@@ -552,7 +552,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.best_closing_ask_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Ask Size: The best offer size at the time the instrument moves into closing auction
 -- session.
 
@@ -587,7 +587,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.best_closing_ask_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Bid Price: The best bid price at the time the instrument moves into closing auction
 -- session.
 
@@ -619,7 +619,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.best_closing_bid_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Bid Size: The best bid size at the time the instrument moves into closing auction
 -- session.
 
@@ -654,7 +654,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.best_closing_bid_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Type: Indicates the settlement mode of the security.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.clearing_type = {}
@@ -687,7 +687,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.clearing_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Indicator: Please refer to Description in Statistics Update message for valid
 -- values. This will be blank if no Closing Price is contained within the snapshot.
 
@@ -753,7 +753,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.closing_price_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages to follow, not including any Replay and Recovery Complete messages.
 -- This will be zero if Status is not 'A'.
 
@@ -782,7 +782,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.count.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Of Register: Country of Register.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.country_of_register = {}
@@ -817,7 +817,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.country_of_register.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency code as per ISO 4217.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.currency = {}
@@ -852,7 +852,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.currency.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Enrichment Type: Type of deferral or enrichment applied.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.deferral_enrichment_type = {}
@@ -899,7 +899,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.deferral_enrichment_type.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Description of the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.description = {}
@@ -934,7 +934,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.description.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duplicative Indicator: Indicates whether the trade report is duplicative.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.duplicative_indicator = {}
@@ -981,7 +981,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.duplicative_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Dynamic Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.dynamic_circuit_breaker_tolerances = {}
@@ -1012,7 +1012,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.dynamic_circuit_breaker_tolerances.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Reference Price: Reference Price as reported by the source venue.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.dynamic_reference_price = {}
@@ -1043,7 +1043,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.dynamic_reference_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Start or end of day event code.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.event_code = {}
@@ -1093,7 +1093,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.event_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Marker Code: The value of an Ex-Marker pertaining to a tradable instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.ex_marker_code = {}
@@ -1128,7 +1128,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.ex_marker_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Market Size: The Exchange Market Size (EMS) is set to show the minimum size a market
 -- maker must quote in an individual security for all executable and non executable quotes.
 
@@ -1157,7 +1157,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.exchange_market_size.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.expiration_date = {}
@@ -1196,7 +1196,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.expiration_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifth Reserved 8: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.fifth_reserved_8 = {}
@@ -1224,7 +1224,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.fifth_reserved_8.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Trade High: 52-week high price of all trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.fifty_two_week_trade_high = {}
@@ -1255,7 +1255,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.fifty_two_week_trade_high.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Trade Low: 52-week low price of all trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.fifty_two_week_trade_low = {}
@@ -1286,7 +1286,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.fifty_two_week_trade_low.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Reserved 1: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.first_reserved_1 = {}
@@ -1314,7 +1314,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.first_reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.fourth_reserved_8 = {}
@@ -1342,7 +1342,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.fourth_reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Id: Group/Segment ID if Request Level is 1. Blank if not.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.group_id = {}
@@ -1377,7 +1377,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.group_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iau Paired Size: Quantity to be matched at the last reported indicative price.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.iau_paired_size = {}
@@ -1411,7 +1411,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.iau_paired_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iau Price: Contains the last reported Indicative Auction Crossing Price.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.iau_price = {}
@@ -1442,7 +1442,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.iau_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Direction of the imbalance.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.imbalance_direction = {}
@@ -1498,7 +1498,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.imbalance_direction.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Quantity: Quantity that was eligible to be matched at the indicative price but was not
 -- matched at the last indicative price.
 
@@ -1533,7 +1533,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.imbalance_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier if Request Level is 0. Blank if not.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.instrument = {}
@@ -1561,7 +1561,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.instrument.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code: Instrument identification number (ISIN code).
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.instrument_identification_code = {}
@@ -1596,7 +1596,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.instrument_identification_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code Type: Only relevant for non-equity instruments. Empty for equity
 -- and equity-like instruments.
 
@@ -1636,7 +1636,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.instrument_identification_code_type.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code of the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.isin = {}
@@ -1671,7 +1671,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.isin.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price In Preceding Session: Last execution price in a session prior to the current trading
 -- day.
 
@@ -1703,7 +1703,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.last_price_in_preceding_session.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price In Preceding Session Date: Last execution date in a session prior to current trading
 -- day.
 
@@ -1743,7 +1743,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.last_price_in_preceding_session_date
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price: Executed price at which the instrument was last traded. If no relevant trades
 -- have taken place the value '0' will be populated.
 
@@ -1775,7 +1775,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.last_trade_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Quantity: Executed quantity of the trade which set the 'Last Trade Price'. If no
 -- relevant trades have taken place the value '0' will be populated.
 
@@ -1810,7 +1810,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.last_trade_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Time: Transaction time of the trade which set the 'Last Trade Price'. If no relevant
 -- trades have taken place the value '0' will be populated.
 
@@ -1839,7 +1839,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.last_trade_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.length = {}
@@ -1867,7 +1867,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing End Date: Listing end date of the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.listing_end_date = {}
@@ -1906,7 +1906,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.listing_end_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Start Date: Listing start date of the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.listing_start_date = {}
@@ -1945,7 +1945,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.listing_start_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status of the login request.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.login_status = {}
@@ -2010,7 +2010,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.login_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Closing Price Flag: Market closing price flag.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.market_closing_price_flag = {}
@@ -2049,7 +2049,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.market_closing_price_flag.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.market_data_group = {}
@@ -2077,7 +2077,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.market_data_group.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Mechanism: Market mechanism the trade was executed under.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.market_mechanism = {}
@@ -2127,7 +2127,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.market_mechanism.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message_count = {}
@@ -2155,7 +2155,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message_length = {}
@@ -2183,7 +2183,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message_type = {}
@@ -2242,7 +2242,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Price: MiFID compliant Price field populated using either Price or Percentage.
 -- {DECIMAL-18/13} in case the price is expressed as monetary value. {DECIMAL-11/10} in case the
 -- price is expressed as percentage.
@@ -2291,7 +2291,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.mifid_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Quantity: Number of units of the financial instrument. {DECIMAL-18/17} Will be set to
 -- default value (20 spaces) if the traded security is a bond.
 
@@ -2339,7 +2339,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.mifid_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Trade Type: Type of the trade.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.mifid_trade_type = {}
@@ -2378,7 +2378,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.mifid_trade_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Lot Minimum Execution Size: Indicates the minimum quantity/nominal value tradable on the
 -- market for a security.
 
@@ -2413,7 +2413,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.minimum_lot_minimum_execution_size.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Peak Size Multiplier: Used to specify the minimum size of an iceberg peak for an
 -- instrument in conjunction with EMS.
 
@@ -2448,7 +2448,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.minimum_peak_size_multiplier.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Indicator: Indicates whether the report cancels or amends a previous report.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.modification_indicator = {}
@@ -2501,7 +2501,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.modification_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Indicator: Indicates whether the trade was negotiated.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.negotiation_indicator = {}
@@ -2548,7 +2548,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.negotiation_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. The field will contain only spaces if Session Change
 -- Reason is '0' or the Session Change Reason is not present. New End Time will be in terms of the
 -- local time on the server (i.e., not UTC).
@@ -2589,7 +2589,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.new_end_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Notional value relevant to the security. {DECIMAL-18/5} Only relevant for
 -- non-equity instruments.
 
@@ -2637,7 +2637,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.notional_amount.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency: Major Currency in which the notional amount is denominated. Only relevant for
 -- non-equity instruments.
 
@@ -2673,7 +2673,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.notional_currency.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Count of all trades for the day.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.number_of_trades = {}
@@ -2701,7 +2701,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.number_of_trades.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.number_of_trades_on_book_only = {}
@@ -2729,7 +2729,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.number_of_trades_on_book_only.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Automated Indicator: Indicates whether the off book trade was automated.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.off_book_automated_indicator = {}
@@ -2776,7 +2776,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.off_book_automated_indicator.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Closing Price: Official Closing Price for the instrument. If the Closing Price is
 -- cleared manually by the venue '-1' will be stamped.
 
@@ -2808,7 +2808,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.official_closing_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Opening Price: Official Opening Price for the instrument. If the Opening Price is
 -- cleared manually by the venue '-1' will be stamped.
 
@@ -2840,7 +2840,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.official_opening_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Indicator: Please refer to Description in Statistics Update message for valid
 -- values. This will be blank if no Opening Price is contained within the snapshot.
 
@@ -2906,7 +2906,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.opening_price_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book the status applies to.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.order_book_type = {}
@@ -2941,7 +2941,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.order_book_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Trading System's partition in which the instrument is traded.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.partition_id = {}
@@ -2984,7 +2984,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.partition_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Trade Deferral Reason: Reason publication of the trade was deferred.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.post_trade_deferral_reason = {}
@@ -3031,7 +3031,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.post_trade_deferral_reason.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Closing Price: Closing price reported for the previous trading day.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.previous_days_closing_price = {}
@@ -3062,7 +3062,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.previous_days_closing_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Formation Indicator: Indicates how the price was formed.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.price_formation_indicator = {}
@@ -3109,7 +3109,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.price_formation_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Major Currency: Major currency in which the price is expressed (applicable if the price is
 -- expressed as monetary value). Currency Code as per ISO 4217.
 
@@ -3145,7 +3145,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.price_major_currency.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation: Indicates if the price is expressed in monetary value or in percentage. Only
 -- relevant for non-equity instruments.
 
@@ -3188,7 +3188,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.price_notation.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Algo Trade: Algorithmic trade flag.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.pt_algo_trade = {}
@@ -3227,7 +3227,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.pt_algo_trade.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Amendment Flag: Trade amendment flag.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.pt_amendment_flag = {}
@@ -3266,7 +3266,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.pt_amendment_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Cancellation Flag: Trade cancellation flag.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.pt_cancellation_flag = {}
@@ -3305,7 +3305,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.pt_cancellation_flag.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Ref Price Waiver Flag: Not Applicable to LSE.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.pt_ref_price_waiver_flag = {}
@@ -3344,7 +3344,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.pt_ref_price_waiver_flag.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Date And Time: Date and time when the transaction was published.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.publication_date_and_time = {}
@@ -3379,7 +3379,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.publication_date_and_time.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Status: Status of the recovery request.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.recovery_status = {}
@@ -3444,7 +3444,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.recovery_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Type: The type of messages to be replayed.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.recovery_type = {}
@@ -3482,7 +3482,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.recovery_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Indicator: Indicates whether the trade was a reference price trade.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reference_price_indicator = {}
@@ -3535,7 +3535,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reference_price_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: The value set in this will be echoed back in the corresponding Recovery Response and
 -- Recovery Complete. The system will not validate uniqueness of the set value.
 
@@ -3564,7 +3564,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.request_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Level: Defines the level of the request.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.request_level = {}
@@ -3598,7 +3598,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.request_level.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Order Book Type: Only considered if the Request Level is 0. If specified, only data
 -- related to the specified order book type is provided. If not specified, data for all available
 -- book types for the instrument are provided. For Recovery Type = 3 (Statistics) this has to be set
@@ -3637,7 +3637,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.request_order_book_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_1 = {}
@@ -3665,7 +3665,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_1.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_12 = {}
@@ -3693,7 +3693,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_12.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_2 = {}
@@ -3721,7 +3721,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_2.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 20: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_20 = {}
@@ -3749,7 +3749,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_20.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_3 = {}
@@ -3777,7 +3777,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_3.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_4 = {}
@@ -3805,7 +3805,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_4.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_8 = {}
@@ -3833,7 +3833,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.reserved_8.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.second_reserved_1 = {}
@@ -3861,7 +3861,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.second_reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.second_reserved_8 = {}
@@ -3889,7 +3889,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.second_reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Not Applicable to LSE.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.security_exchange = {}
@@ -3924,7 +3924,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.security_exchange.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Maximum Spread: This field informs Participants of the maximum spread allowable for an
 -- instrument when submitting quote messages, calculated as a percentage of mid-price.
 
@@ -3956,7 +3956,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.security_maximum_spread.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of security.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.security_type = {}
@@ -4003,7 +4003,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.security_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sedol: SEDOL code of the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.sedol = {}
@@ -4038,7 +4038,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.sedol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.segment = {}
@@ -4073,7 +4073,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.segment.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Only valid if Recovery Type = 2 (Trades). If specified, the trades reported with
 -- an equal or higher sequence number will be sent.
 
@@ -4102,7 +4102,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason the trading session changed.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.session_change_reason = {}
@@ -4140,7 +4140,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.session_change_reason.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seventh Reserved 8: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.seventh_reserved_8 = {}
@@ -4168,7 +4168,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.seventh_reserved_8.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sixth Reserved 8: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.sixth_reserved_8 = {}
@@ -4196,7 +4196,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.sixth_reserved_8.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Mandatory field if Request Level = 1. Not considered for other Request Levels.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.source_venue = {}
@@ -4229,7 +4229,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.source_venue.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Dividend Indicator: Indicates whether the trade was a special dividend trade.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.special_dividend_indicator = {}
@@ -4276,7 +4276,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.special_dividend_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Static Circuit Breaker Tolerance (%) of the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.static_circuit_breaker_tolerances = {}
@@ -4307,7 +4307,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.static_circuit_breaker_tolerances.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Reference Price: Reference Price as reported by the source venue.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.static_reference_price = {}
@@ -4338,7 +4338,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.static_reference_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike Price (exercise price for warrants).
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.strike_price = {}
@@ -4369,7 +4369,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.strike_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol of the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.symbol = {}
@@ -4404,7 +4404,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 1: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.third_reserved_1 = {}
@@ -4432,7 +4432,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.third_reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.third_reserved_8 = {}
@@ -4460,7 +4460,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.third_reserved_8.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: The tick structure applicable for the instrument.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.tick_id = {}
@@ -4495,7 +4495,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.tick_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.timestamp = {}
@@ -4523,7 +4523,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High: Current trading day high price of all trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_high = {}
@@ -4554,7 +4554,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_high.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High On Book Only: Current trading day high price excluding off-book trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_high_on_book_only = {}
@@ -4585,7 +4585,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_high_on_book_only.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low: Current trading day low price of all trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_low = {}
@@ -4616,7 +4616,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_low.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low On Book Only: Current trading day low price excluding off-book trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_low_on_book_only = {}
@@ -4647,7 +4647,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_low_on_book_only.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: Qualifier of the trade.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_qualifier = {}
@@ -4700,7 +4700,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trade_qualifier.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date And Time: Date and time when the transaction was executed/agreed upon. If a trade is
 -- cancelled or amended, this field will contain the Trading Date and Time of the original trade.
 
@@ -4736,7 +4736,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trading_date_and_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mode: Trading mode the trade was executed under.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trading_mode = {}
@@ -4801,7 +4801,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trading_mode.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
 -- at the end of individual order book snapshots during a trading session.
 
@@ -4912,7 +4912,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trading_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading System: Not Applicable to LSE
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trading_system = {}
@@ -4947,7 +4947,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.trading_system.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category: Category of the transaction.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.transaction_category = {}
@@ -4997,7 +4997,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.transaction_category.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Identification Code: A unique trade identifier. The value will be right aligned.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.transaction_identification_code = {}
@@ -5032,7 +5032,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.transaction_identification_code.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Turnover of all trades for the day.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.turnover = {}
@@ -5063,7 +5063,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.turnover.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover On Book Only: Turnover for the day excluding off-book trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.turnover_on_book_only = {}
@@ -5094,7 +5094,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.turnover_on_book_only.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.username = {}
@@ -5129,7 +5129,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.username.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.venue_instrument_id = {}
@@ -5164,7 +5164,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.venue_instrument_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution: Identification of the venue where the transaction was executed.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.venue_of_execution = {}
@@ -5218,7 +5218,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.venue_of_execution.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Cumulative volume of all trades for the trading day.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.volume = {}
@@ -5252,7 +5252,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.volume.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.volume_on_book_only = {}
@@ -5286,7 +5286,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.volume_on_book_only.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume weighted average price for the day for all trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.vwap = {}
@@ -5317,7 +5317,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.vwap.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.vwap_on_book_only = {}
@@ -5353,7 +5353,7 @@ end
 -- Dissect Lseg Lse24 Mifid2PostTradeRecovery Gtp 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Snapshot Message: A snapshot of an instrument's statistics that is used for recovery.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.statistics_snapshot_message = {}
@@ -5563,7 +5563,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.statistics_snapshot_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Defines the order-book types that are allowed for the instrument
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.allowed_book_types = {}
@@ -5635,7 +5635,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.allowed_book_types.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Extended Message: Used to disseminate reference data information of equity
 -- instruments.
 
@@ -5910,7 +5910,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.instrument_directory_extended_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Ii Trade Message: Sent to represent different types of MiFID compliant trades published by
 -- markets.
 
@@ -6133,7 +6133,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.mifid_ii_trade_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate scheduled and unscheduled session changes. When
 -- sent in the recovery channel, used to indicate the current trading status of an instrument.
 
@@ -6200,7 +6200,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.instrument_status_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.system_event_message = {}
@@ -6250,7 +6250,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.system_event_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
 -- servicing a message replay or a recovery request.
 
@@ -6297,7 +6297,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.replay_and_recovery_complete_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Response Message: Used by the server to respond to a snapshot request on the Snapshot
 -- channel.
 
@@ -6352,7 +6352,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.recovery_response_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Used by the server to accept or reject a login request to the replay or
 -- recovery channel.
 
@@ -6395,7 +6395,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.login_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Request Message: Used by the client to request data on the recovery channel.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.recovery_request_message = {}
@@ -6465,7 +6465,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.recovery_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Used by the client to log in to the replay or recovery channel.
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.login_request_message = {}
@@ -6507,7 +6507,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.login_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.payload = {}
@@ -6558,7 +6558,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Tcp Message Header
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message_header = {}
@@ -6604,7 +6604,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Gtp Tcp Message
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message = {}
@@ -6670,7 +6670,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header: Gtp Tcp Unit Header
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.unit_header = {}
@@ -6724,7 +6724,7 @@ lseg_lse24_mifid2posttraderecovery_gtp_v1_0.unit_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.tcp_unit = {}
@@ -6837,7 +6837,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Tcp Packet
 
 lseg_lse24_mifid2posttraderecovery_gtp_v1_0.packet = {}

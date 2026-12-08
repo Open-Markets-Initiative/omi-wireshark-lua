@@ -276,7 +276,7 @@ end
 -- Odx OdxEquities Pts Glimpse 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -317,7 +317,7 @@ odx_odxequities_pts_glimpse_v1_0.accepted_sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 odx_odxequities_pts_glimpse_v1_0.accepted_session = {}
@@ -342,7 +342,7 @@ odx_odxequities_pts_glimpse_v1_0.accepted_session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Reserved Always blank
 
 odx_odxequities_pts_glimpse_v1_0.attribution = {}
@@ -367,7 +367,7 @@ odx_odxequities_pts_glimpse_v1_0.attribution.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of the order Ignore if reference price update
 
 odx_odxequities_pts_glimpse_v1_0.buy_sell_indicator = {}
@@ -400,7 +400,7 @@ odx_odxequities_pts_glimpse_v1_0.buy_sell_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 odx_odxequities_pts_glimpse_v1_0.client_packet_type = {}
@@ -436,7 +436,7 @@ odx_odxequities_pts_glimpse_v1_0.client_packet_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 odx_odxequities_pts_glimpse_v1_0.debug_text = {}
@@ -457,7 +457,7 @@ odx_odxequities_pts_glimpse_v1_0.debug_text.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Orderbook group identifier Blank if system wide event
 
 odx_odxequities_pts_glimpse_v1_0.group = {}
@@ -482,7 +482,7 @@ odx_odxequities_pts_glimpse_v1_0.group.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit: Minimum tradable price
 
 odx_odxequities_pts_glimpse_v1_0.lower_price_limit = {}
@@ -516,7 +516,7 @@ odx_odxequities_pts_glimpse_v1_0.lower_price_limit.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Number of nanoseconds since last Timestamp Seconds Message
 
 odx_odxequities_pts_glimpse_v1_0.nanoseconds = {}
@@ -544,7 +544,7 @@ odx_odxequities_pts_glimpse_v1_0.nanoseconds.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Reference number of the accepted order Zero indicates a reference price update
 
 odx_odxequities_pts_glimpse_v1_0.order_number = {}
@@ -572,7 +572,7 @@ odx_odxequities_pts_glimpse_v1_0.order_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of the order
 
 odx_odxequities_pts_glimpse_v1_0.order_type = {}
@@ -604,7 +604,7 @@ odx_odxequities_pts_glimpse_v1_0.order_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Code: International Securities Identification Number (ISIN)
 
 odx_odxequities_pts_glimpse_v1_0.orderbook_code = {}
@@ -629,7 +629,7 @@ odx_odxequities_pts_glimpse_v1_0.orderbook_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Id: 4 digit Quick code
 
 odx_odxequities_pts_glimpse_v1_0.orderbook_id = {}
@@ -657,7 +657,7 @@ odx_odxequities_pts_glimpse_v1_0.orderbook_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 odx_odxequities_pts_glimpse_v1_0.packet_length = {}
@@ -685,7 +685,7 @@ odx_odxequities_pts_glimpse_v1_0.packet_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 odx_odxequities_pts_glimpse_v1_0.password = {}
@@ -710,7 +710,7 @@ odx_odxequities_pts_glimpse_v1_0.password.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order
 
 odx_odxequities_pts_glimpse_v1_0.price = {}
@@ -754,7 +754,7 @@ odx_odxequities_pts_glimpse_v1_0.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals: Number of decimal places in price fields Value is 1
 
 odx_odxequities_pts_glimpse_v1_0.price_decimals = {}
@@ -782,7 +782,7 @@ odx_odxequities_pts_glimpse_v1_0.price_decimals.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of price range for this price tick size
 
 odx_odxequities_pts_glimpse_v1_0.price_start = {}
@@ -816,7 +816,7 @@ odx_odxequities_pts_glimpse_v1_0.price_start.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size
 
 odx_odxequities_pts_glimpse_v1_0.price_tick_size = {}
@@ -850,7 +850,7 @@ odx_odxequities_pts_glimpse_v1_0.price_tick_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price tick size table identifier
 
 odx_odxequities_pts_glimpse_v1_0.price_tick_size_table_id = {}
@@ -878,7 +878,7 @@ odx_odxequities_pts_glimpse_v1_0.price_tick_size_table_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total number of shares added to the book Ignore if reference price update
 
 odx_odxequities_pts_glimpse_v1_0.quantity = {}
@@ -906,7 +906,7 @@ odx_odxequities_pts_glimpse_v1_0.quantity.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 odx_odxequities_pts_glimpse_v1_0.reject_reason_code = {}
@@ -939,7 +939,7 @@ odx_odxequities_pts_glimpse_v1_0.reject_reason_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -980,7 +980,7 @@ odx_odxequities_pts_glimpse_v1_0.requested_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1006,7 +1006,7 @@ odx_odxequities_pts_glimpse_v1_0.requested_session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares that represent a round lot
 
 odx_odxequities_pts_glimpse_v1_0.round_lot_size = {}
@@ -1034,7 +1034,7 @@ odx_odxequities_pts_glimpse_v1_0.round_lot_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since midnight
 
 odx_odxequities_pts_glimpse_v1_0.seconds = {}
@@ -1072,7 +1072,7 @@ odx_odxequities_pts_glimpse_v1_0.seconds.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Itch market data feed sequence number
 
 odx_odxequities_pts_glimpse_v1_0.sequence_number = {}
@@ -1100,7 +1100,7 @@ odx_odxequities_pts_glimpse_v1_0.sequence_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 odx_odxequities_pts_glimpse_v1_0.sequenced_message_type = {}
@@ -1140,7 +1140,7 @@ odx_odxequities_pts_glimpse_v1_0.sequenced_message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 odx_odxequities_pts_glimpse_v1_0.server_packet_type = {}
@@ -1177,7 +1177,7 @@ odx_odxequities_pts_glimpse_v1_0.server_packet_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling State: Current short selling price restriction status
 
 odx_odxequities_pts_glimpse_v1_0.short_selling_state = {}
@@ -1210,7 +1210,7 @@ odx_odxequities_pts_glimpse_v1_0.short_selling_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: System event code
 
 odx_odxequities_pts_glimpse_v1_0.system_event = {}
@@ -1243,7 +1243,7 @@ odx_odxequities_pts_glimpse_v1_0.system_event.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading status
 
 odx_odxequities_pts_glimpse_v1_0.trading_state = {}
@@ -1276,7 +1276,7 @@ odx_odxequities_pts_glimpse_v1_0.trading_state.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -1298,7 +1298,7 @@ odx_odxequities_pts_glimpse_v1_0.unsequenced_message.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 odx_odxequities_pts_glimpse_v1_0.unsequenced_message_type = {}
@@ -1326,7 +1326,7 @@ odx_odxequities_pts_glimpse_v1_0.unsequenced_message_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit: Maximum tradable price
 
 odx_odxequities_pts_glimpse_v1_0.upper_price_limit = {}
@@ -1360,7 +1360,7 @@ odx_odxequities_pts_glimpse_v1_0.upper_price_limit.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 odx_odxequities_pts_glimpse_v1_0.username = {}
@@ -1385,7 +1385,7 @@ odx_odxequities_pts_glimpse_v1_0.username.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 odx_odxequities_pts_glimpse_v1_0.timestamp = {}
@@ -1459,7 +1459,7 @@ end
 -- Dissect Odx OdxEquities Pts Glimpse 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1479,7 +1479,7 @@ odx_odxequities_pts_glimpse_v1_0.end_of_session.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1499,7 +1499,7 @@ odx_odxequities_pts_glimpse_v1_0.server_heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Snapshot Message: The End of Snapshot Message provides the next sequence number of the
 -- real-time Itch market data feed at the time the snapshot was taken
 
@@ -1542,7 +1542,7 @@ odx_odxequities_pts_glimpse_v1_0.end_of_snapshot_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added With Attributes Message: An Order Added with Attributes Message is generated for
 -- orders with market specific attributes present in the system
 
@@ -1617,7 +1617,7 @@ odx_odxequities_pts_glimpse_v1_0.order_added_with_attributes_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added Message: An Order Added Message indicates that an order exists in the ODX PTS
 -- execution system displayable book
 
@@ -1684,7 +1684,7 @@ odx_odxequities_pts_glimpse_v1_0.order_added_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling Price Restriction State Message: A Short Selling Price Restriction State Message
 -- indicates the current short selling price restriction status of an orderbook
 
@@ -1739,7 +1739,7 @@ odx_odxequities_pts_glimpse_v1_0.short_selling_price_restriction_state_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State Message: A Trading State Message indicates the current trading status of an
 -- orderbook
 
@@ -1794,7 +1794,7 @@ odx_odxequities_pts_glimpse_v1_0.trading_state_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Orderbook Directory Messages provide information about orderbooks
 -- available in the ODX PTS execution system
 
@@ -1869,7 +1869,7 @@ odx_odxequities_pts_glimpse_v1_0.orderbook_directory_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: Price Tick Size Messages define a set of price tick size tables
 
 odx_odxequities_pts_glimpse_v1_0.price_tick_size_message = {}
@@ -1923,7 +1923,7 @@ odx_odxequities_pts_glimpse_v1_0.price_tick_size_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages signal data feed, system and market events
 
 odx_odxequities_pts_glimpse_v1_0.system_event_message = {}
@@ -1973,7 +1973,7 @@ odx_odxequities_pts_glimpse_v1_0.system_event_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Reflects the number of seconds past midnight
 
 odx_odxequities_pts_glimpse_v1_0.seconds_message = {}
@@ -2022,7 +2022,7 @@ odx_odxequities_pts_glimpse_v1_0.seconds_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2051,7 +2051,7 @@ odx_odxequities_pts_glimpse_v1_0.sequenced_message.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2145,7 +2145,7 @@ odx_odxequities_pts_glimpse_v1_0.sequenced_data_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2188,7 +2188,7 @@ odx_odxequities_pts_glimpse_v1_0.login_rejected_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2242,7 +2242,7 @@ odx_odxequities_pts_glimpse_v1_0.login_accepted_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2298,7 +2298,7 @@ odx_odxequities_pts_glimpse_v1_0.debug_packet.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 odx_odxequities_pts_glimpse_v1_0.server_payload = {}
@@ -2323,7 +2323,7 @@ odx_odxequities_pts_glimpse_v1_0.server_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 odx_odxequities_pts_glimpse_v1_0.server_packet_header = {}
@@ -2369,7 +2369,7 @@ odx_odxequities_pts_glimpse_v1_0.server_packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 odx_odxequities_pts_glimpse_v1_0.server_soup_bin_tcp_packet = {}
@@ -2450,7 +2450,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 odx_odxequities_pts_glimpse_v1_0.server_packet = {}
@@ -2506,7 +2506,7 @@ odx_odxequities_pts_glimpse_v1_0.server_packet.dissect = function(buffer, packet
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2526,7 +2526,7 @@ odx_odxequities_pts_glimpse_v1_0.logout_request.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2546,7 +2546,7 @@ odx_odxequities_pts_glimpse_v1_0.client_heartbeat.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -2608,7 +2608,7 @@ odx_odxequities_pts_glimpse_v1_0.unsequenced_data_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -2663,7 +2663,7 @@ odx_odxequities_pts_glimpse_v1_0.login_request_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 odx_odxequities_pts_glimpse_v1_0.client_payload = {}
@@ -2687,7 +2687,7 @@ odx_odxequities_pts_glimpse_v1_0.client_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 odx_odxequities_pts_glimpse_v1_0.client_packet_header = {}
@@ -2733,7 +2733,7 @@ odx_odxequities_pts_glimpse_v1_0.client_packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 odx_odxequities_pts_glimpse_v1_0.client_soup_bin_tcp_packet = {}
@@ -2814,7 +2814,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 odx_odxequities_pts_glimpse_v1_0.client_packet = {}

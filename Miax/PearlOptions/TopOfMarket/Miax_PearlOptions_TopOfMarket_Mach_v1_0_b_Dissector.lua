@@ -240,7 +240,7 @@ end
 -- Miax PearlOptions TopOfMarket Mach 1.0.b Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active On Pearl: Indicates if this symbol is tradable on PEARL in the current session:
 
 miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl = {}
@@ -273,7 +273,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Condition: Valid Values:
 
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition = {}
@@ -309,7 +309,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: PEARL best bid price at the time stated in Timestamp and side specified in Message
 -- Type
 
@@ -344,7 +344,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best Bid
 -- Price
 
@@ -373,7 +373,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Aggregate size at PEARL best bid Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -402,7 +402,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type
 
 miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put = {}
@@ -435,7 +435,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Time: Expressed in HH:MM:SS format. Eg: 16:15:00
 
 miax_pearloptions_topofmarket_mach_v1_0_b.closing_time = {}
@@ -460,7 +460,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.closing_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number. 0 for New trades. Greater than or equal to 0 for
 -- trades resulting from corrections/adjustments.
 
@@ -489,7 +489,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason
 
 miax_pearloptions_topofmarket_mach_v1_0_b.event_reason = {}
@@ -522,7 +522,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Nano Seconds Part: Nano-seconds portion of the expected time of the event.
 -- Specifies number of nano-seconds since the seconds specified in “Expected Event Time Seconds”
 -- field.
@@ -552,7 +552,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Event Time Seconds Part: Seconds portion of the expected time of the event. Always use
 -- in conjunction with the Nano-seconds part field.
 
@@ -588,7 +588,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_seconds_part.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_pearloptions_topofmarket_mach_v1_0_b.expiration_date = {}
@@ -617,7 +617,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.expiration_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Acceptance Increment Indicator: This is the Minimum Price Variation for Quote/Order
 -- acceptance as per PEARL rules
 
@@ -652,7 +652,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicat
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Term Option
 
 miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option = {}
@@ -685,7 +685,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_pearloptions_topofmarket_mach_v1_0_b.message_type = {}
@@ -728,7 +728,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Time at which this product is added/updated on PEARL system today.
 
 miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds = {}
@@ -756,7 +756,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Condition: Valid Values:
 
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition = {}
@@ -792,7 +792,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price: PEARL best offer price at the time stated in Timestamp and side specified in Message
 -- Type
 
@@ -827,7 +827,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best
 -- Offer Price
 
@@ -856,7 +856,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size: Aggregate size at PEARL best offer Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -885,7 +885,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Time: Expressed in HH:MM:SS format. Eg: 09:30:00
 
 miax_pearloptions_topofmarket_mach_v1_0_b.opening_time = {}
@@ -910,7 +910,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.opening_time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Underlying Market Code: Options opening will be triggered on receipt of Opening
 -- quote/trade from this Underlying market:
 
@@ -959,7 +959,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet. This includes the header and application data
 
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_length = {}
@@ -987,7 +987,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Mach protocol packet type
 
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_type = {}
@@ -1022,7 +1022,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pbbo Condition: Valid Values:
 
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition = {}
@@ -1058,7 +1058,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pbbo Price: PEARL Best price at the time stated in Timestamp and side specified in Message Type
 
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price = {}
@@ -1092,7 +1092,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pbbo Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best
 -- Price
 
@@ -1121,7 +1121,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pbbo Size: Aggregate size at PEARL Best Price at the time stated in Timestamp and side specified
 -- in Message Type
 
@@ -1150,7 +1150,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pearl Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by PEARL
 
@@ -1185,7 +1185,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: PEARL Product ID mapped to a given option. It is assigned per trading session and is
 -- valid for that session.
 
@@ -1214,7 +1214,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.product_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Correction Number: Correction Number of the trade that was just corrected/adjusted. 0
 -- for new trades.
 
@@ -1243,7 +1243,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trade Id: 0 (zero) if new trade. Trade ID of the original trade if this trade
 -- originated as a correction of the original trade.
 
@@ -1272,7 +1272,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: ** Reserved for future use **
 
 miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12 = {}
@@ -1300,7 +1300,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Restricted Option
 
 miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option = {}
@@ -1333,7 +1333,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds part of the time that applies to all messages that gets disseminated until this
 -- message gets sent again.
 
@@ -1374,7 +1374,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.seconds.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_pearloptions_topofmarket_mach_v1_0_b.security_symbol = {}
@@ -1399,7 +1399,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.security_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this data packet
 
 miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number = {}
@@ -1427,7 +1427,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: PEARL assigned ID for the current trading session
 
 miax_pearloptions_topofmarket_mach_v1_0_b.session_id = {}
@@ -1455,7 +1455,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.session_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Number: The Session this packet was generated from
 
 miax_pearloptions_topofmarket_mach_v1_0_b.session_number = {}
@@ -1483,7 +1483,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.session_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
 
 miax_pearloptions_topofmarket_mach_v1_0_b.strike_price = {}
@@ -1517,7 +1517,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status:
 
 miax_pearloptions_topofmarket_mach_v1_0_b.system_status = {}
@@ -1552,7 +1552,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.system_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- To M Version: Eg: TOM1.0
 
 miax_pearloptions_topofmarket_mach_v1_0_b.to_m_version = {}
@@ -1577,7 +1577,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.to_m_version.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Valid Values: Please refer to Appendix A
 
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition = {}
@@ -1672,7 +1672,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique Trade ID assigned to every Trade.
 
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_id = {}
@@ -1700,7 +1700,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price at which this product traded
 
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_price = {}
@@ -1734,7 +1734,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Number of contracts executed in this trade
 
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_size = {}
@@ -1762,7 +1762,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 miax_pearloptions_topofmarket_mach_v1_0_b.trading_status = {}
@@ -1790,7 +1790,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option.
 
 miax_pearloptions_topofmarket_mach_v1_0_b.underlying_symbol = {}
@@ -1815,7 +1815,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.underlying_symbol.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Bid Price: PEARL best bid price at the time stated in Timestamp and side specified in
 -- Message Type
 
@@ -1850,7 +1850,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Bid Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best
 -- Bid Price
 
@@ -1879,7 +1879,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Bid Size: Aggregate size at PEARL best bid Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -1908,7 +1908,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Offer Price: PEARL best offer price at the time stated in Timestamp and side specified in
 -- Message Type
 
@@ -1943,7 +1943,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Offer Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL
 -- Best Offer Price
 
@@ -1972,7 +1972,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Offer Size: Aggregate size at PEARL best offer Price at the time stated in Timestamp and
 -- side specified in Message Type
 
@@ -2001,7 +2001,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Pbbo Price: PEARL Best price at the time stated in Timestamp and side specified in Message
 -- Type
 
@@ -2036,7 +2036,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Pbbo Priority Customer Size: Aggregate size of Priority Customer contracts at the PEARL Best
 -- Price
 
@@ -2065,7 +2065,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Pbbo Size: Aggregate size at PEARL Best Price at the time stated in Timestamp and side
 -- specified in Message Type
 
@@ -2094,7 +2094,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 miax_pearloptions_topofmarket_mach_v1_0_b.timestamp = {}
@@ -2149,7 +2149,7 @@ end
 -- Dissect Miax PearlOptions TopOfMarket Mach 1.0.b
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mach end of session
 
 miax_pearloptions_topofmarket_mach_v1_0_b.end_of_session = {}
@@ -2168,7 +2168,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session: Mach Start of session
 
 miax_pearloptions_topofmarket_mach_v1_0_b.start_of_session = {}
@@ -2187,7 +2187,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.start_of_session.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mach heartbeat packet
 
 miax_pearloptions_topofmarket_mach_v1_0_b.heartbeat = {}
@@ -2206,7 +2206,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Trading Status Notification: This message format will be used to notify firms of
 -- changes to the trading status of all the options of an underlying.
 
@@ -2269,7 +2269,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.underlying_trading_status_notification
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: This is the message format that will be used to disseminate canceled Trades
 -- that are resulting from Trade cancellations or corrections on PEARL during the current trading
 -- session.
@@ -2337,7 +2337,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_cancel_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Message: This is the message format that will be used to disseminate Trades that are
 -- resulting from executions on PEARL during the current trading session.
 
@@ -2412,7 +2412,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.last_sale_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Double Sided Top Of Market Message: This is the message format that will be used, in the
 -- refresh service and during trading hours, to disseminate both sides of the PEARL Top of Market
 -- for options with high premiums or large aggregate PEARL Best Bid or Offer (PBBO) sizes.
@@ -2492,7 +2492,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_double_sided_top_of_market_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Double Sided Top Of Market Message: This is the message format that will be used, in the
 -- refresh service and during trading hours, to disseminate both sides of the PEARL Top of Market
 -- for options with low premiums and small aggregate PEARL Best Bid or Offer (PBBO) size.
@@ -2572,7 +2572,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.compact_double_sided_top_of_market_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Top Of Market Best Offer Message: This is the message format that will be used, in the
 -- refresh service and during trading hours, to disseminate both sides of the PEARL Top of Market
 -- for options with low premiums and small aggregate PEARL Best Bid or Offer (PBBO) size.
@@ -2636,7 +2636,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_offer_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wide Top Of Market Best Bid Message: This is the message format that will be used, in the refresh
 -- service and during trading hours, to disseminate both sides of the PEARL Top of Market for
 -- options with low premiums and small aggregate PEARL Best Bid or Offer (PBBO) size.
@@ -2700,7 +2700,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_top_of_market_best_bid_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Top Of Market Best Offer Message: This is the message format that will be used to
 -- disseminate each side of the PEARL Top of Market for options with low premiums and small
 -- aggregate PEARL Best Bid or Offer (PBBO) size.
@@ -2764,7 +2764,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_best_offer_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compact Top Of Market Bid Message: This is the message format that will be used to disseminate
 -- each side of the PEARL Top of Market for options with low premiums and small aggregate PEARL Best
 -- Bid or Offer (PBBO) size.
@@ -2828,7 +2828,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.compact_top_of_market_bid_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: This message format is used to notify the firms of the state changes of the
 -- system. This is a notification that applies to each Underlying group. Firms can use notifications
 -- as triggers in their system to ensure electronic synchronization of systems.
@@ -2884,7 +2884,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.system_state_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Update Message: This is the message format that will be used to disseminate all Option
 -- series traded on PEARL for the current session. The product ID sent in this message is what will
 -- be disseminated in Top of Market BBO and Last Sale messages.
@@ -2992,7 +2992,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.series_update_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Time Message: This is the message format that will be used to disseminate the “seconds”
 -- part of the timestamp that is applicable to all messages that are sent in the current second.
 
@@ -3042,7 +3042,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.system_time_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_pearloptions_topofmarket_mach_v1_0_b.data = {}
@@ -3073,7 +3073,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.data.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Message
 
 miax_pearloptions_topofmarket_mach_v1_0_b.application_message = {}
@@ -3128,7 +3128,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.application_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 miax_pearloptions_topofmarket_mach_v1_0_b.payload = {}
@@ -3151,7 +3151,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Packet Header: Mach packet header (12 bytes)
 
 miax_pearloptions_topofmarket_mach_v1_0_b.mach_packet_header = {}
@@ -3205,7 +3205,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.mach_packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mach Message
 
 miax_pearloptions_topofmarket_mach_v1_0_b.mach_message = {}
@@ -3265,7 +3265,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet
 
 miax_pearloptions_topofmarket_mach_v1_0_b.packet = {}

@@ -179,7 +179,7 @@ local tree = {
 -- Moex Spectra OrdersLogSnapshot Simba 5.0.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.block_length = {}
@@ -207,7 +207,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.block_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Trading Session Id
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.exchange_trading_session_id = {}
@@ -235,7 +235,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.exchange_trading_session_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Processed
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.last_msg_seq_num_processed = {}
@@ -263,7 +263,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.last_msg_seq_num_processed.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Id Optional: Order ID
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.md_entry_id_optional = {}
@@ -296,7 +296,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.md_entry_id_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Optional: MDEntryPx
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.md_entry_px_optional = {}
@@ -340,7 +340,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.md_entry_px_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size Optional: MDEntrySize
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.md_entry_size_optional = {}
@@ -373,7 +373,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.md_entry_size_optional.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.md_entry_type = {}
@@ -421,7 +421,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.md_entry_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.msg_seq_num = {}
@@ -449,7 +449,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.msg_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.msg_size = {}
@@ -477,7 +477,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.msg_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.new_seq_no = {}
@@ -505,7 +505,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.new_seq_no.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group uint 8: numInGroup
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.num_in_group_uint_8 = {}
@@ -533,7 +533,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.num_in_group_uint_8.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Seq
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.rpt_seq = {}
@@ -561,7 +561,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.rpt_seq.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Message schema identifier
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.schema_id = {}
@@ -593,7 +593,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.schema_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.security_id = {}
@@ -621,7 +621,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.security_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.sending_time = {}
@@ -649,7 +649,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.sending_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Message template identifier
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.template_id = {}
@@ -697,7 +697,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.template_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id Optional: Trade ID
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.trade_id_optional = {}
@@ -730,7 +730,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.trade_id_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.transact_time = {}
@@ -765,7 +765,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.transact_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Message schema version
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.version = {}
@@ -802,7 +802,7 @@ end
 -- Dissect Moex Spectra OrdersLogSnapshot Simba 5.0.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Flags 2: MDFlags2Set bit set
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.md_flags_2 = {}
@@ -850,7 +850,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.md_flags_2.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Flags: MDFlagsSet bit set
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.md_flags = {}
@@ -1075,7 +1075,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.md_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Snapshot Message No Md Entries Group: NoMDEntries
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.order_book_snapshot_message_no_md_entries_group = {}
@@ -1151,7 +1151,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.order_book_snapshot_message_no_md_en
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.group_size = {}
@@ -1197,7 +1197,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.group_size.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Snapshot Message No Md Entries Groups: NoMDEntries Block
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.order_book_snapshot_message_no_md_entries_groups = {}
@@ -1256,7 +1256,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.order_book_snapshot_message_no_md_en
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Snapshot Message
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.order_book_snapshot_message = {}
@@ -1323,7 +1323,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.order_book_snapshot_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.sequence_reset_message = {}
@@ -1365,7 +1365,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.sequence_reset_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.heartbeat_message = {}
@@ -1384,7 +1384,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.heartbeat_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.payload = {}
@@ -1406,7 +1406,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Root block length, message template id, message schema id and schema version
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.sbe_header = {}
@@ -1460,7 +1460,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.sbe_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Moex Simba Market Data Message
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.message = {}
@@ -1518,7 +1518,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Flags: MsgFlagsSet bit set
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.msg_flags = {}
@@ -1594,7 +1594,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.msg_flags.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: MarketDataDummyMessage
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.market_data_packet_header = {}
@@ -1648,7 +1648,7 @@ moex_spectra_orderslogsnapshot_simba_v5_0_0.market_data_packet_header.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Moex Simba Snapshot Packet
 
 moex_spectra_orderslogsnapshot_simba_v5_0_0.udp_packet = {}

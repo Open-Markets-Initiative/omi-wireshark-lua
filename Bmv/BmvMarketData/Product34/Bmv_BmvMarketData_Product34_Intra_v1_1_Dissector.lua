@@ -170,7 +170,7 @@ end
 -- Bmv BmvMarketData Product34 Intra 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Traded Value: Average traded value per trade
 
 bmv_bmvmarketdata_product34_intra_v1_1.average_traded_value = {}
@@ -204,7 +204,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.average_traded_value.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Volume: Average volume per trade
 
 bmv_bmvmarketdata_product34_intra_v1_1.average_volume = {}
@@ -232,7 +232,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.average_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime: Date and time the packet is created
 
 bmv_bmvmarketdata_product34_intra_v1_1.datetime = {}
@@ -260,7 +260,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.datetime.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices: See Indices Samples Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_product34_intra_v1_1.indices = {}
@@ -285,7 +285,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.indices.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Number: Unique code during instruments life
 
 bmv_bmvmarketdata_product34_intra_v1_1.instrument_number = {}
@@ -313,7 +313,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.instrument_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Packet length, including header and all attached messages
 
 bmv_bmvmarketdata_product34_intra_v1_1.length = {}
@@ -341,7 +341,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: L-Local / G-Global / T-ETF’s / F-REIT’s
 
 bmv_bmvmarketdata_product34_intra_v1_1.market = {}
@@ -376,7 +376,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.market.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: See Market Data Groups Catalog
 
 bmv_bmvmarketdata_product34_intra_v1_1.market_data_group = {}
@@ -443,7 +443,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.market_data_group.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Share Amount: Market share in traded value
 
 bmv_bmvmarketdata_product34_intra_v1_1.market_share_amount = {}
@@ -477,7 +477,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.market_share_amount.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Share Trades: Market share in traded value
 
 bmv_bmvmarketdata_product34_intra_v1_1.market_share_trades = {}
@@ -511,7 +511,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.market_share_trades.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Indicates message length contained in this message block
 
 bmv_bmvmarketdata_product34_intra_v1_1.message_length = {}
@@ -539,7 +539,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.message_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the message
 
 bmv_bmvmarketdata_product34_intra_v1_1.message_type = {}
@@ -580,7 +580,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Number of messages received
 
 bmv_bmvmarketdata_product34_intra_v1_1.messages = {}
@@ -608,7 +608,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.messages.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages Ask: Ask quotes messages received
 
 bmv_bmvmarketdata_product34_intra_v1_1.messages_ask = {}
@@ -636,7 +636,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.messages_ask.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages Bid: Bid quotes messages received
 
 bmv_bmvmarketdata_product34_intra_v1_1.messages_bid = {}
@@ -664,7 +664,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.messages_bid.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages Canceled: Number of canceled messages
 
 bmv_bmvmarketdata_product34_intra_v1_1.messages_canceled = {}
@@ -692,7 +692,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.messages_canceled.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages Modified: Number of modified messages
 
 bmv_bmvmarketdata_product34_intra_v1_1.messages_modified = {}
@@ -720,7 +720,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.messages_modified.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin: M-BMV I-BIVA
 
 bmv_bmvmarketdata_product34_intra_v1_1.origin = {}
@@ -754,7 +754,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.origin.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ratio: Message to trade conversion ratio
 
 bmv_bmvmarketdata_product34_intra_v1_1.ratio = {}
@@ -782,7 +782,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.ratio.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_product34_intra_v1_1.sector = {}
@@ -810,7 +810,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.sector.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message attached to header
 
 bmv_bmvmarketdata_product34_intra_v1_1.sequence_number = {}
@@ -838,7 +838,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Current session identifier
 
 bmv_bmvmarketdata_product34_intra_v1_1.session = {}
@@ -866,7 +866,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.session.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Basis Points: Spread expressed in basis points
 
 bmv_bmvmarketdata_product34_intra_v1_1.spread_basis_points = {}
@@ -900,7 +900,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.spread_basis_points.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Mxn: Spread expressed in monetary units (MXN)
 
 bmv_bmvmarketdata_product34_intra_v1_1.spread_mxn = {}
@@ -934,7 +934,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.spread_mxn.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Messages: Number of messages after the header
 
 bmv_bmvmarketdata_product34_intra_v1_1.total_messages = {}
@@ -962,7 +962,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.total_messages.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Value: Traded value sum
 
 bmv_bmvmarketdata_product34_intra_v1_1.traded_value = {}
@@ -996,7 +996,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.traded_value.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades: Total number of trades
 
 bmv_bmvmarketdata_product34_intra_v1_1.trades = {}
@@ -1024,7 +1024,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.trades.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Volume sum
 
 bmv_bmvmarketdata_product34_intra_v1_1.volume = {}
@@ -1057,7 +1057,7 @@ end
 -- Dissect Bmv BmvMarketData Product34 Intra 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Ratio Message: Message to trade ratio conversion.
 
 bmv_bmvmarketdata_product34_intra_v1_1.message_ratio_message = {}
@@ -1143,7 +1143,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.message_ratio_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hour Tracker Message: Trading performance evolution per hour.
 
 bmv_bmvmarketdata_product34_intra_v1_1.hour_tracker_message = {}
@@ -1229,7 +1229,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.hour_tracker_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Trade Message: Trading statistics by trade.
 
 bmv_bmvmarketdata_product34_intra_v1_1.benchmark_trade_message = {}
@@ -1295,7 +1295,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.benchmark_trade_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Big Picture Message: Market share summary of the stock exchanges.
 
 bmv_bmvmarketdata_product34_intra_v1_1.big_picture_message = {}
@@ -1373,7 +1373,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.big_picture_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bmv_bmvmarketdata_product34_intra_v1_1.payload = {}
@@ -1400,7 +1400,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message length and message type
 
 bmv_bmvmarketdata_product34_intra_v1_1.message_header = {}
@@ -1446,7 +1446,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: BMV INTRA Multicast message block
 
 bmv_bmvmarketdata_product34_intra_v1_1.message_block = {}
@@ -1512,7 +1512,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.message_block.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- INTRA Multicast Header: BMV INTRA Multicast Header
 
 bmv_bmvmarketdata_product34_intra_v1_1.intra_multicast_header = {}
@@ -1574,7 +1574,7 @@ bmv_bmvmarketdata_product34_intra_v1_1.intra_multicast_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bmv INTRA Multicast Udp Packet
 
 bmv_bmvmarketdata_product34_intra_v1_1.packet = {}

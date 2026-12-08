@@ -157,7 +157,7 @@ end
 -- Cboe CxjEquities MulticastDepthOfBook Pitch 1.0.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Quantity: Number of shares cancelled.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.cancelled_quantity = {}
@@ -185,7 +185,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.cancelled_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Id: Order Id of the contra order to this execution. The contra order id may not have
 -- been previously sent in an Add Order message.
 
@@ -214,7 +214,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.contra_order_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares executed.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.executed_quantity = {}
@@ -242,7 +242,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.executed_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe Japan generated day-unique execution identifier of this execution.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.execution_id = {}
@@ -270,7 +270,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.execution_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -299,7 +299,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message_count = {}
@@ -327,7 +327,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message_count.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message_length = {}
@@ -355,7 +355,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message_type = {}
@@ -414,7 +414,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.order_id = {}
@@ -442,7 +442,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the order.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.price = {}
@@ -476,7 +476,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares being added to the book.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.quantity = {}
@@ -504,7 +504,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved (undefined).
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.reserved_1 = {}
@@ -532,7 +532,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved (undefined).
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.reserved_4 = {}
@@ -560,7 +560,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.reserved_4.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.sequence = {}
@@ -588,7 +588,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.sequence.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Side of the order.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.side_indicator = {}
@@ -621,7 +621,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.side_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol (right padded with spaces).
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.symbol = {}
@@ -646,7 +646,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Direction: The tick direction of this trade.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.tick_direction = {}
@@ -682,7 +682,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.tick_direction.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since epoch.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.timestamp = {}
@@ -710,7 +710,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.timestamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the session for the symbol.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.trading_status = {}
@@ -745,7 +745,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.trading_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.unit = {}
@@ -778,7 +778,7 @@ end
 -- Dissect Cboe CxjEquities MulticastDepthOfBook Pitch 1.0.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: Sent for each unit when the unit shuts down. No additional sequenced
 -- messages will be delivered for this unit, but heartbeats from the unit may be received.
 
@@ -821,7 +821,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.end_of_session_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: Sent whenever an execution on Cboe Japan is cancelled.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.trade_break_message = {}
@@ -867,7 +867,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.trade_break_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent when there is an execution against any non-displayed portion of an iceberg
 -- order. Trade messages do not alter the book and can be ignored if messages are being used solely
 -- to build a book.
@@ -935,7 +935,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: Sent whenever a booked order is cancelled or leaves the order book. The
 -- Order Id refers to the Order Id of the original Add Order message.
 
@@ -982,7 +982,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.delete_order_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message: Sent whenever an open order is visibly modified. The Order Id refers to the
 -- Order Id of the original Add Order message.
 
@@ -1041,7 +1041,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.modify_order_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Message: Sent when a visible order on the Cboe Japan book is partially reduced.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.reduce_size_message = {}
@@ -1091,7 +1091,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.reduce_size_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent when a visible order on the Cboe Japan book is executed in whole or
 -- in part. The execution price equals the order price found in the original Add Order message or
 -- the order price in the latest Modify Order message referencing the Order Id.
@@ -1155,7 +1155,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.order_executed_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Represents a newly accepted order on the Cboe Japan book. It includes a
 -- day-specific Order Id assigned by Cboe Japan to the order.
 
@@ -1222,7 +1222,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.add_order_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Flags: Trading status flags.
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.trading_status_flags = {}
@@ -1270,7 +1270,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.trading_status_flags.dissect 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: Used to indicate the current trading status of a security. A Trading
 -- Status message will be sent whenever trading status changes for a security.
 
@@ -1325,7 +1325,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.trading_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: Instructs feed recipients to clear all orders for the Cboe Japan book in the
 -- unit specified in the Sequenced Unit Header. It would be distributed in rare recovery events such
 -- as a datacenter fail-over.
@@ -1369,7 +1369,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.unit_clear_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.payload = {}
@@ -1420,7 +1420,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message_header = {}
@@ -1466,7 +1466,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message = {}
@@ -1536,7 +1536,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.heartbeat = {}
@@ -1555,7 +1555,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.messages = {}
@@ -1583,7 +1583,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.messages.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.packet_header = {}
@@ -1640,7 +1640,7 @@ cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_cxjequities_multicastdepthofbook_pitch_v1_0_6.packet = {}

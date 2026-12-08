@@ -394,7 +394,7 @@ end
 -- Lseg Turquoise Recovery Gtp 24.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agency Cross Indicator
 
 lseg_turquoise_recovery_gtp_v24_4.agency_cross_indicator = {}
@@ -441,7 +441,7 @@ lseg_turquoise_recovery_gtp_v24_4.agency_cross_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Indicator
 
 lseg_turquoise_recovery_gtp_v24_4.algorithmic_indicator = {}
@@ -491,7 +491,7 @@ lseg_turquoise_recovery_gtp_v24_4.algorithmic_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.auction_type = {}
@@ -538,7 +538,7 @@ lseg_turquoise_recovery_gtp_v24_4.auction_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Ask Price: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_price = {}
@@ -569,7 +569,7 @@ lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Ask Size: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_size = {}
@@ -603,7 +603,7 @@ lseg_turquoise_recovery_gtp_v24_4.best_closing_ask_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Bid Price: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_price = {}
@@ -634,7 +634,7 @@ lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Closing Bid Size: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_size = {}
@@ -668,7 +668,7 @@ lseg_turquoise_recovery_gtp_v24_4.best_closing_bid_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Limit Price: Price of the best buy limit order
 
 lseg_turquoise_recovery_gtp_v24_4.bid_limit_price = {}
@@ -699,7 +699,7 @@ lseg_turquoise_recovery_gtp_v24_4.bid_limit_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Limit Size: Aggregated size of all orders at the best buy limit price.
 
 lseg_turquoise_recovery_gtp_v24_4.bid_limit_size = {}
@@ -733,7 +733,7 @@ lseg_turquoise_recovery_gtp_v24_4.bid_limit_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Market Size: Aggregated size of all bid market orders. Value will be 0 if there are no market
 -- orders.
 
@@ -768,7 +768,7 @@ lseg_turquoise_recovery_gtp_v24_4.bid_market_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Type: Indicates the settlement mode of the security.
 
 lseg_turquoise_recovery_gtp_v24_4.clearing_type = {}
@@ -801,7 +801,7 @@ lseg_turquoise_recovery_gtp_v24_4.clearing_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Indicator: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.closing_price_indicator = {}
@@ -844,7 +844,7 @@ lseg_turquoise_recovery_gtp_v24_4.closing_price_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages to follow, not including any Replay and Recovery Complete messages.
 -- This will be zero if Status is not 'A'.
 
@@ -873,7 +873,7 @@ lseg_turquoise_recovery_gtp_v24_4.count.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country Of Register: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.country_of_register = {}
@@ -908,7 +908,7 @@ lseg_turquoise_recovery_gtp_v24_4.country_of_register.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: The unique ID of the BTF Order.
 
 lseg_turquoise_recovery_gtp_v24_4.cross_id = {}
@@ -943,7 +943,7 @@ lseg_turquoise_recovery_gtp_v24_4.cross_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The type of the BTF Order:
 
 lseg_turquoise_recovery_gtp_v24_4.cross_type = {}
@@ -976,7 +976,7 @@ lseg_turquoise_recovery_gtp_v24_4.cross_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency code as per ISO 4217.
 
 lseg_turquoise_recovery_gtp_v24_4.currency = {}
@@ -1011,7 +1011,7 @@ lseg_turquoise_recovery_gtp_v24_4.currency.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deferral Enrichment Type: Deferral/ Enrichment Type
 
 lseg_turquoise_recovery_gtp_v24_4.deferral_enrichment_type = {}
@@ -1054,7 +1054,7 @@ lseg_turquoise_recovery_gtp_v24_4.deferral_enrichment_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Description of the instrument.
 
 lseg_turquoise_recovery_gtp_v24_4.description = {}
@@ -1089,7 +1089,7 @@ lseg_turquoise_recovery_gtp_v24_4.description.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duplicative Indicator
 
 lseg_turquoise_recovery_gtp_v24_4.duplicative_indicator = {}
@@ -1136,7 +1136,7 @@ lseg_turquoise_recovery_gtp_v24_4.duplicative_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Circuit Breaker Tolerances: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.dynamic_circuit_breaker_tolerances = {}
@@ -1167,7 +1167,7 @@ lseg_turquoise_recovery_gtp_v24_4.dynamic_circuit_breaker_tolerances.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dynamic Reference Price: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.dynamic_reference_price = {}
@@ -1198,7 +1198,7 @@ lseg_turquoise_recovery_gtp_v24_4.dynamic_reference_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 lseg_turquoise_recovery_gtp_v24_4.event_code = {}
@@ -1248,7 +1248,7 @@ lseg_turquoise_recovery_gtp_v24_4.event_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ex Marker Code: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.ex_marker_code = {}
@@ -1283,7 +1283,7 @@ lseg_turquoise_recovery_gtp_v24_4.ex_marker_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Market Size: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.exchange_market_size = {}
@@ -1311,7 +1311,7 @@ lseg_turquoise_recovery_gtp_v24_4.exchange_market_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Size: Total executed quantity.
 
 lseg_turquoise_recovery_gtp_v24_4.executed_size = {}
@@ -1345,7 +1345,7 @@ lseg_turquoise_recovery_gtp_v24_4.executed_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.expiration_date = {}
@@ -1384,7 +1384,7 @@ lseg_turquoise_recovery_gtp_v24_4.expiration_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifth Reserved 8: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.fifth_reserved_8 = {}
@@ -1412,7 +1412,7 @@ lseg_turquoise_recovery_gtp_v24_4.fifth_reserved_8.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Trade High: 52-week high price of all trades.
 
 lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_high = {}
@@ -1443,7 +1443,7 @@ lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_high.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fifty Two Week Trade Low: 52-week low price of all trades.
 
 lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_low = {}
@@ -1474,7 +1474,7 @@ lseg_turquoise_recovery_gtp_v24_4.fifty_two_week_trade_low.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Reserved 1: Reserved for future use.
 
 lseg_turquoise_recovery_gtp_v24_4.first_reserved_1 = {}
@@ -1502,7 +1502,7 @@ lseg_turquoise_recovery_gtp_v24_4.first_reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 1: Reserved for future use.
 
 lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_1 = {}
@@ -1530,7 +1530,7 @@ lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fourth Reserved 8: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_8 = {}
@@ -1558,7 +1558,7 @@ lseg_turquoise_recovery_gtp_v24_4.fourth_reserved_8.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Id: Group/Segment ID if Request Level is 1. Blank if not.
 
 lseg_turquoise_recovery_gtp_v24_4.group_id = {}
@@ -1593,7 +1593,7 @@ lseg_turquoise_recovery_gtp_v24_4.group_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hidden Execution Indicator: For Turquoise Lit Order Book, 1[2] will be sent for execution of
 -- visible[hidden] quantities. For Turquoise Plato Order Book, it will always be set to 2 (Hidden).
 
@@ -1628,7 +1628,7 @@ lseg_turquoise_recovery_gtp_v24_4.hidden_execution_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iau Paired Size: Quantity to be matched at the last reported indicative price.
 
 lseg_turquoise_recovery_gtp_v24_4.iau_paired_size = {}
@@ -1662,7 +1662,7 @@ lseg_turquoise_recovery_gtp_v24_4.iau_paired_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iau Price: Contains the last reported Indicative Auction Crossing Price.
 
 lseg_turquoise_recovery_gtp_v24_4.iau_price = {}
@@ -1693,7 +1693,7 @@ lseg_turquoise_recovery_gtp_v24_4.iau_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.imbalance_direction = {}
@@ -1736,7 +1736,7 @@ lseg_turquoise_recovery_gtp_v24_4.imbalance_direction.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Quantity: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.imbalance_quantity = {}
@@ -1770,7 +1770,7 @@ lseg_turquoise_recovery_gtp_v24_4.imbalance_quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: GTP Instrument identifier if Request Level is 0. Blank if not.
 
 lseg_turquoise_recovery_gtp_v24_4.instrument = {}
@@ -1798,7 +1798,7 @@ lseg_turquoise_recovery_gtp_v24_4.instrument.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code: Instrument identification number (ISIN code).
 
 lseg_turquoise_recovery_gtp_v24_4.instrument_identification_code = {}
@@ -1833,7 +1833,7 @@ lseg_turquoise_recovery_gtp_v24_4.instrument_identification_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Identification Code Type
 
 lseg_turquoise_recovery_gtp_v24_4.instrument_identification_code_type = {}
@@ -1868,7 +1868,7 @@ lseg_turquoise_recovery_gtp_v24_4.instrument_identification_code_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code of the instrument.
 
 lseg_turquoise_recovery_gtp_v24_4.isin = {}
@@ -1903,7 +1903,7 @@ lseg_turquoise_recovery_gtp_v24_4.isin.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price In Preceding Session: Last execution price in a session prior to the current trading
 -- day.
 
@@ -1935,7 +1935,7 @@ lseg_turquoise_recovery_gtp_v24_4.last_price_in_preceding_session.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price In Preceding Session Date: Last execution date in a session prior to the current
 -- trading day.
 
@@ -1975,7 +1975,7 @@ lseg_turquoise_recovery_gtp_v24_4.last_price_in_preceding_session_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price: Executed price at which the instrument was last traded. If no relevant trades
 -- have taken place the value '0' will be populated.
 
@@ -2007,7 +2007,7 @@ lseg_turquoise_recovery_gtp_v24_4.last_trade_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Quantity: Executed quantity of the trade which set the Last Trade Price. If no
 -- relevant trades have taken place the value '0' will be populated.
 
@@ -2042,7 +2042,7 @@ lseg_turquoise_recovery_gtp_v24_4.last_trade_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Time: Transaction time of the trade which set the Last Trade Price. If no relevant
 -- trades have taken place the value '0' will be populated.
 
@@ -2071,7 +2071,7 @@ lseg_turquoise_recovery_gtp_v24_4.last_trade_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_turquoise_recovery_gtp_v24_4.length = {}
@@ -2099,7 +2099,7 @@ lseg_turquoise_recovery_gtp_v24_4.length.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing End Date: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.listing_end_date = {}
@@ -2138,7 +2138,7 @@ lseg_turquoise_recovery_gtp_v24_4.listing_end_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Start Date: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.listing_start_date = {}
@@ -2177,7 +2177,7 @@ lseg_turquoise_recovery_gtp_v24_4.listing_start_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status of the login request.
 
 lseg_turquoise_recovery_gtp_v24_4.login_status = {}
@@ -2242,7 +2242,7 @@ lseg_turquoise_recovery_gtp_v24_4.login_status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Closing Price Flag
 
 lseg_turquoise_recovery_gtp_v24_4.market_closing_price_flag = {}
@@ -2277,7 +2277,7 @@ lseg_turquoise_recovery_gtp_v24_4.market_closing_price_flag.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_turquoise_recovery_gtp_v24_4.market_data_group = {}
@@ -2305,7 +2305,7 @@ lseg_turquoise_recovery_gtp_v24_4.market_data_group.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Mechanism
 
 lseg_turquoise_recovery_gtp_v24_4.market_mechanism = {}
@@ -2358,7 +2358,7 @@ lseg_turquoise_recovery_gtp_v24_4.market_mechanism.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_turquoise_recovery_gtp_v24_4.message_count = {}
@@ -2386,7 +2386,7 @@ lseg_turquoise_recovery_gtp_v24_4.message_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_turquoise_recovery_gtp_v24_4.message_length = {}
@@ -2414,7 +2414,7 @@ lseg_turquoise_recovery_gtp_v24_4.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_turquoise_recovery_gtp_v24_4.message_type = {}
@@ -2491,7 +2491,7 @@ lseg_turquoise_recovery_gtp_v24_4.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Price: MiFID compliant Price field populated using executed price.
 
 lseg_turquoise_recovery_gtp_v24_4.mi_fid_price = {}
@@ -2538,7 +2538,7 @@ lseg_turquoise_recovery_gtp_v24_4.mi_fid_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Quantity: Number of units of the financial instrument. {DECIMAL-18/17}
 
 lseg_turquoise_recovery_gtp_v24_4.mi_fid_quantity = {}
@@ -2585,7 +2585,7 @@ lseg_turquoise_recovery_gtp_v24_4.mi_fid_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Lot Minimum Execution Size: Indicates the minimum quantity or nominal value tradable on
 -- the market for a security.
 
@@ -2620,7 +2620,7 @@ lseg_turquoise_recovery_gtp_v24_4.minimum_lot_minimum_execution_size.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Peak Size Multiplier: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.minimum_peak_size_multiplier = {}
@@ -2654,7 +2654,7 @@ lseg_turquoise_recovery_gtp_v24_4.minimum_peak_size_multiplier.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modification Indicator
 
 lseg_turquoise_recovery_gtp_v24_4.modification_indicator = {}
@@ -2707,7 +2707,7 @@ lseg_turquoise_recovery_gtp_v24_4.modification_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Negotiation Indicator
 
 lseg_turquoise_recovery_gtp_v24_4.negotiation_indicator = {}
@@ -2757,7 +2757,7 @@ lseg_turquoise_recovery_gtp_v24_4.negotiation_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. The field will contain only spaces if Session Change
 -- Reason is "0" or the Session Change Reason is not present. New End Time will be in terms of the
 -- local time on the server (i.e., not UTC).
@@ -2798,7 +2798,7 @@ lseg_turquoise_recovery_gtp_v24_4.new_end_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Amount: Notional value relevant to the security.
 
 lseg_turquoise_recovery_gtp_v24_4.notional_amount = {}
@@ -2845,7 +2845,7 @@ lseg_turquoise_recovery_gtp_v24_4.notional_amount.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Currency: Major currency in which the notional amount is denominated.
 
 lseg_turquoise_recovery_gtp_v24_4.notional_currency = {}
@@ -2880,7 +2880,7 @@ lseg_turquoise_recovery_gtp_v24_4.notional_currency.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nt Pre Trade Waiver Flag: NT Pre-Trade Waiver Flag
 
 lseg_turquoise_recovery_gtp_v24_4.nt_pre_trade_waiver_flag = {}
@@ -2915,7 +2915,7 @@ lseg_turquoise_recovery_gtp_v24_4.nt_pre_trade_waiver_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades: Count of all trades for the day.
 
 lseg_turquoise_recovery_gtp_v24_4.number_of_trades = {}
@@ -2943,7 +2943,7 @@ lseg_turquoise_recovery_gtp_v24_4.number_of_trades.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Trades On Book Only: Count of trades for the day excluding off-book trades.
 
 lseg_turquoise_recovery_gtp_v24_4.number_of_trades_on_book_only = {}
@@ -2971,7 +2971,7 @@ lseg_turquoise_recovery_gtp_v24_4.number_of_trades_on_book_only.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Automated Indicator
 
 lseg_turquoise_recovery_gtp_v24_4.off_book_automated_indicator = {}
@@ -3018,7 +3018,7 @@ lseg_turquoise_recovery_gtp_v24_4.off_book_automated_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Limit Price: Price of the best sell limit order
 
 lseg_turquoise_recovery_gtp_v24_4.offer_limit_price = {}
@@ -3049,7 +3049,7 @@ lseg_turquoise_recovery_gtp_v24_4.offer_limit_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Limit Size: Aggregated size of all orders at the best sell limit price.
 
 lseg_turquoise_recovery_gtp_v24_4.offer_limit_size = {}
@@ -3083,7 +3083,7 @@ lseg_turquoise_recovery_gtp_v24_4.offer_limit_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Market Size: Aggregated size of all offer market orders. Value will be 0 if there are no
 -- market orders.
 
@@ -3118,7 +3118,7 @@ lseg_turquoise_recovery_gtp_v24_4.offer_market_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Closing Price: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.official_closing_price = {}
@@ -3149,7 +3149,7 @@ lseg_turquoise_recovery_gtp_v24_4.official_closing_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Official Opening Price: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.official_opening_price = {}
@@ -3180,7 +3180,7 @@ lseg_turquoise_recovery_gtp_v24_4.official_opening_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price Indicator: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.opening_price_indicator = {}
@@ -3223,7 +3223,7 @@ lseg_turquoise_recovery_gtp_v24_4.opening_price_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Type: Order book the status applies to.
 
 lseg_turquoise_recovery_gtp_v24_4.order_book_type = {}
@@ -3255,7 +3255,7 @@ lseg_turquoise_recovery_gtp_v24_4.order_book_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 lseg_turquoise_recovery_gtp_v24_4.order_id = {}
@@ -3283,7 +3283,7 @@ lseg_turquoise_recovery_gtp_v24_4.order_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of the order.
 
 lseg_turquoise_recovery_gtp_v24_4.order_type = {}
@@ -3311,7 +3311,7 @@ lseg_turquoise_recovery_gtp_v24_4.order_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.participant = {}
@@ -3346,7 +3346,7 @@ lseg_turquoise_recovery_gtp_v24_4.participant.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Trade Deferral Reason: Post-Trade Deferral Reason
 
 lseg_turquoise_recovery_gtp_v24_4.post_trade_deferral_reason = {}
@@ -3393,7 +3393,7 @@ lseg_turquoise_recovery_gtp_v24_4.post_trade_deferral_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Days Closing Price: Primary market's closing price reported for the previous trading
 -- day.
 
@@ -3425,7 +3425,7 @@ lseg_turquoise_recovery_gtp_v24_4.previous_days_closing_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order
 
 lseg_turquoise_recovery_gtp_v24_4.price = {}
@@ -3456,7 +3456,7 @@ lseg_turquoise_recovery_gtp_v24_4.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Formation Indicator
 
 lseg_turquoise_recovery_gtp_v24_4.price_formation_indicator = {}
@@ -3503,7 +3503,7 @@ lseg_turquoise_recovery_gtp_v24_4.price_formation_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Major Currency: Major currency in which the price is expressed (applicable if the price is
 -- expressed as monetary value).
 
@@ -3539,7 +3539,7 @@ lseg_turquoise_recovery_gtp_v24_4.price_major_currency.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Notation
 
 lseg_turquoise_recovery_gtp_v24_4.price_notation = {}
@@ -3574,7 +3574,7 @@ lseg_turquoise_recovery_gtp_v24_4.price_notation.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Algo Trade
 
 lseg_turquoise_recovery_gtp_v24_4.pt_algo_trade = {}
@@ -3609,7 +3609,7 @@ lseg_turquoise_recovery_gtp_v24_4.pt_algo_trade.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Amendment Flag
 
 lseg_turquoise_recovery_gtp_v24_4.pt_amendment_flag = {}
@@ -3644,7 +3644,7 @@ lseg_turquoise_recovery_gtp_v24_4.pt_amendment_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Cancellation Flag
 
 lseg_turquoise_recovery_gtp_v24_4.pt_cancellation_flag = {}
@@ -3679,7 +3679,7 @@ lseg_turquoise_recovery_gtp_v24_4.pt_cancellation_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pt Ref Price Waiver Flag
 
 lseg_turquoise_recovery_gtp_v24_4.pt_ref_price_waiver_flag = {}
@@ -3714,7 +3714,7 @@ lseg_turquoise_recovery_gtp_v24_4.pt_ref_price_waiver_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publication Date And Time: Date and time when the transaction was published.
 
 lseg_turquoise_recovery_gtp_v24_4.publication_date_and_time = {}
@@ -3749,7 +3749,7 @@ lseg_turquoise_recovery_gtp_v24_4.publication_date_and_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Status: Status of the recovery request.
 
 lseg_turquoise_recovery_gtp_v24_4.recovery_status = {}
@@ -3814,7 +3814,7 @@ lseg_turquoise_recovery_gtp_v24_4.recovery_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Type: The type of messages to be replayed.
 
 lseg_turquoise_recovery_gtp_v24_4.recovery_type = {}
@@ -3852,7 +3852,7 @@ lseg_turquoise_recovery_gtp_v24_4.recovery_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Indicator
 
 lseg_turquoise_recovery_gtp_v24_4.reference_price_indicator = {}
@@ -3905,7 +3905,7 @@ lseg_turquoise_recovery_gtp_v24_4.reference_price_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: The value set in this will be echoed back in the corresponding Recovery Response and
 -- Recovery Complete. The system will not validate uniqueness of the set value.
 
@@ -3934,7 +3934,7 @@ lseg_turquoise_recovery_gtp_v24_4.request_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Level: Defines the level of the request.
 
 lseg_turquoise_recovery_gtp_v24_4.request_level = {}
@@ -3968,7 +3968,7 @@ lseg_turquoise_recovery_gtp_v24_4.request_level.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Order Book Type: Only considered if the Request Level is 0. If specified, only data
 -- related to the specified order book type is provided. If not specified, data for all available
 -- book types for the instrument are provided. For Recovery Type = 3 (Statistics) this has to be set
@@ -4004,7 +4004,7 @@ lseg_turquoise_recovery_gtp_v24_4.request_order_book_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 lseg_turquoise_recovery_gtp_v24_4.reserved_1 = {}
@@ -4032,7 +4032,7 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_1.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 12: Reserved for future use.
 
 lseg_turquoise_recovery_gtp_v24_4.reserved_12 = {}
@@ -4060,7 +4060,7 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_12.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use.
 
 lseg_turquoise_recovery_gtp_v24_4.reserved_2 = {}
@@ -4088,7 +4088,7 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_2.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 20: Reserved for future use.
 
 lseg_turquoise_recovery_gtp_v24_4.reserved_20 = {}
@@ -4116,7 +4116,7 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_20.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use.
 
 lseg_turquoise_recovery_gtp_v24_4.reserved_3 = {}
@@ -4144,7 +4144,7 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_3.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.reserved_4 = {}
@@ -4172,7 +4172,7 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_4.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.reserved_8 = {}
@@ -4200,7 +4200,7 @@ lseg_turquoise_recovery_gtp_v24_4.reserved_8.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Id: Not Applicable to Turquoise.
 
 lseg_turquoise_recovery_gtp_v24_4.rfq_id = {}
@@ -4235,7 +4235,7 @@ lseg_turquoise_recovery_gtp_v24_4.rfq_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved for future use.
 
 lseg_turquoise_recovery_gtp_v24_4.second_reserved_1 = {}
@@ -4263,7 +4263,7 @@ lseg_turquoise_recovery_gtp_v24_4.second_reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 4: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.second_reserved_4 = {}
@@ -4291,7 +4291,7 @@ lseg_turquoise_recovery_gtp_v24_4.second_reserved_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.second_reserved_8 = {}
@@ -4319,7 +4319,7 @@ lseg_turquoise_recovery_gtp_v24_4.second_reserved_8.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange: Market Identifier Code.
 
 lseg_turquoise_recovery_gtp_v24_4.security_exchange = {}
@@ -4354,7 +4354,7 @@ lseg_turquoise_recovery_gtp_v24_4.security_exchange.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Maximum Spread: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.security_maximum_spread = {}
@@ -4385,7 +4385,7 @@ lseg_turquoise_recovery_gtp_v24_4.security_maximum_spread.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of security.
 
 lseg_turquoise_recovery_gtp_v24_4.security_type = {}
@@ -4413,7 +4413,7 @@ lseg_turquoise_recovery_gtp_v24_4.security_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sedol: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.sedol = {}
@@ -4448,7 +4448,7 @@ lseg_turquoise_recovery_gtp_v24_4.sedol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment or instrument group ID as identified by the trading market.
 
 lseg_turquoise_recovery_gtp_v24_4.segment = {}
@@ -4483,7 +4483,7 @@ lseg_turquoise_recovery_gtp_v24_4.segment.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Only valid if Recovery Type = 2 (Trades). If specified, the trades reported with
 -- an equal or higher sequence number will be sent.
 
@@ -4512,7 +4512,7 @@ lseg_turquoise_recovery_gtp_v24_4.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason the trading session changed.
 
 lseg_turquoise_recovery_gtp_v24_4.session_change_reason = {}
@@ -4550,7 +4550,7 @@ lseg_turquoise_recovery_gtp_v24_4.session_change_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seventh Reserved 8: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.seventh_reserved_8 = {}
@@ -4578,7 +4578,7 @@ lseg_turquoise_recovery_gtp_v24_4.seventh_reserved_8.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 lseg_turquoise_recovery_gtp_v24_4.side = {}
@@ -4621,7 +4621,7 @@ lseg_turquoise_recovery_gtp_v24_4.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sixth Reserved 8: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.sixth_reserved_8 = {}
@@ -4649,7 +4649,7 @@ lseg_turquoise_recovery_gtp_v24_4.sixth_reserved_8.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Displayed Size of the order.
 
 lseg_turquoise_recovery_gtp_v24_4.size = {}
@@ -4683,7 +4683,7 @@ lseg_turquoise_recovery_gtp_v24_4.size.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Venue: Mandatory field if Request Level = 1. Not considered for other Request Levels.
 
 lseg_turquoise_recovery_gtp_v24_4.source_venue = {}
@@ -4720,7 +4720,7 @@ lseg_turquoise_recovery_gtp_v24_4.source_venue.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Dividend Indicator
 
 lseg_turquoise_recovery_gtp_v24_4.special_dividend_indicator = {}
@@ -4767,7 +4767,7 @@ lseg_turquoise_recovery_gtp_v24_4.special_dividend_indicator.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Circuit Breaker Tolerances: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.static_circuit_breaker_tolerances = {}
@@ -4798,7 +4798,7 @@ lseg_turquoise_recovery_gtp_v24_4.static_circuit_breaker_tolerances.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Static Reference Price: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.static_reference_price = {}
@@ -4829,7 +4829,7 @@ lseg_turquoise_recovery_gtp_v24_4.static_reference_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Not Applicable to Turquoise
 
 lseg_turquoise_recovery_gtp_v24_4.strike_price = {}
@@ -4860,7 +4860,7 @@ lseg_turquoise_recovery_gtp_v24_4.strike_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: MTF Common Symbol of the instrument.
 
 lseg_turquoise_recovery_gtp_v24_4.symbol = {}
@@ -4895,7 +4895,7 @@ lseg_turquoise_recovery_gtp_v24_4.symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 1: Reserved for future use.
 
 lseg_turquoise_recovery_gtp_v24_4.third_reserved_1 = {}
@@ -4923,7 +4923,7 @@ lseg_turquoise_recovery_gtp_v24_4.third_reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 4: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.third_reserved_4 = {}
@@ -4951,7 +4951,7 @@ lseg_turquoise_recovery_gtp_v24_4.third_reserved_4.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 8: Reserved for future use
 
 lseg_turquoise_recovery_gtp_v24_4.third_reserved_8 = {}
@@ -4979,7 +4979,7 @@ lseg_turquoise_recovery_gtp_v24_4.third_reserved_8.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Id: The tick structure applicable for the instrument.
 
 lseg_turquoise_recovery_gtp_v24_4.tick_id = {}
@@ -5014,7 +5014,7 @@ lseg_turquoise_recovery_gtp_v24_4.tick_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time the message was generated.
 
 lseg_turquoise_recovery_gtp_v24_4.timestamp = {}
@@ -5042,7 +5042,7 @@ lseg_turquoise_recovery_gtp_v24_4.timestamp.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High: Current trading day high price of all trades.
 
 lseg_turquoise_recovery_gtp_v24_4.trade_high = {}
@@ -5073,7 +5073,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_high.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High On Book Only: Current trading day high price excluding off-book trades.
 
 lseg_turquoise_recovery_gtp_v24_4.trade_high_on_book_only = {}
@@ -5104,7 +5104,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_high_on_book_only.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier of the trade.
 
 lseg_turquoise_recovery_gtp_v24_4.trade_id = {}
@@ -5132,7 +5132,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low: Current trading day low price of all trades.
 
 lseg_turquoise_recovery_gtp_v24_4.trade_low = {}
@@ -5163,7 +5163,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_low.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low On Book Only: Current trading day low price excluding off-book trades.
 
 lseg_turquoise_recovery_gtp_v24_4.trade_low_on_book_only = {}
@@ -5194,7 +5194,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_low_on_book_only.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: Qualifier of the trade.
 
 lseg_turquoise_recovery_gtp_v24_4.trade_qualifier = {}
@@ -5244,7 +5244,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_qualifier.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Type of the trade.
 
 lseg_turquoise_recovery_gtp_v24_4.trade_type = {}
@@ -5278,7 +5278,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date And Time: Date and time when the transaction was executed/agreed upon.
 
 lseg_turquoise_recovery_gtp_v24_4.trading_date_and_time = {}
@@ -5313,7 +5313,7 @@ lseg_turquoise_recovery_gtp_v24_4.trading_date_and_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Mode
 
 lseg_turquoise_recovery_gtp_v24_4.trading_mode = {}
@@ -5369,7 +5369,7 @@ lseg_turquoise_recovery_gtp_v24_4.trading_mode.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Current Trading status of the Instrument. Populated only when the message is sent
 -- at the end of individual order book snapshots during a trading session.
 
@@ -5441,7 +5441,7 @@ lseg_turquoise_recovery_gtp_v24_4.trading_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Category
 
 lseg_turquoise_recovery_gtp_v24_4.transaction_category = {}
@@ -5491,7 +5491,7 @@ lseg_turquoise_recovery_gtp_v24_4.transaction_category.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Identification Code: A unique trade identifier. The value will be right aligned.
 
 lseg_turquoise_recovery_gtp_v24_4.transaction_identification_code = {}
@@ -5526,7 +5526,7 @@ lseg_turquoise_recovery_gtp_v24_4.transaction_identification_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: Transaction execution timestamp as reported by the upstream system
 
 lseg_turquoise_recovery_gtp_v24_4.transaction_time = {}
@@ -5554,7 +5554,7 @@ lseg_turquoise_recovery_gtp_v24_4.transaction_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Turnover of all trades for the day.
 
 lseg_turquoise_recovery_gtp_v24_4.turnover = {}
@@ -5585,7 +5585,7 @@ lseg_turquoise_recovery_gtp_v24_4.turnover.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover On Book Only: Turnover for the day excluding off-book trades.
 
 lseg_turquoise_recovery_gtp_v24_4.turnover_on_book_only = {}
@@ -5616,7 +5616,7 @@ lseg_turquoise_recovery_gtp_v24_4.turnover_on_book_only.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 lseg_turquoise_recovery_gtp_v24_4.username = {}
@@ -5651,7 +5651,7 @@ lseg_turquoise_recovery_gtp_v24_4.username.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Instrument Id: Instrument identifier used by the source venue.
 
 lseg_turquoise_recovery_gtp_v24_4.venue_instrument_id = {}
@@ -5686,7 +5686,7 @@ lseg_turquoise_recovery_gtp_v24_4.venue_instrument_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue Of Execution: Identification of the venue where the transaction was executed.
 
 lseg_turquoise_recovery_gtp_v24_4.venue_of_execution = {}
@@ -5721,7 +5721,7 @@ lseg_turquoise_recovery_gtp_v24_4.venue_of_execution.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Cumulative volume of all trades for the trading day.
 
 lseg_turquoise_recovery_gtp_v24_4.volume = {}
@@ -5755,7 +5755,7 @@ lseg_turquoise_recovery_gtp_v24_4.volume.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume On Book Only: Cumulative volume for the trading day excluding off-book trades.
 
 lseg_turquoise_recovery_gtp_v24_4.volume_on_book_only = {}
@@ -5789,7 +5789,7 @@ lseg_turquoise_recovery_gtp_v24_4.volume_on_book_only.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: Volume weighted average price for the day for all trades.
 
 lseg_turquoise_recovery_gtp_v24_4.vwap = {}
@@ -5820,7 +5820,7 @@ lseg_turquoise_recovery_gtp_v24_4.vwap.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap On Book Only: Volume weighted average price for the day excluding off-book trades.
 
 lseg_turquoise_recovery_gtp_v24_4.vwap_on_book_only = {}
@@ -5856,7 +5856,7 @@ end
 -- Dissect Lseg Turquoise Recovery Gtp 24.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Snapshot Message: A snapshot of an instrument's statistics that is used for recovery
 
 lseg_turquoise_recovery_gtp_v24_4.statistics_snapshot_message = {}
@@ -6066,7 +6066,7 @@ lseg_turquoise_recovery_gtp_v24_4.statistics_snapshot_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allowed Book Types: Allowed Book Types Flags
 
 lseg_turquoise_recovery_gtp_v24_4.allowed_book_types = {}
@@ -6117,7 +6117,7 @@ lseg_turquoise_recovery_gtp_v24_4.allowed_book_types.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Directory Equities Message: Reference data for equity instruments, published on the
 -- recovery channel in place of the real time Instrument Directory message
 
@@ -6396,7 +6396,7 @@ lseg_turquoise_recovery_gtp_v24_4.instrument_directory_equities_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Fid Ii Trade Cross Message: Sent to indicate a MiFID compliant cross trade
 
 lseg_turquoise_recovery_gtp_v24_4.mi_fid_ii_trade_cross_message = {}
@@ -6622,7 +6622,7 @@ lseg_turquoise_recovery_gtp_v24_4.mi_fid_ii_trade_cross_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Ii Trade Message: Sent to represent different types of MiFID compliant trades published by
 -- markets
 
@@ -6849,7 +6849,7 @@ lseg_turquoise_recovery_gtp_v24_4.mifid_ii_trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags
 
 lseg_turquoise_recovery_gtp_v24_4.trade_flags = {}
@@ -6897,7 +6897,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_flags.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cross Message: Sent to indicate a cross trade execution
 
 lseg_turquoise_recovery_gtp_v24_4.trade_cross_message = {}
@@ -6983,7 +6983,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_cross_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent to indicate trades executed on supported markets
 
 lseg_turquoise_recovery_gtp_v24_4.trade_message = {}
@@ -7077,7 +7077,7 @@ lseg_turquoise_recovery_gtp_v24_4.trade_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
 -- for the specified instrument
 
@@ -7132,7 +7132,7 @@ lseg_turquoise_recovery_gtp_v24_4.order_book_clear_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Flags
 
 lseg_turquoise_recovery_gtp_v24_4.top_of_book_flags = {}
@@ -7194,7 +7194,7 @@ lseg_turquoise_recovery_gtp_v24_4.top_of_book_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Message: Used to update the level 1 service following any change to the consolidated
 -- Best Bid and Offer
 
@@ -7293,7 +7293,7 @@ lseg_turquoise_recovery_gtp_v24_4.top_of_book_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Incremental Message: Sent to instruct recipients to add a new displayable order to the
 -- retrospective order book
 
@@ -7380,7 +7380,7 @@ lseg_turquoise_recovery_gtp_v24_4.add_order_incremental_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status Message: Used to communicate scheduled and unscheduled session changes
 
 lseg_turquoise_recovery_gtp_v24_4.instrument_status_message = {}
@@ -7446,7 +7446,7 @@ lseg_turquoise_recovery_gtp_v24_4.instrument_status_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 lseg_turquoise_recovery_gtp_v24_4.system_event_message = {}
@@ -7496,7 +7496,7 @@ lseg_turquoise_recovery_gtp_v24_4.system_event_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay And Recovery Complete Message: Used by the server to indicate the successful completion of
 -- servicing a message replay or a recovery request.
 
@@ -7543,7 +7543,7 @@ lseg_turquoise_recovery_gtp_v24_4.replay_and_recovery_complete_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Response Message: Used by the server to respond to a snapshot request on the recovery
 -- channel.
 
@@ -7598,7 +7598,7 @@ lseg_turquoise_recovery_gtp_v24_4.recovery_response_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Used by the server to accept or reject a login request to the replay or
 -- recovery channel.
 
@@ -7641,7 +7641,7 @@ lseg_turquoise_recovery_gtp_v24_4.login_response_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Request Message: Used by the client to request data on the recovery channel.
 
 lseg_turquoise_recovery_gtp_v24_4.recovery_request_message = {}
@@ -7711,7 +7711,7 @@ lseg_turquoise_recovery_gtp_v24_4.recovery_request_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Used by the client to log in to the replay or recovery channel.
 
 lseg_turquoise_recovery_gtp_v24_4.login_request_message = {}
@@ -7753,7 +7753,7 @@ lseg_turquoise_recovery_gtp_v24_4.login_request_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_turquoise_recovery_gtp_v24_4.payload = {}
@@ -7828,7 +7828,7 @@ lseg_turquoise_recovery_gtp_v24_4.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Gtp Tcp Message Header
 
 lseg_turquoise_recovery_gtp_v24_4.message_header = {}
@@ -7874,7 +7874,7 @@ lseg_turquoise_recovery_gtp_v24_4.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Gtp Tcp Message
 
 lseg_turquoise_recovery_gtp_v24_4.message = {}
@@ -7940,7 +7940,7 @@ lseg_turquoise_recovery_gtp_v24_4.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header: Gtp Tcp Unit Header
 
 lseg_turquoise_recovery_gtp_v24_4.unit_header = {}
@@ -7994,7 +7994,7 @@ lseg_turquoise_recovery_gtp_v24_4.unit_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
 
 lseg_turquoise_recovery_gtp_v24_4.tcp_unit = {}
@@ -8107,7 +8107,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gtp Tcp Packet
 
 lseg_turquoise_recovery_gtp_v24_4.packet = {}

@@ -112,7 +112,7 @@ end
 -- Ltse CommonHeader Udp 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Block length
 
 ltse_commonheader_udp_v1_1.block_length = {}
@@ -140,7 +140,7 @@ ltse_commonheader_udp_v1_1.block_length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header Length: Total bytes in this header
 
 ltse_commonheader_udp_v1_1.header_length = {}
@@ -168,7 +168,7 @@ ltse_commonheader_udp_v1_1.header_length.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in this packet
 
 ltse_commonheader_udp_v1_1.message_count = {}
@@ -196,7 +196,7 @@ ltse_commonheader_udp_v1_1.message_count.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Number of bytes in the following message
 
 ltse_commonheader_udp_v1_1.message_length = {}
@@ -224,7 +224,7 @@ ltse_commonheader_udp_v1_1.message_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Memx Udp Message Type
 
 ltse_commonheader_udp_v1_1.message_type = {}
@@ -258,7 +258,7 @@ ltse_commonheader_udp_v1_1.message_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Raw message bytes
 
 ltse_commonheader_udp_v1_1.payload = {}
@@ -279,7 +279,7 @@ ltse_commonheader_udp_v1_1.payload.dissect = function(buffer, offset, packet, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 ltse_commonheader_udp_v1_1.schema_id = {}
@@ -307,7 +307,7 @@ ltse_commonheader_udp_v1_1.schema_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number
 
 ltse_commonheader_udp_v1_1.sequence_number = {}
@@ -335,7 +335,7 @@ ltse_commonheader_udp_v1_1.sequence_number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: session identifier
 
 ltse_commonheader_udp_v1_1.session_id = {}
@@ -363,7 +363,7 @@ ltse_commonheader_udp_v1_1.session_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 ltse_commonheader_udp_v1_1.template_id = {}
@@ -391,7 +391,7 @@ ltse_commonheader_udp_v1_1.template_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 ltse_commonheader_udp_v1_1.version = {}
@@ -424,7 +424,7 @@ end
 -- Dissect Ltse CommonHeader Udp 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 ltse_commonheader_udp_v1_1.sbe_header = {}
@@ -478,7 +478,7 @@ ltse_commonheader_udp_v1_1.sbe_header.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 ltse_commonheader_udp_v1_1.sbe_message = {}
@@ -538,7 +538,7 @@ ltse_commonheader_udp_v1_1.sbe_message.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Memx Udp Message
 
 ltse_commonheader_udp_v1_1.message = {}
@@ -607,7 +607,7 @@ ltse_commonheader_udp_v1_1.message.dissect = function(buffer, offset, packet, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Memx Udp Sequenced Message
 
 ltse_commonheader_udp_v1_1.sequenced_message = {}
@@ -671,7 +671,7 @@ ltse_commonheader_udp_v1_1.sequenced_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Shutdown: Memx Udp session shutdown: no further sequenced message will be sent for this
 -- session id
 
@@ -691,7 +691,7 @@ ltse_commonheader_udp_v1_1.session_shutdown.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Memx Udp heartbeat: the session is alive and no sequenced message follows the header
 
 ltse_commonheader_udp_v1_1.heartbeat = {}
@@ -710,7 +710,7 @@ ltse_commonheader_udp_v1_1.heartbeat.dissect = function(buffer, offset, packet, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Messages: Branch
 
 ltse_commonheader_udp_v1_1.sequenced_messages = {}
@@ -732,7 +732,7 @@ ltse_commonheader_udp_v1_1.sequenced_messages.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Memx Udp Common Header
 
 ltse_commonheader_udp_v1_1.common_header = {}
@@ -786,7 +786,7 @@ ltse_commonheader_udp_v1_1.common_header.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Memx Udp Packet
 
 ltse_commonheader_udp_v1_1.packet = {}

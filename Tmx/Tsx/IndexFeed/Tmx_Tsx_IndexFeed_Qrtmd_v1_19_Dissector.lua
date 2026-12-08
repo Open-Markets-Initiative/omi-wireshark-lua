@@ -204,7 +204,7 @@ end
 -- Tmx Tsx IndexFeed Qrtmd 1.19 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Value for the Index based on the latest ask price of the stocks comprising the Index.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.ask_price = {}
@@ -251,7 +251,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.ask_price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Value for the Index based on the latest bid price of the stocks comprising the Index.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.bid_price = {}
@@ -298,7 +298,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.bid_price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuation Identifier: Provides for fragmentation of a message exceeding the maximum
 -- transmission unit
 
@@ -331,7 +331,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.continuation_identifier.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Identifier: Code assigned to the originating exchange
 
 tmx_tsx_indexfeed_qrtmd_v1_19.exchange_identifier = {}
@@ -362,7 +362,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.exchange_identifier.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Level: Highest level of the index for the day.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.high_level = {}
@@ -409,7 +409,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.high_level.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Id: Identifies the index.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.index_id = {}
@@ -434,7 +434,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.index_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Level: The level of the index as of the time of the calculation.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.last_level = {}
@@ -481,7 +481,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.last_level.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Level: Lowest level of the index for the day.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.low_level = {}
@@ -528,7 +528,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.low_level.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Markers: Marks the message carrying the closing values.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.markers = {}
@@ -560,7 +560,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.markers.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total length of header and message business content, excluding Stx and Etx
 
 tmx_tsx_indexfeed_qrtmd_v1_19.message_length = {}
@@ -600,7 +600,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.message_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Unique code assigned to each message type, specific to each market service
 
 tmx_tsx_indexfeed_qrtmd_v1_19.message_type = {}
@@ -630,7 +630,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.message_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change: Net change from previous index level close.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.net_change = {}
@@ -677,7 +677,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.net_change.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Level: Level of the index at the first calculation of the day.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.open_level = {}
@@ -724,7 +724,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.open_level.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pe: Price/Earnings ratio for the index.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.pe = {}
@@ -771,7 +771,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.pe.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percent Trading: Percentage of the index constituents that are open.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.percent_trading = {}
@@ -818,7 +818,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.percent_trading.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qrtmd Etx: End of Qrtmd message
 
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx = {}
@@ -846,7 +846,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qrtmd Stx: Start of Qrtmd message
 
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx = {}
@@ -878,7 +878,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Identifier: Marks a normal transmission, and is always blank on a heartbeat
 
 tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier = {}
@@ -910,7 +910,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Assigned at service broadcast from 000000001 to 999999999, blank on a heartbeat
 
 tmx_tsx_indexfeed_qrtmd_v1_19.sequence_number = {}
@@ -950,7 +950,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.sequence_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Identifier: Service code identifying the market data service carried on the feed
 
 tmx_tsx_indexfeed_qrtmd_v1_19.service_identifier = {}
@@ -987,7 +987,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.service_identifier.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Value: Settlement open.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.settlement_value = {}
@@ -1034,7 +1034,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.settlement_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Opening Quote: Adjusted index open value.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.special_opening_quote = {}
@@ -1081,7 +1081,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.special_opening_quote.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Time of the index level calculation.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.time = {}
@@ -1113,7 +1113,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.time.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: Total dollar of shares traded for the index.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.value = {}
@@ -1153,7 +1153,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.value.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Total number of shares traded for the index.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.volume = {}
@@ -1193,7 +1193,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.volume.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield: Dividend Yield for the index, expressed as a percentage.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.yield = {}
@@ -1245,7 +1245,7 @@ end
 -- Dissect Tmx Tsx IndexFeed Qrtmd 1.19
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Of Index Summary Message: Indicates that the end of day Index is to follow.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.beginning_of_index_summary_message = {}
@@ -1264,7 +1264,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.beginning_of_index_summary_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- S And P Tsx Official Index Level Message: Level of an index as of the time of the calculation.
 
 tmx_tsx_indexfeed_qrtmd_v1_19.s_and_p_tsx_official_index_level_message = {}
@@ -1370,7 +1370,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.s_and_p_tsx_official_index_level_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 tmx_tsx_indexfeed_qrtmd_v1_19.message_body = {}
@@ -1391,7 +1391,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.message_body.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Twenty two byte ascii header carried on every Qrtmd message
 
 tmx_tsx_indexfeed_qrtmd_v1_19.message_header = {}
@@ -1457,7 +1457,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Qrtmd Udp Packet
 
 tmx_tsx_indexfeed_qrtmd_v1_19.packet = {}

@@ -269,7 +269,7 @@ end
 -- Cboe CfeFutures MulticastTop Spin 1.2.22 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Day Variance: Accrued day variance as of the start of the trading day (signed 64-bit
 -- decimal with twelve implied decimal places).
 
@@ -304,7 +304,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.accrued_day_variance.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: Ask price (may be a zero or negative price for some instruments).
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_long = {}
@@ -338,7 +338,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: Ask price (may be a zero or negative price for some instruments).
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_short = {}
@@ -372,7 +372,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ask_price_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Long: Number of contracts on the ask side of the inside book (a zero value denotes
 -- the Ask Price is invalid).
 
@@ -401,7 +401,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Quantity Short: Number of contracts on the ask side of the inside book (a zero value denotes
 -- the Ask Price is invalid).
 
@@ -430,7 +430,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ask_quantity_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Bid price (may be a zero or negative price for some instruments).
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_long = {}
@@ -464,7 +464,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Bid price (may be a zero or negative price for some instruments).
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_short = {}
@@ -498,7 +498,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.bid_price_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Long: Number of contracts on the bid side of the inside book (a zero value denotes
 -- the Bid Price is invalid).
 
@@ -527,7 +527,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity Short: Number of contracts on the bid side of the inside book (a zero value denotes
 -- the Bid Price is invalid).
 
@@ -556,7 +556,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.bid_quantity_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Volume: Total number of block contracts traded for the day.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.block_volume = {}
@@ -584,7 +584,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.block_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Price: The last trade on the day (in any session) will set the Close Price for the day
 -- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update
 -- Close Price.
@@ -620,7 +620,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.close_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Date: Populated for single leg instruments only. Zero-filled for spread instruments. The
 -- date that should be used in describing the future's third party symbol and the measurement period
 -- of the contract.
@@ -653,7 +653,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.contract_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Contract size of Instrument. Contract sizes less than 1 are represented with a 0
 -- value; refer to the product specification for the contract size.
 
@@ -682,7 +682,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.contract_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ecrp Volume: Total number of contracts traded for the day.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.ecrp_volume = {}
@@ -710,7 +710,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.ecrp_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Epoch Time: Number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.epoch_time = {}
@@ -738,7 +738,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.epoch_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration Date of Instrument.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.expiration_date = {}
@@ -769,7 +769,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.expiration_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Six character, base 62 symbol.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.feed_symbol = {}
@@ -794,7 +794,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.feed_symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.filler = {}
@@ -819,7 +819,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.filler.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Symbol: Twelve character textual definition of the symbol where the first six characters
 -- contain the product symbol, left justified, and padded on the right with spaces, and the right
 -- most six characters are the expiration date in YYMMDD format.
@@ -846,7 +846,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.futures_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The higher of highest bid price and highest trade price for the day. Block and ECRP
 -- trades (Trade Condition = B or E) do not update High Price.
 
@@ -881,7 +881,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.high_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue: Issue Values
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.issue = {}
@@ -909,7 +909,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.issue.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Condition: Last Trade Condition Values
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_condition = {}
@@ -962,7 +962,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_condition.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price Long: Price of last execution (this can be zero or negative for some
 -- instruments).
 
@@ -997,7 +997,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_long.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price Short: Price of last execution (this can be zero or negative for some
 -- instruments).
 
@@ -1032,7 +1032,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_price_short.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Size Long: Number of contracts traded on the last trade (if this value is 0 the Last
 -- Trade Price is invalid).
 
@@ -1061,7 +1061,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_long.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Size Short: Number of contracts traded on the last trade (if this value is 0 the Last
 -- Trade Price is invalid).
 
@@ -1090,7 +1090,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.last_trade_size_short.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Count: Values greater than 0 indicate this is a spread instrument.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.leg_count = {}
@@ -1118,7 +1118,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.leg_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Offset: Leg definitions, if any, begin at this offset from the beginning of the message.
 -- Possible values are 0 (no legs present) or 45 (spread instrument).
 
@@ -1147,7 +1147,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.leg_offset.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio (positive for buy, negative for sell).
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.leg_ratio = {}
@@ -1175,7 +1175,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.leg_ratio.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Symbol of leg.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.leg_symbol = {}
@@ -1200,7 +1200,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.leg_symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -1229,7 +1229,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing State: Listing State Values
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.listing_state = {}
@@ -1257,7 +1257,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.listing_state.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_status = {}
@@ -1292,7 +1292,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The lower of lowest offer price and lowest trade price for the day. Block and ECRP
 -- trades (Trade Condition = B or E) do not update Low Price.
 
@@ -1327,7 +1327,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.low_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.lower_price_limit = {}
@@ -1361,7 +1361,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.lower_price_limit.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.message_count = {}
@@ -1389,7 +1389,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.message_length = {}
@@ -1417,7 +1417,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.message_type = {}
@@ -1491,7 +1491,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Midnight Reference: Midnight Central Time reference time for subsequent Time messages, expressed
 -- as number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
 
@@ -1540,7 +1540,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.midnight_reference.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Elapsed Returns: Number of elapsed S&P 500 Index returns including the current day.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.num_elapsed_returns = {}
@@ -1568,7 +1568,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.num_elapsed_returns.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Final Returns: Number of S&P 500 Index returns used in the Final Settlement Value
 -- calculation.
 
@@ -1597,7 +1597,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.num_final_returns.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Prior Trade Date Open Interest for this symbol.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.open_interest = {}
@@ -1625,7 +1625,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.open_interest.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: The first trade on the day (in any session) will set the Open Price for the day
 -- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition = B or E) do not update
 -- Open Price.
@@ -1661,7 +1661,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.open_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Always zero.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.order_count = {}
@@ -1689,7 +1689,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.order_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.password = {}
@@ -1714,7 +1714,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.password.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Increment: Minimum Price Increment.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.price_increment = {}
@@ -1748,7 +1748,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.price_increment.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Symbol: Symbol for product or underlying security.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.report_symbol = {}
@@ -1773,7 +1773,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.report_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved.Value will always be zero.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_1 = {}
@@ -1801,7 +1801,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for use in other markets.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_3 = {}
@@ -1826,7 +1826,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.reserved_3.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.sequence = {}
@@ -1854,7 +1854,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.sequence.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.session_sub_id = {}
@@ -1879,7 +1879,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.session_sub_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_price = {}
@@ -1913,7 +1913,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject. All non-A status codes should be interpreted
 -- as a reject.
 
@@ -1948,7 +1948,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Six character, base 62 symbol.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.symbol = {}
@@ -1973,7 +1973,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.time_offset = {}
@@ -2001,7 +2001,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.time_offset.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Reference: Number of whole seconds from midnight Central Time.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference = {}
@@ -2039,7 +2039,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total number of contracts traded on the current business day.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.total_volume = {}
@@ -2067,7 +2067,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.total_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Current Trade Date
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.trade_date = {}
@@ -2098,7 +2098,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.trade_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading Status Values
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.trading_status = {}
@@ -2133,7 +2133,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.trading_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.unit = {}
@@ -2161,7 +2161,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.unit.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Timestamp: Unit timestamp expressed as number of whole seconds since the Epoch (Midnight,
 -- January 1, 1970 UTC).
 
@@ -2190,7 +2190,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.unit_timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.upper_price_limit = {}
@@ -2224,7 +2224,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.upper_price_limit.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe.
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.username = {}
@@ -2249,7 +2249,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.username.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp = {}
@@ -2303,7 +2303,7 @@ end
 -- Dissect Cboe CfeFutures MulticastTop Spin 1.2.22
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Summary Flags: Summary Flags bitfields
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.summary_flags = {}
@@ -2379,7 +2379,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.summary_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Summary Message: The End of Day Summary message is sent immediately after trading ends
 -- for a symbol. No more Market Update messages will follow an End of Day Summary message for a
 -- particular symbol.
@@ -2467,7 +2467,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.end_of_day_summary_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Message: Settlement messages are used to provide information concerning indicative,
 -- approved, or corrected daily and final settlement prices for CFE products.
 
@@ -2526,7 +2526,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.settlement_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Snapshot Long Message: A Market Snapshot message provides a snapshot of the price and size
 -- for the bid and ask, last trade price, total number of contracts traded, and the current trading
 -- status of a single symbol.
@@ -2618,7 +2618,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_long_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Snapshot Short Message: A Market Snapshot message provides a snapshot of the price and
 -- size for the bid and ask, last trade price, total number of contracts traded, and the current
 -- trading status of a single symbol.
@@ -2710,7 +2710,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.market_snapshot_short_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limits Message: The Price Limits message can be sent as a sequenced or un-sequenced
 -- message. It is sent out at the start of the session for products subject to price limits per the
 -- contract specifications.
@@ -2766,7 +2766,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.price_limits_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Variance Symbol Mapping Message: The Futures Variance Symbol Mapping message is used to
 -- disseminate symbol reference data for S&P 500 Variance Futures (VA Futures) symbols.
 
@@ -2833,7 +2833,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.futures_variance_symbol_mapping_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Leg
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.future_leg = {}
@@ -2885,7 +2885,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.future_leg.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Flags: Futures Flags bitfields
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.futures_flags = {}
@@ -2933,7 +2933,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.futures_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Instrument Definition Message: The Futures Instrument Definition message can be sent as a
 -- sequenced message or an un-sequenced message. It is sent as a sequenced message when the system
 -- starts up at the beginning of a trading session or if an instrument is created or modified during
@@ -3052,7 +3052,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.futures_instrument_definition_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a TOP event for a
 -- given clock second.
 
@@ -3106,7 +3106,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.time_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Reference Message: The Time Reference message is used to provide a midnight reference point
 -- for recipients of the feed. It is sent whenever the system starts up and when the system crosses
 -- a midnight boundary.
@@ -3176,7 +3176,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.time_reference_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
 -- spin requested have been sent. A Spin Finished message is only sent if a Spin Request was not
 -- rejected. Upon receipt of a Spin Finished message, any buffered multicast messages should be
@@ -3221,7 +3221,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_finished_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: The Spin Response message is sent in response to a participant's Spin
 -- Request message indicating whether a spin will be sent.
 
@@ -3272,7 +3272,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: The Spin Request message is used by a user's process to request
 -- transmission of a spin of the unit's order book.
 
@@ -3315,7 +3315,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: The Spin Image Available message is sent once per second and
 -- indicates through what sequence number a spin is available.
 
@@ -3358,7 +3358,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.spin_image_available_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
 -- in response to a Login message.
 
@@ -3401,7 +3401,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.login_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is the first message sent to the Spin Server by a user's process
 -- after the connection to the Spin Server is established. Failure to login before sending any other
 -- message type will result in the connection being dropped by the Spin Server. The format of the
@@ -3458,7 +3458,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.login_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.payload = {}
@@ -3529,7 +3529,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.message_header = {}
@@ -3575,7 +3575,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.message = {}
@@ -3639,7 +3639,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.heartbeat = {}
@@ -3658,7 +3658,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.messages = {}
@@ -3686,7 +3686,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.messages.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.packet_header = {}
@@ -3740,7 +3740,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_cfefutures_multicasttop_spin_v1_2_22.packet = {}

@@ -307,7 +307,7 @@ end
 -- Eex EexDerivatives Eobi Fbe 14.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side
 
 eex_eexderivatives_eobi_fbe_v14_1.aggressor_side = {}
@@ -345,7 +345,7 @@ eex_eexderivatives_eobi_fbe_v14_1.aggressor_side.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Time
 
 eex_eexderivatives_eobi_fbe_v14_1.aggressor_time = {}
@@ -380,7 +380,7 @@ eex_eexderivatives_eobi_fbe_v14_1.aggressor_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Trade Indicator
 
 eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator = {}
@@ -415,7 +415,7 @@ eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Num: Application sequence number per Market Segment / Partition
 
 eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num = {}
@@ -448,7 +448,7 @@ eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Reset Indicator: Indicates whether Application Sequence Number was reset for this Market
 -- Segment
 
@@ -487,7 +487,7 @@ eex_eexderivatives_eobi_fbe_v14_1.appl_seq_reset_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ord Type
 
 eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type = {}
@@ -522,7 +522,7 @@ eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px
 
 eex_eexderivatives_eobi_fbe_v14_1.bid_px = {}
@@ -566,7 +566,7 @@ eex_eexderivatives_eobi_fbe_v14_1.bid_px.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 eex_eexderivatives_eobi_fbe_v14_1.bid_size = {}
@@ -610,7 +610,7 @@ eex_eexderivatives_eobi_fbe_v14_1.bid_size.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Len: Total packet body length in bytes (header + messages)
 
 eex_eexderivatives_eobi_fbe_v14_1.body_len = {}
@@ -643,7 +643,7 @@ eex_eexderivatives_eobi_fbe_v14_1.body_len.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Completion Indicator: End-of-event marker (0 = more to follow, 1 = last packet of event)
 
 eex_eexderivatives_eobi_fbe_v14_1.completion_indicator = {}
@@ -681,7 +681,7 @@ eex_eexderivatives_eobi_fbe_v14_1.completion_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Date
 
 eex_eexderivatives_eobi_fbe_v14_1.contract_date = {}
@@ -717,7 +717,7 @@ eex_eexderivatives_eobi_fbe_v14_1.contract_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Request Type
 
 eex_eexderivatives_eobi_fbe_v14_1.cross_request_type = {}
@@ -755,7 +755,7 @@ eex_eexderivatives_eobi_fbe_v14_1.cross_request_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty
 
 eex_eexderivatives_eobi_fbe_v14_1.display_qty = {}
@@ -799,7 +799,7 @@ eex_eexderivatives_eobi_fbe_v14_1.display_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- DSCP: Copy of DSCP from IP protocol header
 
 eex_eexderivatives_eobi_fbe_v14_1.dscp = {}
@@ -832,7 +832,7 @@ eex_eexderivatives_eobi_fbe_v14_1.dscp.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id
 
 eex_eexderivatives_eobi_fbe_v14_1.exec_id = {}
@@ -867,7 +867,7 @@ eex_eexderivatives_eobi_fbe_v14_1.exec_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style
 
 eex_eexderivatives_eobi_fbe_v14_1.exercise_style = {}
@@ -905,7 +905,7 @@ eex_eexderivatives_eobi_fbe_v14_1.exercise_style.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fast Market Indicator
 
 eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator = {}
@@ -943,7 +943,7 @@ eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hhi Indicator
 
 eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator = {}
@@ -978,7 +978,7 @@ eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Px
 
 eex_eexderivatives_eobi_fbe_v14_1.high_px = {}
@@ -1022,7 +1022,7 @@ eex_eexderivatives_eobi_fbe_v14_1.high_px.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Qty
 
 eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty = {}
@@ -1066,7 +1066,7 @@ eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Implied Market Indicator
 
 eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator = {}
@@ -1104,7 +1104,7 @@ eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Input Source
 
 eex_eexderivatives_eobi_fbe_v14_1.input_source = {}
@@ -1139,7 +1139,7 @@ eex_eexderivatives_eobi_fbe_v14_1.input_source.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Scope Product Complex
 
 eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex = {}
@@ -1213,7 +1213,7 @@ eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Fragment
 
 eex_eexderivatives_eobi_fbe_v14_1.last_fragment = {}
@@ -1251,7 +1251,7 @@ eex_eexderivatives_eobi_fbe_v14_1.last_fragment.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Processed: Last message sequence number that was processed, regardless of
 -- message type
 
@@ -1285,7 +1285,7 @@ eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 eex_eexderivatives_eobi_fbe_v14_1.last_px = {}
@@ -1329,7 +1329,7 @@ eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Total executed matched quantity of this match event
 
 eex_eexderivatives_eobi_fbe_v14_1.last_qty = {}
@@ -1373,7 +1373,7 @@ eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Time
 
 eex_eexderivatives_eobi_fbe_v14_1.last_update_time = {}
@@ -1408,7 +1408,7 @@ eex_eexderivatives_eobi_fbe_v14_1.last_update_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price
 
 eex_eexderivatives_eobi_fbe_v14_1.leg_price = {}
@@ -1452,7 +1452,7 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Multiplier
 
 eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier = {}
@@ -1485,7 +1485,7 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty
 
 eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty = {}
@@ -1518,7 +1518,7 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id
 
 eex_eexderivatives_eobi_fbe_v14_1.leg_security_id = {}
@@ -1551,7 +1551,7 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_security_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type
 
 eex_eexderivatives_eobi_fbe_v14_1.leg_security_type = {}
@@ -1589,7 +1589,7 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_security_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 eex_eexderivatives_eobi_fbe_v14_1.leg_side = {}
@@ -1627,7 +1627,7 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol
 
 eex_eexderivatives_eobi_fbe_v14_1.leg_symbol = {}
@@ -1660,7 +1660,7 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Px
 
 eex_eexderivatives_eobi_fbe_v14_1.low_px = {}
@@ -1704,7 +1704,7 @@ eex_eexderivatives_eobi_fbe_v14_1.low_px.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Condition
 
 eex_eexderivatives_eobi_fbe_v14_1.market_condition = {}
@@ -1742,7 +1742,7 @@ eex_eexderivatives_eobi_fbe_v14_1.market_condition.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Market Segment identifier for the partition
 
 eex_eexderivatives_eobi_fbe_v14_1.market_segment_id = {}
@@ -1775,7 +1775,7 @@ eex_eexderivatives_eobi_fbe_v14_1.market_segment_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Market Condition
 
 eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition = {}
@@ -1813,7 +1813,7 @@ eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Sold Out Indicator
 
 eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator = {}
@@ -1848,7 +1848,7 @@ eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Sub Type
 
 eex_eexderivatives_eobi_fbe_v14_1.match_sub_type = {}
@@ -1898,7 +1898,7 @@ eex_eexderivatives_eobi_fbe_v14_1.match_sub_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Type
 
 eex_eexderivatives_eobi_fbe_v14_1.match_type = {}
@@ -1945,7 +1945,7 @@ eex_eexderivatives_eobi_fbe_v14_1.match_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 eex_eexderivatives_eobi_fbe_v14_1.maturity_date = {}
@@ -1981,7 +1981,7 @@ eex_eexderivatives_eobi_fbe_v14_1.maturity_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px
 
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_px = {}
@@ -2025,7 +2025,7 @@ eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size
 
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_size = {}
@@ -2069,7 +2069,7 @@ eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type
 
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_type = {}
@@ -2140,7 +2140,7 @@ eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Origin Type
 
 eex_eexderivatives_eobi_fbe_v14_1.md_origin_type = {}
@@ -2178,7 +2178,7 @@ eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num: Per-packet sequence number; 0xFFFFFFFF for unsequenced packets (heartbeats)
 
 eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num = {}
@@ -2211,7 +2211,7 @@ eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Price Model
 
 eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model = {}
@@ -2249,7 +2249,7 @@ eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Leg Reporting Type
 
 eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type = {}
@@ -2290,7 +2290,7 @@ eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Legs
 
 eex_eexderivatives_eobi_fbe_v14_1.no_legs = {}
@@ -2323,7 +2323,7 @@ eex_eexderivatives_eobi_fbe_v14_1.no_legs.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Entries
 
 eex_eexderivatives_eobi_fbe_v14_1.no_md_entries = {}
@@ -2356,7 +2356,7 @@ eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Related Sym
 
 eex_eexderivatives_eobi_fbe_v14_1.no_related_sym = {}
@@ -2389,7 +2389,7 @@ eex_eexderivatives_eobi_fbe_v14_1.no_related_sym.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Disclosed Trade Volume
 
 eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume = {}
@@ -2433,7 +2433,7 @@ eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Buy Orders
 
 eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders = {}
@@ -2466,7 +2466,7 @@ eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Buy Sides
 
 eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides = {}
@@ -2499,7 +2499,7 @@ eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Sell Orders
 
 eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders = {}
@@ -2532,7 +2532,7 @@ eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Sell Sides
 
 eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides = {}
@@ -2565,7 +2565,7 @@ eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Ord Type
 
 eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type = {}
@@ -2600,7 +2600,7 @@ eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px
 
 eex_eexderivatives_eobi_fbe_v14_1.offer_px = {}
@@ -2644,7 +2644,7 @@ eex_eexderivatives_eobi_fbe_v14_1.offer_px.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size
 
 eex_eexderivatives_eobi_fbe_v14_1.offer_size = {}
@@ -2688,7 +2688,7 @@ eex_eexderivatives_eobi_fbe_v14_1.offer_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opt Attribute
 
 eex_eexderivatives_eobi_fbe_v14_1.opt_attribute = {}
@@ -2721,7 +2721,7 @@ eex_eexderivatives_eobi_fbe_v14_1.opt_attribute.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 eex_eexderivatives_eobi_fbe_v14_1.ord_type = {}
@@ -2756,7 +2756,7 @@ eex_eexderivatives_eobi_fbe_v14_1.ord_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad1
 
 eex_eexderivatives_eobi_fbe_v14_1.pad1 = {}
@@ -2784,7 +2784,7 @@ eex_eexderivatives_eobi_fbe_v14_1.pad1.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad2
 
 eex_eexderivatives_eobi_fbe_v14_1.pad2 = {}
@@ -2812,7 +2812,7 @@ eex_eexderivatives_eobi_fbe_v14_1.pad2.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad3
 
 eex_eexderivatives_eobi_fbe_v14_1.pad3 = {}
@@ -2840,7 +2840,7 @@ eex_eexderivatives_eobi_fbe_v14_1.pad3.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad4
 
 eex_eexderivatives_eobi_fbe_v14_1.pad4 = {}
@@ -2868,7 +2868,7 @@ eex_eexderivatives_eobi_fbe_v14_1.pad4.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad5
 
 eex_eexderivatives_eobi_fbe_v14_1.pad5 = {}
@@ -2896,7 +2896,7 @@ eex_eexderivatives_eobi_fbe_v14_1.pad5.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad6
 
 eex_eexderivatives_eobi_fbe_v14_1.pad6 = {}
@@ -2924,7 +2924,7 @@ eex_eexderivatives_eobi_fbe_v14_1.pad6.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pad7
 
 eex_eexderivatives_eobi_fbe_v14_1.pad7 = {}
@@ -2952,7 +2952,7 @@ eex_eexderivatives_eobi_fbe_v14_1.pad7.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Partition identifier within the market segment
 
 eex_eexderivatives_eobi_fbe_v14_1.partition_id = {}
@@ -2985,7 +2985,7 @@ eex_eexderivatives_eobi_fbe_v14_1.partition_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Potential Security Trading Event
 
 eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event = {}
@@ -3023,7 +3023,7 @@ eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Display Qty
 
 eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty = {}
@@ -3067,7 +3067,7 @@ eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Price
 
 eex_eexderivatives_eobi_fbe_v14_1.prev_price = {}
@@ -3111,7 +3111,7 @@ eex_eexderivatives_eobi_fbe_v14_1.prev_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Price Hhi Indicator
 
 eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator = {}
@@ -3146,7 +3146,7 @@ eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 eex_eexderivatives_eobi_fbe_v14_1.price = {}
@@ -3190,7 +3190,7 @@ eex_eexderivatives_eobi_fbe_v14_1.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Complex
 
 eex_eexderivatives_eobi_fbe_v14_1.product_complex = {}
@@ -3264,7 +3264,7 @@ eex_eexderivatives_eobi_fbe_v14_1.product_complex.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call
 
 eex_eexderivatives_eobi_fbe_v14_1.put_or_call = {}
@@ -3302,7 +3302,7 @@ eex_eexderivatives_eobi_fbe_v14_1.put_or_call.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Scaling Factor
 
 eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor = {}
@@ -3335,7 +3335,7 @@ eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Price
 
 eex_eexderivatives_eobi_fbe_v14_1.related_price = {}
@@ -3379,7 +3379,7 @@ eex_eexderivatives_eobi_fbe_v14_1.related_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Price Type
 
 eex_eexderivatives_eobi_fbe_v14_1.related_price_type = {}
@@ -3417,7 +3417,7 @@ eex_eexderivatives_eobi_fbe_v14_1.related_price_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Security Id
 
 eex_eexderivatives_eobi_fbe_v14_1.related_security_id = {}
@@ -3450,7 +3450,7 @@ eex_eexderivatives_eobi_fbe_v14_1.related_security_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Time
 
 eex_eexderivatives_eobi_fbe_v14_1.request_time = {}
@@ -3485,7 +3485,7 @@ eex_eexderivatives_eobi_fbe_v14_1.request_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resting Cxl Qty
 
 eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty = {}
@@ -3529,7 +3529,7 @@ eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resting Hidden Qty
 
 eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty = {}
@@ -3573,7 +3573,7 @@ eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Desc
 
 eex_eexderivatives_eobi_fbe_v14_1.security_desc = {}
@@ -3608,7 +3608,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_desc.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Unique instrument identifier
 
 eex_eexderivatives_eobi_fbe_v14_1.security_id = {}
@@ -3641,7 +3641,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Mass Status
 
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_status = {}
@@ -3697,7 +3697,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_mass_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Mass Trading Event
 
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event = {}
@@ -3735,7 +3735,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Mass Trading Status
 
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status = {}
@@ -3842,7 +3842,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Reference Data Supplement
 
 eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement = {}
@@ -3878,7 +3878,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status
 
 eex_eexderivatives_eobi_fbe_v14_1.security_status = {}
@@ -3934,7 +3934,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Sub Type
 
 eex_eexderivatives_eobi_fbe_v14_1.security_sub_type = {}
@@ -3967,7 +3967,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_sub_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Event
 
 eex_eexderivatives_eobi_fbe_v14_1.security_trading_event = {}
@@ -4005,7 +4005,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 eex_eexderivatives_eobi_fbe_v14_1.security_trading_status = {}
@@ -4112,7 +4112,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 eex_eexderivatives_eobi_fbe_v14_1.security_type = {}
@@ -4153,7 +4153,7 @@ eex_eexderivatives_eobi_fbe_v14_1.security_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Method
 
 eex_eexderivatives_eobi_fbe_v14_1.settl_method = {}
@@ -4191,7 +4191,7 @@ eex_eexderivatives_eobi_fbe_v14_1.settl_method.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 eex_eexderivatives_eobi_fbe_v14_1.side = {}
@@ -4229,7 +4229,7 @@ eex_eexderivatives_eobi_fbe_v14_1.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sold Out Indicator
 
 eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator = {}
@@ -4264,7 +4264,7 @@ eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 eex_eexderivatives_eobi_fbe_v14_1.strike_price = {}
@@ -4308,7 +4308,7 @@ eex_eexderivatives_eobi_fbe_v14_1.strike_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: SBE template identifier of the packet header (e.g., 13004 RefreshHeader / 13005
 -- BeaconMessage)
 
@@ -4422,7 +4422,7 @@ eex_eexderivatives_eobi_fbe_v14_1.template_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tes Security Mass Status
 
 eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status = {}
@@ -4466,7 +4466,7 @@ eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tes Security Status
 
 eex_eexderivatives_eobi_fbe_v14_1.tes_security_status = {}
@@ -4510,7 +4510,7 @@ eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tes Trad Ses Status
 
 eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status = {}
@@ -4554,7 +4554,7 @@ eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tot No Orders
 
 eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders = {}
@@ -4587,7 +4587,7 @@ eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status
 
 eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status = {}
@@ -4628,7 +4628,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition
 
 eex_eexderivatives_eobi_fbe_v14_1.trade_condition = {}
@@ -4684,7 +4684,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trade_condition.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Hhi Indicator
 
 eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator = {}
@@ -4717,7 +4717,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 eex_eexderivatives_eobi_fbe_v14_1.trading_session_id = {}
@@ -4764,7 +4764,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id
 
 eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id = {}
@@ -4814,7 +4814,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Style
 
 eex_eexderivatives_eobi_fbe_v14_1.trading_style = {}
@@ -4858,7 +4858,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trading_style.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trans Bkd Time
 
 eex_eexderivatives_eobi_fbe_v14_1.trans_bkd_time = {}
@@ -4893,7 +4893,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trans_bkd_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Matching-engine transaction time in nanoseconds since Unix epoch
 
 eex_eexderivatives_eobi_fbe_v14_1.transact_time = {}
@@ -4928,7 +4928,7 @@ eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id
 
 eex_eexderivatives_eobi_fbe_v14_1.trd_match_id = {}
@@ -4961,7 +4961,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Execution Time
 
 eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time = {}
@@ -4996,7 +4996,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Prev Time Priority
 
 eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority = {}
@@ -5031,7 +5031,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Reg Ts Time Priority
 
 eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority = {}
@@ -5066,7 +5066,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Type
 
 eex_eexderivatives_eobi_fbe_v14_1.trd_type = {}
@@ -5136,7 +5136,7 @@ end
 -- Dissect Eex EexDerivatives Eobi Fbe 14.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Trade Entry Grp Comp
 
 eex_eexderivatives_eobi_fbe_v14_1.md_trade_entry_grp_comp = {}
@@ -5206,7 +5206,7 @@ eex_eexderivatives_eobi_fbe_v14_1.md_trade_entry_grp_comp.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Reversal
 
 eex_eexderivatives_eobi_fbe_v14_1.trade_reversal = {}
@@ -5286,7 +5286,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trade_reversal.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report
 
 eex_eexderivatives_eobi_fbe_v14_1.trade_report = {}
@@ -5376,7 +5376,7 @@ eex_eexderivatives_eobi_fbe_v14_1.trade_report.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book
 
 eex_eexderivatives_eobi_fbe_v14_1.top_of_book = {}
@@ -5454,7 +5454,7 @@ eex_eexderivatives_eobi_fbe_v14_1.top_of_book.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tes Trade Report
 
 eex_eexderivatives_eobi_fbe_v14_1.tes_trade_report = {}
@@ -5560,7 +5560,7 @@ eex_eexderivatives_eobi_fbe_v14_1.tes_trade_report.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Details Comp
 
 eex_eexderivatives_eobi_fbe_v14_1.order_details_comp = {}
@@ -5630,7 +5630,7 @@ eex_eexderivatives_eobi_fbe_v14_1.order_details_comp.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Order
 
 eex_eexderivatives_eobi_fbe_v14_1.snapshot_order = {}
@@ -5672,7 +5672,7 @@ eex_eexderivatives_eobi_fbe_v14_1.snapshot_order.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request
 
 eex_eexderivatives_eobi_fbe_v14_1.quote_request = {}
@@ -5734,7 +5734,7 @@ eex_eexderivatives_eobi_fbe_v14_1.quote_request.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Summary
 
 eex_eexderivatives_eobi_fbe_v14_1.product_summary = {}
@@ -5808,7 +5808,7 @@ eex_eexderivatives_eobi_fbe_v14_1.product_summary.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product State Change
 
 eex_eexderivatives_eobi_fbe_v14_1.product_state_change = {}
@@ -5882,7 +5882,7 @@ eex_eexderivatives_eobi_fbe_v14_1.product_state_change.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Order Execution
 
 eex_eexderivatives_eobi_fbe_v14_1.partial_order_execution = {}
@@ -5960,7 +5960,7 @@ eex_eexderivatives_eobi_fbe_v14_1.partial_order_execution.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Same Prio
 
 eex_eexderivatives_eobi_fbe_v14_1.order_modify_same_prio = {}
@@ -6018,7 +6018,7 @@ eex_eexderivatives_eobi_fbe_v14_1.order_modify_same_prio.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify
 
 eex_eexderivatives_eobi_fbe_v14_1.order_modify = {}
@@ -6092,7 +6092,7 @@ eex_eexderivatives_eobi_fbe_v14_1.order_modify.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Delete
 
 eex_eexderivatives_eobi_fbe_v14_1.order_mass_delete = {}
@@ -6138,7 +6138,7 @@ eex_eexderivatives_eobi_fbe_v14_1.order_mass_delete.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete
 
 eex_eexderivatives_eobi_fbe_v14_1.order_delete = {}
@@ -6192,7 +6192,7 @@ eex_eexderivatives_eobi_fbe_v14_1.order_delete.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add
 
 eex_eexderivatives_eobi_fbe_v14_1.order_add = {}
@@ -6242,7 +6242,7 @@ eex_eexderivatives_eobi_fbe_v14_1.order_add.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Mass Stat Grp Comp
 
 eex_eexderivatives_eobi_fbe_v14_1.sec_mass_stat_grp_comp = {}
@@ -6336,7 +6336,7 @@ eex_eexderivatives_eobi_fbe_v14_1.sec_mass_stat_grp_comp.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Instrument State Change
 
 eex_eexderivatives_eobi_fbe_v14_1.mass_instrument_state_change = {}
@@ -6432,7 +6432,7 @@ eex_eexderivatives_eobi_fbe_v14_1.mass_instrument_state_change.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Instrument Entry Grp Comp
 
 eex_eexderivatives_eobi_fbe_v14_1.md_instrument_entry_grp_comp = {}
@@ -6518,7 +6518,7 @@ eex_eexderivatives_eobi_fbe_v14_1.md_instrument_entry_grp_comp.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Summary
 
 eex_eexderivatives_eobi_fbe_v14_1.instrument_summary = {}
@@ -6630,7 +6630,7 @@ eex_eexderivatives_eobi_fbe_v14_1.instrument_summary.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument State Change
 
 eex_eexderivatives_eobi_fbe_v14_1.instrument_state_change = {}
@@ -6728,7 +6728,7 @@ eex_eexderivatives_eobi_fbe_v14_1.instrument_state_change.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat
 
 eex_eexderivatives_eobi_fbe_v14_1.heartbeat = {}
@@ -6778,7 +6778,7 @@ eex_eexderivatives_eobi_fbe_v14_1.heartbeat.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Order Execution
 
 eex_eexderivatives_eobi_fbe_v14_1.full_order_execution = {}
@@ -6856,7 +6856,7 @@ eex_eexderivatives_eobi_fbe_v14_1.full_order_execution.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Order Details Comp
 
 eex_eexderivatives_eobi_fbe_v14_1.remaining_order_details_comp = {}
@@ -6906,7 +6906,7 @@ eex_eexderivatives_eobi_fbe_v14_1.remaining_order_details_comp.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Summary
 
 eex_eexderivatives_eobi_fbe_v14_1.execution_summary = {}
@@ -7008,7 +7008,7 @@ eex_eexderivatives_eobi_fbe_v14_1.execution_summary.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Request
 
 eex_eexderivatives_eobi_fbe_v14_1.cross_request = {}
@@ -7082,7 +7082,7 @@ eex_eexderivatives_eobi_fbe_v14_1.cross_request.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Clearing Price
 
 eex_eexderivatives_eobi_fbe_v14_1.auction_clearing_price = {}
@@ -7156,7 +7156,7 @@ eex_eexderivatives_eobi_fbe_v14_1.auction_clearing_price.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Bbo
 
 eex_eexderivatives_eobi_fbe_v14_1.auction_bbo = {}
@@ -7238,7 +7238,7 @@ eex_eexderivatives_eobi_fbe_v14_1.auction_bbo.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Related Instrument Grp Comp
 
 eex_eexderivatives_eobi_fbe_v14_1.related_instrument_grp_comp = {}
@@ -7280,7 +7280,7 @@ eex_eexderivatives_eobi_fbe_v14_1.related_instrument_grp_comp.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Scaled Simple Instrument
 
 eex_eexderivatives_eobi_fbe_v14_1.add_scaled_simple_instrument = {}
@@ -7358,7 +7358,7 @@ eex_eexderivatives_eobi_fbe_v14_1.add_scaled_simple_instrument.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Flexible Instrument
 
 eex_eexderivatives_eobi_fbe_v14_1.add_flexible_instrument = {}
@@ -7452,7 +7452,7 @@ eex_eexderivatives_eobi_fbe_v14_1.add_flexible_instrument.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrmt Leg Grp Comp
 
 eex_eexderivatives_eobi_fbe_v14_1.instrmt_leg_grp_comp = {}
@@ -7546,7 +7546,7 @@ eex_eexderivatives_eobi_fbe_v14_1.instrmt_leg_grp_comp.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Complex Instrument
 
 eex_eexderivatives_eobi_fbe_v14_1.add_complex_instrument = {}
@@ -7638,7 +7638,7 @@ eex_eexderivatives_eobi_fbe_v14_1.add_complex_instrument.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 eex_eexderivatives_eobi_fbe_v14_1.payload = {}
@@ -7683,7 +7683,7 @@ eex_eexderivatives_eobi_fbe_v14_1.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header Comp
 
 eex_eexderivatives_eobi_fbe_v14_1.message_header_comp = {}
@@ -7733,7 +7733,7 @@ eex_eexderivatives_eobi_fbe_v14_1.message_header_comp.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Eurex Eobi Message
 
 eex_eexderivatives_eobi_fbe_v14_1.message = {}
@@ -7793,7 +7793,7 @@ eex_eexderivatives_eobi_fbe_v14_1.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eobi Header: EOBI PacketHeader MessageHeaderComp (BodyLen + TemplateID + MsgSeqNum) — first 8
 -- bytes of every Eurex T7 EOBI packet.
 
@@ -7844,7 +7844,7 @@ eex_eexderivatives_eobi_fbe_v14_1.eobi_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Eurex Eobi Packet Header
 
 eex_eexderivatives_eobi_fbe_v14_1.packet_header = {}
@@ -7922,7 +7922,7 @@ eex_eexderivatives_eobi_fbe_v14_1.packet_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Eurex Eobi Packet
 
 eex_eexderivatives_eobi_fbe_v14_1.packet = {}

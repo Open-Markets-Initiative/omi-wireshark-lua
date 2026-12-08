@@ -270,7 +270,7 @@ end
 -- Cboe CfeFutures MulticastDepthOfBook Pitch 1.2.22 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Day Variance: Accrued day variance as of the start of the trading day (signed 64-bit
 -- decimal with twelve implied decimal places).
 
@@ -305,7 +305,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.accrued_day_variance.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Volume: Total number of block and derived contracts traded for the day.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.block_volume = {}
@@ -333,7 +333,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.block_volume.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Long: Number of contracts canceled.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.canceled_quantity_long = {}
@@ -361,7 +361,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.canceled_quantity_long.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Short: Number of contracts canceled.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.canceled_quantity_short = {}
@@ -389,7 +389,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.canceled_quantity_short.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Price: The last trade on the day (in any session) will set the Close Price for the day
 -- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition=B or E) do not update
 -- Close Price.
@@ -425,7 +425,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.close_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Date: Populated for single leg instruments only. Zero-filled for spread instruments. The
 -- date that should be used in describing the future's third party symbol and the measurement period
 -- of the contract.
@@ -458,7 +458,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.contract_date.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Contract size of Instrument. Contract sizes less than 1 are represented with a 0
 -- value; refer to the product specification for the contract size.
 
@@ -487,7 +487,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.contract_size.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ecrp Volume: Total number of contracts traded for the day.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.ecrp_volume = {}
@@ -515,7 +515,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.ecrp_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Epoch Time: Number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.epoch_time = {}
@@ -543,7 +543,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.epoch_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of contracts executed.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.executed_quantity = {}
@@ -571,7 +571,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.executed_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: CFE generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the Trade Break message.
 
@@ -600,7 +600,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.execution_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration Date of Instrument.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.expiration_date = {}
@@ -631,7 +631,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.expiration_date.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Six character, base 62 symbol.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.feed_symbol = {}
@@ -656,7 +656,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.feed_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Symbol: Twelve character textual definition of the symbol where the first six characters
 -- contain the product symbol, left justified, and padded on the right with spaces, and the right
 -- most six characters are the expiration date in YYMMDD format.
@@ -683,7 +683,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.futures_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The higher of highest bid price and highest trade price for the day. Block and ECRP
 -- trades (Trade Condition=B or E) do not update High Price.
 
@@ -718,7 +718,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.high_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue: Issue Values
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.issue = {}
@@ -753,7 +753,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.issue.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Count: Values greater than 0 indicate this is a spread instrument.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.leg_count = {}
@@ -781,7 +781,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.leg_count.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Offset: Leg definitions, if any, begin at this offset from the beginning of the message.
 -- Possible values are 0 (no legs present) or 45 (spread instrument).
 
@@ -810,7 +810,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.leg_offset.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio (positive for buy, negative for sell).
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.leg_ratio = {}
@@ -838,7 +838,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.leg_ratio.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Symbol of leg.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.leg_symbol = {}
@@ -863,7 +863,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.leg_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -892,7 +892,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing State: Listing State Values
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.listing_state = {}
@@ -926,7 +926,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.listing_state.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The lower of lowest offer price and lowest trade price for the day. Block and ECRP
 -- trades (Trade Condition=B or E) do not update Low Price.
 
@@ -961,7 +961,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.low_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.lower_price_limit = {}
@@ -995,7 +995,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.lower_price_limit.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message_count = {}
@@ -1023,7 +1023,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message_count.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message_length = {}
@@ -1051,7 +1051,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message_type = {}
@@ -1152,7 +1152,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Midnight Reference: Midnight Central Time reference time for subsequent Time messages, expressed
 -- as number of whole seconds since the Epoch (Midnight January 1, 1970 UTC).
 
@@ -1201,7 +1201,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.midnight_reference.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Elapsed Returns: Number of elapsed S&P 500 Index returns including the current day.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.num_elapsed_returns = {}
@@ -1229,7 +1229,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.num_elapsed_returns.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Final Returns: Number of S&P 500 Index returns used in the Final Settlement Value
 -- calculation.
 
@@ -1258,7 +1258,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.num_final_returns.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Open Interest for this symbol.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.open_interest = {}
@@ -1286,7 +1286,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.open_interest.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: The first trade on the day (in any session) will set the Open Price for the day
 -- (valid only if Total Volume > 0). Block and ECRP trades (Trade Condition=B or E) do not update
 -- Open Price.
@@ -1322,7 +1322,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.open_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.order_id = {}
@@ -1350,7 +1350,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Increment: Minimum Price Increment.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.price_increment = {}
@@ -1384,7 +1384,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.price_increment.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The limit order price.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.price_long = {}
@@ -1418,7 +1418,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.price_long.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The limit order price.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.price_short = {}
@@ -1452,7 +1452,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.price_short.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Number of contracts being added to the book (may be less than the number entered).
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.quantity_long = {}
@@ -1480,7 +1480,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.quantity_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Number of contracts being added to the book (may be less than the number
 -- entered).
 
@@ -1509,7 +1509,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.quantity_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Symbol: Symbol for product or underlying security.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.report_symbol = {}
@@ -1534,7 +1534,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.report_symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved. Value will always be zero.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.reserved_1 = {}
@@ -1562,7 +1562,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.reserved_2 = {}
@@ -1587,7 +1587,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.reserved_2.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.reserved_3 = {}
@@ -1612,7 +1612,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.reserved_3.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.sequence = {}
@@ -1640,7 +1640,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.sequence.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.settlement_price = {}
@@ -1674,7 +1674,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.settlement_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Side Indicator Values
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.side_indicator = {}
@@ -1707,7 +1707,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.side_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Six character, base 62 symbol.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.symbol = {}
@@ -1732,7 +1732,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.time_offset = {}
@@ -1760,7 +1760,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.time_offset.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Reference: Number of whole seconds from midnight Central Time.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.time_reference = {}
@@ -1798,7 +1798,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.time_reference.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total number of contracts traded for the day, including block and ECRP trades.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.total_volume = {}
@@ -1826,7 +1826,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.total_volume.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Trade Condition Values
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trade_condition = {}
@@ -1876,7 +1876,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trade_condition.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Current Trade Date
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trade_date = {}
@@ -1907,7 +1907,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trade_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading Status Values
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trading_status = {}
@@ -1942,7 +1942,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trading_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.unit = {}
@@ -1970,7 +1970,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.unit.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Timestamp: Unit timestamp expressed as number of whole seconds since the Epoch (Midnight,
 -- January 1, 1970 UTC).
 
@@ -1999,7 +1999,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.unit_timestamp.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.upper_price_limit = {}
@@ -2033,7 +2033,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.upper_price_limit.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.timestamp = {}
@@ -2087,7 +2087,7 @@ end
 -- Dissect Cboe CfeFutures MulticastDepthOfBook Pitch 1.2.22
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The End of Session message is sent for each unit when the unit shuts
 -- down. No more sequenced messages will be delivered for this unit, but heartbeats from the unit
 -- may be received.
@@ -2131,7 +2131,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.end_of_session_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a Futures contract.
 
@@ -2190,7 +2190,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trading_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Summary Flags: Summary Flags bitfields
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.summary_flags = {}
@@ -2266,7 +2266,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.summary_flags.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Summary Message: The End of Day Summary message is sent immediately after trading ends
 -- for a symbol. No more Market Update messages will follow an End of Day Summary message for a
 -- particular symbol.
@@ -2354,7 +2354,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.end_of_day_summary_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message: The Open Interest message is sent to communicate a symbol's open interest,
 -- usually for the prior trading date.
 
@@ -2409,7 +2409,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.open_interest_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Message: Settlement messages are used to provide information concerning indicative,
 -- approved, or corrected daily and final settlement prices for CFE products.
 
@@ -2468,7 +2468,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.settlement_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution on CFE is broken.
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trade_break_message = {}
@@ -2514,7 +2514,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trade_break_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction End Message: The Transaction End message indicates that a transaction indicated by a
 -- previous Transaction Begin message has completed.
 
@@ -2557,7 +2557,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.transaction_end_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Begin Message: The Transaction Begin message indicates any subsequent messages, up to
 -- the accompanying Transaction End message, are all part of the same transaction block.
 
@@ -2600,7 +2600,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.transaction_begin_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Short Message: The Trade message provides information about executions that occur off of
 -- the CFE book (such as ECRP/Block trades). Trade messages are necessary to calculate CFE execution
 -- data.
@@ -2672,7 +2672,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trade_short_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Long Message: The Trade message provides information about executions that occur off of the
 -- CFE book (such as ECRP/Block trades). Trade messages are necessary to calculate CFE execution
 -- data.
@@ -2744,7 +2744,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.trade_long_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: The Delete Order message is sent whenever a booked order is cancelled or
 -- leaves the order book.
 
@@ -2791,7 +2791,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.delete_order_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -2846,7 +2846,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.modify_order_short_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Long Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -2901,7 +2901,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.modify_order_long_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Short Message: Reduce Size messages are sent when a visible order on the CFE book is
 -- partially reduced.
 
@@ -2952,7 +2952,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.reduce_size_short_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Long Message: Reduce Size messages are sent when a visible order on the CFE book is
 -- partially reduced.
 
@@ -3003,7 +3003,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.reduce_size_long_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed messages are sent when an order on the CFE book is
 -- executed in whole or in part.
 
@@ -3062,7 +3062,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.order_executed_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
 -- CFE book.
 
@@ -3125,7 +3125,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.add_order_short_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Message: An Add Order message represents a newly accepted visible order on the CFE
 -- book.
 
@@ -3188,7 +3188,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.add_order_long_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limits Message: The Price Limits message is sent out at the start of a session for products
 -- subject to price limits per the contract specifications.
 
@@ -3243,7 +3243,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.price_limits_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Variance Symbol Mapping Message: The Futures Variance Symbol Mapping message is used to
 -- disseminate symbol reference data for S&P 500 Variance Futures (VA Futures) symbols.
 
@@ -3310,7 +3310,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.futures_variance_symbol_mappi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Future Leg
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.future_leg = {}
@@ -3362,7 +3362,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.future_leg.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Flags: Futures Flags bitfields
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.futures_flags = {}
@@ -3410,7 +3410,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.futures_flags.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Instrument Definition Message: The Futures Instrument Definition message can be sent as a
 -- sequenced message or an un-sequenced message. It is sent as a sequenced message when the system
 -- starts up at the beginning of a trading session or an the instrument is created or modified
@@ -3529,7 +3529,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.futures_instrument_definition
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
 -- CFE book in the unit specified in the Sequenced Unit Header message header.
 
@@ -3572,7 +3572,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.unit_clear_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
 -- given clock second.
 
@@ -3626,7 +3626,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.time_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Reference Message: The Time Reference message is used to provide a midnight reference point
 -- for recipients of the feed. It is sent whenever the system starts up and when the system crosses
 -- a midnight boundary.
@@ -3696,7 +3696,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.time_reference_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.payload = {}
@@ -3803,7 +3803,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message_header = {}
@@ -3849,7 +3849,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message = {}
@@ -3919,7 +3919,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.heartbeat = {}
@@ -3938,7 +3938,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.messages = {}
@@ -3966,7 +3966,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.messages.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.packet_header = {}
@@ -4023,7 +4023,7 @@ cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_22.packet = {}

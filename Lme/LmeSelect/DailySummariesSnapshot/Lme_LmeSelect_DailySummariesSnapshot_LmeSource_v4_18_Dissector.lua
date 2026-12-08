@@ -180,7 +180,7 @@ end
 -- Lme LmeSelect DailySummariesSnapshot LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Band Count: Number of warrant bands.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count = {}
@@ -208,7 +208,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date: The business date for which the open interest is being reported, as YYYYMMDD.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date = {}
@@ -239,7 +239,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Type: Trading volume calculation type.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type = {}
@@ -272,7 +272,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Code: Contract to which the instrument belongs.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_code = {}
@@ -297,7 +297,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Type: Constant contract type.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type = {}
@@ -330,7 +330,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code: The currency code according to ISO 4217.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.currency_code = {}
@@ -355,7 +355,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.currency_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Band Count: Number of open interest date bands.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count = {}
@@ -383,7 +383,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Expiry date, as YYYYMMDD.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date = {}
@@ -419,7 +419,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Filler aligning the sequence number to a four byte boundary
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler = {}
@@ -447,7 +447,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- From Date: The date from which open interest volume for the period is calculated, inclusive, as
 -- YYYYMMDD.
 
@@ -479,7 +479,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument to which the open interest applies.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id = {}
@@ -512,7 +512,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Sequence number in the real-time channel with which the refresh is synchronised.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num = {}
@@ -540,7 +540,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Position Band Count: Number of bands for long position.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count = {}
@@ -568,7 +568,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Position Lower Value: Long position lower band percentage value, in implicit six decimal
 -- place format.
 
@@ -603,7 +603,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Position Prompt Date Count: Number of prompt dates.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count = {}
@@ -631,7 +631,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_c
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Position Upper Value: Long position upper band percentage value, in implicit six decimal
 -- place format.
 
@@ -666,7 +666,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Value: Lower band percentage value, in implicit six decimal place format.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value = {}
@@ -700,7 +700,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count = {}
@@ -728,7 +728,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Message length, including this field
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size = {}
@@ -756,7 +756,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of message, selecting the payload that follows the message header
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type = {}
@@ -794,7 +794,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no = {}
@@ -822,7 +822,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Type: Type of open interest. The specification names this field Type; it is
 -- qualified here because the Reference FX Rate and Warrant Band messages give a Type of their own
 -- carrying different sets of values.
@@ -857,7 +857,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Count: Number of market participants holding long positions in the given band and
 -- prompt.
 
@@ -886,7 +886,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet, including this field
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size = {}
@@ -914,7 +914,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: The product code. This identifies the metal for the instrument.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.product_code = {}
@@ -939,7 +939,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.product_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prompt Date Label: Prompt date label.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.prompt_date_label = {}
@@ -974,7 +974,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.prompt_date_label.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
 -- to the nearest microsecond
 
@@ -1003,7 +1003,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.send_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num = {}
@@ -1031,7 +1031,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Position Band Count: Number of bands for short position.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count = {}
@@ -1059,7 +1059,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Position Lower Value: Short position lower band percentage value, in implicit six decimal
 -- place format.
 
@@ -1094,7 +1094,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Position Prompt Date Count: Number of prompt dates.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count = {}
@@ -1122,7 +1122,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Position Upper Value: Short position upper band percentage value, in implicit six decimal
 -- place format. The specification describes this field as the long position upper band percentage
 -- value, repeating the wording of the long band; the field is the short band's upper value.
@@ -1158,7 +1158,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- To Date: The date to which open interest volume for the period is calculated, inclusive, as
 -- YYYYMMDD.
 
@@ -1190,7 +1190,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: The trade date for which the trading volume is being reported, as YYYYMMDD.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date = {}
@@ -1221,7 +1221,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unreported Warrants: Percentage of total live, on warrant, stock that remains unreported, in
 -- implicit six decimal place format. Applicable to Type WB, otherwise null.
 
@@ -1266,7 +1266,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Value: Upper band percentage value, in implicit six decimal place format. Null for Type WC
 -- or WT if one hundred.
 
@@ -1311,7 +1311,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Number of open positions expressed in lots.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume = {}
@@ -1344,7 +1344,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Band Type: Type of warrant band. The specification names this field Type; it is qualified
 -- here because the Reference FX Rate and Open Interest messages give a Type of their own carrying
 -- different sets of values.
@@ -1382,7 +1382,7 @@ end
 -- Dissect Lme LmeSelect DailySummariesSnapshot LmeSource 4.18
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complete Message: Published to mark the end of a refresh cycle.
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.refresh_complete_message = {}
@@ -1424,7 +1424,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.refresh_complete_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume Message: Provides the traded volume in lots for matched trades in futures and
 -- options instruments. All trades resulting from Cross Order execution, whether off-book or not,
 -- are included in the trading volume calculation.
@@ -1496,7 +1496,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trading_volume_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Bands: One warrant band, giving the percentage range and the number of participants whose
 -- warrant concentration falls within it
 
@@ -1553,7 +1553,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_bands.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warrant Band Message: Reports the number of market participants holding a significant percentage
 -- of warrants and positions along the front of the curve, being Tom, Cash and Cash plus one day.
 
@@ -1630,7 +1630,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.warrant_band_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Prompt Dates: One prompt date of a short position band and the number of participants
 -- holding short positions in it
 
@@ -1687,7 +1687,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_prompt_dates.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Position Bands: One short position band, giving the percentage range of Market Open
 -- Interest and the prompt dates participants hold short positions in
 
@@ -1760,7 +1760,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_bands.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Prompt Dates: One prompt date of a long position band and the number of participants holding
 -- long positions in it
 
@@ -1817,7 +1817,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_prompt_dates.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Position Bands: One long position band, giving the percentage range of Market Open Interest
 -- and the prompt dates participants hold long positions in
 
@@ -1890,7 +1890,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_bands.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Band Message: Reports the number of market participants holding futures positions as a
 -- percentage of Market Open Interest.
 
@@ -1973,7 +1973,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.position_band_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Bands: One open interest date band, giving the open interest volume for the period between
 -- two dates
 
@@ -2030,7 +2030,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_bands.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Band Message: Reports open interest for all futures trades by product between given
 -- dates. Open interest volumes are provided per currency, by contract code, and not aggregated
 -- across currencies.
@@ -2113,7 +2113,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_band_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message: Reports Exchange and Market Open Interest for open positions in futures
 -- and options contracts. Exchange open interest volumes are provided per currency, by contract
 -- code, and not aggregated across currencies, whereas market open interest volumes are aggregated
@@ -2182,7 +2182,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
 -- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
 -- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
@@ -2227,7 +2227,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.sequence_reset_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.payload = {}
@@ -2253,7 +2253,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.payload.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: LMEsource message header, giving the size of the message and its type
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message_header = {}
@@ -2299,7 +2299,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: LMEsource application messages carried by this packet; a message is never fragmented
 -- across packets
 
@@ -2363,7 +2363,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
 -- carries, the sequence number of the first of them and the time the packet was sent
 
@@ -2422,7 +2422,7 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.packet_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
 
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.packet = {}

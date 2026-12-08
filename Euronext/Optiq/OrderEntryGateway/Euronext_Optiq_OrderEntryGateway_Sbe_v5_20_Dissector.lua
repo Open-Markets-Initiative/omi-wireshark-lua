@@ -587,7 +587,7 @@ end
 -- Euronext Optiq OrderEntryGateway Sbe 5.20 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Number
 
 euronext_optiq_orderentrygateway_sbe_v5_20.account_number = {}
@@ -633,7 +633,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.account_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Number Cross
 
 euronext_optiq_orderentrygateway_sbe_v5_20.account_number_cross = {}
@@ -679,7 +679,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.account_number_cross.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.account_type = {}
@@ -719,7 +719,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.account_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type Cross
 
 euronext_optiq_orderentrygateway_sbe_v5_20.account_type_cross = {}
@@ -778,7 +778,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.account_type_cross.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type Optional: accountType
 
 euronext_optiq_orderentrygateway_sbe_v5_20.account_type_optional = {}
@@ -837,7 +837,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.account_type_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Phase
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ack_phase = {}
@@ -893,7 +893,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ack_phase.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ack_type = {}
@@ -944,7 +944,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ack_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.action_type = {}
@@ -978,7 +978,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.action_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Afq Reason
 
 euronext_optiq_orderentrygateway_sbe_v5_20.afq_reason = {}
@@ -1014,7 +1014,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.afq_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Error Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.bid_error_code = {}
@@ -1047,7 +1047,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.bid_error_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Order Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.bid_order_id = {}
@@ -1080,7 +1080,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.bid_order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px
 
 euronext_optiq_orderentrygateway_sbe_v5_20.bid_px = {}
@@ -1113,7 +1113,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.bid_px.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Quantity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.bid_quantity = {}
@@ -1146,7 +1146,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.bid_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 euronext_optiq_orderentrygateway_sbe_v5_20.bid_size = {}
@@ -1179,7 +1179,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.bid_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the root of the message contained before repeating groups or
 -- variable-length fields
 
@@ -1208,7 +1208,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.block_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length Short: blockLength
 
 euronext_optiq_orderentrygateway_sbe_v5_20.block_length_short = {}
@@ -1236,7 +1236,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.block_length_short.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book In
 
 euronext_optiq_orderentrygateway_sbe_v5_20.book_in = {}
@@ -1264,7 +1264,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.book_in.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book In Optional: bookIn
 
 euronext_optiq_orderentrygateway_sbe_v5_20.book_in_optional = {}
@@ -1297,7 +1297,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.book_in_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Out Time
 
 euronext_optiq_orderentrygateway_sbe_v5_20.book_out_time = {}
@@ -1325,7 +1325,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.book_out_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Out Time Optional: bookOUTTime
 
 euronext_optiq_orderentrygateway_sbe_v5_20.book_out_time_optional = {}
@@ -1358,7 +1358,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.book_out_time_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Action
 
 euronext_optiq_orderentrygateway_sbe_v5_20.breach_action = {}
@@ -1396,7 +1396,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.breach_action.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breach Status
 
 euronext_optiq_orderentrygateway_sbe_v5_20.breach_status = {}
@@ -1429,7 +1429,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.breach_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Collar Price
 
 euronext_optiq_orderentrygateway_sbe_v5_20.breached_collar_price = {}
@@ -1462,7 +1462,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.breached_collar_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Revision Flag
 
 euronext_optiq_orderentrygateway_sbe_v5_20.buy_revision_flag = {}
@@ -1503,7 +1503,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.buy_revision_flag.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bypass Indicator
 
 euronext_optiq_orderentrygateway_sbe_v5_20.bypass_indicator = {}
@@ -1536,7 +1536,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.bypass_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ccpid
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ccpid = {}
@@ -1589,7 +1589,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ccpid.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Centralisation Date
 
 euronext_optiq_orderentrygateway_sbe_v5_20.centralisation_date = {}
@@ -1635,7 +1635,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.centralisation_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Msg Seq Num
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cl_msg_seq_num = {}
@@ -1663,7 +1663,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cl_msg_seq_num.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.clearing_firm_id = {}
@@ -1709,7 +1709,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.clearing_firm_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Instruction
 
 euronext_optiq_orderentrygateway_sbe_v5_20.clearing_instruction = {}
@@ -1762,7 +1762,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.clearing_instruction.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.client_id = {}
@@ -1808,7 +1808,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.client_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Identification Short Code Cross
 
 euronext_optiq_orderentrygateway_sbe_v5_20.client_identification_short_code_cross = {}
@@ -1841,7 +1841,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.client_identification_short_code_cros
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Identification Shortcode
 
 euronext_optiq_orderentrygateway_sbe_v5_20.client_identification_shortcode = {}
@@ -1874,7 +1874,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.client_identification_shortcode.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.client_order_id = {}
@@ -1902,7 +1902,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.client_order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id Optional: clientOrderID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.client_order_id_optional = {}
@@ -1935,7 +1935,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.client_order_id_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Rej Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.collar_rej_type = {}
@@ -1973,7 +1973,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.collar_rej_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.contract_id = {}
@@ -2006,7 +2006,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.contract_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Symbol Index
 
 euronext_optiq_orderentrygateway_sbe_v5_20.contract_symbol_index = {}
@@ -2034,7 +2034,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.contract_symbol_index.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterpart Firm Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.counterpart_firm_id = {}
@@ -2080,7 +2080,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.counterpart_firm_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Mmp Position
 
 euronext_optiq_orderentrygateway_sbe_v5_20.current_mmp_position = {}
@@ -2113,7 +2113,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.current_mmp_position.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.declaration_id = {}
@@ -2141,7 +2141,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.declaration_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Id Optional: declarationID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.declaration_id_optional = {}
@@ -2174,7 +2174,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.declaration_id_optional.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Status
 
 euronext_optiq_orderentrygateway_sbe_v5_20.declaration_status = {}
@@ -2218,7 +2218,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.declaration_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Qty
 
 euronext_optiq_orderentrygateway_sbe_v5_20.disclosed_qty = {}
@@ -2251,7 +2251,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.disclosed_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emm
 
 euronext_optiq_orderentrygateway_sbe_v5_20.emm = {}
@@ -2292,7 +2292,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.emm.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Emm Optional: eMM
 
 euronext_optiq_orderentrygateway_sbe_v5_20.emm_optional = {}
@@ -2354,7 +2354,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.emm_optional.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Client
 
 euronext_optiq_orderentrygateway_sbe_v5_20.end_client = {}
@@ -2400,7 +2400,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.end_client.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Time Vwap
 
 euronext_optiq_orderentrygateway_sbe_v5_20.end_time_vwap = {}
@@ -2433,7 +2433,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.end_time_vwap.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Entering Counterparty
 
 euronext_optiq_orderentrygateway_sbe_v5_20.entering_counterparty = {}
@@ -2479,7 +2479,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.entering_counterparty.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.error_code = {}
@@ -2507,7 +2507,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.error_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code Optional: errorCode
 
 euronext_optiq_orderentrygateway_sbe_v5_20.error_code_optional = {}
@@ -2540,7 +2540,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.error_code_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Escb Membership
 
 euronext_optiq_orderentrygateway_sbe_v5_20.escb_membership = {}
@@ -2573,7 +2573,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.escb_membership.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Evaluated Price
 
 euronext_optiq_orderentrygateway_sbe_v5_20.evaluated_price = {}
@@ -2606,7 +2606,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.evaluated_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.exchange_id = {}
@@ -2647,7 +2647,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.exchange_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Ioi Id Optional: exchangeIOIID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.exchange_ioi_id_optional = {}
@@ -2680,7 +2680,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.exchange_ioi_id_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.execution_id = {}
@@ -2708,7 +2708,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.execution_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id Optional: executionID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.execution_id_optional = {}
@@ -2741,7 +2741,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.execution_id_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Phase
 
 euronext_optiq_orderentrygateway_sbe_v5_20.execution_phase = {}
@@ -2777,7 +2777,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.execution_phase.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Within Firm Short Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.execution_within_firm_short_code = {}
@@ -2805,7 +2805,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.execution_within_firm_short_code.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Within Firm Short Code Optional: executionWithinFirmShortCode
 
 euronext_optiq_orderentrygateway_sbe_v5_20.execution_within_firm_short_code_optional = {}
@@ -2838,7 +2838,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.execution_within_firm_short_code_opti
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Family Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.family_id = {}
@@ -2884,7 +2884,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.family_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Execution Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.final_execution_id = {}
@@ -2917,7 +2917,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.final_execution_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Final Symbol Index
 
 euronext_optiq_orderentrygateway_sbe_v5_20.final_symbol_index = {}
@@ -2950,7 +2950,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.final_symbol_index.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.firm_id = {}
@@ -2991,7 +2991,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.firm_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id Optional: firmID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.firm_id_optional = {}
@@ -3037,7 +3037,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.firm_id_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id Publication
 
 euronext_optiq_orderentrygateway_sbe_v5_20.firm_id_publication = {}
@@ -3070,7 +3070,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.firm_id_publication.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Total bytes of packet including this header
 
 euronext_optiq_orderentrygateway_sbe_v5_20.frame = {}
@@ -3098,7 +3098,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.frame.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Text
 
 euronext_optiq_orderentrygateway_sbe_v5_20.free_text = {}
@@ -3144,7 +3144,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.free_text.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Text Cross
 
 euronext_optiq_orderentrygateway_sbe_v5_20.free_text_cross = {}
@@ -3190,7 +3190,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.free_text_cross.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Trade Amount
 
 euronext_optiq_orderentrygateway_sbe_v5_20.gross_trade_amount = {}
@@ -3223,7 +3223,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.gross_trade_amount.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Guarantee Flag
 
 euronext_optiq_orderentrygateway_sbe_v5_20.guarantee_flag = {}
@@ -3256,7 +3256,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.guarantee_flag.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Guarantee Flag Optional: guaranteeFlag
 
 euronext_optiq_orderentrygateway_sbe_v5_20.guarantee_flag_optional = {}
@@ -3294,7 +3294,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.guarantee_flag_optional.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Input Price Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.input_price_type = {}
@@ -3327,7 +3327,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.input_price_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Group Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.instrument_group_code = {}
@@ -3373,7 +3373,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.instrument_group_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Decision W Firm Short Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.investment_decision_w_firm_short_code = {}
@@ -3406,7 +3406,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.investment_decision_w_firm_short_code
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ioi_id = {}
@@ -3434,7 +3434,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ioi_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Id Optional: iOIID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ioi_id_optional = {}
@@ -3467,7 +3467,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ioi_id_optional.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Quality Indication
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ioi_quality_indication = {}
@@ -3508,7 +3508,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ioi_quality_indication.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Quantity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ioi_quantity = {}
@@ -3543,7 +3543,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ioi_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Side
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ioi_side = {}
@@ -3577,7 +3577,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ioi_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Transaction Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ioi_transaction_type = {}
@@ -3611,7 +3611,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ioi_transaction_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ioi Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ioi_type = {}
@@ -3648,7 +3648,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ioi_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kill Reason
 
 euronext_optiq_orderentrygateway_sbe_v5_20.kill_reason = {}
@@ -3708,7 +3708,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.kill_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Book In Time
 
 euronext_optiq_orderentrygateway_sbe_v5_20.last_book_in_time = {}
@@ -3736,7 +3736,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.last_book_in_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Cl Msg Seq Num
 
 euronext_optiq_orderentrygateway_sbe_v5_20.last_cl_msg_seq_num = {}
@@ -3764,7 +3764,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.last_cl_msg_seq_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num
 
 euronext_optiq_orderentrygateway_sbe_v5_20.last_msg_seq_num = {}
@@ -3792,7 +3792,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.last_msg_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Msg Seq Num Optional: lastMsgSeqNum
 
 euronext_optiq_orderentrygateway_sbe_v5_20.last_msg_seq_num_optional = {}
@@ -3825,7 +3825,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.last_msg_seq_num_optional.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares
 
 euronext_optiq_orderentrygateway_sbe_v5_20.last_shares = {}
@@ -3853,7 +3853,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.last_shares.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Px
 
 euronext_optiq_orderentrygateway_sbe_v5_20.last_traded_px = {}
@@ -3881,7 +3881,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.last_traded_px.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Traded Quantity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.last_traded_quantity = {}
@@ -3914,7 +3914,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.last_traded_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leaves_qty = {}
@@ -3942,7 +3942,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leaves_qty.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Bid Order Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_bid_order_id = {}
@@ -3975,7 +3975,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_bid_order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Error Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_error_code = {}
@@ -4008,7 +4008,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_error_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_instrument_id = {}
@@ -4041,7 +4041,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_instrument_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Last Px
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_last_px = {}
@@ -4074,7 +4074,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_last_px.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Last Qty
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_last_qty = {}
@@ -4107,7 +4107,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_last_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Last Trading Date
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_last_trading_date = {}
@@ -4153,7 +4153,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_last_trading_date.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Offer Order Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_offer_order_id = {}
@@ -4186,7 +4186,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_offer_order_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_price = {}
@@ -4214,7 +4214,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price Optional: legPrice
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_price_optional = {}
@@ -4247,7 +4247,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_price_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Put Or Call
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_put_or_call = {}
@@ -4285,7 +4285,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_put_or_call.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_ratio = {}
@@ -4313,7 +4313,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_ratio.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Optional: legRatio
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_ratio_optional = {}
@@ -4346,7 +4346,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_ratio_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_security_type = {}
@@ -4380,7 +4380,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_security_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_side = {}
@@ -4413,7 +4413,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side Optional: legSide
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_side_optional = {}
@@ -4451,7 +4451,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_side_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Strike Price
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_strike_price = {}
@@ -4484,7 +4484,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_strike_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol Index
 
 euronext_optiq_orderentrygateway_sbe_v5_20.leg_symbol_index = {}
@@ -4512,7 +4512,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.leg_symbol_index.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lis Transaction Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.lis_transaction_id = {}
@@ -4545,7 +4545,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.lis_transaction_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Log Out Reason Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.log_out_reason_code = {}
@@ -4582,7 +4582,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.log_out_reason_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logical Access Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.logical_access_id = {}
@@ -4610,7 +4610,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.logical_access_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logical Access Id Optional: logicalAccessID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.logical_access_id_optional = {}
@@ -4643,7 +4643,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.logical_access_id_optional.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Reject Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.logon_reject_code = {}
@@ -4681,7 +4681,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.logon_reject_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Client Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.long_client_id = {}
@@ -4727,7 +4727,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.long_client_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Action Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.lp_action_code = {}
@@ -4763,7 +4763,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.lp_action_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Role
 
 euronext_optiq_orderentrygateway_sbe_v5_20.lp_role = {}
@@ -4797,7 +4797,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.lp_role.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lp Role Optional: lPRole
 
 euronext_optiq_orderentrygateway_sbe_v5_20.lp_role_optional = {}
@@ -4838,7 +4838,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.lp_role_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.maturity = {}
@@ -4884,7 +4884,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.maturity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Price Notation
 
 euronext_optiq_orderentrygateway_sbe_v5_20.message_price_notation = {}
@@ -4925,7 +4925,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.message_price_notation.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mi Cof Secondary Listing
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mi_cof_secondary_listing = {}
@@ -4971,7 +4971,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mi_cof_secondary_listing.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Order Qty
 
 euronext_optiq_orderentrygateway_sbe_v5_20.min_order_qty = {}
@@ -5004,7 +5004,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.min_order_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Order Quantity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.minimum_order_quantity = {}
@@ -5037,7 +5037,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.minimum_order_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Miscellaneous Fee Amount
 
 euronext_optiq_orderentrygateway_sbe_v5_20.miscellaneous_fee_amount = {}
@@ -5070,7 +5070,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.miscellaneous_fee_amount.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 euronext_optiq_orderentrygateway_sbe_v5_20.msg_seq_num = {}
@@ -5098,7 +5098,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.msg_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Executing Broker Short Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.non_executing_broker_short_code = {}
@@ -5131,7 +5131,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.non_executing_broker_short_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Executing Client Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.non_executing_client_id = {}
@@ -5164,7 +5164,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.non_executing_client_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 euronext_optiq_orderentrygateway_sbe_v5_20.num_in_group = {}
@@ -5192,7 +5192,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.num_in_group.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Lps
 
 euronext_optiq_orderentrygateway_sbe_v5_20.number_of_lps = {}
@@ -5225,7 +5225,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.number_of_lps.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oe Partition Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.oe_partition_id = {}
@@ -5253,7 +5253,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.oe_partition_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oe Partition Id Optional: oEPartitionID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.oe_partition_id_optional = {}
@@ -5286,7 +5286,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.oe_partition_id_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oeg In From Me
 
 euronext_optiq_orderentrygateway_sbe_v5_20.oeg_in_from_me = {}
@@ -5314,7 +5314,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.oeg_in_from_me.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oeg In From Me Optional: oEGINFromME
 
 euronext_optiq_orderentrygateway_sbe_v5_20.oeg_in_from_me_optional = {}
@@ -5347,7 +5347,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.oeg_in_from_me_optional.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oeg In From Member
 
 euronext_optiq_orderentrygateway_sbe_v5_20.oeg_in_from_member = {}
@@ -5380,7 +5380,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.oeg_in_from_member.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oeg Out Time To Me
 
 euronext_optiq_orderentrygateway_sbe_v5_20.oeg_out_time_to_me = {}
@@ -5413,7 +5413,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.oeg_out_time_to_me.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oeg Out To Member
 
 euronext_optiq_orderentrygateway_sbe_v5_20.oeg_out_to_member = {}
@@ -5441,7 +5441,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.oeg_out_to_member.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Oeg Out To Member Optional: oEGOUTToMember
 
 euronext_optiq_orderentrygateway_sbe_v5_20.oeg_out_to_member_optional = {}
@@ -5474,7 +5474,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.oeg_out_to_member_optional.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Error Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.offer_error_code = {}
@@ -5507,7 +5507,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.offer_error_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Order Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.offer_order_id = {}
@@ -5540,7 +5540,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.offer_order_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px
 
 euronext_optiq_orderentrygateway_sbe_v5_20.offer_px = {}
@@ -5573,7 +5573,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.offer_px.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Quantity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.offer_quantity = {}
@@ -5606,7 +5606,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.offer_quantity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size
 
 euronext_optiq_orderentrygateway_sbe_v5_20.offer_size = {}
@@ -5639,7 +5639,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.offer_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operation Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.operation_type = {}
@@ -5675,7 +5675,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.operation_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.option_type = {}
@@ -5713,7 +5713,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.option_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Actor Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_actor_type = {}
@@ -5746,7 +5746,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_actor_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Amount Limit
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_amount_limit = {}
@@ -5779,7 +5779,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_amount_limit.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Category
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_category = {}
@@ -5823,7 +5823,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_category.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Expiration Date
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_expiration_date = {}
@@ -5856,7 +5856,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_expiration_date.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Expiration Time
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_expiration_time = {}
@@ -5889,7 +5889,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_expiration_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_id = {}
@@ -5917,7 +5917,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Optional: orderID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_id_optional = {}
@@ -5950,7 +5950,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_id_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Origin
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_origin = {}
@@ -5988,7 +5988,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_origin.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Price
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_price = {}
@@ -6021,7 +6021,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_priority = {}
@@ -6054,7 +6054,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_priority.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Px
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_px = {}
@@ -6082,7 +6082,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_px.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Px Optional: orderPx
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_px_optional = {}
@@ -6115,7 +6115,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_px_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_qty = {}
@@ -6143,7 +6143,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty Optional: orderQty
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_qty_optional = {}
@@ -6176,7 +6176,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_qty_optional.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Quantity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_quantity = {}
@@ -6209,7 +6209,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_quantity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Size Limit
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_size_limit = {}
@@ -6242,7 +6242,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_size_limit.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_type = {}
@@ -6283,7 +6283,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Client Order Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.orig_client_order_id = {}
@@ -6316,7 +6316,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.orig_client_order_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Ioiid
 
 euronext_optiq_orderentrygateway_sbe_v5_20.original_ioiid = {}
@@ -6349,7 +6349,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.original_ioiid.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Leg Last Px
 
 euronext_optiq_orderentrygateway_sbe_v5_20.other_leg_last_px = {}
@@ -6382,7 +6382,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.other_leg_last_px.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Package Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.package_id = {}
@@ -6428,7 +6428,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.package_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parent Exec Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.parent_exec_id = {}
@@ -6461,7 +6461,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.parent_exec_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parent Symbol Index
 
 euronext_optiq_orderentrygateway_sbe_v5_20.parent_symbol_index = {}
@@ -6494,7 +6494,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.parent_symbol_index.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parent Trade Unique Identifier
 
 euronext_optiq_orderentrygateway_sbe_v5_20.parent_trade_unique_identifier = {}
@@ -6540,7 +6540,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.parent_trade_unique_identifier.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset
 
 euronext_optiq_orderentrygateway_sbe_v5_20.peg_offset = {}
@@ -6573,7 +6573,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.peg_offset.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Potential Matching Px
 
 euronext_optiq_orderentrygateway_sbe_v5_20.potential_matching_px = {}
@@ -6606,7 +6606,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.potential_matching_px.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Potential Matching Qty
 
 euronext_optiq_orderentrygateway_sbe_v5_20.potential_matching_qty = {}
@@ -6634,7 +6634,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.potential_matching_qty.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Matching Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.pre_matching_type = {}
@@ -6684,7 +6684,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.pre_matching_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Day Indicator
 
 euronext_optiq_orderentrygateway_sbe_v5_20.previous_day_indicator = {}
@@ -6717,7 +6717,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.previous_day_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 euronext_optiq_orderentrygateway_sbe_v5_20.price = {}
@@ -6745,7 +6745,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Optional: price
 
 euronext_optiq_orderentrygateway_sbe_v5_20.price_optional = {}
@@ -6778,7 +6778,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.price_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.principal_code = {}
@@ -6824,7 +6824,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.principal_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Code Cross
 
 euronext_optiq_orderentrygateway_sbe_v5_20.principal_code_cross = {}
@@ -6870,7 +6870,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.principal_code_cross.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protection Threshold
 
 euronext_optiq_orderentrygateway_sbe_v5_20.protection_threshold = {}
@@ -6903,7 +6903,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.protection_threshold.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protection Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.protection_type = {}
@@ -6936,7 +6936,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.protection_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protection Type Optional: protectionType
 
 euronext_optiq_orderentrygateway_sbe_v5_20.protection_type_optional = {}
@@ -6974,7 +6974,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.protection_type_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quantity = {}
@@ -7002,7 +7002,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Optional: quantity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quantity_optional = {}
@@ -7035,7 +7035,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quantity_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Queueing Indicator
 
 euronext_optiq_orderentrygateway_sbe_v5_20.queueing_indicator = {}
@@ -7063,7 +7063,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.queueing_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quote_req_id = {}
@@ -7091,7 +7091,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quote_req_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Req Id Optional: quoteReqID
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quote_req_id_optional = {}
@@ -7124,7 +7124,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quote_req_id_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recipient Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.recipient_type = {}
@@ -7157,7 +7157,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.recipient_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Client Message Sequence Number
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rejected_client_message_sequence_number = {}
@@ -7190,7 +7190,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rejected_client_message_sequence_numb
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rejected_message = {}
@@ -7223,7 +7223,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rejected_message.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Message Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rejected_message_id = {}
@@ -7256,7 +7256,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rejected_message_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.request_type = {}
@@ -7290,7 +7290,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.request_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.response_type = {}
@@ -7323,7 +7323,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.response_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resynchronization Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.resynchronization_id = {}
@@ -7351,7 +7351,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.resynchronization_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfe Answer
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rfe_answer = {}
@@ -7379,7 +7379,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rfe_answer.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Update Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rfq_update_type = {}
@@ -7414,7 +7414,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rfq_update_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.schema_id = {}
@@ -7446,7 +7446,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.schema_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Req Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.security_req_id = {}
@@ -7474,7 +7474,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.security_req_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Revision Flag
 
 euronext_optiq_orderentrygateway_sbe_v5_20.sell_revision_flag = {}
@@ -7515,7 +7515,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.sell_revision_flag.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 euronext_optiq_orderentrygateway_sbe_v5_20.sending_time = {}
@@ -7543,7 +7543,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.sending_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time Optional: sendingTime
 
 euronext_optiq_orderentrygateway_sbe_v5_20.sending_time_optional = {}
@@ -7576,7 +7576,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.sending_time_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Flag
 
 euronext_optiq_orderentrygateway_sbe_v5_20.settlement_flag = {}
@@ -7604,7 +7604,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.settlement_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Flag Optional: settlementFlag
 
 euronext_optiq_orderentrygateway_sbe_v5_20.settlement_flag_optional = {}
@@ -7637,7 +7637,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.settlement_flag_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Period
 
 euronext_optiq_orderentrygateway_sbe_v5_20.settlement_period = {}
@@ -7665,7 +7665,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.settlement_period.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Period Optional: settlementPeriod
 
 euronext_optiq_orderentrygateway_sbe_v5_20.settlement_period_optional = {}
@@ -7698,7 +7698,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.settlement_period_optional.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 euronext_optiq_orderentrygateway_sbe_v5_20.side = {}
@@ -7732,7 +7732,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: side
 
 euronext_optiq_orderentrygateway_sbe_v5_20.side_optional = {}
@@ -7773,7 +7773,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.side_optional.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Software Provider
 
 euronext_optiq_orderentrygateway_sbe_v5_20.software_provider = {}
@@ -7819,7 +7819,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.software_provider.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time Vwap
 
 euronext_optiq_orderentrygateway_sbe_v5_20.start_time_vwap = {}
@@ -7852,7 +7852,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.start_time_vwap.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px
 
 euronext_optiq_orderentrygateway_sbe_v5_20.stop_px = {}
@@ -7885,7 +7885,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.stop_px.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Triggered Time In Force
 
 euronext_optiq_orderentrygateway_sbe_v5_20.stop_triggered_time_in_force = {}
@@ -7926,7 +7926,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.stop_triggered_time_in_force.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stpid
 
 euronext_optiq_orderentrygateway_sbe_v5_20.stpid = {}
@@ -7959,7 +7959,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.stpid.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.strategy_code = {}
@@ -8142,7 +8142,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.strategy_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Code Optional: strategyCode
 
 euronext_optiq_orderentrygateway_sbe_v5_20.strategy_code_optional = {}
@@ -8333,7 +8333,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.strategy_code_optional.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index
 
 euronext_optiq_orderentrygateway_sbe_v5_20.symbol_index = {}
@@ -8361,7 +8361,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.symbol_index.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Optional: symbolIndex
 
 euronext_optiq_orderentrygateway_sbe_v5_20.symbol_index_optional = {}
@@ -8394,7 +8394,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.symbol_index_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Execution Within Firm Short Code
 
 euronext_optiq_orderentrygateway_sbe_v5_20.target_execution_within_firm_short_code = {}
@@ -8427,7 +8427,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.target_execution_within_firm_short_co
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Origin
 
 euronext_optiq_orderentrygateway_sbe_v5_20.technical_origin = {}
@@ -8474,7 +8474,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.technical_origin.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.template_id = {}
@@ -8559,7 +8559,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.template_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 euronext_optiq_orderentrygateway_sbe_v5_20.time_in_force = {}
@@ -8599,7 +8599,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.time_in_force.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Affected Orders
 
 euronext_optiq_orderentrygateway_sbe_v5_20.total_affected_orders = {}
@@ -8627,7 +8627,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.total_affected_orders.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trade_time = {}
@@ -8655,7 +8655,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trade_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time Optional: tradeTime
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trade_time_optional = {}
@@ -8688,7 +8688,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trade_time_optional.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trade_type = {}
@@ -8768,7 +8768,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trade_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Unique Identifier
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trade_unique_identifier = {}
@@ -8814,7 +8814,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trade_unique_identifier.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Capacity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trading_capacity = {}
@@ -8848,7 +8848,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trading_capacity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Capacity Cross
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trading_capacity_cross = {}
@@ -8889,7 +8889,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trading_capacity_cross.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Capacity Optional: tradingCapacity
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trading_capacity_optional = {}
@@ -8930,7 +8930,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trading_capacity_optional.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Price Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.transaction_price_type = {}
@@ -8974,7 +8974,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.transaction_price_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Instrument Id
 
 euronext_optiq_orderentrygateway_sbe_v5_20.underlying_instrument_id = {}
@@ -9007,7 +9007,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.underlying_instrument_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Undisclosed Iceberg Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.undisclosed_iceberg_type = {}
@@ -9051,7 +9051,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.undisclosed_iceberg_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Undisclosed Price
 
 euronext_optiq_orderentrygateway_sbe_v5_20.undisclosed_price = {}
@@ -9084,7 +9084,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.undisclosed_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Status
 
 euronext_optiq_orderentrygateway_sbe_v5_20.user_status = {}
@@ -9149,7 +9149,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.user_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 euronext_optiq_orderentrygateway_sbe_v5_20.version = {}
@@ -9181,7 +9181,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.version.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Side
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_side = {}
@@ -9215,7 +9215,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_side.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Trade Type
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_trade_type = {}
@@ -9254,7 +9254,7 @@ end
 -- Dissect Euronext Optiq OrderEntryGateway Sbe 5.20
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size Encoding
 
 euronext_optiq_orderentrygateway_sbe_v5_20.group_size_encoding = {}
@@ -9300,7 +9300,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.group_size_encoding.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Used Groups: NotUsedGroup1 Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.not_used_groups = {}
@@ -9363,7 +9363,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.not_used_groups.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Entry Reject Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.declaration_entry_reject_message = {}
@@ -9460,7 +9460,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.declaration_entry_reject_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fund Price Input Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.fund_price_input_ack_message = {}
@@ -9526,7 +9526,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.fund_price_input_ack_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fund Price Input Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.fund_price_input_message = {}
@@ -9596,7 +9596,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.fund_price_input_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Cancel And Refusal Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.declaration_cancel_and_refusal_message = {}
@@ -9670,7 +9670,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.declaration_cancel_and_refusal_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Not Used Groups: NotUsedGroup2 Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.other_not_used_groups = {}
@@ -9733,7 +9733,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.other_not_used_groups.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Waiver Indicator: WaiverIndicator_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.waiver_indicator = {}
@@ -9827,7 +9827,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.waiver_indicator.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Notice Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.declaration_notice_message = {}
@@ -10074,7 +10074,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.declaration_notice_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Entry Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.declaration_entry_ack_message = {}
@@ -10171,7 +10171,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.declaration_entry_ack_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Indicators: MiFIDIndicators_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mifid_indicators = {}
@@ -10254,7 +10254,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mifid_indicators.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Declaration Entry Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.declaration_entry_message = {}
@@ -10481,7 +10481,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.declaration_entry_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Reject Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.technical_reject_message = {}
@@ -10539,7 +10539,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.technical_reject_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Request Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.test_request_message = {}
@@ -10558,7 +10558,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.test_request_message.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.heartbeat_message = {}
@@ -10577,7 +10577,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.heartbeat_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.logout_message = {}
@@ -10619,7 +10619,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.logout_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Reject Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.logon_reject_message = {}
@@ -10673,7 +10673,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.logon_reject_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.logon_ack_message = {}
@@ -10719,7 +10719,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.logon_ack_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.logon_message = {}
@@ -10777,7 +10777,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.logon_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wave For Liquidity Notification Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wave_for_liquidity_notification_message = {}
@@ -10895,7 +10895,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wave_for_liquidity_notification_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Counterparties: TargetCounterparties_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.target_counterparties = {}
@@ -11006,7 +11006,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.target_counterparties.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wave For Liquidity Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wave_for_liquidity_message = {}
@@ -11096,7 +11096,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wave_for_liquidity_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dark Execution Instruction Optional: DarkExecutionInstruction_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.dark_execution_instruction_optional = {}
@@ -11172,7 +11172,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.dark_execution_instruction_optional.d
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Counterparts Group: RFQCounterparts
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rfq_counterparts_group = {}
@@ -11236,7 +11236,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rfq_counterparts_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Counterparts Groups: RFQCounterparts Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rfq_counterparts_groups = {}
@@ -11295,7 +11295,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rfq_counterparts_groups.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Audit Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rfq_audit_message = {}
@@ -11387,7 +11387,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rfq_audit_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Strategy Fields Group: StrategyFields
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cross_strategy_fields_group = {}
@@ -11443,7 +11443,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cross_strategy_fields_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Strategy Fields Groups: StrategyFields Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cross_strategy_fields_groups = {}
@@ -11502,7 +11502,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cross_strategy_fields_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: OpenClose_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.open_close = {}
@@ -11613,7 +11613,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.open_close.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Clearing Fields Group: ClearingFieldsX
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cross_clearing_fields_group = {}
@@ -11689,7 +11689,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cross_clearing_fields_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Clearing Fields Groups: ClearingFieldsX Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cross_clearing_fields_groups = {}
@@ -11748,7 +11748,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cross_clearing_fields_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Short Codes Group: MiFIDShortcodes
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mifid_short_codes_group = {}
@@ -11804,7 +11804,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mifid_short_codes_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Short Codes Groups: MiFIDShortcodes Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mifid_short_codes_groups = {}
@@ -11863,7 +11863,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mifid_short_codes_groups.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message Free Text Section Group: FreeTextSection
 
 euronext_optiq_orderentrygateway_sbe_v5_20.new_order_message_free_text_section_group = {}
@@ -11911,7 +11911,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.new_order_message_free_text_section_g
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Text Groups: FreeTextSection Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.free_text_groups = {}
@@ -11970,7 +11970,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.free_text_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Order Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cross_order_message = {}
@@ -12107,7 +12107,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cross_order_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Implied Execution Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.request_for_implied_execution_message = {}
@@ -12185,7 +12185,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.request_for_implied_execution_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Ack Clearing Group: WholesaleAckClearingRep
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_ack_clearing_group = {}
@@ -12253,7 +12253,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_ack_clearing_group.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Ack Clearing Groups: WholesaleAckClearingRep Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_ack_clearing_groups = {}
@@ -12312,7 +12312,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_ack_clearing_groups.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Ack Legs Group: WholesaleAckLegsRep
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_ack_legs_group = {}
@@ -12376,7 +12376,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_ack_legs_group.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Ack Legs Groups: WholesaleAckLegsRep Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_ack_legs_groups = {}
@@ -12435,7 +12435,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_ack_legs_groups.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Qualifiers: AckQualifiers_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ack_qualifiers = {}
@@ -12529,7 +12529,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ack_qualifiers.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Order Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_order_ack_message = {}
@@ -12696,7 +12696,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_order_ack_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Client Group: WholesaleClientRep
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_client_group = {}
@@ -12800,7 +12800,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_client_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Client Groups: WholesaleClientRep Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_client_groups = {}
@@ -12859,7 +12859,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_client_groups.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Legs Group: WholesaleLegsRep
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_legs_group = {}
@@ -12943,7 +12943,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_legs_group.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Wholesale Legs Groups: WholesaleLegsRep Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_legs_groups = {}
@@ -13002,7 +13002,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.wholesale_legs_groups.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Wholesale Order Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.new_wholesale_order_message = {}
@@ -13129,7 +13129,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.new_wholesale_order_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmp Ack Group: MMPSection2
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mmp_ack_group = {}
@@ -13193,7 +13193,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mmp_ack_group.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmp Ack Groups: MMPSection2 Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mmp_ack_groups = {}
@@ -13252,7 +13252,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mmp_ack_groups.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmp Execution Type: MMPExecutionType_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mmp_execution_type = {}
@@ -13314,7 +13314,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mmp_execution_type.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Protection Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mm_protection_ack_message = {}
@@ -13431,7 +13431,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mm_protection_ack_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmp Request Group: MMPSection
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mmp_request_group = {}
@@ -13487,7 +13487,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mmp_request_group.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mmp Request Groups: MMPSection Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mmp_request_groups = {}
@@ -13546,7 +13546,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mmp_request_groups.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Protection Request Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mm_protection_request_message = {}
@@ -13633,7 +13633,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mm_protection_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.security_definition_ack_message = {}
@@ -13715,7 +13715,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.security_definition_ack_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Legs Group: StrategyLegs
 
 euronext_optiq_orderentrygateway_sbe_v5_20.strategy_legs_group = {}
@@ -13791,7 +13791,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.strategy_legs_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Legs Groups: StrategyLegs Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.strategy_legs_groups = {}
@@ -13850,7 +13850,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.strategy_legs_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Request Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.security_definition_request_message = {}
@@ -13927,7 +13927,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.security_definition_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Time Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.synchronization_time_message = {}
@@ -13981,7 +13981,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.synchronization_time_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Synchronization Group: InstrumentSynchronizationSection
 
 euronext_optiq_orderentrygateway_sbe_v5_20.instrument_synchronization_group = {}
@@ -14033,7 +14033,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.instrument_synchronization_group.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Synchronization Groups: InstrumentSynchronizationSection Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.instrument_synchronization_groups = {}
@@ -14092,7 +14092,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.instrument_synchronization_groups.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Synchronization List Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.instrument_synchronization_list_message = {}
@@ -14154,7 +14154,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.instrument_synchronization_list_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Sign In Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mm_sign_in_ack_message = {}
@@ -14280,7 +14280,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mm_sign_in_ack_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Sign In Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mm_sign_in_message = {}
@@ -14382,7 +14382,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mm_sign_in_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Notification Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.user_notification_message = {}
@@ -14479,7 +14479,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.user_notification_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfqlp Matching Status Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rfqlp_matching_status_message = {}
@@ -14561,7 +14561,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rfqlp_matching_status_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Matching Status Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rfq_matching_status_message = {}
@@ -14655,7 +14655,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rfq_matching_status_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dark Execution Instruction: DarkExecutionInstruction_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.dark_execution_instruction = {}
@@ -14731,7 +14731,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.dark_execution_instruction.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Notification Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.rfq_notification_message = {}
@@ -14837,7 +14837,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.rfq_notification_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Execution Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.request_for_execution_message = {}
@@ -14891,7 +14891,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.request_for_execution_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask For Quote Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ask_for_quote_message = {}
@@ -14949,7 +14949,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ask_for_quote_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Provider Command Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.liquidity_provider_command_message = {}
@@ -15023,7 +15023,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.liquidity_provider_command_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Input Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.price_input_message = {}
@@ -15101,7 +15101,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.price_input_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Breach Confirmation Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.collar_breach_confirmation_message = {}
@@ -15179,7 +15179,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.collar_breach_confirmation_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Notification Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trade_bust_notification_message = {}
@@ -15281,7 +15281,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trade_bust_notification_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ownership Request Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ownership_request_message = {}
@@ -15371,7 +15371,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ownership_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ownership Request Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ownership_request_ack_message = {}
@@ -15445,7 +15445,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ownership_request_ack_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Order Request Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.open_order_request_message = {}
@@ -15527,7 +15527,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.open_order_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Indicators Optional: MiFIDIndicators_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mifid_indicators_optional = {}
@@ -15610,7 +15610,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mifid_indicators_optional.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Fields Group: MiFIDFields
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mifid_fields_group = {}
@@ -15666,7 +15666,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mifid_fields_group.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Fields Groups: MiFIDFields Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mifid_fields_groups = {}
@@ -15725,7 +15725,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mifid_fields_groups.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Qualifiers Optional: AckQualifiers_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ack_qualifiers_optional = {}
@@ -15819,7 +15819,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ack_qualifiers_optional.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mass_cancel_ack_message = {}
@@ -15986,7 +15986,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mass_cancel_ack_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.mass_cancel_message = {}
@@ -16128,7 +16128,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.mass_cancel_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Request Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cancel_request_message = {}
@@ -16245,7 +16245,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cancel_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quote_request_message = {}
@@ -16343,7 +16343,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quote_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Acks Group: QuoteAcks
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quote_acks_group = {}
@@ -16419,7 +16419,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quote_acks_group.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Acks Groups: QuoteAcks Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quote_acks_groups = {}
@@ -16478,7 +16478,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quote_acks_groups.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quote_ack_message = {}
@@ -16595,7 +16595,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quote_ack_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotes Rep Group: QuotesRep
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quotes_rep_group = {}
@@ -16663,7 +16663,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quotes_rep_group.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotes Rep Groups: QuotesRep Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quotes_rep_groups = {}
@@ -16722,7 +16722,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quotes_rep_groups.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Dataset Group: ClearingDataset
 
 euronext_optiq_orderentrygateway_sbe_v5_20.clearing_dataset_group = {}
@@ -16794,7 +16794,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.clearing_dataset_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Dataset Groups: ClearingDataset Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.clearing_dataset_groups = {}
@@ -16853,7 +16853,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.clearing_dataset_groups.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Instruction Optional: ExecutionInstruction_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.execution_instruction_optional = {}
@@ -16947,7 +16947,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.execution_instruction_optional.dissec
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotes Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.quotes_message = {}
@@ -17064,7 +17064,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.quotes_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Fields Group: CollarFields
 
 euronext_optiq_orderentrygateway_sbe_v5_20.collar_fields_group = {}
@@ -17116,7 +17116,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.collar_fields_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Fields Groups: CollarFields Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.collar_fields_groups = {}
@@ -17175,7 +17175,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.collar_fields_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.reject_message = {}
@@ -17312,7 +17312,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.reject_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Infos Group: AdditionalInfos
 
 euronext_optiq_orderentrygateway_sbe_v5_20.additional_infos_group = {}
@@ -17360,7 +17360,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.additional_infos_group.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Infos Groups: AdditionalInfos Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.additional_infos_groups = {}
@@ -17419,7 +17419,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.additional_infos_groups.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Replace Clearing Fields Group: ClearingFields
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_clearing_fields_group = {}
@@ -17487,7 +17487,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_clearing_fields_group.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Replace Clearing Fields Groups: ClearingFields Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_clearing_fields_groups = {}
@@ -17546,7 +17546,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_clearing_fields_groups
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session: TradingSessionValidity_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trading_session = {}
@@ -17618,7 +17618,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trading_session.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Replace Optional Field Group: OptionalFields
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_optional_field_group = {}
@@ -17698,7 +17698,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_optional_field_group.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Replace Optional Field Groups: OptionalFields Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_optional_field_groups = {}
@@ -17757,7 +17757,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_optional_field_groups.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Instruction: ExecutionInstruction_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.execution_instruction = {}
@@ -17851,7 +17851,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.execution_instruction.dissect = funct
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Replace Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_message = {}
@@ -18028,7 +18028,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.cancel_replace_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Kill Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.kill_message = {}
@@ -18155,7 +18155,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.kill_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Derivatives Field Group: OptionalFieldsDerivatives
 
 euronext_optiq_orderentrygateway_sbe_v5_20.fill_derivatives_field_group = {}
@@ -18215,7 +18215,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.fill_derivatives_field_group.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Derivatives Field Groups: OptionalFieldsDerivatives Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.fill_derivatives_field_groups = {}
@@ -18274,7 +18274,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.fill_derivatives_field_groups.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Strategy Field Group: StrategyFields
 
 euronext_optiq_orderentrygateway_sbe_v5_20.fill_strategy_field_group = {}
@@ -18342,7 +18342,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.fill_strategy_field_group.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Strategy Field Groups: StrategyFields Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.fill_strategy_field_groups = {}
@@ -18401,7 +18401,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.fill_strategy_field_groups.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Optional Field Group: OptionalFieldsFill
 
 euronext_optiq_orderentrygateway_sbe_v5_20.fill_optional_field_group = {}
@@ -18461,7 +18461,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.fill_optional_field_group.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Optional Field Groups: OptionalFieldsFill Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.fill_optional_field_groups = {}
@@ -18520,7 +18520,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.fill_optional_field_groups.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qualifier: TradeQualifier_set bit set
 
 euronext_optiq_orderentrygateway_sbe_v5_20.trade_qualifier = {}
@@ -18614,7 +18614,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.trade_qualifier.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.fill_message = {}
@@ -18781,7 +18781,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.fill_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.ack_message = {}
@@ -18933,7 +18933,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.ack_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Clearing Fields Group: ClearingFields
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_clearing_fields_group = {}
@@ -19009,7 +19009,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_clearing_fields_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Clearing Fields Groups: ClearingFields Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_clearing_fields_groups = {}
@@ -19068,7 +19068,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_clearing_fields_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Optional Fields Group: OptionalFields
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_optional_fields_group = {}
@@ -19156,7 +19156,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_optional_fields_group.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Optional Fields Groups: OptionalFields Block
 
 euronext_optiq_orderentrygateway_sbe_v5_20.order_optional_fields_groups = {}
@@ -19215,7 +19215,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.order_optional_fields_groups.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.new_order_message = {}
@@ -19397,7 +19397,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.new_order_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 euronext_optiq_orderentrygateway_sbe_v5_20.payload = {}
@@ -19470,7 +19470,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Optiq Sbe message header — message identifiers and length of message root
 
 euronext_optiq_orderentrygateway_sbe_v5_20.message_header = {}
@@ -19524,7 +19524,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame Header: Optiq length prefix, read before the message it frames
 
 euronext_optiq_orderentrygateway_sbe_v5_20.frame_header = {}
@@ -19566,7 +19566,7 @@ euronext_optiq_orderentrygateway_sbe_v5_20.frame_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Optiq Tcp Message
 
 euronext_optiq_orderentrygateway_sbe_v5_20.message = {}
@@ -19650,7 +19650,7 @@ local message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Optiq Tcp Packet
 
 euronext_optiq_orderentrygateway_sbe_v5_20.packet = {}

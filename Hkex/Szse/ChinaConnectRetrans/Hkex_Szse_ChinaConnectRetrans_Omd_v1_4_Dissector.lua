@@ -198,7 +198,7 @@ end
 -- Hkex Szse ChinaConnectRetrans Omd 1.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Ask Quantity: Aggregated number of shares on the ask side. Provides Virtual Auction
 -- Volume during Call Auction period.
 
@@ -227,7 +227,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.aggregate_ask_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Bid Quantity: Aggregated number of shares on the bid side. Provides Virtual Auction
 -- Volume during Call Auction period.
 
@@ -256,7 +256,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.aggregate_bid_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The ask price. Provides Virtual Auction Price during Call Auction period. 3 implied
 -- decimal places. 0 means N/A.
 
@@ -291,7 +291,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.ask_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: Beginning of sequence.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.begin_seq_num = {}
@@ -319,7 +319,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.begin_seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The bid price. Provides Virtual Auction Price during Call Auction period. 3 implied
 -- decimal places. 0 means N/A.
 
@@ -354,7 +354,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.bid_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Multicast Channel ID with which the retransmission relates.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.channel_id = {}
@@ -382,7 +382,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.channel_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code: Base currency code of the market.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.currency_code = {}
@@ -407,7 +407,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.currency_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dr Status: Status during site failover.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.dr_status = {}
@@ -440,7 +440,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.dr_status.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: Message sequence number of last message in range to be resent.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.end_seq_num = {}
@@ -468,7 +468,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.end_seq_num.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Reserved filler byte (OMD does not use payload compression)
 
 hkex_szse_chinaconnectretrans_omd_v1_4.filler = {}
@@ -496,7 +496,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.filler.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Padding.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.filler_1 = {}
@@ -524,7 +524,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.filler_1.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 12: Padding.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.filler_12 = {}
@@ -552,7 +552,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.filler_12.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Padding.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.filler_2 = {}
@@ -580,7 +580,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.filler_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 3: Padding.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.filler_3 = {}
@@ -608,7 +608,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.filler_3.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 6: Padding.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.filler_6 = {}
@@ -636,7 +636,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.filler_6.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 60: Padding.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.filler_60 = {}
@@ -664,7 +664,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.filler_60.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 7: Padding.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.filler_7 = {}
@@ -692,7 +692,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.filler_7.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 8: Padding.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.filler_8 = {}
@@ -720,7 +720,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.filler_8.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest trade price currently performed for a security. 3 implied decimal places.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.high_price = {}
@@ -754,7 +754,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.high_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Instrument type of the security.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.instrument_type = {}
@@ -784,7 +784,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.instrument_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: ISIN code of the security.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.isin_code = {}
@@ -809,7 +809,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.isin_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Last trade price for a security. For MarketCode=ASHR this is updated with Close price
 -- at Market Close. 3 implied decimal places.
 
@@ -844,7 +844,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.last_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Date: Date of security listing. YYYYMMDD. Value is 19000101 for unknown listing date.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.listing_date = {}
@@ -872,7 +872,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.listing_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Board lot size for the security.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.lot_size = {}
@@ -900,7 +900,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.lot_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest trade price currently performed for a security. 3 implied decimal places.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.low_price = {}
@@ -934,7 +934,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.low_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Market code.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.market_code = {}
@@ -964,7 +964,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.market_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Name: Market Name.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.market_name = {}
@@ -989,7 +989,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.market_name.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 hkex_szse_chinaconnectretrans_omd_v1_4.msg_count = {}
@@ -1017,7 +1017,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.msg_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Length of the message including this field
 
 hkex_szse_chinaconnectretrans_omd_v1_4.msg_size = {}
@@ -1045,7 +1045,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.msg_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Code identifying this message type
 
 hkex_szse_chinaconnectretrans_omd_v1_4.msg_type = {}
@@ -1087,7 +1087,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.msg_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.new_seq_no = {}
@@ -1115,7 +1115,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.new_seq_no.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Securities: Number of securities within the market.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.number_of_securities = {}
@@ -1143,7 +1143,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.number_of_securities.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: Opening price for a security. 3 implied decimal places.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.opening_price = {}
@@ -1177,7 +1177,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.opening_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet including this field
 
 hkex_szse_chinaconnectretrans_omd_v1_4.pkt_size = {}
@@ -1205,7 +1205,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.pkt_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Closing Price: Previous closing price of the security. 3 implied decimal places. May be
 -- 0 on first day of listing.
 
@@ -1240,7 +1240,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.previous_closing_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retrans Status: Status of the Retransmission response.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.retrans_status = {}
@@ -1276,7 +1276,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.retrans_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Code: Uniquely identifies a security available for trading. 6 digit security codes with
 -- possible values 1 to 999999.
 
@@ -1305,7 +1305,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.security_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Name Gb: Security name in Simplified Chinese using Unicode UTF-16LE encoding.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.security_name_gb = {}
@@ -1333,7 +1333,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.security_name_gb.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Short Name: Security short name.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.security_short_name = {}
@@ -1358,7 +1358,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.security_short_name.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status: Identifies the trading status of a security.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.security_trading_status = {}
@@ -1391,7 +1391,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.security_trading_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time field — set to 0 on Tcp retrans per §3.5
 
 hkex_szse_chinaconnectretrans_omd_v1_4.send_time = {}
@@ -1419,7 +1419,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.send_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number field — set to 0 on Tcp retrans per §3.5
 
 hkex_szse_chinaconnectretrans_omd_v1_4.seq_num = {}
@@ -1447,7 +1447,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.seq_num.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Status: Status of the session.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.session_status = {}
@@ -1481,7 +1481,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.session_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Traded: Number of shares traded for a security.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.shares_traded = {}
@@ -1509,7 +1509,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.shares_traded.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shortsell Flag: Indicator for short-sell authorization.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.shortsell_flag = {}
@@ -1542,7 +1542,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.shortsell_flag.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Code: Identifies the trading state of the security. Refer to TradingPhaseCode
 -- information in SSE and SZSE market data of this security for details.
 
@@ -1568,7 +1568,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.trading_phase_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Current turnover. 3 implied decimal places.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.turnover = {}
@@ -1602,7 +1602,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.turnover.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username to log on, padded with binary null characters.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.username = {}
@@ -1648,7 +1648,7 @@ end
 -- Dissect Hkex Szse ChinaConnectRetrans Omd 1.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Message: The Top Of Book (TOB) message is generated when the top price level has been
 -- modified. TOB messages for different markets (SSE and SZSE) are sent via different channels.
 
@@ -1715,7 +1715,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.top_of_book_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: The Statistics message provides statistics including turnover. Statistics
 -- messages for different markets (SSE and SZSE) are sent via different channels.
 
@@ -1790,7 +1790,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.statistics_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: The Security Status message is generated at the start of the business
 -- day if the security is halted, and whenever a security state or trading phase changes. Security
 -- Status messages for different markets (SSE and SZSE) are sent via different channels.
@@ -1850,7 +1850,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.security_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message: The Security Definition message contains all the reference data for
 -- a security. Security Definition messages for different markets (SSE and SZSE) are sent via
 -- different channels.
@@ -1974,7 +1974,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.security_definition_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Response Message: Server response to a Retransmission Request indicating whether
 -- the range can be resent.
 
@@ -2037,7 +2037,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.retransmission_response_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Client-initiated request to retransmit a range of messages from a
 -- specific multicast channel.
 
@@ -2096,7 +2096,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.retransmission_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response Message: Response to a Logon request indicating session status.
 
 hkex_szse_chinaconnectretrans_omd_v1_4.logon_response_message = {}
@@ -2146,7 +2146,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.logon_response_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: The Logon message enables client authentication. Not required for multicast
 -- channels; only used for retransmission requests. Client sends Logon containing username to OMD-CC
 -- which responds with Logon Response.
@@ -2190,7 +2190,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.logon_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Definition Message: The Market Definition message is generated at the start of the
 -- business day for each market (SSE or SZSE). Market Definition messages for different markets are
 -- sent via different channels.
@@ -2246,7 +2246,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.market_definition_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disaster Recovery Signal Message: The Disaster Recovery (DR) Signal message is sent on a
 -- dedicated multicast channel whenever site failover is triggered.
 
@@ -2289,7 +2289,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.disaster_recovery_signal_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: The Sequence Reset message is sent on each multicast channel at start of
 -- day. The client must ignore the sequence number of the Sequence Reset message itself, and set the
 -- next expected sequence number to NewSeqNo. On receipt clients must clear all cached data for all
@@ -2334,7 +2334,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.sequence_reset_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 hkex_szse_chinaconnectretrans_omd_v1_4.payload = {}
@@ -2364,7 +2364,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Header: Omd message header
 
 hkex_szse_chinaconnectretrans_omd_v1_4.msg_header = {}
@@ -2410,7 +2410,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.msg_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 hkex_szse_chinaconnectretrans_omd_v1_4.message = {}
@@ -2476,7 +2476,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Omd packet header (byte-identical to the Udp form; SeqNum and SendTime set to 0 on
 -- Tcp per §3.5)
 
@@ -2539,7 +2539,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Omd Tcp Packet
 
 hkex_szse_chinaconnectretrans_omd_v1_4.packet = {}

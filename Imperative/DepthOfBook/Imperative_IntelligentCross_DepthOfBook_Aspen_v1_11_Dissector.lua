@@ -170,7 +170,7 @@ end
 -- Imperative IntelligentCross DepthOfBook Aspen 1.11 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages in packet
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.count = {}
@@ -198,7 +198,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event: Event Values
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.event = {}
@@ -234,7 +234,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.event.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Market Issued Unique Execution ID
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id = {}
@@ -262,7 +262,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Identifier: Unique code for feed
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier = {}
@@ -290,7 +290,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Info: optional text
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.info = {}
@@ -315,7 +315,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.info.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of data message not including this field
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.length = {}
@@ -343,7 +343,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: Code identifying the primary listing market
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market = {}
@@ -380,7 +380,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Day Identifier: Unique identifier for trading day
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.market_day_identifier = {}
@@ -420,7 +420,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.market_day_identifier.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying message type
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.message_type = {}
@@ -461,7 +461,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Market Issued Unique Order ID
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.order_id = {}
@@ -489,7 +489,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price -6 implied decimals
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.price = {}
@@ -523,7 +523,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1 = {}
@@ -551,7 +551,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_2 = {}
@@ -576,7 +576,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_2.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_4 = {}
@@ -601,7 +601,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_4.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8 = {}
@@ -629,7 +629,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: size of one round lot
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size = {}
@@ -657,7 +657,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence number for next message
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.sequence = {}
@@ -685,7 +685,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.sequence.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Qty
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.shares = {}
@@ -713,7 +713,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.shares.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Canceled: Number of shares cancelled
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled = {}
@@ -741,7 +741,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: 'B'/'S'
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.side = {}
@@ -774,7 +774,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.side.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State: State Values
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.state = {}
@@ -809,7 +809,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Stock Symbol
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.symbol = {}
@@ -834,7 +834,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol Index
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id = {}
@@ -862,7 +862,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds Since Epoch (UTC)
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.timestamp = {}
@@ -895,7 +895,7 @@ end
 -- Dissect Imperative IntelligentCross DepthOfBook Aspen 1.11
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: Trade Break
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.trade_break_message = {}
@@ -945,7 +945,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.trade_break_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent when a hidden order is executed
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.trade_message = {}
@@ -1015,7 +1015,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.trade_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent when a visible order is executed
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.order_executed_message = {}
@@ -1081,7 +1081,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.order_executed_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Updated Message: Order Updated
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.order_updated_message = {}
@@ -1139,7 +1139,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.order_updated_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel All Message: Order Cancel All
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.order_cancel_all_message = {}
@@ -1189,7 +1189,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.order_cancel_all_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Partial Cancel Message: Order Partial Cancel
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.order_partial_cancel_message = {}
@@ -1243,7 +1243,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.order_partial_cancel_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Add Message: New Order Add
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.new_order_add_message = {}
@@ -1313,7 +1313,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.new_order_add_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol State Message: Symbol State
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_state_message = {}
@@ -1375,7 +1375,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_state_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Information Message: Symbol Information
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_information_message = {}
@@ -1437,7 +1437,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_information_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Event Message: This message appears on all quote channels and indicates the beginning of a
 -- spin message cycle
 
@@ -1488,7 +1488,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.market_event_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.payload = {}
@@ -1517,7 +1517,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Length of the message
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.message_header = {}
@@ -1563,7 +1563,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.message_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.message = {}
@@ -1629,7 +1629,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.packet_header = {}
@@ -1683,7 +1683,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aspen Udp Packet
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.packet = {}

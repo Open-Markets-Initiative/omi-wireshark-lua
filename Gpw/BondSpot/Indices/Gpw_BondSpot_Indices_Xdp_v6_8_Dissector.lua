@@ -242,7 +242,7 @@ end
 -- Gpw BondSpot Indices Xdp 6.8 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capitalisation Portfolio: Capitalisation of the portfolio for the closing index expressed in the
 -- currency of the index, on basis of which the closing index is calculated
 
@@ -271,7 +271,7 @@ gpw_bondspot_indices_xdp_v6_8.capitalisation_portfolio.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capitalisation Scale Code: To be combined with CapitalisationPortfolio Not used for strategy
 -- index (in 548 message the field ProductClassification filled in with value "M")
 
@@ -300,7 +300,7 @@ gpw_bondspot_indices_xdp_v6_8.capitalisation_scale_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Portfolio Scale Code: To be combined with LevelCashPortfolio
 
 gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code = {}
@@ -328,7 +328,7 @@ gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Index Value: Closing index value (To be calculated with the LevelScaleCode)
 
 gpw_bondspot_indices_xdp_v6_8.closing_index_value = {}
@@ -356,7 +356,7 @@ gpw_bondspot_indices_xdp_v6_8.closing_index_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Validity: Date of validity of index portfolio / information product (YYYYMMDD)
 
 gpw_bondspot_indices_xdp_v6_8.date_validity = {}
@@ -385,7 +385,7 @@ gpw_bondspot_indices_xdp_v6_8.date_validity.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: Indicates delivery method, and a client reads it to determine whether the packet
 -- is ZliB compressed
 
@@ -422,7 +422,7 @@ gpw_bondspot_indices_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Difference Central Spread: The point difference of central spread to the current value of index
 -- (To be calculated with the LevelScaleCode) The field is completed for messages with level '1' and
 -- '2' till the end continuous trading phase
@@ -452,7 +452,7 @@ gpw_bondspot_indices_xdp_v6_8.difference_central_spread.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dissemination Frequency Marker: One letter marker determining, whether the information on index
 -- value will be published in the next message at a particular level
 
@@ -486,7 +486,7 @@ gpw_bondspot_indices_xdp_v6_8.dissemination_frequency_marker.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ind Index Opening Portfolio: Indicator of the index opening portfolio W(t) (To be calculated with
 -- the LevelScaleCode) The percentage change of the value of the packages of the instruments, for
 -- which the quotation was set to the total value of the index portfolio
@@ -516,7 +516,7 @@ gpw_bondspot_indices_xdp_v6_8.ind_index_opening_portfolio.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ind Opening Portfolio: Indicator of the opening of the index portfolio W(t) for closing index
 
 gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio = {}
@@ -544,7 +544,7 @@ gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Adjustment Coefficient: Index adjustment coefficient K(t) for the closing index (To be
 -- combined with IndexAdjustmentScaleCode)
 
@@ -573,7 +573,7 @@ gpw_bondspot_indices_xdp_v6_8.index_adjustment_coefficient.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Adjustment Scale Code: To be combined with IndexAdjustmentCoefficient
 
 gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code = {}
@@ -601,7 +601,7 @@ gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Currency: Index currency / information product currency
 
 gpw_bondspot_indices_xdp_v6_8.index_currency = {}
@@ -626,7 +626,7 @@ gpw_bondspot_indices_xdp_v6_8.index_currency.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Level: The value of the last level for the index according to the definition provided in
 -- the IndexLevelCode (To be calculated with the LevelScaleCode)
 
@@ -655,7 +655,7 @@ gpw_bondspot_indices_xdp_v6_8.index_level.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Level Code
 
 gpw_bondspot_indices_xdp_v6_8.index_level_code = {}
@@ -698,7 +698,7 @@ gpw_bondspot_indices_xdp_v6_8.index_level_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Pres Seq: Index presentation sequence marker For other information product the field
 -- :filler
 
@@ -724,7 +724,7 @@ gpw_bondspot_indices_xdp_v6_8.index_pres_seq.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Status Indicator: Two letter marker informing about the index status at the time of
 -- publishing the message
 
@@ -761,7 +761,7 @@ gpw_bondspot_indices_xdp_v6_8.index_status_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Ask: The calculated value of the sell index based on the best sell offers of
 -- instruments
 
@@ -790,7 +790,7 @@ gpw_bondspot_indices_xdp_v6_8.index_value_ask.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Bid: The calculated value of the buy index based on the best buy offers of
 -- instruments (To be calculated with the LevelScaleCode) The field is completed for messages with
 -- level '3', '1' and '2' till the end continuous trading phase
@@ -820,7 +820,7 @@ gpw_bondspot_indices_xdp_v6_8.index_value_bid.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Abbrev Name: Abbreviated name of the instrument
 
 gpw_bondspot_indices_xdp_v6_8.instrument_abbrev_name = {}
@@ -845,7 +845,7 @@ gpw_bondspot_indices_xdp_v6_8.instrument_abbrev_name.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Isin: ISIN code of the instrument
 
 gpw_bondspot_indices_xdp_v6_8.instrument_isin = {}
@@ -870,7 +870,7 @@ gpw_bondspot_indices_xdp_v6_8.instrument_isin.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Packet: Instrument packet in index portfolio / of information product
 
 gpw_bondspot_indices_xdp_v6_8.instrument_packet = {}
@@ -895,7 +895,7 @@ gpw_bondspot_indices_xdp_v6_8.instrument_packet.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Cash Portfolio: Level in cash in portfolio For strategy indices (in 548 message the field
 -- ProductClassification filled in with value "S" or "L") the field is filled in with value of
 -- interbank reference rate adopted in the index calculation algorithm
@@ -925,7 +925,7 @@ gpw_bondspot_indices_xdp_v6_8.level_cash_portfolio.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Scale Code: To be combined with values of the following fields : IndexLevel SessionHigh,
 -- SessionLow, IndIndexOpeningPortfolio, PercentChangeTOI, PctChangeIndexValPrevSession,
 -- PctChangeIndexValPrevYear, TOI, PointChange, ValueTrading, IndexValueBid, IndexValueAsk,
@@ -956,7 +956,7 @@ gpw_bondspot_indices_xdp_v6_8.level_scale_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Closing Prev Session: Marker of the percentage change of the index at a particular session
 -- to the closing index value from the previous session
 
@@ -995,7 +995,7 @@ gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Closing Prev Year: Marker of the percentage change of the closing value of the index to
 -- its value at the end of the previous year
 
@@ -1034,7 +1034,7 @@ gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_year.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Difference Central Spread: The marker for the point change between the central spread and
 -- the last published index value
 
@@ -1073,7 +1073,7 @@ gpw_bondspot_indices_xdp_v6_8.marker_difference_central_spread.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker High: Marker of the percentage change of the highest value of the index to the closing
 -- index value from the previous session
 
@@ -1112,7 +1112,7 @@ gpw_bondspot_indices_xdp_v6_8.marker_high.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Low: Marker of the percentage change of the lowest value of the index to the closing index
 -- value from the previous session
 
@@ -1151,7 +1151,7 @@ gpw_bondspot_indices_xdp_v6_8.marker_low.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Pct Chg Index Val Prev Sess: The indicator for the point change of the current value of
 -- the index as compared with the previous index value
 
@@ -1180,7 +1180,7 @@ gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Pct Chg Index Val Prev Year: Marker for the percentage change of the index value in
 -- relation to its value at the end of the previous year
 
@@ -1209,7 +1209,7 @@ gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Percent Change Toi: Marker for the percentage change of TOI in relation to the value of
 -- the closing index from the previous session
 
@@ -1248,7 +1248,7 @@ gpw_bondspot_indices_xdp_v6_8.marker_percent_change_toi.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marker Point Change: Marker for the point change of the index to the current value of the index
 
 gpw_bondspot_indices_xdp_v6_8.marker_point_change = {}
@@ -1286,7 +1286,7 @@ gpw_bondspot_indices_xdp_v6_8.marker_point_change.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Continuation: Message Continuation Marker
 
 gpw_bondspot_indices_xdp_v6_8.message_continuation = {}
@@ -1319,7 +1319,7 @@ gpw_bondspot_indices_xdp_v6_8.message_continuation.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Length of the message body, excluding the 2 byte MsgSize field
 
 gpw_bondspot_indices_xdp_v6_8.message_size = {}
@@ -1347,7 +1347,7 @@ gpw_bondspot_indices_xdp_v6_8.message_size.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 gpw_bondspot_indices_xdp_v6_8.message_type = {}
@@ -1381,7 +1381,7 @@ gpw_bondspot_indices_xdp_v6_8.message_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mid Spread Index: Arithmetic mean of the values of the fields: "Index value according to buy
 -- offers" and „Index value according to sell offers" (To be calculated with the LevelScaleCode) The
 -- field is completed for messages with level '3', '1' and '2' till the end continuous trading phase
@@ -1411,7 +1411,7 @@ gpw_bondspot_indices_xdp_v6_8.mid_spread_index.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mode Index Dissemination: Mode of index dissemination
 
 gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination = {}
@@ -1444,7 +1444,7 @@ gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Active Instruments: Number of instruments – participants of the index, for which the
 -- quotation was set during the session
 
@@ -1473,7 +1473,7 @@ gpw_bondspot_indices_xdp_v6_8.num_of_active_instruments.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Instr Of Decreasing Qt: The number of instruments from the index portfolio, whose
 -- quotation at the current session is lower than the reference quotation at the session on the
 -- previous day
@@ -1503,7 +1503,7 @@ gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Instr Of Increasing Qt: The number of instruments the from index portfolio, whose
 -- quotation at the current session is higher than the reference quotation at the session on the
 -- previous day
@@ -1533,7 +1533,7 @@ gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_increasing_qt.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Of Instr Of Unchanged Qt: The number of instruments from the index portfolio, whose quotation
 -- at the current session did not change as compared with the closing quotation at the session on
 -- the previous day
@@ -1563,7 +1563,7 @@ gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msg Entries: The number of messages that are contained within the packet
 
 gpw_bondspot_indices_xdp_v6_8.number_msg_entries = {}
@@ -1591,7 +1591,7 @@ gpw_bondspot_indices_xdp_v6_8.number_msg_entries.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Components: Total number of instruments in the index / given product For strategy
 -- indices (in 548 message the field ProductClassification filled in with value "S" or "L") the
 -- field is filled in with number of days between current and previous session
@@ -1621,7 +1621,7 @@ gpw_bondspot_indices_xdp_v6_8.number_of_components.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Calc Formula: Opening index calculation formula
 
 gpw_bondspot_indices_xdp_v6_8.opening_calc_formula = {}
@@ -1654,7 +1654,7 @@ gpw_bondspot_indices_xdp_v6_8.opening_calc_formula.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Index Value: Opening index value (To be calculated with the LevelScaleCode)
 
 gpw_bondspot_indices_xdp_v6_8.opening_index_value = {}
@@ -1682,7 +1682,7 @@ gpw_bondspot_indices_xdp_v6_8.opening_index_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet including the 16 byte packet header
 
 gpw_bondspot_indices_xdp_v6_8.packet_length = {}
@@ -1710,7 +1710,7 @@ gpw_bondspot_indices_xdp_v6_8.packet_length.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: The packet sequence number, unique for each broadcast stream and used for
 -- gap detection. It increases serially and monotonically and is reset to 1 at the beginning of each
 -- trading day. It is unique for packets containing market data only, and heartbeats inherit it from
@@ -1741,7 +1741,7 @@ gpw_bondspot_indices_xdp_v6_8.packet_sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Identifier for the type of data contained in the packet. Section 1.1 states one
 -- value, 501 for Market Data messages, for every feed the document specifies
 
@@ -1774,7 +1774,7 @@ gpw_bondspot_indices_xdp_v6_8.packet_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pct Change Index Val Prev Session: Percentage change of the index value in relation to the value
 -- of the closing index from the previous session (To be calculated with the LevelScaleCode) The
 -- field is completed for messages with level '1', 'A', '2', 'C' and '5'during the index status „ZW"
@@ -1806,7 +1806,7 @@ gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_session.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pct Change Index Val Prev Year: Percentage change of the index value in relation to its value at
 -- the end of the previous year (To be calculated with the LevelScaleCode) The field is completed
 -- for messages with level '5'during the index status „ZW" and „ZO". Not used for strategy index (in
@@ -1837,7 +1837,7 @@ gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_year.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pct Chg High Index Val Prev Session: Percentage change of the highest index value to the value of
 -- the closing index from the previous session (To be calculated with the LevelScaleCode) Not used
 -- for strategy index (in 548 message the field ProductClassification filled in with value "M")
@@ -1867,7 +1867,7 @@ gpw_bondspot_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pct Chg Low Index Val Prev Session: Percentage change of the lowest index value to the value of
 -- the closing index from the previous session (To be calculated with the LevelScaleCode) Not used
 -- for strategy index (in 548 message the field ProductClassification filled in with value "M")
@@ -1897,7 +1897,7 @@ gpw_bondspot_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percent Change Toi: Percentage change of TOI in relation to the value of the closing index from
 -- the previous session (To be calculated with the LevelScaleCode) The field is completed only for
 -- messages with the level '8', '3' and '9'
@@ -1927,7 +1927,7 @@ gpw_bondspot_indices_xdp_v6_8.percent_change_toi.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Point Change: The point change of the index to the previous value of the index (To be calculated
 -- with the LevelScaleCode)
 
@@ -1956,7 +1956,7 @@ gpw_bondspot_indices_xdp_v6_8.point_change.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Classification: Information product classification
 
 gpw_bondspot_indices_xdp_v6_8.product_classification = {}
@@ -1993,7 +1993,7 @@ gpw_bondspot_indices_xdp_v6_8.product_classification.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: For future use
 
 gpw_bondspot_indices_xdp_v6_8.reserved_1 = {}
@@ -2021,7 +2021,7 @@ gpw_bondspot_indices_xdp_v6_8.reserved_1.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: For future use
 
 gpw_bondspot_indices_xdp_v6_8.reserved_2 = {}
@@ -2049,7 +2049,7 @@ gpw_bondspot_indices_xdp_v6_8.reserved_2.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Timestamp in millisecond indicating the packet broadcast time. The number represents
 -- the number of milliseconds since midnight of the last Sunday 00:00 UTC, a weekly epoch no Epoch
 -- trait represents, so the field carries no epoch and a reader resolves the absolute time against
@@ -2080,7 +2080,7 @@ gpw_bondspot_indices_xdp_v6_8.send_time.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Service Id: Numeric value identifying the broadcast stream. Section 1.1 states that the possible
 -- values are described in the XDP CDE Configuration document, a companion this specification does
 -- not reproduce, so no value set is declared here
@@ -2110,7 +2110,7 @@ gpw_bondspot_indices_xdp_v6_8.service_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session High: Index highest level of the day (To be calculated with the LevelScaleCode)
 
 gpw_bondspot_indices_xdp_v6_8.session_high = {}
@@ -2138,7 +2138,7 @@ gpw_bondspot_indices_xdp_v6_8.session_high.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Low: Index lowest level of the day (To be calculated with the LevelScaleCode) (not
 -- including the opening index value at the level 'A' and the average weighted index with level 'R')
 
@@ -2167,7 +2167,7 @@ gpw_bondspot_indices_xdp_v6_8.session_low.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Seq Num: This field specifies the sequence number assigned by the source system to this
 -- message
 
@@ -2196,7 +2196,7 @@ gpw_bondspot_indices_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: This field specifies the message generation time
 
 gpw_bondspot_indices_xdp_v6_8.source_time = {}
@@ -2248,7 +2248,7 @@ gpw_bondspot_indices_xdp_v6_8.source_time.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Micro Secs: Number of micro seconds to be combined with SourceTime
 
 gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs = {}
@@ -2276,7 +2276,7 @@ gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Dissemination: Spread dissemination marker
 
 gpw_bondspot_indices_xdp_v6_8.spread_dissemination = {}
@@ -2309,7 +2309,7 @@ gpw_bondspot_indices_xdp_v6_8.spread_dissemination.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: UTP-MD proprietary identification of the instrument
 
 gpw_bondspot_indices_xdp_v6_8.symbol_index = {}
@@ -2337,7 +2337,7 @@ gpw_bondspot_indices_xdp_v6_8.symbol_index.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: The ID of the originating Exchange/System of the message
 
 gpw_bondspot_indices_xdp_v6_8.system_id = {}
@@ -2371,7 +2371,7 @@ gpw_bondspot_indices_xdp_v6_8.system_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Closing: Time of the publication of the closing value of the index at a given session..
 -- Format HHMMSS. Time use CET
 
@@ -2401,7 +2401,7 @@ gpw_bondspot_indices_xdp_v6_8.time_closing.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time First High: The time at which the highest value of a given index was published for the first
 -- time
 
@@ -2431,7 +2431,7 @@ gpw_bondspot_indices_xdp_v6_8.time_first_high.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time First Low: The time at which the lowest value of a given index was published for the first
 -- time
 
@@ -2461,7 +2461,7 @@ gpw_bondspot_indices_xdp_v6_8.time_first_low.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Full Opening: Time of the publication of the full opening value of the index portfolio for
 -- W(t) = 100%. The time of sending the message 546 with level 'B' Format HHMMSS or zero in case the
 -- indicator W(t) has not reached 100%. Time use CET
@@ -2492,7 +2492,7 @@ gpw_bondspot_indices_xdp_v6_8.time_full_opening.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time High: Time of the publication of the highest value of the index
 
 gpw_bondspot_indices_xdp_v6_8.time_high = {}
@@ -2521,7 +2521,7 @@ gpw_bondspot_indices_xdp_v6_8.time_high.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Low: Time of the publication of the lowest value of the index
 
 gpw_bondspot_indices_xdp_v6_8.time_low = {}
@@ -2550,7 +2550,7 @@ gpw_bondspot_indices_xdp_v6_8.time_low.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Opening: Time of the publication of the opening value of the index
 
 gpw_bondspot_indices_xdp_v6_8.time_opening = {}
@@ -2579,7 +2579,7 @@ gpw_bondspot_indices_xdp_v6_8.time_opening.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Toi: Theoretical opening index calculated during the index status „TO" (the field completed only
 -- for message with level '8') or during the index status „PO" (the field completed only for message
 -- with level '3' and '9')
@@ -2609,7 +2609,7 @@ gpw_bondspot_indices_xdp_v6_8.toi.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Toi Dissemination: TOI dissemination marker during TO index status
 
 gpw_bondspot_indices_xdp_v6_8.toi_dissemination = {}
@@ -2642,7 +2642,7 @@ gpw_bondspot_indices_xdp_v6_8.toi_dissemination.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Value Publication: Trading value publication marker
 
 gpw_bondspot_indices_xdp_v6_8.trading_value_publication = {}
@@ -2675,7 +2675,7 @@ gpw_bondspot_indices_xdp_v6_8.trading_value_publication.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Last Closing Index: Value of the last closing index / NAV value number of ETF units (To be
 -- combined with LevelScaleCode)
 
@@ -2704,7 +2704,7 @@ gpw_bondspot_indices_xdp_v6_8.value_last_closing_index.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Trading: Value of trading in the instruments from the given index (To be calculated with
 -- the LevelScaleCode)
 
@@ -2738,7 +2738,7 @@ end
 -- Dissect Gpw BondSpot Indices Xdp 6.8
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Portfolio Component: Characteristics of index portfolio / information product; block is
 -- repeated 20 times
 
@@ -2795,7 +2795,7 @@ gpw_bondspot_indices_xdp_v6_8.index_portfolio_component.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Portfolio Message: Index portfolio
 
 gpw_bondspot_indices_xdp_v6_8.index_portfolio_message = {}
@@ -2947,7 +2947,7 @@ gpw_bondspot_indices_xdp_v6_8.index_portfolio_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Summary Message: The index summary message provides a summary of the data calculated in a
 -- stock index for a given day
 
@@ -3106,7 +3106,7 @@ gpw_bondspot_indices_xdp_v6_8.index_summary_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Real Time Index Message: The real time index message handles the real-time characteristics of an
 -- index
 
@@ -3281,7 +3281,7 @@ gpw_bondspot_indices_xdp_v6_8.real_time_index_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 gpw_bondspot_indices_xdp_v6_8.payload = {}
@@ -3303,7 +3303,7 @@ gpw_bondspot_indices_xdp_v6_8.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 gpw_bondspot_indices_xdp_v6_8.message_header = {}
@@ -3349,7 +3349,7 @@ gpw_bondspot_indices_xdp_v6_8.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 gpw_bondspot_indices_xdp_v6_8.message = {}
@@ -3415,7 +3415,7 @@ gpw_bondspot_indices_xdp_v6_8.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
 
 gpw_bondspot_indices_xdp_v6_8.message_buffer = {}
@@ -3496,7 +3496,7 @@ gpw_bondspot_indices_xdp_v6_8.message_buffer.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: All messages are preceded by a common packet header format, which section 1.1
 -- states for every Market Information message
 
@@ -3563,7 +3563,7 @@ gpw_bondspot_indices_xdp_v6_8.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gpw Xdp Udp Packet
 
 gpw_bondspot_indices_xdp_v6_8.packet = {}

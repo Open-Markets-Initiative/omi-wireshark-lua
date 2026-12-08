@@ -238,7 +238,7 @@ end
 -- Pse PseEquities BasicWithLastSale Itch 2.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price: Best Bid price for the orderbook, or reference price update.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price = {}
@@ -271,7 +271,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size: Aggregated number of visible shares at the best bid price.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size = {}
@@ -304,7 +304,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price: Best Offer price for the orderbook.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price = {}
@@ -337,7 +337,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size: Aggregated number of visible shares at the best offer price.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size = {}
@@ -370,7 +370,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker Id: Broker identifier of the buy side of the trade.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.buy_broker_id = {}
@@ -395,7 +395,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.buy_broker_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cb Limit Decimals: Decimals to apply to the CB Limit Up % and CB Limit Down % values.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals = {}
@@ -436,7 +436,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cb Limit Down: Circuit breaker maximum movement allowed down as a percentage from the Last Traded
 -- Price (dynamic limit).
 
@@ -470,7 +470,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_down.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cb Limit Up: Circuit breaker maximum movement allowed up as a percentage from the Last Traded
 -- Price (dynamic limit).
 
@@ -504,7 +504,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_up.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.currency = {}
@@ -529,7 +529,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.currency.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: YYYYMMDD.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date = {}
@@ -565,7 +565,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Time: HHMMSS.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time = {}
@@ -597,7 +597,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Event Code.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.event_code = {}
@@ -640,7 +640,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.event_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The number of shares executed.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity = {}
@@ -668,7 +668,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The price at which the execution occurred.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.execution_price = {}
@@ -696,7 +696,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.execution_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Id for symbol grouping (Board level only).
 
 pse_pseequities_basicwithlastsale_itch_v2_3.group = {}
@@ -727,7 +727,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.group.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Collar: Maximum allowed price via static limit.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.high_collar = {}
@@ -760,7 +760,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.high_collar.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Instrument Type.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type = {}
@@ -797,7 +797,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.isin = {}
@@ -822,7 +822,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.isin.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Lot size for the orderbook.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.lot_size = {}
@@ -850,7 +850,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.lot_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Collar: Minimum allowed price via static limit.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.low_collar = {}
@@ -883,7 +883,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.low_collar.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The day unique match identifier.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.match_number = {}
@@ -911,7 +911,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.match_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 pse_pseequities_basicwithlastsale_itch_v2_3.message_count = {}
@@ -939,7 +939,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 pse_pseequities_basicwithlastsale_itch_v2_3.message_length = {}
@@ -967,7 +967,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.message_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 pse_pseequities_basicwithlastsale_itch_v2_3.message_type = {}
@@ -1009,7 +1009,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook: Used to identify if the event applies to a single orderbook within the Group.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.orderbook = {}
@@ -1081,7 +1081,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals: Decimals for price fields across all messages for this orderbook.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals = {}
@@ -1109,7 +1109,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of Price for this Tick Size.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.price_start = {}
@@ -1137,7 +1137,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_start.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size: Price Tick Size.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size = {}
@@ -1165,7 +1165,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price Tick Size Table Id.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id = {}
@@ -1193,7 +1193,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Indicates 'per unit' price type or price as percentage.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.price_type = {}
@@ -1226,7 +1226,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected in volume calculations.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.printable = {}
@@ -1259,7 +1259,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.printable.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: The product code for the orderbook.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.product_code = {}
@@ -1284,7 +1284,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.product_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Start: Start of Quantity for this Tick Size.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start = {}
@@ -1312,7 +1312,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size: Quantity Tick Size.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size = {}
@@ -1340,7 +1340,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Table Id: Quantity Tick Size Table.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id = {}
@@ -1368,7 +1368,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Refer to reason in table below.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.reason = {}
@@ -1403,7 +1403,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scheduled Time: Number of seconds past midnight that the event is scheduled.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time = {}
@@ -1431,7 +1431,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Code: Security code.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.sec_code = {}
@@ -1456,7 +1456,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.sec_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.second = {}
@@ -1494,7 +1494,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.second.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker Id: Broker identifier of the sell side of the trade.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.sell_broker_id = {}
@@ -1519,7 +1519,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.sell_broker_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number = {}
@@ -1547,7 +1547,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 pse_pseequities_basicwithlastsale_itch_v2_3.session = {}
@@ -1588,7 +1588,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: The number of shares outstanding.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.shares = {}
@@ -1616,7 +1616,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.shares.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sell Eligible: Short Sell Eligible.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible = {}
@@ -1649,7 +1649,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Id: Indicates the Tick Size Table id.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id = {}
@@ -1677,7 +1677,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since last Time Stamp seconds message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.timestamp = {}
@@ -1705,7 +1705,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Indicator: Indicates the type of trade.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator = {}
@@ -1746,7 +1746,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state for orderbook.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.trading_state = {}
@@ -1779,7 +1779,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.trading_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Bid Price
 
 pse_pseequities_basicwithlastsale_itch_v2_3.scaled_best_bid_price = {}
@@ -1829,7 +1829,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.scaled_best_bid_price.dissect = func
   return pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Best Offer Price
 
 pse_pseequities_basicwithlastsale_itch_v2_3.scaled_best_offer_price = {}
@@ -1879,7 +1879,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.scaled_best_offer_price.dissect = fu
   return pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled CB Limit Down
 
 pse_pseequities_basicwithlastsale_itch_v2_3.scaled_cb_limit_down = {}
@@ -1949,7 +1949,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.scaled_cb_limit_down.dissect = funct
   return offset + length + pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals.size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled CB Limit Up
 
 pse_pseequities_basicwithlastsale_itch_v2_3.scaled_cb_limit_up = {}
@@ -2026,7 +2026,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.scaled_cb_limit_up.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Execution Price
 
 pse_pseequities_basicwithlastsale_itch_v2_3.scaled_execution_price = {}
@@ -2066,7 +2066,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.scaled_execution_price.dissect = fun
   return pse_pseequities_basicwithlastsale_itch_v2_3.execution_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled High Collar
 
 pse_pseequities_basicwithlastsale_itch_v2_3.scaled_high_collar = {}
@@ -2116,7 +2116,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.scaled_high_collar.dissect = functio
   return pse_pseequities_basicwithlastsale_itch_v2_3.high_collar.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Low Collar
 
 pse_pseequities_basicwithlastsale_itch_v2_3.scaled_low_collar = {}
@@ -2166,7 +2166,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.scaled_low_collar.dissect = function
   return pse_pseequities_basicwithlastsale_itch_v2_3.low_collar.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time
 
 pse_pseequities_basicwithlastsale_itch_v2_3.event_time = {}
@@ -2240,7 +2240,7 @@ end
 -- Dissect Pse PseEquities BasicWithLastSale Itch 2.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Quotation Message: BBO Quotation Message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.bbo_quotation_message = {}
@@ -2302,7 +2302,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.bbo_quotation_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade With Broker Id Message: Trade (with Broker ID) Message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.trade_with_broker_id_message = {}
@@ -2376,7 +2376,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.trade_with_broker_id_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Trade Message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.trade_message = {}
@@ -2442,7 +2442,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Trading Action Message: Stock Trading Action Message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.orderbook_trading_action_message = {}
@@ -2496,7 +2496,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.orderbook_trading_action_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Restrictions Message: Orderbook Restrictions Message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.orderbook_restrictions_message = {}
@@ -2565,7 +2565,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.orderbook_restrictions_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Orderbook Directory Message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.orderbook_directory_message = {}
@@ -2678,7 +2678,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.orderbook_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Message: Tick Size Table.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_message = {}
@@ -2732,7 +2732,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: Tick Size Table.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_message = {}
@@ -2786,7 +2786,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Schedule Message: Trading Schedule Message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.trading_schedule_message = {}
@@ -2844,7 +2844,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.trading_schedule_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.system_event_message = {}
@@ -2898,7 +2898,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.system_event_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp Seconds Message: Time Stamp - Seconds Message.
 
 pse_pseequities_basicwithlastsale_itch_v2_3.time_stamp_seconds_message = {}
@@ -2947,7 +2947,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.time_stamp_seconds_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 pse_pseequities_basicwithlastsale_itch_v2_3.payload = {}
@@ -2977,7 +2977,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 pse_pseequities_basicwithlastsale_itch_v2_3.message_header = {}
@@ -3023,7 +3023,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 pse_pseequities_basicwithlastsale_itch_v2_3.message = {}
@@ -3093,7 +3093,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 pse_pseequities_basicwithlastsale_itch_v2_3.end_of_session = {}
@@ -3112,7 +3112,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.end_of_session.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 pse_pseequities_basicwithlastsale_itch_v2_3.heartbeat = {}
@@ -3131,7 +3131,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 pse_pseequities_basicwithlastsale_itch_v2_3.messages = {}
@@ -3163,7 +3163,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.messages.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 pse_pseequities_basicwithlastsale_itch_v2_3.packet_header = {}
@@ -3216,7 +3216,7 @@ pse_pseequities_basicwithlastsale_itch_v2_3.packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 pse_pseequities_basicwithlastsale_itch_v2_3.packet = {}

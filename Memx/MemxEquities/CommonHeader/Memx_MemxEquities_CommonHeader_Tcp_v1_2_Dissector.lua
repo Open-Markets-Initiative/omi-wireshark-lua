@@ -120,7 +120,7 @@ local tree = {
 -- Memx MemxEquities CommonHeader Tcp 1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sbe Message: The wrapped protocol's sbe message, read as the bytes remaining in the frame
 
 memx_memxequities_commonheader_tcp_v1_2.client_sbe_message = {}
@@ -141,7 +141,7 @@ memx_memxequities_commonheader_tcp_v1_2.client_sbe_message.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Total number of messages to include in the replay
 
 memx_memxequities_commonheader_tcp_v1_2.count = {}
@@ -169,7 +169,7 @@ memx_memxequities_commonheader_tcp_v1_2.count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Code: The code for the rejection type
 
 memx_memxequities_commonheader_tcp_v1_2.login_reject_code = {}
@@ -204,7 +204,7 @@ memx_memxequities_commonheader_tcp_v1_2.login_reject_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Sequence Number: The maximum sequence number currently published on this stream
 
 memx_memxequities_commonheader_tcp_v1_2.max_sequence_number = {}
@@ -232,7 +232,7 @@ memx_memxequities_commonheader_tcp_v1_2.max_sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages which were sent in the replay
 
 memx_memxequities_commonheader_tcp_v1_2.message_count = {}
@@ -260,7 +260,7 @@ memx_memxequities_commonheader_tcp_v1_2.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total bytes following the header (does not include this header)
 
 memx_memxequities_commonheader_tcp_v1_2.message_length = {}
@@ -288,7 +288,7 @@ memx_memxequities_commonheader_tcp_v1_2.message_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 memx_memxequities_commonheader_tcp_v1_2.message_type = {}
@@ -336,7 +336,7 @@ memx_memxequities_commonheader_tcp_v1_2.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: The first requested sequence number
 
 memx_memxequities_commonheader_tcp_v1_2.next_sequence_number = {}
@@ -364,7 +364,7 @@ memx_memxequities_commonheader_tcp_v1_2.next_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Message Count: The number of messages to be delivered in this replay
 
 memx_memxequities_commonheader_tcp_v1_2.pending_message_count = {}
@@ -392,7 +392,7 @@ memx_memxequities_commonheader_tcp_v1_2.pending_message_count.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Reject Code: The code for the rejection type
 
 memx_memxequities_commonheader_tcp_v1_2.replay_reject_code = {}
@@ -427,7 +427,7 @@ memx_memxequities_commonheader_tcp_v1_2.replay_reject_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sbe Message: The wrapped protocol's sbe message, read as the bytes remaining in the frame
 
 memx_memxequities_commonheader_tcp_v1_2.server_sbe_message = {}
@@ -448,7 +448,7 @@ memx_memxequities_commonheader_tcp_v1_2.server_sbe_message.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The identifier for the session for which data is desired
 
 memx_memxequities_commonheader_tcp_v1_2.session_id = {}
@@ -476,7 +476,7 @@ memx_memxequities_commonheader_tcp_v1_2.session_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Reject Code: The code for the rejection type
 
 memx_memxequities_commonheader_tcp_v1_2.stream_reject_code = {}
@@ -510,7 +510,7 @@ memx_memxequities_commonheader_tcp_v1_2.stream_reject_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supported Request Mode: The request mode that this connection supports
 
 memx_memxequities_commonheader_tcp_v1_2.supported_request_mode = {}
@@ -544,7 +544,7 @@ memx_memxequities_commonheader_tcp_v1_2.supported_request_mode.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Login Token
 
 memx_memxequities_commonheader_tcp_v1_2.token = {}
@@ -572,7 +572,7 @@ memx_memxequities_commonheader_tcp_v1_2.token.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Type: Login Token type
 
 memx_memxequities_commonheader_tcp_v1_2.token_type = {}
@@ -600,7 +600,7 @@ memx_memxequities_commonheader_tcp_v1_2.token_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sequence Count: The count of messages that were sent on this stream
 
 memx_memxequities_commonheader_tcp_v1_2.total_sequence_count = {}
@@ -633,7 +633,7 @@ end
 -- Dissect Memx MemxEquities CommonHeader Tcp 1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Memx Tcp sequenced message
 
 memx_memxequities_commonheader_tcp_v1_2.sequenced_message = {}
@@ -688,7 +688,7 @@ memx_memxequities_commonheader_tcp_v1_2.sequenced_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Complete Message: Memx Tcp Stream Complete Message
 
 memx_memxequities_commonheader_tcp_v1_2.stream_complete_message = {}
@@ -730,7 +730,7 @@ memx_memxequities_commonheader_tcp_v1_2.stream_complete_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Rejected Message: Memx Tcp Stream Rejected Message
 
 memx_memxequities_commonheader_tcp_v1_2.stream_rejected_message = {}
@@ -772,7 +772,7 @@ memx_memxequities_commonheader_tcp_v1_2.stream_rejected_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Begin Message: Memx Tcp Stream Begin Message
 
 memx_memxequities_commonheader_tcp_v1_2.stream_begin_message = {}
@@ -818,7 +818,7 @@ memx_memxequities_commonheader_tcp_v1_2.stream_begin_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: Memx Tcp Replay Complete Message
 
 memx_memxequities_commonheader_tcp_v1_2.replay_complete_message = {}
@@ -860,7 +860,7 @@ memx_memxequities_commonheader_tcp_v1_2.replay_complete_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Rejected Message: Memx Tcp Replay Rejected Message
 
 memx_memxequities_commonheader_tcp_v1_2.replay_rejected_message = {}
@@ -902,7 +902,7 @@ memx_memxequities_commonheader_tcp_v1_2.replay_rejected_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Begin Message: Memx Tcp Replay Begin Message
 
 memx_memxequities_commonheader_tcp_v1_2.replay_begin_message = {}
@@ -948,7 +948,7 @@ memx_memxequities_commonheader_tcp_v1_2.replay_begin_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session Message: Memx Tcp Start of Session Message
 
 memx_memxequities_commonheader_tcp_v1_2.start_of_session_message = {}
@@ -990,7 +990,7 @@ memx_memxequities_commonheader_tcp_v1_2.start_of_session_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: Memx Tcp Login Rejected Message
 
 memx_memxequities_commonheader_tcp_v1_2.login_rejected_message = {}
@@ -1032,7 +1032,7 @@ memx_memxequities_commonheader_tcp_v1_2.login_rejected_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: Memx Tcp Login Accepted Message
 
 memx_memxequities_commonheader_tcp_v1_2.login_accepted_message = {}
@@ -1074,7 +1074,7 @@ memx_memxequities_commonheader_tcp_v1_2.login_accepted_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by Memx to the firm, dispatched on the message type
 
 memx_memxequities_commonheader_tcp_v1_2.server_data = {}
@@ -1103,7 +1103,7 @@ memx_memxequities_commonheader_tcp_v1_2.server_data.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Tcp Common Header
 
 memx_memxequities_commonheader_tcp_v1_2.common_header = {}
@@ -1149,7 +1149,7 @@ memx_memxequities_commonheader_tcp_v1_2.common_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Memx Tcp packet sent by Memx to the firm
 
 memx_memxequities_commonheader_tcp_v1_2.server_packet = {}
@@ -1175,7 +1175,7 @@ memx_memxequities_commonheader_tcp_v1_2.server_packet.dissect = function(buffer,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Memx Tcp unsequenced message
 
 memx_memxequities_commonheader_tcp_v1_2.unsequenced_message = {}
@@ -1230,7 +1230,7 @@ memx_memxequities_commonheader_tcp_v1_2.unsequenced_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Request Message: Memx Tcp Stream Request message
 
 memx_memxequities_commonheader_tcp_v1_2.stream_request_message = {}
@@ -1276,7 +1276,7 @@ memx_memxequities_commonheader_tcp_v1_2.stream_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay All Request Message: Memx Tcp Replay All Request message
 
 memx_memxequities_commonheader_tcp_v1_2.replay_all_request_message = {}
@@ -1318,7 +1318,7 @@ memx_memxequities_commonheader_tcp_v1_2.replay_all_request_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Memx Tcp Replay Request message
 
 memx_memxequities_commonheader_tcp_v1_2.replay_request_message = {}
@@ -1368,7 +1368,7 @@ memx_memxequities_commonheader_tcp_v1_2.replay_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Memx Tcp Login message
 
 memx_memxequities_commonheader_tcp_v1_2.login_request_message = {}
@@ -1414,7 +1414,7 @@ memx_memxequities_commonheader_tcp_v1_2.login_request_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data: Session message body sent by the firm to Memx, dispatched on the message type
 
 memx_memxequities_commonheader_tcp_v1_2.client_data = {}
@@ -1438,7 +1438,7 @@ memx_memxequities_commonheader_tcp_v1_2.client_data.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Memx Tcp packet sent by the firm to Memx
 
 memx_memxequities_commonheader_tcp_v1_2.client_packet = {}

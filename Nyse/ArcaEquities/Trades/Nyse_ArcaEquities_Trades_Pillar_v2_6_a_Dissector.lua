@@ -258,7 +258,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.conversation.current = nil
 -- Nyse ArcaEquities Trades Pillar 2.6.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_arcaequities_trades_pillar_v2_6_a.begin_seq_num = {}
@@ -286,7 +286,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.begin_seq_num.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_arcaequities_trades_pillar_v2_6_a.channel_id = {}
@@ -314,7 +314,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.channel_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close: The Closing price of the stock for the day. Use the Price scale from the symbol mapping
 -- index.
 
@@ -343,7 +343,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.close.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update.
 
 nyse_arcaequities_trades_pillar_v2_6_a.current_refresh_pkt = {}
@@ -371,7 +371,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.current_refresh_pkt.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -414,7 +414,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.delivery_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_arcaequities_trades_pillar_v2_6_a.end_seq_num = {}
@@ -442,7 +442,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.end_seq_num.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed.
 
 nyse_arcaequities_trades_pillar_v2_6_a.exchange_code = {}
@@ -505,7 +505,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.exchange_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Day Time: The date and time when this Trade occurred at the participant firm, in seconds
 -- since Jan 1, 1970 00:00:00 UTC.
 
@@ -534,7 +534,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.exec_day_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Day Time Ns: The nanosecond offset from the ExecutionDayTime.
 
 nyse_arcaequities_trades_pillar_v2_6_a.exec_day_time_ns = {}
@@ -562,7 +562,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.exec_day_time_ns.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Volume: The volume of the trade in shares, inclusive of any fractional quantity.
 -- Implied scale is 6.
 
@@ -591,7 +591,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.fractional_volume.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: The halt or other condition associated with the security status change.
 
 nyse_arcaequities_trades_pillar_v2_6_a.halt_condition = {}
@@ -681,7 +681,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.halt_condition.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: The High price of the stock for the day. Use the Price scale from the symbol mapping
 -- index.
 
@@ -710,7 +710,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.high_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_arcaequities_trades_pillar_v2_6_a.id = {}
@@ -738,7 +738,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -767,7 +767,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.last_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state of this symbol as of this symbol sequence number.
 
@@ -796,7 +796,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.last_symbol_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares.
 
 nyse_arcaequities_trades_pillar_v2_6_a.lot_size = {}
@@ -824,7 +824,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.lot_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: The Low price of the stock for the day. Use the Price scale from the symbol mapping
 -- index.
 
@@ -853,7 +853,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.low_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market.
 
 nyse_arcaequities_trades_pillar_v2_6_a.market_id = {}
@@ -892,7 +892,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.market_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -947,7 +947,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.market_state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_arcaequities_trades_pillar_v2_6_a.message_size = {}
@@ -975,7 +975,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.message_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_arcaequities_trades_pillar_v2_6_a.message_type = {}
@@ -1027,7 +1027,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum increment for a trade price, in 100ths of a cent. Typically 1, or $0.0001, but
 -- for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -1056,7 +1056,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.mpv.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_arcaequities_trades_pillar_v2_6_a.nanoseconds = {}
@@ -1084,7 +1084,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.nanoseconds.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol.
 
 nyse_arcaequities_trades_pillar_v2_6_a.next_source_seq_num = {}
@@ -1112,7 +1112,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.next_source_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_arcaequities_trades_pillar_v2_6_a.number_msgs = {}
@@ -1140,7 +1140,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.number_msgs.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: The Opening price of the stock for the day. Use the Price scale from the symbol mapping
 -- index.
 
@@ -1169,7 +1169,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.open.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Id: The original TradeID of the Trade being cancelled.
 
 nyse_arcaequities_trades_pillar_v2_6_a.original_trade_id = {}
@@ -1197,7 +1197,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.original_trade_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_arcaequities_trades_pillar_v2_6_a.pkt_size = {}
@@ -1225,7 +1225,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.pkt_size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day's closing price for this security.
 
 nyse_arcaequities_trades_pillar_v2_6_a.prev_close_price = {}
@@ -1253,7 +1253,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.prev_close_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day's closing volume for the security.
 
 nyse_arcaequities_trades_pillar_v2_6_a.prev_close_volume = {}
@@ -1281,7 +1281,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.prev_close_volume.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the Trade. Use the Price scale from the Symbol Index Mapping message.
 
 nyse_arcaequities_trades_pillar_v2_6_a.price = {}
@@ -1309,7 +1309,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
 -- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
 -- the Indication Low Price.
@@ -1339,7 +1339,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.price_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
 -- Price.
 
@@ -1368,7 +1368,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.price_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: Minimum price increment: 0 - All Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
 
 nyse_arcaequities_trades_pillar_v2_6_a.price_resolution = {}
@@ -1402,7 +1402,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.price_resolution.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security.
 
 nyse_arcaequities_trades_pillar_v2_6_a.price_scale_code = {}
@@ -1430,7 +1430,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.price_scale_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Time: The date and time when this Trade occurred at the participant firm, in seconds
 -- since Jan 1, 1970 00:00:00 UTC.
 
@@ -1459,7 +1459,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.prior_day_time.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Time Ns: The nanosecond offset from the Prior Day Time
 
 nyse_arcaequities_trades_pillar_v2_6_a.prior_day_time_ns = {}
@@ -1487,7 +1487,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.prior_day_time_ns.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
 
 nyse_arcaequities_trades_pillar_v2_6_a.product_id = {}
@@ -1515,7 +1515,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.product_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client. This can be used
 -- by the client to couple this response with the original request message.
 
@@ -1544,7 +1544,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.request_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: This field is reserved for future use.
 
 nyse_arcaequities_trades_pillar_v2_6_a.reserved_1 = {}
@@ -1572,7 +1572,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.reserved_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use. Disregard any content.
 
 nyse_arcaequities_trades_pillar_v2_6_a.reserved_2 = {}
@@ -1600,7 +1600,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.reserved_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_arcaequities_trades_pillar_v2_6_a.reserved_4 = {}
@@ -1628,7 +1628,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.reserved_4.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information. Valid
 -- values: 0 - deliver via UDP.
 
@@ -1661,7 +1661,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.retransmit_method.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted: Y - Yes, N - No.
 
 nyse_arcaequities_trades_pillar_v2_6_a.round_lot = {}
@@ -1706,7 +1706,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.round_lot.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_arcaequities_trades_pillar_v2_6_a.seconds = {}
@@ -1734,7 +1734,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.seconds.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_arcaequities_trades_pillar_v2_6_a.security_status = {}
@@ -1815,7 +1815,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.security_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Pillar-powered markets.
 
 nyse_arcaequities_trades_pillar_v2_6_a.security_type = {}
@@ -1902,7 +1902,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.security_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_arcaequities_trades_pillar_v2_6_a.seq_num = {}
@@ -1930,7 +1930,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.seq_num.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_arcaequities_trades_pillar_v2_6_a.session_state = {}
@@ -1973,7 +1973,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.session_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
 -- NULL.
 
@@ -2015,7 +2015,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.source_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in seconds since Jan 1, 1970
 -- 00:00:00 UTC.
 
@@ -2056,7 +2056,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.source_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the Source Time
 
 nyse_arcaequities_trades_pillar_v2_6_a.source_time_ns = {}
@@ -2084,7 +2084,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.source_time_ns.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code.
 
@@ -2130,7 +2130,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.ssr_state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2236,7 +2236,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.ssr_triggering_exchange_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
 -- and this security is listed on this exchange.
 
@@ -2265,7 +2265,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.ssr_triggering_volume.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_arcaequities_trades_pillar_v2_6_a.status = {}
@@ -2331,7 +2331,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_arcaequities_trades_pillar_v2_6_a.symbol = {}
@@ -2372,7 +2372,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.symbol.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID of the symbol in the Symbol Index message
 
 nyse_arcaequities_trades_pillar_v2_6_a.symbol_index = {}
@@ -2441,7 +2441,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.symbol_index.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: The symbol sequence number.
 
 nyse_arcaequities_trades_pillar_v2_6_a.symbol_seq_num = {}
@@ -2469,7 +2469,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.symbol_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the Originating matching engine server.
 
 nyse_arcaequities_trades_pillar_v2_6_a.system_id = {}
@@ -2497,7 +2497,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.system_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
 -- security is listed on this exchange, then this field is the SSR Trigger Time.
 
@@ -2536,7 +2536,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update.
 
 nyse_arcaequities_trades_pillar_v2_6_a.total_refresh_pkts = {}
@@ -2564,7 +2564,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.total_refresh_pkts.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: The cumulative volume for the stock throughout the day.
 
 nyse_arcaequities_trades_pillar_v2_6_a.total_volume = {}
@@ -2592,7 +2592,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.total_volume.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 1: Settlement related conditions.
 
 nyse_arcaequities_trades_pillar_v2_6_a.trade_cond_1 = {}
@@ -2643,7 +2643,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trade_cond_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 2: The reason for Trade Through Exemptions.
 
 nyse_arcaequities_trades_pillar_v2_6_a.trade_cond_2 = {}
@@ -2706,7 +2706,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trade_cond_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 3: Extended hours/sequencing related conditions.
 
 nyse_arcaequities_trades_pillar_v2_6_a.trade_cond_3 = {}
@@ -2757,7 +2757,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trade_cond_3.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cond 4: SRO Required Detail.
 
 nyse_arcaequities_trades_pillar_v2_6_a.trade_cond_4 = {}
@@ -2817,7 +2817,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trade_cond_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier for this trade.
 
 nyse_arcaequities_trades_pillar_v2_6_a.trade_id = {}
@@ -2845,7 +2845,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trade_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: This field specifies the security Unit of Trade in shares. Valid values are 1, 10,
 -- 50 and 100.
 
@@ -2874,7 +2874,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.unit_of_trade.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The volume of the trade in shares.
 
 nyse_arcaequities_trades_pillar_v2_6_a.volume = {}
@@ -2902,7 +2902,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price Calculate
 
 nyse_arcaequities_trades_pillar_v2_6_a.high_price_calculate = {}
@@ -2942,7 +2942,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.high_price_calculate.dissect = function(b
   return nyse_arcaequities_trades_pillar_v2_6_a.high_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price Calculate
 
 nyse_arcaequities_trades_pillar_v2_6_a.low_price_calculate = {}
@@ -2982,7 +2982,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.low_price_calculate.dissect = function(bu
   return nyse_arcaequities_trades_pillar_v2_6_a.low_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Calculate
 
 nyse_arcaequities_trades_pillar_v2_6_a.price_calculate = {}
@@ -3022,7 +3022,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.price_calculate.dissect = function(buffer
   return nyse_arcaequities_trades_pillar_v2_6_a.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_arcaequities_trades_pillar_v2_6_a.timestamp = {}
@@ -3077,7 +3077,7 @@ end
 -- Dissect Nyse ArcaEquities Trades Pillar 2.6.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Fractional Prior Day Trade Cancel Message: If a TRF participant firm discovers that it has
 -- reported a trade with an inaccurate price or volume on a previous day, the firm may correct the
 -- trade on a subsequent day by publishing a Prior Day Trade Cancel message, followed by a Prior Day
@@ -3161,7 +3161,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_cancel_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Fractional Prior Day Trade Message: If a TRF participant firm fails to report a trade on the
 -- day in which it occurs, the firm may report the trade on a subsequent day by publishing a Prior
 -- Day Trade message.
@@ -3260,7 +3260,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trf_fractional_prior_day_trade_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Fractional Trade Correction Message: TRF Fractional Trade Correction Message.
 
 nyse_arcaequities_trades_pillar_v2_6_a.trf_fractional_trade_correction_message = {}
@@ -3361,7 +3361,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trf_fractional_trade_correction_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Trade Cancel Message: TRF Trade Cancel Message. Same structure as Trade Cancel Message (221).
 
 nyse_arcaequities_trades_pillar_v2_6_a.trf_trade_cancel_message = {}
@@ -3426,7 +3426,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trf_trade_cancel_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trf Fractional Trade Message: TRF Fractional Trade Message.
 
 nyse_arcaequities_trades_pillar_v2_6_a.trf_fractional_trade_message = {}
@@ -3523,7 +3523,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trf_fractional_trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Summary Message: The stock summary message is sent every 1 minute on a separate channel
 -- from the main trades feed.
 
@@ -3601,7 +3601,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.stock_summary_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: In the event that an earlier trade has been reported with one or
 -- multiple fields in error, a Trade Correction message is sent.
 
@@ -3695,7 +3695,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trade_correction_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: In the event that an earlier trade has been reported in error, a Trade
 -- Cancel message is sent.
 
@@ -3761,7 +3761,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trade_cancel_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: A Trade message is sent when there is an execution on the order book.
 
 nyse_arcaequities_trades_pillar_v2_6_a.trade_message = {}
@@ -3850,7 +3850,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.trade_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -3894,7 +3894,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.heartbeat_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client's request for retransmission, refresh or Symbol Mapping messages.
 
@@ -3961,7 +3961,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.request_response_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_arcaequities_trades_pillar_v2_6_a.full_refresh_header = {}
@@ -4007,7 +4007,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.full_refresh_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels is of this type.
 
@@ -4076,7 +4076,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.refresh_header_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
 -- to inform clients of unavailability of a range of messages (or part of a range) for which they
 -- may have requested a retransmission.
@@ -4132,7 +4132,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.message_unavailable_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Refresh Request message via TCP to the
 -- Request Controller.
@@ -4188,7 +4188,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.refresh_request_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -4247,7 +4247,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.symbol_index_mapping_request_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller.
@@ -4307,7 +4307,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.retransmission_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -4417,7 +4417,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.security_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an Pillar
 -- Publisher, the publisher may send a full state refresh for every symbol affected. This
 -- unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of
@@ -4482,7 +4482,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.symbol_clear_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
 -- Publisher failover. It provides referential data for a single specified symbol.
@@ -4605,7 +4605,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.symbol_index_mapping_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: For high-volume feeds, this message is sent at the start of every
 -- second during periods of active data publication. The client can concatenate the SourceTime field
 -- with the SourceTimeNS field in subsequent market data messages to get full 8-byte Matching Engine
@@ -4665,7 +4665,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.source_time_reference_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -4727,7 +4727,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.sequence_number_reset_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_arcaequities_trades_pillar_v2_6_a.payload = {}
@@ -4767,7 +4767,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_arcaequities_trades_pillar_v2_6_a.message_header = {}
@@ -4813,7 +4813,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_arcaequities_trades_pillar_v2_6_a.message = {}
@@ -4883,7 +4883,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_arcaequities_trades_pillar_v2_6_a.heartbeat = {}
@@ -4902,7 +4902,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_arcaequities_trades_pillar_v2_6_a.messages = {}
@@ -4930,7 +4930,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.messages.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_arcaequities_trades_pillar_v2_6_a.send_time = {}
@@ -4993,7 +4993,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.send_time.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_arcaequities_trades_pillar_v2_6_a.packet_header = {}
@@ -5054,7 +5054,7 @@ nyse_arcaequities_trades_pillar_v2_6_a.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_arcaequities_trades_pillar_v2_6_a.packet = {}

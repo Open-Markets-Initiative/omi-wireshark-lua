@@ -177,7 +177,7 @@ end
 -- CixAts CixAspen MarketDataFeed Aspen 1.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Size: Board Lot Size in Shares
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size = {}
@@ -205,7 +205,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker: Three digit number Broker Number or 001 for anonymous
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.broker = {}
@@ -230,7 +230,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.broker.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: Three digit number Broker Number of the contra order or 001 for anonymous
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.contra_broker = {}
@@ -255,7 +255,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.contra_broker.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: Price the trade is being amended/corrected to
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price = {}
@@ -289,7 +289,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Quantity: Quantity the trade is being amended/corrected to
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity = {}
@@ -323,7 +323,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Number of messages in packet
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.count = {}
@@ -351,7 +351,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event: Session state event code
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.event = {}
@@ -387,7 +387,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.event.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Market Issued Unique Execution ID
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id = {}
@@ -415,7 +415,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Identifier: Unique code for feed
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier = {}
@@ -452,7 +452,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Info: optional text
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.info = {}
@@ -477,7 +477,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.info.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of data message not including this field
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.length = {}
@@ -505,7 +505,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: Code identifying the primary listing market
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market = {}
@@ -540,7 +540,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Day Identifier: Unique identifier for trading day
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.market_day_identifier = {}
@@ -580,7 +580,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.market_day_identifier.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying message type
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type = {}
@@ -621,7 +621,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Market Issued Unique Order ID
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id = {}
@@ -649,7 +649,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Execution Id: Execution ID of the original trade being corrected
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id = {}
@@ -677,7 +677,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: Price of the trade being corrected
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price = {}
@@ -711,7 +711,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Quantity: Quantity of the trade being corrected
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity = {}
@@ -745,7 +745,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price - 6 implied decimals
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.price = {}
@@ -779,7 +779,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quantity - 6 implied decimals
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity = {}
@@ -813,7 +813,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Canceled: Quantity canceled - Quantity 6 implied decimals
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled = {}
@@ -847,7 +847,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1 = {}
@@ -875,7 +875,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_2 = {}
@@ -900,7 +900,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8 = {}
@@ -928,7 +928,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence number for next message
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence = {}
@@ -956,7 +956,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Qty Executed - 6 implied decimals
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.shares = {}
@@ -990,7 +990,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.side = {}
@@ -1023,7 +1023,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.side.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State: Symbol trading state
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.state = {}
@@ -1056,7 +1056,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.state.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Stock Symbol
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol = {}
@@ -1081,7 +1081,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Id: Symbol Index
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id = {}
@@ -1109,7 +1109,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds Since Epoch (UTC)
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.timestamp = {}
@@ -1142,7 +1142,7 @@ end
 -- Dissect CixAts CixAspen MarketDataFeed Aspen 1.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correct Message: Sent whenever an execution on CIX ATS is amended
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_correct_message = {}
@@ -1232,7 +1232,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_correct_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message: Sent whenever an execution on CIX ATS is cancelled
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_cancel_message = {}
@@ -1310,7 +1310,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_cancel_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent when a hidden order is executed
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_message = {}
@@ -1388,7 +1388,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.trade_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent when an order is executed
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_executed_message = {}
@@ -1458,7 +1458,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.order_executed_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel All Message: Sent when the order is canceled in its entirety
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_cancel_all_message = {}
@@ -1504,7 +1504,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.order_cancel_all_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Partial Cancel Message: Part of a resting order is canceled
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_partial_cancel_message = {}
@@ -1554,7 +1554,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.order_partial_cancel_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Add Message: A new resting order added to the book
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.new_order_add_message = {}
@@ -1628,7 +1628,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.new_order_add_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol State Message: Individual symbol trading state (halts)
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_state_message = {}
@@ -1690,7 +1690,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_state_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Information Message: Reference data for each symbol that may be traded
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_information_message = {}
@@ -1748,7 +1748,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_information_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Event Message: Transitions in the overall session state
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.market_event_message = {}
@@ -1798,7 +1798,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.market_event_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.payload = {}
@@ -1827,7 +1827,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Length of the message
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message_header = {}
@@ -1873,7 +1873,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message = {}
@@ -1939,7 +1939,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.packet_header = {}
@@ -1993,7 +1993,7 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aspen Udp Packet
 
 cixats_cixaspen_marketdatafeed_aspen_v1_4.packet = {}

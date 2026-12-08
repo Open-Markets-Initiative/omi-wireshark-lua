@@ -175,7 +175,7 @@ end
 -- Moex Asts OrderListIncremental Simba 1.13 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 moex_asts_orderlistincremental_simba_v1_13.block_length = {}
@@ -203,7 +203,7 @@ moex_asts_orderlistincremental_simba_v1_13.block_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board
 
 moex_asts_orderlistincremental_simba_v1_13.board = {}
@@ -238,7 +238,7 @@ moex_asts_orderlistincremental_simba_v1_13.board.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Trading Session Id
 
 moex_asts_orderlistincremental_simba_v1_13.exchange_trading_session_id = {}
@@ -271,7 +271,7 @@ moex_asts_orderlistincremental_simba_v1_13.exchange_trading_session_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 moex_asts_orderlistincremental_simba_v1_13.last_px = {}
@@ -315,7 +315,7 @@ moex_asts_orderlistincremental_simba_v1_13.last_px.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty
 
 moex_asts_orderlistincremental_simba_v1_13.last_qty = {}
@@ -348,7 +348,7 @@ moex_asts_orderlistincremental_simba_v1_13.last_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Id
 
 moex_asts_orderlistincremental_simba_v1_13.md_entry_id = {}
@@ -381,7 +381,7 @@ moex_asts_orderlistincremental_simba_v1_13.md_entry_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px
 
 moex_asts_orderlistincremental_simba_v1_13.md_entry_px = {}
@@ -425,7 +425,7 @@ moex_asts_orderlistincremental_simba_v1_13.md_entry_px.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size
 
 moex_asts_orderlistincremental_simba_v1_13.md_entry_size = {}
@@ -458,7 +458,7 @@ moex_asts_orderlistincremental_simba_v1_13.md_entry_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type
 
 moex_asts_orderlistincremental_simba_v1_13.md_entry_type = {}
@@ -506,7 +506,7 @@ moex_asts_orderlistincremental_simba_v1_13.md_entry_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action
 
 moex_asts_orderlistincremental_simba_v1_13.md_update_action = {}
@@ -540,7 +540,7 @@ moex_asts_orderlistincremental_simba_v1_13.md_update_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Bid Px: Best bid price
 
 moex_asts_orderlistincremental_simba_v1_13.mkt_bid_px = {}
@@ -584,7 +584,7 @@ moex_asts_orderlistincremental_simba_v1_13.mkt_bid_px.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Bid Size: Total qty in best bid
 
 moex_asts_orderlistincremental_simba_v1_13.mkt_bid_size = {}
@@ -617,7 +617,7 @@ moex_asts_orderlistincremental_simba_v1_13.mkt_bid_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Offer Px: Best offer price
 
 moex_asts_orderlistincremental_simba_v1_13.mkt_offer_px = {}
@@ -661,7 +661,7 @@ moex_asts_orderlistincremental_simba_v1_13.mkt_offer_px.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mkt Offer Size: Total qty in best offer
 
 moex_asts_orderlistincremental_simba_v1_13.mkt_offer_size = {}
@@ -694,7 +694,7 @@ moex_asts_orderlistincremental_simba_v1_13.mkt_offer_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 moex_asts_orderlistincremental_simba_v1_13.msg_seq_num = {}
@@ -722,7 +722,7 @@ moex_asts_orderlistincremental_simba_v1_13.msg_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size
 
 moex_asts_orderlistincremental_simba_v1_13.msg_size = {}
@@ -750,7 +750,7 @@ moex_asts_orderlistincremental_simba_v1_13.msg_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 moex_asts_orderlistincremental_simba_v1_13.num_in_group = {}
@@ -778,7 +778,7 @@ moex_asts_orderlistincremental_simba_v1_13.num_in_group.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Seq Optional: RptSeq
 
 moex_asts_orderlistincremental_simba_v1_13.rpt_seq_optional = {}
@@ -811,7 +811,7 @@ moex_asts_orderlistincremental_simba_v1_13.rpt_seq_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Message schema identifier
 
 moex_asts_orderlistincremental_simba_v1_13.schema_id = {}
@@ -843,7 +843,7 @@ moex_asts_orderlistincremental_simba_v1_13.schema_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 moex_asts_orderlistincremental_simba_v1_13.sending_time = {}
@@ -878,7 +878,7 @@ moex_asts_orderlistincremental_simba_v1_13.sending_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 moex_asts_orderlistincremental_simba_v1_13.symbol = {}
@@ -913,7 +913,7 @@ moex_asts_orderlistincremental_simba_v1_13.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Message template identifier
 
 moex_asts_orderlistincremental_simba_v1_13.template_id = {}
@@ -959,7 +959,7 @@ moex_asts_orderlistincremental_simba_v1_13.template_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id
 
 moex_asts_orderlistincremental_simba_v1_13.trade_id = {}
@@ -992,7 +992,7 @@ moex_asts_orderlistincremental_simba_v1_13.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 moex_asts_orderlistincremental_simba_v1_13.transact_time = {}
@@ -1027,7 +1027,7 @@ moex_asts_orderlistincremental_simba_v1_13.transact_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Message schema version
 
 moex_asts_orderlistincremental_simba_v1_13.version = {}
@@ -1064,7 +1064,7 @@ end
 -- Dissect Moex Asts OrderListIncremental Simba 1.13
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Flags: MDFlagSet bit set
 
 moex_asts_orderlistincremental_simba_v1_13.md_flags = {}
@@ -1161,7 +1161,7 @@ moex_asts_orderlistincremental_simba_v1_13.md_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message
 
 moex_asts_orderlistincremental_simba_v1_13.trade_message = {}
@@ -1231,7 +1231,7 @@ moex_asts_orderlistincremental_simba_v1_13.trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message
 
 moex_asts_orderlistincremental_simba_v1_13.order_execution_message = {}
@@ -1317,7 +1317,7 @@ moex_asts_orderlistincremental_simba_v1_13.order_execution_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Update Message
 
 moex_asts_orderlistincremental_simba_v1_13.order_update_message = {}
@@ -1391,7 +1391,7 @@ moex_asts_orderlistincremental_simba_v1_13.order_update_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Empty Book Message
 
 moex_asts_orderlistincremental_simba_v1_13.empty_book_message = {}
@@ -1410,7 +1410,7 @@ moex_asts_orderlistincremental_simba_v1_13.empty_book_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Prices Message No M D Entries Group: NoMDEntries
 
 moex_asts_orderlistincremental_simba_v1_13.best_prices_message_no_m_d_entries_group = {}
@@ -1478,7 +1478,7 @@ moex_asts_orderlistincremental_simba_v1_13.best_prices_message_no_m_d_entries_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size
 
 moex_asts_orderlistincremental_simba_v1_13.group_size = {}
@@ -1524,7 +1524,7 @@ moex_asts_orderlistincremental_simba_v1_13.group_size.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Prices Message No M D Entries Groups: NoMDEntries Block
 
 moex_asts_orderlistincremental_simba_v1_13.best_prices_message_no_m_d_entries_groups = {}
@@ -1583,7 +1583,7 @@ moex_asts_orderlistincremental_simba_v1_13.best_prices_message_no_m_d_entries_gr
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Prices Message
 
 moex_asts_orderlistincremental_simba_v1_13.best_prices_message = {}
@@ -1630,7 +1630,7 @@ moex_asts_orderlistincremental_simba_v1_13.best_prices_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 moex_asts_orderlistincremental_simba_v1_13.heartbeat_message = {}
@@ -1649,7 +1649,7 @@ moex_asts_orderlistincremental_simba_v1_13.heartbeat_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 moex_asts_orderlistincremental_simba_v1_13.payload = {}
@@ -1674,7 +1674,7 @@ moex_asts_orderlistincremental_simba_v1_13.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Root block length, message template id, message schema id and schema version
 
 moex_asts_orderlistincremental_simba_v1_13.sbe_header = {}
@@ -1728,7 +1728,7 @@ moex_asts_orderlistincremental_simba_v1_13.sbe_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Moex Asts Simba Market Data Message
 
 moex_asts_orderlistincremental_simba_v1_13.message = {}
@@ -1786,7 +1786,7 @@ moex_asts_orderlistincremental_simba_v1_13.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Packet Header: MarketDataDummyMessage
 
 moex_asts_orderlistincremental_simba_v1_13.incremental_packet_header = {}
@@ -1832,7 +1832,7 @@ moex_asts_orderlistincremental_simba_v1_13.incremental_packet_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Flags: MsgFlagsSet bit set
 
 moex_asts_orderlistincremental_simba_v1_13.msg_flags = {}
@@ -1901,7 +1901,7 @@ moex_asts_orderlistincremental_simba_v1_13.msg_flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: MarketDataDummyMessage
 
 moex_asts_orderlistincremental_simba_v1_13.market_data_packet_header = {}
@@ -1955,7 +1955,7 @@ moex_asts_orderlistincremental_simba_v1_13.market_data_packet_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Moex Asts Simba Incremental Packet
 
 moex_asts_orderlistincremental_simba_v1_13.udp_packet = {}

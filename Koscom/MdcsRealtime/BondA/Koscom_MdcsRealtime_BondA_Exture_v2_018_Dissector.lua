@@ -621,7 +621,7 @@ end
 -- Koscom MdcsRealtime BondA Exture 2.018 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- A Designated Number For An Issue: A designated number for each issue on a daily basis -
 -- Market(Information Product) : KOSPI(Securities A, Securities C), KOSDAQ(Securities B),
 -- KONEX(Securities B), Derivatives(DRV A), Spot Gold(Commodit
@@ -663,7 +663,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.a_designated_number_for_an_issue.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Code
 
 koscom_mdcsrealtime_bonda_exture_v2_018.abbreviated_issue_code = {}
@@ -688,7 +688,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.abbreviated_issue_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Name
 
 koscom_mdcsrealtime_bonda_exture_v2_018.abbreviated_issue_name = {}
@@ -713,7 +713,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.abbreviated_issue_name.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Abbreviated Issue Name In En
 
 koscom_mdcsrealtime_bonda_exture_v2_018.abbreviated_issue_name_in_en = {}
@@ -738,7 +738,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.abbreviated_issue_name_in_en.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accrued Interest Rate On Bank Holidays Type Code: Accrued Interest Rate on Bank Holidays_Type
 -- Code
 
@@ -786,7 +786,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accrued_interest_rate_on_bank_holidays_t
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Ask Trading Value: Accumulated Ask Trading Value.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_ask_trading_value = {}
@@ -833,7 +833,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_ask_trading_value.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Ask Trading Volume: Accumulated Ask Trading Volume.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_ask_trading_volume = {}
@@ -873,7 +873,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_ask_trading_volume.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Bid Trading Value: Accumulated Bid Trading Volume.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_bid_trading_value = {}
@@ -920,7 +920,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_bid_trading_value.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Bid Trading Volume: Accumulated Bid Trading Volume.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_bid_trading_volume = {}
@@ -960,7 +960,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_bid_trading_volume.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Cash: Accumulated cash position (26 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_cash = {}
@@ -1007,7 +1007,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_cash.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Value Long: Accumulated trading value Trading value=trading amount*trading
 -- price
 
@@ -1055,7 +1055,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_trading_value_long.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Value Short: Accumulated trading value of the index constituents (12 ASCII
 -- digits). Unit: Million KRW.
 
@@ -1096,7 +1096,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_trading_value_short.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Volume Long: Accumulated Trading Volume
 
 koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_trading_volume_long = {}
@@ -1136,7 +1136,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_trading_volume_long.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accumulated Trading Volume Short: Accumulated trading volume of the index constituents (12 ASCII
 -- digits). Unit: 1,000 shares.
 
@@ -1177,7 +1177,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.accumulated_trading_volume_short.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.additional_yield = {}
@@ -1224,7 +1224,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.additional_yield.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Yield Effective Date: Additional Yield_Effective Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.additional_yield_effective_date = {}
@@ -1249,7 +1249,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.additional_yield_effective_date.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amortization Type Code: Amortization Type Code 1: Level Payment of Principal 2: Level Payment of
 -- Principal and Interest 3: Un-level Payment
 
@@ -1278,7 +1278,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.amortization_type_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Applied Exchange Rate: Applied Exchange Rate.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.applied_exchange_rate = {}
@@ -1325,7 +1325,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.applied_exchange_rate.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Duration Of Term Repo: Ask_Duration of Term Repo
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_duration_of_term_repo = {}
@@ -1365,7 +1365,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_duration_of_term_repo.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Price: The best ask
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_1_price = {}
@@ -1405,7 +1405,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_1_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Remaining Quantity: The lowest ask remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_1_remaining_quantity = {}
@@ -1445,7 +1445,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_1_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Trading Amount: Ask Level 1_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_1_trading_amount = {}
@@ -1492,7 +1492,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_1_trading_amount.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 1 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_1_yield = {}
@@ -1539,7 +1539,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_1_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Price: The second highest ask price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_2_price = {}
@@ -1579,7 +1579,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_2_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Remaining Quantity: The second highest ask remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_2_remaining_quantity = {}
@@ -1619,7 +1619,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_2_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Trading Amount: Ask Level 2_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_2_trading_amount = {}
@@ -1666,7 +1666,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_2_trading_amount.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 2 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_2_yield = {}
@@ -1713,7 +1713,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_2_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Price: The third highest ask price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_3_price = {}
@@ -1753,7 +1753,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_3_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Remaining Quantity: The third highest ask remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_3_remaining_quantity = {}
@@ -1793,7 +1793,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_3_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Trading Amount: Ask Level 3_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_3_trading_amount = {}
@@ -1840,7 +1840,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_3_trading_amount.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 3 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_3_yield = {}
@@ -1887,7 +1887,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_3_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 4 Price: The fourth highest ask price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_4_price = {}
@@ -1927,7 +1927,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_4_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 4 Remaining Quantity: The fourth highest ask remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_4_remaining_quantity = {}
@@ -1967,7 +1967,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_4_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 4 Trading Amount: Ask Level 4_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_4_trading_amount = {}
@@ -2014,7 +2014,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_4_trading_amount.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 4 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_4_yield = {}
@@ -2061,7 +2061,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_4_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 5 Price: The fifth highest ask price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_5_price = {}
@@ -2101,7 +2101,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_5_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 5 Remaining Quantity: The fifth highest ask remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_5_remaining_quantity = {}
@@ -2141,7 +2141,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_5_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 5 Trading Amount: Ask Level 5_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_5_trading_amount = {}
@@ -2188,7 +2188,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_5_trading_amount.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Level 5 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_5_yield = {}
@@ -2235,7 +2235,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_level_5_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 1 Price: Ask per Type Level 1_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_1_price = {}
@@ -2275,7 +2275,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_1_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 1 Remaining Quantity: Ask per Type Level 1_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_1_remaining_quantity = {}
@@ -2315,7 +2315,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_1_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 1 Trading Amount: Ask per Type Level 1_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_1_trading_amount = {}
@@ -2362,7 +2362,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_1_trading_amount.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 1 Yield: Ask per Type Level 1_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_1_yield = {}
@@ -2409,7 +2409,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_1_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 2 Price: Ask per Type Level 2_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_2_price = {}
@@ -2449,7 +2449,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_2_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 2 Remaining Quantity: Ask per Type Level 2_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_2_remaining_quantity = {}
@@ -2489,7 +2489,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_2_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 2 Trading Amount: Ask per Type Level 2_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_2_trading_amount = {}
@@ -2536,7 +2536,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_2_trading_amount.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 2 Yield: Ask per Type Level 2_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_2_yield = {}
@@ -2583,7 +2583,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_2_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 3 Price: Ask per Type Level 3_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_3_price = {}
@@ -2623,7 +2623,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_3_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 3 Remaining Quantity: Ask per Type Level 3_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_3_remaining_quantity = {}
@@ -2663,7 +2663,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_3_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 3 Trading Amount: Ask per Type Level 3_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_3_trading_amount = {}
@@ -2710,7 +2710,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_3_trading_amount.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 3 Yield: Ask per Type Level 3_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_3_yield = {}
@@ -2757,7 +2757,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_3_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 4 Price: Ask per Type Level 4_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_4_price = {}
@@ -2797,7 +2797,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_4_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 4 Remaining Quantity: Ask per Type Level 4_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_4_remaining_quantity = {}
@@ -2837,7 +2837,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_4_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 4 Trading Amount: Ask per Type Level 4_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_4_trading_amount = {}
@@ -2884,7 +2884,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_4_trading_amount.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 4 Yield: Ask per Type Level 4_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_4_yield = {}
@@ -2931,7 +2931,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_4_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 5 Price: Ask per Type Level 5_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_5_price = {}
@@ -2971,7 +2971,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_5_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 5 Remaining Quantity: Ask per Type Level 5_Volume
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_5_remaining_quantity = {}
@@ -3011,7 +3011,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_5_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 5 Trading Amount: Ask per Type Level 5_Trading Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_5_trading_amount = {}
@@ -3058,7 +3058,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_5_trading_amount.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Level 5 Yield: Ask per Type Level 5_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_5_yield = {}
@@ -3105,7 +3105,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_level_5_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Per Type Total Remaining Quantity: Ask per Type_Total Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_total_remaining_quantity = {}
@@ -3145,7 +3145,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_per_type_total_remaining_quantity.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Repo Type Code: Type Code of Bond REPO CA: Other Bonds GA: Korea Treasury Bond/Municipal
 -- Bonds SA: Monetary Stabilization Bond / Deposit Insurance Bond
 
@@ -3171,7 +3171,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_repo_type_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Total Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ask_total_remaining_quantity = {}
@@ -3211,7 +3211,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ask_total_remaining_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Convexity: Average convexity across the index constituents (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -3259,7 +3259,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_convexity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Coupon Price: Average coupon price (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.average_coupon_price = {}
@@ -3306,7 +3306,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_coupon_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Current Yield: Average current yield (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.average_current_yield = {}
@@ -3353,7 +3353,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_current_yield.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Duration: Average duration across the index constituents (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -3401,7 +3401,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_duration.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Forward Ytm: Average forward yield to maturity (7 ASCII digits with 3 implied decimal
 -- places). Unit: percent.
 
@@ -3449,7 +3449,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_forward_ytm.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Remaining Maturity Price: Average remaining maturity (16 ASCII digits with 6 implied
 -- decimal places). Unit: year.
 
@@ -3497,7 +3497,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_remaining_maturity_price.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Spread: Magnitude of the average spread (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.average_spread = {}
@@ -3544,7 +3544,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_spread.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Spread Sign: Sign of the average spread. '+' ascended, ' ' unchanged, '-' declined.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.average_spread_sign = {}
@@ -3582,7 +3582,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_spread_sign.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Yield: Average Yield.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.average_yield = {}
@@ -3629,7 +3629,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_yield.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Yld: Average yield across the index constituents (16 ASCII digits with 6 implied decimal
 -- places). Unit: percent.
 
@@ -3677,7 +3677,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_yld.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average Ytm: Average yield to maturity (7 ASCII digits with 3 implied decimal places). Unit:
 -- percent.
 
@@ -3725,7 +3725,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.average_ytm.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Baby Bonds Type Code: Baby Bonds Type Code.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.baby_bonds_type_code = {}
@@ -3750,7 +3750,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.baby_bonds_type_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Date: Base date for the index calculation in YYYYMMDD format.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.base_date = {}
@@ -3779,7 +3779,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.base_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Interest Rate On Bank Holidays Type Code: 1: Coupon Rate 2: Market Rate
 
 koscom_mdcsrealtime_bonda_exture_v2_018.base_interest_rate_on_bank_holidays_type_code = {}
@@ -3807,7 +3807,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.base_interest_rate_on_bank_holidays_type
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Price: A base price of a day. A base price to calculate a upper/lower price.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.base_price = {}
@@ -3847,7 +3847,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.base_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Time: Base time for the index calculation in HHMMSS format.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.base_time = {}
@@ -3879,7 +3879,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.base_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Basis Price: Basis price of the constituent (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.basis_price = {}
@@ -3926,7 +3926,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.basis_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Closing Date: Bid Closing Date.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_closing_date = {}
@@ -3951,7 +3951,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_closing_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Duration Of Term Repo: Bid_Duration of Term Repo
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_duration_of_term_repo = {}
@@ -3991,7 +3991,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_duration_of_term_repo.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Including Gc
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_1_including_gc = {}
@@ -4019,7 +4019,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_1_including_gc.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Price: The best bid
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_1_price = {}
@@ -4059,7 +4059,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_1_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Remaining Quantity: The highest bid remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_1_remaining_quantity = {}
@@ -4099,7 +4099,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_1_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 1 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_1_yield = {}
@@ -4146,7 +4146,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_1_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Including Gc
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_2_including_gc = {}
@@ -4174,7 +4174,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_2_including_gc.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Price: The second lowest bid price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_2_price = {}
@@ -4214,7 +4214,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_2_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Remaining Quantity: The second lowest bid remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_2_remaining_quantity = {}
@@ -4254,7 +4254,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_2_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 2 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_2_yield = {}
@@ -4301,7 +4301,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_2_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Including Gc
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_3_including_gc = {}
@@ -4329,7 +4329,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_3_including_gc.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Price: The third lowest bid price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_3_price = {}
@@ -4369,7 +4369,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_3_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Remaining Quantity: The third lowest bid remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_3_remaining_quantity = {}
@@ -4409,7 +4409,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_3_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 3 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_3_yield = {}
@@ -4456,7 +4456,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_3_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 4 Including Gc
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_4_including_gc = {}
@@ -4484,7 +4484,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_4_including_gc.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 4 Price: The fourth lowest bid price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_4_price = {}
@@ -4524,7 +4524,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_4_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 4 Remaining Quantity: The fourth lowest bid remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_4_remaining_quantity = {}
@@ -4564,7 +4564,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_4_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 4 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_4_yield = {}
@@ -4611,7 +4611,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_4_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 5 Including Gc
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_5_including_gc = {}
@@ -4639,7 +4639,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_5_including_gc.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 5 Price: The fifth lowest bid price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_5_price = {}
@@ -4679,7 +4679,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_5_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 5 Remaining Quantity: The fifth lowest bid remaining quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_5_remaining_quantity = {}
@@ -4719,7 +4719,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_5_remaining_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Level 5 Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_5_yield = {}
@@ -4766,7 +4766,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_level_5_yield.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 1 Price: Bid per Type Level 1_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_1_price = {}
@@ -4806,7 +4806,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_1_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 1 Remaining Quantity: Bid per Type Level1_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_1_remaining_quantity = {}
@@ -4846,7 +4846,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_1_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 1 Yield: Bid per Type Level 1_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_1_yield = {}
@@ -4893,7 +4893,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_1_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 2 Price: Bid per Type Level 2_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_2_price = {}
@@ -4933,7 +4933,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_2_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 2 Remaining Quantity: Bid per Type Level 2_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_2_remaining_quantity = {}
@@ -4973,7 +4973,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_2_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 2 Yield: Bid per Type Level 2_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_2_yield = {}
@@ -5020,7 +5020,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_2_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 3 Price: Bid per Type Level 3_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_3_price = {}
@@ -5060,7 +5060,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_3_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 3 Remaining Quantity: Bid per Type Level 3_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_3_remaining_quantity = {}
@@ -5100,7 +5100,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_3_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 3 Yield: Bid per Type Level 3_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_3_yield = {}
@@ -5147,7 +5147,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_3_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 4 Price: Bid per Type Level 4_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_4_price = {}
@@ -5187,7 +5187,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_4_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 4 Remaining Quantity: Bid per Type Level 4_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_4_remaining_quantity = {}
@@ -5227,7 +5227,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_4_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 4 Yield: Bid per Type Level 4_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_4_yield = {}
@@ -5274,7 +5274,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_4_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 5 Price: Bid per Type Level 5_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_5_price = {}
@@ -5314,7 +5314,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_5_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 5 Remaining Quantity: Bid per Type Level 5_Volume
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_5_remaining_quantity = {}
@@ -5354,7 +5354,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_5_remaining_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Level 5 Yield: Bid per Type Level 5_Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_5_yield = {}
@@ -5401,7 +5401,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_level_5_yield.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Per Type Total Remaining Quantity: Bid per Type_Total Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_total_remaining_quantity = {}
@@ -5441,7 +5441,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_per_type_total_remaining_quantity.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Repo Type Code: Type Code of Bond REPO CA: Other Bonds GA: Korea Treasury Bond/Municipal
 -- Bonds SA: Monetary Stabilization Bond / Deposit Insurance Bond
 
@@ -5467,7 +5467,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_repo_type_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Total Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bid_total_remaining_quantity = {}
@@ -5507,7 +5507,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bid_total_remaining_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Group Code: Board Event Group Code (Bitwise operation) ▦▦ Code ▦▦ 1: A regular Issue
 -- (Not an issue on the last trading day) 2: An issue on the Last trading day 4: A regular issue
 -- (Not a discrete-time traded issue.
@@ -5549,7 +5549,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.board_event_group_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Event Id: An ID indicates an event that occurs on a Board in a designated time.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.board_event_id = {}
@@ -5574,7 +5574,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.board_event_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Id: The Board ID refers to each Board in which an issue is traded under different trading
 -- schedules and rules. Individual issue can be traded on more than two Boards under each Board's
 -- schedule and with d
@@ -5601,7 +5601,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.board_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Category Code: Category code
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bond_category_code = {}
@@ -5626,7 +5626,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_category_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Delisted Date: Bond_Delisted Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bond_delisted_date = {}
@@ -5651,7 +5651,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_delisted_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Delisting Reason Code: 01: Matured 02: Repaid in full before maturity 03: Rights exercised
 -- etc.
 
@@ -5677,7 +5677,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_delisting_reason_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Guaranteed Type Code: Bond_Guaranteed Type Code 1:Guaranteed 2:Partial Guaranteed
 -- 3:Collateral-backed 4:Non-Guaranteed 5:Government Guaranteed 6:Covered Bond
 
@@ -5716,7 +5716,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_guaranteed_type_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Index Id: Bond index identifier. Examples: BGG01T (KTB Index), BGG03T (KTB 10Y Index).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bond_index_id = {}
@@ -5741,7 +5741,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_index_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Issuance Rate: Issuance rate of Bond
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bond_issuance_rate = {}
@@ -5788,7 +5788,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_issuance_rate.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Issuance Type Code: (Three of them can appear all at once) 100: Indirect Public Issue 010:
 -- Direct Public Issue 001: Private Issue 000: QIB Securities
 
@@ -5814,7 +5814,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_issuance_type_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Lead Manager Company Code
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bond_lead_manager_company_code = {}
@@ -5839,7 +5839,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_lead_manager_company_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Listing Type Code: Listing type code D:Delisted E: Others I: Pre-Issue N: Not Listed
 -- Y:Listed
 
@@ -5868,7 +5868,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_listing_type_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Odd Lot Days Base Interest Type Code: 1: 360 Days, 2: 365 Days, 3: 366 Days
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bond_odd_lot_days_base_interest_type_code = {}
@@ -5896,7 +5896,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_odd_lot_days_base_interest_type_cod
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Sale Type Code: 1: Pre-Issue Sae ,2: Issue Sale, 3: Post-Issue Sale
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bond_sale_type_code = {}
@@ -5934,7 +5934,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_sale_type_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Type Code: Bond_Type Code AB: Special Bonds CO: Corporate Bonds FO: Foreign Bonds GB:
 -- Governmental Bonds MB: Municipal Bonds
 
@@ -5960,7 +5960,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_type_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bond_yield = {}
@@ -6007,7 +6007,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_yield.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Date: Business Date.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.business_date = {}
@@ -6036,7 +6036,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.business_date.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculating Date: Calculation date in YYYYMMDD format.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.calculating_date = {}
@@ -6065,7 +6065,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.calculating_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculating Time: Calculation time in HHMMSS plus two trailing spaces.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.calculating_time = {}
@@ -6094,7 +6094,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.calculating_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Time Long: Calculation Time.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.calculation_time_long = {}
@@ -6119,7 +6119,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.calculation_time_long.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Time Short: Index calculation time. During market hours: HHMMSS (time:min:sec). End
 -- of the regular session: final calculation timestamp.
 
@@ -6152,7 +6152,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.calculation_time_short.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re Investment Index Weight: Weighted call re-investment index value (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -6200,7 +6200,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.call_re_investment_index_weight.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re-Investment Index Krx: Call re-investment index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -6248,7 +6248,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.call_reinvestment_index_krx.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Re-Investment Index Ktb: Call re-investment index (11 ASCII digits with 4 implied decimal
 -- places).
 
@@ -6296,7 +6296,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.call_reinvestment_index_ktb.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancellation: Y/N to Cancellation.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.cancellation = {}
@@ -6324,7 +6324,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.cancellation.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Inflow: Cash inflow during the calculation period (26 ASCII digits with 6 implied decimal
 -- places).
 
@@ -6372,7 +6372,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.cash_inflow.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category Accumulated Trading Value: Bond REPO
 
 koscom_mdcsrealtime_bonda_exture_v2_018.category_accumulated_trading_value = {}
@@ -6419,7 +6419,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.category_accumulated_trading_value.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category Accumulated Trading Volume: Bond REPO
 
 koscom_mdcsrealtime_bonda_exture_v2_018.category_accumulated_trading_volume = {}
@@ -6459,7 +6459,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.category_accumulated_trading_volume.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category Opening Price: Category_Opening Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.category_opening_price = {}
@@ -6499,7 +6499,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.category_opening_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category Todays High: Category_Today's High
 
 koscom_mdcsrealtime_bonda_exture_v2_018.category_todays_high = {}
@@ -6539,7 +6539,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.category_todays_high.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category Todays Low: Category_Todays Low
 
 koscom_mdcsrealtime_bonda_exture_v2_018.category_todays_low = {}
@@ -6579,7 +6579,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.category_todays_low.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price: Clean price of the constituent (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.clean_price = {}
@@ -6626,7 +6626,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.clean_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Krx: Clean price index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.clean_price_index_krx = {}
@@ -6673,7 +6673,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.clean_price_index_krx.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Ktb: Clean price index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.clean_price_index_ktb = {}
@@ -6720,7 +6720,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.clean_price_index_ktb.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clean Price Index Weight: Weighted clean price index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -6768,7 +6768,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.clean_price_index_weight.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price: Closing price on the day's regular session.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.closing_price = {}
@@ -6808,7 +6808,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.closing_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Type Code: 1: Closing price 2: Quotation 3: No Trades 4: Quotation of an Issue of
 -- which base price is settled with a today's single price.
 
@@ -6847,7 +6847,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.closing_price_type_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price With Yield: Closing Price with Yield.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.closing_price_with_yield = {}
@@ -6894,7 +6894,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.closing_price_with_yield.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Yield: Closing Price_Yield.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.closing_price_yield = {}
@@ -6941,7 +6941,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.closing_price_yield.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Yield Rate: Closing Price_Yield Rate.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.closing_price_yield_rate = {}
@@ -6988,7 +6988,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.closing_price_yield_rate.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Co Cos Type Code: 0: Not applicable 1: Conversion 2: Write-off
 
 koscom_mdcsrealtime_bonda_exture_v2_018.co_cos_type_code = {}
@@ -7016,7 +7016,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.co_cos_type_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Confirmation Of Lump Sum Payment
 
 koscom_mdcsrealtime_bonda_exture_v2_018.confirmation_of_lump_sum_payment = {}
@@ -7044,7 +7044,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.confirmation_of_lump_sum_payment.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contents Of Underlying Asset
 
 koscom_mdcsrealtime_bonda_exture_v2_018.contents_of_underlying_asset = {}
@@ -7069,7 +7069,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.contents_of_underlying_asset.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Convexity: Bond index average convexity (7 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.convexity = {}
@@ -7116,7 +7116,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.convexity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Bonds Related To Securities Exercise Price: Equity-linked Bond Exercise Price.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.corporate_bonds_related_to_securities_exercise_price = {}
@@ -7156,7 +7156,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.corporate_bonds_related_to_securities_ex
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Payment Date Type Code: Coupon Payment Date Type Code 1: Based on the date 2: Based on the
 -- last date
 
@@ -7195,7 +7195,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.coupon_payment_date_type_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Payment Decision Code For Bank Holidays: 1: Previous Business Day (No accrued interest
 -- when coupon paid on the next business day) 2: Previous Business Day (Accrued interest applied
 -- when coupon paid on the next business day) 3: Next Busines
@@ -7235,7 +7235,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.coupon_payment_decision_code_for_bank_ho
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Payment Timing Code: 1: Paid in advance 2: Paid afterwards
 
 koscom_mdcsrealtime_bonda_exture_v2_018.coupon_payment_timing_code = {}
@@ -7273,7 +7273,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.coupon_payment_timing_code.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Payment Type Code: 11: Fixed Rate_Discount Bond 12: Fixed Rate_Compounding Interest Bond
 -- 13: Fixed Rate_Coupon Bond 14: Fixed Rate_Simple Interest Bond 15: Fixed
 -- Rate_Compound(5yrs)+Simple(2yrs) 19: Fixed Rate_Othe
@@ -7305,7 +7305,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.coupon_payment_type_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate: A coupon rate=an amount of yearly interest/A bond's face value
 
 koscom_mdcsrealtime_bonda_exture_v2_018.coupon_rate = {}
@@ -7352,7 +7352,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.coupon_rate.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate Confirmation
 
 koscom_mdcsrealtime_bonda_exture_v2_018.coupon_rate_confirmation = {}
@@ -7380,7 +7380,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.coupon_rate_confirmation.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Rate Decision Base Rate Type Code: 01: Final Quotes - KTB(3-Month) 02: Final Quotes -
 -- KTB(6-Month) 03: Final Quotes - KTB(1-Year) 04: Final Quotes - KTB(3-Year) 05: Final Quotes -
 -- KTB(5-Year) 06: Final Quotes - KTB(10-Year) 07: Final Q
@@ -7407,7 +7407,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.coupon_rate_decision_base_rate_type_code
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating Agency Code No 1: Credit Rating Agency_Code no. 1.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_agency_code_no_1 = {}
@@ -7432,7 +7432,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_agency_code_no_1.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating Agency Code No 2: Credit Rating Agency_Code no. 2.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_agency_code_no_2 = {}
@@ -7457,7 +7457,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_agency_code_no_2.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating Agency Code No 3: Credit Rating Agency_Code no. 3.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_agency_code_no_3 = {}
@@ -7482,7 +7482,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_agency_code_no_3.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating Agency Code No 4: Credit Rating Agency_Code no. 4.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_agency_code_no_4 = {}
@@ -7507,7 +7507,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_agency_code_no_4.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating Per Agency Code No 1: Credit Rating Per Agency_Code no. 1.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_per_agency_code_no_1 = {}
@@ -7532,7 +7532,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_per_agency_code_no_1.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating Per Agency Code No 2: Credit Rating Per Agency_Code no. 2.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_per_agency_code_no_2 = {}
@@ -7557,7 +7557,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_per_agency_code_no_2.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating Per Agency Code No 3: Credit Rating Per Agency_Code no. 3.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_per_agency_code_no_3 = {}
@@ -7582,7 +7582,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_per_agency_code_no_3.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Credit Rating Per Agency Code No 4: Credit Rating Per Agency_Code no. 4.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_per_agency_code_no_4 = {}
@@ -7607,7 +7607,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.credit_rating_per_agency_code_no_4.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crowdfunding
 
 koscom_mdcsrealtime_bonda_exture_v2_018.crowdfunding = {}
@@ -7635,7 +7635,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.crowdfunding.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code: ISO 4217 currency code of the index value.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.currency_code = {}
@@ -7671,7 +7671,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.currency_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Type Code: Currency Codes 1: Korean Won(KRW) 2: US Dollar(USD) 3: Japanese Yen(JPY) 4:
 -- Euro(EUR) 5: Yuan Renminbi(CNY) 6: Pound Sterling(GBP) 7: Hong Kong Dollar(HKD) 8: Austrailian
 -- Dollar(AUD) 9: Singap
@@ -7701,7 +7701,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.currency_type_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Time: Current time in HHMM format, transmitted at one-minute intervals.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.current_time = {}
@@ -7740,7 +7740,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.current_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date To End Exercising
 
 koscom_mdcsrealtime_bonda_exture_v2_018.date_to_end_exercising = {}
@@ -7765,7 +7765,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.date_to_end_exercising.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date To Start Exercising
 
 koscom_mdcsrealtime_bonda_exture_v2_018.date_to_start_exercising = {}
@@ -7790,7 +7790,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.date_to_start_exercising.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal Point Of Coupon Type Code: 0: No 1: Floor 2: Ceiling 3: Rounding up
 
 koscom_mdcsrealtime_bonda_exture_v2_018.decimal_point_of_coupon_type_code = {}
@@ -7828,7 +7828,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.decimal_point_of_coupon_type_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Best Bid Price: Designated Best Bid_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_best_bid_price = {}
@@ -7868,7 +7868,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_best_bid_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 1 Isin: Designated Bid Level 1_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_1_isin = {}
@@ -7893,7 +7893,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_1_isin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 1 Price: Designated Bid Level 1_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_1_price = {}
@@ -7933,7 +7933,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_1_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 1 Repo Remaining Quantity: Designated Bid Level 1_REPO Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_1_repo_remaining_quantity = {}
@@ -7973,7 +7973,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_1_repo_remaining_qu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 10 Isin: Designated Bid Level 10_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_10_isin = {}
@@ -7998,7 +7998,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_10_isin.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 10 Price: Designated Bid Level 10_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_10_price = {}
@@ -8038,7 +8038,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_10_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 10 Repo Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_10_repo_remaining_quantity = {}
@@ -8078,7 +8078,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_10_repo_remaining_q
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 2 Isin: Designated Bid Level 2_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_2_isin = {}
@@ -8103,7 +8103,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_2_isin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 2 Price: Designated Bid Level 2_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_2_price = {}
@@ -8143,7 +8143,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_2_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 2 Repo Remaining Quantity: Designated Bid Level 2_REPO Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_2_repo_remaining_quantity = {}
@@ -8183,7 +8183,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_2_repo_remaining_qu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 3 Isin: Designated Bid Level 3_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_3_isin = {}
@@ -8208,7 +8208,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_3_isin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 3 Price: Designated Bid Level 3_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_3_price = {}
@@ -8248,7 +8248,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_3_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 3 Repo Remaining Quantity: Designated Bid Level 3_REPO Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_3_repo_remaining_quantity = {}
@@ -8288,7 +8288,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_3_repo_remaining_qu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 4 Isin: Designated Bid Level 4_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_4_isin = {}
@@ -8313,7 +8313,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_4_isin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 4 Price: Designated Bid Level 4_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_4_price = {}
@@ -8353,7 +8353,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_4_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 4 Repo Remaining Quantity: Designated Bid Level 4_REPO Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_4_repo_remaining_quantity = {}
@@ -8393,7 +8393,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_4_repo_remaining_qu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 5 Isin: Designated Bid Level 5_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_5_isin = {}
@@ -8418,7 +8418,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_5_isin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 5 Price: Designated Bid Level 5_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_5_price = {}
@@ -8458,7 +8458,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_5_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 5 Repo Remaining Quantity: Designated Bid Level 5_REPO Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_5_repo_remaining_quantity = {}
@@ -8498,7 +8498,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_5_repo_remaining_qu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 6 Isin: Designated Bid Level 6_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_6_isin = {}
@@ -8523,7 +8523,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_6_isin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 6 Price: Designated Bid Level 6_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_6_price = {}
@@ -8563,7 +8563,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_6_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 6 Repo Remaining Quantity: Designated Bid Level 6_REPO Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_6_repo_remaining_quantity = {}
@@ -8603,7 +8603,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_6_repo_remaining_qu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 7 Isin: Designated Bid Level 7_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_7_isin = {}
@@ -8628,7 +8628,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_7_isin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 7 Price: Designated Bid Level 7_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_7_price = {}
@@ -8668,7 +8668,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_7_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 7 Repo Remaining Quantity: Designated Bid Level 7_REPO Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_7_repo_remaining_quantity = {}
@@ -8708,7 +8708,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_7_repo_remaining_qu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 8 Isin: Designated Bid Level 8_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_8_isin = {}
@@ -8733,7 +8733,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_8_isin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 8 Price: Designated Bid Level 8_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_8_price = {}
@@ -8773,7 +8773,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_8_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 8 Repo Remaining Quantity: Designated Bid Level 8_REPO Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_8_repo_remaining_quantity = {}
@@ -8813,7 +8813,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_8_repo_remaining_qu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 9 Isin: Designated Bid Level 9_ISIN
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_9_isin = {}
@@ -8838,7 +8838,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_9_isin.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 9 Price: Designated Bid Level 9_Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_9_price = {}
@@ -8878,7 +8878,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_9_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Designated Bid Level 9 Repo Remaining Quantity: Designated Bid Level 9_REPO Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_9_repo_remaining_quantity = {}
@@ -8918,7 +8918,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.designated_bid_level_9_repo_remaining_qu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosing Data Type Code: A data type code indicating a Batch data change and imposing/lifting
 -- sanctions to/from member firm.
 
@@ -8944,7 +8944,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.disclosing_data_type_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosure Time: The time to disclose market operation information and market measures for trade
 -- such as corrections for the previous day's notice, and today's notice.
 
@@ -8970,7 +8970,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.disclosure_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duration: Bond index average duration (7 ASCII digits with 3 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.duration = {}
@@ -9017,7 +9017,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.duration.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duration Of Term Repo: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days)
 
 koscom_mdcsrealtime_bonda_exture_v2_018.duration_of_term_repo = {}
@@ -9057,7 +9057,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.duration_of_term_repo.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Els Condition 1
 
 koscom_mdcsrealtime_bonda_exture_v2_018.els_condition_1 = {}
@@ -9082,7 +9082,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.els_condition_1.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Els Condition 2
 
 koscom_mdcsrealtime_bonda_exture_v2_018.els_condition_2 = {}
@@ -9107,7 +9107,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.els_condition_2.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Keyword: A keyword indicating the end of a message. (%HFF)
 
 koscom_mdcsrealtime_bonda_exture_v2_018.end_keyword = {}
@@ -9139,7 +9139,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.end_keyword.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- English Issue Name
 
 koscom_mdcsrealtime_bonda_exture_v2_018.english_issue_name = {}
@@ -9164,7 +9164,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.english_issue_name.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity Linked Bond Exercise Price: Equity-linked Bond Exercise Price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.equity_linked_bond_exercise_price = {}
@@ -9211,7 +9211,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.equity_linked_bond_exercise_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equity Linked Bond Rights Type Code: 10: Convertible 11: Coverting debt to stock (Conditional)
 -- 21: Newly Issued Underwriting (Separable) 22: Newly Issued Underwriting (Non-separable) 31:
 -- Exchangeable (Separable) 32: Exchangeable(Non-s
@@ -9238,7 +9238,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.equity_linked_bond_rights_type_code.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event End Date: End date of Issue Event.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.event_end_date = {}
@@ -9263,7 +9263,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.event_end_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Reason Code: When Event Type Code is 01(Trading Halt), 02(Oversight Issues), 05(Backdoor
 -- Listing), please refer to the below for more details. "0000" is N/A. 01: (Designation Alert)
 -- Application for restoration pro.
@@ -9290,7 +9290,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.event_reason_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Start Date: Start date of Issue Event.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.event_start_date = {}
@@ -9315,7 +9315,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.event_start_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type Code: Event Type Code 01: Trading Halt 02: Oversight Issues 03: Unfaithful Disclosure
 -- 04: Liquidation Trade 05: Backdoor Listing 06: Abeyance of Collateralized Security 07: Superior
 -- Corporate Governance 08:.
@@ -9342,7 +9342,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.event_type_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Ratio
 
 koscom_mdcsrealtime_bonda_exture_v2_018.exercise_ratio = {}
@@ -9389,7 +9389,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.exercise_ratio.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Time Of Expanding Price Limit Range: Expected Time of Expanding Price Limit Range.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.expected_time_of_expanding_price_limit_range = {}
@@ -9414,7 +9414,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.expected_time_of_expanding_price_limit_r
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Facility Fund
 
 koscom_mdcsrealtime_bonda_exture_v2_018.facility_fund = {}
@@ -9461,7 +9461,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.facility_fund.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Reserved filler. Always 4 ASCII space characters.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.filler_4 = {}
@@ -9489,7 +9489,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.filler_4.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Call Exercise End Date: 1st Call Exercise_End Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.first_call_exercise_end_date = {}
@@ -9514,7 +9514,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.first_call_exercise_end_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Call Exercise Start Date: 1st Call Exercise_Start Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.first_call_exercise_start_date = {}
@@ -9539,7 +9539,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.first_call_exercise_start_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Put Exercise End Date: 1st Put Exercise_End Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.first_put_exercise_end_date = {}
@@ -9564,7 +9564,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.first_put_exercise_end_date.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Put Exercise Start Date: 1st Put Exercise_Start Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.first_put_exercise_start_date = {}
@@ -9589,7 +9589,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.first_put_exercise_start_date.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Basis Price: Futures basis price (10 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.futures_basis_price = {}
@@ -9636,7 +9636,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.futures_basis_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Code: Bond Prime Index Group Code. JA000 group identifier; check the TR-CODE for the
 -- specific group.
 
@@ -9662,7 +9662,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.group_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Guaranteed Rate For Payment
 
 koscom_mdcsrealtime_bonda_exture_v2_018.guaranteed_rate_for_payment = {}
@@ -9709,7 +9709,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.guaranteed_rate_for_payment.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Guaranteed Yield Effective Date: Guaranteed Yield_Effective Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.guaranteed_yield_effective_date = {}
@@ -9734,7 +9734,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.guaranteed_yield_effective_date.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hybrid Bond
 
 koscom_mdcsrealtime_bonda_exture_v2_018.hybrid_bond = {}
@@ -9762,7 +9762,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.hybrid_bond.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index: Current index value (9 ASCII digits with 2 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.index = {}
@@ -9809,7 +9809,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.index.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Change Against The Previous Day: Magnitude of the index change against the previous day (9
 -- ASCII digits with 2 implied decimal places).
 
@@ -9857,7 +9857,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.index_change_against_the_previous_day.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Change Sign Against The Previous Day: Sign of the index change against the previous day.
 -- '+' ascended, ' ' unchanged, '-' declined.
 
@@ -9896,7 +9896,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.index_change_sign_against_the_previous_d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Constituent: Flag identifying whether the security is included in the index. '0' securities
 -- are included in the ETF but not in the Index; '1' securities are included in the Index.
 
@@ -9930,7 +9930,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.index_constituent.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Id: Index identifier. Refer to Code Table sheet "Index List by Contracts (Real-Time)".
 
 koscom_mdcsrealtime_bonda_exture_v2_018.index_id = {}
@@ -9955,7 +9955,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.index_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Market Capitalization: Total market capitalization of the index constituents (20 ASCII
 -- digits). Unit: KRW.
 
@@ -9996,7 +9996,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.index_market_capitalization.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Number Of Securities: Number of constituent securities included in the index (8 ASCII
 -- digits).
 
@@ -10037,7 +10037,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.index_number_of_securities.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inflation Indexed Category
 
 koscom_mdcsrealtime_bonda_exture_v2_018.inflation_indexed_category = {}
@@ -10065,7 +10065,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.inflation_indexed_category.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inscription Type Of Bond
 
 koscom_mdcsrealtime_bonda_exture_v2_018.inscription_type_of_bond = {}
@@ -10103,7 +10103,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.inscription_type_of_bond.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Installment Repayment Date: Redemption at maturity date with level/un-leveled payment.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.installment_repayment_date = {}
@@ -10128,7 +10128,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.installment_repayment_date.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Institution Code: A code for an institution raising a claim
 
 koscom_mdcsrealtime_bonda_exture_v2_018.institution_code = {}
@@ -10153,7 +10153,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.institution_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Payment: 1: Issuing date 2: Redemption date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.interest_payment = {}
@@ -10191,7 +10191,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.interest_payment.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate Decision Other Base Rate Name: Interest Rate Decision_Other Base Rate Name
 
 koscom_mdcsrealtime_bonda_exture_v2_018.interest_rate_decision_other_base_rate_name = {}
@@ -10216,7 +10216,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.interest_rate_decision_other_base_rate_n
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Type Code During Amortization: 1: Simple Interest 2: Compounding Interest 3: Coupon Bond
 
 koscom_mdcsrealtime_bonda_exture_v2_018.interest_type_code_during_amortization = {}
@@ -10244,7 +10244,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.interest_type_code_during_amortization.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Caution Bond Type Code: Investment caution Bond Type Code 0: N/A 1: Designation Alert
 -- 2: Designation.
 
@@ -10273,7 +10273,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.investment_caution_bond_type_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Code: Investor Code 1000: Financial Investors 2000: Insurance Company 3000: Asset
 -- Management Company and Investment Trust Company 3100: Private Equity Fund 4000: Banks 5000: Other
 -- Financial Institutions 600.
@@ -10300,7 +10300,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.investor_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin
 
 koscom_mdcsrealtime_bonda_exture_v2_018.isin = {}
@@ -10335,7 +10335,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.isin.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code
 
 koscom_mdcsrealtime_bonda_exture_v2_018.isin_code = {}
@@ -10360,7 +10360,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.isin_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code Of A Common Stock: ISIN code of a Common Stock.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.isin_code_of_a_common_stock = {}
@@ -10385,7 +10385,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.isin_code_of_a_common_stock.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Code Of Post Exercise: Issue Code of Post-exercise
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issue_code_of_post_exercise = {}
@@ -10410,7 +10410,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issue_code_of_post_exercise.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issue_date = {}
@@ -10435,7 +10435,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issue_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Name Long: Issue Name
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issue_name_long = {}
@@ -10460,7 +10460,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issue_name_long.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Name Short: ISSUE Name
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issue_name_short = {}
@@ -10485,7 +10485,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issue_name_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Amount: Total issued amount across constituents (20 ASCII digits). Unit: KRW.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issued_amount = {}
@@ -10525,7 +10525,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issued_amount.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Amount Weight: Weighted issued amount (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issued_amount_weight = {}
@@ -10572,7 +10572,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issued_amount_weight.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer Code
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issuer_code = {}
@@ -10597,7 +10597,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issuer_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuing Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issuing_amount = {}
@@ -10644,7 +10644,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issuing_amount.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level Payment Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.level_payment_amount = {}
@@ -10691,7 +10691,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.level_payment_amount.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidation Trade: Liquidation Trade.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.liquidation_trade = {}
@@ -10719,7 +10719,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.liquidation_trade.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listed Amount
 
 koscom_mdcsrealtime_bonda_exture_v2_018.listed_amount = {}
@@ -10766,7 +10766,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.listed_amount.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Date: Listing Date of derivatives(CLASS) or issues
 
 koscom_mdcsrealtime_bonda_exture_v2_018.listing_date = {}
@@ -10791,7 +10791,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.listing_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Loan Fund
 
 koscom_mdcsrealtime_bonda_exture_v2_018.loan_fund = {}
@@ -10838,7 +10838,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.loan_fund.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Limit Coupon Rate: Lower Limit_Coupon Rate
 
 koscom_mdcsrealtime_bonda_exture_v2_018.lower_limit_coupon_rate = {}
@@ -10885,7 +10885,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.lower_limit_coupon_rate.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maintenance Fund
 
 koscom_mdcsrealtime_bonda_exture_v2_018.maintenance_fund = {}
@@ -10932,7 +10932,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.maintenance_fund.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Capitalization Weight: Weighted market capitalization (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -10980,7 +10980,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.market_capitalization_weight.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Operation Product Id: The ID refers to a group of products that are traded with the same
 -- trading schedule control.
 
@@ -11006,7 +11006,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.market_operation_product_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Krx: Market price index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.market_price_index_krx = {}
@@ -11053,7 +11053,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.market_price_index_krx.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Ktb: Market price index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.market_price_index_ktb = {}
@@ -11100,7 +11100,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.market_price_index_ktb.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Price Index Weight: Weighted market price index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -11148,7 +11148,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.market_price_index_weight.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Value: Market Value.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.market_value = {}
@@ -11188,7 +11188,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.market_value.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Code: Bond Prime Index Maturity Code. JA000 maturity identifier; check the TR-CODE for
 -- the specific maturity bucket.
 
@@ -11214,7 +11214,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.maturity_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Yield
 
 koscom_mdcsrealtime_bonda_exture_v2_018.maximum_yield = {}
@@ -11261,7 +11261,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.maximum_yield.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mb Type Code: MB_Type Code 1:Offering Regional Bond 2:Regional Development Bond 3:City Railroad
 -- Bond 4:Other MB 5:Others
 
@@ -11300,7 +11300,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.mb_type_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Firm Trust Principal Type Code: Allowance or sanctions for member's trading. Bitwise
 -- operation. 1: Ask Trust 2: Ask Principal 4: Bid Trust 8: Bid Principal.
 
@@ -11341,7 +11341,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.member_firm_trust_principal_type_code.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Number: A designated number for each member firm.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.member_number = {}
@@ -11366,7 +11366,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.member_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence Number: A message sequence number given by Market data team - Market data: seq
 -- number is given by instruments and boards (※ only for high-bandwidth service) - Batch Data: seq
 -- number is given by Information
@@ -11403,7 +11403,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.message_sequence_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Monthly Cycle Of Coupon Payment: 0: Irregular 0: Coupon Bond, Compound Interest Bond and others
 -- are not transmitted
 
@@ -11444,7 +11444,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.monthly_cycle_of_coupon_payment.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Bid Per Type Total Remaining Quantity: Net Bid per Type_Total Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.net_bid_per_type_total_remaining_quantity = {}
@@ -11484,7 +11484,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.net_bid_per_type_total_remaining_quantit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Coupon Payment Date: Next Coupon Payment Date.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.next_coupon_payment_date = {}
@@ -11509,7 +11509,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.next_coupon_payment_date.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Amortization
 
 koscom_mdcsrealtime_bonda_exture_v2_018.number_of_amortization = {}
@@ -11549,7 +11549,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.number_of_amortization.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Months For Grace
 
 koscom_mdcsrealtime_bonda_exture_v2_018.number_of_months_for_grace = {}
@@ -11589,7 +11589,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.number_of_months_for_grace.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Months To Pay Interest: Used if it is Coupon Bond, Compounding Interest Bond, or
 -- Amortized Bond (Coupon Bond:3-month paid afterwards, 3-month, Compounding Interest Bond:Actual
 -- coupon is paid on maturity date. In this case,
@@ -11631,7 +11631,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.number_of_months_to_pay_interest.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Repo Trade Periods: Acutal number of Repo trade periods in Spec.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.number_of_repo_trade_periods = {}
@@ -11671,7 +11671,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.number_of_repo_trade_periods.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price: The first price that a security traded upon the opening of the regular session
 
 koscom_mdcsrealtime_bonda_exture_v2_018.opening_price = {}
@@ -11711,7 +11711,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.opening_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Embedded Type Code: Option-embedded_Type Code 1:Call(Call) 2:Put(Put) 3:CallandPut(Call
 -- and Put)
 
@@ -11740,7 +11740,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.option_embedded_type_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Bond Type Code Subjec To Strip: Original Bond Type Code (Subjec to strip)
 
 koscom_mdcsrealtime_bonda_exture_v2_018.original_bond_type_code_subjec_to_strip = {}
@@ -11765,7 +11765,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.original_bond_type_code_subjec_to_strip.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Funds
 
 koscom_mdcsrealtime_bonda_exture_v2_018.other_funds = {}
@@ -11812,7 +11812,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.other_funds.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Other Types Of Bond: Other Types of Bond 1:Regular Bond 2:Equity Related Bond 3:ELS/ELB 4:DLS/DLB
 -- 5:Electronic Short-term (For the code 3 and 4; in Bond market, only ELB and DLB can be listed
 -- while ELS, DLS cannot.
@@ -11842,7 +11842,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.other_types_of_bond.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participating Rate
 
 koscom_mdcsrealtime_bonda_exture_v2_018.participating_rate = {}
@@ -11889,7 +11889,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.participating_rate.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payment Agent Code
 
 koscom_mdcsrealtime_bonda_exture_v2_018.payment_agent_code = {}
@@ -11914,7 +11914,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.payment_agent_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payment Guarantor Code: If it is ""Guaranteed"" in Guaranteed Category, Institution Code should
 -- exist. (for name verification purpose)
 
@@ -11940,7 +11940,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.payment_guarantor_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Perpetual Bond Maturity Structure Status: Perpetual Bond_Maturity Structure Status Y: Applicable
 -- N: Not Applicable.
 
@@ -11969,7 +11969,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.perpetual_bond_maturity_structure_status
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Issue Sale Coupon Payment Type Code: A method of paying an interest during the period from
 -- sale date to issue date when pre-sale occurs before issue date. 1: At sales 2: At 1st coupon
 -- payment 3. At maturity 4. At sales (KTB Types)
@@ -12009,7 +12009,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.pre_issue_sale_coupon_payment_type_code.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Limit Range Expansion For Base Issue Type Code: A code to expand price limit range for Base
 -- Issue D: descending U: Up X: N/A.
 
@@ -12038,7 +12038,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.price_limit_range_expansion_for_base_iss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Accrued Interest Rate On Bank Holidays Type Code: Principal Accrued Interest Rate on
 -- Bank Holidays_Type Code
 
@@ -12086,7 +12086,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.principal_accrued_interest_rate_on_bank_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Base Rate On Bank Holidays Type Code: 1: Coupon Rate 2: Market Rate
 
 koscom_mdcsrealtime_bonda_exture_v2_018.principal_base_rate_on_bank_holidays_type_code = {}
@@ -12114,7 +12114,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.principal_base_rate_on_bank_holidays_typ
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Guranteed Rate
 
 koscom_mdcsrealtime_bonda_exture_v2_018.principal_guranteed_rate = {}
@@ -12161,7 +12161,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.principal_guranteed_rate.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Principal Payment Methods On Bank Holidays Type Code: 1: Prior to Business Day (No accrued
 -- interest) 2: Prior to Business Day (Accrued interest is added) 3: Post Business Day (No accrued
 -- interest) 4: Post Business Day (Accrued interest is added)
@@ -12201,7 +12201,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.principal_payment_methods_on_bank_holida
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Coupon Payment Date: Prior Coupon Payment Date.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.prior_coupon_payment_date = {}
@@ -12226,7 +12226,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.prior_coupon_payment_date.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Processing Time Of Trading System: HHMMSSuuuuuu
 
 koscom_mdcsrealtime_bonda_exture_v2_018.processing_time_of_trading_system = {}
@@ -12258,7 +12258,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.processing_time_of_trading_system.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Product ID.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.product_id = {}
@@ -12283,7 +12283,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.product_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Profit Participating Accum Status: Profit Participating_Accum. Status Y: Accumulated, N: Non
 -- Accumulated
 
@@ -12312,7 +12312,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.profit_participating_accum_status.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason For Exercising A Call
 
 koscom_mdcsrealtime_bonda_exture_v2_018.reason_for_exercising_a_call = {}
@@ -12337,7 +12337,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.reason_for_exercising_a_call.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason For Exercising A Put
 
 koscom_mdcsrealtime_bonda_exture_v2_018.reason_for_exercising_a_put = {}
@@ -12362,7 +12362,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.reason_for_exercising_a_put.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Date Of Dividend Payout: Record date of dividend payout 1: Exercise day 2: Last day of
 -- previous year 3: Last day of current year
 
@@ -12391,7 +12391,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.record_date_of_dividend_payout.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Process Category: Record Process Category D:delete I:Insert O:old U:update
 
 koscom_mdcsrealtime_bonda_exture_v2_018.record_process_category = {}
@@ -12419,7 +12419,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.record_process_category.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Redemption Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.redemption_date = {}
@@ -12444,7 +12444,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.redemption_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Redemption Priority Type Code: Redemption Priority_Type Code 1:Senior(default) 2:Sub-Senior
 -- 3:Subordinated 4:Equity-like
 
@@ -12483,7 +12483,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.redemption_priority_type_code.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Redemption Ratio At Maturity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.redemption_ratio_at_maturity = {}
@@ -12530,7 +12530,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.redemption_ratio_at_maturity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Index For Issue Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.reference_index_for_issue_date = {}
@@ -12577,7 +12577,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.reference_index_for_issue_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Register Institute Code
 
 koscom_mdcsrealtime_bonda_exture_v2_018.register_institute_code = {}
@@ -12602,7 +12602,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.register_institute_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reinvest Call Cash: Reinvested call cash during the calculation period (26 ASCII digits with 6
 -- implied decimal places).
 
@@ -12650,7 +12650,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.reinvest_call_cash.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Classification Code: REPO Classification Code.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_classification_code = {}
@@ -12675,7 +12675,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_classification_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Classification Name: REPO Classification Name.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_classification_name = {}
@@ -12700,7 +12700,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_classification_name.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 1: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_1 = {}
@@ -12740,7 +12740,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_1.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 10: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_10 = {}
@@ -12780,7 +12780,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_10.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 2: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_2 = {}
@@ -12820,7 +12820,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_2.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 3: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_3 = {}
@@ -12860,7 +12860,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_3.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 4: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_4 = {}
@@ -12900,7 +12900,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_4.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 5: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_5 = {}
@@ -12940,7 +12940,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_5.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 6: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_6 = {}
@@ -12980,7 +12980,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_6.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 7: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_7 = {}
@@ -13020,7 +13020,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_7.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 8: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_8 = {}
@@ -13060,7 +13060,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_8.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Period 9: Duration of Term Repo (such as 1 day, 3 days, 5 days, 7 days).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_9 = {}
@@ -13100,7 +13100,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_period_9.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Market A Price With Yield: Report Market_A price with Yield.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.report_market_a_price_with_yield = {}
@@ -13147,7 +13147,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.report_market_a_price_with_yield.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Market Yield Rate: Report Market_Yield Rate.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.report_market_yield_rate = {}
@@ -13194,7 +13194,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.report_market_yield_rate.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Trading Total Trading Volume: Report Trading_Total Trading Volume.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.report_trading_total_trading_volume = {}
@@ -13234,7 +13234,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.report_trading_total_trading_volume.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bond Category Name: Retail Bond_Category Name.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.retail_bond_category_name = {}
@@ -13259,7 +13259,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.retail_bond_category_name.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bond Category Name In En: Retail Bond_Category Name in EN.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.retail_bond_category_name_in_en = {}
@@ -13284,7 +13284,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.retail_bond_category_name_in_en.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bond Generated Quotes: Y/N to Generated Quotes.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.retail_bond_generated_quotes = {}
@@ -13312,7 +13312,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.retail_bond_generated_quotes.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bond Type Code: BA: Financial Bonds CA: Corporate Bonds ET: Municipal Bonds EC: Others GA:
 -- KTB MA: MSB.
 
@@ -13338,7 +13338,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.retail_bond_type_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rfq Accumulated Trading Value: RFQ Accumulated Trading value.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.rfq_accumulated_trading_value = {}
@@ -13385,7 +13385,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.rfq_accumulated_trading_value.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Bond Redemption Type Code: 1: Maturity, 2: Partially Redeemed, 3: Perpetual Bond
 
 koscom_mdcsrealtime_bonda_exture_v2_018.risk_bond_redemption_type_code = {}
@@ -13413,7 +13413,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.risk_bond_redemption_type_code.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.sale_date = {}
@@ -13438,7 +13438,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.sale_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Call Exercise End Date: 2nd Call Exercise_End Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.second_call_exercise_end_date = {}
@@ -13463,7 +13463,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.second_call_exercise_end_date.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Call Exercise Start Date: 2nd Call Exercise_Start Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.second_call_exercise_start_date = {}
@@ -13488,7 +13488,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.second_call_exercise_start_date.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Put Exercise End Date: 2nd Put Exercise_End Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.second_put_exercise_end_date = {}
@@ -13513,7 +13513,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.second_put_exercise_end_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Put Exercise Start Date: 2nd Put Exercise_Start Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.second_put_exercise_start_date = {}
@@ -13538,7 +13538,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.second_put_exercise_start_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securitization Type Code: Securitization_Type Code 11:ABS(Bond) 12:ABS(Beneficiary Certificate)
 -- 13:ABS(unstructured) 21:MBS(Bond) 22:MBS(Beneficiary Certificate) 31:SLBS(Bond)
 -- 32:SLBS(Beneficiary Certificate)
@@ -13570,7 +13570,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.securitization_type_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: A Session is a subordinate concept of a Board and each session follows different
 -- trading methods and rules.
 
@@ -13596,7 +13596,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.session_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Start End Code: A code refers to the start/end of session. Board will end when the last
 -- session ends. BS: Board Start BE: Board End SS: Session Start SE: Session End SH: Session Halt
 -- SR: Session Resumption.
@@ -13623,7 +13623,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.session_start_end_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: The date when the buyer makes payment to the seller while the seller delivers
 -- the assets to the buyer.
 
@@ -13649,7 +13649,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.settlement_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sf Ratings 1: SF Ratings 1.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.sf_ratings_1 = {}
@@ -13677,7 +13677,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.sf_ratings_1.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sf Ratings 2: SF Ratings 2.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.sf_ratings_2 = {}
@@ -13705,7 +13705,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.sf_ratings_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sf Ratings 3: SF Ratings 3.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.sf_ratings_3 = {}
@@ -13733,7 +13733,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.sf_ratings_3.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sf Ratings 4: SF Ratings 4.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.sf_ratings_4 = {}
@@ -13761,7 +13761,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.sf_ratings_4.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Term Interest Rates Type Code: Short-term Interest Rates Type Code.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.short_term_interest_rates_type_code = {}
@@ -13789,7 +13789,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.short_term_interest_rates_type_code.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Term Yield: Short-term Yield.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.short_term_yield = {}
@@ -13836,7 +13836,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.short_term_yield.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Bond Issue Code: Special Bond_Issue Code
 
 koscom_mdcsrealtime_bonda_exture_v2_018.special_bond_issue_code = {}
@@ -13866,7 +13866,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.special_bond_issue_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread
 
 koscom_mdcsrealtime_bonda_exture_v2_018.spread = {}
@@ -13913,7 +13913,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.spread.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time Of A Board Event: The time when a Board Event occurs.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.start_time_of_a_board_event = {}
@@ -13938,7 +13938,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.start_time_of_a_board_event.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Step Applied: Managing steps to be applied.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.step_applied = {}
@@ -13978,7 +13978,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.step_applied.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Out Rate: Stop-out Rate
 
 koscom_mdcsrealtime_bonda_exture_v2_018.stop_out_rate = {}
@@ -14025,7 +14025,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.stop_out_rate.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strip Bond Type Code: Strip Bond Type Code 1: General bond 2: Separation of Principal 3:
 -- Separation of Interest
 
@@ -14064,7 +14064,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.strip_bond_type_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Substitute Price Of Securities: Substitute price of securities as a consignment guarantee money.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.substitute_price_of_securities = {}
@@ -14104,7 +14104,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.substitute_price_of_securities.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Taxation
 
 koscom_mdcsrealtime_bonda_exture_v2_018.taxation = {}
@@ -14142,7 +14142,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.taxation.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The 1 St Coupon Payment Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.the_1_st_coupon_payment_date = {}
@@ -14167,7 +14167,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.the_1_st_coupon_payment_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- The Date To Decide Interest Rate
 
 koscom_mdcsrealtime_bonda_exture_v2_018.the_date_to_decide_interest_rate = {}
@@ -14192,7 +14192,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.the_date_to_decide_interest_rate.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timing Of Interest Rate Decision Type Code: 1: Morning 2: Afternoon
 
 koscom_mdcsrealtime_bonda_exture_v2_018.timing_of_interest_rate_decision_type_code = {}
@@ -14220,7 +14220,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.timing_of_interest_rate_decision_type_co
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays High: The highest price at which an issue traded during the course of the trading day.
 -- Also, the record high of a year refers to the highest price of a year.
 
@@ -14261,7 +14261,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.todays_high.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Todays Low: The lowest price or index at which an issue traded during the course of a day, week,
 -- month or year.
 
@@ -14302,7 +14302,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.todays_low.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 1 Price: Total Bid Level 1_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_1_price = {}
@@ -14342,7 +14342,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_1_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 1 Remaining Quantity: Total Bid Level 1_volume
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_1_remaining_quantity = {}
@@ -14382,7 +14382,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_1_remaining_quantity.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 2 Price: Total Bid Level 2_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_2_price = {}
@@ -14422,7 +14422,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_2_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 2 Remaining Quantity: Total Bid Level 2_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_2_remaining_quantity = {}
@@ -14462,7 +14462,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_2_remaining_quantity.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 3 Price: Total Bid Level 3_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_3_price = {}
@@ -14502,7 +14502,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_3_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 3 Remaining Quantity: Total Bid Level 3_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_3_remaining_quantity = {}
@@ -14542,7 +14542,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_3_remaining_quantity.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 4 Price: Total Bid Level 4_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_4_price = {}
@@ -14582,7 +14582,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_4_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 4 Remaining Quantity: Total Bid Level 4_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_4_remaining_quantity = {}
@@ -14622,7 +14622,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_4_remaining_quantity.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 5 Price: Total Bid Level 5_price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_5_price = {}
@@ -14662,7 +14662,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_5_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Level 5 Remaining Quantity: Total Bid Level 5_Remaining Quantity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_5_remaining_quantity = {}
@@ -14702,7 +14702,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_bid_level_5_remaining_quantity.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Earnings Index: Total earnings index value (16 ASCII digits with 6 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_earnings_index = {}
@@ -14749,7 +14749,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_earnings_index.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Earnings Index Weight: Weighted total earnings index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -14797,7 +14797,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_earnings_index_weight.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Instruments Of The Contract: - Total number of instruments per each Information
 -- Category.
 
@@ -14838,7 +14838,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_number_of_instruments_of_the_contr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Profit Index: Total profit index (11 ASCII digits with 4 implied decimal places).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.total_profit_index = {}
@@ -14885,7 +14885,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.total_profit_index.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tr Code: Five-character ASCII TR-CODE identifying the disseminated market data record. Formed by
 -- concatenating a 2-character Data Category (message family, e.g. "IA" Krx Index, "B6" Quote, "C4"
 -- Negotiated Trade, "A7" Market Operation TS) with a 3-character Information Category
@@ -15046,7 +15046,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.tr_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.trading_date = {}
@@ -15075,7 +15075,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.trading_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt: Y/N to Trading Halt.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.trading_halt = {}
@@ -15103,7 +15103,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.trading_halt.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Reason Code: Trading Halt Reason Code 1XX~301: KOSPI 6XX: KOSDAQ + KONEX 7XX: KONEX
 -- BXX: Bond RXX: REPO.
 
@@ -15129,7 +15129,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.trading_halt_reason_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Halt Type Code: 1: Treasury Stock 2: Warrant 3: Right 4: Underlying Asset ELW 5: Issue
 -- ELW 6: Listed Company 7: Underlying Asset Applied Market 8: Index(not using) 9: Issue ETN D:
 -- Issue (New securities).
@@ -15159,7 +15159,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.trading_halt_type_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Price: The price at which a security is currently selling in the market.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.trading_price = {}
@@ -15199,7 +15199,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.trading_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Value: Trading value = Trading Price * Trading Volume
 
 koscom_mdcsrealtime_bonda_exture_v2_018.trading_value = {}
@@ -15246,7 +15246,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.trading_value.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Volume
 
 koscom_mdcsrealtime_bonda_exture_v2_018.trading_volume = {}
@@ -15286,7 +15286,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.trading_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Date
 
 koscom_mdcsrealtime_bonda_exture_v2_018.transmission_date = {}
@@ -15311,7 +15311,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.transmission_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Time Long: Transmission Time
 
 koscom_mdcsrealtime_bonda_exture_v2_018.transmission_time_long = {}
@@ -15336,7 +15336,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.transmission_time_long.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transmission Time Short: Transmission time in HHMMSSMM format (8 ASCII digits).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.transmission_time_short = {}
@@ -15368,7 +15368,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.transmission_time_short.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trustee Code
 
 koscom_mdcsrealtime_bonda_exture_v2_018.trustee_code = {}
@@ -15393,7 +15393,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.trustee_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unstripped Balance
 
 koscom_mdcsrealtime_bonda_exture_v2_018.unstripped_balance = {}
@@ -15440,7 +15440,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.unstripped_balance.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unusual Issuance Condition
 
 koscom_mdcsrealtime_bonda_exture_v2_018.unusual_issuance_condition = {}
@@ -15465,7 +15465,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.unusual_issuance_condition.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Limit Coupon Rate: Upper Limit_Coupon Rate
 
 koscom_mdcsrealtime_bonda_exture_v2_018.upper_limit_coupon_rate = {}
@@ -15512,7 +15512,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.upper_limit_coupon_rate.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Call Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
 -- the call re-investment index value (16 ASCII digits with 6 implied decimal places).
 
@@ -15560,7 +15560,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.weight_of_call_re_investment_index_value
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Clean Index Value For Integrity Index Weight: Integrity-index weight for the clean
 -- index value (16 ASCII digits with 6 implied decimal places).
 
@@ -15608,7 +15608,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.weight_of_clean_index_value_for_integrit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Sum Index Value For Integrity Index Weight: Integrity-index weight for the sum index
 -- value (16 ASCII digits with 6 implied decimal places).
 
@@ -15656,7 +15656,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.weight_of_sum_index_value_for_integrity_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weight Of Zero Re Investment Index Value For Integrity Index Weight: Integrity-index weight for
 -- the zero re-investment index value (16 ASCII digits with 6 implied decimal places).
 
@@ -15704,7 +15704,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.weight_of_zero_re_investment_index_value
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield Opening Price: A yield of an opening price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.yield_opening_price = {}
@@ -15751,7 +15751,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.yield_opening_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield To Maturity
 
 koscom_mdcsrealtime_bonda_exture_v2_018.yield_to_maturity = {}
@@ -15798,7 +15798,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.yield_to_maturity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield Todays High: A yield of Today's high price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.yield_todays_high = {}
@@ -15845,7 +15845,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.yield_todays_high.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield Todays Low: A yield of Today's low price
 
 koscom_mdcsrealtime_bonda_exture_v2_018.yield_todays_low = {}
@@ -15892,7 +15892,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.yield_todays_low.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re Investment Index Weight: Weighted zero re-investment index value (16 ASCII digits with 6
 -- implied decimal places).
 
@@ -15940,7 +15940,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.zero_re_investment_index_weight.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re-Investment Index Krx: Zero re-investment index value (16 ASCII digits with 6 implied
 -- decimal places).
 
@@ -15988,7 +15988,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.zero_reinvestment_index_krx.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Zero Re-Investment Index Ktb: Zero re-investment index (11 ASCII digits with 4 implied decimal
 -- places).
 
@@ -16041,7 +16041,7 @@ end
 -- Dissect Koscom MdcsRealtime BondA Exture 2.018
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Order Filled Plus Quote Message: REPO Order Filled + Quote (IFMSRPD0031) — Bonds A RPO.
 -- Trade + 5-level quote + designated bid levels 1-10.
 
@@ -16580,7 +16580,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_order_filled_plus_quote_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Baby Bonds Order Filled Plus Quote Message: Baby Bonds Order Filled + Quote (IFMSRPD0030) — Bonds
 -- A SMB. Trade + 5-level quote with yields.
 
@@ -16955,7 +16955,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.baby_bonds_order_filled_plus_quote_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bonds Total Remaining Volume On Quotes Message: General Bonds / Baby Bonds Total Remaining Volume
 -- on Quotes (IFMSRPD0026) — Bonds A BND (Regular Bonds).
 
@@ -17034,7 +17034,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bonds_total_remaining_volume_on_quotes_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Quote Message: REPO Quote (IFMSRPD0025) — Bonds A RPO. 5-level depth + designated bid levels
 -- 1-10 with REPO amounts.
 
@@ -17505,7 +17505,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_quote_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Baby Bonds Quote Message: Baby Bonds Quote (IFMSRPD0024) — Bonds A SMB. 5-level depth of book
 -- with yields, per-Type breakdown.
 
@@ -17824,7 +17824,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.baby_bonds_quote_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bonds Isin Information Text Message: Bonds ISIN Information TEXT (IFMSRID0040) — Bonds A.
 -- Free-form text fields: issue name, conditions, ELS conditions.
 
@@ -17911,7 +17911,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bonds_isin_information_text_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bonds Isin Issue Information Message: Bonds ISIN Issue Information (IFMSRID0038) — Bonds A.
 -- Comprehensive bond issue reference data.
 
@@ -18398,7 +18398,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bonds_isin_issue_information_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investor Activities Per Bond Types Message: Investor Activities per Bond Types. Aggregated
 -- bid/ask volumes and values per investor category and bond type.
 
@@ -18465,7 +18465,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.investor_activities_per_bond_types_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regular Bonds Disclosure Basic Exchange Rate Message: Regular Bonds Disclosure of Basic Exchange
 -- Rate for Settlement.
 
@@ -18524,7 +18524,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.regular_bonds_disclosure_basic_exchange_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bonds Credit Rating Information Message: Bonds Credit Rating Information.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.bonds_credit_rating_information_message = {}
@@ -18626,7 +18626,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bonds_credit_rating_information_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ktb Average Yield Message: KTB Average Yield reference.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ktb_average_yield_message = {}
@@ -18684,7 +18684,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ktb_average_yield_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ktb Short Term Yield Message: KTB Short-term Yield reference.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ktb_short_term_yield_message = {}
@@ -18742,7 +18742,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ktb_short_term_yield_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ktb Confirmed Info For Wit Message: KTB Confirmed info for WIT (When-Issued Trading).
 
 koscom_mdcsrealtime_bonda_exture_v2_018.ktb_confirmed_info_for_wit_message = {}
@@ -18808,7 +18808,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.ktb_confirmed_info_for_wit_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Baby Bonds Reporting Market Yield Message: Baby Bonds reporting market yield. Reference yields
 -- per issue.
 
@@ -18879,7 +18879,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.baby_bonds_reporting_market_yield_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Bonds Type Code Message: Retail Bonds Type Code reference (IFMSBTD0018) — Bonds A BND
 -- variant.
 
@@ -18942,7 +18942,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.retail_bonds_type_code_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Trade Availability Per Term Message: REPO Trade Availability per Term.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_availability_per_term_message = {}
@@ -19036,7 +19036,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_trade_availability_per_term_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Classification Data Message: REPO Classification Data.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_classification_data_message = {}
@@ -19094,7 +19094,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_classification_data_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regular Bonds Installment Repayment Date Message: Regular Bonds installment repayment date.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.regular_bonds_installment_repayment_date_message = {}
@@ -19148,7 +19148,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.regular_bonds_installment_repayment_date
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Bonds Reference Message: Corporate Bonds related to Securities and Baby Bonds Issue
 -- reference data.
 
@@ -19291,7 +19291,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.corporate_bonds_reference_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Event Message: Issue Event. Per-issue lifecycle event log.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issue_event_message = {}
@@ -19357,7 +19357,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issue_event_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Batch Data Message: REPO Batch Data. Per-issue reference data dumped at start-of-day for
 -- REPO instruments.
 
@@ -19432,7 +19432,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_batch_data_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bonds Batch Data Message: Bonds Batch Data. Per-issue reference data dumped at start-of-day for
 -- General Bonds, KTB, and Baby Bonds.
 
@@ -19631,7 +19631,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bonds_batch_data_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repo Negotiated Trade Data Message: REPO Negotiated Trade Data.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.repo_negotiated_trade_data_message = {}
@@ -19685,7 +19685,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.repo_negotiated_trade_data_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bonds Negotiated Trade Data Message: Bonds Negotiated Trade Data. Negotiated trades for KTB and
 -- General Bonds.
 
@@ -19744,7 +19744,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bonds_negotiated_trade_data_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Bonds Ktb Order Filled Plus Quote Message: General Bonds and KTB Order Filled plus Quote.
 -- Trade print followed by full multi-level quote state.
 
@@ -19991,7 +19991,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.general_bonds_ktb_order_filled_plus_quot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bonds Order Filled Message: Bonds Order Filled. Trade prints for KTB, Baby Bonds, and General
 -- Bonds.
 
@@ -20110,7 +20110,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bonds_order_filled_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regular Bonds Ktb Quote Message: Regular Bonds and KTB Quote. Multi-level bid/ask quotes and
 -- remaining quantities.
 
@@ -20301,7 +20301,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.regular_bonds_ktb_quote_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Firm Sanctions Message: Member firm imposing/lifting of sanctions. Information Category
 -- byte 3 selects market.
 
@@ -20368,7 +20368,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.member_firm_sanctions_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Closing Message: Bonds Issue Closing. Reports per-issue closing event with closing price.
 
 koscom_mdcsrealtime_bonda_exture_v2_018.issue_closing_message = {}
@@ -20438,7 +20438,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.issue_closing_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Operation Schedule Message: Market Operation Schedule. Reports session-level schedule and
 -- configuration changes.
 
@@ -20541,7 +20541,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.market_operation_schedule_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Operation Ts Message: Market Operation TS. Reports per-issue when a Market Operation event
 -- occurs (halts, resumes, expirations). Information Category byte 3 selects market (K=KTB, B=Bonds,
 -- M=Baby Bonds, R=REPO, S=KOSPI, Q=KOSDAQ, X=KONEX, G=Gold, E=Emissions, F=Derivatives).
@@ -20625,7 +20625,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.market_operation_ts_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Index Krx Message: KRX Aggregate Bond Index (AA- or higher) end-of-day index data. Reports
 -- clean-price, total-earnings, market-price, and re-investment indices, their weighted variants,
 -- integrity-index weights, average duration, convexity, yield, coupon, remaining maturity, spread,
@@ -20802,7 +20802,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_index_krx_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Ktb Index Term Structure Message: Bond KTB Index TermStructure. One record per ISIN
 -- constituent of a KTB Index showing its basis price, clean price, YTM, and the Index Constituent
 -- flag.
@@ -20878,7 +20878,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_ktb_index_term_structure_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Ktb Index Message: Bond KTB Index intraday calculation. Reports total profit, clean price,
 -- market price, call and zero re-investment indices, futures basis price, duration, convexity, and
 -- YTM for one KTB-based Bond Index ID.
@@ -20974,7 +20974,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_ktb_index_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Prime Index Message: Bond Prime Index intraday calculation. Reports clean and total-earnings
 -- index values plus their weighted variants and average duration / convexity / yield for one Group
 -- Code and Maturity Code pair.
@@ -21074,7 +21074,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.bond_prime_index_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Index Message: Global Index real-time message. Reports the current value of a foreign
 -- index referenced by KRX (e.g. Korea-Taiwan IT Premier, Korea-China Index) in the index's native
 -- currency.
@@ -21158,7 +21158,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.global_index_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Estimated Index Message: Krx Estimated Index real-time message. Reports the estimated index
 -- value during the pre-opening simultaneous-trading window or during regular session estimation.
 -- Identical field layout to the Krx Index Message.
@@ -21242,7 +21242,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.krx_estimated_index_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Krx Index Message: Krx Index real-time message. Reports current index value, change against
 -- previous day, accumulated trading volume, and accumulated trading value for one index. The Index
 -- ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity
@@ -21327,7 +21327,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.krx_index_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Polling Data Message: Polling data transmitted at one-minute intervals on every market data feed.
 -- Carries Current Time as a heartbeat.
 
@@ -21374,7 +21374,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.polling_data_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 koscom_mdcsrealtime_bonda_exture_v2_018.payload = {}
@@ -21522,7 +21522,7 @@ koscom_mdcsrealtime_bonda_exture_v2_018.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Koscom MDCS Exture Udp Packet
 
 koscom_mdcsrealtime_bonda_exture_v2_018.packet = {}

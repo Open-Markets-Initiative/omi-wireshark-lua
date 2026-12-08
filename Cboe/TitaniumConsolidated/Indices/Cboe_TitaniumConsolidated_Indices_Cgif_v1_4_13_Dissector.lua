@@ -178,7 +178,7 @@ end
 -- Cboe TitaniumConsolidated Indices Cgif 1.4.13 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agent Classification: Originating source of the index. blank = Not Specified, CO = Cboe, CC =
 -- Cboe Custom, MS = Morningstar, TP = Third-party, MC = Morningstar Customer.
 
@@ -226,7 +226,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.agent_classification.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Byte Length
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length = {}
@@ -254,7 +254,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel: Channel name. MAIN = Cboe Global Indices Feed Main, CGI = Strategy/Benchmark/Custom
 -- Indices, MSCI = MSCI, INAV = Intraday Net Asset Values, FTSE = FTSE Russell, MSTAR = Morningstar,
 -- CCCY = Crypto Currency.
@@ -277,7 +277,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Length: Length in bytes of the Channel that follows.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length = {}
@@ -305,7 +305,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Record Number: Clients should begin capturing data beginning at 1.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number = {}
@@ -333,7 +333,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Chars
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars = {}
@@ -361,7 +361,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Description of the index. Variable length.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.description = {}
@@ -382,7 +382,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.description.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description Length: Length in bytes of the Description that follows.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length = {}
@@ -410,7 +410,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Business Date Chars
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.effective_business_date_chars = {}
@@ -439,7 +439,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.effective_business_date_chars.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exponent
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent = {}
@@ -467,7 +467,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Msg Seq Num: The sequence number on the first message in this packet.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num = {}
@@ -495,7 +495,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Status: Status of the index value. N = Normal, I = Indicative.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status = {}
@@ -528,7 +528,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the packet including this length field and the version. 2 byte length.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.length = {}
@@ -556,7 +556,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mantissa
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa = {}
@@ -584,7 +584,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Market Data Entry Type. 0 = Bid, 1 = Ask, 3 = Index Value, 5 = Close Value, 6 =
 -- Settlement / EDSP Price.
 
@@ -621,7 +621,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: The length of this message including the 2 bytes for this length field.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length = {}
@@ -649,7 +649,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: FIX-compliant market data message type. May be shared across templates.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type = {}
@@ -683,7 +683,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num: Consecutively increasing sequence number on each message.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num = {}
@@ -711,7 +711,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Channels: Number of Channels in this message.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels = {}
@@ -739,7 +739,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Entries: Number of MDEntries in this message. Will not exceed 255.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries = {}
@@ -767,7 +767,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Messages: The number of messages in this packet.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages = {}
@@ -795,7 +795,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: The time the packet was sent. Millisecond timestamp from midnight January 1, 1970
 -- UTC.
 
@@ -824,7 +824,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.sending_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Status of index. 1 = Active (loaded and a business day), 2 = Inactive (loaded and not a
 -- business day), 3 = Deleted (no longer distributed; removed from the feed after 30 days).
 
@@ -859,7 +859,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Summary Type: Type of summary message.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type = {}
@@ -892,7 +892,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Chars
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_chars = {}
@@ -913,7 +913,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_chars.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Length: Byte Length
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length = {}
@@ -941,7 +941,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template ID: Template identifier used for decoding the message structure.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id = {}
@@ -988,7 +988,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Number Of Records: Total number of updates within loop.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records = {}
@@ -1016,7 +1016,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Time that data was calculated or produced from client. Applies only to this
 -- message within the packet.
 
@@ -1045,7 +1045,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.transact_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version associated with the contents and format of this header. Currently 1.
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.version = {}
@@ -1078,7 +1078,7 @@ end
 -- Dissect Cboe TitaniumConsolidated Indices Cgif 1.4.13
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channels: One entry in a repeating Channels group. Repeats NoChannels times within the containing
 -- message.
 
@@ -1138,7 +1138,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.channels.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.date = {}
@@ -1184,7 +1184,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.date.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol = {}
@@ -1237,7 +1237,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Definition Message: Index Definition message published for every index within each cycle.
 -- Contains index information including current status, channel name, current trading date, data
 -- source, and description. Published on the Cboe Global Indices Definition Feed (CGIDF).
@@ -1337,7 +1337,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_definition_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_px = {}
@@ -1390,7 +1390,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_px.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entries: One entry in a repeating MDEntries group. Repeats NoMDEntries times within the
 -- containing message.
 
@@ -1443,7 +1443,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entries.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value With Status Message: Index Value With Status message contains the values associated
 -- with a calculated index along with a status describing whether the value is indicative or not.
 -- Valid entry types include close and settlement markers.
@@ -1511,7 +1511,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_value_with_status_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Business Date
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.effective_business_date = {}
@@ -1557,7 +1557,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.effective_business_date.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Summary Message: Index Summary message containing values associated with start or end of
 -- day. Includes an effective business date for reference.
 
@@ -1634,7 +1634,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_summary_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contributor Value Message: Contributor Value message containing values associated with a given
 -- symbol or index, transmitted when received by Cboe.
 
@@ -1701,7 +1701,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.contributor_value_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Message: Index Value message containing values associated with a calculated index.
 -- May include Index Value, Bid, and Ask MDEntries.
 
@@ -1763,7 +1763,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_value_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Heartbeat / line integrity message transmitted every 5 seconds. Contains only
 -- the standard message header (MessageType "0").
 
@@ -1783,7 +1783,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.heartbeat_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.payload = {}
@@ -1818,7 +1818,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Cgif Message Header common to all messages. Per spec section "Message Header":
 -- Length + Template ID + MessageType + MsgSeqNum, 8 bytes total. Template ID drives payload
 -- dispatch; MessageType is per-spec FIX-compliant market data type (may be shared across
@@ -1875,7 +1875,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Cgif Message containing message header and payload
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.message = {}
@@ -1947,7 +1947,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Cgif packet header appearing once at the beginning of each packet
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.packet_header = {}
@@ -2008,7 +2008,7 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Cgif Udp Packet
 
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.packet = {}

@@ -160,7 +160,7 @@ end
 -- Nyse AmexEquities IntegratedFeedRequest Pillar 2.5.g Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num = {}
@@ -188,7 +188,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel on which the gap occurred.
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id = {}
@@ -216,7 +216,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -259,7 +259,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num = {}
@@ -287,7 +287,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size = {}
@@ -315,7 +315,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type = {}
@@ -351,7 +351,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds = {}
@@ -379,7 +379,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs = {}
@@ -407,7 +407,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size = {}
@@ -435,7 +435,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID of the feed for which a retransmission is requested (listed in the
 -- feed's client specification).
 
@@ -464,7 +464,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.product_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client. This can be used
 -- by the client to couple this response with the original request message.
 
@@ -493,7 +493,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information. Valid
 -- values: 0 - deliver via UDP.
 
@@ -526,7 +526,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seconds = {}
@@ -554,7 +554,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seconds.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num = {}
@@ -582,7 +582,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
 -- NULL.
 
@@ -624,7 +624,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.source_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.status = {}
@@ -690,7 +690,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID (from the Symbol Index msg) of the symbol for which a refresh is requested.
 -- To request a refresh for all symbols in the specified channel, set this field to 0.
 
@@ -724,7 +724,7 @@ end
 -- Dissect Nyse AmexEquities IntegratedFeedRequest Pillar 2.5.g
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client's request for retransmission, refresh or Symbol Mapping messages.
 
@@ -791,7 +791,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_response_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.server_payload = {}
@@ -811,7 +811,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.server_payload.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_header = {}
@@ -857,7 +857,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Pillar message sent by the Request Server
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.server_message = {}
@@ -923,7 +923,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.server_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was sent on the request channel
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.send_time = {}
@@ -986,7 +986,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.send_time.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client tcp packet header
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.packet_header = {}
@@ -1044,7 +1044,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Pillar common client tcp packet sent by the Request Server
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.server_packet = {}
@@ -1077,7 +1077,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.server_packet.dissect = fu
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Refresh Request message via TCP to the
 -- Request Controller.
@@ -1133,7 +1133,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.refresh_request_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -1192,7 +1192,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.symbol_index_mapping_reque
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -1236,7 +1236,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.heartbeat_response_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller.
@@ -1296,7 +1296,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmission_request_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.client_payload = {}
@@ -1319,7 +1319,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.client_payload.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Pillar message sent by the client
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.client_message = {}
@@ -1385,7 +1385,7 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.client_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Pillar common client tcp packet sent by the client
 
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.client_packet = {}

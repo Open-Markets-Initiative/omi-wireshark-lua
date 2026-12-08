@@ -262,7 +262,7 @@ end
 -- Jpx OseDerivatives GeniumInet Itch 5.0.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Ask Quantity At Equilibrium Price: Quantity at equilibrium price on the ask side
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_price = {}
@@ -290,7 +290,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Available Bid Quantity At Equilibrium Price: Quantity at equilibrium price on the bid side
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_price = {}
@@ -318,7 +318,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Lot Size
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size = {}
@@ -346,7 +346,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Orderbook Id: Identifier of combo orderbook
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id = {}
@@ -374,7 +374,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Group Id: Used to group combination executions
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id = {}
@@ -402,7 +402,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Participant Id: Counterparty ID (blank for anonymous markets)
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.counterparty_participant_id = {}
@@ -437,7 +437,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.counterparty_participant_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Nominal Value: Number of decimals in Nominal Value
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value = {}
@@ -478,7 +478,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Price: Number of decimals in price (256=fractions)
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price = {}
@@ -506,7 +506,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimals In Strike Price
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price = {}
@@ -547,7 +547,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price = {}
@@ -580,7 +580,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: O=Start of Messages, C=End of Messages
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.event_code = {}
@@ -613,7 +613,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.event_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: The quantity being executed
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity = {}
@@ -641,7 +641,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Date of expiration
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date = {}
@@ -672,7 +672,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product: Product type
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product = {}
@@ -718,7 +718,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.isin = {}
@@ -743,7 +743,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.isin.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Orderbook Id: Orderbook ID of Leg instrument
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id = {}
@@ -771,7 +771,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio = {}
@@ -799,7 +799,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side = {}
@@ -832,7 +832,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Name: Human-readable long name
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.long_name = {}
@@ -857,7 +857,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.long_name.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Type
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type = {}
@@ -893,7 +893,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: Assigned by the system to each match executed
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.match_id = {}
@@ -921,7 +921,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.match_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_count = {}
@@ -949,7 +949,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_length = {}
@@ -977,7 +977,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_type = {}
@@ -1022,7 +1022,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds portion
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds = {}
@@ -1050,7 +1050,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Orderbook Position: New rank within orderbook
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position = {}
@@ -1078,7 +1078,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value = {}
@@ -1106,7 +1106,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Only for combination instruments
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs = {}
@@ -1134,7 +1134,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Occurred At Cross: Y=Yes, N=No
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross = {}
@@ -1167,7 +1167,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Odd Lot Size
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size = {}
@@ -1195,7 +1195,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Id: Primary identifier of an order book
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id = {}
@@ -1260,7 +1260,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Rank within orderbook
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position = {}
@@ -1288,7 +1288,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Identifier assigned to the new order
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_id = {}
@@ -1316,7 +1316,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Participant Id: Owner ID (blank for anonymous markets)
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.owner_participant_id = {}
@@ -1351,7 +1351,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.owner_participant_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Market participant identifier
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.participant_id = {}
@@ -1376,7 +1376,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.participant_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Counterparty: Counterparty ID (blank for anonymous markets)
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.participant_id_counterparty = {}
@@ -1411,7 +1411,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.participant_id_counterparty.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id Owner: Owner ID (blank for anonymous markets)
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.participant_id_owner = {}
@@ -1446,7 +1446,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.participant_id_owner.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Display price
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.price = {}
@@ -1479,7 +1479,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price From: Start of price range
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.price_from = {}
@@ -1512,7 +1512,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.price_from.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price To: End of price range
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.price_to = {}
@@ -1548,7 +1548,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.price_to.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Y=Printable, N=Non-printable
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.printable = {}
@@ -1581,7 +1581,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.printable.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: 1=Call, 2=Put
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call = {}
@@ -1614,7 +1614,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Visible quantity
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.quantity = {}
@@ -1642,7 +1642,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.quantity.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 24: Reserved
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24 = {}
@@ -1670,7 +1670,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size = {}
@@ -1698,7 +1698,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Unix time (seconds since 1970-01-01 00:00:00 UTC)
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.seconds = {}
@@ -1738,7 +1738,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.seconds.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number = {}
@@ -1766,7 +1766,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.session = {}
@@ -1807,7 +1807,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B=Buy, S=Sell
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.side = {}
@@ -1850,7 +1850,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.side.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Name: Name of Order Book State
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.state_name = {}
@@ -1875,7 +1875,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.state_name.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Derivative strike price
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price = {}
@@ -1908,7 +1908,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Security short name
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.symbol = {}
@@ -1933,7 +1933,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: Tick Size for the range
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size = {}
@@ -1961,7 +1961,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Execution price
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price = {}
@@ -1994,7 +1994,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Currency
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.trading_currency = {}
@@ -2019,7 +2019,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.trading_currency.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Orderbook Id: Underlying instrument ID
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id = {}
@@ -2047,7 +2047,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Equilibrium Price
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_equilibrium_price = {}
@@ -2114,7 +2114,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_equilibrium_price.dissect = fun
   return jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.timestamp = {}
@@ -2164,7 +2164,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.timestamp.dissect = function(buffer, o
   return jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Nominal Value
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_nominal_value = {}
@@ -2233,7 +2233,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_nominal_value.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_price = {}
@@ -2300,7 +2300,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_price.dissect = function(buffer
   return jpx_osederivatives_geniuminet_itch_v5_0_6.price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price From
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_price_from = {}
@@ -2367,7 +2367,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_price_from.dissect = function(b
   return jpx_osederivatives_geniuminet_itch_v5_0_6.price_from.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Price To
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_price_to = {}
@@ -2441,7 +2441,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_price_to.dissect = function(buf
   return jpx_osederivatives_geniuminet_itch_v5_0_6.price_to.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Strike Price
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_strike_price = {}
@@ -2518,7 +2518,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_strike_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scaled Trade Price
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.scaled_trade_price = {}
@@ -2590,7 +2590,7 @@ end
 -- Dissect Jpx OseDerivatives GeniumInet Itch 5.0.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equilibrium Price Update: Provides changes in equilibrium price during auctions.
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price_update = {}
@@ -2656,7 +2656,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price_update.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Execution details for normal match events involving non-displayable order types or
 -- cross trades.
 
@@ -2739,7 +2739,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.trade_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Sent whenever an order on the book is being deleted. There will be no
 -- remaining quantity.
 
@@ -2794,7 +2794,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_delete_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Attributes: Additional order attributes
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes = {}
@@ -2877,7 +2877,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: Sent whenever an existing order on the book has been modified. Note:
 -- Specification says this message is not used, but remains for future reference.
 
@@ -2948,7 +2948,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_replace_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: Sent when an order is executed at a price different than the
 -- initial display price.
 
@@ -3035,7 +3035,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_executed_with_price_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Sent whenever an order on the book is executed in whole or in part.
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_executed_message = {}
@@ -3109,7 +3109,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_executed_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order With Mpid: New order accepted (attributed).
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.add_order_with_mpid = {}
@@ -3187,7 +3187,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.add_order_with_mpid.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order No Mpid: New order accepted (unattributed).
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.add_order_no_mpid = {}
@@ -3261,7 +3261,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.add_order_no_mpid.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book State Message: Relays information on state changes.
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_state_message = {}
@@ -3311,7 +3311,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_state_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signals a market or data feed handler event.
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.system_event_message = {}
@@ -3357,7 +3357,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.system_event_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Entry: Information on a tick size for a price range.
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size_table_entry = {}
@@ -3415,7 +3415,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size_table_entry.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Orderbook Leg: Mapping between a combination orderbook and its leg orderbooks.
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_leg = {}
@@ -3473,7 +3473,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_leg.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Directory: Disseminated for all active securities at start of day or intra-day.
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_directory = {}
@@ -3597,7 +3597,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_directory.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Sent every second for which at least one ITCH message is being generated
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.seconds_message = {}
@@ -3646,7 +3646,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.seconds_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.payload = {}
@@ -3679,7 +3679,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_header = {}
@@ -3725,7 +3725,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.message = {}
@@ -3795,7 +3795,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.end_of_session = {}
@@ -3814,7 +3814,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.heartbeat = {}
@@ -3833,7 +3833,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.messages = {}
@@ -3865,7 +3865,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.messages.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.packet_header = {}
@@ -3918,7 +3918,7 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 jpx_osederivatives_geniuminet_itch_v5_0_6.packet = {}

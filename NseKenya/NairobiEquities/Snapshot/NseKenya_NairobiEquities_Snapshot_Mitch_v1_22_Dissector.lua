@@ -333,7 +333,7 @@ end
 -- NseKenya NairobiEquities Snapshot Mitch 1.22 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Type: Action on the trade.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.action_type = {}
@@ -367,7 +367,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.action_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aon Status: Status of the auction.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_status = {}
@@ -403,7 +403,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Identity of firm that submitted the order.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.attribution = {}
@@ -428,7 +428,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.attribution.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Type: Denotes the type of the auction trade being disseminated. For regular trades
 -- this field will be unset.
 
@@ -462,7 +462,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of auction.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_type = {}
@@ -506,7 +506,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type: Type of book to be cleared.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.book_type = {}
@@ -539,7 +539,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.book_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Firm: Identifier of the firm which submitted the buy order. Required only if the 'Publish
 -- Firms' is enabled for the order book in which the execution occurred.
 
@@ -565,7 +565,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.buy_firm.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corporate Action: Pipe separated field. Identifies the type of Corporate Actions applicable on
 -- the instrument for the current Trading day.
 
@@ -591,7 +591,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.corporate_action.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon: Rate of interest applied to the face value. This is a percentage field (e.g. 0.05
 -- represents 5%). The price will be zero if the instrument is not a fixed income instrument.
 
@@ -626,7 +626,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.coupon.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Foreign Buy Value: Total foreign buy trade value for the day for the sub book. Will be set
 -- to a negative value if the value is not set or withdrawn.
 
@@ -661,7 +661,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_buy_value.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Foreign Sell Value: Total foreign sell trade value for the day for the sub book. Will be
 -- set to a negative value if the value is not set or withdrawn.
 
@@ -696,7 +696,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.daily_foreign_sell_value.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date: Date the auction is being held. This field will contain only spaces if the instrument
 -- contains an AON Status of 'Inactive' or 'Cancelled'.
 
@@ -736,7 +736,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Quantity: Displayed quantity of the order after the execution.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.display_quantity = {}
@@ -764,7 +764,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.display_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Start or end of day.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.event_code = {}
@@ -797,7 +797,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.event_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Quantity executed.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.executed_quantity = {}
@@ -825,7 +825,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.executed_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Date an instrument expires or matures. This field will contain only spaces if
 -- the instrument is not a derivative or fixed income instrument.
 
@@ -865,7 +865,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.expiration_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason: Reason for the trading halt. This field will contain only spaces if Trading Status
 -- is not "H".
 
@@ -907,7 +907,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.halt_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: Headline or subject of announcement.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.headline = {}
@@ -932,7 +932,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.headline.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: High price for the sub book. Will be set to a negative value if the value is not set
 -- or withdrawn.
 
@@ -967,7 +967,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.high_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Identification Number: Instrument identification number (e.g. ISIN, CUSIP, etc.)
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.identification_number = {}
@@ -992,7 +992,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.identification_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Direction of the imbalance.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_direction = {}
@@ -1027,7 +1027,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_direction.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Quantity: Quantity that is eligible to be matched at the indicative price but will not
 -- be matched.
 
@@ -1056,7 +1056,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.imbalance_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value: Index value.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.index_value = {}
@@ -1090,7 +1090,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.index_value.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instruments: Pipe separated list of symbols of the instruments announcement relates to.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.instruments = {}
@@ -1115,7 +1115,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.instruments.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Rate: Gives the interest rate for a Repo order. Only valid when Order Book is Block
 -- Trade (4).
 
@@ -1150,7 +1150,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.interest_rate.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date: Date instrument was issued. This field will contain all spaces if the instrument is
 -- not a fixed income instrument.
 
@@ -1190,7 +1190,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.issue_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issued Quantity: Issued Quantity of the instrument.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.issued_quantity = {}
@@ -1224,7 +1224,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.issued_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer: Issuer of the instrument. This field will contain all spaces if the instrument is not an
 -- equity or fixed income instrument.
 
@@ -1250,7 +1250,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.issuer.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Opt Px: Converted price of the executed volatility of the options instrument.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.last_opt_px = {}
@@ -1284,7 +1284,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.last_opt_px.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.length = {}
@@ -1312,7 +1312,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status of the login request. The document names this field Status.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.login_status = {}
@@ -1349,7 +1349,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.login_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Low price for the sub book. Will be set to a negative value if the value is not set or
 -- withdrawn.
 
@@ -1384,7 +1384,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.low_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Capitalization: Market Capitalization of the instrument. Will be set to a negative value
 -- if the value is not set or withdrawn.
 
@@ -1419,7 +1419,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.market_capitalization.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.market_data_group = {}
@@ -1447,7 +1447,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.market_data_group.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Quantity: Cumulative visible size of market orders.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.market_order_quantity = {}
@@ -1475,7 +1475,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.market_order_quantity.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message_count = {}
@@ -1503,7 +1503,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message_count.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message_length = {}
@@ -1531,7 +1531,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message_type = {}
@@ -1659,7 +1659,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanosecond: Nanoseconds offset from the last Time message.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.nanosecond = {}
@@ -1687,7 +1687,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.nanosecond.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New session end time specified in terms of local time for server (i.e. not UTC).
 -- The field will contain only spaces if Session Change Reason is "0" or "9".
 
@@ -1716,7 +1716,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.new_end_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Price: New limit price of the order.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.new_price = {}
@@ -1750,7 +1750,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.new_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quantity: New displayed quantity of the order.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.new_quantity = {}
@@ -1778,7 +1778,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.new_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Delta Exposure: Notional exposure updated by the delta of the option based on trade
 -- executions.
 
@@ -1813,7 +1813,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_delta_exposure.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notional Exposure: Notional exposure related to the options trade executions.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_exposure = {}
@@ -1847,7 +1847,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.notional_exposure.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Trade Type: Type of off-book trade.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_type = {}
@@ -1888,7 +1888,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Indicator: How the price was determined.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.open_close_indicator = {}
@@ -1934,7 +1934,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.open_close_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Call or put. This field will contain a space if the instrument is not an option.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.option_type = {}
@@ -1972,7 +1972,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.option_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of orders that will be transmitted in the snapshot. This will be zero if
 -- Order Book is empty or Status is not "A". Ignore if Snapshot Type is not Order Book (0).
 
@@ -2001,7 +2001,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_id = {}
@@ -2029,7 +2029,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Quantity: Quantity that will be matched at the indicative price.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.paired_quantity = {}
@@ -2057,7 +2057,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.paired_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password assigned to the CompID.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.password = {}
@@ -2082,7 +2082,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.password.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Perctg Diff From Closing: Percentage difference of the current Index value compared to the
 -- Previous Closing index value. This will be set to 0 when the Index Type is Previous Close (2);
 -- the document means Update Type.
@@ -2118,7 +2118,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.perctg_diff_from_closing.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.price = {}
@@ -2152,7 +2152,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level: Price Level of the order. A smaller number will denote a more marketable price
 -- point. A Price Level of 0 will denote market orders.
 
@@ -2181,7 +2181,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.price_level.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Point Action: Action on the price point. The document names this field Action.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_action = {}
@@ -2214,7 +2214,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_action.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Whether the trade should update time and sales and statistics displays.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.printable = {}
@@ -2247,7 +2247,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.printable.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Displayed quantity of the order.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.quantity = {}
@@ -2275,7 +2275,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.quantity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recover From Time: Sending time of the last processed trade with regards to Trades (3), or of the
 -- last received announcement with regards to News (5), in local time for the server (i.e. not UTC).
 -- Ignored if the Snapshot Type is not Trades (3) or News (5).
@@ -2305,7 +2305,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.recover_from_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Id: Optional identifier of the request.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.request_id = {}
@@ -2333,7 +2333,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.request_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_1 = {}
@@ -2361,7 +2361,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_1.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved for future use.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_2 = {}
@@ -2389,7 +2389,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_8 = {}
@@ -2417,7 +2417,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.reserved_8.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since midnight. Midnight will be in terms of the local time for the
 -- server (i.e. not UTC).
 
@@ -2456,7 +2456,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.seconds.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the instrument is assigned to.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.segment = {}
@@ -2501,7 +2501,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.segment.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Firm: Identifier of the firm which submitted the sell order. Required only if the 'Publish
 -- Firms' is enabled for the order book in which the execution occurred.
 
@@ -2527,7 +2527,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.sell_firm.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number from which client can build the order book.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.sequence_number = {}
@@ -2555,7 +2555,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason: Reason for the session change.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.session_change_reason = {}
@@ -2593,7 +2593,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.session_change_reason.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Type of settlement. Only valid when Order Book is Block Trade (4).
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.settlement_type = {}
@@ -2628,7 +2628,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.settlement_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.side = {}
@@ -2661,7 +2661,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.side.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Status: Status of the snapshot request. The document names this field Status.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_status = {}
@@ -2700,7 +2700,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Type: Type of snapshot being requested.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_type = {}
@@ -2738,7 +2738,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Splits: Number of orders that contribute to this price point. Only the orders with a visible
 -- portion will be considered.
 
@@ -2767,7 +2767,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.splits.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Type: Type of statistic.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.statistic_type = {}
@@ -2801,7 +2801,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.statistic_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Type: Level the statistics relate to.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_type = {}
@@ -2835,7 +2835,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Strike price of an option. The price will be zero if the instrument is not an
 -- option.
 
@@ -2870,7 +2870,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.strike_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Book: Order book the status relates to.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book = {}
@@ -2909,7 +2909,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument's symbol.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol = {}
@@ -2944,7 +2944,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status: Status of the instrument. This field will contain a space if the instrument is
 -- active.
 
@@ -2986,7 +2986,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Term: Gives the term of settlement of the 2nd leg of the Repo. Only valid when Order Book is
 -- Block Trade (4).
 
@@ -3015,7 +3015,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.term.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Text of the announcement.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.text = {}
@@ -3040,7 +3040,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.text.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Time the announcement was published. The time is specified in terms of the local time for
 -- the server (i.e. not UTC).
 
@@ -3069,7 +3069,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Action: Action on the top of book. The document names this field Action.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_action = {}
@@ -3102,7 +3102,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_action.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Date off-book trade was executed.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_date = {}
@@ -3141,7 +3141,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique identifier of the trade.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_id = {}
@@ -3169,7 +3169,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Time off-book trade was executed. The time is specified in terms of the local time
 -- for the server (i.e. not UTC).
 
@@ -3198,7 +3198,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: On-book or off-book trade.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_type = {}
@@ -3231,7 +3231,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades: Number of trades for the sub book. Will be set to a negative value if the value is not
 -- set or withdrawn. The document types the field as an unsigned integer.
 
@@ -3260,7 +3260,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trades.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading session that applies to the instrument.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trading_status = {}
@@ -3313,7 +3313,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trading_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Turnover for the sub book. Will be set to a negative value if the value is not set or
 -- withdrawn.
 
@@ -3348,7 +3348,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.turnover.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of the underlying instrument. This field will contain only spaces if the
 -- instrument is not a derivative.
 
@@ -3384,7 +3384,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.underlying.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Reference Price: Underlying Reference Price related to converted value calculated upon
 -- an options instrument trade execution.
 
@@ -3419,7 +3419,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.underlying_reference_price.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlyings: Pipe separated list of symbols of the underlyings announcement relates to.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.underlyings = {}
@@ -3444,7 +3444,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.underlyings.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Type: Type of index value.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.update_type = {}
@@ -3481,7 +3481,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.update_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Urgency: Urgency of the announcement.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.urgency = {}
@@ -3515,7 +3515,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.urgency.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.username = {}
@@ -3540,7 +3540,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.username.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Converted volatility of the executed price of the options instrument.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.volatility = {}
@@ -3574,7 +3574,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.volatility.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Volume for the sub book. Will be set to a negative value if the value is not set or
 -- withdrawn. The document types the field as an unsigned integer.
 
@@ -3603,7 +3603,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.volume.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Vwap: VWAP for the sub book. Will be set to a negative value if the value is not set or
 -- withdrawn.
 
@@ -3638,7 +3638,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.vwap.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.timestamp = {}
@@ -3712,7 +3712,7 @@ end
 -- Dissect NseKenya NairobiEquities Snapshot Mitch 1.22
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Point Sub Book Flags: Order books of an Update Price Point, Delete Price Point or Top of
 -- Book message, one bit per book. The document labels this field Sub book or Sub Book; it defines
 -- no bit 1 or bit 7, and its bit 6 is Default Auction.
@@ -3800,7 +3800,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.price_point_sub_book_flags.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Message: Communicates the best price and cumulative visible size of a side of an
 -- order book.
 
@@ -3879,7 +3879,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.top_of_book_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Price Point Message: Communicates the removal of a price point.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.delete_price_point_message = {}
@@ -3945,7 +3945,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.delete_price_point_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Price Point Flags: Flags of the Update Price Point message, which the document labels
 -- Flags.
 
@@ -3997,7 +3997,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_flags.dissect =
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Price Point Message: Communicates the addition of a new price point or a size update to an
 -- already published price point.
 
@@ -4084,7 +4084,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.update_price_point_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Message: Sent to disseminate an announcement.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.news_message = {}
@@ -4150,7 +4150,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.news_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aon Info Message: Sent to disseminate the details of an All or None auction.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_info_message = {}
@@ -4216,7 +4216,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.aon_info_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Message: Sent to disseminate the value of an index.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.index_message = {}
@@ -4274,7 +4274,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.index_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Statistics Message: Sent to disseminate the volume, turnover and trades of a market,
 -- sector or instrument type.
 
@@ -4349,7 +4349,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.consolidated_statistics_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Statistics Message: Sent to disseminate the high, low, VWAP, volume, turnover and other
 -- statistics of an instrument for a sub book.
 
@@ -4452,7 +4452,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.extended_statistics_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: Sent to disseminate the opening, closing and previous closing prices of an
 -- instrument.
 
@@ -4515,7 +4515,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.statistics_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Info Message: Indicative auction information for an instrument; the document labels the
 -- message type Indicative Auction Info.
 
@@ -4582,7 +4582,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_info_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Trade Message: Sent on the Snapshot channel to retransmit the trades published on the
 -- Real-Time channel.
 
@@ -4689,7 +4689,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.recovery_trade_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: Sent to report the correction of the executed quantity of a trade.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_correction_message = {}
@@ -4759,7 +4759,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_correction_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: Sent to indicate that a previously reported trade is cancelled.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_break_message = {}
@@ -4809,7 +4809,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_break_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Off Book Trade Message: Sent to report the details of an off-book trade.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_message = {}
@@ -4891,7 +4891,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.off_book_trade_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message: Sent to report details of an auction (e.g. opening, closing, intra-day,
 -- etc.).
 
@@ -4966,7 +4966,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.auction_trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Sent if the non-displayed portion of an iceberg order or a reserve order is fully
 -- or partially filled, or if the negotiated non-disclosed order in the block trade order book is
 -- executed.
@@ -5050,7 +5050,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.trade_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Size Message: Sent if a displayed order is fully or partially filled at
 -- a price that is different from its displayed price, with an indication of whether the trade
 -- should update time and sales and statistics displays.
@@ -5138,7 +5138,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_with_price_size_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Indicates that the displayed portion of an order is fully or partially
 -- filled at its displayed price. The executed quantity is included in the message.
 
@@ -5213,7 +5213,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_executed_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Sent to instruct recipients to remove all orders from the order book
 -- for the specified instrument.
 
@@ -5268,7 +5268,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_book_clear_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Flags: Flags of the Order Modified message, which the document labels Flags.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_flags = {}
@@ -5316,7 +5316,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_flags.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Message: Indicates that the displayed quantity or price of a displayed order has
 -- been updated, and whether the order has retained or lost its time priority.
 
@@ -5387,7 +5387,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_modified_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message: Sent to indicate that the remainder of a displayed order is cancelled.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.order_deleted_message = {}
@@ -5433,7 +5433,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.order_deleted_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Attributed Order Flags: Flags of the Add Attributed Order message, which the document labels
 -- Flags.
 
@@ -5485,7 +5485,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_flags.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Attributed Order Message: Indicates that an attributable limit order is added to the order
 -- book. The identity of the submitting firm is included in the message.
 
@@ -5560,7 +5560,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_attributed_order_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Flags: Flags of the Add Order message, which the document labels Flags.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_flags = {}
@@ -5618,7 +5618,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_flags.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Sent to indicate that an anonymous limit or market order is added to the order
 -- book.
 
@@ -5701,7 +5701,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.add_order_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Flags: Flags of the Symbol Status message, which the document labels Flags and
 -- reserves for future use.
 
@@ -5743,7 +5743,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_flags.dissect = func
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Message: Indicates the trading session (e.g. pre-opening, regular trading, etc.)
 -- that currently applies to an instrument.
 
@@ -5814,7 +5814,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Book Flags: Order books a message relates to, one bit per book. The document labels this
 -- field Sub Book, the label it also gives the single valued order book code of the trade and
 -- statistics messages; the two are different encodings.
@@ -5910,7 +5910,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.sub_book_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Directory Flags: Instrument flags of the Symbol Directory message, which the document
 -- labels Flags.
 
@@ -5959,7 +5959,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_flags.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Directory Message: Used to disseminate information (e.g. symbol, segment, ISIN,
 -- underlying, etc.) on each instrument.
 
@@ -6062,7 +6062,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.symbol_directory_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Sent to indicate the start and end of the day.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.system_event_message = {}
@@ -6108,7 +6108,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.system_event_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: Sent by the server for every second for which at least one application message is
 -- generated; its time is the reference for the nanosecond offsets of every other application
 -- message.
@@ -6159,7 +6159,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.time_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message: Used by the client to logout of the Replay or Snapshot channel.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.logout_request_message = {}
@@ -6178,7 +6178,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.logout_request_message.dissect = f
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Message: Used by the server to indicate that the transmission of an order book
 -- snapshot is complete.
 
@@ -6245,7 +6245,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_complete_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Response Message: Used by the server to respond to a snapshot request on the Snapshot
 -- channel.
 
@@ -6304,7 +6304,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Request Message: Used by the client to request for a snapshot of the current order book
 -- on the Snapshot channel.
 
@@ -6371,7 +6371,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.snapshot_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Used by the server to accept or reject a login request to the Replay or
 -- Snapshot channel.
 
@@ -6414,7 +6414,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.login_response_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Used by the client to login to the Replay or Snapshot channel.
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.login_request_message = {}
@@ -6460,7 +6460,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.login_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.payload = {}
@@ -6603,7 +6603,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Nairobi Mitch Tcp Message Header
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message_header = {}
@@ -6649,7 +6649,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: One Mitch message: its message header and payload
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.message = {}
@@ -6715,7 +6715,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header: Nairobi Mitch Unit Header, defining the length of a unit, its message count, market
 -- data group and first sequence number
 
@@ -6770,7 +6770,7 @@ nsekenya_nairobiequities_snapshot_mitch_v1_22.unit_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.tcp_unit = {}
@@ -6883,7 +6883,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Nairobi Mitch Tcp Packet
 
 nsekenya_nairobiequities_snapshot_mitch_v1_22.packet = {}

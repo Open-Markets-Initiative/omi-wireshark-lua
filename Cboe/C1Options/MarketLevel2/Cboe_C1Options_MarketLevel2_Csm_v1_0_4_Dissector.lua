@@ -209,7 +209,7 @@ end
 -- Cboe C1Options MarketLevel2 Csm 1.0.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class Key: Product Class key
 
 cboe_c1options_marketlevel2_csm_v1_0_4.class_key = {}
@@ -237,7 +237,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.class_key.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: The number of contracts per unit of size
 
 cboe_c1options_marketlevel2_csm_v1_0_4.contract_size = {}
@@ -265,7 +265,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.contract_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code Length: Not used
 
 cboe_c1options_marketlevel2_csm_v1_0_4.currency_code_length = {}
@@ -293,7 +293,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.currency_code_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code Text: Not used
 
 cboe_c1options_marketlevel2_csm_v1_0_4.currency_code_text = {}
@@ -314,7 +314,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.currency_code_text.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style
 
 cboe_c1options_marketlevel2_csm_v1_0_4.exercise_style = {}
@@ -347,7 +347,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.exercise_style.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Msg Seq Num: The sequence number on the first message in this packet
 
 cboe_c1options_marketlevel2_csm_v1_0_4.first_msg_seq_num = {}
@@ -375,7 +375,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.first_msg_seq_num.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Qty: Leg ratio
 
 cboe_c1options_marketlevel2_csm_v1_0_4.leg_ratio_qty = {}
@@ -403,7 +403,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.leg_ratio_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Id: SecurityID of the leg
 
 cboe_c1options_marketlevel2_csm_v1_0_4.leg_security_id = {}
@@ -431,7 +431,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.leg_security_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 cboe_c1options_marketlevel2_csm_v1_0_4.leg_side = {}
@@ -464,7 +464,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.leg_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Expiration date. Format is “YYYYMMDD”
 
 cboe_c1options_marketlevel2_csm_v1_0_4.maturity_date = {}
@@ -496,7 +496,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.maturity_date.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Strike Price Exponent: The maximum allowable strike price.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.max_strike_price_exponent = {}
@@ -524,7 +524,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.max_strike_price_exponent.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Strike Price Mantissa: The maximum allowable strike price.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.max_strike_price_mantissa = {}
@@ -552,7 +552,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.max_strike_price_mantissa.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Exponent: Price at this level and side of book.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_px_exponent = {}
@@ -580,7 +580,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_px_exponent.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px Mantissa: Price at this level and side of book.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_px_mantissa = {}
@@ -608,7 +608,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_px_mantissa.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size: Quantity for this type of volume.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_size = {}
@@ -636,7 +636,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_size.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Side of book for this entry.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_type = {}
@@ -669,7 +669,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Price Level: Level number of book for this MDEntry.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.md_price_level = {}
@@ -697,7 +697,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.md_price_level.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Update Action: Indicates how book structure changed. See table: 24 – MD UpdateActions
 
 cboe_c1options_marketlevel2_csm_v1_0_4.md_update_action = {}
@@ -732,7 +732,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.md_update_action.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Volume Type
 
 cboe_c1options_marketlevel2_csm_v1_0_4.md_volume_type = {}
@@ -767,7 +767,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.md_volume_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages in this packet
 
 cboe_c1options_marketlevel2_csm_v1_0_4.message_count = {}
@@ -795,7 +795,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.message_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message in bytes
 
 cboe_c1options_marketlevel2_csm_v1_0_4.message_length = {}
@@ -823,7 +823,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.message_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_c1options_marketlevel2_csm_v1_0_4.message_type = {}
@@ -851,7 +851,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Above Premium Fraction Exponent: The multiple that premium can be when above the break
 -- point.
 
@@ -880,7 +880,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.minimum_above_premium_fraction_exponent.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Above Premium Fraction Mantissa: The multiple that premium can be when above the break
 -- point.
 
@@ -909,7 +909,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.minimum_above_premium_fraction_mantissa.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Below Premium Fraction Exponent: The multiple that premium can be when below the break
 -- point.
 
@@ -938,7 +938,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.minimum_below_premium_fraction_exponent.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Below Premium Fraction Mantissa: The multiple that premium can be when below the break
 -- point.
 
@@ -967,7 +967,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.minimum_below_premium_fraction_mantissa.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Strike Price Fraction Exponent: The minimum interval between strike prices.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.minimum_strike_price_fraction_exponent = {}
@@ -995,7 +995,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.minimum_strike_price_fraction_exponent.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Strike Price Fraction Mantissa: The minimum interval between strike prices.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.minimum_strike_price_fraction_mantissa = {}
@@ -1023,7 +1023,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.minimum_strike_price_fraction_mantissa.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num: Message Sequence Number
 
 cboe_c1options_marketlevel2_csm_v1_0_4.msg_seq_num = {}
@@ -1051,7 +1051,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.msg_seq_num.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Entries: Number of MDEntries in this message. The length of the sequence will not be more than
 -- 255
 
@@ -1080,7 +1080,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.no_entries.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Legs: Num. of Legs in a strategy product.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.no_legs = {}
@@ -1108,7 +1108,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.no_legs.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the packet including this length field and the version
 
 cboe_c1options_marketlevel2_csm_v1_0_4.packet_length = {}
@@ -1136,7 +1136,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.packet_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Premium Break Point Exponent: The premium price where above and below fractions take effect.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.premium_break_point_exponent = {}
@@ -1164,7 +1164,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.premium_break_point_exponent.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Premium Break Point Mantissa: The premium price where above and below fractions take effect.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.premium_break_point_mantissa = {}
@@ -1192,7 +1192,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.premium_break_point_mantissa.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Specifies how to interpret the value in the StrikePrice field.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.price_type = {}
@@ -1220,7 +1220,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.price_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: This field is required for options.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.put_or_call = {}
@@ -1253,7 +1253,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.put_or_call.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Indicator
 
 cboe_c1options_marketlevel2_csm_v1_0_4.refresh_indicator = {}
@@ -1286,7 +1286,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.refresh_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rpt Seq: Per-product seq number.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.rpt_seq = {}
@@ -1314,7 +1314,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.rpt_seq.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Exchange
 
 cboe_c1options_marketlevel2_csm_v1_0_4.security_exchange = {}
@@ -1350,7 +1350,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.security_exchange.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Product key
 
 cboe_c1options_marketlevel2_csm_v1_0_4.security_id = {}
@@ -1378,7 +1378,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.security_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 cboe_c1options_marketlevel2_csm_v1_0_4.security_trading_status = {}
@@ -1418,7 +1418,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.security_trading_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type Length
 
 cboe_c1options_marketlevel2_csm_v1_0_4.security_type_length = {}
@@ -1446,7 +1446,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.security_type_length.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type Text
 
 cboe_c1options_marketlevel2_csm_v1_0_4.security_type_text = {}
@@ -1467,7 +1467,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.security_type_text.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: The time that this packet was sent. It applies to all messages in this packet.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.sending_time = {}
@@ -1495,7 +1495,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.sending_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Exponent: First byte represents the exponent and the last 4 bytes represent the
 -- mantissa
 
@@ -1524,7 +1524,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.strike_price_exponent.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Mantissa: First byte represents the exponent and the last 4 bytes represent the
 -- mantissa
 
@@ -1553,7 +1553,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.strike_price_mantissa.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Length: Symbol of the class
 
 cboe_c1options_marketlevel2_csm_v1_0_4.symbol_length = {}
@@ -1581,7 +1581,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.symbol_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Text: Symbol of the class
 
 cboe_c1options_marketlevel2_csm_v1_0_4.symbol_text = {}
@@ -1602,7 +1602,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.symbol_text.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Location Id Length
 
 cboe_c1options_marketlevel2_csm_v1_0_4.target_location_id_length = {}
@@ -1630,7 +1630,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.target_location_id_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Location Id Text
 
 cboe_c1options_marketlevel2_csm_v1_0_4.target_location_id_text = {}
@@ -1651,7 +1651,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.target_location_id_text.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: The Template ID is for decoding the message.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.template_id = {}
@@ -1687,7 +1687,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.template_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Length: The underlying symbol
 
 cboe_c1options_marketlevel2_csm_v1_0_4.underlying_symbol_length = {}
@@ -1715,7 +1715,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.underlying_symbol_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Text: The underlying symbol
 
 cboe_c1options_marketlevel2_csm_v1_0_4.underlying_symbol_text = {}
@@ -1736,7 +1736,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.underlying_symbol_text.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type Length
 
 cboe_c1options_marketlevel2_csm_v1_0_4.underlying_type_length = {}
@@ -1764,7 +1764,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.underlying_type_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type Text
 
 cboe_c1options_marketlevel2_csm_v1_0_4.underlying_type_text = {}
@@ -1785,7 +1785,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.underlying_type_text.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version associated with the contents and format of this header. Currently, this will
 -- be a constant value of 1.
 
@@ -1819,7 +1819,7 @@ end
 -- Dissect Cboe C1Options MarketLevel2 Csm 1.0.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: This message contains only a standard header. The heartbeat will repeat at a
 -- regular interval
 
@@ -1839,7 +1839,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.heartbeat_message.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: Security Status messages contain the SecurityTradingStatus for a product
 
 cboe_c1options_marketlevel2_csm_v1_0_4.security_status_message = {}
@@ -1893,7 +1893,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.security_status_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Volume Entry: Volume Entry for this price level.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.md_volume_entry = {}
@@ -1945,7 +1945,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.md_volume_entry.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px
 
 cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_px = {}
@@ -1991,7 +1991,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.md_entry_px.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Md Entry
 
 cboe_c1options_marketlevel2_csm_v1_0_4.incremental_refresh_md_entry = {}
@@ -2073,7 +2073,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.incremental_refresh_md_entry.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Refresh Message: IncRefresh messages contain the current SecurityTradingStatus for a
 -- product and one or more instructions that indicate how the book structure has incrementally
 -- changed since the last book update.
@@ -2157,7 +2157,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.incremental_refresh_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Md Entry: MDEntry indicating price, side, level, and volume of the book.
 
 cboe_c1options_marketlevel2_csm_v1_0_4.snapshot_full_refresh_md_entry = {}
@@ -2234,7 +2234,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.snapshot_full_refresh_md_entry.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Full Refresh Message: Snapshot messages contain the current SecurityTradingStatus for a
 -- product and the complete state of the top N levels of the book
 
@@ -2322,7 +2322,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.snapshot_full_refresh_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Leg
 
 cboe_c1options_marketlevel2_csm_v1_0_4.security_definition_leg = {}
@@ -2378,7 +2378,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.security_definition_leg.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type
 
 cboe_c1options_marketlevel2_csm_v1_0_4.underlying_type = {}
@@ -2431,7 +2431,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.underlying_type.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol
 
 cboe_c1options_marketlevel2_csm_v1_0_4.underlying_symbol = {}
@@ -2484,7 +2484,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.underlying_symbol.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Code
 
 cboe_c1options_marketlevel2_csm_v1_0_4.currency_code = {}
@@ -2537,7 +2537,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.currency_code.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Below Premium Fraction
 
 cboe_c1options_marketlevel2_csm_v1_0_4.minimum_below_premium_fraction = {}
@@ -2583,7 +2583,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.minimum_below_premium_fraction.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Above Premium Fraction
 
 cboe_c1options_marketlevel2_csm_v1_0_4.minimum_above_premium_fraction = {}
@@ -2629,7 +2629,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.minimum_above_premium_fraction.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Premium Break Point
 
 cboe_c1options_marketlevel2_csm_v1_0_4.premium_break_point = {}
@@ -2675,7 +2675,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.premium_break_point.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Strike Price
 
 cboe_c1options_marketlevel2_csm_v1_0_4.max_strike_price = {}
@@ -2721,7 +2721,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.max_strike_price.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Strike Price Fraction
 
 cboe_c1options_marketlevel2_csm_v1_0_4.minimum_strike_price_fraction = {}
@@ -2767,7 +2767,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.minimum_strike_price_fraction.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price
 
 cboe_c1options_marketlevel2_csm_v1_0_4.strike_price = {}
@@ -2813,7 +2813,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.strike_price.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Location Id
 
 cboe_c1options_marketlevel2_csm_v1_0_4.target_location_id = {}
@@ -2866,7 +2866,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.target_location_id.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 cboe_c1options_marketlevel2_csm_v1_0_4.symbol = {}
@@ -2919,7 +2919,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.symbol.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type
 
 cboe_c1options_marketlevel2_csm_v1_0_4.security_type = {}
@@ -2972,7 +2972,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.security_type.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message: Security definitions describe an exchange’s products by name and
 -- trading parameters and associates those products with a product security ID.
 
@@ -3129,7 +3129,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.security_definition_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c1options_marketlevel2_csm_v1_0_4.payload = {}
@@ -3153,7 +3153,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_c1options_marketlevel2_csm_v1_0_4.message_header = {}
@@ -3207,7 +3207,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_c1options_marketlevel2_csm_v1_0_4.message = {}
@@ -3273,7 +3273,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_c1options_marketlevel2_csm_v1_0_4.packet_header = {}
@@ -3331,7 +3331,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Csm Udp Packet
 
 cboe_c1options_marketlevel2_csm_v1_0_4.packet = {}

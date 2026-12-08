@@ -230,7 +230,7 @@ local tree = {
 -- Memx MemxEquities Memo Sbe 1.10 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Message Type
 
 memx_memxequities_memo_sbe_v1_10.block_length = {}
@@ -258,7 +258,7 @@ memx_memxequities_memo_sbe_v1_10.block_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Group Id
 
 memx_memxequities_memo_sbe_v1_10.cancel_group_id = {}
@@ -291,7 +291,7 @@ memx_memxequities_memo_sbe_v1_10.cancel_group_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Reason code for order cancellation.
 
 memx_memxequities_memo_sbe_v1_10.cancel_reason = {}
@@ -383,7 +383,7 @@ memx_memxequities_memo_sbe_v1_10.cancel_reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ClOrdId
 
 memx_memxequities_memo_sbe_v1_10.clordid = {}
@@ -424,7 +424,7 @@ memx_memxequities_memo_sbe_v1_10.clordid.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Total number of messages to include in the replay
 
 memx_memxequities_memo_sbe_v1_10.count = {}
@@ -452,7 +452,7 @@ memx_memxequities_memo_sbe_v1_10.count.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Total quantity (e.g. number of shares) filled.
 
 memx_memxequities_memo_sbe_v1_10.cum_qty = {}
@@ -480,7 +480,7 @@ memx_memxequities_memo_sbe_v1_10.cum_qty.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Capacity: Capacity of the customer placing the order.
 
 memx_memxequities_memo_sbe_v1_10.cust_order_capacity = {}
@@ -514,7 +514,7 @@ memx_memxequities_memo_sbe_v1_10.cust_order_capacity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Reason: Code to identify reason for cancel rejection.
 
 memx_memxequities_memo_sbe_v1_10.cxl_rej_reason = {}
@@ -582,7 +582,7 @@ memx_memxequities_memo_sbe_v1_10.cxl_rej_reason.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Response To: Identifies the request that this cancel reject is responding to.
 
 memx_memxequities_memo_sbe_v1_10.cxl_rej_response_to = {}
@@ -627,7 +627,7 @@ memx_memxequities_memo_sbe_v1_10.cxl_rej_response_to.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Method: Defines the replenishment size behavior for a reserve order. This should be MEMO
 -- SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 26 Field Offset Length Type Tag Ref Num
 -- Req'd Description null for a fully displayed order.
@@ -685,7 +685,7 @@ memx_memxequities_memo_sbe_v1_10.display_method.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Min Incr: Defines the minimum increment to be used when calculating a random refresh of
 -- DisplayQty.
 
@@ -719,7 +719,7 @@ memx_memxequities_memo_sbe_v1_10.display_min_incr.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Quantity of the order to be displayed.
 
 memx_memxequities_memo_sbe_v1_10.display_qty = {}
@@ -752,7 +752,7 @@ memx_memxequities_memo_sbe_v1_10.display_qty.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Unique identifier of execution message as assigned by the exchange. Uniqueness is
 -- guaranteed within a single trading day.
 
@@ -781,7 +781,7 @@ memx_memxequities_memo_sbe_v1_10.exec_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id: The ExecID of the trade being corrected
 
 memx_memxequities_memo_sbe_v1_10.exec_ref_id = {}
@@ -809,7 +809,7 @@ memx_memxequities_memo_sbe_v1_10.exec_ref_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason: The reason for the restatement.
 
 memx_memxequities_memo_sbe_v1_10.exec_restatement_reason = {}
@@ -844,7 +844,7 @@ memx_memxequities_memo_sbe_v1_10.exec_restatement_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: The expiration time of a GoodForTime TimeInForce order. Expiration time must be at
 -- least a 1 millisecond in the future. If omitted, expiration time will be set to the end of the
 -- MEMX post-market trading session. Specified in UTC timestamp since unix epoch in nanoseconds.
@@ -881,7 +881,7 @@ memx_memxequities_memo_sbe_v1_10.expire_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Restatement Reason: When ExecRestatementReason = 99 (Other) this field contains
 -- additional information about the restatement.
 
@@ -941,7 +941,7 @@ memx_memxequities_memo_sbe_v1_10.extended_restatement_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Higher Than Price: For Mass Cancel scenario, Any order with a higher or equal limit price would
 -- be included in the cancel filter. This filter can only be used in conjunction with a specific
 -- symbol.
@@ -987,7 +987,7 @@ memx_memxequities_memo_sbe_v1_10.higher_than_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Liquidity Ind: Indicator denoting whether the referenced order removed liquidity from or
 -- added MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 37 Field Offset Length Type
 -- Tag Ref Num Req'd Description liquidity to the MEMX book.
@@ -1044,7 +1044,7 @@ memx_memxequities_memo_sbe_v1_10.last_liquidity_ind.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Mkt: Market of execution for last fill, or an indication of the market where an order was
 -- routed.
 
@@ -1132,7 +1132,7 @@ memx_memxequities_memo_sbe_v1_10.last_mkt.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of this (last) fill.
 
 memx_memxequities_memo_sbe_v1_10.last_px = {}
@@ -1166,7 +1166,7 @@ memx_memxequities_memo_sbe_v1_10.last_px.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px Optional: Price of this (last) fill.
 
 memx_memxequities_memo_sbe_v1_10.last_px_optional = {}
@@ -1210,7 +1210,7 @@ memx_memxequities_memo_sbe_v1_10.last_px_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Quantity (e.g. shares) bought/sold on this (last) fill.
 
 memx_memxequities_memo_sbe_v1_10.last_qty = {}
@@ -1238,7 +1238,7 @@ memx_memxequities_memo_sbe_v1_10.last_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty Optional: Quantity (e.g. shares) bought/sold on this (last) fill.
 
 memx_memxequities_memo_sbe_v1_10.last_qty_optional = {}
@@ -1271,7 +1271,7 @@ memx_memxequities_memo_sbe_v1_10.last_qty_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares: ExecRestatementType(5): The number of shares that would have matched if this order
 -- had not been prevented from executing due to STP restrictions.
 
@@ -1305,7 +1305,7 @@ memx_memxequities_memo_sbe_v1_10.last_shares.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity open for further execution.
 
 memx_memxequities_memo_sbe_v1_10.leaves_qty = {}
@@ -1333,7 +1333,7 @@ memx_memxequities_memo_sbe_v1_10.leaves_qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Id Optional: LnkId
 
 memx_memxequities_memo_sbe_v1_10.link_id_optional = {}
@@ -1379,7 +1379,7 @@ memx_memxequities_memo_sbe_v1_10.link_id_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Reqd: Required on Short Sell and Short Sell Exempt orders only. Only acceptable value is
 -- 'N' which indicates the member has secured the required locate.
 
@@ -1423,7 +1423,7 @@ memx_memxequities_memo_sbe_v1_10.locate_reqd.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Code: The code for the rejection type
 
 memx_memxequities_memo_sbe_v1_10.login_reject_code = {}
@@ -1458,7 +1458,7 @@ memx_memxequities_memo_sbe_v1_10.login_reject_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Than Price: For Mass Cancel scenario, Any order with a lower or equal limit price would be
 -- included in the cancel filter. This filter can only be used in conjunction with a specific
 -- symbol.
@@ -1504,7 +1504,7 @@ memx_memxequities_memo_sbe_v1_10.lower_than_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: Reason code for order rejection.
 
 memx_memxequities_memo_sbe_v1_10.mass_cancel_reject_reason = {}
@@ -1548,7 +1548,7 @@ memx_memxequities_memo_sbe_v1_10.mass_cancel_reject_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Sequence Number: The maximum sequence number currently published on this stream
 
 memx_memxequities_memo_sbe_v1_10.max_sequence_number = {}
@@ -1576,7 +1576,7 @@ memx_memxequities_memo_sbe_v1_10.max_sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages which were sent in the replay
 
 memx_memxequities_memo_sbe_v1_10.message_count = {}
@@ -1604,7 +1604,7 @@ memx_memxequities_memo_sbe_v1_10.message_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total bytes following the header (does not include this header)
 
 memx_memxequities_memo_sbe_v1_10.message_length = {}
@@ -1632,7 +1632,7 @@ memx_memxequities_memo_sbe_v1_10.message_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 memx_memxequities_memo_sbe_v1_10.message_type = {}
@@ -1680,7 +1680,7 @@ memx_memxequities_memo_sbe_v1_10.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum quantity of an order to be executed.
 
 memx_memxequities_memo_sbe_v1_10.min_qty = {}
@@ -1713,7 +1713,7 @@ memx_memxequities_memo_sbe_v1_10.min_qty.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Optional: The MPID associated with the new order, if it is not supplied, the MPID assigned
 -- as the default MPID for the Port/Account is associated with the new order.
 
@@ -1760,7 +1760,7 @@ memx_memxequities_memo_sbe_v1_10.mpid_optional.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: The first requested sequence number
 
 memx_memxequities_memo_sbe_v1_10.next_sequence_number = {}
@@ -1788,7 +1788,7 @@ memx_memxequities_memo_sbe_v1_10.next_sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status: The status of the order.
 
 memx_memxequities_memo_sbe_v1_10.ord_status = {}
@@ -1854,7 +1854,7 @@ memx_memxequities_memo_sbe_v1_10.ord_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Type of the order. MEMO SBE v1.12 COPYRIGHT MEMX LLC 2023. ALL RIGHTS RESERVED. 25
 -- Field Offset Length Type Tag Ref Num Req'd Description
 
@@ -1903,7 +1903,7 @@ memx_memxequities_memo_sbe_v1_10.ord_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Designates the capacity of the firm placing the order.
 
 memx_memxequities_memo_sbe_v1_10.order_capacity = {}
@@ -1951,7 +1951,7 @@ memx_memxequities_memo_sbe_v1_10.order_capacity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: OrderID as assigned by the exchange.
 
 memx_memxequities_memo_sbe_v1_10.order_id = {}
@@ -1979,7 +1979,7 @@ memx_memxequities_memo_sbe_v1_10.order_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Optional: OrderID as assigned by the exchange.
 
 memx_memxequities_memo_sbe_v1_10.order_id_optional = {}
@@ -2012,7 +2012,7 @@ memx_memxequities_memo_sbe_v1_10.order_id_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Quantity ordered. This represents the number of shares. Number of shares may not
 -- exceed 1MM. The notional value of an order may not exceed $30MM.
 
@@ -2041,7 +2041,7 @@ memx_memxequities_memo_sbe_v1_10.order_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: Reason code for order rejection.
 
 memx_memxequities_memo_sbe_v1_10.order_reject_reason = {}
@@ -2165,7 +2165,7 @@ memx_memxequities_memo_sbe_v1_10.order_reject_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId: ClOrdID (11) of the previous order (NOT the initial order of the day) .
 
 memx_memxequities_memo_sbe_v1_10.origclordid = {}
@@ -2206,7 +2206,7 @@ memx_memxequities_memo_sbe_v1_10.origclordid.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId Optional: ClOrdID (11) of the previous order (NOT the initial order of the day) .
 
 memx_memxequities_memo_sbe_v1_10.origclordid_optional = {}
@@ -2252,7 +2252,7 @@ memx_memxequities_memo_sbe_v1_10.origclordid_optional.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset Value: Amount(signed) added to the peg for a pegged order.
 
 memx_memxequities_memo_sbe_v1_10.peg_offset_value = {}
@@ -2296,7 +2296,7 @@ memx_memxequities_memo_sbe_v1_10.peg_offset_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Price Type: Defines the type of peg.
 
 memx_memxequities_memo_sbe_v1_10.peg_price_type = {}
@@ -2337,7 +2337,7 @@ memx_memxequities_memo_sbe_v1_10.peg_price_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Message Count: The number of messages to be delivered in this replay
 
 memx_memxequities_memo_sbe_v1_10.pending_message_count = {}
@@ -2365,7 +2365,7 @@ memx_memxequities_memo_sbe_v1_10.pending_message_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price per unit of quantity (e.g. per share).
 
 memx_memxequities_memo_sbe_v1_10.price = {}
@@ -2409,7 +2409,7 @@ memx_memxequities_memo_sbe_v1_10.price.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Reject Code: The code for the rejection type
 
 memx_memxequities_memo_sbe_v1_10.replay_reject_code = {}
@@ -2444,7 +2444,7 @@ memx_memxequities_memo_sbe_v1_10.replay_reject_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Behavior: Defines the reprice behavior when market is locked or crossed.
 
 memx_memxequities_memo_sbe_v1_10.reprice_behavior = {}
@@ -2485,7 +2485,7 @@ memx_memxequities_memo_sbe_v1_10.reprice_behavior.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Frequency: Defines the frequency of a reprice. If this tag is not sent then the order
 -- will not be repriced.
 
@@ -2530,7 +2530,7 @@ memx_memxequities_memo_sbe_v1_10.reprice_frequency.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserve Replenish Timing: Defines the replenishment timing behavior for a reserve order.
 
 memx_memxequities_memo_sbe_v1_10.reserve_replenish_timing = {}
@@ -2571,7 +2571,7 @@ memx_memxequities_memo_sbe_v1_10.reserve_replenish_timing.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Group Id
 
 memx_memxequities_memo_sbe_v1_10.risk_group_id = {}
@@ -2604,7 +2604,7 @@ memx_memxequities_memo_sbe_v1_10.risk_group_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 memx_memxequities_memo_sbe_v1_10.schema_id = {}
@@ -2636,7 +2636,7 @@ memx_memxequities_memo_sbe_v1_10.schema_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Prevention: Defines the desired behavior in the event of a wash. The UINT8 Null (0xFF)
 -- value disables self trade prevention.
 
@@ -2687,7 +2687,7 @@ memx_memxequities_memo_sbe_v1_10.self_trade_prevention.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: The time the ExecutionReport was sent. UTC timestamp since unix epoch with
 -- nanosecond precision.
 
@@ -2716,7 +2716,7 @@ memx_memxequities_memo_sbe_v1_10.sending_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The identifier for the session for which data is desired
 
 memx_memxequities_memo_sbe_v1_10.session_id = {}
@@ -2744,7 +2744,7 @@ memx_memxequities_memo_sbe_v1_10.session_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of order.
 
 memx_memxequities_memo_sbe_v1_10.side = {}
@@ -2795,7 +2795,7 @@ memx_memxequities_memo_sbe_v1_10.side.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: Side of order.
 
 memx_memxequities_memo_sbe_v1_10.side_optional = {}
@@ -2854,7 +2854,7 @@ memx_memxequities_memo_sbe_v1_10.side_optional.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Group Id
 
 memx_memxequities_memo_sbe_v1_10.stp_group_id = {}
@@ -2887,7 +2887,7 @@ memx_memxequities_memo_sbe_v1_10.stp_group_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Reject Code: The code for the rejection type
 
 memx_memxequities_memo_sbe_v1_10.stream_reject_code = {}
@@ -2921,7 +2921,7 @@ memx_memxequities_memo_sbe_v1_10.stream_reject_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supported Request Mode: The request mode that this connection supports
 
 memx_memxequities_memo_sbe_v1_10.supported_request_mode = {}
@@ -2955,7 +2955,7 @@ memx_memxequities_memo_sbe_v1_10.supported_request_mode.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: CMS symbol tradable instrument.
 
 memx_memxequities_memo_sbe_v1_10.symbol = {}
@@ -2996,7 +2996,7 @@ memx_memxequities_memo_sbe_v1_10.symbol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx: CMS symbol suffix. Additional information about the security (e.g. preferred,
 -- warrants, etc.).
 
@@ -3043,7 +3043,7 @@ memx_memxequities_memo_sbe_v1_10.symbol_sfx.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 memx_memxequities_memo_sbe_v1_10.template_id = {}
@@ -3093,7 +3093,7 @@ memx_memxequities_memo_sbe_v1_10.template_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Defines the time during which an order is eligible for execution.
 
 memx_memxequities_memo_sbe_v1_10.time_in_force = {}
@@ -3147,7 +3147,7 @@ memx_memxequities_memo_sbe_v1_10.time_in_force.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Login Token
 
 memx_memxequities_memo_sbe_v1_10.token = {}
@@ -3175,7 +3175,7 @@ memx_memxequities_memo_sbe_v1_10.token.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Type: Login Token type
 
 memx_memxequities_memo_sbe_v1_10.token_type = {}
@@ -3203,7 +3203,7 @@ memx_memxequities_memo_sbe_v1_10.token_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sequence Count: The count of messages that were sent on this stream
 
 memx_memxequities_memo_sbe_v1_10.total_sequence_count = {}
@@ -3231,7 +3231,7 @@ memx_memxequities_memo_sbe_v1_10.total_sequence_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: The time at which the transaction occurred. UTC timestamp since epoch with
 -- nanosecond precision.
 
@@ -3260,7 +3260,7 @@ memx_memxequities_memo_sbe_v1_10.transact_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id: Identifier assigned to the Trade by the matching system. In case of executions on
 -- orders routed to another exchange, the TrdMatchID field will be filled on a best-effort basis.
 
@@ -3289,7 +3289,7 @@ memx_memxequities_memo_sbe_v1_10.trd_match_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Matching Id
 
 memx_memxequities_memo_sbe_v1_10.trd_matching_id = {}
@@ -3317,7 +3317,7 @@ memx_memxequities_memo_sbe_v1_10.trd_matching_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 memx_memxequities_memo_sbe_v1_10.version = {}
@@ -3354,7 +3354,7 @@ end
 -- Dissect Memx MemxEquities Memo Sbe 1.10
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Message
 
 memx_memxequities_memo_sbe_v1_10.mass_cancel_reject_message = {}
@@ -3428,7 +3428,7 @@ memx_memxequities_memo_sbe_v1_10.mass_cancel_reject_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message
 
 memx_memxequities_memo_sbe_v1_10.order_cancel_reject_message = {}
@@ -3486,7 +3486,7 @@ memx_memxequities_memo_sbe_v1_10.order_cancel_reject_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Restatement Message: ExecutionReport_RestatementMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_restatement_message = {}
@@ -3576,7 +3576,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_restatement_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Break Message: ExecutionReport_TradeBreakMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_trade_break_message = {}
@@ -3654,7 +3654,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_trade_break_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Correction Message: ExecutionReport_TradeCorrectionMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_trade_correction_message = {}
@@ -3740,7 +3740,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_trade_correction_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Replaced Message: ExecutionReport_ReplacedMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_replaced_message = {}
@@ -3850,7 +3850,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_replaced_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Replace Message: ExecutionReport_PendingReplaceMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_pending_replace_message = {}
@@ -3956,7 +3956,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_pending_replace_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Done Message
 
 memx_memxequities_memo_sbe_v1_10.mass_cancel_done_message = {}
@@ -4002,7 +4002,7 @@ memx_memxequities_memo_sbe_v1_10.mass_cancel_done_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Canceled Message: ExecutionReport_CanceledMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_canceled_message = {}
@@ -4084,7 +4084,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_canceled_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Mass Cancel Message
 
 memx_memxequities_memo_sbe_v1_10.pending_mass_cancel_message = {}
@@ -4154,7 +4154,7 @@ memx_memxequities_memo_sbe_v1_10.pending_mass_cancel_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Cancel Message: ExecutionReport_PendingCancelMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_pending_cancel_message = {}
@@ -4236,7 +4236,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_pending_cancel_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Message: ExecutionReport_TradeMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_trade_message = {}
@@ -4330,7 +4330,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Rejected Message: ExecutionReport_RejectedMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_rejected_message = {}
@@ -4408,7 +4408,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_rejected_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst: ExecInstType bit set
 
 memx_memxequities_memo_sbe_v1_10.exec_inst = {}
@@ -4470,7 +4470,7 @@ memx_memxequities_memo_sbe_v1_10.exec_inst.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report New Message: ExecutionReport_NewMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_new_message = {}
@@ -4648,7 +4648,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_new_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending New Message: ExecutionReport_PendingNewMessage
 
 memx_memxequities_memo_sbe_v1_10.execution_report_pending_new_message = {}
@@ -4822,7 +4822,7 @@ memx_memxequities_memo_sbe_v1_10.execution_report_pending_new_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Memo message body sent by Memx to the firm
 
 memx_memxequities_memo_sbe_v1_10.server_payload = {}
@@ -4856,7 +4856,7 @@ memx_memxequities_memo_sbe_v1_10.server_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 memx_memxequities_memo_sbe_v1_10.sbe_header = {}
@@ -4910,7 +4910,7 @@ memx_memxequities_memo_sbe_v1_10.sbe_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sbe Message: Sbe message sent by Memx to the firm
 
 memx_memxequities_memo_sbe_v1_10.server_sbe_message = {}
@@ -4968,7 +4968,7 @@ memx_memxequities_memo_sbe_v1_10.server_sbe_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Memx Tcp sequenced message
 
 memx_memxequities_memo_sbe_v1_10.sequenced_message = {}
@@ -5015,7 +5015,7 @@ memx_memxequities_memo_sbe_v1_10.sequenced_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Complete Message: Memx Tcp Stream Complete Message
 
 memx_memxequities_memo_sbe_v1_10.stream_complete_message = {}
@@ -5057,7 +5057,7 @@ memx_memxequities_memo_sbe_v1_10.stream_complete_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Rejected Message: Memx Tcp Stream Rejected Message
 
 memx_memxequities_memo_sbe_v1_10.stream_rejected_message = {}
@@ -5099,7 +5099,7 @@ memx_memxequities_memo_sbe_v1_10.stream_rejected_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Begin Message: Memx Tcp Stream Begin Message
 
 memx_memxequities_memo_sbe_v1_10.stream_begin_message = {}
@@ -5145,7 +5145,7 @@ memx_memxequities_memo_sbe_v1_10.stream_begin_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: Memx Tcp Replay Complete Message
 
 memx_memxequities_memo_sbe_v1_10.replay_complete_message = {}
@@ -5187,7 +5187,7 @@ memx_memxequities_memo_sbe_v1_10.replay_complete_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Rejected Message: Memx Tcp Replay Rejected Message
 
 memx_memxequities_memo_sbe_v1_10.replay_rejected_message = {}
@@ -5229,7 +5229,7 @@ memx_memxequities_memo_sbe_v1_10.replay_rejected_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Begin Message: Memx Tcp Replay Begin Message
 
 memx_memxequities_memo_sbe_v1_10.replay_begin_message = {}
@@ -5275,7 +5275,7 @@ memx_memxequities_memo_sbe_v1_10.replay_begin_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session Message: Memx Tcp Start of Session Message
 
 memx_memxequities_memo_sbe_v1_10.start_of_session_message = {}
@@ -5317,7 +5317,7 @@ memx_memxequities_memo_sbe_v1_10.start_of_session_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: Memx Tcp Login Rejected Message
 
 memx_memxequities_memo_sbe_v1_10.login_rejected_message = {}
@@ -5359,7 +5359,7 @@ memx_memxequities_memo_sbe_v1_10.login_rejected_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: Memx Tcp Login Accepted Message
 
 memx_memxequities_memo_sbe_v1_10.login_accepted_message = {}
@@ -5401,7 +5401,7 @@ memx_memxequities_memo_sbe_v1_10.login_accepted_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by Memx to the firm, dispatched on the message type
 
 memx_memxequities_memo_sbe_v1_10.server_data = {}
@@ -5430,7 +5430,7 @@ memx_memxequities_memo_sbe_v1_10.server_data.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Tcp Common Header
 
 memx_memxequities_memo_sbe_v1_10.common_header = {}
@@ -5476,7 +5476,7 @@ memx_memxequities_memo_sbe_v1_10.common_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Memx Tcp packet sent by Memx to the firm
 
 memx_memxequities_memo_sbe_v1_10.server_packet = {}
@@ -5502,7 +5502,7 @@ memx_memxequities_memo_sbe_v1_10.server_packet.dissect = function(buffer, packet
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Message
 
 memx_memxequities_memo_sbe_v1_10.mass_cancel_request_message = {}
@@ -5568,7 +5568,7 @@ memx_memxequities_memo_sbe_v1_10.mass_cancel_request_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message
 
 memx_memxequities_memo_sbe_v1_10.order_cancel_request_message = {}
@@ -5626,7 +5626,7 @@ memx_memxequities_memo_sbe_v1_10.order_cancel_request_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Request Message
 
 memx_memxequities_memo_sbe_v1_10.order_cancel_replace_request_message = {}
@@ -5708,7 +5708,7 @@ memx_memxequities_memo_sbe_v1_10.order_cancel_replace_request_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Message
 
 memx_memxequities_memo_sbe_v1_10.new_order_single_message = {}
@@ -5858,7 +5858,7 @@ memx_memxequities_memo_sbe_v1_10.new_order_single_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Memo message body sent by the firm to Memx
 
 memx_memxequities_memo_sbe_v1_10.client_payload = {}
@@ -5881,7 +5881,7 @@ memx_memxequities_memo_sbe_v1_10.client_payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sbe Message: Sbe message sent by the firm to Memx
 
 memx_memxequities_memo_sbe_v1_10.client_sbe_message = {}
@@ -5939,7 +5939,7 @@ memx_memxequities_memo_sbe_v1_10.client_sbe_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Memx Tcp unsequenced message
 
 memx_memxequities_memo_sbe_v1_10.unsequenced_message = {}
@@ -5986,7 +5986,7 @@ memx_memxequities_memo_sbe_v1_10.unsequenced_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Request Message: Memx Tcp Stream Request message
 
 memx_memxequities_memo_sbe_v1_10.stream_request_message = {}
@@ -6032,7 +6032,7 @@ memx_memxequities_memo_sbe_v1_10.stream_request_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay All Request Message: Memx Tcp Replay All Request message
 
 memx_memxequities_memo_sbe_v1_10.replay_all_request_message = {}
@@ -6074,7 +6074,7 @@ memx_memxequities_memo_sbe_v1_10.replay_all_request_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Memx Tcp Replay Request message
 
 memx_memxequities_memo_sbe_v1_10.replay_request_message = {}
@@ -6124,7 +6124,7 @@ memx_memxequities_memo_sbe_v1_10.replay_request_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Memx Tcp Login message
 
 memx_memxequities_memo_sbe_v1_10.login_request_message = {}
@@ -6170,7 +6170,7 @@ memx_memxequities_memo_sbe_v1_10.login_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data: Session message body sent by the firm to Memx, dispatched on the message type
 
 memx_memxequities_memo_sbe_v1_10.client_data = {}
@@ -6194,7 +6194,7 @@ memx_memxequities_memo_sbe_v1_10.client_data.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Memx Tcp packet sent by the firm to Memx
 
 memx_memxequities_memo_sbe_v1_10.client_packet = {}

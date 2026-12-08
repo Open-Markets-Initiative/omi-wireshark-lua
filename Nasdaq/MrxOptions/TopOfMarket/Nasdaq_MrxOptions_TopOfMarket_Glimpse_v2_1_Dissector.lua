@@ -306,7 +306,7 @@ end
 -- Nasdaq MrxOptions TopOfMarket Glimpse 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -347,7 +347,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.accepted_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.accepted_session = {}
@@ -372,7 +372,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.accepted_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Cust Size Long: Customer quantity on the ask side. Not supported on Nasdaq Texas Options
 -- (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -401,7 +401,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_cust_size_long.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Cust Size Short: Customer quantity on the ask side. Not supported on Nasdaq Texas Options
 -- (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -430,7 +430,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_cust_size_short.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Market Order Size Long: Number of market order contracts on the ask side
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_market_order_size_long = {}
@@ -458,7 +458,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_market_order_size_long.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Market Order Size Short: Number of market order contracts on the ask side
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_market_order_size_short = {}
@@ -486,7 +486,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_market_order_size_short.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Long: Best ask price in fixed point format with 6 whole number places followed by 4
 -- decimal digits
 
@@ -521,7 +521,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_price_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short: Best ask price in fixed point format with 3 whole number places followed by 2
 -- decimal digits
 
@@ -556,7 +556,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_price_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask ProCust Size Long: Customer professional quantity on the ask side. Not supported on Nasdaq
 -- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -585,7 +585,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_procust_size_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask ProCust Size Short: Customer professional quantity on the ask side. Not supported on Nasdaq
 -- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -614,7 +614,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_procust_size_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Long: Aggregated number of contracts on the ask side being displayed in the options
 -- market at the current time.
 
@@ -643,7 +643,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_size_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Short: Aggregated number of contracts on the ask side being displayed in the options
 -- market at the current time.
 
@@ -672,7 +672,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.ask_size_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Cust Size Long: Customer quantity on the bid side. Not supported on Nasdaq Texas Options
 -- (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -701,7 +701,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_cust_size_long.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Cust Size Short: Customer quantity on the bid side. Not supported on Nasdaq Texas Options
 -- (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -730,7 +730,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_cust_size_short.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Market Order Size Long: Number of market order contracts on the bid side
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_market_order_size_long = {}
@@ -758,7 +758,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_market_order_size_long.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Market Order Size Short: Number of market order contracts on the bid side
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_market_order_size_short = {}
@@ -786,7 +786,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_market_order_size_short.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Best bid price in fixed point format with 6 whole number places followed by 4
 -- decimal digits
 
@@ -821,7 +821,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_price_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Best bid price in fixed point format with 3 whole number places followed by 2
 -- decimal digits
 
@@ -856,7 +856,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_price_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid ProCust Size Long: Customer professional quantity on the bid side. Not supported on Nasdaq
 -- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -885,7 +885,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_procust_size_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid ProCust Size Short: Customer professional quantity on the bid side. Not supported on Nasdaq
 -- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -914,7 +914,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_procust_size_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: Aggregated number of contracts on the bid side being displayed in the options
 -- market at the current time.
 
@@ -943,7 +943,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_size_long.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: Aggregated number of contracts on the bid side being displayed in the options
 -- market at the current time.
 
@@ -972,7 +972,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.bid_size_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.client_packet_type = {}
@@ -1008,7 +1008,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.client_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Type
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.closing_type = {}
@@ -1042,7 +1042,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.closing_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.current_trading_state = {}
@@ -1081,7 +1081,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.current_trading_state.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Size Long: Customer quantity on the bid or ask side. Not supported on Nasdaq Texas Options
 -- (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -1110,7 +1110,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.cust_size_long.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Size Short: Customer quantity on the bid or ask side. Not supported on Nasdaq Texas Options
 -- (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -1139,7 +1139,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.cust_size_short.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.debug_text = {}
@@ -1160,7 +1160,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.debug_text.dissect = function(buffer,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.event_code = {}
@@ -1199,7 +1199,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.event_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.expiration_day = {}
@@ -1227,7 +1227,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.expiration_day.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.expiration_month = {}
@@ -1255,7 +1255,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.expiration_month.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.expiration_year = {}
@@ -1283,7 +1283,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.expiration_year.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.explicit_strike_price = {}
@@ -1317,7 +1317,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.explicit_strike_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Integer ID of the option, as defined in the Options Directory Message.
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.instrument_id = {}
@@ -1345,7 +1345,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.instrument_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Size Long: Number of market order contracts on the bid or ask side
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.market_order_size_long = {}
@@ -1373,7 +1373,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.market_order_size_long.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Order Size Short: Number of market order contracts on the bid or ask side
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.market_order_size_short = {}
@@ -1401,7 +1401,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.market_order_size_short.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.mpv = {}
@@ -1435,7 +1435,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.mpv.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.option_type = {}
@@ -1469,7 +1469,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.option_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.packet_length = {}
@@ -1497,7 +1497,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.packet_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.password = {}
@@ -1522,7 +1522,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Best bid or ask price in fixed point format with 6 whole number places followed by 4
 -- decimal digits, the side determined by Message Type.
 
@@ -1557,7 +1557,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.price_long.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Best bid or Ask price in fixed point format with 3 whole number places followed by 2
 -- decimal digits
 
@@ -1592,7 +1592,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.price_short.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ProCust Size Long: Customer professional quantity on the bid or ask side. Not supported on Nasdaq
 -- Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -1621,7 +1621,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.procust_size_long.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ProCust Size Short: Customer professional quantity on the bid or ask side. Not supported on
 -- Nasdaq Texas Options (Nasdaq Texas Options is an anonymous market). Always set to "0"
 
@@ -1650,7 +1650,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.procust_size_short.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.quote_condition = {}
@@ -1688,7 +1688,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.quote_condition.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.reject_reason_code = {}
@@ -1721,7 +1721,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.reject_reason_code.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1762,7 +1762,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.requested_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1788,7 +1788,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.requested_session.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use.
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.reserved_16 = {}
@@ -1816,7 +1816,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.reserved_16.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.security_symbol = {}
@@ -1841,7 +1841,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.security_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.sequenced_message_type = {}
@@ -1882,7 +1882,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.sequenced_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_packet_type = {}
@@ -1919,7 +1919,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Long: Aggregated number of contracts on the bid or ask side being displayed in the options
 -- market at the current time.
 
@@ -1948,7 +1948,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.size_long.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Short: Aggregated number of contracts on the bid or ask side being displayed in the options
 -- market at the current time.
 
@@ -1977,7 +1977,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.size_short.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Sequence Number: Top of Market Feed sequence number when the Glimpse snapshot was taken.
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.snapshot_sequence_number = {}
@@ -2002,7 +2002,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.snapshot_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.timestamp = {}
@@ -2061,7 +2061,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.timestamp.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Internal system tracking number
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.tracking_number = {}
@@ -2089,7 +2089,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.tracking_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.tradable = {}
@@ -2122,7 +2122,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.tradable.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within the
 -- Exchange System.
 
@@ -2148,7 +2148,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.underlying_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2170,7 +2170,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.unsequenced_message.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.unsequenced_message_type = {}
@@ -2198,7 +2198,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.unsequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.username = {}
@@ -2228,7 +2228,7 @@ end
 -- Dissect Nasdaq MrxOptions TopOfMarket Glimpse 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -2248,7 +2248,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.end_of_session.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2268,7 +2268,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Message: The Snapshot message reflects the Top of Market sequence number at the time the
 -- GLIMPSE spin was requested.
 
@@ -2311,7 +2311,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.snapshot_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Or Ask Update Long Form Message: Best Bid OR Ask Update message with 4 byte Price and
 -- Size fields, bid side.
 
@@ -2386,7 +2386,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_long_form_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Or Ask Update Short Form Message: Best Bid OR Ask Update message with 2 byte Price and
 -- Size fields, bid side.
 
@@ -2461,7 +2461,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.best_bid_or_ask_update_short_form_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid And Ask Update Long Form Message: Best Bid AND Ask Update message with 4 byte Price and
 -- Size fields.
 
@@ -2556,7 +2556,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_long_form_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid And Ask Update Short Form Message: Best Bid AND Ask Update message with 2 byte Price and
 -- Size fields.
 
@@ -2651,7 +2651,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.best_bid_and_ask_update_short_form_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: The options system uses this administrative message to indicate the
 -- current trading status of an index or equity option within the options market.
 
@@ -2706,7 +2706,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.trading_action_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivative Directory Message: Derivative Directory Message for active options symbols.
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.derivative_directory_message = {}
@@ -2804,7 +2804,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.derivative_directory_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2855,7 +2855,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.system_event_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2885,7 +2885,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.sequenced_message.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2979,7 +2979,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.sequenced_data_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -3022,7 +3022,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.login_rejected_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -3076,7 +3076,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.login_accepted_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3132,7 +3132,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.debug_packet.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_payload = {}
@@ -3157,7 +3157,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_packet_header = {}
@@ -3203,7 +3203,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_soup_bin_tcp_packet = {}
@@ -3284,7 +3284,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_packet = {}
@@ -3338,7 +3338,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.server_packet.dissect = function(buff
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3358,7 +3358,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.logout_request.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3378,7 +3378,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.client_heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3440,7 +3440,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.unsequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3495,7 +3495,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.login_request_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.client_payload = {}
@@ -3519,7 +3519,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.client_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.client_packet_header = {}
@@ -3565,7 +3565,7 @@ nasdaq_mrxoptions_topofmarket_glimpse_v2_1.client_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.client_soup_bin_tcp_packet = {}
@@ -3646,7 +3646,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_mrxoptions_topofmarket_glimpse_v2_1.client_packet = {}

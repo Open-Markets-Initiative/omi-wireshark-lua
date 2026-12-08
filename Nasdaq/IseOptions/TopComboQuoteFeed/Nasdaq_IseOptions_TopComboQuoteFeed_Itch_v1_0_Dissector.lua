@@ -202,7 +202,7 @@ end
 -- Nasdaq IseOptions TopComboQuoteFeed Itch 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Cust Size: Customer quantity on the ask side.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_cust_size = {}
@@ -230,7 +230,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_cust_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Market Size: Aggregate market quantity on Ask side.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_market_size = {}
@@ -258,7 +258,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_market_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Ntt Market Size: The aggregated NTT Market Size on Ask Size.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_ntt_market_size = {}
@@ -286,7 +286,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_ntt_market_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Ntt Size: Limit Ask size that can’t be traded through.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_ntt_size = {}
@@ -314,7 +314,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_ntt_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Best ask price in fixed point format with 6 whole number places followed by 4 decimal
 -- digits.
 
@@ -349,7 +349,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Pro Cust Size: Customer professional quantity on the ask side.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_pro_cust_size = {}
@@ -377,7 +377,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_pro_cust_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size: Aggregated number of contracts on the ask side being displayed in the options market at
 -- the current time.
 
@@ -406,7 +406,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ask_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Cust Size: Customer quantity on the bid side.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_cust_size = {}
@@ -434,7 +434,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_cust_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Market Size: The aggregate market size on Bid side.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_market_size = {}
@@ -462,7 +462,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_market_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ntt Market Size: The aggregated NTT Market Size on Bid Size.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_ntt_market_size = {}
@@ -490,7 +490,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_ntt_market_size.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ntt Size: Limit Bid size that can’t be traded through.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_ntt_size = {}
@@ -518,7 +518,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_ntt_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Best bid price in fixed point format with 6 whole number places followed by 4 decimal
 -- digits.
 
@@ -553,7 +553,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Pro Cust Size: Customer professional quantity on the bid side.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_pro_cust_size = {}
@@ -581,7 +581,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_pro_cust_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Aggregated number of contracts on the bid side being displayed in the options market at
 -- the current time.
 
@@ -610,7 +610,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.bid_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Day: The current calendar day, with values 1 to 31 inclusive.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.current_day = {}
@@ -638,7 +638,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.current_day.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Month: The current calendar month, with values 1 to 12 inclusive, January=1, etc.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.current_month = {}
@@ -666,7 +666,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.current_month.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the strategy on the ISE market.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.current_trading_state = {}
@@ -699,7 +699,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.current_trading_state.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Year: The current calendar year (example: 2016).
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.current_year = {}
@@ -727,7 +727,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.current_year.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Size: Customer Quantity on the bid or ask side.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.cust_size = {}
@@ -755,7 +755,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.cust_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.event_code = {}
@@ -794,7 +794,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.event_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.expiration_day = {}
@@ -822,7 +822,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.expiration_day.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.expiration_month = {}
@@ -850,7 +850,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.expiration_month.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.expiration_year = {}
@@ -878,7 +878,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.expiration_year.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Denotes the explicit strike price of the option. Refer to Data Types for
 -- field processing notes.
 
@@ -913,7 +913,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.explicit_strike_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First: Opening price for the day
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.first = {}
@@ -947,7 +947,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.first.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High: High price for the day.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.high = {}
@@ -981,7 +981,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.high.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Most recent price.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.last_price = {}
@@ -1015,7 +1015,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.last_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Id: Leg identifier within this strategy. This is an exchange-assigned 0-based index. E.g. Nth
 -- leg has LegId=N-1.
 
@@ -1044,7 +1044,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.leg_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.leg_ratio = {}
@@ -1072,7 +1072,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.leg_ratio.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low: Low price for the day.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.low = {}
@@ -1106,7 +1106,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.low.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Size: The aggregate market size.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.market_size = {}
@@ -1134,7 +1134,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.market_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message_count = {}
@@ -1162,7 +1162,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message_count.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message_length = {}
@@ -1190,7 +1190,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message_length.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message_type = {}
@@ -1229,7 +1229,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ntt Market Size: The aggregated NTT Market Size.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ntt_market_size = {}
@@ -1257,7 +1257,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ntt_market_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ntt Size: Limit size that can’t be traded through
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ntt_size = {}
@@ -1285,7 +1285,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.ntt_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the strategy NOTE: Leg field offsets below are an equation,
 -- where “n” is the zero based leg number (0, 1, …)
 
@@ -1314,7 +1314,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.number_of_legs.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open State: Reflects the current eligibility for auto execution of the options security in the
 -- options market.
 
@@ -1348,7 +1348,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.open_state.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: ISE’s Option ID for this leg, valid for the trading day. The same ID as the
 -- corresponding Option in the Options Directory Message. Zero (0) for Stock Leg.
 
@@ -1377,7 +1377,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.option_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Option Type:
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.option_type = {}
@@ -1415,7 +1415,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.option_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Best bid or ask price in fixed point format with 6 whole number places followed by 4
 -- decimal digits, the side determined by Message Type.
 
@@ -1450,7 +1450,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Cust Size: Customer professional quantity on the bid or ask side.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.pro_cust_size = {}
@@ -1478,7 +1478,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.pro_cust_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: <space> = regular quote/autox eligible “X” = Pre-Open/Halted
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.quote_condition = {}
@@ -1513,7 +1513,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.quote_condition.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.security_symbol = {}
@@ -1538,7 +1538,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.security_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.sequence_number = {}
@@ -1566,7 +1566,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.session = {}
@@ -1607,7 +1607,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.session.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the leg
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.side = {}
@@ -1645,7 +1645,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.side.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Aggregated number of contracts on the bid or ask side being displayed in the options market
 -- at the current time.
 
@@ -1674,7 +1674,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Identifies the source of the Strategy, valid for the trading day
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.source = {}
@@ -1702,7 +1702,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.source.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: ISE’s Strategy ID assigned daily, valid while there are any open complex orders for
 -- the day
 
@@ -1731,7 +1731,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.strategy_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type: StrategyType value
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.strategy_type = {}
@@ -1771,7 +1771,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.strategy_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Version: Sub-version of this interface. Currently set to 0.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.sub_version = {}
@@ -1799,7 +1799,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.sub_version.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: The time, expressed as the number of nanoseconds after midnight.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.timestamp = {}
@@ -1858,7 +1858,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.timestamp.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Same value as the Trade Condition sent to OPRA for this trade. To obtain a list
 -- of Trade Conditions, refer to the NOTES below.
 
@@ -1887,7 +1887,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.trade_condition.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Symbol for the strategy. All legs in this strategy belong to this
 -- Underlying
 
@@ -1913,7 +1913,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.underlying_symbol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of this interface. Currently set to 1.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.version = {}
@@ -1941,7 +1941,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.version.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Total traded quantity.
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.volume = {}
@@ -1974,7 +1974,7 @@ end
 -- Dissect Nasdaq IseOptions TopComboQuoteFeed Itch 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Ticker Message: The ticker message is used to send real time trade information
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.complex_strategy_ticker_message = {}
@@ -2048,7 +2048,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.complex_strategy_ticker_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Best Ask Update: The options system will continuously calculate its best offer position
 -- for active strategies on the options market during the trading day. Whenever the best ask
 -- position changes on one side but not the other side, the options system will send its best ask
@@ -2129,7 +2129,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.strategy_best_ask_update.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Best Bid Update: The options system will continuously calculate its best bid position
 -- for active strategies on the options market during the trading day. Whenever the best bid
 -- position changes on one side but not the other side, the options system will send its best bid
@@ -2210,7 +2210,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.strategy_best_bid_update.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Best Bid And Ask Update: The options system uses this administrative message to indicate
 -- when an strategy has completed the opening process and is now available for auto execution or
 -- when the option has closed and is no longer available for auto execution.
@@ -2318,7 +2318,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.strategy_best_bid_and_ask_update.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trading Action Message: ISE uses this administrative message to indicate the current
 -- trading status of a strategy within the ISE Options Market.
 
@@ -2369,7 +2369,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.strategy_trading_action_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Open Closed Message: The options system uses this administrative message to indicate
 -- when an strategy has completed the opening process and is now available for auto execution or
 -- when the option has closed and is no longer available for auto execution.
@@ -2421,7 +2421,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.strategy_open_closed_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Information
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.leg_information = {}
@@ -2505,7 +2505,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.leg_information.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Directory Message: Whenever a complex order is added in the system for an
 -- underlying, the order is normalized and results in either the creation of a new complex strategy
 -- or is added to an existing strategy. A Complex Strategy Message containing the strategy
@@ -2589,7 +2589,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.complex_strategy_directory_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2656,7 +2656,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.system_event_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.payload = {}
@@ -2683,7 +2683,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message_header = {}
@@ -2729,7 +2729,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message = {}
@@ -2799,7 +2799,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.end_of_session = {}
@@ -2818,7 +2818,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.end_of_session.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.heartbeat = {}
@@ -2837,7 +2837,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.heartbeat.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.messages = {}
@@ -2869,7 +2869,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.messages.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.packet_header = {}
@@ -2922,7 +2922,7 @@ nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.packet_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_iseoptions_topcomboquotefeed_itch_v1_0.packet = {}

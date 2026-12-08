@@ -326,7 +326,7 @@ end
 -- Nasdaq PhlxOptions SpreadOrders Itch 2.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -367,7 +367,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.accepted_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.accepted_session = {}
@@ -392,7 +392,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.accepted_session.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Duration: User defined for Auction Duration. In milliseconds between 3,000 and 300,000
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.auction_duration = {}
@@ -425,7 +425,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.auction_duration.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Event
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.auction_event = {}
@@ -459,7 +459,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.auction_event.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Uniquely identifies the Auction for the trading day.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.auction_id = {}
@@ -487,7 +487,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.auction_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Type of Auction
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.auction_type = {}
@@ -523,7 +523,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.auction_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.client_packet_type = {}
@@ -559,7 +559,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.client_packet_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta: Attributable Order may provide CMTA to disseminate with order; Spaces when not set
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.cmta = {}
@@ -594,7 +594,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.cmta.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.current_trading_state = {}
@@ -631,7 +631,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.current_trading_state.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.debug_text = {}
@@ -652,7 +652,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.debug_text.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Number: Sequence number once the replay is complete.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.end_of_replay_sequence_number = {}
@@ -677,7 +677,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.end_of_replay_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.event_code = {}
@@ -716,7 +716,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.event_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Flag
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.exec_flag = {}
@@ -749,7 +749,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.exec_flag.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executable Order Volume: Volume available for execution.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.executable_order_volume = {}
@@ -777,7 +777,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.executable_order_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.expiration_day = {}
@@ -805,7 +805,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.expiration_day.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.expiration_month = {}
@@ -833,7 +833,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.expiration_month.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.expiration_year = {}
@@ -861,7 +861,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.expiration_year.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Explicit Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 -- Zero (0) for Stock Leg.
 
@@ -896,7 +896,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.explicit_strike_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Giveup: Attributable Order may provide Give-up to disseminate with order; Spaces when not set
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.giveup = {}
@@ -931,7 +931,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.giveup.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.leg_ratio = {}
@@ -959,7 +959,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.leg_ratio.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Price: Price of the order in fixed point format with 6 whole number places followed Integer
 -- by 4 decimal digits.
 
@@ -994,7 +994,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.limit_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.message_count = {}
@@ -1022,7 +1022,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.message_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.message_length = {}
@@ -1050,7 +1050,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.message_length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.message_type = {}
@@ -1086,7 +1086,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.message_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Flex Dac Legs: Number of Flex DAC legs in the strategy Legs
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.number_of_flex_dac_legs = {}
@@ -1114,7 +1114,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.number_of_flex_dac_legs.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the strategy
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.number_of_legs = {}
@@ -1142,7 +1142,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.number_of_legs.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID for this leg, valid for the trading day.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.option_id = {}
@@ -1170,7 +1170,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.option_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.option_type = {}
@@ -1208,7 +1208,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.option_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Indicates the order capacity
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.order_capacity = {}
@@ -1246,7 +1246,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.order_capacity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.order_reference_number = {}
@@ -1274,7 +1274,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.order_reference_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: Indicates the current status of the order
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.order_status = {}
@@ -1308,7 +1308,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.order_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Indicates the type of order
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.order_type = {}
@@ -1341,7 +1341,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.order_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Volume: Original Order Volume for this order
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.original_order_volume = {}
@@ -1369,7 +1369,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.original_order_volume.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Id: Attributable Order may provide Firm ID to disseminate with order; Spaces when not set
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.owner_id = {}
@@ -1404,7 +1404,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.owner_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.packet_length = {}
@@ -1432,7 +1432,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.packet_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.password = {}
@@ -1457,7 +1457,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.password.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price in fixed point format with 6 whole number places followed by 4 decimal digits.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.price = {}
@@ -1491,7 +1491,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.reject_reason_code = {}
@@ -1524,7 +1524,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.reject_reason_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1565,7 +1565,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.requested_sequence_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1591,7 +1591,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.requested_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.reserved_16 = {}
@@ -1619,7 +1619,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.reserved_16.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved for future use.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.reserved_4 = {}
@@ -1647,7 +1647,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.reserved_4.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.reserved_8 = {}
@@ -1675,7 +1675,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.reserved_8.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Price: Price of the aggregated auction responses in fixed point format with 6 whole
 -- number places followed by 4 decimal digits.
 
@@ -1710,7 +1710,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.response_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Size: Size of the aggregated auction responses at the best price (zero if not shown).
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.response_size = {}
@@ -1738,7 +1738,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.response_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.scope = {}
@@ -1771,7 +1771,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.scope.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.security_symbol = {}
@@ -1796,7 +1796,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.security_symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.sequence_number = {}
@@ -1824,7 +1824,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.sequence_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.sequenced_message_type = {}
@@ -1861,7 +1861,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.sequenced_message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.server_packet_type = {}
@@ -1898,7 +1898,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.server_packet_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.session = {}
@@ -1939,7 +1939,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.session.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the side of the order
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.side = {}
@@ -1972,7 +1972,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.side.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.size = {}
@@ -2000,7 +2000,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Id: Option ID assigned daily. Valid for trading day
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.strategy_id = {}
@@ -2028,7 +2028,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.strategy_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.strategy_type = {}
@@ -2070,7 +2070,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.strategy_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Indicates duration of the order
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.time_in_force = {}
@@ -2103,7 +2103,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.time_in_force.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.timestamp = {}
@@ -2162,7 +2162,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.timestamp.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Internal system tracking number
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.tracking_number = {}
@@ -2190,7 +2190,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.tracking_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Underlying Symbol for the strategy. All legs in this strategy belong to this
 -- Underlying
 
@@ -2216,7 +2216,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.underlying_symbol.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2238,7 +2238,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.unsequenced_message.dissect = function
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.unsequenced_message_type = {}
@@ -2266,7 +2266,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.unsequenced_message_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.username = {}
@@ -2296,7 +2296,7 @@ end
 -- Dissect Nasdaq PhlxOptions SpreadOrders Itch 2.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Dac Leg Information
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.flex_dac_leg_information = {}
@@ -2348,7 +2348,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.flex_dac_leg_information.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Auction Message: This message is used to announce strategy auctions. The start
 -- of auction is announced, followed by possible updates on the auction, and announcing the end of
 -- the auction.
@@ -2510,7 +2510,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.complex_strategy_auction_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Add Order Message: A Complex Add Order message is generated for all the following
 -- situations whenever an order free from any display restrictions is reported by the matching
 -- engine.
@@ -2614,7 +2614,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.complex_add_order_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trading Action Message: The options system uses this administrative message to indicate
 -- the current trading status of an index or equity option within the options market.
 
@@ -2669,7 +2669,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.strategy_trading_action_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Information
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.leg_information = {}
@@ -2749,7 +2749,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.leg_information.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Strategy Directory Message: A Complex Strategy Directory Message containing the strategy
 -- definition will be sent whenever a complex order is added in the system.
 
@@ -2840,7 +2840,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.complex_strategy_directory_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2891,7 +2891,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.system_event_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Payload: Branch
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.udp_payload = {}
@@ -2915,7 +2915,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.udp_payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.message_header = {}
@@ -2961,7 +2961,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.message_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.message = {}
@@ -3031,7 +3031,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.end_of_session = {}
@@ -3050,7 +3050,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.end_of_session.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.heartbeat = {}
@@ -3069,7 +3069,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.heartbeat.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.messages = {}
@@ -3101,7 +3101,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.messages.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.packet_header = {}
@@ -3154,7 +3154,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.packet_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.packet = {}
@@ -3180,7 +3180,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.packet.dissect = function(buffer, pack
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -3200,7 +3200,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.end_of_session_packet.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3220,7 +3220,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.server_heartbeat_packet.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Message: The End of replay Sequence message reflects the sequence number
 -- at the time replay of existing messages is complete.
 
@@ -3263,7 +3263,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.end_of_replay_sequence_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -3289,7 +3289,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.sequenced_message.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -3383,7 +3383,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.sequenced_data_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -3426,7 +3426,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.login_rejected_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -3480,7 +3480,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.login_accepted_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3536,7 +3536,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.debug_packet.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.server_payload = {}
@@ -3561,7 +3561,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.server_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.server_packet_header = {}
@@ -3607,7 +3607,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.server_packet_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.server_soup_bin_tcp_packet = {}
@@ -3688,7 +3688,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.server_packet = {}
@@ -3742,7 +3742,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.server_packet.dissect = function(buffe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3762,7 +3762,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.logout_request_packet.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3782,7 +3782,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.client_heartbeat_packet.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3844,7 +3844,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.unsequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3899,7 +3899,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.login_request_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.client_payload = {}
@@ -3923,7 +3923,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.client_payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.client_packet_header = {}
@@ -3969,7 +3969,7 @@ nasdaq_phlxoptions_spreadorders_itch_v2_1.client_packet_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.client_soup_bin_tcp_packet = {}
@@ -4050,7 +4050,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_phlxoptions_spreadorders_itch_v2_1.client_packet = {}

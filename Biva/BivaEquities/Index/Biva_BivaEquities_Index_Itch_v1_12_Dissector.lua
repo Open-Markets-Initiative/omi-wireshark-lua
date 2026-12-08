@@ -202,7 +202,7 @@ end
 -- Biva BivaEquities Index Itch 1.12 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency
 
 biva_bivaequities_index_itch_v1_12.currency = {}
@@ -227,7 +227,7 @@ biva_bivaequities_index_itch_v1_12.currency.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Or Maturity Date: Yyyymmdd, 0 represents no delisting date
 
 biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date = {}
@@ -258,7 +258,7 @@ biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Time: Hhmmss, ignore if delisting date is 0
 
 biva_bivaequities_index_itch_v1_12.delisting_time = {}
@@ -290,7 +290,7 @@ biva_bivaequities_index_itch_v1_12.delisting_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 biva_bivaequities_index_itch_v1_12.event_code = {}
@@ -331,7 +331,7 @@ biva_bivaequities_index_itch_v1_12.event_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Id for symbol grouping Board level only
 
 biva_bivaequities_index_itch_v1_12.group = {}
@@ -366,7 +366,7 @@ biva_bivaequities_index_itch_v1_12.group.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: The instrument name
 
 biva_bivaequities_index_itch_v1_12.instrument = {}
@@ -391,7 +391,7 @@ biva_bivaequities_index_itch_v1_12.instrument.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: Isin code
 
 biva_bivaequities_index_itch_v1_12.isin = {}
@@ -416,7 +416,7 @@ biva_bivaequities_index_itch_v1_12.isin.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Exchange: Identifies the security listing exchange
 
 biva_bivaequities_index_itch_v1_12.listing_exchange = {}
@@ -441,7 +441,7 @@ biva_bivaequities_index_itch_v1_12.listing_exchange.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Type: Regular or Sub-Rm securities
 
 biva_bivaequities_index_itch_v1_12.listing_type = {}
@@ -474,7 +474,7 @@ biva_bivaequities_index_itch_v1_12.listing_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 biva_bivaequities_index_itch_v1_12.message_count = {}
@@ -502,7 +502,7 @@ biva_bivaequities_index_itch_v1_12.message_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 biva_bivaequities_index_itch_v1_12.message_length = {}
@@ -530,7 +530,7 @@ biva_bivaequities_index_itch_v1_12.message_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 biva_bivaequities_index_itch_v1_12.message_type = {}
@@ -568,7 +568,7 @@ biva_bivaequities_index_itch_v1_12.message_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity
 
 biva_bivaequities_index_itch_v1_12.minimum_quantity = {}
@@ -596,7 +596,7 @@ biva_bivaequities_index_itch_v1_12.minimum_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanoseconds since last Time Stamp seconds message
 
 biva_bivaequities_index_itch_v1_12.nanoseconds = {}
@@ -624,7 +624,7 @@ biva_bivaequities_index_itch_v1_12.nanoseconds.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook: Used to identify if the event applies to a single orderbook within the Group
 
 biva_bivaequities_index_itch_v1_12.orderbook = {}
@@ -652,7 +652,7 @@ biva_bivaequities_index_itch_v1_12.orderbook.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals
 
 biva_bivaequities_index_itch_v1_12.price_decimals = {}
@@ -680,7 +680,7 @@ biva_bivaequities_index_itch_v1_12.price_decimals.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of price for this tick size
 
 biva_bivaequities_index_itch_v1_12.price_start = {}
@@ -708,7 +708,7 @@ biva_bivaequities_index_itch_v1_12.price_start.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size
 
 biva_bivaequities_index_itch_v1_12.price_tick_size = {}
@@ -736,7 +736,7 @@ biva_bivaequities_index_itch_v1_12.price_tick_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price tick size table cross reference
 
 biva_bivaequities_index_itch_v1_12.price_tick_size_table_id = {}
@@ -764,7 +764,7 @@ biva_bivaequities_index_itch_v1_12.price_tick_size_table_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Reference price type
 
 biva_bivaequities_index_itch_v1_12.price_type = {}
@@ -799,7 +799,7 @@ biva_bivaequities_index_itch_v1_12.price_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Decimals
 
 biva_bivaequities_index_itch_v1_12.quantity_decimals = {}
@@ -827,7 +827,7 @@ biva_bivaequities_index_itch_v1_12.quantity_decimals.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Start: Start of quantity for this tick size
 
 biva_bivaequities_index_itch_v1_12.quantity_start = {}
@@ -855,7 +855,7 @@ biva_bivaequities_index_itch_v1_12.quantity_start.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size
 
 biva_bivaequities_index_itch_v1_12.quantity_tick_size = {}
@@ -883,7 +883,7 @@ biva_bivaequities_index_itch_v1_12.quantity_tick_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Table Id: Quantity tick size table cross reference
 
 biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id = {}
@@ -911,7 +911,7 @@ biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotation Basis: Quotation basis indicator, blank if not set
 
 biva_bivaequities_index_itch_v1_12.quotation_basis = {}
@@ -946,7 +946,7 @@ biva_bivaequities_index_itch_v1_12.quotation_basis.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The reference price, 0x7FFFFFFF when unavailable
 
 biva_bivaequities_index_itch_v1_12.reference_price = {}
@@ -974,7 +974,7 @@ biva_bivaequities_index_itch_v1_12.reference_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Reason
 
 biva_bivaequities_index_itch_v1_12.reference_price_reason = {}
@@ -1006,7 +1006,7 @@ biva_bivaequities_index_itch_v1_12.reference_price_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Code: Security code
 
 biva_bivaequities_index_itch_v1_12.sec_code = {}
@@ -1031,7 +1031,7 @@ biva_bivaequities_index_itch_v1_12.sec_code.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight of the first day of the system cycle
 
 biva_bivaequities_index_itch_v1_12.second = {}
@@ -1069,7 +1069,7 @@ biva_bivaequities_index_itch_v1_12.second.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 biva_bivaequities_index_itch_v1_12.sequence_number = {}
@@ -1097,7 +1097,7 @@ biva_bivaequities_index_itch_v1_12.sequence_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 biva_bivaequities_index_itch_v1_12.session = {}
@@ -1138,7 +1138,7 @@ biva_bivaequities_index_itch_v1_12.session.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size Table Id: Indicates the Tick Size Table id
 
 biva_bivaequities_index_itch_v1_12.tick_size_table_id = {}
@@ -1166,7 +1166,7 @@ biva_bivaequities_index_itch_v1_12.tick_size_table_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Reason
 
 biva_bivaequities_index_itch_v1_12.trading_action_reason = {}
@@ -1209,7 +1209,7 @@ biva_bivaequities_index_itch_v1_12.trading_action_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state for orderbook
 
 biva_bivaequities_index_itch_v1_12.trading_state = {}
@@ -1242,7 +1242,7 @@ biva_bivaequities_index_itch_v1_12.trading_state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover Ratio: High, Medium or Low, blank if Opel-W
 
 biva_bivaequities_index_itch_v1_12.turnover_ratio = {}
@@ -1285,7 +1285,7 @@ biva_bivaequities_index_itch_v1_12.turnover_ratio.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 biva_bivaequities_index_itch_v1_12.timestamp = {}
@@ -1359,7 +1359,7 @@ end
 -- Dissect Biva BivaEquities Index Itch 1.12
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Reference Price Message
 
 biva_bivaequities_index_itch_v1_12.orderbook_reference_price_message = {}
@@ -1417,7 +1417,7 @@ biva_bivaequities_index_itch_v1_12.orderbook_reference_price_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Trading Action Message: Trading action message
 
 biva_bivaequities_index_itch_v1_12.orderbook_trading_action_message = {}
@@ -1471,7 +1471,7 @@ biva_bivaequities_index_itch_v1_12.orderbook_trading_action_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Orderbook directory
 
 biva_bivaequities_index_itch_v1_12.orderbook_directory_message = {}
@@ -1581,7 +1581,7 @@ biva_bivaequities_index_itch_v1_12.orderbook_directory_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Message: Orderbook quantity tick table
 
 biva_bivaequities_index_itch_v1_12.quantity_tick_size_message = {}
@@ -1635,7 +1635,7 @@ biva_bivaequities_index_itch_v1_12.quantity_tick_size_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: Orderbook price tick table
 
 biva_bivaequities_index_itch_v1_12.price_tick_size_message = {}
@@ -1689,7 +1689,7 @@ biva_bivaequities_index_itch_v1_12.price_tick_size_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message
 
 biva_bivaequities_index_itch_v1_12.system_event_message = {}
@@ -1743,7 +1743,7 @@ biva_bivaequities_index_itch_v1_12.system_event_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp Seconds Message: Itch timestamp, number of seconds since midnight of the system start
 
 biva_bivaequities_index_itch_v1_12.time_stamp_seconds_message = {}
@@ -1792,7 +1792,7 @@ biva_bivaequities_index_itch_v1_12.time_stamp_seconds_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 biva_bivaequities_index_itch_v1_12.payload = {}
@@ -1818,7 +1818,7 @@ biva_bivaequities_index_itch_v1_12.payload.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 biva_bivaequities_index_itch_v1_12.message_header = {}
@@ -1864,7 +1864,7 @@ biva_bivaequities_index_itch_v1_12.message_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 biva_bivaequities_index_itch_v1_12.message = {}
@@ -1934,7 +1934,7 @@ biva_bivaequities_index_itch_v1_12.message.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 biva_bivaequities_index_itch_v1_12.end_of_session = {}
@@ -1953,7 +1953,7 @@ biva_bivaequities_index_itch_v1_12.end_of_session.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 biva_bivaequities_index_itch_v1_12.heartbeat = {}
@@ -1972,7 +1972,7 @@ biva_bivaequities_index_itch_v1_12.heartbeat.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 biva_bivaequities_index_itch_v1_12.messages = {}
@@ -2004,7 +2004,7 @@ biva_bivaequities_index_itch_v1_12.messages.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 biva_bivaequities_index_itch_v1_12.packet_header = {}
@@ -2057,7 +2057,7 @@ biva_bivaequities_index_itch_v1_12.packet_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 biva_bivaequities_index_itch_v1_12.packet = {}

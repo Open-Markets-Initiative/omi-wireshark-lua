@@ -172,7 +172,7 @@ end
 -- Cboe TitaniumConsolidated OneOptions Pitch 1.1.19 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe Cumulative Executed Volume Long: Cumulative number of shares traded today across all
 -- applicable Cboe books.
 
@@ -201,7 +201,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe Cumulative Executed Volume Short: Cumulative number of shares traded today across all
 -- applicable Cboe books.
 
@@ -230,7 +230,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Ask Price Long: Titanium Options best ask price.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_long = {}
@@ -264,7 +264,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_l
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Ask Price Short: Titanium Options best ask price.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_short = {}
@@ -298,7 +298,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_s
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Ask Quantity Long: Titanium Options number of sell-side shares available for
 -- this symbol.
 
@@ -327,7 +327,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Ask Quantity Short: Titanium Options number of sell-side shares available for
 -- this symbol.
 
@@ -356,7 +356,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Bid Price Long: Titanium Options best bid price.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_long = {}
@@ -390,7 +390,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_l
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Bid Price Short: Titanium Options best bid price.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_short = {}
@@ -424,7 +424,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_s
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Bid Quantity Long: Titanium Options number of buy-side shares available for
 -- this symbol.
 
@@ -453,7 +453,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Bid Quantity Short: Titanium Options number of buy-side shares available for
 -- this symbol.
 
@@ -482,7 +482,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantit
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Best Quote Price: Titanium Options best price.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price = {}
@@ -516,7 +516,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Quote Quantity: Titanium Options number of shares available for this symbol.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity = {}
@@ -544,7 +544,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Status: Trading halt status indicator.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status = {}
@@ -579,7 +579,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Last trade price.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price = {}
@@ -613,7 +613,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Quantity: Last trade quantity.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity = {}
@@ -641,7 +641,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Timestamp: Timestamp of the last matching engine message that updated the quote
 -- information for this symbol in the Cboe One Options server's cache. Encoded as the number of
 -- nanoseconds since midnight.
@@ -702,7 +702,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_update_timestamp.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -731,7 +731,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center: Market Center identifier.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center = {}
@@ -766,7 +766,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Execution Id: Market center specific execution identifier of this Execution.
 -- Execution ID is also referenced in the Trade Break message.
 
@@ -795,7 +795,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center_execution_id.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status: Market status indicator.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status = {}
@@ -829,7 +829,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count = {}
@@ -857,7 +857,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length = {}
@@ -885,7 +885,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type = {}
@@ -935,7 +935,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1 = {}
@@ -963,7 +963,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 5: Reserved.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5 = {}
@@ -991,7 +991,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8 = {}
@@ -1019,7 +1019,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 9: Reserved.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9 = {}
@@ -1047,7 +1047,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence = {}
@@ -1075,7 +1075,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: Side indicator.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator = {}
@@ -1108,7 +1108,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.symbol = {}
@@ -1133,7 +1133,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.symbol.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp of when the Market Status changed for the specified Market Center. Encoded
 -- as the number of nanoseconds since midnight.
 
@@ -1193,7 +1193,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.timestamp.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Options trade condition code.
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition = {}
@@ -1249,7 +1249,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Time: The time the trade occurred on the specified Market Center. Encoded as the
 -- number of nanoseconds since midnight.
 
@@ -1309,7 +1309,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.transaction_time.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.unit = {}
@@ -1342,7 +1342,7 @@ end
 -- Dissect Cboe TitaniumConsolidated OneOptions Pitch 1.1.19
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of an options contract on a Cboe exchange.
 
@@ -1405,7 +1405,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trading_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution on a Cboe exchange is
 -- broken. Trade breaks are rare and only affect applications that rely upon Cboe execution based
 -- data.
@@ -1473,7 +1473,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_break_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Trade messages are sent when an order is executed in whole or in part on a Cboe
 -- exchange.
 
@@ -1552,7 +1552,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe Market Status Message: The Cboe Market Status message is disseminated to reflect a change in
 -- the status of a market. All markets should be assumed to be Normal unless otherwise indicated by
 -- a Cboe Market Status message.
@@ -1612,7 +1612,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_market_status_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Quote Update Message: The Best Quote Update message is used to update one side of the Cboe
 -- consolidated quote information for a symbol. Since the message only updates one side of the
 -- quote, the previous value for the other side of the quote remains in effect. This message does
@@ -1673,7 +1673,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.best_quote_update_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Symbol Summary Message: The Long Symbol Summary message delivers the Cboe consolidated best
 -- bid/offer and total executed volume across all applicable Cboe One Options books.
 
@@ -1748,7 +1748,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.long_symbol_summary_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Symbol Summary Message: The Short Symbol Summary message delivers the Cboe consolidated
 -- best bid/offer and total executed volume across all applicable Cboe One Options books.
 
@@ -1823,7 +1823,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.short_symbol_summary_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.payload = {}
@@ -1862,7 +1862,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_header = {}
@@ -1908,7 +1908,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message = {}
@@ -1978,7 +1978,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.heartbeat = {}
@@ -1997,7 +1997,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.messages = {}
@@ -2025,7 +2025,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.messages.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.packet_header = {}
@@ -2082,7 +2082,7 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.packet = {}

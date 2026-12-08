@@ -155,7 +155,7 @@ local tree = {
 -- OtcMarkets LinkAts Trade Link 4.10.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Seq Num: Monotonically increasing message sequence number at the channel level.
 
 otcmarkets_linkats_trade_link_v4_10_4.channel_seq_num = {}
@@ -183,7 +183,7 @@ otcmarkets_linkats_trade_link_v4_10_4.channel_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated Utf 85: Deprecated field. Spaces will be sent in message.
 
 otcmarkets_linkats_trade_link_v4_10_4.deprecated_utf_85 = {}
@@ -211,7 +211,7 @@ otcmarkets_linkats_trade_link_v4_10_4.deprecated_utf_85.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close: Anticipated market close time in milliseconds since UTC epoch.
 
 otcmarkets_linkats_trade_link_v4_10_4.market_close = {}
@@ -239,7 +239,7 @@ otcmarkets_linkats_trade_link_v4_10_4.market_close.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close Time Milli: Market close time in milliseconds since UTC epoch midnight.
 
 otcmarkets_linkats_trade_link_v4_10_4.market_close_time_milli = {}
@@ -267,7 +267,7 @@ otcmarkets_linkats_trade_link_v4_10_4.market_close_time_milli.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Msg Ct: Total day message count.
 
 otcmarkets_linkats_trade_link_v4_10_4.market_msg_ct = {}
@@ -295,7 +295,7 @@ otcmarkets_linkats_trade_link_v4_10_4.market_msg_ct.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Open: Market open time in milliseconds since UTC epoch.
 
 otcmarkets_linkats_trade_link_v4_10_4.market_open = {}
@@ -323,7 +323,7 @@ otcmarkets_linkats_trade_link_v4_10_4.market_open.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in packet
 
 otcmarkets_linkats_trade_link_v4_10_4.message_count = {}
@@ -351,7 +351,7 @@ otcmarkets_linkats_trade_link_v4_10_4.message_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Size of message in bytes
 
 otcmarkets_linkats_trade_link_v4_10_4.message_size = {}
@@ -379,7 +379,7 @@ otcmarkets_linkats_trade_link_v4_10_4.message_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 otcmarkets_linkats_trade_link_v4_10_4.message_type = {}
@@ -415,7 +415,7 @@ otcmarkets_linkats_trade_link_v4_10_4.message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Milli: Milliseconds since local time midnight (EST/EDT)
 
 otcmarkets_linkats_trade_link_v4_10_4.packet_milli = {}
@@ -474,7 +474,7 @@ otcmarkets_linkats_trade_link_v4_10_4.packet_milli.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: Size of packet in bytes
 
 otcmarkets_linkats_trade_link_v4_10_4.packet_size = {}
@@ -502,7 +502,7 @@ otcmarkets_linkats_trade_link_v4_10_4.packet_size.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: OTC Markets security ID.
 
 otcmarkets_linkats_trade_link_v4_10_4.security_id = {}
@@ -530,7 +530,7 @@ otcmarkets_linkats_trade_link_v4_10_4.security_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Channel specific Sequence number of packet
 
 otcmarkets_linkats_trade_link_v4_10_4.seq_num = {}
@@ -558,7 +558,7 @@ otcmarkets_linkats_trade_link_v4_10_4.seq_num.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin End Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_trade_link_v4_10_4.spin_end_time_milli = {}
@@ -586,7 +586,7 @@ otcmarkets_linkats_trade_link_v4_10_4.spin_end_time_milli.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Last Seq Num: Last sequence number applied to this spin.
 
 otcmarkets_linkats_trade_link_v4_10_4.spin_last_seq_num = {}
@@ -614,7 +614,7 @@ otcmarkets_linkats_trade_link_v4_10_4.spin_last_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Msg Ct: Total number of messages in the spin.
 
 otcmarkets_linkats_trade_link_v4_10_4.spin_msg_ct = {}
@@ -642,7 +642,7 @@ otcmarkets_linkats_trade_link_v4_10_4.spin_msg_ct.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Start Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_linkats_trade_link_v4_10_4.spin_start_time_milli = {}
@@ -670,7 +670,7 @@ otcmarkets_linkats_trade_link_v4_10_4.spin_start_time_milli.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Type
 
 otcmarkets_linkats_trade_link_v4_10_4.spin_type = {}
@@ -704,7 +704,7 @@ otcmarkets_linkats_trade_link_v4_10_4.spin_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Action: Trade action indicator.
 
 otcmarkets_linkats_trade_link_v4_10_4.trade_action = {}
@@ -736,7 +736,7 @@ otcmarkets_linkats_trade_link_v4_10_4.trade_action.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Trade flags. See TradeFlag definition.
 
 otcmarkets_linkats_trade_link_v4_10_4.trade_flags = {}
@@ -764,7 +764,7 @@ otcmarkets_linkats_trade_link_v4_10_4.trade_flags.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique Trade ID.
 
 otcmarkets_linkats_trade_link_v4_10_4.trade_id = {}
@@ -792,7 +792,7 @@ otcmarkets_linkats_trade_link_v4_10_4.trade_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Trade price. Six decimal places assumed.
 
 otcmarkets_linkats_trade_link_v4_10_4.trade_price = {}
@@ -826,7 +826,7 @@ otcmarkets_linkats_trade_link_v4_10_4.trade_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Number of shares.
 
 otcmarkets_linkats_trade_link_v4_10_4.trade_size = {}
@@ -854,7 +854,7 @@ otcmarkets_linkats_trade_link_v4_10_4.trade_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time Milli: Milliseconds from UTC epoch.
 
 otcmarkets_linkats_trade_link_v4_10_4.trade_time_milli = {}
@@ -882,7 +882,7 @@ otcmarkets_linkats_trade_link_v4_10_4.trade_time_milli.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Venue: Executing venue. For the Trade Channel this is always ATS.
 
 otcmarkets_linkats_trade_link_v4_10_4.venue = {}
@@ -915,7 +915,7 @@ end
 -- Dissect OtcMarkets LinkAts Trade Link 4.10.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Status: Trade Status Information
 
 otcmarkets_linkats_trade_link_v4_10_4.trade_status = {}
@@ -963,7 +963,7 @@ otcmarkets_linkats_trade_link_v4_10_4.trade_status.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: A Trade Message is created for every trade that occurs on OTC Markets OTC Link
 -- ATS.
 
@@ -1046,7 +1046,7 @@ otcmarkets_linkats_trade_link_v4_10_4.trade_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Close Message: This message is sent out at 5 PM on all channels. The message can also be
 -- sent mid-day if a technical outage causes a temporary closure of the market.
 
@@ -1097,7 +1097,7 @@ otcmarkets_linkats_trade_link_v4_10_4.market_close_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Open Message: This message is sent out at 6 AM on all channels. The message can also be
 -- sent mid-day if a technical outage caused a temporary closure of the market.
 
@@ -1148,7 +1148,7 @@ otcmarkets_linkats_trade_link_v4_10_4.market_open_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Spin Message: This message appears on all channels and indicates the end of a spin message
 -- cycle.
 
@@ -1207,7 +1207,7 @@ otcmarkets_linkats_trade_link_v4_10_4.end_of_spin_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Spin Message: This message appears on all channels and indicates the beginning of a spin
 -- message cycle.
 
@@ -1262,7 +1262,7 @@ otcmarkets_linkats_trade_link_v4_10_4.start_of_spin_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 otcmarkets_linkats_trade_link_v4_10_4.payload = {}
@@ -1286,7 +1286,7 @@ otcmarkets_linkats_trade_link_v4_10_4.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Otc Udp Message Header
 
 otcmarkets_linkats_trade_link_v4_10_4.message_header = {}
@@ -1332,7 +1332,7 @@ otcmarkets_linkats_trade_link_v4_10_4.message_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 otcmarkets_linkats_trade_link_v4_10_4.message = {}
@@ -1402,7 +1402,7 @@ otcmarkets_linkats_trade_link_v4_10_4.message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Packet: Otc Markets heartbeat, a packet header with no messages behind it
 
 otcmarkets_linkats_trade_link_v4_10_4.heartbeat_packet = {}
@@ -1421,7 +1421,7 @@ otcmarkets_linkats_trade_link_v4_10_4.heartbeat_packet.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: Branch
 
 otcmarkets_linkats_trade_link_v4_10_4.message_block = {}
@@ -1449,7 +1449,7 @@ otcmarkets_linkats_trade_link_v4_10_4.message_block.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flag: Packet Flags
 
 otcmarkets_linkats_trade_link_v4_10_4.packet_flag = {}
@@ -1518,7 +1518,7 @@ otcmarkets_linkats_trade_link_v4_10_4.packet_flag.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 otcmarkets_linkats_trade_link_v4_10_4.packet_header = {}
@@ -1579,7 +1579,7 @@ otcmarkets_linkats_trade_link_v4_10_4.packet_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Otc Udp Packet
 
 otcmarkets_linkats_trade_link_v4_10_4.packet = {}

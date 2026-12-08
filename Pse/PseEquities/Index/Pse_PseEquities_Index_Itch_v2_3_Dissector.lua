@@ -197,7 +197,7 @@ end
 -- Pse PseEquities Index Itch 2.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency.
 
 pse_pseequities_index_itch_v2_3.currency = {}
@@ -222,7 +222,7 @@ pse_pseequities_index_itch_v2_3.currency.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Date: YYYYMMDD.
 
 pse_pseequities_index_itch_v2_3.delisting_date = {}
@@ -258,7 +258,7 @@ pse_pseequities_index_itch_v2_3.delisting_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delisting Time: HHMMSS.
 
 pse_pseequities_index_itch_v2_3.delisting_time = {}
@@ -290,7 +290,7 @@ pse_pseequities_index_itch_v2_3.delisting_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Event Code.
 
 pse_pseequities_index_itch_v2_3.event_code = {}
@@ -333,7 +333,7 @@ pse_pseequities_index_itch_v2_3.event_code.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Id for symbol grouping (Board level only).
 
 pse_pseequities_index_itch_v2_3.group = {}
@@ -364,7 +364,7 @@ pse_pseequities_index_itch_v2_3.group.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Member Weight: Weighting for the member component.
 
 pse_pseequities_index_itch_v2_3.index_member_weight = {}
@@ -392,7 +392,7 @@ pse_pseequities_index_itch_v2_3.index_member_weight.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Orderbook: Unique orderbook identifier for the Index.
 
 pse_pseequities_index_itch_v2_3.index_orderbook = {}
@@ -420,7 +420,7 @@ pse_pseequities_index_itch_v2_3.index_orderbook.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Instrument Type.
 
 pse_pseequities_index_itch_v2_3.instrument_type = {}
@@ -457,7 +457,7 @@ pse_pseequities_index_itch_v2_3.instrument_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN code.
 
 pse_pseequities_index_itch_v2_3.isin = {}
@@ -482,7 +482,7 @@ pse_pseequities_index_itch_v2_3.isin.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Lot size for the orderbook.
 
 pse_pseequities_index_itch_v2_3.lot_size = {}
@@ -510,7 +510,7 @@ pse_pseequities_index_itch_v2_3.lot_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Orderbook: The unique orderbook identifier for a component of the Index orderbook.
 
 pse_pseequities_index_itch_v2_3.member_orderbook = {}
@@ -538,7 +538,7 @@ pse_pseequities_index_itch_v2_3.member_orderbook.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 pse_pseequities_index_itch_v2_3.message_count = {}
@@ -566,7 +566,7 @@ pse_pseequities_index_itch_v2_3.message_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 pse_pseequities_index_itch_v2_3.message_length = {}
@@ -594,7 +594,7 @@ pse_pseequities_index_itch_v2_3.message_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 pse_pseequities_index_itch_v2_3.message_type = {}
@@ -630,7 +630,7 @@ pse_pseequities_index_itch_v2_3.message_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook: Used to identify if the event applies to a single orderbook within the Group.
 
 pse_pseequities_index_itch_v2_3.orderbook = {}
@@ -702,7 +702,7 @@ pse_pseequities_index_itch_v2_3.orderbook.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals: Decimals for price fields across all messages for this orderbook.
 
 pse_pseequities_index_itch_v2_3.price_decimals = {}
@@ -730,7 +730,7 @@ pse_pseequities_index_itch_v2_3.price_decimals.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price Tick Size Table Id.
 
 pse_pseequities_index_itch_v2_3.price_tick_size_table_id = {}
@@ -758,7 +758,7 @@ pse_pseequities_index_itch_v2_3.price_tick_size_table_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Indicates 'per unit' price type or price as percentage.
 
 pse_pseequities_index_itch_v2_3.price_type = {}
@@ -791,7 +791,7 @@ pse_pseequities_index_itch_v2_3.price_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Code: The product code for the orderbook.
 
 pse_pseequities_index_itch_v2_3.product_code = {}
@@ -816,7 +816,7 @@ pse_pseequities_index_itch_v2_3.product_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Tick Size Table Id: Quantity Tick Size Table.
 
 pse_pseequities_index_itch_v2_3.quantity_tick_size_table_id = {}
@@ -844,7 +844,7 @@ pse_pseequities_index_itch_v2_3.quantity_tick_size_table_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sec Code: Security code.
 
 pse_pseequities_index_itch_v2_3.sec_code = {}
@@ -869,7 +869,7 @@ pse_pseequities_index_itch_v2_3.sec_code.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight.
 
 pse_pseequities_index_itch_v2_3.second = {}
@@ -907,7 +907,7 @@ pse_pseequities_index_itch_v2_3.second.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 pse_pseequities_index_itch_v2_3.sequence_number = {}
@@ -935,7 +935,7 @@ pse_pseequities_index_itch_v2_3.sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 pse_pseequities_index_itch_v2_3.session = {}
@@ -976,7 +976,7 @@ pse_pseequities_index_itch_v2_3.session.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: The number of shares outstanding.
 
 pse_pseequities_index_itch_v2_3.shares = {}
@@ -1004,7 +1004,7 @@ pse_pseequities_index_itch_v2_3.shares.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since last Time Stamp seconds message.
 
 pse_pseequities_index_itch_v2_3.timestamp = {}
@@ -1032,7 +1032,7 @@ pse_pseequities_index_itch_v2_3.timestamp.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: Index Value.
 
 pse_pseequities_index_itch_v2_3.value = {}
@@ -1060,7 +1060,7 @@ pse_pseequities_index_itch_v2_3.value.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Time
 
 pse_pseequities_index_itch_v2_3.event_time = {}
@@ -1134,7 +1134,7 @@ end
 -- Dissect Pse PseEquities Index Itch 2.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Message: Index Value Message.
 
 pse_pseequities_index_itch_v2_3.index_value_message = {}
@@ -1184,7 +1184,7 @@ pse_pseequities_index_itch_v2_3.index_value_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Member Directory Message: Index Member Directory Message.
 
 pse_pseequities_index_itch_v2_3.index_member_directory_message = {}
@@ -1238,7 +1238,7 @@ pse_pseequities_index_itch_v2_3.index_member_directory_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: Orderbook Directory Message.
 
 pse_pseequities_index_itch_v2_3.orderbook_directory_message = {}
@@ -1351,7 +1351,7 @@ pse_pseequities_index_itch_v2_3.orderbook_directory_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Message.
 
 pse_pseequities_index_itch_v2_3.system_event_message = {}
@@ -1405,7 +1405,7 @@ pse_pseequities_index_itch_v2_3.system_event_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Stamp Seconds Message: Time Stamp - Seconds Message.
 
 pse_pseequities_index_itch_v2_3.time_stamp_seconds_message = {}
@@ -1454,7 +1454,7 @@ pse_pseequities_index_itch_v2_3.time_stamp_seconds_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 pse_pseequities_index_itch_v2_3.payload = {}
@@ -1478,7 +1478,7 @@ pse_pseequities_index_itch_v2_3.payload.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 pse_pseequities_index_itch_v2_3.message_header = {}
@@ -1524,7 +1524,7 @@ pse_pseequities_index_itch_v2_3.message_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 pse_pseequities_index_itch_v2_3.message = {}
@@ -1594,7 +1594,7 @@ pse_pseequities_index_itch_v2_3.message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 pse_pseequities_index_itch_v2_3.end_of_session = {}
@@ -1613,7 +1613,7 @@ pse_pseequities_index_itch_v2_3.end_of_session.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 pse_pseequities_index_itch_v2_3.heartbeat = {}
@@ -1632,7 +1632,7 @@ pse_pseequities_index_itch_v2_3.heartbeat.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 pse_pseequities_index_itch_v2_3.messages = {}
@@ -1664,7 +1664,7 @@ pse_pseequities_index_itch_v2_3.messages.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 pse_pseequities_index_itch_v2_3.packet_header = {}
@@ -1717,7 +1717,7 @@ pse_pseequities_index_itch_v2_3.packet_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 pse_pseequities_index_itch_v2_3.packet = {}

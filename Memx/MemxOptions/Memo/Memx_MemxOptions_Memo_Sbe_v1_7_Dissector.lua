@@ -325,7 +325,7 @@ local tree = {
 -- Memx MemxOptions Memo Sbe 1.7 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Canc Replace Reason
 
 memx_memxoptions_memo_sbe_v1_7.alloc_canc_replace_reason = {}
@@ -363,7 +363,7 @@ memx_memxoptions_memo_sbe_v1_7.alloc_canc_replace_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Id: Unique identifier for this allocation instruction message - supplied by customer,
 -- similar to ClOrdId. Printable characters only (ascii HEX 0x20 to 0x7E), with the exception of &,
 -- <, >, ” and ’.
@@ -406,7 +406,7 @@ memx_memxoptions_memo_sbe_v1_7.alloc_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Position Effect: Position Effect of allocation
 
 memx_memxoptions_memo_sbe_v1_7.alloc_position_effect = {}
@@ -451,7 +451,7 @@ memx_memxoptions_memo_sbe_v1_7.alloc_position_effect.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Qty: Quantity of allocation
 
 memx_memxoptions_memo_sbe_v1_7.alloc_qty = {}
@@ -479,7 +479,7 @@ memx_memxoptions_memo_sbe_v1_7.alloc_qty.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Rej Code
 
 memx_memxoptions_memo_sbe_v1_7.alloc_rej_code = {}
@@ -553,7 +553,7 @@ memx_memxoptions_memo_sbe_v1_7.alloc_rej_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Status: Status of request (Accepted or Rejected) AllocRejCode 78 2 AllocRejCodeType 88 C
 -- Populated when AllocStatus is not set to ‘Accepted’ NoAllocs - - RepeatingGroupDimensions 78 Y
 -- The dimensions of the Allocations Repeating Group. ReportedAllocations - - ReportAllocationsGroup
@@ -598,7 +598,7 @@ memx_memxoptions_memo_sbe_v1_7.alloc_status.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Trans Type: Identifies allocation transaction type being requested (New or Replace)
 -- RefAllocID 37 20 CHAR 72 C Required when AllocTransType = Replace, contains the IndividualAllocID
 -- of the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 51 Field
@@ -636,7 +636,7 @@ memx_memxoptions_memo_sbe_v1_7.alloc_trans_type.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alloc Type: Specifies the purpose or type of Allocation message.
 
 memx_memxoptions_memo_sbe_v1_7.alloc_type = {}
@@ -669,7 +669,7 @@ memx_memxoptions_memo_sbe_v1_7.alloc_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px: Bid side price of the quote. Price per unit of quantity.
 
 memx_memxoptions_memo_sbe_v1_7.bid_px = {}
@@ -703,7 +703,7 @@ memx_memxoptions_memo_sbe_v1_7.bid_px.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px Price Type: BidPx
 
 memx_memxoptions_memo_sbe_v1_7.bid_px_price_type = {}
@@ -737,7 +737,7 @@ memx_memxoptions_memo_sbe_v1_7.bid_px_price_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size: Bid side quantity of the quote.
 
 memx_memxoptions_memo_sbe_v1_7.bid_size = {}
@@ -765,7 +765,7 @@ memx_memxoptions_memo_sbe_v1_7.bid_size.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Uint 32: BidSize
 
 memx_memxoptions_memo_sbe_v1_7.bid_size_uint_32 = {}
@@ -793,7 +793,7 @@ memx_memxoptions_memo_sbe_v1_7.bid_size_uint_32.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Message Type
 
 memx_memxoptions_memo_sbe_v1_7.block_length = {}
@@ -821,7 +821,7 @@ memx_memxoptions_memo_sbe_v1_7.block_length.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length Short: blockLength
 
 memx_memxoptions_memo_sbe_v1_7.block_length_short = {}
@@ -849,7 +849,7 @@ memx_memxoptions_memo_sbe_v1_7.block_length_short.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Group Id: Unique identifier of custom cancel group.
 
 memx_memxoptions_memo_sbe_v1_7.cancel_group_id = {}
@@ -882,7 +882,7 @@ memx_memxoptions_memo_sbe_v1_7.cancel_group_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason: Reason code for order cancellation.
 
 memx_memxoptions_memo_sbe_v1_7.cancel_reason = {}
@@ -947,7 +947,7 @@ memx_memxoptions_memo_sbe_v1_7.cancel_reason.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ClOrdId: Unique identifier of the order as assigned by the client.
 
 memx_memxoptions_memo_sbe_v1_7.clordid = {}
@@ -988,7 +988,7 @@ memx_memxoptions_memo_sbe_v1_7.clordid.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Trading Capacity: TradingCapacity of the contra order. This field is provided for MEMX
 -- exchange executions. This field will not be provided for executions on remote exchanges.
 -- NoPartyIDs - - RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - -
@@ -1035,7 +1035,7 @@ memx_memxoptions_memo_sbe_v1_7.contra_trading_capacity.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Total number of messages to include in the replay
 
 memx_memxoptions_memo_sbe_v1_7.count = {}
@@ -1063,7 +1063,7 @@ memx_memxoptions_memo_sbe_v1_7.count.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Total quantity (e.g. number of contracts) filled.
 
 memx_memxoptions_memo_sbe_v1_7.cum_qty = {}
@@ -1091,7 +1091,7 @@ memx_memxoptions_memo_sbe_v1_7.cum_qty.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Reason: Code to identify reason for cancel rejection.
 
 memx_memxoptions_memo_sbe_v1_7.cxl_rej_reason = {}
@@ -1188,7 +1188,7 @@ memx_memxoptions_memo_sbe_v1_7.cxl_rej_reason.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Response To: Identifies the request that this cancel reject is responding to.
 
 memx_memxoptions_memo_sbe_v1_7.cxl_rej_response_to = {}
@@ -1233,7 +1233,7 @@ memx_memxoptions_memo_sbe_v1_7.cxl_rej_response_to.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Efid Optional: Cancel all orders on this EFID.
 
 memx_memxoptions_memo_sbe_v1_7.efid_optional = {}
@@ -1279,7 +1279,7 @@ memx_memxoptions_memo_sbe_v1_7.efid_optional.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Identifier of execution message as assigned by the exchange. The ExecID can be
 -- correlated with the Memoir OrderID value.
 
@@ -1308,7 +1308,7 @@ memx_memxoptions_memo_sbe_v1_7.exec_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id: The ExecID of the trade being corrected
 
 memx_memxoptions_memo_sbe_v1_7.exec_ref_id = {}
@@ -1336,7 +1336,7 @@ memx_memxoptions_memo_sbe_v1_7.exec_ref_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason: The reason for the restatement.
 
 memx_memxoptions_memo_sbe_v1_7.exec_restatement_reason = {}
@@ -1371,7 +1371,7 @@ memx_memxoptions_memo_sbe_v1_7.exec_restatement_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Restatement Reason: This field provides more RestatementReason info when
 -- applicable/available.
 
@@ -1419,7 +1419,7 @@ memx_memxoptions_memo_sbe_v1_7.extended_restatement_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Liquidity Ind: Indicator denoting whether the MEMO for Options - SBE - v1.10 COPYRIGHT MEMX
 -- LLC 2025. ALL RIGHTS RESERVED. 59 Field Offset Length Type Tag Ref Num Req'd Description
 -- referenced order removed liquidity from or added liquidity to the MEMX book.
@@ -1455,7 +1455,7 @@ memx_memxoptions_memo_sbe_v1_7.last_liquidity_ind.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Mkt: Market of execution for last fill, or an indication of the market where an order was
 -- routed.
 
@@ -1497,7 +1497,7 @@ memx_memxoptions_memo_sbe_v1_7.last_mkt.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of original Trade 3.3.8 Nested Parties Group (Repeating Group 539) The Nested
 -- Parties Group repeating group allows for multiple party identifiers to be supplied inside a
 -- Allocation Group entry in post trade allocation messages. This group is always preceded by
@@ -1535,7 +1535,7 @@ memx_memxoptions_memo_sbe_v1_7.last_px.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Qty of original Trade
 
 memx_memxoptions_memo_sbe_v1_7.last_qty = {}
@@ -1563,7 +1563,7 @@ memx_memxoptions_memo_sbe_v1_7.last_qty.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty Optional: Qty of original Trade
 
 memx_memxoptions_memo_sbe_v1_7.last_qty_optional = {}
@@ -1596,7 +1596,7 @@ memx_memxoptions_memo_sbe_v1_7.last_qty_optional.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Quantity open for further execution.
 
 memx_memxoptions_memo_sbe_v1_7.leaves_qty = {}
@@ -1624,7 +1624,7 @@ memx_memxoptions_memo_sbe_v1_7.leaves_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- List Seq No: Unique identifier for a single Quote within the collection. Note the ListSeqNo must
 -- be continuous starting with a value of 1 for the quote group.
 
@@ -1653,7 +1653,7 @@ memx_memxoptions_memo_sbe_v1_7.list_seq_no.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lockout Id: The LockoutID of a previous lockout, returned in a PendingMassCancel message. 5.1.10
 -- MassCancelBulkClearAllLockoutsRequest The mass cancel clear all lockouts request message requests
 -- the clearing of previously placed lockouts. A lockout can be requested as part of a
@@ -1691,7 +1691,7 @@ memx_memxoptions_memo_sbe_v1_7.lockout_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lockout Id Optional: The LockoutID of a previous lockout, returned in a PendingMassCancel
 -- message. 5.1.10 MassCancelBulkClearAllLockoutsRequest The mass cancel clear all lockouts request
 -- message requests the clearing of previously placed lockouts. A lockout can be requested as part
@@ -1734,7 +1734,7 @@ memx_memxoptions_memo_sbe_v1_7.lockout_id_optional.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Code: The code for the rejection type
 
 memx_memxoptions_memo_sbe_v1_7.login_reject_code = {}
@@ -1769,7 +1769,7 @@ memx_memxoptions_memo_sbe_v1_7.login_reject_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: Reason code for order rejection.
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_reject_reason = {}
@@ -1821,7 +1821,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_reject_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Trade Prevention: Defines the desired behavior in the event of a wash. The UINT8 Null
 -- (0xFF) value disables match trade prevention.
 
@@ -1866,7 +1866,7 @@ memx_memxoptions_memo_sbe_v1_7.match_trade_prevention.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Sequence Number: The maximum sequence number currently published on this stream
 
 memx_memxoptions_memo_sbe_v1_7.max_sequence_number = {}
@@ -1894,7 +1894,7 @@ memx_memxoptions_memo_sbe_v1_7.max_sequence_number.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages which were sent in the replay
 
 memx_memxoptions_memo_sbe_v1_7.message_count = {}
@@ -1922,7 +1922,7 @@ memx_memxoptions_memo_sbe_v1_7.message_count.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total bytes following the header (does not include this header)
 
 memx_memxoptions_memo_sbe_v1_7.message_length = {}
@@ -1950,7 +1950,7 @@ memx_memxoptions_memo_sbe_v1_7.message_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 memx_memxoptions_memo_sbe_v1_7.message_type = {}
@@ -1998,7 +1998,7 @@ memx_memxoptions_memo_sbe_v1_7.message_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mtp Group Id: Unique identifier of custom match-trade prevention group.
 
 memx_memxoptions_memo_sbe_v1_7.mtp_group_id = {}
@@ -2031,7 +2031,7 @@ memx_memxoptions_memo_sbe_v1_7.mtp_group_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nested Party Id: Party identifier/code. An empty string or whitespace filled string indicates
 -- this PartyRole will be cleared. Printable characters only (ascii HEX 0x20 to 0x7E), with the
 -- exception of &, <, >, ” and ’.
@@ -2074,7 +2074,7 @@ memx_memxoptions_memo_sbe_v1_7.nested_party_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nested Party Id Source: Identifies class or source of the NestedPartyID (524) value. The exchange
 -- currently accepts the following values for this field: • 'D' for Proprietary/Custom Code
 
@@ -2113,7 +2113,7 @@ memx_memxoptions_memo_sbe_v1_7.nested_party_id_source.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nested Party Role: Identifies the type or role of the NestedPartyID (524) specified. 3.3.9
 -- Request Allocations Group (Repeating Group 78) The Request Allocations Group repeating group
 -- allows for multiple allocations to be supplied in a post-trade request message. MEMO for Options
@@ -2159,7 +2159,7 @@ memx_memxoptions_memo_sbe_v1_7.nested_party_role.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: The first requested sequence number
 
 memx_memxoptions_memo_sbe_v1_7.next_sequence_number = {}
@@ -2187,7 +2187,7 @@ memx_memxoptions_memo_sbe_v1_7.next_sequence_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Groups: A count of repeating groups at the root level of the message
 
 memx_memxoptions_memo_sbe_v1_7.num_groups = {}
@@ -2215,7 +2215,7 @@ memx_memxoptions_memo_sbe_v1_7.num_groups.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 memx_memxoptions_memo_sbe_v1_7.num_in_group = {}
@@ -2243,7 +2243,7 @@ memx_memxoptions_memo_sbe_v1_7.num_in_group.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: The number of orders/quote entries in the request. NoPartyIDs - -
 -- RepeatingGroupDimensions 453 Y The dimensions of the Repeating Group. Parties - - Parties Group
 -- N/A Y The parties associated with the quotes. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC
@@ -2282,7 +2282,7 @@ memx_memxoptions_memo_sbe_v1_7.number_of_orders.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px: Ask side price of the quote. Price per unit of quantity. 3.3.3 Long Two Sided Quote
 -- Group The Two Sided Quote repeating group allows for up to 20 two sided quotes in messages. This
 -- group is used within the LongTwoSidedBulkQuote message. All quotes in a Long Two Sided Quote
@@ -2323,7 +2323,7 @@ memx_memxoptions_memo_sbe_v1_7.offer_px.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Px Price Type: OfferPx
 
 memx_memxoptions_memo_sbe_v1_7.offer_px_price_type = {}
@@ -2357,7 +2357,7 @@ memx_memxoptions_memo_sbe_v1_7.offer_px_price_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size: Ask side quantity of the quote.
 
 memx_memxoptions_memo_sbe_v1_7.offer_size = {}
@@ -2385,7 +2385,7 @@ memx_memxoptions_memo_sbe_v1_7.offer_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Uint 32: OfferSize
 
 memx_memxoptions_memo_sbe_v1_7.offer_size_uint_32 = {}
@@ -2413,7 +2413,7 @@ memx_memxoptions_memo_sbe_v1_7.offer_size_uint_32.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Security Id Long One Sided Bulk Quote Options Security Id: OptionsSecurityID
 
 memx_memxoptions_memo_sbe_v1_7.options_security_id_long_one_sided_bulk_quote_options_security_id = {}
@@ -2454,7 +2454,7 @@ memx_memxoptions_memo_sbe_v1_7.options_security_id_long_one_sided_bulk_quote_opt
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Security Id Long Two Sided Bulk Quote Options Security Id: OptionsSecurityID
 
 memx_memxoptions_memo_sbe_v1_7.options_security_id_long_two_sided_bulk_quote_options_security_id = {}
@@ -2495,7 +2495,7 @@ memx_memxoptions_memo_sbe_v1_7.options_security_id_long_two_sided_bulk_quote_opt
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Security Id Optional: The OptionsSecurityID of the tradable options product for the
 -- quote. The Underlier for all quotes in the repeating group must match the Underlier of the first
 -- quote in the repeating group.
@@ -2543,7 +2543,7 @@ memx_memxoptions_memo_sbe_v1_7.options_security_id_optional.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status: The status of the order.
 
 memx_memxoptions_memo_sbe_v1_7.ord_status = {}
@@ -2606,7 +2606,7 @@ memx_memxoptions_memo_sbe_v1_7.ord_status.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Type of the order.
 
 memx_memxoptions_memo_sbe_v1_7.ord_type = {}
@@ -2651,7 +2651,7 @@ memx_memxoptions_memo_sbe_v1_7.ord_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: OrderID as assigned by the exchange.
 
 memx_memxoptions_memo_sbe_v1_7.order_id = {}
@@ -2679,7 +2679,7 @@ memx_memxoptions_memo_sbe_v1_7.order_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Optional: OrderID as assigned by the exchange.
 
 memx_memxoptions_memo_sbe_v1_7.order_id_optional = {}
@@ -2712,7 +2712,7 @@ memx_memxoptions_memo_sbe_v1_7.order_id_optional.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Quantity ordered. This represents the number of options contracts.
 
 memx_memxoptions_memo_sbe_v1_7.order_qty = {}
@@ -2740,7 +2740,7 @@ memx_memxoptions_memo_sbe_v1_7.order_qty.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: Reason code for order rejection.
 
 memx_memxoptions_memo_sbe_v1_7.order_reject_reason = {}
@@ -2875,7 +2875,7 @@ memx_memxoptions_memo_sbe_v1_7.order_reject_reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig List Seq No: Original list sequence number MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC
 -- 2025. ALL RIGHTS RESERVED. 62 When the client has requested ExecutionRequest_Canceled messages as
 -- a result of a mass cancel request the cancels will be reported back to customers as Unsolicited
@@ -2910,7 +2910,7 @@ memx_memxoptions_memo_sbe_v1_7.orig_list_seq_no.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId: ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC
 -- 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description (NOT the
 -- initial order of the day).
@@ -2953,7 +2953,7 @@ memx_memxoptions_memo_sbe_v1_7.origclordid.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId Optional: ClOrdID (11) of the previous order MEMO for Options - SBE - v1.10 COPYRIGHT
 -- MEMX LLC 2025. ALL RIGHTS RESERVED. 45 Field Offset Length Type Tag Ref Num Req'd Description
 -- (NOT the initial order of the day).
@@ -3001,7 +3001,7 @@ memx_memxoptions_memo_sbe_v1_7.origclordid_optional.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id: Party identifier/code. Printable characters only (ascii HEX 0x20 to 0x7E), with the
 -- exception of &, <, >, ” and ’.
 
@@ -3043,7 +3043,7 @@ memx_memxoptions_memo_sbe_v1_7.party_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Source: Identifies class or source of the PartyID (448) value. The exchange currently
 -- accepts the following values for this field: - 'D' for Proprietary/Custom Code
 
@@ -3082,7 +3082,7 @@ memx_memxoptions_memo_sbe_v1_7.party_id_source.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role: Identifies the type or role of the PartyID (448) specified. MEMO for Options - SBE -
 -- v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 14 3.3.7 Execution Allocations Group
 -- (Repeating Group 124) The Execution Allocations Group repeating group allows for identification
@@ -3130,7 +3130,7 @@ memx_memxoptions_memo_sbe_v1_7.party_role.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Message Count: The number of messages to be delivered in this replay
 
 memx_memxoptions_memo_sbe_v1_7.pending_message_count = {}
@@ -3158,7 +3158,7 @@ memx_memxoptions_memo_sbe_v1_7.pending_message_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Effect: Opening or closing a position.
 
 memx_memxoptions_memo_sbe_v1_7.position_effect = {}
@@ -3203,7 +3203,7 @@ memx_memxoptions_memo_sbe_v1_7.position_effect.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Position Effect Optional: Opening or closing a position.
 
 memx_memxoptions_memo_sbe_v1_7.position_effect_optional = {}
@@ -3256,7 +3256,7 @@ memx_memxoptions_memo_sbe_v1_7.position_effect_optional.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 memx_memxoptions_memo_sbe_v1_7.price = {}
@@ -3290,7 +3290,7 @@ memx_memxoptions_memo_sbe_v1_7.price.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Optional: Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10
 -- COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided
 -- Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within
@@ -3342,7 +3342,7 @@ memx_memxoptions_memo_sbe_v1_7.price_optional.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Price of the quote. Price per unit of quantity. MEMO for Options - SBE - v1.10
 -- COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 13 3.3.5 Long One Sided Quote Group The One Sided
 -- Quote repeating group allows for up to 20 one sided quotes in messages. This group is used within
@@ -3384,7 +3384,7 @@ memx_memxoptions_memo_sbe_v1_7.price_short.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Contracts in the quote.
 
 memx_memxoptions_memo_sbe_v1_7.quantity = {}
@@ -3412,7 +3412,7 @@ memx_memxoptions_memo_sbe_v1_7.quantity.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Quantity
 
 memx_memxoptions_memo_sbe_v1_7.quantity_long = {}
@@ -3440,7 +3440,7 @@ memx_memxoptions_memo_sbe_v1_7.quantity_long.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Alloc Id Optional: RefAllocID
 
 memx_memxoptions_memo_sbe_v1_7.ref_alloc_id_optional = {}
@@ -3486,7 +3486,7 @@ memx_memxoptions_memo_sbe_v1_7.ref_alloc_id_optional.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rej Reason: Code to identify reason for cancel rejection.
 
 memx_memxoptions_memo_sbe_v1_7.rej_reason = {}
@@ -3531,7 +3531,7 @@ memx_memxoptions_memo_sbe_v1_7.rej_reason.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Reject Code: The code for the rejection type
 
 memx_memxoptions_memo_sbe_v1_7.replay_reject_code = {}
@@ -3566,7 +3566,7 @@ memx_memxoptions_memo_sbe_v1_7.replay_reject_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Behavior: Defines the reprice behavior when market is locked or crossed.
 
 memx_memxoptions_memo_sbe_v1_7.reprice_behavior = {}
@@ -3607,7 +3607,7 @@ memx_memxoptions_memo_sbe_v1_7.reprice_behavior.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Frequency: Defines the frequency of a MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC
 -- 2025. ALL RIGHTS RESERVED. 38 Field Offset Length Type Tag Ref Num Req'd Description reprice. If
 -- this tag is not sent then the order will not be repriced.
@@ -3653,7 +3653,7 @@ memx_memxoptions_memo_sbe_v1_7.reprice_frequency.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Group Id: Unique identifier of a custom risk control set to be applied to this order. The
 -- UINT16 Null value (0xFFFF) disables custom risk controls. NoPartyIDs - - RepeatingGroupDimensions
 -- 453 Y The dimensions of the Repeating Group. Parties - - Parties Group N/A N The parties
@@ -3695,7 +3695,7 @@ memx_memxoptions_memo_sbe_v1_7.risk_group_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 memx_memxoptions_memo_sbe_v1_7.schema_id = {}
@@ -3727,7 +3727,7 @@ memx_memxoptions_memo_sbe_v1_7.schema_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Alloc Id: Contains the AllocID from the original Allocation Instruction request MEMO
 -- for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 75 Field Offset Length
 -- Type Tag Ref Num Req'd Description supplied by the customer RefAllocID 57 20 CHAR 72 C Required
@@ -3772,7 +3772,7 @@ memx_memxoptions_memo_sbe_v1_7.secondary_alloc_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: The OptionsSecurityID of the tradable options product for the quote. The Underlier
 -- for all quotes in the repeating group must match the Underlier of the first quote in the
 -- repeating group.
@@ -3815,7 +3815,7 @@ memx_memxoptions_memo_sbe_v1_7.security_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Time of message transmission always expressed in UTC (Universal Time Coordinated,
 -- also known as GMT)
 
@@ -3844,7 +3844,7 @@ memx_memxoptions_memo_sbe_v1_7.sending_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The identifier for the session for which data is desired
 
 memx_memxoptions_memo_sbe_v1_7.session_id = {}
@@ -3872,7 +3872,7 @@ memx_memxoptions_memo_sbe_v1_7.session_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the quote.
 
 memx_memxoptions_memo_sbe_v1_7.side = {}
@@ -3920,7 +3920,7 @@ memx_memxoptions_memo_sbe_v1_7.side.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: Side of the quote.
 
 memx_memxoptions_memo_sbe_v1_7.side_optional = {}
@@ -3976,7 +3976,7 @@ memx_memxoptions_memo_sbe_v1_7.side_optional.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Reject Code: The code for the rejection type
 
 memx_memxoptions_memo_sbe_v1_7.stream_reject_code = {}
@@ -4010,7 +4010,7 @@ memx_memxoptions_memo_sbe_v1_7.stream_reject_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supported Request Mode: The request mode that this connection supports
 
 memx_memxoptions_memo_sbe_v1_7.supported_request_mode = {}
@@ -4044,7 +4044,7 @@ memx_memxoptions_memo_sbe_v1_7.supported_request_mode.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 memx_memxoptions_memo_sbe_v1_7.symbol = {}
@@ -4085,7 +4085,7 @@ memx_memxoptions_memo_sbe_v1_7.symbol.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 memx_memxoptions_memo_sbe_v1_7.template_id = {}
@@ -4151,7 +4151,7 @@ memx_memxoptions_memo_sbe_v1_7.template_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Defines the time during which an order is eligible for execution.
 
 memx_memxoptions_memo_sbe_v1_7.time_in_force = {}
@@ -4196,7 +4196,7 @@ memx_memxoptions_memo_sbe_v1_7.time_in_force.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Login Token
 
 memx_memxoptions_memo_sbe_v1_7.token = {}
@@ -4224,7 +4224,7 @@ memx_memxoptions_memo_sbe_v1_7.token.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Type: Login Token type
 
 memx_memxoptions_memo_sbe_v1_7.token_type = {}
@@ -4252,7 +4252,7 @@ memx_memxoptions_memo_sbe_v1_7.token_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Affected Orders: The number or orders cancelled.
 
 memx_memxoptions_memo_sbe_v1_7.total_affected_orders = {}
@@ -4280,7 +4280,7 @@ memx_memxoptions_memo_sbe_v1_7.total_affected_orders.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sequence Count: The count of messages that were sent on this stream
 
 memx_memxoptions_memo_sbe_v1_7.total_sequence_count = {}
@@ -4308,7 +4308,7 @@ memx_memxoptions_memo_sbe_v1_7.total_sequence_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: YYYYMMDD NoExecs - - RepeatingGroupDimensions 124 Y Number of Trades being allocated
 -- (always 1) MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 77 Field
 -- Offset Length Type Tag Ref Num Req'd Description ExecutionAllocations - -
@@ -4359,7 +4359,7 @@ memx_memxoptions_memo_sbe_v1_7.trade_date.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: TrdMatchID of the original Trade
 
 memx_memxoptions_memo_sbe_v1_7.trade_id = {}
@@ -4387,7 +4387,7 @@ memx_memxoptions_memo_sbe_v1_7.trade_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Capacity: Trading Capacity of allocation
 
 memx_memxoptions_memo_sbe_v1_7.trading_capacity = {}
@@ -4426,7 +4426,7 @@ memx_memxoptions_memo_sbe_v1_7.trading_capacity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: The time at which the transaction occurred. UTC timestamp since epoch with
 -- nanosecond precision.
 
@@ -4455,7 +4455,7 @@ memx_memxoptions_memo_sbe_v1_7.transact_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id: Identifier assigned to the Trade by the matching system.
 
 memx_memxoptions_memo_sbe_v1_7.trd_match_id = {}
@@ -4483,7 +4483,7 @@ memx_memxoptions_memo_sbe_v1_7.trd_match_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlier: The Underlying symbol on which to cancel orders. If UnderlyingOrSeries is set to
 -- CancelAllOnSeries, cancels will be limited in scope for the OptionsSecurityID provided on this
 -- message.
@@ -4526,7 +4526,7 @@ memx_memxoptions_memo_sbe_v1_7.underlier.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlier Optional: The Underlying symbol on which to cancel orders. If UnderlyingOrSeries is set
 -- to CancelAllOnSeries, cancels will be limited in scope for the OptionsSecurityID provided on this
 -- message.
@@ -4574,7 +4574,7 @@ memx_memxoptions_memo_sbe_v1_7.underlier_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Or Series: If UnderlyingOrSeries is set to CancelAllOnSeries then OptionsSecurityID
 -- must be provided to denote the specific option series (root, put/call, expiration, and strike
 -- price) to cancel orders on. This option must be a series of the provided underlying symbol. If
@@ -4612,7 +4612,7 @@ memx_memxoptions_memo_sbe_v1_7.underlying_or_series.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Or Series Optional: If UnderlyingOrSeries is set to CancelAllOnSeries then
 -- OptionsSecurityID must be provided to denote the specific option series (root, put/call,
 -- expiration, and strike price) to cancel orders on. This option must be a series of the provided
@@ -4657,7 +4657,7 @@ memx_memxoptions_memo_sbe_v1_7.underlying_or_series_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Status: Reason for notification.
 
 memx_memxoptions_memo_sbe_v1_7.user_status = {}
@@ -4691,7 +4691,7 @@ memx_memxoptions_memo_sbe_v1_7.user_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 memx_memxoptions_memo_sbe_v1_7.version = {}
@@ -4728,7 +4728,7 @@ end
 -- Dissect Memx MemxOptions Memo Sbe 1.7
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Bulk Clear Lockout Accepted Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_bulk_clear_lockout_accepted_message = {}
@@ -4774,7 +4774,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_bulk_clear_lockout_accepted_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Bulk Clear Lockout Reject Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_bulk_clear_lockout_reject_message = {}
@@ -4824,7 +4824,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_bulk_clear_lockout_reject_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Clear Lockout Done Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_clear_lockout_done_message = {}
@@ -4882,7 +4882,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_clear_lockout_done_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Clear Lockout Reject Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_clear_lockout_reject_message = {}
@@ -4940,7 +4940,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_clear_lockout_reject_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Notification Message
 
 memx_memxoptions_memo_sbe_v1_7.user_notification_message = {}
@@ -4986,7 +4986,7 @@ memx_memxoptions_memo_sbe_v1_7.user_notification_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nested Parties Group: Parties
 
 memx_memxoptions_memo_sbe_v1_7.nested_parties_group = {}
@@ -5042,7 +5042,7 @@ memx_memxoptions_memo_sbe_v1_7.nested_parties_group.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repeating Group Dimensions
 
 memx_memxoptions_memo_sbe_v1_7.repeating_group_dimensions = {}
@@ -5088,7 +5088,7 @@ memx_memxoptions_memo_sbe_v1_7.repeating_group_dimensions.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nested Parties Groups: Parties Block
 
 memx_memxoptions_memo_sbe_v1_7.nested_parties_groups = {}
@@ -5147,7 +5147,7 @@ memx_memxoptions_memo_sbe_v1_7.nested_parties_groups.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reported Allocations Group: ReportedAllocations
 
 memx_memxoptions_memo_sbe_v1_7.reported_allocations_group = {}
@@ -5215,7 +5215,7 @@ memx_memxoptions_memo_sbe_v1_7.reported_allocations_group.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reported Allocations Groups: ReportedAllocations Block
 
 memx_memxoptions_memo_sbe_v1_7.reported_allocations_groups = {}
@@ -5275,7 +5275,7 @@ memx_memxoptions_memo_sbe_v1_7.reported_allocations_groups.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Allocations Group: ExecutionAllocations
 
 memx_memxoptions_memo_sbe_v1_7.execution_allocations_group = {}
@@ -5331,7 +5331,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_allocations_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Allocations Groups: ExecutionAllocations Block
 
 memx_memxoptions_memo_sbe_v1_7.execution_allocations_groups = {}
@@ -5390,7 +5390,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_allocations_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Instruction Alert Message
 
 memx_memxoptions_memo_sbe_v1_7.allocation_instruction_alert_message = {}
@@ -5487,7 +5487,7 @@ memx_memxoptions_memo_sbe_v1_7.allocation_instruction_alert_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Instruction Ack Message
 
 memx_memxoptions_memo_sbe_v1_7.allocation_instruction_ack_message = {}
@@ -5574,7 +5574,7 @@ memx_memxoptions_memo_sbe_v1_7.allocation_instruction_ack_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message
 
 memx_memxoptions_memo_sbe_v1_7.order_cancel_reject_message = {}
@@ -5640,7 +5640,7 @@ memx_memxoptions_memo_sbe_v1_7.order_cancel_reject_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Done Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_done_message = {}
@@ -5694,7 +5694,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_done_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Inst: MassCancelInstType bit set
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_inst = {}
@@ -5756,7 +5756,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_inst.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_reject_message = {}
@@ -5830,7 +5830,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_reject_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Mass Cancel Message
 
 memx_memxoptions_memo_sbe_v1_7.pending_mass_cancel_message = {}
@@ -5904,7 +5904,7 @@ memx_memxoptions_memo_sbe_v1_7.pending_mass_cancel_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Restatement Message: ExecutionReport_RestatementMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_restatement_message = {}
@@ -6002,7 +6002,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_restatement_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Break Message: ExecutionReport_TradeBreakMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_trade_break_message = {}
@@ -6080,7 +6080,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_trade_break_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Correction Message: ExecutionReport_TradeCorrectionMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_trade_correction_message = {}
@@ -6166,7 +6166,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_trade_correction_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Replaced Message: ExecutionReport_ReplacedMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_replaced_message = {}
@@ -6268,7 +6268,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_replaced_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Replace Message: ExecutionReport_PendingReplaceMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_pending_replace_message = {}
@@ -6362,7 +6362,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_pending_replace_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Canceled Message: ExecutionReport_CanceledMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_canceled_message = {}
@@ -6456,7 +6456,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_canceled_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Cancel Message: ExecutionReport_PendingCancelMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_pending_cancel_message = {}
@@ -6534,7 +6534,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_pending_cancel_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parties Group: Parties
 
 memx_memxoptions_memo_sbe_v1_7.parties_group = {}
@@ -6590,7 +6590,7 @@ memx_memxoptions_memo_sbe_v1_7.parties_group.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parties Groups: Parties Block
 
 memx_memxoptions_memo_sbe_v1_7.parties_groups = {}
@@ -6649,7 +6649,7 @@ memx_memxoptions_memo_sbe_v1_7.parties_groups.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Message: ExecutionReport_TradeMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_trade_message = {}
@@ -6791,7 +6791,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_trade_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Rejected Message: ExecutionReport_RejectedMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_rejected_message = {}
@@ -6869,7 +6869,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_rejected_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Bulk Quote Component New Message: ExecutionReport_BulkQuote_ComponentNewMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_bulk_quote_component_new_message = {}
@@ -6959,7 +6959,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_bulk_quote_component_new_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst: ExecInstType bit set
 
 memx_memxoptions_memo_sbe_v1_7.exec_inst = {}
@@ -7021,7 +7021,7 @@ memx_memxoptions_memo_sbe_v1_7.exec_inst.dissect = function(buffer, offset, pack
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Bulk Quote Pending New Message: ExecutionReport_BulkQuote_PendingNewMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_bulk_quote_pending_new_message = {}
@@ -7128,7 +7128,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_bulk_quote_pending_new_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report New Message: ExecutionReport_NewMessage
 
 memx_memxoptions_memo_sbe_v1_7.execution_report_new_message = {}
@@ -7295,7 +7295,7 @@ memx_memxoptions_memo_sbe_v1_7.execution_report_new_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Memo message body sent by Memx to the firm
 
 memx_memxoptions_memo_sbe_v1_7.server_payload = {}
@@ -7337,7 +7337,7 @@ memx_memxoptions_memo_sbe_v1_7.server_payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 memx_memxoptions_memo_sbe_v1_7.sbe_header = {}
@@ -7395,7 +7395,7 @@ memx_memxoptions_memo_sbe_v1_7.sbe_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sbe Message: Sbe message sent by Memx to the firm
 
 memx_memxoptions_memo_sbe_v1_7.server_sbe_message = {}
@@ -7453,7 +7453,7 @@ memx_memxoptions_memo_sbe_v1_7.server_sbe_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Memx Tcp sequenced message
 
 memx_memxoptions_memo_sbe_v1_7.sequenced_message = {}
@@ -7500,7 +7500,7 @@ memx_memxoptions_memo_sbe_v1_7.sequenced_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Complete Message: Memx Tcp Stream Complete Message
 
 memx_memxoptions_memo_sbe_v1_7.stream_complete_message = {}
@@ -7542,7 +7542,7 @@ memx_memxoptions_memo_sbe_v1_7.stream_complete_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Rejected Message: Memx Tcp Stream Rejected Message
 
 memx_memxoptions_memo_sbe_v1_7.stream_rejected_message = {}
@@ -7584,7 +7584,7 @@ memx_memxoptions_memo_sbe_v1_7.stream_rejected_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Begin Message: Memx Tcp Stream Begin Message
 
 memx_memxoptions_memo_sbe_v1_7.stream_begin_message = {}
@@ -7630,7 +7630,7 @@ memx_memxoptions_memo_sbe_v1_7.stream_begin_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: Memx Tcp Replay Complete Message
 
 memx_memxoptions_memo_sbe_v1_7.replay_complete_message = {}
@@ -7672,7 +7672,7 @@ memx_memxoptions_memo_sbe_v1_7.replay_complete_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Rejected Message: Memx Tcp Replay Rejected Message
 
 memx_memxoptions_memo_sbe_v1_7.replay_rejected_message = {}
@@ -7714,7 +7714,7 @@ memx_memxoptions_memo_sbe_v1_7.replay_rejected_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Begin Message: Memx Tcp Replay Begin Message
 
 memx_memxoptions_memo_sbe_v1_7.replay_begin_message = {}
@@ -7760,7 +7760,7 @@ memx_memxoptions_memo_sbe_v1_7.replay_begin_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session Message: Memx Tcp Start of Session Message
 
 memx_memxoptions_memo_sbe_v1_7.start_of_session_message = {}
@@ -7802,7 +7802,7 @@ memx_memxoptions_memo_sbe_v1_7.start_of_session_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: Memx Tcp Login Rejected Message
 
 memx_memxoptions_memo_sbe_v1_7.login_rejected_message = {}
@@ -7844,7 +7844,7 @@ memx_memxoptions_memo_sbe_v1_7.login_rejected_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: Memx Tcp Login Accepted Message
 
 memx_memxoptions_memo_sbe_v1_7.login_accepted_message = {}
@@ -7886,7 +7886,7 @@ memx_memxoptions_memo_sbe_v1_7.login_accepted_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by Memx to the firm, dispatched on the message type
 
 memx_memxoptions_memo_sbe_v1_7.server_data = {}
@@ -7915,7 +7915,7 @@ memx_memxoptions_memo_sbe_v1_7.server_data.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Tcp Common Header
 
 memx_memxoptions_memo_sbe_v1_7.common_header = {}
@@ -7961,7 +7961,7 @@ memx_memxoptions_memo_sbe_v1_7.common_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Memx Tcp packet sent by Memx to the firm
 
 memx_memxoptions_memo_sbe_v1_7.server_packet = {}
@@ -7987,7 +7987,7 @@ memx_memxoptions_memo_sbe_v1_7.server_packet.dissect = function(buffer, packet, 
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Allocations Group: RequestedAllocations
 
 memx_memxoptions_memo_sbe_v1_7.requested_allocations_group = {}
@@ -8050,7 +8050,7 @@ memx_memxoptions_memo_sbe_v1_7.requested_allocations_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Allocations Groups: RequestedAllocations Block
 
 memx_memxoptions_memo_sbe_v1_7.requested_allocations_groups = {}
@@ -8110,7 +8110,7 @@ memx_memxoptions_memo_sbe_v1_7.requested_allocations_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Allocation Instruction Message
 
 memx_memxoptions_memo_sbe_v1_7.allocation_instruction_message = {}
@@ -8197,7 +8197,7 @@ memx_memxoptions_memo_sbe_v1_7.allocation_instruction_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Bulk Clear Lockouts By Efid Or Underlier Request Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_bulk_clear_lockouts_by_efid_or_underlier_request_message = {}
@@ -8251,7 +8251,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_bulk_clear_lockouts_by_efid_or_underl
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Bulk Clear All Lockouts Request Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_bulk_clear_all_lockouts_request_message = {}
@@ -8297,7 +8297,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_bulk_clear_all_lockouts_request_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Clear Lockout Request Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_clear_lockout_request_message = {}
@@ -8351,7 +8351,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_clear_lockout_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Message
 
 memx_memxoptions_memo_sbe_v1_7.mass_cancel_request_message = {}
@@ -8421,7 +8421,7 @@ memx_memxoptions_memo_sbe_v1_7.mass_cancel_request_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message
 
 memx_memxoptions_memo_sbe_v1_7.order_cancel_request_message = {}
@@ -8487,7 +8487,7 @@ memx_memxoptions_memo_sbe_v1_7.order_cancel_request_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Request Message
 
 memx_memxoptions_memo_sbe_v1_7.order_cancel_replace_request_message = {}
@@ -8565,7 +8565,7 @@ memx_memxoptions_memo_sbe_v1_7.order_cancel_replace_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long One Sided Quotes Group: Quotes
 
 memx_memxoptions_memo_sbe_v1_7.long_one_sided_quotes_group = {}
@@ -8629,7 +8629,7 @@ memx_memxoptions_memo_sbe_v1_7.long_one_sided_quotes_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long One Sided Quotes Groups: Quotes Block
 
 memx_memxoptions_memo_sbe_v1_7.long_one_sided_quotes_groups = {}
@@ -8688,7 +8688,7 @@ memx_memxoptions_memo_sbe_v1_7.long_one_sided_quotes_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long One Sided Bulk Quote Message
 
 memx_memxoptions_memo_sbe_v1_7.long_one_sided_bulk_quote_message = {}
@@ -8785,7 +8785,7 @@ memx_memxoptions_memo_sbe_v1_7.long_one_sided_bulk_quote_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- One Sided Quotes Group: Quotes
 
 memx_memxoptions_memo_sbe_v1_7.one_sided_quotes_group = {}
@@ -8849,7 +8849,7 @@ memx_memxoptions_memo_sbe_v1_7.one_sided_quotes_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- One Sided Quotes Groups: Quotes Block
 
 memx_memxoptions_memo_sbe_v1_7.one_sided_quotes_groups = {}
@@ -8908,7 +8908,7 @@ memx_memxoptions_memo_sbe_v1_7.one_sided_quotes_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short One Sided Bulk Quote Message
 
 memx_memxoptions_memo_sbe_v1_7.short_one_sided_bulk_quote_message = {}
@@ -9005,7 +9005,7 @@ memx_memxoptions_memo_sbe_v1_7.short_one_sided_bulk_quote_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Two Sided Quotes Group: Quotes
 
 memx_memxoptions_memo_sbe_v1_7.long_two_sided_quotes_group = {}
@@ -9073,7 +9073,7 @@ memx_memxoptions_memo_sbe_v1_7.long_two_sided_quotes_group.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Two Sided Quotes Groups: Quotes Block
 
 memx_memxoptions_memo_sbe_v1_7.long_two_sided_quotes_groups = {}
@@ -9132,7 +9132,7 @@ memx_memxoptions_memo_sbe_v1_7.long_two_sided_quotes_groups.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Two Sided Bulk Quote Message
 
 memx_memxoptions_memo_sbe_v1_7.long_two_sided_bulk_quote_message = {}
@@ -9229,7 +9229,7 @@ memx_memxoptions_memo_sbe_v1_7.long_two_sided_bulk_quote_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Sided Quotes Group: Quotes
 
 memx_memxoptions_memo_sbe_v1_7.two_sided_quotes_group = {}
@@ -9297,7 +9297,7 @@ memx_memxoptions_memo_sbe_v1_7.two_sided_quotes_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Two Sided Quotes Groups: Quotes Block
 
 memx_memxoptions_memo_sbe_v1_7.two_sided_quotes_groups = {}
@@ -9356,7 +9356,7 @@ memx_memxoptions_memo_sbe_v1_7.two_sided_quotes_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Two Sided Bulk Quote Message
 
 memx_memxoptions_memo_sbe_v1_7.short_two_sided_bulk_quote_message = {}
@@ -9453,7 +9453,7 @@ memx_memxoptions_memo_sbe_v1_7.short_two_sided_bulk_quote_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Message
 
 memx_memxoptions_memo_sbe_v1_7.new_order_single_message = {}
@@ -9585,7 +9585,7 @@ memx_memxoptions_memo_sbe_v1_7.new_order_single_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Memo message body sent by the firm to Memx
 
 memx_memxoptions_memo_sbe_v1_7.client_payload = {}
@@ -9616,7 +9616,7 @@ memx_memxoptions_memo_sbe_v1_7.client_payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sbe Message: Sbe message sent by the firm to Memx
 
 memx_memxoptions_memo_sbe_v1_7.client_sbe_message = {}
@@ -9674,7 +9674,7 @@ memx_memxoptions_memo_sbe_v1_7.client_sbe_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Memx Tcp unsequenced message
 
 memx_memxoptions_memo_sbe_v1_7.unsequenced_message = {}
@@ -9721,7 +9721,7 @@ memx_memxoptions_memo_sbe_v1_7.unsequenced_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Request Message: Memx Tcp Stream Request message
 
 memx_memxoptions_memo_sbe_v1_7.stream_request_message = {}
@@ -9767,7 +9767,7 @@ memx_memxoptions_memo_sbe_v1_7.stream_request_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay All Request Message: Memx Tcp Replay All Request message
 
 memx_memxoptions_memo_sbe_v1_7.replay_all_request_message = {}
@@ -9809,7 +9809,7 @@ memx_memxoptions_memo_sbe_v1_7.replay_all_request_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Memx Tcp Replay Request message
 
 memx_memxoptions_memo_sbe_v1_7.replay_request_message = {}
@@ -9859,7 +9859,7 @@ memx_memxoptions_memo_sbe_v1_7.replay_request_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Memx Tcp Login message
 
 memx_memxoptions_memo_sbe_v1_7.login_request_message = {}
@@ -9905,7 +9905,7 @@ memx_memxoptions_memo_sbe_v1_7.login_request_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data: Session message body sent by the firm to Memx, dispatched on the message type
 
 memx_memxoptions_memo_sbe_v1_7.client_data = {}
@@ -9929,7 +9929,7 @@ memx_memxoptions_memo_sbe_v1_7.client_data.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Memx Tcp packet sent by the firm to Memx
 
 memx_memxoptions_memo_sbe_v1_7.client_packet = {}

@@ -251,7 +251,7 @@ end
 -- Nasdaq NsmEquities TotalView AsciiItch 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -292,7 +292,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.accepted_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.accepted_session = {}
@@ -317,7 +317,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.accepted_session.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Shares: The number of shares canceled.
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.canceled_shares = {}
@@ -357,7 +357,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.canceled_shares.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.client_packet_type = {}
@@ -393,7 +393,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.client_packet_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker Code: The four-letter symbol of the firm that executed this order if the executing
 -- order was not entered directly on NASDAQ. Blank filled if an NASDAQ subscriber entered the
 -- executing order directly on NASDAQ.
@@ -430,7 +430,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.contra_broker_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display: "Y" = displayed in NASDAQ. The "S" value is no longer supported as of the NASDAQ/INET
 -- merger.
 
@@ -463,7 +463,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.display.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See System Event Codes.
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.event_code = {}
@@ -496,7 +496,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.event_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: The number of shares executed.
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.executed_shares = {}
@@ -536,7 +536,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.executed_shares.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Indicates the NASDAQ generated session-unique Match Number of this execution. The
 -- match number is also referenced in the Trade Break Message.
 
@@ -577,7 +577,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.match_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.message_type = {}
@@ -614,7 +614,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to this new order. Increasing, but
 -- not necessarily sequential.
 
@@ -655,7 +655,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.order_reference_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.password = {}
@@ -680,7 +680,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.password.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The limit price of the order. 9 whole number places, a decimal point, and 10 decimal
 -- digits.
 
@@ -721,7 +721,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.reject_reason_code = {}
@@ -749,7 +749,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.reject_reason_code.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -790,7 +790,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.requested_sequence_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -816,7 +816,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.requested_session.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.server_packet_type = {}
@@ -852,7 +852,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.server_packet_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Total number of shares being added to the book (may be less than the number of shares
 -- entered).
 
@@ -893,7 +893,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.shares.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: "B" = buy order. "S" = sell order.
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.side = {}
@@ -926,7 +926,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.side.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soup Lf: Terminating line feed character
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.soup_lf = {}
@@ -958,7 +958,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.soup_lf.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Stock symbol right padded with spaces.
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.stock = {}
@@ -983,7 +983,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.stock.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free form human readable text
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.text = {}
@@ -1004,7 +1004,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.text.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Hundredths of a second past midnight Eastern the message was generated
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.timestamp = {}
@@ -1075,7 +1075,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Raw unsequenced message bytes
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.unsequenced_message = {}
@@ -1096,7 +1096,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.unsequenced_message.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.username = {}
@@ -1126,7 +1126,7 @@ end
 -- Dissect Nasdaq NsmEquities TotalView AsciiItch 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: The Broken Trade message is sent whenever an execution on NASDAQ is broken.
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.broken_trade_message = {}
@@ -1168,7 +1168,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.broken_trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: The Trade Message provides information about execution events that involve orders
 -- not visible on the NASDAQ book. A Trade Message is transmitted each time a hidden order is
 -- executed in whole or in part.
@@ -1236,7 +1236,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of being canceled in whole or in part.
 
@@ -1283,7 +1283,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.order_cancel_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever an order on the book is executed in whole
 -- or in part. The execution price is always the limit price of the order already on the book.
 
@@ -1338,7 +1338,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.order_executed_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An Add Order Message indicates that a new order has been accepted by the
 -- NASDAQ system and added onto the book. It includes a session-unique Order Reference Number
 -- assigned by NASDAQ to the order, all other fields were specified by the party who entered the
@@ -1403,7 +1403,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.add_order_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages signal events that affect the entire NASDAQ system.
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.system_event_message = {}
@@ -1445,7 +1445,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.system_event_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.sequenced_message = {}
@@ -1470,7 +1470,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.sequenced_message.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Header: Time and type carried ahead of every sequenced Itch message
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.sequenced_message_header = {}
@@ -1516,7 +1516,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.sequenced_message_header.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol.
@@ -1576,7 +1576,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.sequenced_data_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupTcp server sends this packet in response to an invalid Login
 -- Request Packet from the client.
 
@@ -1619,7 +1619,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.login_rejected_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupTcp server sends a Login Accepted Packet in response to receiving
 -- a valid Login Request from the client.
 
@@ -1666,7 +1666,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.login_accepted_packet.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems.
 
@@ -1718,7 +1718,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.debug_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.server_payload = {}
@@ -1741,7 +1741,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.server_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: SoupTcp Packet Header sent by the server
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.server_packet_header = {}
@@ -1783,7 +1783,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.server_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Frame: One SoupTcp packet sent by the server, closed by a line feed
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.server_frame = {}
@@ -1869,7 +1869,7 @@ local server_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupTcp Packet
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.server_packet = {}
@@ -1909,7 +1909,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.server_packet.dissect = function(buf
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server. These messages are not sequenced and
 -- may be lost in the event of a socket failure.
@@ -1962,7 +1962,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.unsequenced_data_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupTcp client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server.
 
@@ -2017,7 +2017,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.login_request_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.client_payload = {}
@@ -2039,7 +2039,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.client_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: SoupTcp Packet Header sent by the client
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.client_packet_header = {}
@@ -2081,7 +2081,7 @@ nasdaq_nsmequities_totalview_asciiitch_v1_0.client_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Frame: One SoupTcp packet sent by the client, closed by a line feed
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.client_frame = {}
@@ -2167,7 +2167,7 @@ local client_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupTcp Packet
 
 nasdaq_nsmequities_totalview_asciiitch_v1_0.client_packet = {}

@@ -237,7 +237,7 @@ end
 -- Nasdaq Index Gids Itch 1.0.i Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Type: The primary asset class for the Instrument ID. Refer to Appendix A for allowable
 -- values.
 
@@ -300,7 +300,7 @@ nasdaq_index_gids_itch_v1_0_i.asset_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Date: Inception date of the index.
 
 nasdaq_index_gids_itch_v1_0_i.base_date = {}
@@ -331,7 +331,7 @@ nasdaq_index_gids_itch_v1_0_i.base_date.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Value: Index value at inception.
 
 nasdaq_index_gids_itch_v1_0_i.base_value = {}
@@ -365,7 +365,7 @@ nasdaq_index_gids_itch_v1_0_i.base_value.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Brand: The Index brand name for the Instrument ID. Refer to Appendix A for allowable values.
 
 nasdaq_index_gids_itch_v1_0_i.brand = {}
@@ -421,7 +421,7 @@ nasdaq_index_gids_itch_v1_0_i.brand.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon: Denotes the index coupon value calculated as the weighted average.
 
 nasdaq_index_gids_itch_v1_0_i.coupon = {}
@@ -455,7 +455,7 @@ nasdaq_index_gids_itch_v1_0_i.coupon.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: The ISO 4217 Currency Code for the Instrument ID.
 
 nasdaq_index_gids_itch_v1_0_i.currency = {}
@@ -480,7 +480,7 @@ nasdaq_index_gids_itch_v1_0_i.currency.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dissemination Flag: Flag to indicate if the index detail messages will be disseminated via GIDS
 -- 2.0 for the Instrument ID during the current system date.
 
@@ -514,7 +514,7 @@ nasdaq_index_gids_itch_v1_0_i.dissemination_flag.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duration: Denotes the Instrument duration value calculated as the weighted average according to
 -- Macaulay's duration
 
@@ -549,7 +549,7 @@ nasdaq_index_gids_itch_v1_0_i.duration.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ecs: Estimated Cash Per Share.
 
 nasdaq_index_gids_itch_v1_0_i.ecs = {}
@@ -583,7 +583,7 @@ nasdaq_index_gids_itch_v1_0_i.ecs.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ecu: Estimated Cash Per Creation Unit.
 
 nasdaq_index_gids_itch_v1_0_i.ecu = {}
@@ -617,7 +617,7 @@ nasdaq_index_gids_itch_v1_0_i.ecu.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Date: Effective Date to which the information should be applied
 
 nasdaq_index_gids_itch_v1_0_i.effective_date = {}
@@ -648,7 +648,7 @@ nasdaq_index_gids_itch_v1_0_i.effective_date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eod Value: end of day value
 
 nasdaq_index_gids_itch_v1_0_i.eod_value = {}
@@ -682,7 +682,7 @@ nasdaq_index_gids_itch_v1_0_i.eod_value.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Cash Per Cu Symbol: Symbol identifying the Estimated Cash Per Creation Unit
 
 nasdaq_index_gids_itch_v1_0_i.estimated_cash_per_cu_symbol = {}
@@ -707,7 +707,7 @@ nasdaq_index_gids_itch_v1_0_i.estimated_cash_per_cu_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Estimated Cash Per Share Symbol: Symbol identifying the Estimated Cash Per Share - Net Accrued
 -- Dividend.
 
@@ -733,7 +733,7 @@ nasdaq_index_gids_itch_v1_0_i.estimated_cash_per_share_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Ipv Symbol: Symbol identifying the Intraday Portfolio Value (IPV) to be disseminated in the
 -- ETP IPV Value message.
 
@@ -759,7 +759,7 @@ nasdaq_index_gids_itch_v1_0_i.etp_ipv_symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Name: ETP Instrument Name
 
 nasdaq_index_gids_itch_v1_0_i.etp_name = {}
@@ -780,7 +780,7 @@ nasdaq_index_gids_itch_v1_0_i.etp_name.dissect = function(buffer, offset, packet
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Name Length: Length of the following Name
 
 nasdaq_index_gids_itch_v1_0_i.etp_name_length = {}
@@ -808,7 +808,7 @@ nasdaq_index_gids_itch_v1_0_i.etp_name_length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Trading Symbol: Denotes the ETP instrument trading symbol as assigned by the listing market.
 
 nasdaq_index_gids_itch_v1_0_i.etp_trading_symbol = {}
@@ -833,7 +833,7 @@ nasdaq_index_gids_itch_v1_0_i.etp_trading_symbol.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the GIDS system event code.
 
 nasdaq_index_gids_itch_v1_0_i.event_code = {}
@@ -870,7 +870,7 @@ nasdaq_index_gids_itch_v1_0_i.event_code.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product Type: The financial product code associated with the instrument ID. Refer to
 -- Appendix A for allowable values.
 
@@ -930,7 +930,7 @@ nasdaq_index_gids_itch_v1_0_i.financial_product_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frequency: Denotes the Index frequency code associated with the Instrument ID.
 
 nasdaq_index_gids_itch_v1_0_i.frequency = {}
@@ -1010,7 +1010,7 @@ nasdaq_index_gids_itch_v1_0_i.frequency.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Geography: Denotes the Index Geography code associated with the Instrument ID. Refer to Appendix
 -- A for allowable values.
 
@@ -1130,7 +1130,7 @@ nasdaq_index_gids_itch_v1_0_i.geography.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High: calculated high value
 
 nasdaq_index_gids_itch_v1_0_i.high = {}
@@ -1164,7 +1164,7 @@ nasdaq_index_gids_itch_v1_0_i.high.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Calculation Method: Denotes the Index Calculation Method code associated with the
 -- Instrument ID.
 
@@ -1281,7 +1281,7 @@ nasdaq_index_gids_itch_v1_0_i.index_calculation_method.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Settlement Type: Denotes the Index Settlement Type. Populated for Index Settlement Symbols
 -- only.
 
@@ -1323,7 +1323,7 @@ nasdaq_index_gids_itch_v1_0_i.index_settlement_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Usage: Denotes the current Index usage code associated with the Instrument ID.
 
 nasdaq_index_gids_itch_v1_0_i.index_usage = {}
@@ -1357,7 +1357,7 @@ nasdaq_index_gids_itch_v1_0_i.index_usage.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry Mic: The ISO 10383 Market Identification Code (MIC) of the component security's primary
 -- listing market.
 
@@ -1383,7 +1383,7 @@ nasdaq_index_gids_itch_v1_0_i.industry_mic.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: The instrument identifier for the Index.
 
 nasdaq_index_gids_itch_v1_0_i.instrument_id = {}
@@ -1408,7 +1408,7 @@ nasdaq_index_gids_itch_v1_0_i.instrument_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Name: The Instrument Name or Index Name.
 
 nasdaq_index_gids_itch_v1_0_i.instrument_name = {}
@@ -1429,7 +1429,7 @@ nasdaq_index_gids_itch_v1_0_i.instrument_name.dissect = function(buffer, offset,
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipv Or Iiv Symbol: Denotes the instrument identifier for the ETP in the directory message.
 
 nasdaq_index_gids_itch_v1_0_i.ipv_or_iiv_symbol = {}
@@ -1454,7 +1454,7 @@ nasdaq_index_gids_itch_v1_0_i.ipv_or_iiv_symbol.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipv Symbol: Denotes the IPV or IIV symbol for the ETP.
 
 nasdaq_index_gids_itch_v1_0_i.ipv_symbol = {}
@@ -1479,7 +1479,7 @@ nasdaq_index_gids_itch_v1_0_i.ipv_symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipv Value: The current calculated value for the IPV symbol.
 
 nasdaq_index_gids_itch_v1_0_i.ipv_value = {}
@@ -1513,7 +1513,7 @@ nasdaq_index_gids_itch_v1_0_i.ipv_value.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Mic: The ISO 10383 Market Identification Code (MIC) of the component security's primary
 -- listing market.
 
@@ -1539,7 +1539,7 @@ nasdaq_index_gids_itch_v1_0_i.issue_mic.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Name: The issue name for the component security, as defined by the Issue MIC.
 
 nasdaq_index_gids_itch_v1_0_i.issue_name = {}
@@ -1560,7 +1560,7 @@ nasdaq_index_gids_itch_v1_0_i.issue_name.dissect = function(buffer, offset, pack
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol: The security trading symbol for the component security, as assigned by the Issue
 -- MIC.
 
@@ -1586,7 +1586,7 @@ nasdaq_index_gids_itch_v1_0_i.issue_symbol.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low: calculated low value
 
 nasdaq_index_gids_itch_v1_0_i.low = {}
@@ -1620,7 +1620,7 @@ nasdaq_index_gids_itch_v1_0_i.low.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Cap Size: The Index market capitalization size for the Instrument ID. Refer to Appendix A
 -- for allowable values.
 
@@ -1671,7 +1671,7 @@ nasdaq_index_gids_itch_v1_0_i.market_cap_size.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: For ETN products this will represent when the ETN reaches maturity. Populated for
 -- ETN products only.
 
@@ -1703,7 +1703,7 @@ nasdaq_index_gids_itch_v1_0_i.maturity_date.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_index_gids_itch_v1_0_i.message_count = {}
@@ -1731,7 +1731,7 @@ nasdaq_index_gids_itch_v1_0_i.message_count.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_index_gids_itch_v1_0_i.message_length = {}
@@ -1759,7 +1759,7 @@ nasdaq_index_gids_itch_v1_0_i.message_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_index_gids_itch_v1_0_i.message_type = {}
@@ -1802,7 +1802,7 @@ nasdaq_index_gids_itch_v1_0_i.message_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name Length: The number of bytes for the Instrument Name field to follow.
 
 nasdaq_index_gids_itch_v1_0_i.name_length = {}
@@ -1830,7 +1830,7 @@ nasdaq_index_gids_itch_v1_0_i.name_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Reflects nanosecond portion of timestamp.
 
 nasdaq_index_gids_itch_v1_0_i.nanoseconds = {}
@@ -1858,7 +1858,7 @@ nasdaq_index_gids_itch_v1_0_i.nanoseconds.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nav: Net Asset Value per Creation Unit
 
 nasdaq_index_gids_itch_v1_0_i.nav = {}
@@ -1892,7 +1892,7 @@ nasdaq_index_gids_itch_v1_0_i.nav.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nav Symbol: Symbol identifying the Net Asset Value per Creation Unit
 
 nasdaq_index_gids_itch_v1_0_i.nav_symbol = {}
@@ -1917,7 +1917,7 @@ nasdaq_index_gids_itch_v1_0_i.nav_symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Change: net change (signed, to indicate direction)
 
 nasdaq_index_gids_itch_v1_0_i.net_change = {}
@@ -1951,7 +1951,7 @@ nasdaq_index_gids_itch_v1_0_i.net_change.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Issue Participation Messages: Reflects the number of Issue Participation messages
 -- associated with the given Index Instrument ID; zero if not supported.
 
@@ -1980,7 +1980,7 @@ nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schedule: Populated only for session-related event messages, otherwise space filled. Refer to
 -- Appendix A.
 
@@ -2043,7 +2043,7 @@ nasdaq_index_gids_itch_v1_0_i.schedule.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: The UTC time, giving the number of seconds since the Unix epoch (midnight, January 1,
 -- 1970).
 
@@ -2084,7 +2084,7 @@ nasdaq_index_gids_itch_v1_0_i.second.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_index_gids_itch_v1_0_i.sequence_number = {}
@@ -2112,7 +2112,7 @@ nasdaq_index_gids_itch_v1_0_i.sequence_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series: The Index series identifier for the Instrument ID. Refer to Appendix A for allowable
 -- values.
 
@@ -2193,7 +2193,7 @@ nasdaq_index_gids_itch_v1_0_i.series.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_index_gids_itch_v1_0_i.session = {}
@@ -2234,7 +2234,7 @@ nasdaq_index_gids_itch_v1_0_i.session.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: The Index Settlement Type for the Instrument ID. Refer to Appendix A for
 -- allowable values.
 
@@ -2276,7 +2276,7 @@ nasdaq_index_gids_itch_v1_0_i.settlement_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Value: The current calculated settlement value for the instrument ID.
 
 nasdaq_index_gids_itch_v1_0_i.settlement_value = {}
@@ -2310,7 +2310,7 @@ nasdaq_index_gids_itch_v1_0_i.settlement_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sod Value: Start of Day Value (prior day's closing price adjusted for corporate actions)
 
 nasdaq_index_gids_itch_v1_0_i.sod_value = {}
@@ -2344,7 +2344,7 @@ nasdaq_index_gids_itch_v1_0_i.sod_value.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State: Denotes the current Index state associated with the Instrument ID.
 
 nasdaq_index_gids_itch_v1_0_i.state = {}
@@ -2379,7 +2379,7 @@ nasdaq_index_gids_itch_v1_0_i.state.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy: The Index strategy for the Instrument ID. Refer to Appendix A for allowable values.
 
 nasdaq_index_gids_itch_v1_0_i.strategy = {}
@@ -2459,7 +2459,7 @@ nasdaq_index_gids_itch_v1_0_i.strategy.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Summary Type
 
 nasdaq_index_gids_itch_v1_0_i.summary_type = {}
@@ -2492,7 +2492,7 @@ nasdaq_index_gids_itch_v1_0_i.summary_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Direction: The net change direction for the tick value (since the last tick update).
 
 nasdaq_index_gids_itch_v1_0_i.tick_direction = {}
@@ -2530,7 +2530,7 @@ nasdaq_index_gids_itch_v1_0_i.tick_direction.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Value: The current calculated tick value for instrument ID.
 
 nasdaq_index_gids_itch_v1_0_i.tick_value = {}
@@ -2564,7 +2564,7 @@ nasdaq_index_gids_itch_v1_0_i.tick_value.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Cash Per Cu: The Estimated T-1 Cash Amount Per Creation Unit.
 
 nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu = {}
@@ -2598,7 +2598,7 @@ nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Cash Per Cu Symbol: Symbol identifying the Total Cash Amount Per Creation Unit
 
 nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu_symbol = {}
@@ -2623,7 +2623,7 @@ nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tso Outstanding: Total Shares Outstanding
 
 nasdaq_index_gids_itch_v1_0_i.tso_outstanding = {}
@@ -2651,7 +2651,7 @@ nasdaq_index_gids_itch_v1_0_i.tso_outstanding.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tso Symbol: Symbol identifying the Total Shares Outstanding
 
 nasdaq_index_gids_itch_v1_0_i.tso_symbol = {}
@@ -2676,7 +2676,7 @@ nasdaq_index_gids_itch_v1_0_i.tso_symbol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Yield: Denotes the yield for the instrument value calculated as the weighted average.
 
 nasdaq_index_gids_itch_v1_0_i.yield = {}
@@ -2710,7 +2710,7 @@ nasdaq_index_gids_itch_v1_0_i.yield.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_index_gids_itch_v1_0_i.timestamp = {}
@@ -2765,7 +2765,7 @@ end
 -- Dissect Nasdaq Index Gids Itch 1.0.i
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Summary Message: Relays the summary of the current trading day's IPV activity for an ETF or
 -- the IIV activity for an ETMF.
 
@@ -2848,7 +2848,7 @@ nasdaq_index_gids_itch_v1_0_i.etp_summary_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Intra Day Valuation Message: Disseminates the Intraday Portfolio Value (IPV) of an ETF or the
 -- Intra-Day Indicative Value (IIV) of an ETMF.
 
@@ -2907,7 +2907,7 @@ nasdaq_index_gids_itch_v1_0_i.etp_intra_day_valuation_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Directory And Daily Valuation Message: Provides the symbols and values of the prior day's
 -- closing ETP valuations, disseminated as part of the pre-opening processes.
 
@@ -3076,7 +3076,7 @@ nasdaq_index_gids_itch_v1_0_i.etp_directory_and_daily_valuation_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Summary Message: Relays the summary of the current trading day's activity for a
 -- commodity index.
 
@@ -3167,7 +3167,7 @@ nasdaq_index_gids_itch_v1_0_i.commodity_summary_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fixed Income Summary Message: Relays the summary of the current trading day's activity for a
 -- fixed income index.
 
@@ -3270,7 +3270,7 @@ nasdaq_index_gids_itch_v1_0_i.fixed_income_summary_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equities Summary Message: Relays the summary of the current trading day's activity for an equity
 -- index.
 
@@ -3361,7 +3361,7 @@ nasdaq_index_gids_itch_v1_0_i.equities_summary_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Value Message: Sends the official settlement price and settlement session used to
 -- settle cash derivatives on financial products when they expire.
 
@@ -3432,7 +3432,7 @@ nasdaq_index_gids_itch_v1_0_i.settlement_value_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intraday Index Value Message: The Intraday Index Value for a given instrument, disseminated at a
 -- defined frequency and schedule.
 
@@ -3503,7 +3503,7 @@ nasdaq_index_gids_itch_v1_0_i.intraday_index_value_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol Participation Message: Relays the component securities for select Nasdaq indexes.
 
 nasdaq_index_gids_itch_v1_0_i.issue_symbol_participation_message = {}
@@ -3576,7 +3576,7 @@ nasdaq_index_gids_itch_v1_0_i.issue_symbol_participation_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Directory Message: Relays instrument level or reference data for Nasdaq and third party
 -- indexes.
 
@@ -3730,7 +3730,7 @@ nasdaq_index_gids_itch_v1_0_i.index_directory_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Signals a data feed handler event.
 
 nasdaq_index_gids_itch_v1_0_i.system_event_message = {}
@@ -3780,7 +3780,7 @@ nasdaq_index_gids_itch_v1_0_i.system_event_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Seconds Message: For every second during which there is at least one payload message,
 -- the seconds since the Unix epoch.
 
@@ -3830,7 +3830,7 @@ nasdaq_index_gids_itch_v1_0_i.timestamp_seconds_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_index_gids_itch_v1_0_i.payload = {}
@@ -3861,7 +3861,7 @@ nasdaq_index_gids_itch_v1_0_i.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_index_gids_itch_v1_0_i.message_header = {}
@@ -3907,7 +3907,7 @@ nasdaq_index_gids_itch_v1_0_i.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_index_gids_itch_v1_0_i.message = {}
@@ -3977,7 +3977,7 @@ nasdaq_index_gids_itch_v1_0_i.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_index_gids_itch_v1_0_i.end_of_session = {}
@@ -3996,7 +3996,7 @@ nasdaq_index_gids_itch_v1_0_i.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_index_gids_itch_v1_0_i.heartbeat = {}
@@ -4015,7 +4015,7 @@ nasdaq_index_gids_itch_v1_0_i.heartbeat.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_index_gids_itch_v1_0_i.messages = {}
@@ -4047,7 +4047,7 @@ nasdaq_index_gids_itch_v1_0_i.messages.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_index_gids_itch_v1_0_i.packet_header = {}
@@ -4100,7 +4100,7 @@ nasdaq_index_gids_itch_v1_0_i.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_index_gids_itch_v1_0_i.packet = {}

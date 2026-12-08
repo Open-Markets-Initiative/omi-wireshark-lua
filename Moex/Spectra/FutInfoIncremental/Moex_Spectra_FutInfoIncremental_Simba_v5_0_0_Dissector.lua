@@ -173,7 +173,7 @@ local tree = {
 -- Moex Spectra FutInfoIncremental Simba 5.0.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id
 
 moex_spectra_futinfoincremental_simba_v5_0_0.auction_id = {}
@@ -201,7 +201,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.auction_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 moex_spectra_futinfoincremental_simba_v5_0_0.block_length = {}
@@ -229,7 +229,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.block_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id Close
 
 moex_spectra_futinfoincremental_simba_v5_0_0.event_id_close = {}
@@ -257,7 +257,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.event_id_close.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id Open
 
 moex_spectra_futinfoincremental_simba_v5_0_0.event_id_open = {}
@@ -285,7 +285,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.event_id_open.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Trading Session Id Int 32: ExchangeTradingSessionID
 
 moex_spectra_futinfoincremental_simba_v5_0_0.exchange_trading_session_id_int_32 = {}
@@ -313,7 +313,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.exchange_trading_session_id_int_32.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Trading Session Id Int 32 Null Optional: ExchangeTradingSessionID
 
 moex_spectra_futinfoincremental_simba_v5_0_0.exchange_trading_session_id_int_32_null_optional = {}
@@ -346,7 +346,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.exchange_trading_session_id_int_32_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Trading Session Id Optional: ExchangeTradingSessionID
 
 moex_spectra_futinfoincremental_simba_v5_0_0.exchange_trading_session_id_optional = {}
@@ -379,7 +379,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.exchange_trading_session_id_optiona
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Px
 
 moex_spectra_futinfoincremental_simba_v5_0_0.high_limit_px = {}
@@ -423,7 +423,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.high_limit_px.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Margin On Buy
 
 moex_spectra_futinfoincremental_simba_v5_0_0.initial_margin_on_buy = {}
@@ -467,7 +467,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.initial_margin_on_buy.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Margin On Sell
 
 moex_spectra_futinfoincremental_simba_v5_0_0.initial_margin_on_sell = {}
@@ -511,7 +511,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.initial_margin_on_sell.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Initial Margin Syntetic
 
 moex_spectra_futinfoincremental_simba_v5_0_0.initial_margin_syntetic = {}
@@ -555,7 +555,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.initial_margin_syntetic.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Px
 
 moex_spectra_futinfoincremental_simba_v5_0_0.low_limit_px = {}
@@ -599,7 +599,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.low_limit_px.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id
 
 moex_spectra_futinfoincremental_simba_v5_0_0.market_segment_id = {}
@@ -641,7 +641,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.market_segment_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Seq Num
 
 moex_spectra_futinfoincremental_simba_v5_0_0.msg_seq_num = {}
@@ -669,7 +669,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.msg_seq_num.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size
 
 moex_spectra_futinfoincremental_simba_v5_0_0.msg_size = {}
@@ -697,7 +697,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.msg_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No
 
 moex_spectra_futinfoincremental_simba_v5_0_0.new_seq_no = {}
@@ -725,7 +725,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.new_seq_no.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group uint 16: numInGroup
 
 moex_spectra_futinfoincremental_simba_v5_0_0.num_in_group_uint_16 = {}
@@ -753,7 +753,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.num_in_group_uint_16.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group uint 8: numInGroup
 
 moex_spectra_futinfoincremental_simba_v5_0_0.num_in_group_uint_8 = {}
@@ -781,7 +781,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.num_in_group_uint_8.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Message schema identifier
 
 moex_spectra_futinfoincremental_simba_v5_0_0.schema_id = {}
@@ -813,7 +813,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.schema_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id
 
 moex_spectra_futinfoincremental_simba_v5_0_0.security_id = {}
@@ -841,7 +841,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.security_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Trading Status
 
 moex_spectra_futinfoincremental_simba_v5_0_0.security_trading_status = {}
@@ -883,7 +883,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.security_trading_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 moex_spectra_futinfoincremental_simba_v5_0_0.sending_time = {}
@@ -911,7 +911,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.sending_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 moex_spectra_futinfoincremental_simba_v5_0_0.symbol = {}
@@ -952,7 +952,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.symbol.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Message template identifier
 
 moex_spectra_futinfoincremental_simba_v5_0_0.template_id = {}
@@ -1000,7 +1000,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.template_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Close Time
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_close_time = {}
@@ -1051,7 +1051,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_close_time.dissect = funct
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Close Time From
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_close_time_from = {}
@@ -1102,7 +1102,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_close_time_from.dissect = 
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Close Time Till
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_close_time_till = {}
@@ -1153,7 +1153,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_close_time_till.dissect = 
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Event
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_event = {}
@@ -1187,7 +1187,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_event.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Interm Clearing End Time
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_interm_clearing_end_time = {}
@@ -1220,7 +1220,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_interm_clearing_end_time.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Interm Clearing Start Time
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_interm_clearing_start_time = {}
@@ -1253,7 +1253,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_interm_clearing_start_time
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Open Time
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_open_time = {}
@@ -1304,7 +1304,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_open_time.dissect = functi
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_status = {}
@@ -1339,7 +1339,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trad_ses_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trading_session_id = {}
@@ -1373,7 +1373,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trading_session_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 moex_spectra_futinfoincremental_simba_v5_0_0.transact_time = {}
@@ -1408,7 +1408,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.transact_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Text Data
 
 moex_spectra_futinfoincremental_simba_v5_0_0.underlying_symbol_text_data = {}
@@ -1429,7 +1429,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.underlying_symbol_text_data.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Text Length
 
 moex_spectra_futinfoincremental_simba_v5_0_0.underlying_symbol_text_length = {}
@@ -1457,7 +1457,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.underlying_symbol_text_length.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Message schema version
 
 moex_spectra_futinfoincremental_simba_v5_0_0.version = {}
@@ -1494,7 +1494,7 @@ end
 -- Dissect Moex Spectra FutInfoIncremental Simba 5.0.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Mass Status Message No Related Sym Group: NoRelatedSym
 
 moex_spectra_futinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_group = {}
@@ -1546,7 +1546,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.security_mass_status_message_no_rel
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size 2
 
 moex_spectra_futinfoincremental_simba_v5_0_0.group_size_2 = {}
@@ -1592,7 +1592,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.group_size_2.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Mass Status Message No Related Sym Groups: NoRelatedSym Block
 
 moex_spectra_futinfoincremental_simba_v5_0_0.security_mass_status_message_no_related_sym_groups = {}
@@ -1651,7 +1651,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.security_mass_status_message_no_rel
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Mass Status Message
 
 moex_spectra_futinfoincremental_simba_v5_0_0.security_mass_status_message = {}
@@ -1698,7 +1698,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.security_mass_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol Text: UnderlyingSymbolText data struct
 
 moex_spectra_futinfoincremental_simba_v5_0_0.underlying_symbol_text = {}
@@ -1771,7 +1771,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.underlying_symbol_text.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discrete Auction Message No Underlyings Group: NoUnderlyings
 
 moex_spectra_futinfoincremental_simba_v5_0_0.discrete_auction_message_no_underlyings_group = {}
@@ -1824,7 +1824,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.discrete_auction_message_no_underly
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Size
 
 moex_spectra_futinfoincremental_simba_v5_0_0.group_size = {}
@@ -1870,7 +1870,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.group_size.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discrete Auction Message No Underlyings Groups: NoUnderlyings Block
 
 moex_spectra_futinfoincremental_simba_v5_0_0.discrete_auction_message_no_underlyings_groups = {}
@@ -1930,7 +1930,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.discrete_auction_message_no_underly
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discrete Auction Message
 
 moex_spectra_futinfoincremental_simba_v5_0_0.discrete_auction_message = {}
@@ -2012,7 +2012,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.discrete_auction_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message
 
 moex_spectra_futinfoincremental_simba_v5_0_0.trading_session_status_message = {}
@@ -2086,7 +2086,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.trading_session_status_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message
 
 moex_spectra_futinfoincremental_simba_v5_0_0.security_status_message = {}
@@ -2156,7 +2156,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.security_status_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message
 
 moex_spectra_futinfoincremental_simba_v5_0_0.sequence_reset_message = {}
@@ -2198,7 +2198,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.sequence_reset_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message
 
 moex_spectra_futinfoincremental_simba_v5_0_0.heartbeat_message = {}
@@ -2217,7 +2217,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.heartbeat_message.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 moex_spectra_futinfoincremental_simba_v5_0_0.payload = {}
@@ -2242,7 +2242,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header: Root block length, message template id, message schema id and schema version
 
 moex_spectra_futinfoincremental_simba_v5_0_0.sbe_header = {}
@@ -2296,7 +2296,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.sbe_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Moex Simba Market Data Message
 
 moex_spectra_futinfoincremental_simba_v5_0_0.message = {}
@@ -2354,7 +2354,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Packet Header: MarketDataDummyMessage
 
 moex_spectra_futinfoincremental_simba_v5_0_0.incremental_packet_header = {}
@@ -2400,7 +2400,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.incremental_packet_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Flags: MsgFlagsSet bit set
 
 moex_spectra_futinfoincremental_simba_v5_0_0.msg_flags = {}
@@ -2476,7 +2476,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.msg_flags.dissect = function(buffer
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: MarketDataDummyMessage
 
 moex_spectra_futinfoincremental_simba_v5_0_0.market_data_packet_header = {}
@@ -2530,7 +2530,7 @@ moex_spectra_futinfoincremental_simba_v5_0_0.market_data_packet_header.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Udp Packet: Moex Simba Incremental Packet
 
 moex_spectra_futinfoincremental_simba_v5_0_0.udp_packet = {}

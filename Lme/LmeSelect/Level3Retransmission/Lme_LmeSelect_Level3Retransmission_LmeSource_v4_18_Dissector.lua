@@ -197,7 +197,7 @@ end
 -- Lme LmeSelect Level3Retransmission LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: Beginning of sequence.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.begin_seq_num = {}
@@ -225,7 +225,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.begin_seq_num.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell: Side of order. Null for a two sided quote.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.buy_sell = {}
@@ -263,7 +263,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.buy_sell.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Multicast Channel ID to which the retransmission relates.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.channel_id = {}
@@ -291,7 +291,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.channel_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Code: A string that combines the contract symbol, contract type and currency.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.contract_code = {}
@@ -316,7 +316,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.contract_code.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: The identifier of the Cross that is unique for the day. The specification types this
 -- field UInt64; the documented data types define Uint64 and the stated length of eight bytes
 -- agrees.
@@ -346,7 +346,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.cross_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: Message sequence number of the last message in the range to be resent.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.end_seq_num = {}
@@ -374,7 +374,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.end_seq_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Time: Trading State End Time. Zero, meaning not applicable, for Technical Halt.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.end_time = {}
@@ -402,7 +402,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.end_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time: The time this cross request will expire.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.expire_time = {}
@@ -430,7 +430,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.expire_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Filler aligning the sequence number to a four byte boundary
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.filler = {}
@@ -458,7 +458,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.filler.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler String 1: Filler.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_1 = {}
@@ -486,7 +486,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_1.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler String 2: Filler.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_2 = {}
@@ -511,7 +511,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_2.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler String 3: Filler.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_3 = {}
@@ -536,7 +536,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.filler_string_3.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Opening Mid Price: Indicative Opening Mid Price, in implicit six decimal place format.
 -- Defaults to null.
 
@@ -581,7 +581,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_mid_price.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Opening Price: Indicative Opening Price, in implicit six decimal place format.
 -- Defaults to null.
 
@@ -626,7 +626,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Opening Volume: Indicative Opening Volume. Defaults to zero.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_volume = {}
@@ -654,7 +654,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_volume.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Buy Sell: Leg direction.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_buy_sell = {}
@@ -687,7 +687,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_buy_sell.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Match Id: Leg Match ID.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_match_id = {}
@@ -715,7 +715,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_match_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Price: Price allocated to this leg of the strategy, in implicit six decimal place format.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_price = {}
@@ -749,7 +749,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Tradable Instrument Id: TradableInstrumentID of the strategy leg.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_tradable_instrument_id = {}
@@ -777,7 +777,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_tradable_instrument_id.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Volume: Quantity allocated to this leg of the strategy.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.leg_volume = {}
@@ -805,7 +805,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.leg_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Id: An id that can be used to identify all orders that matched against each other.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.match_id = {}
@@ -833,7 +833,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.match_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.msg_count = {}
@@ -861,7 +861,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.msg_count.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Message length, including this field
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.msg_size = {}
@@ -889,7 +889,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.msg_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of message, selecting the payload that follows the message header
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.msg_type = {}
@@ -935,7 +935,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.msg_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.new_seq_no = {}
@@ -963,7 +963,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.new_seq_no.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Position: Relative order position within this side of the order book based upon price
 -- and time priority.
 
@@ -992,7 +992,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_position.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Order ID assigned by LMEselect.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_id = {}
@@ -1025,7 +1025,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet, including this field
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.pkt_size = {}
@@ -1053,7 +1053,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.pkt_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of order, in implicit six decimal place format.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.price = {}
@@ -1097,7 +1097,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Type: Type of Quote Request.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_type = {}
@@ -1130,7 +1130,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retrans Status: Status of the Retransmission response.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.retrans_status = {}
@@ -1166,7 +1166,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.retrans_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
 -- to the nearest microsecond
 
@@ -1195,7 +1195,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.send_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.seq_num = {}
@@ -1223,7 +1223,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Status: Status of the session.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.session_status = {}
@@ -1257,7 +1257,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.session_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Time: Trading State Start Time. Zero, meaning not applicable, for Technical Halt.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.start_time = {}
@@ -1285,7 +1285,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.start_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Leg Count: Number of legs present.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.strategy_leg_count = {}
@@ -1313,7 +1313,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.strategy_leg_count.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Type Of Trade: Sub type of trade. The specification types this field UiInt8, a typo for
 -- Uint8; the stated length of one byte agrees.
 
@@ -1350,7 +1350,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.sub_type_of_trade.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T 1: The time of the order request from the LMEselect gateway. Null for reloaded GTC and GTD,
 -- stop loss and speedbump orders.
 
@@ -1386,7 +1386,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.t_1.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T 2: The time when LMEselect captured the order request. Null for reloaded GTC and GTD, stop loss
 -- and speedbump orders.
 
@@ -1422,7 +1422,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.t_2.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- T 3: The time when LMEselect published this order request to LMEsource. Null for reloaded GTC and
 -- GTD, stop loss and speedbump orders. The specification types this field Unit64, a typo for
 -- Uint64; the stated length of eight bytes agrees.
@@ -1459,7 +1459,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.t_3.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Event: Time of event.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.time_of_event = {}
@@ -1487,7 +1487,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.time_of_event.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timetable Control Type: Timetable Control Type.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.timetable_control_type = {}
@@ -1520,7 +1520,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.timetable_control_type.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable Instrument Id: Tradable Instrument ID.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.tradable_instrument_id = {}
@@ -1548,7 +1548,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.tradable_instrument_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Buy Sell: The side of the trade for this order.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.trade_buy_sell = {}
@@ -1581,7 +1581,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trade_buy_sell.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Flag: Trade Cancel Flag.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.trade_cancel_flag = {}
@@ -1614,7 +1614,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trade_cancel_flag.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Trading State.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state = {}
@@ -1650,7 +1650,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State Condition: Current trading state condition.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state_condition = {}
@@ -1688,7 +1688,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trading_state_condition.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Venue: Trading venue.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.trading_venue = {}
@@ -1719,7 +1719,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.trading_venue.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username to log on, padded with binary null characters.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.username = {}
@@ -1760,7 +1760,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.username.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Amended delta quantity.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.volume = {}
@@ -1798,7 +1798,7 @@ end
 -- Dissect Lme LmeSelect Level3Retransmission LmeSource 4.18
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Response Message: Response to a Retransmission Request, carrying the status of the
 -- request and the sequence range being resent.
 
@@ -1857,7 +1857,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_response_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Requests the retransmission of a range of messages on a multicast
 -- channel.
 
@@ -1912,7 +1912,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.retransmission_request_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response Message: Response to a Logon, carrying the status of the session.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.logon_response_message = {}
@@ -1958,7 +1958,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.logon_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: Enables client authentication. Not required for multicast channels and only used
 -- for retransmission requests. The client sends a Logon containing a username, to which LMEsource
 -- responds with a Logon Response.
@@ -2002,7 +2002,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.logon_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Legs: One leg of an executed strategy trade
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.executed_legs = {}
@@ -2066,7 +2066,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.executed_legs.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Generated when an order is executed. Not published for an aggressing
 -- order unless it matches with a resting implied order; publishing for a resting implied order
 -- occurs only when two implied orders are matched. If an electronic cross order is matched against
@@ -2175,7 +2175,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_executed_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: Generated when an order is cancelled from the order book.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.order_cancel_message = {}
@@ -2249,7 +2249,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_cancel_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Amend Message: Generated when an order amendment updates the volume downward or the
 -- position in the order book.
 
@@ -2336,7 +2336,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_amend_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: Generated when an order is placed in the order book. An incoming, aggressing
 -- order that matches against one or more resting orders is not published as an Order Add unless it
 -- has residual volume after matching. For orders submitted during Pre-Open and reloaded GTC and GTD
@@ -2425,7 +2425,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_add_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Request Message: Generated when a cross request is created on LMEselect.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.cross_request_message = {}
@@ -2491,7 +2491,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.cross_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Clear Message: Generated when the order book is required to be cleared, for example
 -- after the transition between certain market states, or when an instrument's Trading State
 -- Condition is Trade Halt. Following an Order Book Clear, if an instrument is subsequently open for
@@ -2546,7 +2546,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.order_book_clear_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request Message: Generated when a request for quote is accepted by the Matching Engine.
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_message = {}
@@ -2612,7 +2612,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.quote_request_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Opening Price Message: Carries the price at which a tradable instrument would open,
 -- computed by the uncrossing algorithm during Pre-Open. If there are no crossed prices no IOP is
 -- calculated or disseminated; where the book is not crossed but has both a bid and an offer, a mid
@@ -2683,7 +2683,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.indicative_opening_price_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State Instrument Message: Indicates the trading state of an individual tradable
 -- instrument. Sent when the instrument state differs from that at contract level, for example when
 -- TOM goes into Post Trade before the contract.
@@ -2759,7 +2759,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_instrument_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State Contract Message: Indicates the trading state of instruments at the contract level,
 -- for example Copper Futures or Aluminium Options. The ContractCode field is common across the
 -- Market State - Contract, Outright Definition and Strategy Definition messages and links the
@@ -2832,7 +2832,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.market_state_contract_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
 -- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
 -- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
@@ -2877,7 +2877,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.sequence_reset_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.payload = {}
@@ -2911,7 +2911,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: LMEsource message header, giving the size of the message and its type
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.message_header = {}
@@ -2957,7 +2957,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: LMEsource application messages carried by this packet; a message is never fragmented
 -- across packets
 
@@ -3021,7 +3021,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
 -- carries, the sequence number of the first of them and the time the packet was sent
 
@@ -3080,7 +3080,7 @@ lme_lmeselect_level3retransmission_lmesource_v4_18.packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: LMEsource retransmission packet, a packet header followed by Msg Count complete messages
 
 lme_lmeselect_level3retransmission_lmesource_v4_18.packet = {}

@@ -260,7 +260,7 @@ local tree = {
 -- Gpw Wse OrderEntry Wats 1.7.6.20 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Account number. Optional: Required for AccountType different than Missing, otherwise
 -- filled with 0x0
 
@@ -294,7 +294,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.account.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type: Type of account associated with the order
 
 gpw_wse_orderentry_wats_v1_7_6_20.account_type = {}
@@ -328,7 +328,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.account_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: The action for the Market Maker command request
 
 gpw_wse_orderentry_wats_v1_7_6_20.action = {}
@@ -362,7 +362,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.action.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algorithmic Trade Indicator: Indicates algorithmic trader
 
 gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator = {}
@@ -396,7 +396,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Orders: Number of bid orders
 
 gpw_wse_orderentry_wats_v1_7_6_20.bid_orders = {}
@@ -424,7 +424,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Capacity of the party making the order (either principal or agency)
 
 gpw_wse_orderentry_wats_v1_7_6_20.capacity = {}
@@ -458,7 +458,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.capacity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Clearing Identifier: Clearing member's clearing identifier
 
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier = {}
@@ -492,7 +492,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Member Code: Clearing member code. Optional: Never required, if unused filled with 0x0
 
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code = {}
@@ -520,7 +520,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Arbitrary user provided value associated with the order. Optional: Never
 -- required, if unused filled with 0x0
 
@@ -549,7 +549,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Command Result: Confirmation of achieving the intended action. If the action (e.g., Buy Only
 -- state) has already been achieved before the command, the result will be positive
 
@@ -583,7 +583,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.command_result.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Connection Close Reason
 
 gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason = {}
@@ -622,7 +622,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Connection Id: ID of the connection
 
 gpw_wse_orderentry_wats_v1_7_6_20.connection_id = {}
@@ -650,7 +650,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.connection_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: How many quotes this message contains
 
 gpw_wse_orderentry_wats_v1_7_6_20.count = {}
@@ -678,7 +678,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.count.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Code: Participant code of the counterparty
 
 gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code = {}
@@ -706,7 +706,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Currency (e.g. USD)
 
 gpw_wse_orderentry_wats_v1_7_6_20.currency = {}
@@ -917,7 +917,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.currency.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date: Date of the business session when provided and 0 for StartOfTechnicalSession and
 -- EndOfTechnicalSession events
 
@@ -949,7 +949,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.date.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty: Used only for iceberg order. The quantity to be displayed. Optional: Required for
 -- OrderType::Iceberg, otherwise 0
 
@@ -978,7 +978,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.display_qty.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type: Test event type
 
 gpw_wse_orderentry_wats_v1_7_6_20.event_type = {}
@@ -1012,7 +1012,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.event_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Type of execution being reported. Uses subset of ExecType for trade capture reports
 
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type = {}
@@ -1049,7 +1049,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type Reason: Describes why an order was executed and the events related to its lifecycle
 
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason = {}
@@ -1101,7 +1101,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire: Expiration time indicating the validity of the order - relevant only when TimeInForce is
 -- set to GTD (Good Till Date) or GTT (Good Till Time). Optional: Required for TimeInForce::GTD or
 -- TimeInForce::GTT, otherwise 0
@@ -1131,7 +1131,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.expire.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fee Structure Id: Optional identifier of a fee scheme for billing purposes. Optional: Never
 -- required, if unused 0
 
@@ -1160,7 +1160,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filled: Indicates the quantity of the order which has already been filled
 
 gpw_wse_orderentry_wats_v1_7_6_20.filled = {}
@@ -1188,7 +1188,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.filled.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: ID of the instrument being traded
 
 gpw_wse_orderentry_wats_v1_7_6_20.instrument_id = {}
@@ -1216,7 +1216,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interested Party: 3rd party interested in this order or trade. Optional: Never required, if
 -- unused filled with 0x0
 
@@ -1245,7 +1245,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.interested_party.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Price of this (last) fill
 
 gpw_wse_orderentry_wats_v1_7_6_20.last_px = {}
@@ -1279,7 +1279,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_px.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Quantity (e.g. shares) bought/sold on this (last) fill
 
 gpw_wse_orderentry_wats_v1_7_6_20.last_qty = {}
@@ -1307,7 +1307,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Replay Seq Num: Last replay sequence number
 
 gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num = {}
@@ -1335,7 +1335,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sent Seq Num: Last sent sequence number
 
 gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num = {}
@@ -1363,7 +1363,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: How much of the given security is left on the market after the trade is concluded
 
 gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty = {}
@@ -1391,7 +1391,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator
 
 gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator = {}
@@ -1426,7 +1426,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Result: Login response status code
 
 gpw_wse_orderentry_wats_v1_7_6_20.login_result = {}
@@ -1466,7 +1466,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.login_result.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Market structure's Market Identifier Code (MIC) as specified in ISO 10383
 
 gpw_wse_orderentry_wats_v1_7_6_20.market_id = {}
@@ -1494,7 +1494,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Identifies the market segment for request type CancelOrdersForMarketSegment.
 -- Optional: Required for MassCancelRequestType::CancelOrdersForMarketSegment, otherwise 0
 
@@ -1523,7 +1523,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Rejection Reason: Reason for rejecting the given mass order cancel request
 
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason = {}
@@ -1564,7 +1564,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Type
 
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type = {}
@@ -1598,7 +1598,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Rejection Reason: Reason for rejecting the given mass quote order
 
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason = {}
@@ -1654,7 +1654,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Status: Status of the given mass quote order
 
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status = {}
@@ -1687,7 +1687,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo: Free text. Optional: Never required, if unused filled with 0x0
 
 gpw_wse_orderentry_wats_v1_7_6_20.memo = {}
@@ -1715,7 +1715,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.memo.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total length of the message, which the message index of section 7 shows includes
 -- the 24 byte header: Heartbeat and Logout carry no body and state length 24
 
@@ -1744,7 +1744,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.message_length.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Type of the message, for example Login
 
 gpw_wse_orderentry_wats_v1_7_6_20.message_type = {}
@@ -1805,7 +1805,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Expected Seq Num: Next expected message sequence number value to be received
 
 gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num = {}
@@ -1833,7 +1833,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Orders: Number of offer orders
 
 gpw_wse_orderentry_wats_v1_7_6_20.offer_orders = {}
@@ -1861,7 +1861,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Designates the capacity of the firm placing the order
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_capacity = {}
@@ -1895,7 +1895,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Rejection Reason: Reason for rejecting the given order
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason = {}
@@ -2030,7 +2030,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: Status of the given order
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_status = {}
@@ -2067,7 +2067,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Indicates the order type
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_type = {}
@@ -2104,7 +2104,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Indicates the price of the order
 
 gpw_wse_orderentry_wats_v1_7_6_20.price = {}
@@ -2138,7 +2138,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority Flag: Indicates whether the priority flag is lost or retained after modification
 
 gpw_wse_orderentry_wats_v1_7_6_20.priority_flag = {}
@@ -2171,7 +2171,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Order Id: Unique for single trading day order identifier assigned by the trading system
 -- and shared publicly in market data (public information)
 
@@ -2200,7 +2200,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qualifier: Qualifier of MiFID participant
 
 gpw_wse_orderentry_wats_v1_7_6_20.qualifier = {}
@@ -2235,7 +2235,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.qualifier.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Indicates the quantity of the instrument included in the order
 
 gpw_wse_orderentry_wats_v1_7_6_20.quantity = {}
@@ -2263,7 +2263,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.quantity.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Id: Arbitrary user provided value associated with the mass quote. Optional: Never required,
 -- if unused filled with 0x0
 
@@ -2292,7 +2292,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.quote_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Id: A reference id to the Market Maker command request message
 
 gpw_wse_orderentry_wats_v1_7_6_20.ref_id = {}
@@ -2320,7 +2320,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.ref_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Num: Sequence number of the rejected message
 
 gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num = {}
@@ -2348,7 +2348,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason
 
 gpw_wse_orderentry_wats_v1_7_6_20.reject_reason = {}
@@ -2391,7 +2391,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejection Code: Reason for rejecting the Market Maker command
 
 gpw_wse_orderentry_wats_v1_7_6_20.rejection_code = {}
@@ -2437,7 +2437,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Execution Reason: The reason for this RFE
 
 gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason = {}
@@ -2470,7 +2470,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scenario Name: Test scenario name
 
 gpw_wse_orderentry_wats_v1_7_6_20.scenario_name = {}
@@ -2498,7 +2498,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the message added by the sender. Section 6.2.1 reserves zero
 -- for the session messages, Login, LoginResponse, Logout, LogoutResponse, ConnectionClose and
 -- Heartbeat, and numbers the business messages from one
@@ -2528,7 +2528,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: ID of the session
 
 gpw_wse_orderentry_wats_v1_7_6_20.session_id = {}
@@ -2556,7 +2556,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.session_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: Settlement date of the trade is equal to current date plus actual settlement
 -- offset calendar days
 
@@ -2588,7 +2588,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Code: Short code of MiFID participant
 
 gpw_wse_orderentry_wats_v1_7_6_20.short_code = {}
@@ -2616,7 +2616,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.short_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Indicates the order's side (buy or sell)
 
 gpw_wse_orderentry_wats_v1_7_6_20.side = {}
@@ -2649,7 +2649,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Timestamp: Time of the business event that triggered or generated the message, in
 -- nanoseconds since the Unix epoch
 
@@ -2678,7 +2678,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Id: ID assigned by the client used in the Self Trade Prevention mechanism. Optional: Never
 -- required, can be 0 to disable stp
 
@@ -2707,7 +2707,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.stp_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Party Id: Used to identify the party targeted for the action specified in the message.
 -- Optional: Required for
 -- TargetPartyRole::SenderLocation/ClientID/ExecutingTrader/InvestmentDecisionMaker, otherwise 0
@@ -2737,7 +2737,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Party Role: Target party role filter selection field
 
 gpw_wse_orderentry_wats_v1_7_6_20.target_party_role = {}
@@ -2775,7 +2775,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Timestamp: Test timestamp (e.g. the send time of a message)
 
 gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp = {}
@@ -2803,7 +2803,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcr Rejection Reason: Reason for rejecting the given TCR
 
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason = {}
@@ -2890,7 +2890,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcr Status: Status of the given order
 
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_status = {}
@@ -2925,7 +2925,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Indicates the order's time in force (e.g. GTC)
 
 gpw_wse_orderentry_wats_v1_7_6_20.time_in_force = {}
@@ -2964,7 +2964,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Sending time, in nanoseconds since the Unix epoch. Section 4.12 states the type and
 -- the unit, a 64 bit unsigned integer given within nanosecond accuracy, and section 4.6.3.4 the
 -- zone, an expiry time being a UTC timestamp
@@ -2994,7 +2994,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.timestamp.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: The security data required for authentication, which is a token received by the exchange
 -- member during the registration process
 
@@ -3023,7 +3023,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.token.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Affected Orders: Total number of orders affected by the mass cancel request
 
 gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders = {}
@@ -3051,7 +3051,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Bid Size: Specifies the total bid size
 
 gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size = {}
@@ -3079,7 +3079,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Offer Size: Specifies the total offer size
 
 gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size = {}
@@ -3107,7 +3107,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: ID of the trade
 
 gpw_wse_orderentry_wats_v1_7_6_20.trade_id = {}
@@ -3135,7 +3135,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Id: Unique identifier of the trade capture report
 
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id = {}
@@ -3163,7 +3163,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Ref Id: Reference identifier used with Cancel and Replace transaction types. The
 -- TradeReportID that is being referenced for trade correction or cancelation
 
@@ -3192,7 +3192,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Trans Type: Identifies Trade Report message transaction type
 
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type = {}
@@ -3226,7 +3226,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Type: Type of Trade Report
 
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type = {}
@@ -3263,7 +3263,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Type of trade
 
 gpw_wse_orderentry_wats_v1_7_6_20.trade_type = {}
@@ -3296,7 +3296,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Event: Identifies an event related to the trading status of a trading session
 
 gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event = {}
@@ -3331,7 +3331,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price: Indicates the trigger price (Last Trade Price - LTP) after which the order should
 -- be added to the order book. Optional: Required for OrderType::StopLimit and OrderType::StopLoss,
 -- otherwise 0
@@ -3367,7 +3367,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Type: Indicates a type of the BidOfferUpdate message
 
 gpw_wse_orderentry_wats_v1_7_6_20.update_type = {}
@@ -3400,7 +3400,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.update_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Indicates the version of the protocol in which the message is defined
 
 gpw_wse_orderentry_wats_v1_7_6_20.version = {}
@@ -3433,7 +3433,7 @@ end
 -- Dissect Gpw Wse OrderEntry Wats 1.7.6.20
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust: Message used to inform about cancellation of previously accepted Trade
 
 gpw_wse_orderentry_wats_v1_7_6_20.trade_bust = {}
@@ -3475,7 +3475,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_bust.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secondary Trade Report Id: Unique for each trading day order identifier based on the sequence
 -- number of order message, bulk sequence number, session ID and connection ID
 
@@ -3534,7 +3534,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Response: The message is a response to an Trade Capture Report message,
 -- containing the state of TCR execution
 
@@ -3597,7 +3597,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_response.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Investment Decision Maker: MifidField
 
 gpw_wse_orderentry_wats_v1_7_6_20.investment_decision_maker = {}
@@ -3643,7 +3643,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.investment_decision_maker.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Trader: MifidField
 
 gpw_wse_orderentry_wats_v1_7_6_20.executing_trader = {}
@@ -3689,7 +3689,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.executing_trader.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client: MifidField
 
 gpw_wse_orderentry_wats_v1_7_6_20.client = {}
@@ -3735,7 +3735,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.client.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mifid Fields
 
 gpw_wse_orderentry_wats_v1_7_6_20.mifid_fields = {}
@@ -3785,7 +3785,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mifid_fields.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: Order related flags
 
 gpw_wse_orderentry_wats_v1_7_6_20.flags = {}
@@ -3847,7 +3847,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.flags.dissect = function(buffer, offset, packe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcr Party Sell: TcrParty
 
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_sell = {}
@@ -3925,7 +3925,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_sell.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcr Party Buy: TcrParty
 
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_buy = {}
@@ -4003,7 +4003,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_party_buy.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Dual: Trade Capture Report - dual sided
 
 gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_dual = {}
@@ -4101,7 +4101,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_dual.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcr Party
 
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_party = {}
@@ -4179,7 +4179,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_party.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Capture Report Single: Trade Capture Report - single side
 
 gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_single = {}
@@ -4281,7 +4281,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_capture_report_single.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Offer Update: Message send during the IPO to the sell side or during the Tender Offer to the
 -- buy side
 
@@ -4344,7 +4344,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid_offer_update.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Execution: The information for the MM that one of the quotes has been crossed
 
 gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution = {}
@@ -4390,7 +4390,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Command Response: The response to the Market Maker command
 
 gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command_response = {}
@@ -4440,7 +4440,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command_response.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Command: Market Maker command request
 
 gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command = {}
@@ -4486,7 +4486,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_maker_command.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Order Id: Unique for each trading day order identifier based on the sequence number of order
 -- message, bulk sequence number, session ID and connection ID
 
@@ -4545,7 +4545,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Order Id: Unique for each trading day order identifier based on the sequence number of order
 -- message, bulk sequence number, session ID and connection ID
 
@@ -4604,7 +4604,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Order Response
 
 gpw_wse_orderentry_wats_v1_7_6_20.quote_order_response = {}
@@ -4662,7 +4662,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.quote_order_response.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Items Quote Order Response Array: An array of QuoteOrderResponse
 
 gpw_wse_orderentry_wats_v1_7_6_20.items_quote_order_response_array = {}
@@ -4710,7 +4710,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.items_quote_order_response_array.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Responses: QuoteOrderResponses
 
 gpw_wse_orderentry_wats_v1_7_6_20.responses = {}
@@ -4758,7 +4758,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.responses.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Id: Unique for each trading day order identifier based on the sequence number of order
 -- message, bulk sequence number, session ID and connection ID
 
@@ -4817,7 +4817,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.dissect = function(buffer, offse
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote Response: The response to a MassQuote message
 
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_response = {}
@@ -4875,7 +4875,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_response.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask: QuoteOrder
 
 gpw_wse_orderentry_wats_v1_7_6_20.ask = {}
@@ -4921,7 +4921,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.ask.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid: QuoteOrder
 
 gpw_wse_orderentry_wats_v1_7_6_20.bid = {}
@@ -4967,7 +4967,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote
 
 gpw_wse_orderentry_wats_v1_7_6_20.quote = {}
@@ -5017,7 +5017,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.quote.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Items Quotes Array: The Array of quotes
 
 gpw_wse_orderentry_wats_v1_7_6_20.items_quotes_array = {}
@@ -5065,7 +5065,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.items_quotes_array.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quotes
 
 gpw_wse_orderentry_wats_v1_7_6_20.quotes = {}
@@ -5113,7 +5113,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.quotes.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Quote
 
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote = {}
@@ -5203,7 +5203,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique for each trading day order identifier based on the sequence number of order
 -- message, bulk sequence number, session ID and connection ID
 
@@ -5262,7 +5262,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_id.dissect = function(buffer, offset, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execute: The message used to report trades between counterparties (i.e. generated when two
 -- or more orders are matched)
 
@@ -5341,7 +5341,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_execute.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Id: Unique for each trading day order identifier based on the sequence number of
 -- order message, bulk sequence number, session ID and connection ID
 
@@ -5400,7 +5400,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.dissect = function(buffer, offs
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel Response: Response to message used to cancel multiple existing orders
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel_response = {}
@@ -5470,7 +5470,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel_response.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mass Cancel: Message used to cancel multiple existing orders
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel = {}
@@ -5536,7 +5536,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_mass_cancel.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Response: The response message for an OrderModify
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_modify_response = {}
@@ -5598,7 +5598,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_modify_response.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify: Message used to modify the submitted order
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_modify = {}
@@ -5668,7 +5668,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_modify.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Response: The message is a response to an order cancel request and contains
 -- information about its execution, in particular whether the order to cancel was found or not
 
@@ -5727,7 +5727,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_cancel_response.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel: Message used to cancel the previously submitted order
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_cancel = {}
@@ -5777,7 +5777,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_cancel.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Response: The message is a response to an OrderAdd message and includes the order
 -- execution status
 
@@ -5848,7 +5848,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_add_response.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst: Instructions for order handling on exchange trading floor
 
 gpw_wse_orderentry_wats_v1_7_6_20.exec_inst = {}
@@ -5896,7 +5896,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add: Message used to add new orders to the system
 
 gpw_wse_orderentry_wats_v1_7_6_20.order_add = {}
@@ -6022,7 +6022,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_add.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status: The Trading Session Status provides information on the status of a
 -- trading session
 
@@ -6073,7 +6073,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.trading_session_status.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Event
 
 gpw_wse_orderentry_wats_v1_7_6_20.test_event = {}
@@ -6119,7 +6119,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.test_event.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test: The internal message for a test purpose
 
 gpw_wse_orderentry_wats_v1_7_6_20.test = {}
@@ -6161,7 +6161,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.test.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Fill: Create a SeqNum gap bettwen current SeqNum and header::seqNum
 
 gpw_wse_orderentry_wats_v1_7_6_20.gap_fill = {}
@@ -6180,7 +6180,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.gap_fill.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject: The reject message is sent by the trading port service when receiving an erroneous
 -- message that cannot be further processed
 
@@ -6227,7 +6227,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.reject.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Heartbeat message
 
 gpw_wse_orderentry_wats_v1_7_6_20.heartbeat = {}
@@ -6246,7 +6246,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.heartbeat.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Connection Close: The ConnectionClose message confirms the termination of a session through the
 -- trading port service
 
@@ -6289,7 +6289,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.connection_close.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Response: The logout response message confirms the client logout message
 
 gpw_wse_orderentry_wats_v1_7_6_20.logout_response = {}
@@ -6308,7 +6308,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.logout_response.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout: The logout message is sent from the client application to terminate the communication
 -- session with the trading port
 
@@ -6328,7 +6328,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.logout.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The login response message. The result field describes the login status,
 -- indicating whether the login was successful or not (i.e. successful login)
 
@@ -6383,7 +6383,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.login_response.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login: The login message authenticates a user establishing a connection to the trading port
 -- service. The login message must be the first message sent by the client application to request
 -- the initiation of a trading port session
@@ -6443,7 +6443,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.login.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 gpw_wse_orderentry_wats_v1_7_6_20.payload = {}
@@ -6492,7 +6492,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Every order gateway message opens with the same 24 byte header
 
 gpw_wse_orderentry_wats_v1_7_6_20.message_header = {}
@@ -6550,7 +6550,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 gpw_wse_orderentry_wats_v1_7_6_20.message = {}
@@ -6607,7 +6607,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Gpw Wats Native Order Gateway Packet
 
 gpw_wse_orderentry_wats_v1_7_6_20.packet = {}

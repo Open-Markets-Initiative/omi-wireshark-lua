@@ -268,7 +268,7 @@ end
 -- SmallX SmallFutures OrderBookFeed Sbe 2.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Side: Trade aggressor side
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.aggressor_side = {}
@@ -316,7 +316,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.aggressor_side.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length = {}
@@ -344,7 +344,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Order Id: Id of the 'buy' order. Order id here is the same as reported in FIX protocol
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id = {}
@@ -377,7 +377,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi Code: ISO 10962 instrument 6-character classification code
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.cfi_code = {}
@@ -418,7 +418,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.cfi_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Identifier of Market Data Channel distributing data for a group of instruments
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id = {}
@@ -446,7 +446,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Price: Closing price for the summary date. In the Index Snapshot Message, the last index
 -- value for the day
 
@@ -491,7 +491,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: ISO 4217 instrument currency code. For instance "USD"
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.currency = {}
@@ -532,7 +532,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.currency.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery: Delivery style
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.delivery = {}
@@ -577,7 +577,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.delivery.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Description: Instrument text description
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.description = {}
@@ -618,7 +618,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.description.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style: Option exercise style
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.exercise_style = {}
@@ -666,7 +666,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.exercise_style.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Day of instrument final expiration settlement price calculation. For multi-leg
 -- instruments is usually defined as the nearest expiration date from all legs
 
@@ -695,7 +695,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Style
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_style = {}
@@ -746,7 +746,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_style.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trading Session Date: Instrument first trading business day
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date = {}
@@ -774,7 +774,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame Length: Total message size in bytes including this header length
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length = {}
@@ -802,7 +802,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Price: Highest traded price for the session. In the Index Snapshot Message, the highest
 -- index value for the day
 
@@ -847,7 +847,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incarnation: Incarnation of the Market Data Channel
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation = {}
@@ -875,7 +875,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Count: Total number of indices in the line publishing cycle
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count = {}
@@ -903,7 +903,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Symbol
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.index_symbol = {}
@@ -944,7 +944,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.index_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Unique numeric identifier of the instrument, or of the index in the Index Snapshot
 -- Message
 
@@ -973,7 +973,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Message No: Number of incremental message for the instrument. Starts with 1 on
 -- instrument creation and monotonically increases with each message sent for the instrument. In
 -- snapshot messages, the number of the instrument incremental message the snapshot reflects the
@@ -1004,7 +1004,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Status: Trading session status of the instrument
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status = {}
@@ -1061,7 +1061,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_type = {}
@@ -1109,7 +1109,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Update Action: Type of instrument update action
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_update_action = {}
@@ -1157,7 +1157,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_update_action.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Incremental Message Seq: Last incremental message sequence in this incarnation related to
 -- this instrument
 
@@ -1186,7 +1186,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Price: Last traded price for the instrument
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price = {}
@@ -1230,7 +1230,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Size: Size of the last trade
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size = {}
@@ -1274,7 +1274,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Time: Timestamp of the session last trade
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time = {}
@@ -1309,7 +1309,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Time Optional: Timestamp of the last trade for the day
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional = {}
@@ -1344,7 +1344,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trading Session Date: Instrument last trading business day
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date = {}
@@ -1372,7 +1372,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument Id: Unique numeric ID of the leg instrument. The ID is used to reference
 -- instrument definition message of the leg transmitted in the snapshot line for getting details and
 -- all information data fields from it
@@ -1402,7 +1402,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Product: Leg instrument product
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_product = {}
@@ -1443,7 +1443,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_product.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio Quantity: Leg quantity in a single quantity of the multi-leg instrument
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity = {}
@@ -1477,7 +1477,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_side = {}
@@ -1522,7 +1522,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: Leg instrument symbol
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_symbol = {}
@@ -1563,7 +1563,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Price: Lowest trade price for the summary date. In the Index Snapshot Message, the lowest
 -- index value for the day
 
@@ -1608,7 +1608,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Instrument maturity date. For multi-leg instruments is usually defined as the
 -- nearest maturity date from all legs
 
@@ -1637,7 +1637,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in the packet
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count = {}
@@ -1665,7 +1665,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Sequence: Sequence of the first message in this packet
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence = {}
@@ -1698,7 +1698,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group = {}
@@ -1726,7 +1726,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest: Contract open interest. Total number of long (and equally short) contract
 -- positions. Published for single instruments only
 
@@ -1771,7 +1771,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: The session opening price; can be indicative. In the Index Snapshot Message, the
 -- first index value calculated for a day
 
@@ -1816,7 +1816,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price Type
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price_type = {}
@@ -1864,7 +1864,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique numeric order identifier. Order id here is the same as reported in FIX protocol
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id = {}
@@ -1892,7 +1892,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority: Order priority assigned to all orders in a book. This field can be used to
 -- compare order priority in a queue across all orders on the same price level: an order with lower
 -- field value has higher priority. Implied orders have maximum value of order priority
@@ -1923,7 +1923,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Optional: Order priority assigned to all orders in a book. This field can be used
 -- to compare order priority in a queue across all orders on the same price level: an order with
 -- lower field value has higher priority. Implied orders have maximum value of order priority
@@ -1959,7 +1959,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Update Action
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_update_action = {}
@@ -2007,7 +2007,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_update_action.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Trade price, or the order price in the Order Book Snapshot Message
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price = {}
@@ -2041,7 +2041,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Increment: Instrument price increment. Positive number; price increment of 0.01 is
 -- represented as 100000 field value. All prices for the instrument order and trade messages are a
 -- multiple of the price increment
@@ -2077,7 +2077,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Multiplier: Ratio between contract price and its value expressed in instrument's currency
 -- amount
 
@@ -2112,7 +2112,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Optional: Order price. For modified order represents a price after modification
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional = {}
@@ -2156,7 +2156,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product: Instrument product
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.product = {}
@@ -2197,7 +2197,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.product.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Option put/call flag
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.put_or_call = {}
@@ -2245,7 +2245,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.put_or_call.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id = {}
@@ -2277,7 +2277,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Order Id: Id of the 'sell' order. Order id here is the same as reported in FIX protocol
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id = {}
@@ -2310,7 +2310,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Date: Index session date
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date = {}
@@ -2338,7 +2338,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price: Settlement price for the session day. Published for single instruments only
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price = {}
@@ -2382,7 +2382,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Type
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price_type = {}
@@ -2430,7 +2430,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Per Contract: Option number of shares per contract
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract = {}
@@ -2474,7 +2474,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Order side
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.side = {}
@@ -2519,7 +2519,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Trade quantity, or the order quantity in order book messages
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.size = {}
@@ -2553,7 +2553,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.size.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Instruments Count: Total number of instruments in the Snapshot line publishing cycle.
 -- The number may increase within a single publishing cycle in case any instruments are created
 
@@ -2582,7 +2582,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Packet source line type
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.source = {}
@@ -2610,7 +2610,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.source.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Symbol: Multi-leg instrument symbol
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.spread_symbol = {}
@@ -2651,7 +2651,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.spread_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Type: Type of multi-leg strategy
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type = {}
@@ -2694,7 +2694,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Option strike price
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price = {}
@@ -2738,7 +2738,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Instrument symbol
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.symbol = {}
@@ -2779,7 +2779,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id = {}
@@ -2823,7 +2823,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Trade timestamp, or the order timestamp in the Order Book Snapshot Message
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.time = {}
@@ -2851,7 +2851,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: Total day traded volume for the instrument
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume = {}
@@ -2885,7 +2885,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Optional: Total traded volume for the instrument session
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional = {}
@@ -2929,7 +2929,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique numeric trade identifier
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id = {}
@@ -2957,7 +2957,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id Optional: Id of the trade if this order update is caused by a trade
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional = {}
@@ -2990,7 +2990,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Update Action: Trade update type
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_update_action = {}
@@ -3035,7 +3035,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_update_action.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Date: Trading session business date
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date = {}
@@ -3063,7 +3063,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Message event timestamp; in snapshot messages, the last instrument incremental
 -- message event timestamp; in the Index Snapshot Message, the index value calculation time
 
@@ -3092,7 +3092,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Instrument Id: Option underlying ID. The ID is used to reference instrument definition
 -- message of the underlying transmitted in the snapshot line for getting underlying details from it
 
@@ -3121,7 +3121,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Option underlying symbol
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_symbol = {}
@@ -3162,7 +3162,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value: Last index value
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.value = {}
@@ -3206,7 +3206,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.value.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.version = {}
@@ -3243,7 +3243,7 @@ end
 -- Dissect SmallX SmallFutures OrderBookFeed Sbe 2.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs Group: NoLegs
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_group = {}
@@ -3307,7 +3307,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_group.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group Dimension
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.group_dimension = {}
@@ -3353,7 +3353,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.group_dimension.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Legs Groups: Legs repeating group
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_groups = {}
@@ -3412,7 +3412,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.legs_groups.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Message Instructions: Bit set of snapshot line message flags
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions = {}
@@ -3501,7 +3501,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multileg Definition Snapshot V 2 Message: Multi-leg instrument definition for futures or option
 -- strategies
 
@@ -3649,7 +3649,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_snapshot_v_2_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Instrument Definition Snapshot V 2 Message: Single futures or option instrument definition
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_snapshot_v_2_message = {}
@@ -3799,7 +3799,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_snapshot
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Message Instructions: Incremental message handling instructions flags
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions = {}
@@ -3889,7 +3889,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.diss
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multileg Definition Incremental V 2 Message: Sent on added/updated/deleted multi-leg instrument
 -- on the market. Multi-leg instruments with up to 4 legs and ratio from 1 to 5 are supported
 
@@ -4032,7 +4032,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.multileg_definition_incremental_v_2_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Single Instrument Definition Incremental V 2 Message: Sent on added/updated/deleted futures or
 -- option instrument on the market
 
@@ -4179,7 +4179,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.single_instrument_definition_incremen
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value Snapshot Message: Contains the last calculated index value and the most recent
 -- Open-High-Low-Close values
 
@@ -4262,7 +4262,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.index_value_snapshot_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Summary Snapshot Message
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_snapshot_message = {}
@@ -4380,7 +4380,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_snapshot_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Attributes: Bit set of order attribute flags
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes = {}
@@ -4428,7 +4428,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Orders Group: NoOrders
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_group = {}
@@ -4500,7 +4500,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_group.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Orders Groups: Orders repeating group
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_groups = {}
@@ -4559,7 +4559,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_orders_groups.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Snapshot Message: Reflects a snapshot of instrument order book
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_snapshot_message = {}
@@ -4646,7 +4646,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_snapshot_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Summary Incremental Message: Reflects trading session updated summary information of an
 -- instrument
 
@@ -4741,7 +4741,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.market_summary_incremental_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Orders Group: NoOrders
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_group = {}
@@ -4817,7 +4817,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_group.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Orders Groups: Orders repeating group
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_groups = {}
@@ -4876,7 +4876,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_orders_groups.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Book Incremental Message: Reflects updated orders in an instrument central limit order book
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_incremental_message = {}
@@ -4953,7 +4953,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_book_incremental_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Conditions: Bit set of trade condition flags
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions = {}
@@ -5008,7 +5008,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Group: NoTrades
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_group = {}
@@ -5084,7 +5084,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_group.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Groups: Busted trades repeating group
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_groups = {}
@@ -5143,7 +5143,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_groups.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message: Represents information about one or more busted trades for an instrument
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_message = {}
@@ -5240,7 +5240,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_bust_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correct Group: NoTrades
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_group = {}
@@ -5320,7 +5320,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_group.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correct Groups: Trades update repeating group
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_groups = {}
@@ -5379,7 +5379,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_groups.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correct Message: Represents trade correct message for an instrument. In the repeating group
 -- there are always 2 trade update records: data for a busted/deleted trade and data for a new
 -- correcting trade
@@ -5478,7 +5478,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_correct_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Trade Group: NoTrades
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_group = {}
@@ -5550,7 +5550,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_group.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incremental Trade Groups: Trades repeating group
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_groups = {}
@@ -5609,7 +5609,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_trade_groups.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Incremental Message: Represents a set of trades for a single instrument resulting from a
 -- business event processing
 
@@ -5707,7 +5707,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trades_incremental_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Status Incremental Message: Sent on updated instrument trading session status
 -- individually for every instrument
 
@@ -5770,7 +5770,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_trading_status_incremental
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.payload = {}
@@ -5802,7 +5802,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: SmallX Sbe message header
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_header = {}
@@ -5856,7 +5856,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Frame
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame = {}
@@ -5925,7 +5925,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flags
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags = {}
@@ -5987,7 +5987,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.dissect = function(buffe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Order Book Feed PacketHeader Header
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_header = {}
@@ -6049,7 +6049,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Order Book Feed Packet
 
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet = {}

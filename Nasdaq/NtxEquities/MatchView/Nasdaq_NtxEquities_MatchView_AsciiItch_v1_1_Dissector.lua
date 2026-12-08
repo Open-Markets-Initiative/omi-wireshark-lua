@@ -210,7 +210,7 @@ end
 -- Nasdaq NtxEquities MatchView AsciiItch 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: The price on the ask with 6 whole number places followed by 4 decimal digits. The
 -- decimal point is implied by position; it does not appear inside the price field. The price is
 -- padded with spaces on the left.
@@ -259,7 +259,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.ask_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: The price on the bid with 6 whole number places followed by 4 decimal digits. The
 -- decimal point is implied by position; it does not appear inside the price field. The price is
 -- padded with spaces on the left.
@@ -308,7 +308,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.bid_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.message_count = {}
@@ -336,7 +336,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.message_length = {}
@@ -364,7 +364,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.message_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.message_type = {}
@@ -396,7 +396,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence Number of the first message to follow this header
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.sequence_number = {}
@@ -424,7 +424,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session the payload relates to
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.session = {}
@@ -449,7 +449,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: The Stock Symbol
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.stock = {}
@@ -474,7 +474,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.stock.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight Eastern the message was generated
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.timestamp = {}
@@ -550,7 +550,7 @@ end
 -- Dissect Nasdaq NtxEquities MatchView AsciiItch 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Update Message: The prevailing best bid and offer of the other exchanges as the Nasdaq
 -- Texas execution system sees it.
 
@@ -601,7 +601,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.quote_update_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.payload = {}
@@ -621,7 +621,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.message_header = {}
@@ -667,7 +667,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Mold Udp message data
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.message_data = {}
@@ -724,7 +724,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.message_data.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp end of session
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.end_of_session = {}
@@ -743,7 +743,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.end_of_session.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.message_body = {}
@@ -764,7 +764,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.message_body.dissect = function(buff
   return nasdaq_ntxequities_matchview_asciiitch_v1_1.message_data.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.message = {}
@@ -831,7 +831,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp heartbeat
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.heartbeat = {}
@@ -850,7 +850,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.messages = {}
@@ -891,7 +891,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.messages.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.packet_header = {}
@@ -944,7 +944,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Udp Packet
 
 nasdaq_ntxequities_matchview_asciiitch_v1_1.packet = {}

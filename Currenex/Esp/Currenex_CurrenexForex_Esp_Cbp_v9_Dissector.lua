@@ -156,7 +156,7 @@ end
 -- Currenex CurrenexForex Esp Cbp 9 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attributed: Price rate
 
 currenex_currenexforex_esp_cbp_v9.attributed = {}
@@ -201,7 +201,7 @@ currenex_currenexforex_esp_cbp_v9.attributed.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Free form instrument definition string
 
 currenex_currenexforex_esp_cbp_v9.instrument_id = {}
@@ -226,7 +226,7 @@ currenex_currenexforex_esp_cbp_v9.instrument_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Index: Numeric identifier for currency pair identified by the instrument id
 
 currenex_currenexforex_esp_cbp_v9.instrument_index = {}
@@ -254,7 +254,7 @@ currenex_currenexforex_esp_cbp_v9.instrument_index.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type
 
 currenex_currenexforex_esp_cbp_v9.instrument_type = {}
@@ -299,7 +299,7 @@ currenex_currenexforex_esp_cbp_v9.instrument_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Itch Message End: End of Currenex Itch message
 
 currenex_currenexforex_esp_cbp_v9.itch_message_end = {}
@@ -327,7 +327,7 @@ currenex_currenexforex_esp_cbp_v9.itch_message_end.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Itch Message Start: Start of Currenex Itch message
 
 currenex_currenexforex_esp_cbp_v9.itch_message_start = {}
@@ -359,7 +359,7 @@ currenex_currenexforex_esp_cbp_v9.itch_message_start.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Amount: The maximum amount being offered at this Price
 
 currenex_currenexforex_esp_cbp_v9.max_amount = {}
@@ -393,7 +393,7 @@ currenex_currenexforex_esp_cbp_v9.max_amount.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of message being sent
 
 currenex_currenexforex_esp_cbp_v9.message_type = {}
@@ -435,7 +435,7 @@ currenex_currenexforex_esp_cbp_v9.message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Amount: The minimum amount being offered at this Price
 
 currenex_currenexforex_esp_cbp_v9.min_amount = {}
@@ -469,7 +469,7 @@ currenex_currenexforex_esp_cbp_v9.min_amount.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: User password
 
 currenex_currenexforex_esp_cbp_v9.password = {}
@@ -494,7 +494,7 @@ currenex_currenexforex_esp_cbp_v9.password.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price rate
 
 currenex_currenexforex_esp_cbp_v9.price = {}
@@ -528,7 +528,7 @@ currenex_currenexforex_esp_cbp_v9.price.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Id: Id assigned to the price, unique across all currency pairs for the scope of the session
 
 currenex_currenexforex_esp_cbp_v9.price_id = {}
@@ -556,7 +556,7 @@ currenex_currenexforex_esp_cbp_v9.price_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Provider: Market maker id
 
 currenex_currenexforex_esp_cbp_v9.price_provider = {}
@@ -581,7 +581,7 @@ currenex_currenexforex_esp_cbp_v9.price_provider.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rate: Trade execution rate
 
 currenex_currenexforex_esp_cbp_v9.rate = {}
@@ -615,7 +615,7 @@ currenex_currenexforex_esp_cbp_v9.rate.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Optional text
 
 currenex_currenexforex_esp_cbp_v9.reason = {}
@@ -640,7 +640,7 @@ currenex_currenexforex_esp_cbp_v9.reason.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Msg Type: Rejected message type
 
 currenex_currenexforex_esp_cbp_v9.reject_msg_type = {}
@@ -678,7 +678,7 @@ currenex_currenexforex_esp_cbp_v9.reject_msg_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: Free form reject reason text
 
 currenex_currenexforex_esp_cbp_v9.reject_reason = {}
@@ -703,7 +703,7 @@ currenex_currenexforex_esp_cbp_v9.reject_reason.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reply Type
 
 currenex_currenexforex_esp_cbp_v9.reply_type = {}
@@ -748,7 +748,7 @@ currenex_currenexforex_esp_cbp_v9.reply_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Directional session based sequence number
 
 currenex_currenexforex_esp_cbp_v9.sequence_number = {}
@@ -776,7 +776,7 @@ currenex_currenexforex_esp_cbp_v9.sequence_number.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Unique session id provided by Currenex
 
 currenex_currenexforex_esp_cbp_v9.session_id = {}
@@ -804,7 +804,7 @@ currenex_currenexforex_esp_cbp_v9.session_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: Settlement date in milliseconds since midnight 01 January 1900 GMT
 
 currenex_currenexforex_esp_cbp_v9.settlement_date = {}
@@ -832,7 +832,7 @@ currenex_currenexforex_esp_cbp_v9.settlement_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 currenex_currenexforex_esp_cbp_v9.side = {}
@@ -877,7 +877,7 @@ currenex_currenexforex_esp_cbp_v9.side.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscribe To Ticker: Subscribe to Trade Ticker message
 
 currenex_currenexforex_esp_cbp_v9.subscribe_to_ticker = {}
@@ -922,7 +922,7 @@ currenex_currenexforex_esp_cbp_v9.subscribe_to_ticker.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Type
 
 currenex_currenexforex_esp_cbp_v9.subscription_type = {}
@@ -970,7 +970,7 @@ currenex_currenexforex_esp_cbp_v9.subscription_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ticker Type: Trade execution rate
 
 currenex_currenexforex_esp_cbp_v9.ticker_type = {}
@@ -1015,7 +1015,7 @@ currenex_currenexforex_esp_cbp_v9.ticker_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time in milliseconds since midnight GMT
 
 currenex_currenexforex_esp_cbp_v9.timestamp = {}
@@ -1067,7 +1067,7 @@ currenex_currenexforex_esp_cbp_v9.timestamp.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Trade transaction time in epoch time GMT
 
 currenex_currenexforex_esp_cbp_v9.transact_time = {}
@@ -1095,7 +1095,7 @@ currenex_currenexforex_esp_cbp_v9.transact_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: User session login id
 
 currenex_currenexforex_esp_cbp_v9.user_id = {}
@@ -1125,7 +1125,7 @@ end
 -- Dissect Currenex CurrenexForex Esp Cbp 9
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Message: Included in the InstrumentInfo message is the InstrumentType, a free form
 -- instrument definition, and the InstrumentIndex used to request quotes and manage price updates
 
@@ -1176,7 +1176,7 @@ currenex_currenexforex_esp_cbp_v9.reject_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Ticker Message: A MP can subscribe to TradeTicker messages by setting SubscribeToTicker=0
 -- in the SubscriptionRequest message
 
@@ -1231,7 +1231,7 @@ currenex_currenexforex_esp_cbp_v9.trade_ticker_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Cancel Message: Price Cancel
 
 currenex_currenexforex_esp_cbp_v9.price_cancel_message = {}
@@ -1277,7 +1277,7 @@ currenex_currenexforex_esp_cbp_v9.price_cancel_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Message
 
 currenex_currenexforex_esp_cbp_v9.price_message = {}
@@ -1347,7 +1347,7 @@ currenex_currenexforex_esp_cbp_v9.price_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Reply: Currenex responds to a SubscriptionRequest with a SubscriptionReply message
 
 currenex_currenexforex_esp_cbp_v9.subscription_reply = {}
@@ -1401,7 +1401,7 @@ currenex_currenexforex_esp_cbp_v9.subscription_reply.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Request: Currenex will stream ESP messages to a MP once it receives a
 -- SubscriptionRequest message for the pair
 
@@ -1456,7 +1456,7 @@ currenex_currenexforex_esp_cbp_v9.subscription_request.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info Ack: A MP should respond to each received InstrumentInfo message with an
 -- InstrumentInfoAck message
 
@@ -1503,7 +1503,7 @@ currenex_currenexforex_esp_cbp_v9.instrument_info_ack.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info: Included in the InstrumentInfo message is the InstrumentType, a free form
 -- instrument definition, and the InstrumentIndex used to request quotes and manage price updates
 
@@ -1562,7 +1562,7 @@ currenex_currenexforex_esp_cbp_v9.instrument_info.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: To ensure session integrity, Currenex sends a heartbeat message every fifteen seconds
 
 currenex_currenexforex_esp_cbp_v9.heartbeat = {}
@@ -1604,7 +1604,7 @@ currenex_currenexforex_esp_cbp_v9.heartbeat.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout: Currenex or a MP can terminate a session by sending a Logout message
 
 currenex_currenexforex_esp_cbp_v9.logout = {}
@@ -1654,7 +1654,7 @@ currenex_currenexforex_esp_cbp_v9.logout.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon: A MP initiates a session by submitting a Logon message to Currenex
 
 currenex_currenexforex_esp_cbp_v9.logon = {}
@@ -1704,7 +1704,7 @@ currenex_currenexforex_esp_cbp_v9.logon.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 currenex_currenexforex_esp_cbp_v9.message_body = {}
@@ -1734,7 +1734,7 @@ currenex_currenexforex_esp_cbp_v9.message_body.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Currenex Itch Market Data Message Header
 
 currenex_currenexforex_esp_cbp_v9.message_header = {}
@@ -1784,7 +1784,7 @@ currenex_currenexforex_esp_cbp_v9.message_header.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Itch Frame: One Currenex Itch record, from SOH through ETX
 
 currenex_currenexforex_esp_cbp_v9.itch_frame = {}
@@ -1860,7 +1860,7 @@ currenex_currenexforex_esp_cbp_v9.itch_frame.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Currenex Itch Udp Packet
 
 currenex_currenexforex_esp_cbp_v9.packet = {}

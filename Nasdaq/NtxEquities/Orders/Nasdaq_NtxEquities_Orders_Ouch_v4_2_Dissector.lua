@@ -275,7 +275,7 @@ end
 -- Nasdaq NtxEquities Orders Ouch 4.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -316,7 +316,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.accepted_sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_ntxequities_orders_ouch_v4_2.accepted_session = {}
@@ -341,7 +341,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.accepted_session.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aiq Canceled Reason: Reason the order was reduced or canceled. For AIQ Cancel message, this value
 -- will be “Q”.
 
@@ -370,7 +370,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aiq Strategy: AIQ strategy used on the cancelled order
 
 nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy = {}
@@ -398,7 +398,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Weight Indicator
 
 nasdaq_ntxequities_orders_ouch_v4_2.bbo_weight_indicator = {}
@@ -435,7 +435,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.bbo_weight_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Reason: The reason the trade was broken. See currently supported Broken Trade
 -- Reasons table below. Clients should anticipate additions to this list and thus support all
 -- capital letters of the English alphabet.
@@ -472,7 +472,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.broken_trade_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Buy/Sell Indicator
 
 nasdaq_ntxequities_orders_ouch_v4_2.buy_sell_indicator = {}
@@ -507,7 +507,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.buy_sell_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Reason: Reason the order was reduced or canceled. See currently supported Cancel Order
 -- Reasons below. Clients should anticipate additions to this list and thus support all capital
 -- letters of the English alphabet.
@@ -548,7 +548,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.canceled_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capacity: Values other than “A”, “P”, or “R” will be converted to “O” = Other
 
 nasdaq_ntxequities_orders_ouch_v4_2.capacity = {}
@@ -583,7 +583,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.capacity.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_ntxequities_orders_ouch_v4_2.client_packet_type = {}
@@ -619,7 +619,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.client_packet_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type
 
 nasdaq_ntxequities_orders_ouch_v4_2.cross_type = {}
@@ -654,7 +654,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.cross_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_ntxequities_orders_ouch_v4_2.debug_text = {}
@@ -675,7 +675,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.debug_text.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decrement Shares: The number of shares just decremented from the order. This number is
 -- incremental, not cumulative.
 
@@ -704,7 +704,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.decrement_shares.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display
 
 nasdaq_ntxequities_orders_ouch_v4_2.display = {}
@@ -745,7 +745,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.display.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See Event Codes below.
 
 nasdaq_ntxequities_orders_ouch_v4_2.event_code = {}
@@ -778,7 +778,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.event_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: Incremental number of shares executed
 
 nasdaq_ntxequities_orders_ouch_v4_2.executed_shares = {}
@@ -806,7 +806,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.executed_shares.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: Price at which the trade would have occurred
 
 nasdaq_ntxequities_orders_ouch_v4_2.execution_price = {}
@@ -840,7 +840,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.execution_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Order Token: This must be filled out with the exact Order Token sent on the Enter Order
 -- Message or last Replace Order Message.
 
@@ -866,7 +866,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.existing_order_token.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: This field should contain all caps. Firm Identifier for the order entry firm. One logical
 -- OUCH Account can potentially enter orders for multiple firms in a Service Bureau configuration.
 -- If this field is blank-filled, the default firm for the OUCH Account will be used.
@@ -903,7 +903,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.firm.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Intermarket Sweep Eligibility
 
 nasdaq_ntxequities_orders_ouch_v4_2.intermarket_sweep_eligibility = {}
@@ -937,7 +937,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.intermarket_sweep_eligibility.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Flag: Liquidity flag the order would have received
 
 nasdaq_ntxequities_orders_ouch_v4_2.liquidity_flag = {}
@@ -981,7 +981,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.liquidity_flag.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Assigned by NASDAQ OMX BX to each match executed. Each match consists of one buy
 -- and one sell. The matching buy and sell executions share the same match number.
 
@@ -1010,7 +1010,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.match_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: Specifies the minimum acceptable quantity to execute
 
 nasdaq_ntxequities_orders_ouch_v4_2.minimum_quantity = {}
@@ -1038,7 +1038,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.minimum_quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The day-unique Order Reference Number assigned by NASDAQ OMX BX to this
 -- order
 
@@ -1067,7 +1067,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.order_reference_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State
 
 nasdaq_ntxequities_orders_ouch_v4_2.order_state = {}
@@ -1100,7 +1100,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.order_state.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Token: As described above in Data Types. You can put any information you like. Token must
 -- be day-unique for each OUCH account.
 
@@ -1126,7 +1126,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.order_token.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_ntxequities_orders_ouch_v4_2.packet_length = {}
@@ -1154,7 +1154,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.packet_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_ntxequities_orders_ouch_v4_2.password = {}
@@ -1179,7 +1179,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.password.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Order Token: The Order Token of the order that was replaced
 
 nasdaq_ntxequities_orders_ouch_v4_2.previous_order_token = {}
@@ -1204,7 +1204,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.previous_order_token.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the order. Please refer to the section in Data Types for more clarification.
 
 nasdaq_ntxequities_orders_ouch_v4_2.price = {}
@@ -1238,7 +1238,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Prevented From Trading: Shares that would have executed if the trade would have occurred
 
 nasdaq_ntxequities_orders_ouch_v4_2.quantity_prevented_from_trading = {}
@@ -1266,7 +1266,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.quantity_prevented_from_trading.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_ntxequities_orders_ouch_v4_2.reject_reason_code = {}
@@ -1299,7 +1299,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.reject_reason_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Reason: The reason the order was rejected. See currently supported Rejected Order
 -- Reasons below. Clients should anticipate additions to this list and thus support all capital
 -- letters of the English alphabet.
@@ -1359,7 +1359,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.rejected_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replacement Order Token: The Replacement Order Token field as entered
 
 nasdaq_ntxequities_orders_ouch_v4_2.replacement_order_token = {}
@@ -1384,7 +1384,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.replacement_order_token.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1425,7 +1425,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.requested_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1451,7 +1451,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.requested_session.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_ntxequities_orders_ouch_v4_2.sequenced_message_type = {}
@@ -1494,7 +1494,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.sequenced_message_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_ntxequities_orders_ouch_v4_2.server_packet_type = {}
@@ -1531,7 +1531,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.server_packet_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Total number of shares. Must be greater than zero and less than 1,000,000
 
 nasdaq_ntxequities_orders_ouch_v4_2.shares = {}
@@ -1559,7 +1559,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.shares.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Stock Symbol
 
 nasdaq_ntxequities_orders_ouch_v4_2.stock = {}
@@ -1584,7 +1584,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.stock.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: The number of seconds that this order should live before being automatically
 -- canceled. Special values for Time in Force are listed in Data Types above.
 
@@ -1613,7 +1613,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.time_in_force.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp – reflected as the number of nanoseconds past midnight.
 
 nasdaq_ntxequities_orders_ouch_v4_2.timestamp = {}
@@ -1641,7 +1641,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.timestamp.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_ntxequities_orders_ouch_v4_2.unsequenced_message_type = {}
@@ -1677,7 +1677,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.unsequenced_message_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_ntxequities_orders_ouch_v4_2.username = {}
@@ -1707,7 +1707,7 @@ end
 -- Dissect Nasdaq NtxEquities Orders Ouch 4.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1727,7 +1727,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.end_of_session.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1747,7 +1747,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.server_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modified Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.order_modified_message = {}
@@ -1801,7 +1801,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.order_modified_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Priority Update Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.order_priority_update_message = {}
@@ -1859,7 +1859,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.order_priority_update_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.cancel_reject_message = {}
@@ -1905,7 +1905,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.cancel_reject_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Pending Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.cancel_pending_message = {}
@@ -1951,7 +1951,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.cancel_pending_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.rejected_message = {}
@@ -2001,7 +2001,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.rejected_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.broken_trade_message = {}
@@ -2055,7 +2055,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.broken_trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.executed_message = {}
@@ -2117,7 +2117,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.executed_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aiq Cancelled Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message = {}
@@ -2187,7 +2187,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.canceled_message = {}
@@ -2241,7 +2241,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.canceled_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replaced Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.replaced_message = {}
@@ -2347,7 +2347,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.replaced_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.accepted_message = {}
@@ -2449,7 +2449,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.accepted_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.system_event_message = {}
@@ -2495,7 +2495,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.system_event_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -2527,7 +2527,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.sequenced_message.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2621,7 +2621,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.sequenced_data_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2664,7 +2664,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.login_rejected_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2718,7 +2718,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.login_accepted_packet.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2774,7 +2774,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.debug_packet.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_ntxequities_orders_ouch_v4_2.server_payload = {}
@@ -2799,7 +2799,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.server_payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_ntxequities_orders_ouch_v4_2.server_packet_header = {}
@@ -2845,7 +2845,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.server_packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_ntxequities_orders_ouch_v4_2.server_soup_bin_tcp_packet = {}
@@ -2926,7 +2926,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_ntxequities_orders_ouch_v4_2.server_packet = {}
@@ -2980,7 +2980,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.server_packet.dissect = function(buffer, pac
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3000,7 +3000,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.logout_request.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3020,7 +3020,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.client_heartbeat.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Now Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.trade_now_message = {}
@@ -3062,7 +3062,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.trade_now_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.modify_order_message = {}
@@ -3112,7 +3112,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.modify_order_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.cancel_order_message = {}
@@ -3158,7 +3158,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.cancel_order_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.replace_order_message = {}
@@ -3228,7 +3228,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.replace_order_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message
 
 nasdaq_ntxequities_orders_ouch_v4_2.enter_order_message = {}
@@ -3314,7 +3314,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.enter_order_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -3339,7 +3339,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.unsequenced_message.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3395,7 +3395,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.unsequenced_data_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -3450,7 +3450,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.login_request_packet.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_ntxequities_orders_ouch_v4_2.client_payload = {}
@@ -3474,7 +3474,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.client_payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_ntxequities_orders_ouch_v4_2.client_packet_header = {}
@@ -3520,7 +3520,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.client_packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_ntxequities_orders_ouch_v4_2.client_soup_bin_tcp_packet = {}
@@ -3601,7 +3601,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_ntxequities_orders_ouch_v4_2.client_packet = {}

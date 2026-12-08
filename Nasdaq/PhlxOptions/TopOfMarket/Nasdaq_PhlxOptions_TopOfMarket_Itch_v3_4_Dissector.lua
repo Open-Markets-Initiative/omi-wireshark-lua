@@ -316,7 +316,7 @@ end
 -- Nasdaq PhlxOptions TopOfMarket Itch 3.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -357,7 +357,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.accepted_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.accepted_session = {}
@@ -382,7 +382,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.accepted_session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price 2: Best ask price. NOTE: When converted to a decimal format, the price is in fixed
 -- point format with 3 whole number places followed by 2 decimal digits.
 
@@ -417,7 +417,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.ask_price_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price 4: Best ask price.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.ask_price_4 = {}
@@ -451,7 +451,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.ask_price_4.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size 2: Aggregated number of contracts on the ask side being displayed in the options market
 -- at the current time.
 
@@ -480,7 +480,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.ask_size_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size 4: Aggregated number of contracts on the ask side being displayed in the options market
 -- at the current time.
 
@@ -509,7 +509,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.ask_size_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price 2: Best bid price. NOTE: When converted to a decimal format, the price is in fixed
 -- point format with 3 whole number places followed by 2 decimal digits.
 
@@ -544,7 +544,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.bid_price_2.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price 4: Best bid price.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.bid_price_4 = {}
@@ -578,7 +578,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.bid_price_4.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size 2: Aggregated number of contracts on the bid side being displayed in the options market
 -- at the current time.
 
@@ -607,7 +607,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.bid_size_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size 4: Aggregated number of contracts on the bid side being displayed in the options market
 -- at the current time.
 
@@ -636,7 +636,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.bid_size_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.client_packet_type = {}
@@ -672,7 +672,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.client_packet_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Id: Indicates the internal control number (cross id) associated with the given option trade
 -- transaction.
 
@@ -701,7 +701,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.cross_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the option in the options market.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.current_trading_state = {}
@@ -734,7 +734,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.current_trading_state.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.debug_text = {}
@@ -755,7 +755,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.debug_text.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Number: Use this sequence number to resume on the real time Mold Channel.
 -- ASCII representation of the sequence number.
 
@@ -781,7 +781,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.end_of_replay_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Refer to System Event Codes below
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.event_code = {}
@@ -820,7 +820,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.event_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.expiration_day = {}
@@ -848,7 +848,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.expiration_day.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.expiration_month = {}
@@ -876,7 +876,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.expiration_month.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.expiration_year = {}
@@ -904,7 +904,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.expiration_year.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.message_count = {}
@@ -932,7 +932,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.message_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.message_length = {}
@@ -960,7 +960,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.message_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.message_type = {}
@@ -1004,7 +1004,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation for this option
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.mpv = {}
@@ -1038,7 +1038,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.mpv.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The sub-second portion of the time, in nanoseconds (0-999999999). The second portion
 -- of the time is obtained from the most recent timestamp message.
 
@@ -1067,7 +1067,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.nanoseconds.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open State: Reflects the current eligibility for auto execution of the options security in the
 -- options market.
 
@@ -1101,7 +1101,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.open_state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Closing Type: Denotes which System Event is used to determine when trading ceases in this
 -- symbol.
 
@@ -1136,7 +1136,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.option_closing_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID for this option, assigned daily, valid for trading day.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.option_id = {}
@@ -1164,7 +1164,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.option_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Option Type value
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.option_type = {}
@@ -1197,7 +1197,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.option_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Cross Id: Indicates the internal control number (cross id) associated with the given
 -- trade transaction in the options market system.
 
@@ -1226,7 +1226,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.original_cross_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Price: Reported Premium Price of an option contract in the original trade report message
 -- on this feed.
 
@@ -1261,7 +1261,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.original_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Volume: Reported number of contracts in the original trade report message on this feed.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.original_volume = {}
@@ -1289,7 +1289,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.original_volume.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.packet_length = {}
@@ -1317,7 +1317,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.packet_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.password = {}
@@ -1342,7 +1342,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.password.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Best bid or ask price, the side determined by the Message Type. NOTE: When converted to
 -- a decimal format, the price is in fixed point format with 3 whole number places followed by 2
 -- decimal digits.
@@ -1378,7 +1378,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.price_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 4: Best bid or ask price, the side determined by the Message Type.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.price_4 = {}
@@ -1412,7 +1412,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.price_4.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Quote Condition value
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.quote_condition = {}
@@ -1456,7 +1456,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.quote_condition.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.reject_reason_code = {}
@@ -1489,7 +1489,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.reject_reason_code.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1530,7 +1530,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.requested_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1556,7 +1556,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.requested_session.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second: Number of seconds since midnight (U.S. Eastern Time).
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.second = {}
@@ -1594,7 +1594,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.second.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option symbol (security symbol)
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.security_symbol = {}
@@ -1619,7 +1619,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.security_symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.sequence_number = {}
@@ -1647,7 +1647,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.sequenced_message_type = {}
@@ -1692,7 +1692,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.sequenced_message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.server_packet_type = {}
@@ -1729,7 +1729,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.server_packet_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.session = {}
@@ -1770,7 +1770,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.session.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size 2: Aggregated number of contracts on the bid or ask side being displayed in the options
 -- market at the current time.
 
@@ -1799,7 +1799,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.size_2.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size 4: Aggregated number of contracts on the bid side being displayed in the options market at
 -- the current time.
 
@@ -1828,7 +1828,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.size_4.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Identifies the source of the option, valid for the trading day.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.source = {}
@@ -1856,7 +1856,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.source.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price. Refer to Data Types for field processing notes.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.strike_price = {}
@@ -1890,7 +1890,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.strike_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Version: Sub-version of this interface. Currently set to 0.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.sub_version = {}
@@ -1918,7 +1918,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.sub_version.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Denotes whether or not this option is tradable at the exchange:
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.tradable = {}
@@ -1951,7 +1951,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.tradable.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: To obtain a list of Trade Conditions, refer to the NOTE below.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.trade_condition = {}
@@ -1979,7 +1979,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.trade_condition.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within the
 -- Exchange System.
 
@@ -2005,7 +2005,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.underlying_symbol.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2027,7 +2027,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.unsequenced_message.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.unsequenced_message_type = {}
@@ -2055,7 +2055,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.unsequenced_message_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.username = {}
@@ -2080,7 +2080,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.username.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of this interface. Currently set to 3.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.version = {}
@@ -2108,7 +2108,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.version.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Reflects the number of contracts traded for an option in one trade.
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.volume = {}
@@ -2136,7 +2136,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.volume.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.timestamp = {}
@@ -2210,7 +2210,7 @@ end
 -- Dissect Nasdaq PhlxOptions TopOfMarket Itch 3.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Report Message: The following message is used in the event that an options trade
 -- transaction is broken on the same business day that it is reported.
 
@@ -2269,7 +2269,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.broken_trade_report_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: The Trade Report message will be used to relay execution system
 -- transactions that are reported during the current business day. The options system only reports
 -- one-side of a trade execution on the feed and other data feed products.
@@ -2333,7 +2333,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.trade_report_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Best Bid Update Message: This message is the same as the Best Bid OR Ask Update Message –
 -- Short Form described above except that Prices and Sizes are 4 byte Integers, the price having 4
 -- implied decimal places.
@@ -2393,7 +2393,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.long_best_bid_update_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Best Ask Update Message: This message is the same as the Best Bid OR Ask Update Message –
 -- Short Form described above except that Prices and Sizes are 4 byte Integers, the price having 4
 -- implied decimal places.
@@ -2453,7 +2453,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.long_best_ask_update_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Best Bid Update Message: The options system will continuously calculate its best bid and
 -- offer position for active options contracts on the options market during the trading day.
 -- Whenever the best bid or ask position changes on one side but not the other side, the options
@@ -2514,7 +2514,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.short_best_bid_update_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Best Ask Update Message: The options system will continuously calculate its best bid and
 -- offer position for active options contracts on the options market during the trading day.
 -- Whenever the best bid or ask position changes on one side but not the other side, the options
@@ -2575,7 +2575,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.short_best_ask_update_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Best Bid And Ask Update Message: This message is the same as the Best Bid AND Ask Update
 -- Message – Short Form described above except that Prices and Sizes are 4 byte Integers, the prices
 -- having 4 implied decimal places.
@@ -2643,7 +2643,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.long_best_bid_and_ask_update_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Best Bid And Ask Update Message: Whenever the best bid and ask position changes on both
 -- sides, the options system will send its best bid and ask update via the data feed for the
 -- affected security.
@@ -2711,7 +2711,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.short_best_bid_and_ask_update_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Open Closed Message: The options system uses this administrative message to indicate
 -- when an option has completed the opening process and is now available for auto execution or when
 -- the option has closed and is no longer available for auto execution.
@@ -2763,7 +2763,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.security_open_closed_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: The options system uses this administrative message to indicate the
 -- current trading status of an index or equity option within the options market.
 
@@ -2814,7 +2814,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.trading_action_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Directory Message: At the start of each trading day, the options system disseminates
 -- directory messages for all symbols eligible for the auction process in the options system.
 
@@ -2905,7 +2905,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.options_directory_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2960,7 +2960,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.system_event_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp Message: The system event message type is used to signal a market or data feed handler
 -- event.
 
@@ -3010,7 +3010,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.timestamp_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.payload = {}
@@ -3042,7 +3042,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.message_header = {}
@@ -3088,7 +3088,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.message_header.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.message = {}
@@ -3158,7 +3158,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.end_of_session = {}
@@ -3177,7 +3177,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.end_of_session.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.heartbeat = {}
@@ -3196,7 +3196,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.heartbeat.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.messages = {}
@@ -3228,7 +3228,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.messages.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.packet_header = {}
@@ -3281,7 +3281,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.packet_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.packet = {}
@@ -3315,7 +3315,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.packet.dissect = function(buffer, packe
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Packet: SoupBinTCP server signals end of session; client may now disconnect.
 -- Carries no payload
 
@@ -3335,7 +3335,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.end_of_session_packet.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat Packet: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3355,7 +3355,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.server_heartbeat_packet.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Replay Sequence Message: The End of replay Sequence message reflects the sequence number
 -- at the time replay of existing messages is complete. The firms can then use this sequence number
 -- to resume on the real time Mold channel. Only for SoupBINTCP.
@@ -3399,7 +3399,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.end_of_replay_sequence_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -3433,7 +3433,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.sequenced_message.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -3527,7 +3527,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.sequenced_data_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -3570,7 +3570,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.login_rejected_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -3624,7 +3624,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.login_accepted_packet.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -3680,7 +3680,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.debug_packet.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.server_payload = {}
@@ -3705,7 +3705,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.server_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.server_packet_header = {}
@@ -3751,7 +3751,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.server_packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.server_soup_bin_tcp_packet = {}
@@ -3832,7 +3832,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.server_packet = {}
@@ -3888,7 +3888,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.server_packet.dissect = function(buffer
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Packet: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -3908,7 +3908,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.logout_request_packet.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat Packet: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -3928,7 +3928,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.client_heartbeat_packet.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -3990,7 +3990,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.unsequenced_data_packet.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -4045,7 +4045,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.login_request_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.client_payload = {}
@@ -4069,7 +4069,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.client_payload.dissect = function(buffe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.client_packet_header = {}
@@ -4115,7 +4115,7 @@ nasdaq_phlxoptions_topofmarket_itch_v3_4.client_packet_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.client_soup_bin_tcp_packet = {}
@@ -4196,7 +4196,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 nasdaq_phlxoptions_topofmarket_itch_v3_4.client_packet = {}

@@ -498,7 +498,7 @@ end
 -- Bmv BmvMarketData Replay Intra 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- 24 Hours Annual Performance
 
 bmv_bmvmarketdata_replay_intra_v1_1._24_hours_annual_performance = {}
@@ -532,7 +532,7 @@ bmv_bmvmarketdata_replay_intra_v1_1._24_hours_annual_performance.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- 24 Hours Daily Performance
 
 bmv_bmvmarketdata_replay_intra_v1_1._24_hours_daily_performance = {}
@@ -566,7 +566,7 @@ bmv_bmvmarketdata_replay_intra_v1_1._24_hours_daily_performance.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- 24 Hours Monthly Performance
 
 bmv_bmvmarketdata_replay_intra_v1_1._24_hours_monthly_performance = {}
@@ -600,7 +600,7 @@ bmv_bmvmarketdata_replay_intra_v1_1._24_hours_monthly_performance.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amount
 
 bmv_bmvmarketdata_replay_intra_v1_1.amount = {}
@@ -634,7 +634,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.amount.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amount Placed
 
 bmv_bmvmarketdata_replay_intra_v1_1.amount_placed = {}
@@ -662,7 +662,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.amount_placed.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Amount Traded
 
 bmv_bmvmarketdata_replay_intra_v1_1.amount_traded = {}
@@ -690,7 +690,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.amount_traded.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Annual Performance
 
 bmv_bmvmarketdata_replay_intra_v1_1.annual_performance = {}
@@ -724,7 +724,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.annual_performance.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Indicator: "P" – Opening Auction "S" – Other Auctions " " – Continuous Market "N" – Not
 -- Applicable
 
@@ -766,7 +766,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.auction_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Session End Time: Time when the auction session ends
 
 bmv_bmvmarketdata_replay_intra_v1_1.auction_session_end_time = {}
@@ -794,7 +794,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.auction_session_end_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Session Startup Time: Time when the auction session opens
 
 bmv_bmvmarketdata_replay_intra_v1_1.auction_session_startup_time = {}
@@ -822,7 +822,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.auction_session_startup_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average: Average price of the day
 
 bmv_bmvmarketdata_replay_intra_v1_1.average = {}
@@ -856,7 +856,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.average.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beginning Time Of Auction: Time at which auction begins
 
 bmv_bmvmarketdata_replay_intra_v1_1.beginning_time_of_auction = {}
@@ -884,7 +884,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.beginning_time_of_auction.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Date
 
 bmv_bmvmarketdata_replay_intra_v1_1.benchmark_date = {}
@@ -912,7 +912,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.benchmark_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Name
 
 bmv_bmvmarketdata_replay_intra_v1_1.benchmark_name = {}
@@ -937,7 +937,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.benchmark_name.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Value: Benchmark value at calculation date
 
 bmv_bmvmarketdata_replay_intra_v1_1.benchmark_value = {}
@@ -971,7 +971,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.benchmark_value.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Purchasing Price: Best current Purchasing price
 
 bmv_bmvmarketdata_replay_intra_v1_1.best_purchasing_price = {}
@@ -1005,7 +1005,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.best_purchasing_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Selling Price: Best current selling price
 
 bmv_bmvmarketdata_replay_intra_v1_1.best_selling_price = {}
@@ -1039,7 +1039,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.best_selling_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beta Coefficient
 
 bmv_bmvmarketdata_replay_intra_v1_1.beta_coefficient = {}
@@ -1073,7 +1073,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.beta_coefficient.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Beta Coefficient Sign: Beta Coefficient Sign: " " - Positive, "_" - Negative
 
 bmv_bmvmarketdata_replay_intra_v1_1.beta_coefficient_sign = {}
@@ -1108,7 +1108,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.beta_coefficient_sign.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bids Existing: If the value is "1", it will be construed as true (there are bids), in any other
 -- case it will be false (there are no bids).
 
@@ -1137,7 +1137,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.bids_existing.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Biva Instrument: Code of the instrument at BIVA
 
 bmv_bmvmarketdata_replay_intra_v1_1.biva_instrument = {}
@@ -1165,7 +1165,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.biva_instrument.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Value: Book value by stock
 
 bmv_bmvmarketdata_replay_intra_v1_1.book_value = {}
@@ -1199,7 +1199,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.book_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bursatility Indices
 
 bmv_bmvmarketdata_replay_intra_v1_1.bursatility_indices = {}
@@ -1233,7 +1233,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.bursatility_indices.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bursatility Indices Sign: Bursatility Indices Sign: " " - Positive, "_" - Negative
 
 bmv_bmvmarketdata_replay_intra_v1_1.bursatility_indices_sign = {}
@@ -1268,7 +1268,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.bursatility_indices_sign.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Line
 
 bmv_bmvmarketdata_replay_intra_v1_1.business_line = {}
@@ -1296,7 +1296,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.business_line.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Broker: Buyers’ brokerage house short key
 
 bmv_bmvmarketdata_replay_intra_v1_1.buy_broker = {}
@@ -1321,7 +1321,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.buy_broker.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Volume
 
 bmv_bmvmarketdata_replay_intra_v1_1.buy_volume = {}
@@ -1349,7 +1349,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.buy_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buybacks
 
 bmv_bmvmarketdata_replay_intra_v1_1.buybacks = {}
@@ -1377,7 +1377,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.buybacks.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Length: Message length including this field
 
 bmv_bmvmarketdata_replay_intra_v1_1.client_length = {}
@@ -1405,7 +1405,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.client_length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Type: Code identifying the message
 
 bmv_bmvmarketdata_replay_intra_v1_1.client_message_type = {}
@@ -1449,7 +1449,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.client_message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price
 
 bmv_bmvmarketdata_replay_intra_v1_1.closing_price = {}
@@ -1483,7 +1483,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.closing_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Code Of Event: See Catalogue of Codes of System Event on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.code_of_event = {}
@@ -1535,7 +1535,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.code_of_event.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Component
 
 bmv_bmvmarketdata_replay_intra_v1_1.component = {}
@@ -1560,7 +1560,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.component.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Component In Cash: Cash component per unit
 
 bmv_bmvmarketdata_replay_intra_v1_1.component_in_cash = {}
@@ -1594,7 +1594,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.component_in_cash.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Concertation: See the table of Concertation Type Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.concertation = {}
@@ -1683,7 +1683,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.concertation.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Concertation Type: See the table of Concertation Type Catalog on the Connections and Appendix
 -- document
 
@@ -1773,7 +1773,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.concertation_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consecutive Number: Consecutive Number Assigned to the order when it is recorded
 
 bmv_bmvmarketdata_replay_intra_v1_1.consecutive_number = {}
@@ -1801,7 +1801,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.consecutive_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consecutive Number Of The Trade: Numbering stamp per instrument
 
 bmv_bmvmarketdata_replay_intra_v1_1.consecutive_number_of_the_trade = {}
@@ -1829,7 +1829,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.consecutive_number_of_the_trade.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correlation Coefficient
 
 bmv_bmvmarketdata_replay_intra_v1_1.correlation_coefficient = {}
@@ -1863,7 +1863,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.correlation_coefficient.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correlation Coefficient Sign: Correlation Coefficient Sign: " " - Positive, "_" - Negative
 
 bmv_bmvmarketdata_replay_intra_v1_1.correlation_coefficient_sign = {}
@@ -1898,7 +1898,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.correlation_coefficient_sign.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon In Effect: Coupon number in effect
 
 bmv_bmvmarketdata_replay_intra_v1_1.coupon_in_effect = {}
@@ -1926,7 +1926,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.coupon_in_effect.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Coupon Period: Coupon number in effect or period number
 
 bmv_bmvmarketdata_replay_intra_v1_1.coupon_period = {}
@@ -1954,7 +1954,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.coupon_period.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency
 
 bmv_bmvmarketdata_replay_intra_v1_1.currency = {}
@@ -1979,7 +1979,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.currency.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency Type: N – Mexican currency D-Dollar
 
 bmv_bmvmarketdata_replay_intra_v1_1.currency_type = {}
@@ -2012,7 +2012,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.currency_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Balance
 
 bmv_bmvmarketdata_replay_intra_v1_1.current_balance = {}
@@ -2040,7 +2040,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.current_balance.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Nominal Value
 
 bmv_bmvmarketdata_replay_intra_v1_1.current_nominal_value = {}
@@ -2074,7 +2074,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.current_nominal_value.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Theoretical Price: Last theoretical price of the Trac
 
 bmv_bmvmarketdata_replay_intra_v1_1.current_theoretical_price = {}
@@ -2108,7 +2108,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.current_theoretical_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Daily Performance
 
 bmv_bmvmarketdata_replay_intra_v1_1.daily_performance = {}
@@ -2142,7 +2142,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.daily_performance.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date: Date for the addition of order
 
 bmv_bmvmarketdata_replay_intra_v1_1.date = {}
@@ -2170,7 +2170,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.date.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date And Time: Date and time for the addition of order
 
 bmv_bmvmarketdata_replay_intra_v1_1.date_and_time = {}
@@ -2198,7 +2198,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.date_and_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Indicators
 
 bmv_bmvmarketdata_replay_intra_v1_1.date_indicators = {}
@@ -2226,7 +2226,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.date_indicators.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Of Issuance: Date of issuance and placement
 
 bmv_bmvmarketdata_replay_intra_v1_1.date_of_issuance = {}
@@ -2254,7 +2254,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.date_of_issuance.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Of Maturity
 
 bmv_bmvmarketdata_replay_intra_v1_1.date_of_maturity = {}
@@ -2282,7 +2282,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.date_of_maturity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Of Reference: Last reference date
 
 bmv_bmvmarketdata_replay_intra_v1_1.date_of_reference = {}
@@ -2310,7 +2310,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.date_of_reference.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Of The Trade: Date when the trade was made
 
 bmv_bmvmarketdata_replay_intra_v1_1.date_of_the_trade = {}
@@ -2338,7 +2338,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.date_of_the_trade.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datetime: Date and time the packet is created
 
 bmv_bmvmarketdata_replay_intra_v1_1.datetime = {}
@@ -2366,7 +2366,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.datetime.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal Amount: Decimal amount of Circulation field
 
 bmv_bmvmarketdata_replay_intra_v1_1.decimal_amount = {}
@@ -2394,7 +2394,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.decimal_amount.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Difference
 
 bmv_bmvmarketdata_replay_intra_v1_1.delta_difference = {}
@@ -2428,7 +2428,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.delta_difference.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direction: C - Buy V - Sell
 
 bmv_bmvmarketdata_replay_intra_v1_1.direction = {}
@@ -2461,7 +2461,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.direction.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Direction Of The Bid: C- Purchase V-Sale
 
 bmv_bmvmarketdata_replay_intra_v1_1.direction_of_the_bid = {}
@@ -2494,7 +2494,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.direction_of_the_bid.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Discount Rate Or Price
 
 bmv_bmvmarketdata_replay_intra_v1_1.discount_rate_or_price = {}
@@ -2528,7 +2528,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.discount_rate_or_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dollar Buy: Buy
 
 bmv_bmvmarketdata_replay_intra_v1_1.dollar_buy = {}
@@ -2562,7 +2562,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.dollar_buy.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dollar Sell: Sell
 
 bmv_bmvmarketdata_replay_intra_v1_1.dollar_sell = {}
@@ -2596,7 +2596,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.dollar_sell.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dollar Side: Side (Document label: Side)
 
 bmv_bmvmarketdata_replay_intra_v1_1.dollar_side = {}
@@ -2624,7 +2624,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.dollar_side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Auction Time: Time at which auction ends
 
 bmv_bmvmarketdata_replay_intra_v1_1.end_auction_time = {}
@@ -2652,7 +2652,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.end_auction_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Time: End time of administrative recess. Used only in case of administrative recess notices
 -- and in the case of an automatic resource.
 
@@ -2681,7 +2681,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.end_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ending Time: Recess official ending time. Only used when an official recess or automatic recess
 -- occurred.
 
@@ -2710,7 +2710,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.ending_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: See the table of System Event Codes Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.event_code = {}
@@ -2762,7 +2762,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.event_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange: Exchange where the value was listed. M-BMV I-BIVA (Document label: Registered Values)
 
 bmv_bmvmarketdata_replay_intra_v1_1.exchange = {}
@@ -2795,7 +2795,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.exchange.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Excluded Securities: Number of securities excluded from the underlying value
 
 bmv_bmvmarketdata_replay_intra_v1_1.excluded_securities = {}
@@ -2829,7 +2829,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.excluded_securities.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Excluded Value: Estimated value of excluded assets by unit
 
 bmv_bmvmarketdata_replay_intra_v1_1.excluded_value = {}
@@ -2863,7 +2863,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.excluded_value.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: Price with which the trade was made.
 
 bmv_bmvmarketdata_replay_intra_v1_1.execution_price = {}
@@ -2897,7 +2897,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.execution_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Postures: For value equal to "1", True (there are postures), otherwise False (there are
 -- no postures).
 
@@ -2926,7 +2926,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.existing_postures.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 1 P U: F1_P_U
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_1_p_u = {}
@@ -2960,7 +2960,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_1_p_u.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 1 P Ue: F1_P_UE
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_1_p_ue = {}
@@ -2994,7 +2994,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_1_p_ue.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 1 P Unoc: F1_P_UNOC
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_1_p_unoc = {}
@@ -3028,7 +3028,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_1_p_unoc.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 1 P Vl: F1_P_VL
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_1_p_vl = {}
@@ -3062,7 +3062,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_1_p_vl.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 1 Ve Uaiida: F1_VE_UAIIDA
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_1_ve_uaiida = {}
@@ -3096,7 +3096,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_1_ve_uaiida.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 2 P U: F2_P_U
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_2_p_u = {}
@@ -3130,7 +3130,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_2_p_u.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 2 P Ue: F2_P_UE
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_2_p_ue = {}
@@ -3164,7 +3164,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_2_p_ue.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 2 P Unoc: F2_P_UNOC
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_2_p_unoc = {}
@@ -3198,7 +3198,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_2_p_unoc.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 2 P Vl: F2_P_VL
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_2_p_vl = {}
@@ -3232,7 +3232,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_2_p_vl.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- F 2 Ve Uaiida: F2_VE_UAIIDA
 
 bmv_bmvmarketdata_replay_intra_v1_1.f_2_ve_uaiida = {}
@@ -3266,7 +3266,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.f_2_ve_uaiida.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm: Managing Brokerage Firm
 
 bmv_bmvmarketdata_replay_intra_v1_1.firm = {}
@@ -3291,7 +3291,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.firm.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Message: Sequence number of the first message intended to recover
 
 bmv_bmvmarketdata_replay_intra_v1_1.first_message = {}
@@ -3319,7 +3319,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.first_message.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Group identifier. If blank, it applies at system level.
 
 bmv_bmvmarketdata_replay_intra_v1_1.group = {}
@@ -3354,7 +3354,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.group.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Income: V-Variable income F-Fixed Income W-Warrants
 
 bmv_bmvmarketdata_replay_intra_v1_1.income = {}
@@ -3388,7 +3388,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.income.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicator: Denotes if the execution must be reflected for the volume calculations: "N" – No, "Y"
 -- – Yes In the case of the BMV this field does not apply and will be sent blank.
 
@@ -3432,7 +3432,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.indicator.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices 24: Benchmark value 24 hours at calculation date
 
 bmv_bmvmarketdata_replay_intra_v1_1.indices_24 = {}
@@ -3466,7 +3466,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.indices_24.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Hour: Time Indices was calculated
 
 bmv_bmvmarketdata_replay_intra_v1_1.indices_hour = {}
@@ -3494,7 +3494,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.indices_hour.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Status: See Indices Status Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.indices_status = {}
@@ -3529,7 +3529,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.indices_status.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Stocks: Number of stocks of the issuer that making up the component
 
 bmv_bmvmarketdata_replay_intra_v1_1.indices_stocks = {}
@@ -3557,7 +3557,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.indices_stocks.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Value
 
 bmv_bmvmarketdata_replay_intra_v1_1.indices_value = {}
@@ -3591,7 +3591,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.indices_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Industry: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.industry = {}
@@ -3619,7 +3619,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.industry.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Influence: Issuer weight inside the Indices
 
 bmv_bmvmarketdata_replay_intra_v1_1.influence = {}
@@ -3653,7 +3653,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.influence.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument identifier to which request is related; zeros when not related to any
 -- instrument
 
@@ -3682,7 +3682,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.instrument_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Number: Always zero
 
 bmv_bmvmarketdata_replay_intra_v1_1.instrument_number = {}
@@ -3710,7 +3710,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.instrument_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Status: See the table of Instrument Status Catalog on the Connections and Appendix
 -- document
 
@@ -3761,7 +3761,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.instrument_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Integer Amount: Integer amount of Circulation field
 
 bmv_bmvmarketdata_replay_intra_v1_1.integer_amount = {}
@@ -3789,7 +3789,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.integer_amount.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN Code of the instrument
 
 bmv_bmvmarketdata_replay_intra_v1_1.isin = {}
@@ -3814,7 +3814,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.isin.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuance: Code of the issuance
 
 bmv_bmvmarketdata_replay_intra_v1_1.issuance = {}
@@ -3839,7 +3839,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.issuance.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Date
 
 bmv_bmvmarketdata_replay_intra_v1_1.issue_date = {}
@@ -3867,7 +3867,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.issue_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuer: Issuers code
 
 bmv_bmvmarketdata_replay_intra_v1_1.issuer = {}
@@ -3892,7 +3892,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.issuer.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issuing Company: Code of the issuing Company
 
 bmv_bmvmarketdata_replay_intra_v1_1.issuing_company = {}
@@ -3917,7 +3917,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.issuing_company.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last: Last time price
 
 bmv_bmvmarketdata_replay_intra_v1_1.last = {}
@@ -3951,7 +3951,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.last.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last 12 Months 24 Hours Performance
 
 bmv_bmvmarketdata_replay_intra_v1_1.last_12_months_24_hours_performance = {}
@@ -3985,7 +3985,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.last_12_months_24_hours_performance.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last 12 Months Performance
 
 bmv_bmvmarketdata_replay_intra_v1_1.last_12_months_performance = {}
@@ -4019,7 +4019,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.last_12_months_performance.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Deal
 
 bmv_bmvmarketdata_replay_intra_v1_1.last_deal = {}
@@ -4053,7 +4053,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.last_deal.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price
 
 bmv_bmvmarketdata_replay_intra_v1_1.last_price = {}
@@ -4087,7 +4087,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.last_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Of The Day: Last price recorded on the day
 
 bmv_bmvmarketdata_replay_intra_v1_1.last_price_of_the_day = {}
@@ -4121,7 +4121,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.last_price_of_the_day.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Type: L-Long leg C-Short leg X-Forwards chain leg P-Indicates if its parent strategy ""-Fact
 -- not generated from a strategy
 
@@ -4166,7 +4166,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.leg_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Packet length, including header and all attached messages
 
 bmv_bmvmarketdata_replay_intra_v1_1.length = {}
@@ -4194,7 +4194,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.length.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Login status (Document label: Status)
 
 bmv_bmvmarketdata_replay_intra_v1_1.login_response_status = {}
@@ -4229,7 +4229,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.login_response_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Of The Day: Lower price recorded on the day
 
 bmv_bmvmarketdata_replay_intra_v1_1.lower_price_of_the_day = {}
@@ -4263,7 +4263,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.lower_price_of_the_day.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: See the table of Markets Catalog (only used when there is an official recess) on the
 -- Connections and Appendix document
 
@@ -4335,7 +4335,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.market.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: See Market Data Groups Catalog
 
 bmv_bmvmarketdata_replay_intra_v1_1.market_data_group = {}
@@ -4402,7 +4402,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.market_data_group.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Marketability: See Marketability Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.marketability = {}
@@ -4449,7 +4449,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.marketability.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 bmv_bmvmarketdata_replay_intra_v1_1.maturity_date = {}
@@ -4477,7 +4477,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.maturity_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price Of The Day: Max price recorded on the day
 
 bmv_bmvmarketdata_replay_intra_v1_1.max_price_of_the_day = {}
@@ -4511,7 +4511,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.max_price_of_the_day.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum: Maximum price
 
 bmv_bmvmarketdata_replay_intra_v1_1.maximum = {}
@@ -4545,7 +4545,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.maximum.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Volume
 
 bmv_bmvmarketdata_replay_intra_v1_1.maximum_volume = {}
@@ -4573,7 +4573,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.maximum_volume.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Indicates message length contained in this message block
 
 bmv_bmvmarketdata_replay_intra_v1_1.message_length = {}
@@ -4601,7 +4601,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.message_length.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying the message
 
 bmv_bmvmarketdata_replay_intra_v1_1.message_type = {}
@@ -4801,7 +4801,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.message_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum: Minimum price
 
 bmv_bmvmarketdata_replay_intra_v1_1.minimum = {}
@@ -4835,7 +4835,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.minimum.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Monthly Performance
 
 bmv_bmvmarketdata_replay_intra_v1_1.monthly_performance = {}
@@ -4869,7 +4869,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.monthly_performance.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Movement: A-Registry operation U-Operation authorization C-Placement operation B-Delete operation
 
 bmv_bmvmarketdata_replay_intra_v1_1.movement = {}
@@ -4904,7 +4904,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.movement.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mse Instrument Number: Unique code during instruments life
 
 bmv_bmvmarketdata_replay_intra_v1_1.mse_instrument_number = {}
@@ -4932,7 +4932,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.mse_instrument_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiple Type: "E"=Multiple of market by transmitter, "S"=Multiple of market by sector
 
 bmv_bmvmarketdata_replay_intra_v1_1.multiple_type = {}
@@ -4965,7 +4965,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.multiple_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name Of The Trac: Identifies the name of the Trac
 
 bmv_bmvmarketdata_replay_intra_v1_1.name_of_the_trac = {}
@@ -4990,7 +4990,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.name_of_the_trac.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Date: New Date and time when the order was registered (Document label: Original date)
 
 bmv_bmvmarketdata_replay_intra_v1_1.new_date = {}
@@ -5018,7 +5018,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.new_date.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Number: Number allocated to the new order
 
 bmv_bmvmarketdata_replay_intra_v1_1.new_number = {}
@@ -5046,7 +5046,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.new_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number: Virtual trade number
 
 bmv_bmvmarketdata_replay_intra_v1_1.number = {}
@@ -5074,7 +5074,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Buy Transactions
 
 bmv_bmvmarketdata_replay_intra_v1_1.number_of_buy_transactions = {}
@@ -5102,7 +5102,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_buy_transactions.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Certificates: Estimated value of the excluded assets per unit (Document label: Excluded
 -- Value)
 
@@ -5131,7 +5131,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_certificates.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Operations
 
 bmv_bmvmarketdata_replay_intra_v1_1.number_of_operations = {}
@@ -5159,7 +5159,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_operations.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: Level number of orders (Document label: Number of orders-1)
 
 bmv_bmvmarketdata_replay_intra_v1_1.number_of_orders = {}
@@ -5187,7 +5187,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_orders.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Purchase Trades
 
 bmv_bmvmarketdata_replay_intra_v1_1.number_of_purchase_trades = {}
@@ -5215,7 +5215,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_purchase_trades.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Sales Trades
 
 bmv_bmvmarketdata_replay_intra_v1_1.number_of_sales_trades = {}
@@ -5243,7 +5243,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_sales_trades.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Sales Transactions
 
 bmv_bmvmarketdata_replay_intra_v1_1.number_of_sales_transactions = {}
@@ -5271,7 +5271,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_sales_transactions.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of The Bmv Instrument: Sole code throughout the life of the instrument at BMV
 
 bmv_bmvmarketdata_replay_intra_v1_1.number_of_the_bmv_instrument = {}
@@ -5299,7 +5299,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_the_bmv_instrument.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of The Instrument: Sole code throughout the life of the instrument
 
 bmv_bmvmarketdata_replay_intra_v1_1.number_of_the_instrument = {}
@@ -5327,7 +5327,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_the_instrument.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of The Trac: Sole code throughout the life of the instrument
 
 bmv_bmvmarketdata_replay_intra_v1_1.number_of_the_trac = {}
@@ -5355,7 +5355,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.number_of_the_trac.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Numerical Marketability: Refer to the BMV Marketability Indices Methodology
 
 bmv_bmvmarketdata_replay_intra_v1_1.numerical_marketability = {}
@@ -5389,7 +5389,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.numerical_marketability.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Direction: C-Buy V-Sell
 
 bmv_bmvmarketdata_replay_intra_v1_1.offer_direction = {}
@@ -5422,7 +5422,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.offer_direction.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Type: See the Public Offerings Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.offer_type = {}
@@ -5458,7 +5458,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.offer_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest
 
 bmv_bmvmarketdata_replay_intra_v1_1.open_interest = {}
@@ -5492,7 +5492,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.open_interest.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Price
 
 bmv_bmvmarketdata_replay_intra_v1_1.opening_price = {}
@@ -5526,7 +5526,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.opening_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operation Type: See the table of Type of Operation Catalog on the Connections and Appendix
 -- document
 
@@ -5570,7 +5570,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.operation_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin: Origin of the message: M (BMV), I (BIVA), A (Both)
 
 bmv_bmvmarketdata_replay_intra_v1_1.origin = {}
@@ -5604,7 +5604,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.origin.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin Price
 
 bmv_bmvmarketdata_replay_intra_v1_1.origin_price = {}
@@ -5638,7 +5638,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.origin_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Date: Date and time when the order was registered
 
 bmv_bmvmarketdata_replay_intra_v1_1.original_date = {}
@@ -5666,7 +5666,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.original_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Nominal Value
 
 bmv_bmvmarketdata_replay_intra_v1_1.original_nominal_value = {}
@@ -5700,7 +5700,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.original_nominal_value.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Number: Number originally allocated to the order
 
 bmv_bmvmarketdata_replay_intra_v1_1.original_number = {}
@@ -5728,7 +5728,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.original_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outstanding: Sum of outstanding shares of all groups up to calculation date
 
 bmv_bmvmarketdata_replay_intra_v1_1.outstanding = {}
@@ -5756,7 +5756,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.outstanding.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outstanding Shares
 
 bmv_bmvmarketdata_replay_intra_v1_1.outstanding_shares = {}
@@ -5784,7 +5784,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.outstanding_shares.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- P U
 
 bmv_bmvmarketdata_replay_intra_v1_1.p_u = {}
@@ -5818,7 +5818,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.p_u.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- P Vl
 
 bmv_bmvmarketdata_replay_intra_v1_1.p_vl = {}
@@ -5852,7 +5852,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.p_vl.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parent Trade Number: Will only contain a value if and only if is about a strategy leg.
 
 bmv_bmvmarketdata_replay_intra_v1_1.parent_trade_number = {}
@@ -5880,7 +5880,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.parent_trade_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant: Short key of participant
 
 bmv_bmvmarketdata_replay_intra_v1_1.participant = {}
@@ -5905,7 +5905,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.participant.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password assigned to receiver, filled with blank spaces to the right
 
 bmv_bmvmarketdata_replay_intra_v1_1.password = {}
@@ -5930,7 +5930,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.password.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage: Percentage points
 
 bmv_bmvmarketdata_replay_intra_v1_1.percentage = {}
@@ -5964,7 +5964,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.percentage.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pfepa Multiple: P/FEPA Multiple
 
 bmv_bmvmarketdata_replay_intra_v1_1.pfepa_multiple = {}
@@ -5998,7 +5998,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.pfepa_multiple.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pflepa Multiple: P/FLEPA Multiple
 
 bmv_bmvmarketdata_replay_intra_v1_1.pflepa_multiple = {}
@@ -6032,7 +6032,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.pflepa_multiple.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Placement Date
 
 bmv_bmvmarketdata_replay_intra_v1_1.placement_date = {}
@@ -6060,7 +6060,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.placement_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Posture Date
 
 bmv_bmvmarketdata_replay_intra_v1_1.posture_date = {}
@@ -6088,7 +6088,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.posture_date.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ppp Weighted Average Price: Weighted average price
 
 bmv_bmvmarketdata_replay_intra_v1_1.ppp_weighted_average_price = {}
@@ -6122,7 +6122,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.ppp_weighted_average_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Balance
 
 bmv_bmvmarketdata_replay_intra_v1_1.previous_balance = {}
@@ -6150,7 +6150,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.previous_balance.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Settlement Price: Last day settlement price
 
 bmv_bmvmarketdata_replay_intra_v1_1.previous_settlement_price = {}
@@ -6184,7 +6184,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.previous_settlement_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Operation price
 
 bmv_bmvmarketdata_replay_intra_v1_1.price = {}
@@ -6218,7 +6218,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.price.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Of Exercise: Price to exercise the Warrant
 
 bmv_bmvmarketdata_replay_intra_v1_1.price_of_exercise = {}
@@ -6252,7 +6252,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.price_of_exercise.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Rate: Operation registry price
 
 bmv_bmvmarketdata_replay_intra_v1_1.price_rate = {}
@@ -6286,7 +6286,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.price_rate.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Rate Of Reference: Last reference price or rate
 
 bmv_bmvmarketdata_replay_intra_v1_1.price_rate_of_reference = {}
@@ -6320,7 +6320,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.price_rate_of_reference.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Setter: For value equal to 1, be taken as true; otherwise, false.
 
 bmv_bmvmarketdata_replay_intra_v1_1.price_setter = {}
@@ -6348,7 +6348,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.price_setter.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: Type of Price sent. See Catalogue of types of price on the Connections and Appendix
 -- document
 
@@ -6384,7 +6384,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.price_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Probable Allocation Price
 
 bmv_bmvmarketdata_replay_intra_v1_1.probable_allocation_price = {}
@@ -6418,7 +6418,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.probable_allocation_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Probable Price Of Allocation
 
 bmv_bmvmarketdata_replay_intra_v1_1.probable_price_of_allocation = {}
@@ -6452,7 +6452,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.probable_price_of_allocation.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Probable Price Of Allotment
 
 bmv_bmvmarketdata_replay_intra_v1_1.probable_price_of_allotment = {}
@@ -6486,7 +6486,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.probable_price_of_allotment.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purchase Or Sale Levels: Number of buy or sale levels to be sent
 
 bmv_bmvmarketdata_replay_intra_v1_1.purchase_or_sale_levels = {}
@@ -6514,7 +6514,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.purchase_or_sale_levels.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purchase Volume
 
 bmv_bmvmarketdata_replay_intra_v1_1.purchase_volume = {}
@@ -6542,7 +6542,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.purchase_volume.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purchases: Short code of the Purchasing Exchange (BMV and BIVA)
 
 bmv_bmvmarketdata_replay_intra_v1_1.purchases = {}
@@ -6567,7 +6567,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.purchases.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Quantity of requested messages
 
 bmv_bmvmarketdata_replay_intra_v1_1.quantity = {}
@@ -6595,7 +6595,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.quantity.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Of Messages: Number of messages to be transmitted for the request, including instrument
 -- status and Snapshot complete messages; zero for a request not accepted
 
@@ -6624,7 +6624,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.quantity_of_messages.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rate Of Return
 
 bmv_bmvmarketdata_replay_intra_v1_1.rate_of_return = {}
@@ -6658,7 +6658,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.rate_of_return.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rating
 
 bmv_bmvmarketdata_replay_intra_v1_1.rating = {}
@@ -6683,7 +6683,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.rating.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for the change of status. See Catalogue of reasons. on the Connections and
 -- Appendix document
 
@@ -6725,7 +6725,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.reason.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rebalance: "R" if benchmark was rebalanced in this calculation date, "N" otherwise
 
 bmv_bmvmarketdata_replay_intra_v1_1.rebalance = {}
@@ -6758,7 +6758,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.rebalance.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Hour: Hour from which to recover the index; zero sends all the information of the sample
 -- of the day
 
@@ -6787,7 +6787,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.recovery_hour.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference: N – Prior, “ ” – W/O Price, V – Adjusted Nominal Value
 
 bmv_bmvmarketdata_replay_intra_v1_1.reference = {}
@@ -6828,7 +6828,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.reference.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Date: Last reference date
 
 bmv_bmvmarketdata_replay_intra_v1_1.reference_date = {}
@@ -6856,7 +6856,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.reference_date.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Last reference price or rate
 
 bmv_bmvmarketdata_replay_intra_v1_1.reference_price = {}
@@ -6890,7 +6890,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.reference_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registered Values: Outstanding shares
 
 bmv_bmvmarketdata_replay_intra_v1_1.registered_values = {}
@@ -6918,7 +6918,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.registered_values.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registered Volume
 
 bmv_bmvmarketdata_replay_intra_v1_1.registered_volume = {}
@@ -6946,7 +6946,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.registered_volume.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registry Number: Registries sent number
 
 bmv_bmvmarketdata_replay_intra_v1_1.registry_number = {}
@@ -6974,7 +6974,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.registry_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Response Status: Replay status (Document label: Status)
 
 bmv_bmvmarketdata_replay_intra_v1_1.replay_response_status = {}
@@ -7013,7 +7013,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.replay_response_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sales Volume
 
 bmv_bmvmarketdata_replay_intra_v1_1.sales_volume = {}
@@ -7041,7 +7041,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sales_volume.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sector: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.sector = {}
@@ -7069,7 +7069,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sector.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities: Number of Securities of the underlying value
 
 bmv_bmvmarketdata_replay_intra_v1_1.securities = {}
@@ -7103,7 +7103,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.securities.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Broker: Seller’s brokerage house short key
 
 bmv_bmvmarketdata_replay_intra_v1_1.sell_broker = {}
@@ -7128,7 +7128,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sell_broker.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sells: Short code of the Selling Exchange (BMV and BIVA)
 
 bmv_bmvmarketdata_replay_intra_v1_1.sells = {}
@@ -7153,7 +7153,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sells.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time of administrative recess. Used only in case of administrative recess
 -- notices.
 
@@ -7182,7 +7182,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.send_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending: A: Preopening C: After closing
 
 bmv_bmvmarketdata_replay_intra_v1_1.sending = {}
@@ -7215,7 +7215,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sending.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time: Recess’s official sending time. Only used when official recess has occurred.
 
 bmv_bmvmarketdata_replay_intra_v1_1.sending_time = {}
@@ -7243,7 +7243,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sending_time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number on to which the snapshot synchronizes with respect to the online
 -- channel
 
@@ -7272,7 +7272,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sequence_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series: Series code
 
 bmv_bmvmarketdata_replay_intra_v1_1.series = {}
@@ -7297,7 +7297,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.series.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Current session identifier
 
 bmv_bmvmarketdata_replay_intra_v1_1.session = {}
@@ -7325,7 +7325,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.session.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sets Price: If the Value is 1, it will be construed as true, in any other case it will be false.
 
 bmv_bmvmarketdata_replay_intra_v1_1.sets_price = {}
@@ -7368,7 +7368,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sets_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement: See the table of Settlement Type Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.settlement = {}
@@ -7405,7 +7405,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.settlement.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date
 
 bmv_bmvmarketdata_replay_intra_v1_1.settlement_date = {}
@@ -7433,7 +7433,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.settlement_date.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: O - Buy, 1 - Sell
 
 bmv_bmvmarketdata_replay_intra_v1_1.side = {}
@@ -7466,7 +7466,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.side.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Response Status: Snapshot status (Document label: Status)
 
 bmv_bmvmarketdata_replay_intra_v1_1.snapshot_response_status = {}
@@ -7507,7 +7507,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.snapshot_response_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Type: See Snapshot Type Catalog
 
 bmv_bmvmarketdata_replay_intra_v1_1.snapshot_type = {}
@@ -7558,7 +7558,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.snapshot_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: New status of the instrument. See Catalogue of status changes. on the Connections and
 -- Appendix document
 
@@ -7609,7 +7609,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Industry: See Industry Classification on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.sub_industry = {}
@@ -7637,7 +7637,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sub_industry.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Line: Sub-Line
 
 bmv_bmvmarketdata_replay_intra_v1_1.sub_line = {}
@@ -7665,7 +7665,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.sub_line.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subsector
 
 bmv_bmvmarketdata_replay_intra_v1_1.subsector = {}
@@ -7693,7 +7693,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.subsector.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Term Days
 
 bmv_bmvmarketdata_replay_intra_v1_1.term_days = {}
@@ -7721,7 +7721,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.term_days.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Current Price: Tracs' last theoretical price
 
 bmv_bmvmarketdata_replay_intra_v1_1.theoretical_current_price = {}
@@ -7755,7 +7755,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.theoretical_current_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Theoretical Price
 
 bmv_bmvmarketdata_replay_intra_v1_1.theoretical_price = {}
@@ -7789,7 +7789,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.theoretical_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of The Trade: Time when the transaction took place
 
 bmv_bmvmarketdata_replay_intra_v1_1.time_of_the_trade = {}
@@ -7817,7 +7817,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.time_of_the_trade.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Messages: Number of messages after the header
 
 bmv_bmvmarketdata_replay_intra_v1_1.total_messages = {}
@@ -7845,7 +7845,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.total_messages.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trac Number: Unique code during TRACs life
 
 bmv_bmvmarketdata_replay_intra_v1_1.trac_number = {}
@@ -7873,7 +7873,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.trac_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Date operation was carried out
 
 bmv_bmvmarketdata_replay_intra_v1_1.trade_date = {}
@@ -7901,7 +7901,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.trade_date.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Stamp number by instrument
 
 bmv_bmvmarketdata_replay_intra_v1_1.trade_number = {}
@@ -7929,7 +7929,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.trade_number.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Time the operation was carried out
 
 bmv_bmvmarketdata_replay_intra_v1_1.trade_time = {}
@@ -7957,7 +7957,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.trade_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trades Rate Price: T - Rate P - Price " "- By default
 
 bmv_bmvmarketdata_replay_intra_v1_1.trades_rate_price = {}
@@ -7995,7 +7995,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.trades_rate_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Company: Code of the trading company of the investment fund
 
 bmv_bmvmarketdata_replay_intra_v1_1.trading_company = {}
@@ -8020,7 +8020,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.trading_company.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trend: See Trend Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.trend = {}
@@ -8061,7 +8061,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.trend.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type: See Equity’s Indices Components Catalog on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.type = {}
@@ -8095,7 +8095,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Agreement: See Catalogue of Type of Agreement on the Connections and Appendix document
 
 bmv_bmvmarketdata_replay_intra_v1_1.type_of_agreement = {}
@@ -8184,7 +8184,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.type_of_agreement.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Cross Trading: O – Pre-opening, I – Intraday auction
 
 bmv_bmvmarketdata_replay_intra_v1_1.type_of_cross_trading = {}
@@ -8217,7 +8217,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.type_of_cross_trading.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Trading: See Catalogue of Type of BIVA operations on the Connections and Appendix
 -- document
 
@@ -8254,7 +8254,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.type_of_trading.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Value: Code of the Type Value
 
 bmv_bmvmarketdata_replay_intra_v1_1.type_of_value = {}
@@ -8279,7 +8279,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.type_of_value.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Warrant: "C"- Purchase "V"- Sale
 
 bmv_bmvmarketdata_replay_intra_v1_1.type_of_warrant = {}
@@ -8312,7 +8312,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.type_of_warrant.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Issuing Company: Code of the issuing company of the underlying value
 
 bmv_bmvmarketdata_replay_intra_v1_1.underlying_issuing_company = {}
@@ -8337,7 +8337,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.underlying_issuing_company.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Series: Code of the series of the underlying value
 
 bmv_bmvmarketdata_replay_intra_v1_1.underlying_series = {}
@@ -8362,7 +8362,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.underlying_series.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User: User assigned to receiver
 
 bmv_bmvmarketdata_replay_intra_v1_1.user = {}
@@ -8387,7 +8387,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.user.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Of Type: Code of the Type of Value
 
 bmv_bmvmarketdata_replay_intra_v1_1.value_of_type = {}
@@ -8412,7 +8412,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.value_of_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Value Type
 
 bmv_bmvmarketdata_replay_intra_v1_1.value_type = {}
@@ -8437,7 +8437,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.value_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Variation: Variation points
 
 bmv_bmvmarketdata_replay_intra_v1_1.variation = {}
@@ -8471,7 +8471,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.variation.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ve Uaiida Multiple: VE-UAIIDA Multiple
 
 bmv_bmvmarketdata_replay_intra_v1_1.ve_uaiida_multiple = {}
@@ -8505,7 +8505,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.ve_uaiida_multiple.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Virtual Trades Status: A-Addition B-Deletion (Document label: Status)
 
 bmv_bmvmarketdata_replay_intra_v1_1.virtual_trades_status = {}
@@ -8538,7 +8538,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.virtual_trades_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volatility: Volatility instrument.
 
 bmv_bmvmarketdata_replay_intra_v1_1.volatility = {}
@@ -8572,7 +8572,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.volatility.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Traded stocks
 
 bmv_bmvmarketdata_replay_intra_v1_1.volume = {}
@@ -8600,7 +8600,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.volume.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume Long: Traded volume
 
 bmv_bmvmarketdata_replay_intra_v1_1.volume_long = {}
@@ -8628,7 +8628,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.volume_long.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Average Price: Average price instrument.
 
 bmv_bmvmarketdata_replay_intra_v1_1.weighted_average_price = {}
@@ -8667,7 +8667,7 @@ end
 -- Dissect Bmv BmvMarketData Replay Intra 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Consolidated Feed Request Message: Requests a snapshot of a Consolidated Feed group.
 
 bmv_bmvmarketdata_replay_intra_v1_1.snapshot_consolidated_feed_request_message = {}
@@ -8721,7 +8721,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.snapshot_consolidated_feed_request_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Indices Request Message: Requests a snapshot of an index.
 
 bmv_bmvmarketdata_replay_intra_v1_1.snapshot_indices_request_message = {}
@@ -8771,7 +8771,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.snapshot_indices_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Request Message: Requests a snapshot of a multicast group.
 
 bmv_bmvmarketdata_replay_intra_v1_1.snapshot_request_message = {}
@@ -8821,7 +8821,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.snapshot_request_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Requests the replay of messages already published on a multicast group.
 
 bmv_bmvmarketdata_replay_intra_v1_1.replay_request_message = {}
@@ -8871,7 +8871,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.replay_request_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: Logs the consumer in to the replay or snapshot channel.
 
 bmv_bmvmarketdata_replay_intra_v1_1.login_message = {}
@@ -8921,7 +8921,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.login_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 bmv_bmvmarketdata_replay_intra_v1_1.client_payload = {}
@@ -8952,7 +8952,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.client_payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Header: Request length and message type
 
 bmv_bmvmarketdata_replay_intra_v1_1.client_message_header = {}
@@ -8998,7 +8998,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.client_message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: One request
 
 bmv_bmvmarketdata_replay_intra_v1_1.client_message = {}
@@ -9095,7 +9095,7 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Bmv INTRA Multicast Tcp Client Packet
 
 bmv_bmvmarketdata_replay_intra_v1_1.client_packet = {}
@@ -9141,7 +9141,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.client_packet.dissect = function(buffer, pac
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Quote Message: Message sent by instrument when the best bid is modified in the electronic
 -- book by the Origin Exchange; denotes the side that is modified, the sale or the purchase.
 
@@ -9204,7 +9204,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.last_quote_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancellations Of Orders Message: This message deletes the trading floor order.
 
 bmv_bmvmarketdata_replay_intra_v1_1.cancellations_of_orders_message = {}
@@ -9258,7 +9258,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.cancellations_of_orders_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registration Of Order Message: When the order is accepted by the central system of the BMV or
 -- BIVA, this message is sent to the appropriate media.
 
@@ -9329,7 +9329,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.registration_of_order_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Execution Of Orders Message: The message is published when there is a term matching
 -- or closing in the electronic system of the BMV or BIVA.
 
@@ -9408,7 +9408,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.consolidated_execution_of_orders_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pricevolume Indicator Message: Price/volume indicator for the messages coming from BIVA.
 
 bmv_bmvmarketdata_replay_intra_v1_1.pricevolume_indicator_message = {}
@@ -9474,7 +9474,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.pricevolume_indicator_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Trade Cancellation Message: This message in sent when a transaction is cancelled
 -- from BMV or BIVA system.
 
@@ -9525,7 +9525,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.consolidated_trade_cancellation_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Equities Market Trades Message: Informs about any transaction which was accepted at the BMV or
 -- BIVA.
 
@@ -9624,7 +9624,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.equities_market_trades_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Relation Between Bmvbiva Instruments Message: Relation between identifiers of instruments between
 -- BIVA and BMV.
 
@@ -9675,7 +9675,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.relation_between_bmvbiva_instruments_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Probable Price Of Allocation Message: The message is sent during any type of bidding (Opening,
 -- Ongoing, Volatility and Intraday) and only in the instruments where there already is a virtual
 -- term matching or pre-allotment.
@@ -9731,7 +9731,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.probable_price_of_allocation_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog For Instruments Belonging To The Local And Global Stock Market Message: Catalog of
 -- instruments from the local and global stock markets.
 
@@ -9830,7 +9830,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.catalog_for_instruments_belonging_to_the_loc
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Inav Message: Disclosure of the TRACS during the trading hours of the ongoing
 -- market.
 
@@ -9881,7 +9881,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.consolidated_inav_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog Sent For Instruments Belonging To Capital Tracs Message: Catalogue sent for instruments
 -- pertaining to the equities TRACS.
 
@@ -9968,7 +9968,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.catalog_sent_for_instruments_belonging_to_ca
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog For Instruments Belonging To The Capital Warrants Market Message: Catalogue for
 -- instruments pertaining to the Equities Warrants market.
 
@@ -10055,7 +10055,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.catalog_for_instruments_belonging_to_the_cap
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Changes In Status Message: This message is sent when there has been a change in the status of the
 -- instruments.
 
@@ -10110,7 +10110,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.changes_in_status_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Message: This message is sent to define the reference price of an instrument.
 
 bmv_bmvmarketdata_replay_intra_v1_1.reference_price_message = {}
@@ -10164,7 +10164,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.reference_price_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Events Message: The system events message is used to inform that an event has taken place,
 -- which needs to be disclosed to the public for its attention.
 
@@ -10231,7 +10231,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.system_events_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Average Price Message: This message will have the weighted average price (WAP) per
 -- instrument and is sent for each transaction generated within the calculation period of the WAP
 -- (last 20 minutes of the trading session); when there are no more trades in this period, the
@@ -10288,7 +10288,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.weighted_average_price_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalog Sent For Instruments Belonging To Mutual Funds Message: Catalogue sent for instrument
 -- pertaining to the investment companies.
 
@@ -10387,7 +10387,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.catalog_sent_for_instruments_belonging_to_mu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Catalogue Of Debt And Metals Instruments Message: Catalogue sent for instruments pertaining to
 -- the Local Fixed rate, Global Fixed rate and metals markets.
 
@@ -10502,7 +10502,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.catalogue_of_debt_and_metals_instruments_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existence Of Bids At Mid Price Message: This message is generated when an instrument enters a bid
 -- in the hidden electronic book At Mean Price.
 
@@ -10553,7 +10553,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.existence_of_bids_at_mid_price_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Of Continuous Auctions Message: The message is sent when one of the ongoing, volatility
 -- or SIC bidding sessions is generated.
 
@@ -10608,7 +10608,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.opening_of_continuous_auctions_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mutual Funds Trades Message: Any transaction made in mutual funds is reported.
 
 bmv_bmvmarketdata_replay_intra_v1_1.mutual_funds_trades_message = {}
@@ -10682,7 +10682,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.mutual_funds_trades_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Price Origin Message: Closing price origin
 
 bmv_bmvmarketdata_replay_intra_v1_1.closing_price_origin_message = {}
@@ -10732,7 +10732,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.closing_price_origin_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capitalization Rules Message: Capitalization Rules
 
 bmv_bmvmarketdata_replay_intra_v1_1.capitalization_rules_message = {}
@@ -10806,7 +10806,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.capitalization_rules_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Benchmark Message: Benchmark
 
 bmv_bmvmarketdata_replay_intra_v1_1.benchmark_message = {}
@@ -10908,7 +10908,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.benchmark_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capital Market Multiples Message: Capital Market Multiples
 
 bmv_bmvmarketdata_replay_intra_v1_1.capital_market_multiples_message = {}
@@ -11034,7 +11034,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.capital_market_multiples_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sales Balances Per Instrument Message: Short sales balances per instrument
 
 bmv_bmvmarketdata_replay_intra_v1_1.short_sales_balances_per_instrument_message = {}
@@ -11096,7 +11096,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.short_sales_balances_per_instrument_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dollar Buy Sell Message: Dollar Buy/Sell
 
 bmv_bmvmarketdata_replay_intra_v1_1.dollar_buy_sell_message = {}
@@ -11158,7 +11158,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.dollar_buy_sell_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inav Message: TRACS dissemination during continuous market trading hours.
 
 bmv_bmvmarketdata_replay_intra_v1_1.inav_message = {}
@@ -11204,7 +11204,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.inav_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indices Components Message: Indices components obtained during the day.
 
 bmv_bmvmarketdata_replay_intra_v1_1.indices_components_message = {}
@@ -11282,7 +11282,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.indices_components_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Indices Message: Information about the MSE Indices.
 
 bmv_bmvmarketdata_replay_intra_v1_1.general_indices_message = {}
@@ -11356,7 +11356,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.general_indices_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Of Instruments Message: Update message from derivatives statistics sent each time
 -- there is an update on the trading floor at any level price.
 
@@ -11419,7 +11419,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.statistics_of_instruments_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Derivatives Market Trades Message: Contains information on any MexDer accepted transaction.
 
 bmv_bmvmarketdata_replay_intra_v1_1.derivatives_market_trades_message = {}
@@ -11497,7 +11497,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.derivatives_market_trades_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message: Open Interest
 
 bmv_bmvmarketdata_replay_intra_v1_1.open_interest_message = {}
@@ -11543,7 +11543,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.open_interest_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Public Offerings Message: Trade from a Public offering.
 
 bmv_bmvmarketdata_replay_intra_v1_1.public_offerings_message = {}
@@ -11633,7 +11633,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.public_offerings_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Message: Message sent by instrument when best offer changes in the electronic book.
 
 bmv_bmvmarketdata_replay_intra_v1_1.best_offer_message = {}
@@ -11691,7 +11691,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.best_offer_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level: One price level of the Depth message
 
 bmv_bmvmarketdata_replay_intra_v1_1.price_level = {}
@@ -11747,7 +11747,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.price_level.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth Message: Market depth: up to 20 best buy or sale price levels (10 on the derivatives groups
 -- 7, 8 and 19), as many as Purchase or sale levels.
 
@@ -11814,7 +11814,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.depth_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Change Message: Message sent when the order changes one of its data, the system allocates
 -- to it a new priority in the electronic book, the order to be replaced is identified with the
 -- original Instrument, Date and Number, the new allocation of priority in the electronic book
@@ -11887,7 +11887,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.order_change_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Message: This message fully eliminates the order from the trading floor.
 
 bmv_bmvmarketdata_replay_intra_v1_1.order_cancellation_message = {}
@@ -11937,7 +11937,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.order_cancellation_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Of Orders Message: The message is disseminated at the time there is a matching or
 -- closing in BMV’s electronic system.
 
@@ -12000,7 +12000,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.execution_of_orders_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Addition Message: The moment an order is being accepted by the BMV central system; this
 -- message is diffused to the corresponding media.
 
@@ -12067,7 +12067,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.order_addition_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Virtual Trades Message: When an operation has been pre-assigned to the at closing and average day
 -- Price electronic books, a virtual trade message is sent, where also notifying of this operation.
 
@@ -12138,7 +12138,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.virtual_trades_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradability Message: Message sent every half hour during trading session, informing general
 -- tradability by instrument.
 
@@ -12213,7 +12213,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.tradability_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mutual Fund Trades Message: Contains any mutual funds operation realized.
 
 bmv_bmvmarketdata_replay_intra_v1_1.mutual_fund_trades_message = {}
@@ -12283,7 +12283,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.mutual_fund_trades_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Registry Operations Message: Sent whenever there is a debt or capital instrument placement.
 
 bmv_bmvmarketdata_replay_intra_v1_1.registry_operations_message = {}
@@ -12369,7 +12369,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.registry_operations_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Middle Price Existing Quotes Message: Generated when an instrument enters a posture in the hidden
 -- electronic Middle Price book.
 
@@ -12416,7 +12416,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.middle_price_existing_quotes_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Auctions Beginning Message: Sent at the moment one of the Continuous, Volatility or
 -- SIC auctions is generated.
 
@@ -12467,7 +12467,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.continuous_auctions_beginning_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Probable Allocation Price Message: Sent during any auction type (Opening, Continuous, Volatility
 -- and Intraday) and only on instruments where there is already a virtual match or pre-allocation.
 
@@ -12518,7 +12518,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.probable_allocation_price_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Capital Trades Message: Contains information on any BMV accepted transaction.
 
 bmv_bmvmarketdata_replay_intra_v1_1.capital_trades_message = {}
@@ -12608,7 +12608,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.capital_trades_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Weighted Average Price Settlement Prices Message: For equities market, this message will be sent
 -- for each operation containing weighted average price per instrument generated within WAP
 -- calculation period (last 20 minutes of trading).
@@ -12660,7 +12660,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.weighted_average_price_settlement_prices_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Changes Message: All instruments are in a certain status before and during trading
 -- session.
 
@@ -12707,7 +12707,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.status_changes_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancellation Message: This message is sent when a transaction is cancelled from the BMV
 -- system.
 
@@ -12754,7 +12754,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.trade_cancellation_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Events System Message: The system of events message is used to inform that an event has occurred,
 -- which needs to be of public domain.
 
@@ -12813,7 +12813,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.events_system_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Message: Ends a snapshot with the sequence number it synchronizes with on the
 -- online channel.
 
@@ -12864,7 +12864,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.snapshot_complete_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Response Message: Answers a snapshot request.
 
 bmv_bmvmarketdata_replay_intra_v1_1.snapshot_response_message = {}
@@ -12914,7 +12914,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.snapshot_response_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Response Message: Answers a replay request; the replayed messages follow an accepted one.
 
 bmv_bmvmarketdata_replay_intra_v1_1.replay_response_message = {}
@@ -12968,7 +12968,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.replay_response_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Answers a login request.
 
 bmv_bmvmarketdata_replay_intra_v1_1.login_response_message = {}
@@ -13010,7 +13010,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.login_response_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bmv_bmvmarketdata_replay_intra_v1_1.payload = {}
@@ -13249,7 +13249,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.payload.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Message length and message type
 
 bmv_bmvmarketdata_replay_intra_v1_1.message_header = {}
@@ -13295,7 +13295,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.message_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Block: BMV INTRA Multicast message block
 
 bmv_bmvmarketdata_replay_intra_v1_1.message_block = {}
@@ -13361,7 +13361,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.message_block.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- INTRA Multicast Header: BMV INTRA Multicast Header
 
 bmv_bmvmarketdata_replay_intra_v1_1.intra_multicast_header = {}
@@ -13423,7 +13423,7 @@ bmv_bmvmarketdata_replay_intra_v1_1.intra_multicast_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One INTRA Multicast Header and its message blocks
 
 bmv_bmvmarketdata_replay_intra_v1_1.tcp_unit = {}
@@ -13539,7 +13539,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Bmv INTRA Multicast Tcp Server Packet
 
 bmv_bmvmarketdata_replay_intra_v1_1.packet = {}

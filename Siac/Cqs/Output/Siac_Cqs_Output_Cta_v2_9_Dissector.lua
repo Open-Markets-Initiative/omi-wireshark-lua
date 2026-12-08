@@ -262,7 +262,7 @@ end
 -- Siac Cqs Output Cta 2.9 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Lower Threshold Price: Represents the latest lower threshold price of the Auction
 -- Collar
 
@@ -297,7 +297,7 @@ siac_cqs_output_cta_v2_9.auction_collar_lower_threshold_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Reference Price: The Auction Collar Reference Price represents the price used by
 -- the exchange to establish the Auction Collar.
 
@@ -332,7 +332,7 @@ siac_cqs_output_cta_v2_9.auction_collar_reference_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Upper Threshold Price: Represents the latest upper threshold price of the Auction
 -- Collar
 
@@ -367,7 +367,7 @@ siac_cqs_output_cta_v2_9.auction_collar_upper_threshold_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Participant Id: Identifies the Participant that submitted the Best Bid on a consolidated
 -- basis.
 
@@ -419,7 +419,7 @@ siac_cqs_output_cta_v2_9.best_bid_participant_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price Long: Represents the Best Offer Price on a consolidated basis
 
 siac_cqs_output_cta_v2_9.best_bid_price_long = {}
@@ -453,7 +453,7 @@ siac_cqs_output_cta_v2_9.best_bid_price_long.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price Short: Represents the Best Offer Price on a consolidated basis
 
 siac_cqs_output_cta_v2_9.best_bid_price_short = {}
@@ -487,7 +487,7 @@ siac_cqs_output_cta_v2_9.best_bid_price_short.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Quote Condition: Identifies the Quote Condition associated with the Best Offer Price on
 -- a consolidated basis.
 
@@ -559,7 +559,7 @@ siac_cqs_output_cta_v2_9.best_bid_quote_condition.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size Long: Represents the Best Bid Size associated with the Best Bid Price on a
 -- consolidated basis
 
@@ -588,7 +588,7 @@ siac_cqs_output_cta_v2_9.best_bid_size_long.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size Short: Represents the Best Offer Bid associated with the Best Bid Price on a
 -- consolidated basis
 
@@ -617,7 +617,7 @@ siac_cqs_output_cta_v2_9.best_bid_size_short.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Participant Id: Identifies the Participant that submitted the Best Bid on a
 -- consolidated basis.
 
@@ -669,7 +669,7 @@ siac_cqs_output_cta_v2_9.best_offer_participant_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price Long: Represents the Best Offer Price on a consolidated basis
 
 siac_cqs_output_cta_v2_9.best_offer_price_long = {}
@@ -703,7 +703,7 @@ siac_cqs_output_cta_v2_9.best_offer_price_long.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Price Short: Represents the Best Offer Price on a consolidated basis
 
 siac_cqs_output_cta_v2_9.best_offer_price_short = {}
@@ -737,7 +737,7 @@ siac_cqs_output_cta_v2_9.best_offer_price_short.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Quote Condition: Identifies the Quote Condition associated with the Best Offer Price
 -- on a consolidated basis.
 
@@ -809,7 +809,7 @@ siac_cqs_output_cta_v2_9.best_offer_quote_condition.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size Long: Represents the Best Offer Size associated with the Best Bid Price on a
 -- consolidated basis
 
@@ -838,7 +838,7 @@ siac_cqs_output_cta_v2_9.best_offer_size_long.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Offer Size Short: Represents the Best Offer Size associated with the Best Bid Price on a
 -- consolidated basis
 
@@ -867,7 +867,7 @@ siac_cqs_output_cta_v2_9.best_offer_size_short.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Long: Represents the highest price a prospective buyer is prepared to pay at a
 -- particular time for a security
 
@@ -902,7 +902,7 @@ siac_cqs_output_cta_v2_9.bid_price_long.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Lower Limit Price Band: Represents the highest price a prospective buyer is prepared to
 -- pay at a particular time for a security
 
@@ -937,7 +937,7 @@ siac_cqs_output_cta_v2_9.bid_price_lower_limit_price_band.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short: Represents the highest price a prospective buyer is prepared to pay at a
 -- particular time for a security
 
@@ -972,7 +972,7 @@ siac_cqs_output_cta_v2_9.bid_price_short.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Long: The Bid Size identifies the number of round-lots, for a security
 
 siac_cqs_output_cta_v2_9.bid_size_long = {}
@@ -1000,7 +1000,7 @@ siac_cqs_output_cta_v2_9.bid_size_long.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short: The Bid Size identifies the number of round-lots, for a security
 
 siac_cqs_output_cta_v2_9.bid_size_short = {}
@@ -1028,7 +1028,7 @@ siac_cqs_output_cta_v2_9.bid_size_short.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Checksum: Lower 2 bytes of the 4 byte sum of all the bytes in the block, excluding this
 -- Block Checksum field
 
@@ -1074,7 +1074,7 @@ siac_cqs_output_cta_v2_9.block_checksum.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Pad Byte: Cta Block Pad Byte
 
 siac_cqs_output_cta_v2_9.block_pad_byte = {}
@@ -1102,7 +1102,7 @@ siac_cqs_output_cta_v2_9.block_pad_byte.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Sequence Number: All transmission blocks are assigned a sequential Block Sequence Number
 
 siac_cqs_output_cta_v2_9.block_sequence_number = {}
@@ -1130,7 +1130,7 @@ siac_cqs_output_cta_v2_9.block_sequence_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Size: Indicate size in bytes of the entire transmission bloc
 
 siac_cqs_output_cta_v2_9.block_size = {}
@@ -1158,7 +1158,7 @@ siac_cqs_output_cta_v2_9.block_size.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Type
 
 siac_cqs_output_cta_v2_9.control_message_type = {}
@@ -1196,7 +1196,7 @@ siac_cqs_output_cta_v2_9.control_message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data Feed Indicator: Q for Consolidated Quotation System
 
 siac_cqs_output_cta_v2_9.data_feed_indicator = {}
@@ -1224,7 +1224,7 @@ siac_cqs_output_cta_v2_9.data_feed_indicator.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: Identifies the financial status of the security.
 
 siac_cqs_output_cta_v2_9.financial_status_indicator = {}
@@ -1266,7 +1266,7 @@ siac_cqs_output_cta_v2_9.financial_status_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Bbo Indicator: For FINRA ADF, represents the FINRA BBO state of the FINRA ADF quote
 
 siac_cqs_output_cta_v2_9.finra_bbo_indicator = {}
@@ -1304,7 +1304,7 @@ siac_cqs_output_cta_v2_9.finra_bbo_indicator.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Bbo Luld Indicator: Indicates the affect that the Limit Up-Limit Down Price Bands have on
 -- the FINRA Best Bid and FINRA Best Offer
 
@@ -1349,7 +1349,7 @@ siac_cqs_output_cta_v2_9.finra_bbo_luld_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Bid Market Maker Id: Contains the FINRA ADF provided FINRA Best Bid Market Maker
 -- identifier of the Market Maker that had the FINRA Best Bid (FBBO).
 
@@ -1375,7 +1375,7 @@ siac_cqs_output_cta_v2_9.finra_best_bid_market_maker_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Bid Price: Contains the FINRA ADF provided FINRA Best Bid Price that is the FINRA Best
 -- Bid (FBBO
 
@@ -1410,7 +1410,7 @@ siac_cqs_output_cta_v2_9.finra_best_bid_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Bid Quote Condition: Contains the FINRA ADF provided FINRA Best Bid Price that is the
 -- FINRA Best Bid (FBBO
 
@@ -1482,7 +1482,7 @@ siac_cqs_output_cta_v2_9.finra_best_bid_quote_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Bid Size: Contains the FINRA ADF provided FINRA Best Bid Size associated with the
 -- FINRA Best Bid Price that had the FINRA Best Bid
 
@@ -1511,7 +1511,7 @@ siac_cqs_output_cta_v2_9.finra_best_bid_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Offer Market Maker Id: Contains the FINRA ADF provided FINRA Best Offer Market Maker
 -- identifier of the Market Maker that had the FINRA Best Offer
 
@@ -1537,7 +1537,7 @@ siac_cqs_output_cta_v2_9.finra_best_offer_market_maker_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Offer Price: Contains the FINRAADF provided Best FINRA Offer Price that is the FINRA
 -- Best Offer
 
@@ -1572,7 +1572,7 @@ siac_cqs_output_cta_v2_9.finra_best_offer_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Offer Quote Condition: Contains the FINRA ADF provided FINRA Best Offer Quote
 -- Condition associated with the Best FINRA Offer Price that had the FINRA Best Offer
 
@@ -1644,7 +1644,7 @@ siac_cqs_output_cta_v2_9.finra_best_offer_quote_condition.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Best Offer Size: Contains the FINRA ADF provided FINRA Best Offer Size associated with the
 -- FINRA Best Offer Price that had the FINRA Best Offer
 
@@ -1673,7 +1673,7 @@ siac_cqs_output_cta_v2_9.finra_best_offer_size.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Market Maker Id: Contains the FINRA Market Maker ID of the quoting participant on FINRA's
 -- Alternative Display Facility (ADF) or the FINRA ADF Identifier
 
@@ -1699,7 +1699,7 @@ siac_cqs_output_cta_v2_9.finra_market_maker_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Identifies the instrument type relevant to the quote
 
 siac_cqs_output_cta_v2_9.instrument_type = {}
@@ -1734,7 +1734,7 @@ siac_cqs_output_cta_v2_9.instrument_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Indicator: Indicates the affect the Quote has on the Limit Up-Limit Down Price Band range.
 
 siac_cqs_output_cta_v2_9.luld_indicator = {}
@@ -1772,7 +1772,7 @@ siac_cqs_output_cta_v2_9.luld_indicator.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Condition: Identifies the market condition of a quote for a security.
 
 siac_cqs_output_cta_v2_9.market_condition = {}
@@ -1810,7 +1810,7 @@ siac_cqs_output_cta_v2_9.market_condition.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Message Type
 
 siac_cqs_output_cta_v2_9.market_status_message_type = {}
@@ -1843,7 +1843,7 @@ siac_cqs_output_cta_v2_9.market_status_message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category: The Message Category represents the message classification
 
 siac_cqs_output_cta_v2_9.message_category = {}
@@ -1877,7 +1877,7 @@ siac_cqs_output_cta_v2_9.message_category.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Id: The Message ID identifies the individual message within the block beginning with
 -- number one
 
@@ -1906,7 +1906,7 @@ siac_cqs_output_cta_v2_9.message_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: The Message Length identifies the total message length inclusive of the Message
 -- Header and Message Body
 
@@ -1935,7 +1935,7 @@ siac_cqs_output_cta_v2_9.message_length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages In Block: The number of messages contained in the transmission block
 
 siac_cqs_output_cta_v2_9.messages_in_block = {}
@@ -1963,7 +1963,7 @@ siac_cqs_output_cta_v2_9.messages_in_block.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level 1: Identifies the daily established drop level value (trigger value) associated with
 -- each Decline Level 7%
 
@@ -1998,7 +1998,7 @@ siac_cqs_output_cta_v2_9.mwcb_level_1.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level 2: Identifies the daily established drop level value (trigger value) associated with
 -- each Decline Level 13%
 
@@ -2033,7 +2033,7 @@ siac_cqs_output_cta_v2_9.mwcb_level_2.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level 3: Identifies the daily established drop level value (trigger value) associated with
 -- each Decline Level 20%
 
@@ -2068,7 +2068,7 @@ siac_cqs_output_cta_v2_9.mwcb_level_3.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level Indicator: Identifies the threshold level that was breached.
 
 siac_cqs_output_cta_v2_9.mwcb_level_indicator = {}
@@ -2109,7 +2109,7 @@ siac_cqs_output_cta_v2_9.mwcb_level_indicator.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanosecond portion of the time
 
 siac_cqs_output_cta_v2_9.nanoseconds = {}
@@ -2137,7 +2137,7 @@ siac_cqs_output_cta_v2_9.nanoseconds.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Bbo Indicator: Indicates the affect the new quote has on the National BBO.
 
 siac_cqs_output_cta_v2_9.national_bbo_indicator = {}
@@ -2238,7 +2238,7 @@ siac_cqs_output_cta_v2_9.national_bbo_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Bbo Luld Indicator: Indicates the affect that the Limit Up-Limit Down Price Band changes
 -- have on the National Best Bid and National Best Offer
 
@@ -2298,7 +2298,7 @@ siac_cqs_output_cta_v2_9.national_bbo_luld_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Extensions: Identifies the number of manual or automatic extensions the applicable
 -- auction has received
 
@@ -2327,7 +2327,7 @@ siac_cqs_output_cta_v2_9.number_of_extensions.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Long: Represents the lowest price acceptable to a prospective seller at a particular
 -- time for a security
 
@@ -2362,7 +2362,7 @@ siac_cqs_output_cta_v2_9.offer_price_long.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Short: Represents the lowest price acceptable to a prospective seller at a particular
 -- time for a security
 
@@ -2397,7 +2397,7 @@ siac_cqs_output_cta_v2_9.offer_price_short.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Upper Limit Price Band: represents the upper price band value for a security.
 
 siac_cqs_output_cta_v2_9.offer_price_upper_limit_price_band = {}
@@ -2431,7 +2431,7 @@ siac_cqs_output_cta_v2_9.offer_price_upper_limit_price_band.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Long: The Offer Size identifies the number of round-lots, for a security
 
 siac_cqs_output_cta_v2_9.offer_size_long = {}
@@ -2459,7 +2459,7 @@ siac_cqs_output_cta_v2_9.offer_size_long.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Size Short: The Offer Size identifies the number of round-lots, for a security
 
 siac_cqs_output_cta_v2_9.offer_size_short = {}
@@ -2487,7 +2487,7 @@ siac_cqs_output_cta_v2_9.offer_size_short.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Participant or Processor that generated the message
 
 siac_cqs_output_cta_v2_9.participant_id = {}
@@ -2538,7 +2538,7 @@ siac_cqs_output_cta_v2_9.participant_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Reference Number: Participant Reference Number is a pass-thru of the inbound
 -- Participant Reference number assigned to a transaction
 
@@ -2567,7 +2567,7 @@ siac_cqs_output_cta_v2_9.participant_reference_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Listing Market Participant Id: Identifies the Primary Listing Market for a security
 
 siac_cqs_output_cta_v2_9.primary_listing_market_participant_id = {}
@@ -2656,7 +2656,7 @@ siac_cqs_output_cta_v2_9.primary_listing_market_participant_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: Denotes a particular condition applicable to the quote.
 
 siac_cqs_output_cta_v2_9.quote_condition = {}
@@ -2727,7 +2727,7 @@ siac_cqs_output_cta_v2_9.quote_condition.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message Type
 
 siac_cqs_output_cta_v2_9.quote_message_type = {}
@@ -2762,7 +2762,7 @@ siac_cqs_output_cta_v2_9.quote_message_type.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Field is reserved for future use.
 
 siac_cqs_output_cta_v2_9.reserved = {}
@@ -2790,7 +2790,7 @@ siac_cqs_output_cta_v2_9.reserved.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 62: Field is reserved for future use.
 
 siac_cqs_output_cta_v2_9.reserved_62 = {}
@@ -2818,7 +2818,7 @@ siac_cqs_output_cta_v2_9.reserved_62.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Interest Indicator: When Retail Price Improvement (RPI) interest is priced better than the
 -- Protected Best Bid or Offer (PBBO) by a minimum of $0.001, an indication of interest on the Bid,
 -- Offer, or both the Bid and Offer will identify that interest will be eligible to interact with
@@ -2862,7 +2862,7 @@ siac_cqs_output_cta_v2_9.retail_interest_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Indicator: Indicates an original message or a retransmitted block
 
 siac_cqs_output_cta_v2_9.retransmission_indicator = {}
@@ -2895,7 +2895,7 @@ siac_cqs_output_cta_v2_9.retransmission_indicator.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: contains the number of seconds from Epoch 1/1/1970, 00:00:00 UTC
 
 siac_cqs_output_cta_v2_9.seconds = {}
@@ -2923,7 +2923,7 @@ siac_cqs_output_cta_v2_9.seconds.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Indicator: The Security Status Indicator field is used to report trading
 -- suspensions in a security, price indications, trading range indications, LULD Price Bands and
 -- Market Wide Circuit Breaker activity
@@ -3020,7 +3020,7 @@ siac_cqs_output_cta_v2_9.security_status_indicator.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol Long: Contains the security symbol
 
 siac_cqs_output_cta_v2_9.security_symbol_long = {}
@@ -3045,7 +3045,7 @@ siac_cqs_output_cta_v2_9.security_symbol_long.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol Short: Contains the security symbol
 
 siac_cqs_output_cta_v2_9.security_symbol_short = {}
@@ -3070,7 +3070,7 @@ siac_cqs_output_cta_v2_9.security_symbol_short.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Condition: Identifies the settlement condition for a security
 
 siac_cqs_output_cta_v2_9.settlement_condition = {}
@@ -3108,7 +3108,7 @@ siac_cqs_output_cta_v2_9.settlement_condition.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction Indicator: Identifies whether or not a Short Sale Restriction is in effect
 
 siac_cqs_output_cta_v2_9.short_sale_restriction_indicator = {}
@@ -3152,7 +3152,7 @@ siac_cqs_output_cta_v2_9.short_sale_restriction_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sip Generated Message Identifier: Identifies CQS as the originator of a message
 
 siac_cqs_output_cta_v2_9.sip_generated_message_identifier = {}
@@ -3187,7 +3187,7 @@ siac_cqs_output_cta_v2_9.sip_generated_message_identifier.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Id: The Transaction Id will be populated by CQS and is Reserved for Internal Use only
 
 siac_cqs_output_cta_v2_9.transaction_id = {}
@@ -3215,7 +3215,7 @@ siac_cqs_output_cta_v2_9.transaction_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: CQS binary protocol version
 
 siac_cqs_output_cta_v2_9.version = {}
@@ -3248,7 +3248,7 @@ end
 -- Dissect Siac Cqs Output Cta 2.9
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Offer Short Appendage
 
 siac_cqs_output_cta_v2_9.national_best_offer_short_appendage = {}
@@ -3298,7 +3298,7 @@ siac_cqs_output_cta_v2_9.national_best_offer_short_appendage.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Bid Short Appendage
 
 siac_cqs_output_cta_v2_9.national_best_bid_short_appendage = {}
@@ -3348,7 +3348,7 @@ siac_cqs_output_cta_v2_9.national_best_bid_short_appendage.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Offer Long Appendage
 
 siac_cqs_output_cta_v2_9.national_best_offer_long_appendage = {}
@@ -3406,7 +3406,7 @@ siac_cqs_output_cta_v2_9.national_best_offer_long_appendage.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Bid Long Appendage
 
 siac_cqs_output_cta_v2_9.national_best_bid_long_appendage = {}
@@ -3464,7 +3464,7 @@ siac_cqs_output_cta_v2_9.national_best_bid_long_appendage.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adf Timestamp
 
 siac_cqs_output_cta_v2_9.adf_timestamp = {}
@@ -3527,7 +3527,7 @@ siac_cqs_output_cta_v2_9.adf_timestamp.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Timestamp
 
 siac_cqs_output_cta_v2_9.participant_timestamp = {}
@@ -3590,7 +3590,7 @@ siac_cqs_output_cta_v2_9.participant_timestamp.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Long Quote Message: The Special Quote (FINRA ADF) with FINRA BBO Information message is
 -- used only by FINRA to report the FINRA Best Bid and FINRA Best Offer for their Market Makers for
 -- Cta eligible Equity, Local Issue or Bond information Makers inclusive of changes to any existing
@@ -3864,7 +3864,7 @@ siac_cqs_output_cta_v2_9.special_long_quote_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Quote Message: The Auction Status message is used when a Participant in a Cta eligible
 -- security
 
@@ -4031,7 +4031,7 @@ siac_cqs_output_cta_v2_9.short_quote_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Quote Message: The Long Quote message is used to report quote data for a Cta eligible
 -- Equity, Local Issue or Bonds.
 
@@ -4268,7 +4268,7 @@ siac_cqs_output_cta_v2_9.long_quote_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status Message: The Auction Status message is used when a Participant in a Cta eligible
 -- security
 
@@ -4371,7 +4371,7 @@ siac_cqs_output_cta_v2_9.auction_status_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message Payload: Branch
 
 siac_cqs_output_cta_v2_9.quote_message_payload = {}
@@ -4394,7 +4394,7 @@ siac_cqs_output_cta_v2_9.quote_message_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message: Quote Messages
 
 siac_cqs_output_cta_v2_9.quote_message = {}
@@ -4449,7 +4449,7 @@ siac_cqs_output_cta_v2_9.quote_message.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Wide Circuit Breaker Status Message: The Market-Wide Circuit Breaker Status message is
 -- used to report the Market-Wide Circuit Breaker threshold Level that has been breached.
 
@@ -4520,7 +4520,7 @@ siac_cqs_output_cta_v2_9.market_wide_circuit_breaker_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Wide Circuit Breaker Decline Level Status Message: The Market-Wide Circuit Breaker Decline
 -- Level Status message is used to report the calculated Level 1, Level 2 and Level 3 threshold
 -- values for the current trading day necessary to trigger a circuit breaker
@@ -4600,7 +4600,7 @@ siac_cqs_output_cta_v2_9.market_wide_circuit_breaker_decline_level_status_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Message Payload: Branch
 
 siac_cqs_output_cta_v2_9.market_status_message_payload = {}
@@ -4621,7 +4621,7 @@ siac_cqs_output_cta_v2_9.market_status_message_payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Message: Market Status Messages Header
 
 siac_cqs_output_cta_v2_9.market_status_message = {}
@@ -4676,7 +4676,7 @@ siac_cqs_output_cta_v2_9.market_status_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message: The End of Day message is transmitted over the multicast lines to advise all
 -- Data Recipients that there are no further messages of any type transmitted for the day
 
@@ -4735,7 +4735,7 @@ siac_cqs_output_cta_v2_9.end_of_day_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line Integrity Message: The Line Integrity message is transmitted over the multicast lines at
 -- intervals of sixty (60) seconds to verify continued integrity of multicast transmission
 
@@ -4794,7 +4794,7 @@ siac_cqs_output_cta_v2_9.line_integrity_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disaster Recovery Data Center Activation Message: The Disaster Recovery Data Center Activation
 -- message is transmitted to signify that the Consolidated Quotation System (CQS) has switched
 -- processing from the Primary Data Center to the Disaster Recovery Data Center
@@ -4854,7 +4854,7 @@ siac_cqs_output_cta_v2_9.disaster_recovery_data_center_activation_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Open Message: The FINRA Open message is transmitted by FINRA to CQS
 
 siac_cqs_output_cta_v2_9.finra_open_message = {}
@@ -4912,7 +4912,7 @@ siac_cqs_output_cta_v2_9.finra_open_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reset Block Sequence Number Message: The Reset Block Sequence Number message is transmitted when
 -- the block sequence number on an output multicast line requires resetting.
 
@@ -4971,7 +4971,7 @@ siac_cqs_output_cta_v2_9.reset_block_sequence_number_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Close Message: The FINRA Close message is transmitted by FINRA to CQS to indicate the Close
 -- state of FINRA Market Maker(s).
 
@@ -5030,7 +5030,7 @@ siac_cqs_output_cta_v2_9.finra_close_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: The Start of Day message signals the start of normal data dissemination
 -- over the multicast lines
 
@@ -5089,7 +5089,7 @@ siac_cqs_output_cta_v2_9.start_of_day_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Payload: Branch
 
 siac_cqs_output_cta_v2_9.control_message_payload = {}
@@ -5115,7 +5115,7 @@ siac_cqs_output_cta_v2_9.control_message_payload.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: Control Messages Header
 
 siac_cqs_output_cta_v2_9.control_message = {}
@@ -5170,7 +5170,7 @@ siac_cqs_output_cta_v2_9.control_message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Category Payload: Branch
 
 siac_cqs_output_cta_v2_9.category_payload = {}
@@ -5192,7 +5192,7 @@ siac_cqs_output_cta_v2_9.category_payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Repeating message block
 
 siac_cqs_output_cta_v2_9.message = {}
@@ -5258,7 +5258,7 @@ siac_cqs_output_cta_v2_9.message.dissect = function(buffer, offset, packet, pare
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sip Block Timestamp
 
 siac_cqs_output_cta_v2_9.sip_block_timestamp = {}
@@ -5321,7 +5321,7 @@ siac_cqs_output_cta_v2_9.sip_block_timestamp.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Header: Cta Output packet header
 
 siac_cqs_output_cta_v2_9.block_header = {}
@@ -5391,7 +5391,7 @@ siac_cqs_output_cta_v2_9.block_header.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Cta Udp Packet
 
 siac_cqs_output_cta_v2_9.packet = {}

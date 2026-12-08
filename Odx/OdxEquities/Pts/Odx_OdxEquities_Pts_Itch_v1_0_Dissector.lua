@@ -201,7 +201,7 @@ end
 -- Odx OdxEquities Pts Itch 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Reserved Always blank
 
 odx_odxequities_pts_itch_v1_0.attribution = {}
@@ -226,7 +226,7 @@ odx_odxequities_pts_itch_v1_0.attribution.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: Side of the order Ignore if reference price message
 
 odx_odxequities_pts_itch_v1_0.buy_sell_indicator = {}
@@ -259,7 +259,7 @@ odx_odxequities_pts_itch_v1_0.buy_sell_indicator.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares executed
 
 odx_odxequities_pts_itch_v1_0.executed_quantity = {}
@@ -287,7 +287,7 @@ odx_odxequities_pts_itch_v1_0.executed_quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Orderbook group identifier Blank if system wide event
 
 odx_odxequities_pts_itch_v1_0.group = {}
@@ -312,7 +312,7 @@ odx_odxequities_pts_itch_v1_0.group.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Price Limit: Minimum tradable price
 
 odx_odxequities_pts_itch_v1_0.lower_price_limit = {}
@@ -346,7 +346,7 @@ odx_odxequities_pts_itch_v1_0.lower_price_limit.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Reference number of the match
 
 odx_odxequities_pts_itch_v1_0.match_number = {}
@@ -374,7 +374,7 @@ odx_odxequities_pts_itch_v1_0.match_number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 odx_odxequities_pts_itch_v1_0.message_count = {}
@@ -402,7 +402,7 @@ odx_odxequities_pts_itch_v1_0.message_count.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 odx_odxequities_pts_itch_v1_0.message_length = {}
@@ -430,7 +430,7 @@ odx_odxequities_pts_itch_v1_0.message_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 odx_odxequities_pts_itch_v1_0.message_type = {}
@@ -472,7 +472,7 @@ odx_odxequities_pts_itch_v1_0.message_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Number of nanoseconds since last Timestamp Seconds Message
 
 odx_odxequities_pts_itch_v1_0.nanoseconds = {}
@@ -500,7 +500,7 @@ odx_odxequities_pts_itch_v1_0.nanoseconds.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Number: Reference number of the replaced order
 
 odx_odxequities_pts_itch_v1_0.new_order_number = {}
@@ -528,7 +528,7 @@ odx_odxequities_pts_itch_v1_0.new_order_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Reference number of the accepted order Zero indicates a reference price message
 
 odx_odxequities_pts_itch_v1_0.order_number = {}
@@ -556,7 +556,7 @@ odx_odxequities_pts_itch_v1_0.order_number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: Type of the order
 
 odx_odxequities_pts_itch_v1_0.order_type = {}
@@ -588,7 +588,7 @@ odx_odxequities_pts_itch_v1_0.order_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Code: International Securities Identification Number (ISIN)
 
 odx_odxequities_pts_itch_v1_0.orderbook_code = {}
@@ -613,7 +613,7 @@ odx_odxequities_pts_itch_v1_0.orderbook_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Id: 4 digit Quick code
 
 odx_odxequities_pts_itch_v1_0.orderbook_id = {}
@@ -641,7 +641,7 @@ odx_odxequities_pts_itch_v1_0.orderbook_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Number: Reference number of the original order
 
 odx_odxequities_pts_itch_v1_0.original_order_number = {}
@@ -669,7 +669,7 @@ odx_odxequities_pts_itch_v1_0.original_order_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order
 
 odx_odxequities_pts_itch_v1_0.price = {}
@@ -713,7 +713,7 @@ odx_odxequities_pts_itch_v1_0.price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Decimals: Number of decimal places in price fields Value is 1
 
 odx_odxequities_pts_itch_v1_0.price_decimals = {}
@@ -741,7 +741,7 @@ odx_odxequities_pts_itch_v1_0.price_decimals.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Start: Start of price range for this price tick size
 
 odx_odxequities_pts_itch_v1_0.price_start = {}
@@ -775,7 +775,7 @@ odx_odxequities_pts_itch_v1_0.price_start.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size
 
 odx_odxequities_pts_itch_v1_0.price_tick_size = {}
@@ -809,7 +809,7 @@ odx_odxequities_pts_itch_v1_0.price_tick_size.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Table Id: Price tick size table identifier
 
 odx_odxequities_pts_itch_v1_0.price_tick_size_table_id = {}
@@ -837,7 +837,7 @@ odx_odxequities_pts_itch_v1_0.price_tick_size_table_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total number of shares added to the book Ignore if reference price message
 
 odx_odxequities_pts_itch_v1_0.quantity = {}
@@ -865,7 +865,7 @@ odx_odxequities_pts_itch_v1_0.quantity.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Number of shares that represent a round lot
 
 odx_odxequities_pts_itch_v1_0.round_lot_size = {}
@@ -893,7 +893,7 @@ odx_odxequities_pts_itch_v1_0.round_lot_size.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since midnight
 
 odx_odxequities_pts_itch_v1_0.seconds = {}
@@ -931,7 +931,7 @@ odx_odxequities_pts_itch_v1_0.seconds.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 odx_odxequities_pts_itch_v1_0.sequence_number = {}
@@ -959,7 +959,7 @@ odx_odxequities_pts_itch_v1_0.sequence_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 odx_odxequities_pts_itch_v1_0.session = {}
@@ -1000,7 +1000,7 @@ odx_odxequities_pts_itch_v1_0.session.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling State: Current short selling price restriction state
 
 odx_odxequities_pts_itch_v1_0.short_selling_state = {}
@@ -1033,7 +1033,7 @@ odx_odxequities_pts_itch_v1_0.short_selling_state.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event: System event code
 
 odx_odxequities_pts_itch_v1_0.system_event = {}
@@ -1070,7 +1070,7 @@ odx_odxequities_pts_itch_v1_0.system_event.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Current trading state
 
 odx_odxequities_pts_itch_v1_0.trading_state = {}
@@ -1103,7 +1103,7 @@ odx_odxequities_pts_itch_v1_0.trading_state.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Price Limit: Maximum tradable price
 
 odx_odxequities_pts_itch_v1_0.upper_price_limit = {}
@@ -1137,7 +1137,7 @@ odx_odxequities_pts_itch_v1_0.upper_price_limit.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 odx_odxequities_pts_itch_v1_0.timestamp = {}
@@ -1211,7 +1211,7 @@ end
 -- Dissect Odx OdxEquities Pts Itch 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replaced Message: An Order Replaced Message is sent whenever an order on the book is
 -- replaced
 
@@ -1270,7 +1270,7 @@ odx_odxequities_pts_itch_v1_0.order_replaced_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Deleted Message: An Order Deleted Message is sent whenever an order on the book is
 -- cancelled
 
@@ -1317,7 +1317,7 @@ odx_odxequities_pts_itch_v1_0.order_deleted_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: An Order Executed Message is sent whenever an order on the book is
 -- executed in whole or in part
 
@@ -1372,7 +1372,7 @@ odx_odxequities_pts_itch_v1_0.order_executed_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added With Attributes Message: An Order Added with Attributes Message is generated for
 -- orders with market specific attributes accepted by the ODX PTS execution system
 
@@ -1447,7 +1447,7 @@ odx_odxequities_pts_itch_v1_0.order_added_with_attributes_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Added Message: An Order Added Message is generated each time a new order is accepted by the
 -- ODX PTS execution system
 
@@ -1514,7 +1514,7 @@ odx_odxequities_pts_itch_v1_0.order_added_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Selling Price Restriction State Message: The Short Selling Price Restriction State Message
 -- is used to indicate the current short selling price restriction state of an orderbook
 
@@ -1569,7 +1569,7 @@ odx_odxequities_pts_itch_v1_0.short_selling_price_restriction_state_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State Message: The Trading State Message is used to indicate the current trading state of
 -- an orderbook
 
@@ -1624,7 +1624,7 @@ odx_odxequities_pts_itch_v1_0.trading_state_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Directory Message: The Orderbook Directory Message is used to disseminate orderbook
 -- information for all active orderbooks
 
@@ -1699,7 +1699,7 @@ odx_odxequities_pts_itch_v1_0.orderbook_directory_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Tick Size Message: The Price Tick Size Message is used to communicate tick size information
 -- for a given price range
 
@@ -1754,7 +1754,7 @@ odx_odxequities_pts_itch_v1_0.price_tick_size_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages signal data feed, system and market events
 
 odx_odxequities_pts_itch_v1_0.system_event_message = {}
@@ -1804,7 +1804,7 @@ odx_odxequities_pts_itch_v1_0.system_event_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds Message: Reflects the number of seconds past midnight
 
 odx_odxequities_pts_itch_v1_0.seconds_message = {}
@@ -1853,7 +1853,7 @@ odx_odxequities_pts_itch_v1_0.seconds_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 odx_odxequities_pts_itch_v1_0.payload = {}
@@ -1883,7 +1883,7 @@ odx_odxequities_pts_itch_v1_0.payload.dissect = function(buffer, offset, packet,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 odx_odxequities_pts_itch_v1_0.message_header = {}
@@ -1929,7 +1929,7 @@ odx_odxequities_pts_itch_v1_0.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 odx_odxequities_pts_itch_v1_0.message = {}
@@ -1999,7 +1999,7 @@ odx_odxequities_pts_itch_v1_0.message.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 odx_odxequities_pts_itch_v1_0.end_of_session = {}
@@ -2018,7 +2018,7 @@ odx_odxequities_pts_itch_v1_0.end_of_session.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 odx_odxequities_pts_itch_v1_0.heartbeat = {}
@@ -2037,7 +2037,7 @@ odx_odxequities_pts_itch_v1_0.heartbeat.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 odx_odxequities_pts_itch_v1_0.messages = {}
@@ -2069,7 +2069,7 @@ odx_odxequities_pts_itch_v1_0.messages.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 odx_odxequities_pts_itch_v1_0.packet_header = {}
@@ -2122,7 +2122,7 @@ odx_odxequities_pts_itch_v1_0.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 odx_odxequities_pts_itch_v1_0.packet = {}

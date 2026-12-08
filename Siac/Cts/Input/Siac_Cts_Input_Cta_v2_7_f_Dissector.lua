@@ -269,7 +269,7 @@ end
 -- Siac Cts Input Cta 2.7.f Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Lower Threshold Price: Latest lower threshold price of the Auction Collar. Implied
 -- 6 decimal places. Optional set to zero
 
@@ -304,7 +304,7 @@ siac_cts_input_cta_v2_7_f.auction_collar_lower_threshold_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Reference Price: Price used by the exchange to establish the Auction Collar.
 -- Implied 6 decimal places. Optional set to zero
 
@@ -339,7 +339,7 @@ siac_cts_input_cta_v2_7_f.auction_collar_reference_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Upper Threshold Price: Latest upper threshold price of the Auction Collar. Implied
 -- 6 decimal places. Optional set to zero
 
@@ -374,7 +374,7 @@ siac_cts_input_cta_v2_7_f.auction_collar_upper_threshold_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Index Value: Index value (not a price) representing the index's calculation formula using
 -- current Bid values of the component securities. Implied 6 decimal places
 
@@ -409,7 +409,7 @@ siac_cts_input_cta_v2_7_f.bid_index_value.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Checksum: Lower 2 bytes of the 4-byte sum of all bytes in the block, excluding this Block
 -- Checksum field
 
@@ -455,7 +455,7 @@ siac_cts_input_cta_v2_7_f.block_checksum.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Pad Byte: Binary zero pad byte present when the block would otherwise be an odd number of
 -- bytes
 
@@ -484,7 +484,7 @@ siac_cts_input_cta_v2_7_f.block_pad_byte.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Separator: Fixed 2-byte sequence 0xA5 0x5A that precedes every block. Not included in Block
 -- Size.
 
@@ -513,7 +513,7 @@ siac_cts_input_cta_v2_7_f.block_separator.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Sequence Number: Sequential block sequence number; rolls over after 4,294,967,295
 
 siac_cts_input_cta_v2_7_f.block_sequence_number = {}
@@ -541,7 +541,7 @@ siac_cts_input_cta_v2_7_f.block_sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Size: Size in bytes of the entire transmission block
 
 siac_cts_input_cta_v2_7_f.block_size = {}
@@ -569,7 +569,7 @@ siac_cts_input_cta_v2_7_f.block_size.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Volume: Reported imbalance of buy orders without matching sell orders for the security for a
 -- Participant. Optional set to zero
 
@@ -598,7 +598,7 @@ siac_cts_input_cta_v2_7_f.buy_volume.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Error Action: Denotes whether the referenced transaction is to be cancelled or errored
 
 siac_cts_input_cta_v2_7_f.cancel_error_action = {}
@@ -631,7 +631,7 @@ siac_cts_input_cta_v2_7_f.cancel_error_action.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Fractional Trade Volume: Corrected total number of shares (represented in fraction)
 -- traded. Implied 6 decimal places
 
@@ -666,7 +666,7 @@ siac_cts_input_cta_v2_7_f.corrected_fractional_trade_volume.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition: Corrected Sale Condition. Four positional Category levels per Sale
 -- Condition table
 
@@ -692,7 +692,7 @@ siac_cts_input_cta_v2_7_f.corrected_sale_condition.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sellers Sale Days: Corrected Seller's Sale Days. Allowed values 2 through 60. Optional
 -- set to zero
 
@@ -721,7 +721,7 @@ siac_cts_input_cta_v2_7_f.corrected_sellers_sale_days.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Short Sale Restriction Indicator
 
 siac_cts_input_cta_v2_7_f.corrected_short_sale_restriction_indicator = {}
@@ -749,7 +749,7 @@ siac_cts_input_cta_v2_7_f.corrected_short_sale_restriction_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Stop Stock Indicator
 
 siac_cts_input_cta_v2_7_f.corrected_stop_stock_indicator = {}
@@ -777,7 +777,7 @@ siac_cts_input_cta_v2_7_f.corrected_stop_stock_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: Corrected monetary value of an individual share. Implied 6 decimal places
 
 siac_cts_input_cta_v2_7_f.corrected_trade_price = {}
@@ -811,7 +811,7 @@ siac_cts_input_cta_v2_7_f.corrected_trade_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Through Exempt Indicator
 
 siac_cts_input_cta_v2_7_f.corrected_trade_through_exempt_indicator = {}
@@ -839,7 +839,7 @@ siac_cts_input_cta_v2_7_f.corrected_trade_through_exempt_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Volume: Corrected total number of shares traded
 
 siac_cts_input_cta_v2_7_f.corrected_trade_volume = {}
@@ -867,7 +867,7 @@ siac_cts_input_cta_v2_7_f.corrected_trade_volume.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crossing Session I Total Trades Volume: Shares traded at the Participant's close price after the
 -- close of the Participant's regular session. Optional set to zero
 
@@ -896,7 +896,7 @@ siac_cts_input_cta_v2_7_f.crossing_session_i_total_trades_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crossing Session Ii Dollar Value: Dollar Value traded after the close of the Participant's
 -- regular session. Implied 6 decimal places. Optional set to zero
 
@@ -931,7 +931,7 @@ siac_cts_input_cta_v2_7_f.crossing_session_ii_dollar_value.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crossing Session Ii Total Trades Volume: Shares traded after the close of the Participant's
 -- regular session. Optional set to zero
 
@@ -960,7 +960,7 @@ siac_cts_input_cta_v2_7_f.crossing_session_ii_total_trades_volume.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Block Sequence Number: Next expected Participant Block Sequence Number returned by CTS in
 -- a Sequence Information and Message Count Response
 
@@ -989,7 +989,7 @@ siac_cts_input_cta_v2_7_f.current_block_sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: All ASCII characters starting with hex 0 and ending hex FF, in sequential order
 
 siac_cts_input_cta_v2_7_f.data = {}
@@ -1014,7 +1014,7 @@ siac_cts_input_cta_v2_7_f.data.dissect = function(buffer, offset, packet, parent
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dollar Value: Total dollar worth of the daily trade transactions. Implied 6 decimal places.
 -- Optional set to zero
 
@@ -1049,7 +1049,7 @@ siac_cts_input_cta_v2_7_f.dollar_value.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Error code indicating the first error encountered while validating the rejected
 -- Participant input message
 
@@ -1078,7 +1078,7 @@ siac_cts_input_cta_v2_7_f.error_code.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Trade Volume: Total number of shares (represented in fraction) traded in a single
 -- transaction. Implied 6 decimal places. Optional set to zero
 
@@ -1113,7 +1113,7 @@ siac_cts_input_cta_v2_7_f.fractional_trade_volume.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Trade Volume Short: Total number of shares (represented in fraction) traded in a
 -- single transaction (short form). Implied 6 decimal places
 
@@ -1148,7 +1148,7 @@ siac_cts_input_cta_v2_7_f.fractional_trade_volume_short.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Reason: Reason for a Trading Halt
 
 siac_cts_input_cta_v2_7_f.halt_reason = {}
@@ -1228,7 +1228,7 @@ siac_cts_input_cta_v2_7_f.halt_reason.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Indication Price Upper Limit Price Band: High Indication Price for trading range or, when
 -- paired with LULD Trading Pause, the Upper Limit Price Band. Implied 6 decimal places. Optional
 -- set to zero
@@ -1264,7 +1264,7 @@ siac_cts_input_cta_v2_7_f.high_indication_price_upper_limit_price_band.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Symbol: Left justified, space-filled. Contains the Index symbol
 
 siac_cts_input_cta_v2_7_f.index_symbol = {}
@@ -1289,7 +1289,7 @@ siac_cts_input_cta_v2_7_f.index_symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Value: Index value (not a price) with implied 6 decimal places
 
 siac_cts_input_cta_v2_7_f.index_value = {}
@@ -1323,7 +1323,7 @@ siac_cts_input_cta_v2_7_f.index_value.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type: Identifies the instrument type relevant to the trade
 
 siac_cts_input_cta_v2_7_f.instrument_type = {}
@@ -1358,7 +1358,7 @@ siac_cts_input_cta_v2_7_f.instrument_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Participant Reference Number: Last Participant Reference Number received by CTS on the
 -- individual line
 
@@ -1387,7 +1387,7 @@ siac_cts_input_cta_v2_7_f.last_participant_reference_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price Opening Reopening Luld Reference Price: Last price for a security; when Security
 -- Status is set to LULD Reference Price, contains the Opening (Reopening) LULD Reference Price
 -- reported by the listing exchange. Implied 6 decimal places. Optional set to zero
@@ -1423,7 +1423,7 @@ siac_cts_input_cta_v2_7_f.last_price_opening_reopening_luld_reference_price.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Indication Price Lower Limit Price Band: Low Indication Price for trading range or, when
 -- paired with LULD Trading Pause, the Lower Limit Price Band. Implied 6 decimal places. Optional
 -- set to zero
@@ -1459,7 +1459,7 @@ siac_cts_input_cta_v2_7_f.low_indication_price_lower_limit_price_band.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category: Message classification (Administrative, Control, Index, Market Status, Prior
 -- Day, Trade)
 
@@ -1497,7 +1497,7 @@ siac_cts_input_cta_v2_7_f.message_category.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Count of messages received on the individual line since startup. Excludes Line
 -- Integrity and Sequence Information and Message Count Inquiry messages
 
@@ -1526,7 +1526,7 @@ siac_cts_input_cta_v2_7_f.message_count.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message ID: Identifies the individual message within the block, beginning with one (1) and
 -- incremented for subsequent messages within a block
 
@@ -1555,7 +1555,7 @@ siac_cts_input_cta_v2_7_f.message_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total message length inclusive of the Message Header and Message Body
 
 siac_cts_input_cta_v2_7_f.message_length = {}
@@ -1583,7 +1583,7 @@ siac_cts_input_cta_v2_7_f.message_length.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Together with Message Category identifies the message
 
 siac_cts_input_cta_v2_7_f.message_type = {}
@@ -1611,7 +1611,7 @@ siac_cts_input_cta_v2_7_f.message_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages In Block: Number of messages contained in the block data
 
 siac_cts_input_cta_v2_7_f.messages_in_block = {}
@@ -1639,7 +1639,7 @@ siac_cts_input_cta_v2_7_f.messages_in_block.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: Nanosecond portion of the timestamp
 
 siac_cts_input_cta_v2_7_f.nanoseconds = {}
@@ -1667,7 +1667,7 @@ siac_cts_input_cta_v2_7_f.nanoseconds.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Extensions: Number of manual or automatic extensions the applicable auction has
 -- received. Optional set to zero
 
@@ -1696,7 +1696,7 @@ siac_cts_input_cta_v2_7_f.number_of_extensions.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Index Value: Index value (not a price) representing the index's calculation formula using
 -- current Offer values of the component securities. Implied 6 decimal places
 
@@ -1731,7 +1731,7 @@ siac_cts_input_cta_v2_7_f.offer_index_value.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Fractional Trade Volume: Original total number of shares (represented in fraction)
 -- traded. Implied 6 decimal places
 
@@ -1766,7 +1766,7 @@ siac_cts_input_cta_v2_7_f.original_fractional_trade_volume.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Participant Reference Number: Participant Reference Number of the original transaction
 -- being corrected, cancelled or errored
 
@@ -1795,7 +1795,7 @@ siac_cts_input_cta_v2_7_f.original_participant_reference_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition: Original Sale Condition. Four positional Category levels per Sale
 -- Condition table
 
@@ -1821,7 +1821,7 @@ siac_cts_input_cta_v2_7_f.original_sale_condition.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sellers Sale Days: Original Seller's Sale Days. Allowed values 2 through 60. Optional
 -- set to zero
 
@@ -1850,7 +1850,7 @@ siac_cts_input_cta_v2_7_f.original_sellers_sale_days.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Short Sale Restriction Indicator
 
 siac_cts_input_cta_v2_7_f.original_short_sale_restriction_indicator = {}
@@ -1878,7 +1878,7 @@ siac_cts_input_cta_v2_7_f.original_short_sale_restriction_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Stop Stock Indicator
 
 siac_cts_input_cta_v2_7_f.original_stop_stock_indicator = {}
@@ -1906,7 +1906,7 @@ siac_cts_input_cta_v2_7_f.original_stop_stock_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: Original monetary value of an individual share. Implied 6 decimal places
 
 siac_cts_input_cta_v2_7_f.original_trade_price = {}
@@ -1940,7 +1940,7 @@ siac_cts_input_cta_v2_7_f.original_trade_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Through Exempt Indicator
 
 siac_cts_input_cta_v2_7_f.original_trade_through_exempt_indicator = {}
@@ -1968,7 +1968,7 @@ siac_cts_input_cta_v2_7_f.original_trade_through_exempt_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Volume: Original total number of shares traded
 
 siac_cts_input_cta_v2_7_f.original_trade_volume = {}
@@ -1996,7 +1996,7 @@ siac_cts_input_cta_v2_7_f.original_trade_volume.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant ID: Identifies the Participant or Processor that generated the message
 
 siac_cts_input_cta_v2_7_f.participant_id = {}
@@ -2024,7 +2024,7 @@ siac_cts_input_cta_v2_7_f.participant_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Reference Number: Unique reference number per Participant ID, Trade Reporting
 -- Facility, and Security Symbol; encodes a 6-byte ASCII Regional Reference Number in the low 6
 -- bytes with the upper 2 bytes set to binary zero
@@ -2054,7 +2054,7 @@ siac_cts_input_cta_v2_7_f.participant_reference_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Block Sequence Number: Block Sequence Number prior to the gap that triggered the Warning
 
 siac_cts_input_cta_v2_7_f.previous_block_sequence_number = {}
@@ -2082,7 +2082,7 @@ siac_cts_input_cta_v2_7_f.previous_block_sequence_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Participant Reference Number: Participant Reference Number prior to the gap that
 -- triggered the Warning
 
@@ -2111,7 +2111,7 @@ siac_cts_input_cta_v2_7_f.previous_participant_reference_number.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved for Future Use (TBD), space filled
 
 siac_cts_input_cta_v2_7_f.reserved = {}
@@ -2139,7 +2139,7 @@ siac_cts_input_cta_v2_7_f.reserved.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 3: Reserved for future use (TBD)
 
 siac_cts_input_cta_v2_7_f.reserved_3 = {}
@@ -2167,7 +2167,7 @@ siac_cts_input_cta_v2_7_f.reserved_3.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 62: Reserved for future use (TBD)
 
 siac_cts_input_cta_v2_7_f.reserved_62 = {}
@@ -2195,7 +2195,7 @@ siac_cts_input_cta_v2_7_f.reserved_62.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition: Sale Condition for Long-form messages. Four positional Category levels per Sale
 -- Condition table
 
@@ -2221,7 +2221,7 @@ siac_cts_input_cta_v2_7_f.sale_condition.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Category: Identifies the Sale Condition Category level associated with a Short
 -- Trade
 
@@ -2266,7 +2266,7 @@ siac_cts_input_cta_v2_7_f.sale_condition_category.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Short: Sale Condition for Short-form messages. Must belong to the Sale Condition
 -- Category given in the message
 
@@ -2295,7 +2295,7 @@ siac_cts_input_cta_v2_7_f.sale_condition_short.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since Unix epoch 1/1/1970 00:00:00 UTC
 
 siac_cts_input_cta_v2_7_f.seconds = {}
@@ -2323,7 +2323,7 @@ siac_cts_input_cta_v2_7_f.seconds.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: Trading action related to the transaction
 
 siac_cts_input_cta_v2_7_f.security_status = {}
@@ -2391,7 +2391,7 @@ siac_cts_input_cta_v2_7_f.security_status.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Left justified, space-filled. Root symbol may be 1 to 6 characters with
 -- remaining characters available for possible suffixes
 
@@ -2417,7 +2417,7 @@ siac_cts_input_cta_v2_7_f.security_symbol.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol Short: Left justified, space-filled. Short form security symbol used in Short
 -- Trade messages
 
@@ -2443,7 +2443,7 @@ siac_cts_input_cta_v2_7_f.security_symbol_short.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Volume: Reported imbalance of sell orders without matching buy orders for the security for a
 -- Participant
 
@@ -2472,7 +2472,7 @@ siac_cts_input_cta_v2_7_f.sell_volume.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sellers Sale Days: Number of days that may elapse before delivery of the security. Allowed values
 -- 2 through 60. Optional set to zero
 
@@ -2501,7 +2501,7 @@ siac_cts_input_cta_v2_7_f.sellers_sale_days.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Restriction Indicator: Identifies whether or not a Short Sale Restriction is in effect
 -- by the Primary Listing Market for a security
 
@@ -2546,7 +2546,7 @@ siac_cts_input_cta_v2_7_f.short_sale_restriction_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Stock Indicator: Identifies whether a trade is considered a stop stock at the time of the
 -- trade
 
@@ -2580,7 +2580,7 @@ siac_cts_input_cta_v2_7_f.stop_stock_indicator.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Trades: Total number of trade transactions executed from a Participant. Optional set to
 -- zero
 
@@ -2609,7 +2609,7 @@ siac_cts_input_cta_v2_7_f.total_trades.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Monetary value of an individual share at the time of the trade. Implied 6 decimal
 -- places. Optional set to zero
 
@@ -2644,7 +2644,7 @@ siac_cts_input_cta_v2_7_f.trade_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price Short: Monetary value of an individual share at the time of the trade (short form).
 -- Implied 2 decimal places
 
@@ -2679,7 +2679,7 @@ siac_cts_input_cta_v2_7_f.trade_price_short.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Reporting Facility Id: Identifies the Participant with whom a Trade Reporting Facility
 -- (TRF) has been formed. Space-filled when TRF Not Applicable
 
@@ -2724,7 +2724,7 @@ siac_cts_input_cta_v2_7_f.trade_reporting_facility_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Through Exempt Indicator: Denotes whether or not a trade is exempt (Rule 611) and, when
 -- used jointly with certain Sale Conditions, describes the characteristics of a particular trade
 
@@ -2758,7 +2758,7 @@ siac_cts_input_cta_v2_7_f.trade_through_exempt_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume: Total number of shares traded in a single transaction for an individual security
 
 siac_cts_input_cta_v2_7_f.trade_volume = {}
@@ -2786,7 +2786,7 @@ siac_cts_input_cta_v2_7_f.trade_volume.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Volume Short: Total number of shares traded in a single transaction for an individual
 -- security (short form)
 
@@ -2815,7 +2815,7 @@ siac_cts_input_cta_v2_7_f.trade_volume_short.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Id: Unique identifier for each Trading Status Message; used to eliminate duplicate
 -- Trading Status messages received over CQS and CTS input lines
 
@@ -2844,7 +2844,7 @@ siac_cts_input_cta_v2_7_f.trading_status_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Designates the Cta binary protocol version
 
 siac_cts_input_cta_v2_7_f.version = {}
@@ -2877,7 +2877,7 @@ end
 -- Dissect Siac Cts Input Cta 2.7.f
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 2
 
 siac_cts_input_cta_v2_7_f.timestamp_2 = {}
@@ -2946,7 +2946,7 @@ siac_cts_input_cta_v2_7_f.timestamp_2.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error Message: Allows a Participant to cancel or error trade reports for CTA
 -- eligible Equity, Local Issue or Bond originally reported using a fixed message format.
 
@@ -3013,7 +3013,7 @@ siac_cts_input_cta_v2_7_f.trade_cancel_error_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Short Trade Message: Reports trade information with fractional volume when the trade
 -- meets all criteria for the compact Short format; otherwise the Long Trade or Fractional Long
 -- Trade message is used.
@@ -3081,7 +3081,7 @@ siac_cts_input_cta_v2_7_f.fractional_short_trade_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Trade Message: Reports trade information for CTA eligible Equity, Local Issues or Bonds
 -- when the trade meets all criteria for the compact Short format; otherwise the Long Trade message
 -- is used.
@@ -3149,7 +3149,7 @@ siac_cts_input_cta_v2_7_f.short_trade_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: Allows a Participant that is the listing exchange to notify CTS of
 -- Trading Halts, Resumes, Indications, Imbalances, Short Sale Restriction Indicators and LULD
 -- Reference Prices. Bidirectional.
@@ -3233,7 +3233,7 @@ siac_cts_input_cta_v2_7_f.trading_status_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Long Trade Message: Used to report trade information for CTA eligible Equity, Local
 -- Issues or Bonds in fractional volume.
 
@@ -3312,7 +3312,7 @@ siac_cts_input_cta_v2_7_f.fractional_long_trade_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Trade Message: Used to report trade information for CTA eligible Equity, Local Issue or
 -- Bonds.
 
@@ -3391,7 +3391,7 @@ siac_cts_input_cta_v2_7_f.long_trade_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Trade Correction Message: Used to correct a trade when the corrected Trade Volume is a
 -- fractional value.
 
@@ -3478,7 +3478,7 @@ siac_cts_input_cta_v2_7_f.fractional_trade_correction_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: Used to correct CTA eligible Equity, Local Issue or Bond trade
 -- information.
 
@@ -3565,7 +3565,7 @@ siac_cts_input_cta_v2_7_f.trade_correction_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status Message: Transmitted when a Participant in a CTA eligible security requires
 -- Auction Information. Initial Auction Collar is published after the LULD Trading Pause.
 
@@ -3636,7 +3636,7 @@ siac_cts_input_cta_v2_7_f.auction_status_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Trade Date And Time
 
 siac_cts_input_cta_v2_7_f.prior_day_trade_date_and_time = {}
@@ -3705,7 +3705,7 @@ siac_cts_input_cta_v2_7_f.prior_day_trade_date_and_time.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Prior Day Trade Cancel Error Message: Reports the cancellation or error of a
 -- fractional trade or correction originally reported earlier than the current day.
 
@@ -3792,7 +3792,7 @@ siac_cts_input_cta_v2_7_f.fractional_prior_day_trade_cancel_error_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Trade Cancel Error Message: Used to cancel or error a trade or correction originally
 -- reported earlier than the current day.
 
@@ -3879,7 +3879,7 @@ siac_cts_input_cta_v2_7_f.prior_day_trade_cancel_error_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Prior Day Trade Message: Reports a trade with fractional volume which occurred earlier
 -- than the current trading day and was not reported.
 
@@ -3962,7 +3962,7 @@ siac_cts_input_cta_v2_7_f.fractional_prior_day_trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Trade Message: Reports a CTA eligible Equity, Local Issue or Bond transaction which
 -- occurred earlier than the current trading day and was not reported.
 
@@ -4045,7 +4045,7 @@ siac_cts_input_cta_v2_7_f.prior_day_trade_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Prior Day Trade Date And Time
 
 siac_cts_input_cta_v2_7_f.original_prior_day_trade_date_and_time = {}
@@ -4114,7 +4114,7 @@ siac_cts_input_cta_v2_7_f.original_prior_day_trade_date_and_time.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Prior Day Trade Date And Time
 
 siac_cts_input_cta_v2_7_f.corrected_prior_day_trade_date_and_time = {}
@@ -4183,7 +4183,7 @@ siac_cts_input_cta_v2_7_f.corrected_prior_day_trade_date_and_time.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fractional Prior Day Trade Correction Message: Used to correct a prior day transaction when
 -- either the original or corrected volume is a fractional value.
 
@@ -4298,7 +4298,7 @@ siac_cts_input_cta_v2_7_f.fractional_prior_day_trade_correction_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prior Day Trade Correction Message: Used to correct a transaction originally reported earlier
 -- than the current day.
 
@@ -4413,7 +4413,7 @@ siac_cts_input_cta_v2_7_f.prior_day_trade_correction_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Crossing Session Message: Used to report the total volume and dollar value of trades transacted
 -- after the close of a Participant's regular session.
 
@@ -4464,7 +4464,7 @@ siac_cts_input_cta_v2_7_f.crossing_session_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Approximate Trades And Total Dollar Value Message: Allows a Participant to report the total
 -- trades and total dollar value of trades at their respective market centers.
 
@@ -4511,7 +4511,7 @@ siac_cts_input_cta_v2_7_f.approximate_trades_and_total_dollar_value_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid And Offer Index Message: Contains the Bid and Offer index values.
 
 siac_cts_input_cta_v2_7_f.bid_and_offer_index_message = {}
@@ -4561,7 +4561,7 @@ siac_cts_input_cta_v2_7_f.bid_and_offer_index_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Message: Contains the index and the index value.
 
 siac_cts_input_cta_v2_7_f.index_message = {}
@@ -4607,7 +4607,7 @@ siac_cts_input_cta_v2_7_f.index_message.dissect = function(buffer, offset, packe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Message: Generated by CTS or a Participant to exercise the line and verify transmission
 -- integrity. Transmitted as the only message in a block.
 
@@ -4650,7 +4650,7 @@ siac_cts_input_cta_v2_7_f.test_message.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message: Sent by CTS to a Participant to indicate that the Participant should not
 -- transmit any further messages to CTS. Consists of the Message Header only.
 
@@ -4670,7 +4670,7 @@ siac_cts_input_cta_v2_7_f.end_of_day_message.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Line Integrity Message: Consists of the Message Header only. Bidirectional. Used for line
 -- keepalive; Block Sequence Number is not incremented for Participant-to-CTS Line Integrity
 -- messages.
@@ -4691,7 +4691,7 @@ siac_cts_input_cta_v2_7_f.line_integrity_message.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Information And Message Count Response Message: Generated by CTS to a Participant in
 -- response to a Sequence Information and Message Count Inquiry message. Transmitted in a separate
 -- block.
@@ -4743,7 +4743,7 @@ siac_cts_input_cta_v2_7_f.sequence_information_and_message_count_response_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Information And Message Count Inquiry Message: Sent by Participants and the CTS
 -- processor to synchronize message sequence numbers. Consists of the Message Header only. Block
 -- Sequence Number must be set to Zero.
@@ -4764,7 +4764,7 @@ siac_cts_input_cta_v2_7_f.sequence_information_and_message_count_inquiry_message
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: Sent by CTS to a Participant to indicate CTS' readiness to accept data
 -- transmission. Consists of the Message Header only.
 
@@ -4784,7 +4784,7 @@ siac_cts_input_cta_v2_7_f.start_of_day_message.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Warning Message: Sent from CTS to a Participant in response to a Block Sequence Number Gap. The
 -- block will still be processed by CTS.
 
@@ -4831,7 +4831,7 @@ siac_cts_input_cta_v2_7_f.warning_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejection Message: Used for all errors to notify a Participant that CTS has found an error in the
 -- Block Header, Message Header or Message body of a Participant Input message.
 
@@ -4886,7 +4886,7 @@ siac_cts_input_cta_v2_7_f.rejection_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Payload: Branch
 
 siac_cts_input_cta_v2_7_f.message_payload = {}
@@ -5005,7 +5005,7 @@ siac_cts_input_cta_v2_7_f.message_payload.dissect = function(buffer, offset, pac
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp 1: Participant-provided timestamp
 
 siac_cts_input_cta_v2_7_f.timestamp_1 = {}
@@ -5068,7 +5068,7 @@ siac_cts_input_cta_v2_7_f.timestamp_1.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Cta participant input message header (26 bytes)
 
 siac_cts_input_cta_v2_7_f.message_header = {}
@@ -5142,7 +5142,7 @@ siac_cts_input_cta_v2_7_f.message_header.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Cta participant input message
 
 siac_cts_input_cta_v2_7_f.message = {}
@@ -5205,7 +5205,7 @@ siac_cts_input_cta_v2_7_f.message.dissect = function(buffer, offset, packet, par
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Header: Cta participant input block header
 
 siac_cts_input_cta_v2_7_f.block_header = {}
@@ -5263,7 +5263,7 @@ siac_cts_input_cta_v2_7_f.block_header.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Cta Tcp Participant Input Block
 
 siac_cts_input_cta_v2_7_f.packet = {}

@@ -292,7 +292,7 @@ end
 -- Hkex HkexDerivatives LiteRetrans Omd 1.49 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Actual Start Date: UTC Start Date
 
 hkex_hkexderivatives_literetrans_omd_v1_49.actual_start_date = {}
@@ -317,7 +317,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.actual_start_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Actual Start Time: UTC Start Time If specified it is a
 
 hkex_hkexderivatives_literetrans_omd_v1_49.actual_start_time = {}
@@ -342,7 +342,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.actual_start_time.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Quantity: Aggregated number of shares
 
 hkex_hkexderivatives_literetrans_omd_v1_49.aggregate_quantity = {}
@@ -370,7 +370,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.aggregate_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Alert Id: The reference ID for this alert,
 
 hkex_hkexderivatives_literetrans_omd_v1_49.alert_id = {}
@@ -398,7 +398,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.alert_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Base Currency: underlying The representation of the
 
 hkex_hkexderivatives_literetrans_omd_v1_49.base_currency = {}
@@ -423,7 +423,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.base_currency.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: Beginning of sequence
 
 hkex_hkexderivatives_literetrans_omd_v1_49.begin_seq_num = {}
@@ -451,7 +451,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.begin_seq_num.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ask Flag: Indicates if the quote request is for a Bid or Ask or both
 
 hkex_hkexderivatives_literetrans_omd_v1_49.bid_ask_flag = {}
@@ -485,7 +485,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.bid_ask_flag.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculated Opening Price
 
 hkex_hkexderivatives_literetrans_omd_v1_49.calculated_opening_price = {}
@@ -518,7 +518,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.calculated_opening_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Multicast Channel ID to which
 
 hkex_hkexderivatives_literetrans_omd_v1_49.channel_id = {}
@@ -546,7 +546,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.channel_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combo Orderbook Id: Numerical identifier of the
 
 hkex_hkexderivatives_literetrans_omd_v1_49.combo_orderbook_id = {}
@@ -574,7 +574,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.combo_orderbook_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Code: Numerical identifier of the Underlying This
 
 hkex_hkexderivatives_literetrans_omd_v1_49.commodity_code = {}
@@ -602,7 +602,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.commodity_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Id: Commodity ID of the underlying
 
 hkex_hkexderivatives_literetrans_omd_v1_49.commodity_id = {}
@@ -627,7 +627,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.commodity_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Name: Descriptive Name of the underlying
 
 hkex_hkexderivatives_literetrans_omd_v1_49.commodity_name = {}
@@ -652,7 +652,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.commodity_name.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compression Mode: Indicates if compression is applied on messages in the packet
 
 hkex_hkexderivatives_literetrans_omd_v1_49.compression_mode = {}
@@ -685,7 +685,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.compression_mode.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Content: Market Alert Content
 
 hkex_hkexderivatives_literetrans_omd_v1_49.content = {}
@@ -713,7 +713,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.content.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Number of Underlying
 
 hkex_hkexderivatives_literetrans_omd_v1_49.contract_size = {}
@@ -741,7 +741,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.contract_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size Extended: Number of Underlying entities per contract
 
 hkex_hkexderivatives_literetrans_omd_v1_49.contract_size_extended = {}
@@ -769,7 +769,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.contract_size_extended.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Country: Country Identifier
 
 hkex_hkexderivatives_literetrans_omd_v1_49.country = {}
@@ -797,7 +797,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.country.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Time First Trading: The first trading date/time of the Series in UTC timestamp (nanoseconds
 -- since 1970), precision to the nearest second. 0 = Not Applicable.
 
@@ -833,7 +833,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.date_time_first_trading.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Date Time Last Trading: The last trading date/time of the Series in UTC timestamp (nanoseconds
 -- since 1970), precision to the nearest second. 0 = Not Applicable.
 
@@ -862,7 +862,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.date_time_last_trading.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day Indicator: Session indicator used to
 
 hkex_hkexderivatives_literetrans_omd_v1_49.day_indicator = {}
@@ -895,7 +895,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.day_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Count: Deal Count of the current business
 
 hkex_hkexderivatives_literetrans_omd_v1_49.deal_count = {}
@@ -923,7 +923,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.deal_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deal Source: Deal Source of the last trade
 
 hkex_hkexderivatives_literetrans_omd_v1_49.deal_source = {}
@@ -951,7 +951,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.deal_source.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal In Contract Size: in the Contract Size and the
 
 hkex_hkexderivatives_literetrans_omd_v1_49.decimal_in_contract_size = {}
@@ -979,7 +979,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.decimal_in_contract_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal In Premium: The number of decimals
 
 hkex_hkexderivatives_literetrans_omd_v1_49.decimal_in_premium = {}
@@ -1007,7 +1007,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.decimal_in_premium.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal In Strike Price: Number of implicit decimals
 
 hkex_hkexderivatives_literetrans_omd_v1_49.decimal_in_strike_price = {}
@@ -1035,7 +1035,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.decimal_in_strike_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal In Underlying Price: Number of implicit decimals in the underlying
 
 hkex_hkexderivatives_literetrans_omd_v1_49.decimal_in_underlying_price = {}
@@ -1063,7 +1063,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.decimal_in_underlying_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dr Status: Status during site failover
 
 hkex_hkexderivatives_literetrans_omd_v1_49.dr_status = {}
@@ -1096,7 +1096,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.dr_status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Exp Date: The effective expiration date is the
 
 hkex_hkexderivatives_literetrans_omd_v1_49.effective_exp_date = {}
@@ -1135,7 +1135,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.effective_exp_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Effective Tomorrow: This declaration is for series to be traded the
 
 hkex_hkexderivatives_literetrans_omd_v1_49.effective_tomorrow = {}
@@ -1168,7 +1168,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.effective_tomorrow.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: Message sequence number of
 
 hkex_hkexderivatives_literetrans_omd_v1_49.end_seq_num = {}
@@ -1196,7 +1196,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.end_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiry date of the series
 
 hkex_hkexderivatives_literetrans_omd_v1_49.expiration_date = {}
@@ -1225,7 +1225,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.expiration_date.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiry Date: Expiry date of the series
 
 hkex_hkexderivatives_literetrans_omd_v1_49.expiry_date = {}
@@ -1253,7 +1253,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.expiry_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Padding
 
 hkex_hkexderivatives_literetrans_omd_v1_49.filler_1 = {}
@@ -1281,7 +1281,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.filler_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Padding
 
 hkex_hkexderivatives_literetrans_omd_v1_49.filler_2 = {}
@@ -1309,7 +1309,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.filler_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 3: Padding
 
 hkex_hkexderivatives_literetrans_omd_v1_49.filler_3 = {}
@@ -1337,7 +1337,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.filler_3.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 4: Padding
 
 hkex_hkexderivatives_literetrans_omd_v1_49.filler_4 = {}
@@ -1365,7 +1365,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.filler_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 6: Padding
 
 hkex_hkexderivatives_literetrans_omd_v1_49.filler_6 = {}
@@ -1393,7 +1393,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.filler_6.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Product
 
 hkex_hkexderivatives_literetrans_omd_v1_49.financial_product = {}
@@ -1439,7 +1439,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.financial_product.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gross Oi: If DayIndicator = 1,
 
 hkex_hkexderivatives_literetrans_omd_v1_49.gross_oi = {}
@@ -1472,7 +1472,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.gross_oi.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Header
 
 hkex_hkexderivatives_literetrans_omd_v1_49.header = {}
@@ -1500,7 +1500,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.header.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High: Highest price of normal trades in
 
 hkex_hkexderivatives_literetrans_omd_v1_49.high = {}
@@ -1533,7 +1533,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.high.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Info Type: Information Type
 
 hkex_hkexderivatives_literetrans_omd_v1_49.info_type = {}
@@ -1569,7 +1569,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.info_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: Instrument Group
 
 hkex_hkexderivatives_literetrans_omd_v1_49.instrument = {}
@@ -1635,7 +1635,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.instrument.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Class Id: The ASCII representation of
 
 hkex_hkexderivatives_literetrans_omd_v1_49.instrument_class_id = {}
@@ -1660,7 +1660,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.instrument_class_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Class Name: The full ASCII representation
 
 hkex_hkexderivatives_literetrans_omd_v1_49.instrument_class_name = {}
@@ -1685,7 +1685,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.instrument_class_name.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Group: Instrument Group This field
 
 hkex_hkexderivatives_literetrans_omd_v1_49.instrument_group = {}
@@ -1750,7 +1750,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.instrument_group.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Fractions: Is the premium internally
 
 hkex_hkexderivatives_literetrans_omd_v1_49.is_fractions = {}
@@ -1783,7 +1783,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.is_fractions.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin Code: A code which uniquely identifies a specific
 
 hkex_hkexderivatives_literetrans_omd_v1_49.isin_code = {}
@@ -1808,7 +1808,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.isin_code.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Fragment: Indicates whether this message is
 
 hkex_hkexderivatives_literetrans_omd_v1_49.last_fragment = {}
@@ -1841,7 +1841,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.last_fragment.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Sequence number with which the refresh is synchronized
 
 hkex_hkexderivatives_literetrans_omd_v1_49.last_seq_num = {}
@@ -1869,7 +1869,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.last_seq_num.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Orderbook Id: This is the orderbook identification
 
 hkex_hkexderivatives_literetrans_omd_v1_49.leg_orderbook_id = {}
@@ -1897,7 +1897,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.leg_orderbook_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Relative numbers of bid and ask
 
 hkex_hkexderivatives_literetrans_omd_v1_49.leg_ratio = {}
@@ -1925,7 +1925,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.leg_ratio.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Side: Identifies whether the leg within
 
 hkex_hkexderivatives_literetrans_omd_v1_49.leg_side = {}
@@ -1958,7 +1958,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.leg_side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locked: Specifics if the underlying is locked
 
 hkex_hkexderivatives_literetrans_omd_v1_49.locked = {}
@@ -1991,7 +1991,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.locked.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low: Lowest price of normal trades in
 
 hkex_hkexderivatives_literetrans_omd_v1_49.low = {}
@@ -2024,7 +2024,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.low.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market: Market Code
 
 hkex_hkexderivatives_literetrans_omd_v1_49.market = {}
@@ -2104,7 +2104,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.market.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modifier: Expiration date modified
 
 hkex_hkexderivatives_literetrans_omd_v1_49.modifier = {}
@@ -2132,7 +2132,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.modifier.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 hkex_hkexderivatives_literetrans_omd_v1_49.msg_count = {}
@@ -2160,7 +2160,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.msg_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Length of the message
 
 hkex_hkexderivatives_literetrans_omd_v1_49.msg_size = {}
@@ -2188,7 +2188,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.msg_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Code identifying this message type
 
 hkex_hkexderivatives_literetrans_omd_v1_49.msg_type = {}
@@ -2240,7 +2240,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.msg_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Oi: If DayIndicator =1,
 
 hkex_hkexderivatives_literetrans_omd_v1_49.net_oi = {}
@@ -2273,7 +2273,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.net_oi.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number
 
 hkex_hkexderivatives_literetrans_omd_v1_49.new_seq_no = {}
@@ -2301,7 +2301,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.new_seq_no.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Entries: Number of book entries within
 
 hkex_hkexderivatives_literetrans_omd_v1_49.no_entries = {}
@@ -2329,7 +2329,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.no_entries.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Lines: Maximum 3 lines
 
 hkex_hkexderivatives_literetrans_omd_v1_49.no_lines = {}
@@ -2357,7 +2357,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.no_lines.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nominal Value: Nominal Value of the Commodity
 
 hkex_hkexderivatives_literetrans_omd_v1_49.nominal_value = {}
@@ -2385,7 +2385,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.nominal_value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Decimals Price: The number of decimals used in
 
 hkex_hkexderivatives_literetrans_omd_v1_49.number_of_decimals_price = {}
@@ -2413,7 +2413,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.number_of_decimals_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of legs in the series
 
 hkex_hkexderivatives_literetrans_omd_v1_49.number_of_legs = {}
@@ -2441,7 +2441,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.number_of_legs.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Lots
 
 hkex_hkexderivatives_literetrans_omd_v1_49.number_of_lots = {}
@@ -2469,7 +2469,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.number_of_lots.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders
 
 hkex_hkexderivatives_literetrans_omd_v1_49.number_of_orders = {}
@@ -2497,7 +2497,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.number_of_orders.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: Price of the first committed
 
 hkex_hkexderivatives_literetrans_omd_v1_49.open = {}
@@ -2530,7 +2530,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.open.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook Id: Uniquely identifies a series
 
 hkex_hkexderivatives_literetrans_omd_v1_49.orderbook_id = {}
@@ -2558,7 +2558,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.orderbook_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet including this field
 
 hkex_hkexderivatives_literetrans_omd_v1_49.pkt_size = {}
@@ -2586,7 +2586,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.pkt_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Planned Start Date: UTC next planned Date
 
 hkex_hkexderivatives_literetrans_omd_v1_49.planned_start_date = {}
@@ -2611,7 +2611,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.planned_start_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Planned Start Time: UTC next planned time
 
 hkex_hkexderivatives_literetrans_omd_v1_49.planned_start_time = {}
@@ -2636,7 +2636,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.planned_start_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Premium Unit 4 Price: The premium unit that describes the price unit in the order
 
 hkex_hkexderivatives_literetrans_omd_v1_49.premium_unit_4_price = {}
@@ -2676,7 +2676,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.premium_unit_4_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Last Traded Price
 
 hkex_hkexderivatives_literetrans_omd_v1_49.price = {}
@@ -2709,7 +2709,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Level: Indicates the price level (within
 
 hkex_hkexderivatives_literetrans_omd_v1_49.price_level = {}
@@ -2737,7 +2737,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.price_level.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Method: Specifics the pricing method used for the combo series
 
 hkex_hkexderivatives_literetrans_omd_v1_49.price_method = {}
@@ -2771,7 +2771,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.price_method.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Quotation Factor: Implies the contracted value
 
 hkex_hkexderivatives_literetrans_omd_v1_49.price_quotation_factor = {}
@@ -2799,7 +2799,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.price_quotation_factor.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Priority
 
 hkex_hkexderivatives_literetrans_omd_v1_49.priority = {}
@@ -2835,7 +2835,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.priority.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Or Call: Identifies whether the series is a put or call type
 
 hkex_hkexderivatives_literetrans_omd_v1_49.put_or_call = {}
@@ -2869,7 +2869,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.put_or_call.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Shows the quantity available at Calculated Opening Price
 
 hkex_hkexderivatives_literetrans_omd_v1_49.quantity = {}
@@ -2897,7 +2897,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ranking Type: This identifies how the instrument is ranked
 
 hkex_hkexderivatives_literetrans_omd_v1_49.ranking_type = {}
@@ -2938,7 +2938,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.ranking_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retrans Status: Status of the Retransmission response
 
 hkex_hkexderivatives_literetrans_omd_v1_49.retrans_status = {}
@@ -2974,7 +2974,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.retrans_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds To State Change: Number of seconds to the next
 
 hkex_hkexderivatives_literetrans_omd_v1_49.seconds_to_state_change = {}
@@ -3002,7 +3002,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.seconds_to_state_change.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time field — set to 0 on Tcp retrans per §3.5
 
 hkex_hkexderivatives_literetrans_omd_v1_49.send_time = {}
@@ -3030,7 +3030,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.send_time.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number field — set to 0 on Tcp retrans per §3.5
 
 hkex_hkexderivatives_literetrans_omd_v1_49.seq_num = {}
@@ -3058,7 +3058,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.seq_num.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Status: The actual status of the series
 
 hkex_hkexderivatives_literetrans_omd_v1_49.series_status = {}
@@ -3095,7 +3095,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.series_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Session indicator used to
 
 hkex_hkexderivatives_literetrans_omd_v1_49.session = {}
@@ -3128,7 +3128,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.session.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Status: Status of the session
 
 hkex_hkexderivatives_literetrans_omd_v1_49.session_status = {}
@@ -3162,7 +3162,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.session_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement: ‘DecimalInPremium’
 
 hkex_hkexderivatives_literetrans_omd_v1_49.settlement = {}
@@ -3195,7 +3195,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.settlement.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Currency Id: Full descriptive name of the
 
 hkex_hkexderivatives_literetrans_omd_v1_49.settlement_currency_id = {}
@@ -3220,7 +3220,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.settlement_currency_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 hkex_hkexderivatives_literetrans_omd_v1_49.side = {}
@@ -3253,7 +3253,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Source ID for this alert message
 
 hkex_hkexderivatives_literetrans_omd_v1_49.source = {}
@@ -3286,7 +3286,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.source.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State: Numeric identification of the State Type
 
 hkex_hkexderivatives_literetrans_omd_v1_49.state = {}
@@ -3348,7 +3348,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- State Level: Indicates the level which a state applies
 
 hkex_hkexderivatives_literetrans_omd_v1_49.state_level = {}
@@ -3385,7 +3385,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.state_level.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Aggregate Quantity: Volume – total within the latest
 
 hkex_hkexderivatives_literetrans_omd_v1_49.statistics_aggregate_quantity = {}
@@ -3413,7 +3413,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.statistics_aggregate_quantity.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: In general, it is the price at which a
 
 hkex_hkexderivatives_literetrans_omd_v1_49.strike_price = {}
@@ -3441,7 +3441,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.strike_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspended: Defines if the commodity is
 
 hkex_hkexderivatives_literetrans_omd_v1_49.suspended = {}
@@ -3474,7 +3474,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.suspended.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspension Indicator: Indicates if the series is suspended
 
 hkex_hkexderivatives_literetrans_omd_v1_49.suspension_indicator = {}
@@ -3508,7 +3508,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.suspension_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Short Name
 
 hkex_hkexderivatives_literetrans_omd_v1_49.symbol = {}
@@ -3533,7 +3533,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Step Size: Minimum Fluctuation of the
 
 hkex_hkexderivatives_literetrans_omd_v1_49.tick_step_size = {}
@@ -3561,7 +3561,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.tick_step_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Defines if the instrument is a
 
 hkex_hkexderivatives_literetrans_omd_v1_49.tradable = {}
@@ -3594,7 +3594,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.tradable.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Volume: Total volume of reported trades
 
 hkex_hkexderivatives_literetrans_omd_v1_49.trade_report_volume = {}
@@ -3622,7 +3622,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.trade_report_volume.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Turnover: Turnover of the current business day up to the close of the session
 
 hkex_hkexderivatives_literetrans_omd_v1_49.turnover = {}
@@ -3650,7 +3650,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.turnover.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Code: Underlying Code of the Commodity
 
 hkex_hkexderivatives_literetrans_omd_v1_49.underlying_code = {}
@@ -3675,7 +3675,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.underlying_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Price Unit: The price unit for the underlying
 
 hkex_hkexderivatives_literetrans_omd_v1_49.underlying_price_unit = {}
@@ -3715,7 +3715,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.underlying_price_unit.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type: Type of the underlying
 
 hkex_hkexderivatives_literetrans_omd_v1_49.underlying_type = {}
@@ -3758,7 +3758,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.underlying_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Action: Type of market data update action
 
 hkex_hkexderivatives_literetrans_omd_v1_49.update_action = {}
@@ -3793,7 +3793,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.update_action.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username to log on, padded
 
 hkex_hkexderivatives_literetrans_omd_v1_49.username = {}
@@ -3839,7 +3839,7 @@ end
 -- Dissect Hkex HkexDerivatives LiteRetrans Omd 1.49
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Statistics Message: Trade information for completed deals
 
 hkex_hkexderivatives_literetrans_omd_v1_49.trade_statistics_message = {}
@@ -3937,7 +3937,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.trade_statistics_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Status Message: The Commodity Status message is generated whenever a commodity status
 -- changes
 
@@ -3988,7 +3988,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.commodity_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Status Message: The Series Status message is generated whenever there is a change to
 -- suspension indicator or series status, or when the date/time of last trading is changed
 
@@ -4047,7 +4047,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.series_status_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Status Message: The Market Status message can be used to derive the active state of a
 -- series
 
@@ -4150,7 +4150,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.market_status_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Response
 
 hkex_hkexderivatives_literetrans_omd_v1_49.retransmission_response = {}
@@ -4212,7 +4212,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.retransmission_response.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request
 
 hkex_hkexderivatives_literetrans_omd_v1_49.retransmission_request = {}
@@ -4270,7 +4270,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.retransmission_request.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Response
 
 hkex_hkexderivatives_literetrans_omd_v1_49.logon_response = {}
@@ -4320,7 +4320,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.logon_response.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon
 
 hkex_hkexderivatives_literetrans_omd_v1_49.logon = {}
@@ -4362,7 +4362,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.logon.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Complete: This message is published to mark the end of a refresh cycle
 
 hkex_hkexderivatives_literetrans_omd_v1_49.refresh_complete = {}
@@ -4404,7 +4404,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.refresh_complete.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Combination Definition Message: Describes a combination orderbook
 
 hkex_hkexderivatives_literetrans_omd_v1_49.combination_definition_message = {}
@@ -4466,7 +4466,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.combination_definition_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Definition Extended Message: Describes series static data
 
 hkex_hkexderivatives_literetrans_omd_v1_49.series_definition_extended_message = {}
@@ -4584,7 +4584,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.series_definition_extended_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Series Definition Base Message: Describes basic series information
 
 hkex_hkexderivatives_literetrans_omd_v1_49.series_definition_base_message = {}
@@ -4666,7 +4666,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.series_definition_base_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class Definition Message: Describes individual instrument classes available from the OMD-D system
 
 hkex_hkexderivatives_literetrans_omd_v1_49.class_definition_message = {}
@@ -4800,7 +4800,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.class_definition_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Commodity Definition Message: Describes individual commodities available from the OMD-D system
 
 hkex_hkexderivatives_literetrans_omd_v1_49.commodity_definition_message = {}
@@ -4890,7 +4890,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.commodity_definition_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Request: The Quote Request message is generated whenever market participants request a new
 -- quotation
 
@@ -4949,7 +4949,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.quote_request.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Message: Issued to show the Previous Day settlement price and open interest
 
 hkex_hkexderivatives_literetrans_omd_v1_49.open_interest_message = {}
@@ -5023,7 +5023,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.open_interest_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Alert Message: The Market Alert message is generated periodically to relay market
 -- announcements and alerts
 
@@ -5119,7 +5119,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.market_alert_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disaster Recovery Signal Message: The Disaster Recovery Signal message is sent on a dedicated
 -- multicast channel whenever a site failover scenario is triggered
 
@@ -5162,7 +5162,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.disaster_recovery_signal_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset: The Sequence Reset message is sent on each multicast channel at start of day
 
 hkex_hkexderivatives_literetrans_omd_v1_49.sequence_reset = {}
@@ -5204,7 +5204,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.sequence_reset.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculated Opening Price Message: The Calculated Opening Price (COP) message indicates an
 -- instrument's theoretical opening price during the pre-opening phases of the market prior to an
 -- auction
@@ -5264,7 +5264,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.calculated_opening_price_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Entry: The aggregate order book is sent whenever there is a orderbook change
 
 hkex_hkexderivatives_literetrans_omd_v1_49.book_entry = {}
@@ -5348,7 +5348,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.book_entry.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggregate Order Book Update Message: The aggregate order book is sent whenever there is a
 -- orderbook change
 
@@ -5419,7 +5419,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.aggregate_order_book_update_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 hkex_hkexderivatives_literetrans_omd_v1_49.payload = {}
@@ -5459,7 +5459,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Header: Omd message header
 
 hkex_hkexderivatives_literetrans_omd_v1_49.msg_header = {}
@@ -5505,7 +5505,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.msg_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 hkex_hkexderivatives_literetrans_omd_v1_49.message = {}
@@ -5571,7 +5571,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: The packet's message area: the messages it counts, or one ZliB block holding them
 
 hkex_hkexderivatives_literetrans_omd_v1_49.message_buffer = {}
@@ -5618,7 +5618,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.message_buffer.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Omd packet header (byte-identical to the Udp form; SeqNum and SendTime set to 0 on
 -- Tcp per §3.5)
 
@@ -5677,7 +5677,7 @@ hkex_hkexderivatives_literetrans_omd_v1_49.packet_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Omd Tcp Packet
 
 hkex_hkexderivatives_literetrans_omd_v1_49.packet = {}

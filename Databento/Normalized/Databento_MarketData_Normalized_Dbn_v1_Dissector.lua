@@ -414,7 +414,7 @@ end
 -- Databento MarketData Normalized Dbn 1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: The event action
 
 databento_marketdata_normalized_dbn_v1.action = {}
@@ -452,7 +452,7 @@ databento_marketdata_normalized_dbn_v1.action.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activation: The time of instrument activation expressed as the number of nanoseconds since the
 -- UNIX epoch
 
@@ -488,7 +488,7 @@ databento_marketdata_normalized_dbn_v1.activation.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Id: The appl id
 
 databento_marketdata_normalized_dbn_v1.appl_id = {}
@@ -516,7 +516,7 @@ databento_marketdata_normalized_dbn_v1.appl_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Ct: The number of ask orders
 
 databento_marketdata_normalized_dbn_v1.ask_ct = {}
@@ -544,7 +544,7 @@ databento_marketdata_normalized_dbn_v1.ask_ct.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Pb: The publisher ID indicating the venue containing the best ask
 
 databento_marketdata_normalized_dbn_v1.ask_pb = {}
@@ -572,7 +572,7 @@ databento_marketdata_normalized_dbn_v1.ask_pb.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Px: The ask price
 
 databento_marketdata_normalized_dbn_v1.ask_px = {}
@@ -616,7 +616,7 @@ databento_marketdata_normalized_dbn_v1.ask_px.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Sz: The ask size
 
 databento_marketdata_normalized_dbn_v1.ask_sz = {}
@@ -644,7 +644,7 @@ databento_marketdata_normalized_dbn_v1.ask_sz.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset: The asset
 
 databento_marketdata_normalized_dbn_v1.asset = {}
@@ -685,7 +685,7 @@ databento_marketdata_normalized_dbn_v1.asset.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auct Interest Clr Price: The hypothetical auction-clearing price for cross orders only
 
 databento_marketdata_normalized_dbn_v1.auct_interest_clr_price = {}
@@ -729,7 +729,7 @@ databento_marketdata_normalized_dbn_v1.auct_interest_clr_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.auction_status = {}
@@ -757,7 +757,7 @@ databento_marketdata_normalized_dbn_v1.auction_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Time: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.auction_time = {}
@@ -792,7 +792,7 @@ databento_marketdata_normalized_dbn_v1.auction_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Venue-specific character code indicating the auction type; ~ when unused
 
 databento_marketdata_normalized_dbn_v1.auction_type = {}
@@ -820,7 +820,7 @@ databento_marketdata_normalized_dbn_v1.auction_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ct: The number of bid orders
 
 databento_marketdata_normalized_dbn_v1.bid_ct = {}
@@ -848,7 +848,7 @@ databento_marketdata_normalized_dbn_v1.bid_ct.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Pb: The publisher ID indicating the venue containing the best bid
 
 databento_marketdata_normalized_dbn_v1.bid_pb = {}
@@ -876,7 +876,7 @@ databento_marketdata_normalized_dbn_v1.bid_pb.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Px: The bid price
 
 databento_marketdata_normalized_dbn_v1.bid_px = {}
@@ -920,7 +920,7 @@ databento_marketdata_normalized_dbn_v1.bid_px.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Sz: The bid size
 
 databento_marketdata_normalized_dbn_v1.bid_sz = {}
@@ -948,7 +948,7 @@ databento_marketdata_normalized_dbn_v1.bid_sz.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cfi: The cfi
 
 databento_marketdata_normalized_dbn_v1.cfi = {}
@@ -989,7 +989,7 @@ databento_marketdata_normalized_dbn_v1.cfi.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel: The channel ID assigned by Databento as an incrementing integer starting at zero
 
 databento_marketdata_normalized_dbn_v1.channel = {}
@@ -1017,7 +1017,7 @@ databento_marketdata_normalized_dbn_v1.channel.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The channel ID assigned by Databento as an incrementing integer starting at zero
 
 databento_marketdata_normalized_dbn_v1.channel_id = {}
@@ -1045,7 +1045,7 @@ databento_marketdata_normalized_dbn_v1.channel_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close: The close price for the bar
 
 databento_marketdata_normalized_dbn_v1.close = {}
@@ -1089,7 +1089,7 @@ databento_marketdata_normalized_dbn_v1.close.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cont Book Clr Price: The hypothetical auction-clearing price for both cross and continuous orders
 
 databento_marketdata_normalized_dbn_v1.cont_book_clr_price = {}
@@ -1133,7 +1133,7 @@ databento_marketdata_normalized_dbn_v1.cont_book_clr_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier: The contract multiplier
 
 databento_marketdata_normalized_dbn_v1.contract_multiplier = {}
@@ -1161,7 +1161,7 @@ databento_marketdata_normalized_dbn_v1.contract_multiplier.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Multiplier Unit: The contract multiplier unit
 
 databento_marketdata_normalized_dbn_v1.contract_multiplier_unit = {}
@@ -1189,7 +1189,7 @@ databento_marketdata_normalized_dbn_v1.contract_multiplier_unit.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Fields: ASCII key=value pairs separated by the | character, terminated by a newline
 -- character
 
@@ -1243,7 +1243,7 @@ databento_marketdata_normalized_dbn_v1.control_fields.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: The currency
 
 databento_marketdata_normalized_dbn_v1.currency = {}
@@ -1284,7 +1284,7 @@ databento_marketdata_normalized_dbn_v1.currency.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dataset: The dataset code
 
 databento_marketdata_normalized_dbn_v1.dataset = {}
@@ -1325,7 +1325,7 @@ databento_marketdata_normalized_dbn_v1.dataset.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decay Quantity: The decay quantity
 
 databento_marketdata_normalized_dbn_v1.decay_quantity = {}
@@ -1353,7 +1353,7 @@ databento_marketdata_normalized_dbn_v1.decay_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decay Start Date: The decay start date
 
 databento_marketdata_normalized_dbn_v1.decay_start_date = {}
@@ -1381,7 +1381,7 @@ databento_marketdata_normalized_dbn_v1.decay_start_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Depth: The book level where the update event occurred
 
 databento_marketdata_normalized_dbn_v1.depth = {}
@@ -1409,7 +1409,7 @@ databento_marketdata_normalized_dbn_v1.depth.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Factor: The display factor, where every 1 unit corresponds to 1e-9
 
 databento_marketdata_normalized_dbn_v1.display_factor = {}
@@ -1453,7 +1453,7 @@ databento_marketdata_normalized_dbn_v1.display_factor.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dummy 3: Reserved, 3 bytes
 
 databento_marketdata_normalized_dbn_v1.dummy_3 = {}
@@ -1481,7 +1481,7 @@ databento_marketdata_normalized_dbn_v1.dummy_3.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dummy 4: Reserved, 4 bytes
 
 databento_marketdata_normalized_dbn_v1.dummy_4 = {}
@@ -1509,7 +1509,7 @@ databento_marketdata_normalized_dbn_v1.dummy_4.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End: The end time of query range in UNIX epoch nanoseconds; no value when unbounded
 
 databento_marketdata_normalized_dbn_v1.end_ = {}
@@ -1544,7 +1544,7 @@ databento_marketdata_normalized_dbn_v1.end_.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Date: The UTC end date of the mapping interval, as a YYYYMMDD integer
 
 databento_marketdata_normalized_dbn_v1.end_date = {}
@@ -1572,7 +1572,7 @@ databento_marketdata_normalized_dbn_v1.end_date.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Ts: The end of the mapping interval expressed as the number of nanoseconds since the UNIX
 -- epoch
 
@@ -1608,7 +1608,7 @@ databento_marketdata_normalized_dbn_v1.end_ts.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Err: The error message
 
 databento_marketdata_normalized_dbn_v1.err = {}
@@ -1649,7 +1649,7 @@ databento_marketdata_normalized_dbn_v1.err.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange: The exchange
 
 databento_marketdata_normalized_dbn_v1.exchange = {}
@@ -1690,7 +1690,7 @@ databento_marketdata_normalized_dbn_v1.exchange.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration: The last eligible trade time expressed as the number of nanoseconds since the UNIX
 -- epoch
 
@@ -1726,7 +1726,7 @@ databento_marketdata_normalized_dbn_v1.expiration.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flow Schedule Type: The flow schedule type
 
 databento_marketdata_normalized_dbn_v1.flow_schedule_type = {}
@@ -1754,7 +1754,7 @@ databento_marketdata_normalized_dbn_v1.flow_schedule_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze Status: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.freeze_status = {}
@@ -1782,7 +1782,7 @@ databento_marketdata_normalized_dbn_v1.freeze_status.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: The group
 
 databento_marketdata_normalized_dbn_v1.group = {}
@@ -1823,7 +1823,7 @@ databento_marketdata_normalized_dbn_v1.group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High: The high price for the bar
 
 databento_marketdata_normalized_dbn_v1.high = {}
@@ -1867,7 +1867,7 @@ databento_marketdata_normalized_dbn_v1.high.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Price: The high limit price, where every 1 unit corresponds to 1e-9
 
 databento_marketdata_normalized_dbn_v1.high_limit_price = {}
@@ -1911,7 +1911,7 @@ databento_marketdata_normalized_dbn_v1.high_limit_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ind Match Price: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.ind_match_price = {}
@@ -1955,7 +1955,7 @@ databento_marketdata_normalized_dbn_v1.ind_match_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inst Attrib Value: A bitmap of instrument eligibility attributes; venue-specific
 
 databento_marketdata_normalized_dbn_v1.inst_attrib_value = {}
@@ -1983,7 +1983,7 @@ databento_marketdata_normalized_dbn_v1.inst_attrib_value.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Class: The classification of the instrument
 
 databento_marketdata_normalized_dbn_v1.instrument_class = {}
@@ -2025,7 +2025,7 @@ databento_marketdata_normalized_dbn_v1.instrument_class.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: The numeric instrument ID
 
 databento_marketdata_normalized_dbn_v1.instrument_id = {}
@@ -2053,7 +2053,7 @@ databento_marketdata_normalized_dbn_v1.instrument_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interval Count: The number of mapping intervals of the symbol
 
 databento_marketdata_normalized_dbn_v1.interval_count = {}
@@ -2081,7 +2081,7 @@ databento_marketdata_normalized_dbn_v1.interval_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Quoting: The state of quoting in the instrument
 
 databento_marketdata_normalized_dbn_v1.is_quoting = {}
@@ -2115,7 +2115,7 @@ databento_marketdata_normalized_dbn_v1.is_quoting.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Short Sell Restricted: The state of short sell restrictions for the instrument
 
 databento_marketdata_normalized_dbn_v1.is_short_sell_restricted = {}
@@ -2149,7 +2149,7 @@ databento_marketdata_normalized_dbn_v1.is_short_sell_restricted.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Is Trading: The state of trading in the instrument
 
 databento_marketdata_normalized_dbn_v1.is_trading = {}
@@ -2183,7 +2183,7 @@ databento_marketdata_normalized_dbn_v1.is_trading.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit: The maximum number of records to return; no value when unlimited
 
 databento_marketdata_normalized_dbn_v1.limit = {}
@@ -2216,7 +2216,7 @@ databento_marketdata_normalized_dbn_v1.limit.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low: The low price for the bar
 
 databento_marketdata_normalized_dbn_v1.low = {}
@@ -2260,7 +2260,7 @@ databento_marketdata_normalized_dbn_v1.low.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Price: The low limit price, where every 1 unit corresponds to 1e-9
 
 databento_marketdata_normalized_dbn_v1.low_limit_price = {}
@@ -2304,7 +2304,7 @@ databento_marketdata_normalized_dbn_v1.low_limit_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.lower_collar = {}
@@ -2348,7 +2348,7 @@ databento_marketdata_normalized_dbn_v1.lower_collar.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Magic: The DBN magic string
 
 databento_marketdata_normalized_dbn_v1.magic = {}
@@ -2389,7 +2389,7 @@ databento_marketdata_normalized_dbn_v1.magic.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Main Fraction: The main fraction
 
 databento_marketdata_normalized_dbn_v1.main_fraction = {}
@@ -2417,7 +2417,7 @@ databento_marketdata_normalized_dbn_v1.main_fraction.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mapped Symbol: The resolved symbol for this interval
 
 databento_marketdata_normalized_dbn_v1.mapped_symbol = {}
@@ -2458,7 +2458,7 @@ databento_marketdata_normalized_dbn_v1.mapped_symbol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mappings Count: The number of symbol mappings
 
 databento_marketdata_normalized_dbn_v1.mappings_count = {}
@@ -2486,7 +2486,7 @@ databento_marketdata_normalized_dbn_v1.mappings_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Depth: The market depth
 
 databento_marketdata_normalized_dbn_v1.market_depth = {}
@@ -2514,7 +2514,7 @@ databento_marketdata_normalized_dbn_v1.market_depth.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Depth Implied: The market depth implied
 
 databento_marketdata_normalized_dbn_v1.market_depth_implied = {}
@@ -2542,7 +2542,7 @@ databento_marketdata_normalized_dbn_v1.market_depth_implied.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.market_imbalance_qty = {}
@@ -2570,7 +2570,7 @@ databento_marketdata_normalized_dbn_v1.market_imbalance_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: The market segment id
 
 databento_marketdata_normalized_dbn_v1.market_segment_id = {}
@@ -2598,7 +2598,7 @@ databento_marketdata_normalized_dbn_v1.market_segment_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Algorithm: The matching algorithm used for the instrument, typically FIFO
 
 databento_marketdata_normalized_dbn_v1.match_algorithm = {}
@@ -2663,7 +2663,7 @@ databento_marketdata_normalized_dbn_v1.match_algorithm.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Day: The maturity day
 
 databento_marketdata_normalized_dbn_v1.maturity_day = {}
@@ -2691,7 +2691,7 @@ databento_marketdata_normalized_dbn_v1.maturity_day.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Month: The maturity month
 
 databento_marketdata_normalized_dbn_v1.maturity_month = {}
@@ -2719,7 +2719,7 @@ databento_marketdata_normalized_dbn_v1.maturity_month.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Week: The maturity week
 
 databento_marketdata_normalized_dbn_v1.maturity_week = {}
@@ -2747,7 +2747,7 @@ databento_marketdata_normalized_dbn_v1.maturity_week.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Year: The maturity year
 
 databento_marketdata_normalized_dbn_v1.maturity_year = {}
@@ -2775,7 +2775,7 @@ databento_marketdata_normalized_dbn_v1.maturity_year.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price Variation: The max price variation, where every 1 unit corresponds to 1e-9
 
 databento_marketdata_normalized_dbn_v1.max_price_variation = {}
@@ -2819,7 +2819,7 @@ databento_marketdata_normalized_dbn_v1.max_price_variation.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Trade Vol: The max trade vol
 
 databento_marketdata_normalized_dbn_v1.max_trade_vol = {}
@@ -2847,7 +2847,7 @@ databento_marketdata_normalized_dbn_v1.max_trade_vol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Security Trading Status: The current trading state of the instrument
 
 databento_marketdata_normalized_dbn_v1.md_security_trading_status = {}
@@ -2875,7 +2875,7 @@ databento_marketdata_normalized_dbn_v1.md_security_trading_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metadata Length: The length of the metadata after this field, in bytes
 
 databento_marketdata_normalized_dbn_v1.metadata_length = {}
@@ -2903,7 +2903,7 @@ databento_marketdata_normalized_dbn_v1.metadata_length.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metadata Reserved: Reserved, 47 bytes
 
 databento_marketdata_normalized_dbn_v1.metadata_reserved = {}
@@ -2931,7 +2931,7 @@ databento_marketdata_normalized_dbn_v1.metadata_reserved.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metadata Reserved 8: Reserved, 8 bytes; the deprecated record count
 
 databento_marketdata_normalized_dbn_v1.metadata_reserved_8 = {}
@@ -2959,7 +2959,7 @@ databento_marketdata_normalized_dbn_v1.metadata_reserved_8.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Lot Size: The min lot size
 
 databento_marketdata_normalized_dbn_v1.min_lot_size = {}
@@ -2987,7 +2987,7 @@ databento_marketdata_normalized_dbn_v1.min_lot_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Lot Size Block: The min lot size block
 
 databento_marketdata_normalized_dbn_v1.min_lot_size_block = {}
@@ -3015,7 +3015,7 @@ databento_marketdata_normalized_dbn_v1.min_lot_size_block.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Lot Size Round Lot: The min lot size round lot
 
 databento_marketdata_normalized_dbn_v1.min_lot_size_round_lot = {}
@@ -3043,7 +3043,7 @@ databento_marketdata_normalized_dbn_v1.min_lot_size_round_lot.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment: The min price increment, where every 1 unit corresponds to 1e-9
 
 databento_marketdata_normalized_dbn_v1.min_price_increment = {}
@@ -3087,7 +3087,7 @@ databento_marketdata_normalized_dbn_v1.min_price_increment.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Price Increment Amount: The min price increment amount, where every 1 unit corresponds to
 -- 1e-9
 
@@ -3132,7 +3132,7 @@ databento_marketdata_normalized_dbn_v1.min_price_increment_amount.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Trade Vol: The min trade vol
 
 databento_marketdata_normalized_dbn_v1.min_trade_vol = {}
@@ -3160,7 +3160,7 @@ databento_marketdata_normalized_dbn_v1.min_trade_vol.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg: The message from the Databento Live Subscription Gateway (LSG)
 
 databento_marketdata_normalized_dbn_v1.msg = {}
@@ -3201,7 +3201,7 @@ databento_marketdata_normalized_dbn_v1.msg.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Found Count: The number of symbols that did not resolve for any day in the query time range
 
 databento_marketdata_normalized_dbn_v1.not_found_count = {}
@@ -3229,7 +3229,7 @@ databento_marketdata_normalized_dbn_v1.not_found_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Not Found Symbol: One of the symbols that did not resolve for any day in the query time range
 
 databento_marketdata_normalized_dbn_v1.not_found_symbol = {}
@@ -3270,7 +3270,7 @@ databento_marketdata_normalized_dbn_v1.not_found_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Extensions: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.num_extensions = {}
@@ -3298,7 +3298,7 @@ databento_marketdata_normalized_dbn_v1.num_extensions.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: The open price for the bar
 
 databento_marketdata_normalized_dbn_v1.open = {}
@@ -3342,7 +3342,7 @@ databento_marketdata_normalized_dbn_v1.open.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: The order ID assigned at the venue
 
 databento_marketdata_normalized_dbn_v1.order_id = {}
@@ -3370,7 +3370,7 @@ databento_marketdata_normalized_dbn_v1.order_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Contract Size: The original contract size
 
 databento_marketdata_normalized_dbn_v1.original_contract_size = {}
@@ -3398,7 +3398,7 @@ databento_marketdata_normalized_dbn_v1.original_contract_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: The quantity of shares that are eligible to be matched at ref_price
 
 databento_marketdata_normalized_dbn_v1.paired_qty = {}
@@ -3426,7 +3426,7 @@ databento_marketdata_normalized_dbn_v1.paired_qty.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Count: The number of symbols that did not resolve for at least one day in the query time
 -- range
 
@@ -3455,7 +3455,7 @@ databento_marketdata_normalized_dbn_v1.partial_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partial Symbol: One of the symbols that did not resolve for at least one day in the query time
 -- range
 
@@ -3497,7 +3497,7 @@ databento_marketdata_normalized_dbn_v1.partial_symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price where every 1 unit corresponds to 1e-9
 
 databento_marketdata_normalized_dbn_v1.price = {}
@@ -3541,7 +3541,7 @@ databento_marketdata_normalized_dbn_v1.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Display Format: The price display format
 
 databento_marketdata_normalized_dbn_v1.price_display_format = {}
@@ -3569,7 +3569,7 @@ databento_marketdata_normalized_dbn_v1.price_display_format.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Ratio: The price ratio, where every 1 unit corresponds to 1e-9
 
 databento_marketdata_normalized_dbn_v1.price_ratio = {}
@@ -3613,7 +3613,7 @@ databento_marketdata_normalized_dbn_v1.price_ratio.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Publisher Id: The publisher ID assigned by Databento, which denotes the dataset and venue
 
 databento_marketdata_normalized_dbn_v1.publisher_id = {}
@@ -3641,7 +3641,7 @@ databento_marketdata_normalized_dbn_v1.publisher_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: The value for non-price statistics
 
 databento_marketdata_normalized_dbn_v1.quantity = {}
@@ -3674,7 +3674,7 @@ databento_marketdata_normalized_dbn_v1.quantity.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Instrument Id: The instrument ID assigned by the publisher; may be the same as instrument_id
 
 databento_marketdata_normalized_dbn_v1.raw_instrument_id = {}
@@ -3702,7 +3702,7 @@ databento_marketdata_normalized_dbn_v1.raw_instrument_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Symbol: The raw symbol
 
 databento_marketdata_normalized_dbn_v1.raw_symbol = {}
@@ -3743,7 +3743,7 @@ databento_marketdata_normalized_dbn_v1.raw_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Symbol In: The symbol assigned by publisher
 
 databento_marketdata_normalized_dbn_v1.raw_symbol_in = {}
@@ -3784,7 +3784,7 @@ databento_marketdata_normalized_dbn_v1.raw_symbol_in.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Length: The length of the record in 32-bit words, including this header and any ts_out
 -- trailer
 
@@ -3813,7 +3813,7 @@ databento_marketdata_normalized_dbn_v1.record_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Price: The price at which the imbalance shares are calculated
 
 databento_marketdata_normalized_dbn_v1.ref_price = {}
@@ -3857,7 +3857,7 @@ databento_marketdata_normalized_dbn_v1.ref_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved, 1 byte
 
 databento_marketdata_normalized_dbn_v1.reserved_1 = {}
@@ -3885,7 +3885,7 @@ databento_marketdata_normalized_dbn_v1.reserved_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved, 2 bytes
 
 databento_marketdata_normalized_dbn_v1.reserved_2 = {}
@@ -3913,7 +3913,7 @@ databento_marketdata_normalized_dbn_v1.reserved_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Reserved, 4 bytes
 
 databento_marketdata_normalized_dbn_v1.reserved_4 = {}
@@ -3941,7 +3941,7 @@ databento_marketdata_normalized_dbn_v1.reserved_4.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: Reserved, 6 bytes
 
 databento_marketdata_normalized_dbn_v1.reserved_6 = {}
@@ -3969,7 +3969,7 @@ databento_marketdata_normalized_dbn_v1.reserved_6.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 7: Reserved, 7 bytes
 
 databento_marketdata_normalized_dbn_v1.reserved_7 = {}
@@ -3997,7 +3997,7 @@ databento_marketdata_normalized_dbn_v1.reserved_7.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved, 8 bytes
 
 databento_marketdata_normalized_dbn_v1.reserved_8 = {}
@@ -4025,7 +4025,7 @@ databento_marketdata_normalized_dbn_v1.reserved_8.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rtype: The record type, which selects the record that follows the header
 
 databento_marketdata_normalized_dbn_v1.rtype = {}
@@ -4079,7 +4079,7 @@ databento_marketdata_normalized_dbn_v1.rtype.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema: The data record schema; no value for a file of mixed schemas
 
 databento_marketdata_normalized_dbn_v1.schema = {}
@@ -4171,7 +4171,7 @@ databento_marketdata_normalized_dbn_v1.schema.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Definition: The schema definition; always empty
 
 databento_marketdata_normalized_dbn_v1.schema_definition = {}
@@ -4192,7 +4192,7 @@ databento_marketdata_normalized_dbn_v1.schema_definition.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Definition Length: The length of the schema definition; always 0
 
 databento_marketdata_normalized_dbn_v1.schema_definition_length = {}
@@ -4220,7 +4220,7 @@ databento_marketdata_normalized_dbn_v1.schema_definition_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved, 1 byte
 
 databento_marketdata_normalized_dbn_v1.second_reserved_1 = {}
@@ -4248,7 +4248,7 @@ databento_marketdata_normalized_dbn_v1.second_reserved_1.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 2: Reserved, 2 bytes
 
 databento_marketdata_normalized_dbn_v1.second_reserved_2 = {}
@@ -4276,7 +4276,7 @@ databento_marketdata_normalized_dbn_v1.second_reserved_2.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 4: Reserved, 4 bytes
 
 databento_marketdata_normalized_dbn_v1.second_reserved_4 = {}
@@ -4304,7 +4304,7 @@ databento_marketdata_normalized_dbn_v1.second_reserved_4.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Secsubtype: The secsubtype
 
 databento_marketdata_normalized_dbn_v1.secsubtype = {}
@@ -4345,7 +4345,7 @@ databento_marketdata_normalized_dbn_v1.secsubtype.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: The security type
 
 databento_marketdata_normalized_dbn_v1.security_type = {}
@@ -4386,7 +4386,7 @@ databento_marketdata_normalized_dbn_v1.security_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Update Action: Indicates if the instrument definition has been added, modified, or
 -- deleted
 
@@ -4422,7 +4422,7 @@ databento_marketdata_normalized_dbn_v1.security_update_action.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: The message sequence number assigned at the venue
 
 databento_marketdata_normalized_dbn_v1.sequence = {}
@@ -4450,7 +4450,7 @@ databento_marketdata_normalized_dbn_v1.sequence.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Currency: The settl currency
 
 databento_marketdata_normalized_dbn_v1.settl_currency = {}
@@ -4491,7 +4491,7 @@ databento_marketdata_normalized_dbn_v1.settl_currency.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Price Type: The type indicators for the settlement price, as a bitmap
 
 databento_marketdata_normalized_dbn_v1.settl_price_type = {}
@@ -4519,7 +4519,7 @@ databento_marketdata_normalized_dbn_v1.settl_price_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side that initiates the event
 
 databento_marketdata_normalized_dbn_v1.side = {}
@@ -4553,7 +4553,7 @@ databento_marketdata_normalized_dbn_v1.side.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Significant Imbalance: Venue-specific character code; for Nasdaq, contains the raw Price
 -- Variation Indicator
 
@@ -4582,7 +4582,7 @@ databento_marketdata_normalized_dbn_v1.significant_imbalance.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: The order quantity
 
 databento_marketdata_normalized_dbn_v1.size = {}
@@ -4610,7 +4610,7 @@ databento_marketdata_normalized_dbn_v1.size.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Filling Price: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.ssr_filling_price = {}
@@ -4654,7 +4654,7 @@ databento_marketdata_normalized_dbn_v1.ssr_filling_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start: The start time of query range in UNIX epoch nanoseconds
 
 databento_marketdata_normalized_dbn_v1.start = {}
@@ -4682,7 +4682,7 @@ databento_marketdata_normalized_dbn_v1.start.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Date: The UTC start date of the mapping interval, as a YYYYMMDD integer
 
 databento_marketdata_normalized_dbn_v1.start_date = {}
@@ -4710,7 +4710,7 @@ databento_marketdata_normalized_dbn_v1.start_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Ts: The start of the mapping interval expressed as the number of nanoseconds since the UNIX
 -- epoch
 
@@ -4746,7 +4746,7 @@ databento_marketdata_normalized_dbn_v1.start_ts.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stat Flags: Additional flags associated with certain stat types
 
 databento_marketdata_normalized_dbn_v1.stat_flags = {}
@@ -4774,7 +4774,7 @@ databento_marketdata_normalized_dbn_v1.stat_flags.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stat Type: The type of statistic value contained in the message
 
 databento_marketdata_normalized_dbn_v1.stat_type = {}
@@ -4833,7 +4833,7 @@ databento_marketdata_normalized_dbn_v1.stat_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Action: The type of status change
 
 databento_marketdata_normalized_dbn_v1.status_action = {}
@@ -4880,7 +4880,7 @@ databento_marketdata_normalized_dbn_v1.status_action.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Reason: Additional details about the cause of the status change
 
 databento_marketdata_normalized_dbn_v1.status_reason = {}
@@ -4945,7 +4945,7 @@ databento_marketdata_normalized_dbn_v1.status_reason.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: The strike price, where every 1 unit corresponds to 1e-9
 
 databento_marketdata_normalized_dbn_v1.strike_price = {}
@@ -4989,7 +4989,7 @@ databento_marketdata_normalized_dbn_v1.strike_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price Currency: The strike price currency
 
 databento_marketdata_normalized_dbn_v1.strike_price_currency = {}
@@ -5030,7 +5030,7 @@ databento_marketdata_normalized_dbn_v1.strike_price_currency.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stype In: The input symbology type
 
 databento_marketdata_normalized_dbn_v1.stype_in = {}
@@ -5110,7 +5110,7 @@ databento_marketdata_normalized_dbn_v1.stype_in.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stype In Symbol: The input symbol
 
 databento_marketdata_normalized_dbn_v1.stype_in_symbol = {}
@@ -5151,7 +5151,7 @@ databento_marketdata_normalized_dbn_v1.stype_in_symbol.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stype Out: The output symbology type
 
 databento_marketdata_normalized_dbn_v1.stype_out = {}
@@ -5198,7 +5198,7 @@ databento_marketdata_normalized_dbn_v1.stype_out.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stype Out Symbol: The output symbol
 
 databento_marketdata_normalized_dbn_v1.stype_out_symbol = {}
@@ -5239,7 +5239,7 @@ databento_marketdata_normalized_dbn_v1.stype_out_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Fraction: The sub fraction
 
 databento_marketdata_normalized_dbn_v1.sub_fraction = {}
@@ -5267,7 +5267,7 @@ databento_marketdata_normalized_dbn_v1.sub_fraction.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: One of the query input symbols
 
 databento_marketdata_normalized_dbn_v1.symbol = {}
@@ -5308,7 +5308,7 @@ databento_marketdata_normalized_dbn_v1.symbol.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbols Count: The number of query input symbols
 
 databento_marketdata_normalized_dbn_v1.symbols_count = {}
@@ -5336,7 +5336,7 @@ databento_marketdata_normalized_dbn_v1.symbols_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Rule: The tick rule
 
 databento_marketdata_normalized_dbn_v1.tick_rule = {}
@@ -5364,7 +5364,7 @@ databento_marketdata_normalized_dbn_v1.tick_rule.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: The quantity of shares that are not paired at ref_price
 
 databento_marketdata_normalized_dbn_v1.total_imbalance_qty = {}
@@ -5392,7 +5392,7 @@ databento_marketdata_normalized_dbn_v1.total_imbalance_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Event: Further information about a status update
 
 databento_marketdata_normalized_dbn_v1.trading_event = {}
@@ -5428,7 +5428,7 @@ databento_marketdata_normalized_dbn_v1.trading_event.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Reference Date: The trading session date corresponding to the settlement price in
 -- trading_reference_price, in number of days since the UNIX epoch
 
@@ -5457,7 +5457,7 @@ databento_marketdata_normalized_dbn_v1.trading_reference_date.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Reference Price: The trading session settlement price on trading_reference_date, where
 -- every 1 unit corresponds to 1e-9
 
@@ -5502,7 +5502,7 @@ databento_marketdata_normalized_dbn_v1.trading_reference_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts Event: The matching-engine-received timestamp expressed as the number of nanoseconds since the
 -- UNIX epoch
 
@@ -5538,7 +5538,7 @@ databento_marketdata_normalized_dbn_v1.ts_event.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts In Delta: The matching-engine-sending timestamp expressed as the number of nanoseconds before
 -- ts_recv
 
@@ -5567,7 +5567,7 @@ databento_marketdata_normalized_dbn_v1.ts_in_delta.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts Out: Whether every record carries a ts_out trailer, the live gateway send timestamp
 
 databento_marketdata_normalized_dbn_v1.ts_out = {}
@@ -5610,7 +5610,7 @@ databento_marketdata_normalized_dbn_v1.ts_out.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts Out Time: The live gateway send timestamp, present on every record when the metadata ts_out
 -- flag is set
 
@@ -5639,7 +5639,7 @@ databento_marketdata_normalized_dbn_v1.ts_out_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts Recv: The capture-server-received timestamp expressed as the number of nanoseconds since the
 -- UNIX epoch
 
@@ -5675,7 +5675,7 @@ databento_marketdata_normalized_dbn_v1.ts_recv.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ts Ref: The reference timestamp of the statistic value expressed as the number of nanoseconds
 -- since the UNIX epoch
 
@@ -5711,7 +5711,7 @@ databento_marketdata_normalized_dbn_v1.ts_ref.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: The underlying
 
 databento_marketdata_normalized_dbn_v1.underlying = {}
@@ -5752,7 +5752,7 @@ databento_marketdata_normalized_dbn_v1.underlying.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Id: The underlying id
 
 databento_marketdata_normalized_dbn_v1.underlying_id = {}
@@ -5780,7 +5780,7 @@ databento_marketdata_normalized_dbn_v1.underlying_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Product: The underlying product
 
 databento_marketdata_normalized_dbn_v1.underlying_product = {}
@@ -5808,7 +5808,7 @@ databento_marketdata_normalized_dbn_v1.underlying_product.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure: The unit of measure
 
 databento_marketdata_normalized_dbn_v1.unit_of_measure = {}
@@ -5849,7 +5849,7 @@ databento_marketdata_normalized_dbn_v1.unit_of_measure.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Qty: The unit of measure qty, where every 1 unit corresponds to 1e-9
 
 databento_marketdata_normalized_dbn_v1.unit_of_measure_qty = {}
@@ -5893,7 +5893,7 @@ databento_marketdata_normalized_dbn_v1.unit_of_measure_qty.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Qty: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.unpaired_qty = {}
@@ -5921,7 +5921,7 @@ databento_marketdata_normalized_dbn_v1.unpaired_qty.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Side: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.unpaired_side = {}
@@ -5955,7 +5955,7 @@ databento_marketdata_normalized_dbn_v1.unpaired_side.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Action: Indicates if the statistic is newly added or deleted
 
 databento_marketdata_normalized_dbn_v1.update_action = {}
@@ -5988,7 +5988,7 @@ databento_marketdata_normalized_dbn_v1.update_action.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar: Reserved for future use
 
 databento_marketdata_normalized_dbn_v1.upper_collar = {}
@@ -6032,7 +6032,7 @@ databento_marketdata_normalized_dbn_v1.upper_collar.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Defined Instrument: Indicates if the instrument is user defined
 
 databento_marketdata_normalized_dbn_v1.user_defined_instrument = {}
@@ -6065,7 +6065,7 @@ databento_marketdata_normalized_dbn_v1.user_defined_instrument.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The DBN schema version number
 
 databento_marketdata_normalized_dbn_v1.version = {}
@@ -6093,7 +6093,7 @@ databento_marketdata_normalized_dbn_v1.version.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The total volume traded during the aggregation period
 
 databento_marketdata_normalized_dbn_v1.volume = {}
@@ -6126,7 +6126,7 @@ end
 -- Dissect Databento MarketData Normalized Dbn 1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: A control message: key=value fields separated by |, ending on a newline
 
 databento_marketdata_normalized_dbn_v1.control_message = {}
@@ -6203,7 +6203,7 @@ local control_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Stream: The client's control messages: authentication, subscriptions and the session start
 
 databento_marketdata_normalized_dbn_v1.client_stream = {}
@@ -6243,7 +6243,7 @@ databento_marketdata_normalized_dbn_v1.client_stream.dissect = function(buffer, 
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Ask Pair: A level
 
 databento_marketdata_normalized_dbn_v1.bid_ask_pair = {}
@@ -6305,7 +6305,7 @@ databento_marketdata_normalized_dbn_v1.bid_ask_pair.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: A bit field indicating event end, message characteristics, and data quality; declared
 -- least significant bit first
 
@@ -6400,7 +6400,7 @@ databento_marketdata_normalized_dbn_v1.flags.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bbo Msg: Subsampled market by price with a known book depth of 1; the record of the bbo-1s and
 -- bbo-1m schemas
 
@@ -6491,7 +6491,7 @@ databento_marketdata_normalized_dbn_v1.bbo_msg.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Bid Ask Pair: A price level consolidated from multiple venues
 
 databento_marketdata_normalized_dbn_v1.consolidated_bid_ask_pair = {}
@@ -6569,7 +6569,7 @@ databento_marketdata_normalized_dbn_v1.consolidated_bid_ask_pair.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cbbo Msg: Subsampled consolidated market by price with a known book depth of 1; the record of the
 -- cbbo-1s and cbbo-1m schemas
 
@@ -6656,7 +6656,7 @@ databento_marketdata_normalized_dbn_v1.cbbo_msg.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmbp 1 Msg: Consolidated market by price implementation with a known book depth of 1; the record
 -- of the cmbp-1 and tcbbo schemas
 
@@ -6743,7 +6743,7 @@ databento_marketdata_normalized_dbn_v1.cmbp_1_msg.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbo Msg: A market-by-order (MBO) tick message
 
 databento_marketdata_normalized_dbn_v1.mbo_msg = {}
@@ -6821,7 +6821,7 @@ databento_marketdata_normalized_dbn_v1.mbo_msg.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stat Msg: A statistics message; the record of the statistics schema
 
 databento_marketdata_normalized_dbn_v1.stat_msg = {}
@@ -6907,7 +6907,7 @@ databento_marketdata_normalized_dbn_v1.stat_msg.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Msg: A non-error message from the Databento Live Subscription Gateway (LSG); also used for
 -- heartbeating
 
@@ -6950,7 +6950,7 @@ databento_marketdata_normalized_dbn_v1.system_msg.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Msg: A symbol mapping message, which maps a symbol of one SType to another
 
 databento_marketdata_normalized_dbn_v1.symbol_mapping_msg = {}
@@ -7012,7 +7012,7 @@ databento_marketdata_normalized_dbn_v1.symbol_mapping_msg.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Msg: An error message from the Databento Live Subscription Gateway (LSG)
 
 databento_marketdata_normalized_dbn_v1.error_msg = {}
@@ -7054,7 +7054,7 @@ databento_marketdata_normalized_dbn_v1.error_msg.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Msg: An auction imbalance message; the record of the imbalance schema
 
 databento_marketdata_normalized_dbn_v1.imbalance_msg = {}
@@ -7180,7 +7180,7 @@ databento_marketdata_normalized_dbn_v1.imbalance_msg.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Def Msg: A definition of an instrument; the record of the definition schema
 
 databento_marketdata_normalized_dbn_v1.instrument_def_msg = {}
@@ -7498,7 +7498,7 @@ databento_marketdata_normalized_dbn_v1.instrument_def_msg.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status Msg: A trading status update message; the record of the status schema
 
 databento_marketdata_normalized_dbn_v1.status_msg = {}
@@ -7572,7 +7572,7 @@ databento_marketdata_normalized_dbn_v1.status_msg.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ohlcv Msg: Open, high, low, close, and volume; the record of the ohlcv schemas
 
 databento_marketdata_normalized_dbn_v1.ohlcv_msg = {}
@@ -7630,7 +7630,7 @@ databento_marketdata_normalized_dbn_v1.ohlcv_msg.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbp 10 Msg: Market by price implementation with a known book depth of 10
 
 databento_marketdata_normalized_dbn_v1.mbp_10_msg = {}
@@ -7710,7 +7710,7 @@ databento_marketdata_normalized_dbn_v1.mbp_10_msg.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbp 1 Msg: Market by price implementation with a known book depth of 1; the record of the mbp-1
 -- and tbbo schemas
 
@@ -7789,7 +7789,7 @@ databento_marketdata_normalized_dbn_v1.mbp_1_msg.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Msg: Market by price implementation with a book depth of 0; equivalent to MBP-0, the record
 -- of the trades schema
 
@@ -7864,7 +7864,7 @@ databento_marketdata_normalized_dbn_v1.trade_msg.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Body: Branch
 
 databento_marketdata_normalized_dbn_v1.record_body = {}
@@ -7906,7 +7906,7 @@ databento_marketdata_normalized_dbn_v1.record_body.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record Header: DBN common header of every record
 
 databento_marketdata_normalized_dbn_v1.record_header = {}
@@ -7964,7 +7964,7 @@ databento_marketdata_normalized_dbn_v1.record_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Record: A DBN record: the common header, the record its rtype selects, and the ts_out trailer
 -- when the metadata asks for it
 
@@ -8055,7 +8055,7 @@ local record_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mapping Interval: The resolution of a symbol for a date range
 
 databento_marketdata_normalized_dbn_v1.mapping_interval = {}
@@ -8111,7 +8111,7 @@ databento_marketdata_normalized_dbn_v1.mapping_interval.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping: The mappings of one raw symbol
 
 databento_marketdata_normalized_dbn_v1.symbol_mapping = {}
@@ -8178,7 +8178,7 @@ databento_marketdata_normalized_dbn_v1.symbol_mapping.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metadata: DBN metadata header, once at the start of a file or stream
 
 databento_marketdata_normalized_dbn_v1.metadata = {}
@@ -8321,7 +8321,7 @@ databento_marketdata_normalized_dbn_v1.metadata.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authentication Response: The gateway sends this response following the client's authentication
 -- request (success, and error or session_id)
 
@@ -8369,7 +8369,7 @@ databento_marketdata_normalized_dbn_v1.authentication_response.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Challenge Request: The gateway sends this message immediately following the greeting message to
 -- authenticate the client (cram: a randomly-generated challenge string)
 
@@ -8417,7 +8417,7 @@ databento_marketdata_normalized_dbn_v1.challenge_request.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Greeting: The message sent by the gateway immediately after a client connects (lsg_version: the
 -- live gateway version)
 
@@ -8465,7 +8465,7 @@ databento_marketdata_normalized_dbn_v1.greeting.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gateway Stream: The gateway's control messages, then the DBN stream: its metadata, then records
 
 databento_marketdata_normalized_dbn_v1.gateway_stream = {}
@@ -8705,7 +8705,7 @@ databento_marketdata_normalized_dbn_v1.gateway_stream.dissect = function(buffer,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- File: A DBN file: the metadata, then records to its end
 
 databento_marketdata_normalized_dbn_v1.file = {}

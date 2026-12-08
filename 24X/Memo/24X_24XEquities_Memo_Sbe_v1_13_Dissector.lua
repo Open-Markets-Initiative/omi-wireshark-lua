@@ -247,7 +247,7 @@ local tree = {
 -- 24X 24XEquities Memo Sbe 1.13 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Message Type
 
 n24x_24xequities_memo_sbe_v1_13.block_length = {}
@@ -275,7 +275,7 @@ n24x_24xequities_memo_sbe_v1_13.block_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length Short: blockLength
 
 n24x_24xequities_memo_sbe_v1_13.block_length_short = {}
@@ -303,7 +303,7 @@ n24x_24xequities_memo_sbe_v1_13.block_length_short.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Group Id
 
 n24x_24xequities_memo_sbe_v1_13.cancel_group_id = {}
@@ -336,7 +336,7 @@ n24x_24xequities_memo_sbe_v1_13.cancel_group_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason
 
 n24x_24xequities_memo_sbe_v1_13.cancel_reason = {}
@@ -428,7 +428,7 @@ n24x_24xequities_memo_sbe_v1_13.cancel_reason.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- ClOrdId
 
 n24x_24xequities_memo_sbe_v1_13.clordid = {}
@@ -469,7 +469,7 @@ n24x_24xequities_memo_sbe_v1_13.clordid.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Total number of messages to include in the replay
 
 n24x_24xequities_memo_sbe_v1_13.count = {}
@@ -497,7 +497,7 @@ n24x_24xequities_memo_sbe_v1_13.count.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty
 
 n24x_24xequities_memo_sbe_v1_13.cum_qty = {}
@@ -525,7 +525,7 @@ n24x_24xequities_memo_sbe_v1_13.cum_qty.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Capacity
 
 n24x_24xequities_memo_sbe_v1_13.cust_order_capacity = {}
@@ -559,7 +559,7 @@ n24x_24xequities_memo_sbe_v1_13.cust_order_capacity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cust Order Capacity Optional: CustOrderCapacity
 
 n24x_24xequities_memo_sbe_v1_13.cust_order_capacity_optional = {}
@@ -600,7 +600,7 @@ n24x_24xequities_memo_sbe_v1_13.cust_order_capacity_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Reason
 
 n24x_24xequities_memo_sbe_v1_13.cxl_rej_reason = {}
@@ -670,7 +670,7 @@ n24x_24xequities_memo_sbe_v1_13.cxl_rej_reason.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Response To
 
 n24x_24xequities_memo_sbe_v1_13.cxl_rej_response_to = {}
@@ -715,7 +715,7 @@ n24x_24xequities_memo_sbe_v1_13.cxl_rej_response_to.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Method
 
 n24x_24xequities_memo_sbe_v1_13.display_method = {}
@@ -771,7 +771,7 @@ n24x_24xequities_memo_sbe_v1_13.display_method.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Min Incr
 
 n24x_24xequities_memo_sbe_v1_13.display_min_incr = {}
@@ -804,7 +804,7 @@ n24x_24xequities_memo_sbe_v1_13.display_min_incr.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display Qty
 
 n24x_24xequities_memo_sbe_v1_13.display_qty = {}
@@ -837,7 +837,7 @@ n24x_24xequities_memo_sbe_v1_13.display_qty.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id
 
 n24x_24xequities_memo_sbe_v1_13.exec_id = {}
@@ -865,7 +865,7 @@ n24x_24xequities_memo_sbe_v1_13.exec_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Ref Id
 
 n24x_24xequities_memo_sbe_v1_13.exec_ref_id = {}
@@ -893,7 +893,7 @@ n24x_24xequities_memo_sbe_v1_13.exec_ref_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Restatement Reason
 
 n24x_24xequities_memo_sbe_v1_13.exec_restatement_reason = {}
@@ -928,7 +928,7 @@ n24x_24xequities_memo_sbe_v1_13.exec_restatement_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Time
 
 n24x_24xequities_memo_sbe_v1_13.expire_time = {}
@@ -963,7 +963,7 @@ n24x_24xequities_memo_sbe_v1_13.expire_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Restatement Reason
 
 n24x_24xequities_memo_sbe_v1_13.extended_restatement_reason = {}
@@ -1022,7 +1022,7 @@ n24x_24xequities_memo_sbe_v1_13.extended_restatement_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Higher Than Price
 
 n24x_24xequities_memo_sbe_v1_13.higher_than_price = {}
@@ -1066,7 +1066,7 @@ n24x_24xequities_memo_sbe_v1_13.higher_than_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Liquidity Ind
 
 n24x_24xequities_memo_sbe_v1_13.last_liquidity_ind = {}
@@ -1121,7 +1121,7 @@ n24x_24xequities_memo_sbe_v1_13.last_liquidity_ind.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Mkt
 
 n24x_24xequities_memo_sbe_v1_13.last_mkt = {}
@@ -1162,7 +1162,7 @@ n24x_24xequities_memo_sbe_v1_13.last_mkt.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px
 
 n24x_24xequities_memo_sbe_v1_13.last_px = {}
@@ -1196,7 +1196,7 @@ n24x_24xequities_memo_sbe_v1_13.last_px.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px Optional: LastPx
 
 n24x_24xequities_memo_sbe_v1_13.last_px_optional = {}
@@ -1240,7 +1240,7 @@ n24x_24xequities_memo_sbe_v1_13.last_px_optional.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty
 
 n24x_24xequities_memo_sbe_v1_13.last_qty = {}
@@ -1268,7 +1268,7 @@ n24x_24xequities_memo_sbe_v1_13.last_qty.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty Optional: LastQty
 
 n24x_24xequities_memo_sbe_v1_13.last_qty_optional = {}
@@ -1301,7 +1301,7 @@ n24x_24xequities_memo_sbe_v1_13.last_qty_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Shares
 
 n24x_24xequities_memo_sbe_v1_13.last_shares = {}
@@ -1334,7 +1334,7 @@ n24x_24xequities_memo_sbe_v1_13.last_shares.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty
 
 n24x_24xequities_memo_sbe_v1_13.leaves_qty = {}
@@ -1362,7 +1362,7 @@ n24x_24xequities_memo_sbe_v1_13.leaves_qty.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Id Optional: LnkId
 
 n24x_24xequities_memo_sbe_v1_13.link_id_optional = {}
@@ -1408,7 +1408,7 @@ n24x_24xequities_memo_sbe_v1_13.link_id_optional.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Broker Optional: LocateBroker
 
 n24x_24xequities_memo_sbe_v1_13.locate_broker_optional = {}
@@ -1454,7 +1454,7 @@ n24x_24xequities_memo_sbe_v1_13.locate_broker_optional.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Reqd
 
 n24x_24xequities_memo_sbe_v1_13.locate_reqd = {}
@@ -1497,7 +1497,7 @@ n24x_24xequities_memo_sbe_v1_13.locate_reqd.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Code: The code for the rejection type
 
 n24x_24xequities_memo_sbe_v1_13.login_reject_code = {}
@@ -1532,7 +1532,7 @@ n24x_24xequities_memo_sbe_v1_13.login_reject_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Than Price
 
 n24x_24xequities_memo_sbe_v1_13.lower_than_price = {}
@@ -1576,7 +1576,7 @@ n24x_24xequities_memo_sbe_v1_13.lower_than_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Reason: RejectReason
 
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_reason = {}
@@ -1620,7 +1620,7 @@ n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_reason.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Sequence Number: The maximum sequence number currently published on this stream
 
 n24x_24xequities_memo_sbe_v1_13.max_sequence_number = {}
@@ -1648,7 +1648,7 @@ n24x_24xequities_memo_sbe_v1_13.max_sequence_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages which were sent in the replay
 
 n24x_24xequities_memo_sbe_v1_13.message_count = {}
@@ -1676,7 +1676,7 @@ n24x_24xequities_memo_sbe_v1_13.message_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total bytes following the header (does not include this header)
 
 n24x_24xequities_memo_sbe_v1_13.message_length = {}
@@ -1704,7 +1704,7 @@ n24x_24xequities_memo_sbe_v1_13.message_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 n24x_24xequities_memo_sbe_v1_13.message_type = {}
@@ -1752,7 +1752,7 @@ n24x_24xequities_memo_sbe_v1_13.message_type.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty
 
 n24x_24xequities_memo_sbe_v1_13.min_qty = {}
@@ -1785,7 +1785,7 @@ n24x_24xequities_memo_sbe_v1_13.min_qty.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: The first requested sequence number
 
 n24x_24xequities_memo_sbe_v1_13.next_sequence_number = {}
@@ -1813,7 +1813,7 @@ n24x_24xequities_memo_sbe_v1_13.next_sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Groups: A count of repeating groups at the root level of the message
 
 n24x_24xequities_memo_sbe_v1_13.num_groups = {}
@@ -1841,7 +1841,7 @@ n24x_24xequities_memo_sbe_v1_13.num_groups.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num In Group
 
 n24x_24xequities_memo_sbe_v1_13.num_in_group = {}
@@ -1869,7 +1869,7 @@ n24x_24xequities_memo_sbe_v1_13.num_in_group.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status
 
 n24x_24xequities_memo_sbe_v1_13.ord_status = {}
@@ -1935,7 +1935,7 @@ n24x_24xequities_memo_sbe_v1_13.ord_status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type
 
 n24x_24xequities_memo_sbe_v1_13.ord_type = {}
@@ -1983,7 +1983,7 @@ n24x_24xequities_memo_sbe_v1_13.ord_type.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity
 
 n24x_24xequities_memo_sbe_v1_13.order_capacity = {}
@@ -2031,7 +2031,7 @@ n24x_24xequities_memo_sbe_v1_13.order_capacity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id
 
 n24x_24xequities_memo_sbe_v1_13.order_id = {}
@@ -2059,7 +2059,7 @@ n24x_24xequities_memo_sbe_v1_13.order_id.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Optional: OrderID
 
 n24x_24xequities_memo_sbe_v1_13.order_id_optional = {}
@@ -2092,7 +2092,7 @@ n24x_24xequities_memo_sbe_v1_13.order_id_optional.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty
 
 n24x_24xequities_memo_sbe_v1_13.order_qty = {}
@@ -2120,7 +2120,7 @@ n24x_24xequities_memo_sbe_v1_13.order_qty.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reject Reason: RejectReason
 
 n24x_24xequities_memo_sbe_v1_13.order_reject_reason = {}
@@ -2246,7 +2246,7 @@ n24x_24xequities_memo_sbe_v1_13.order_reject_reason.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId
 
 n24x_24xequities_memo_sbe_v1_13.origclordid = {}
@@ -2287,7 +2287,7 @@ n24x_24xequities_memo_sbe_v1_13.origclordid.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- OrigClOrdId Optional: OrigClOrdID
 
 n24x_24xequities_memo_sbe_v1_13.origclordid_optional = {}
@@ -2333,7 +2333,7 @@ n24x_24xequities_memo_sbe_v1_13.origclordid_optional.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id New Order Single Party Id: PartyID
 
 n24x_24xequities_memo_sbe_v1_13.party_id_new_order_single_party_id = {}
@@ -2374,7 +2374,7 @@ n24x_24xequities_memo_sbe_v1_13.party_id_new_order_single_party_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Id Source
 
 n24x_24xequities_memo_sbe_v1_13.party_id_source = {}
@@ -2412,7 +2412,7 @@ n24x_24xequities_memo_sbe_v1_13.party_id_source.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Party Role
 
 n24x_24xequities_memo_sbe_v1_13.party_role = {}
@@ -2444,7 +2444,7 @@ n24x_24xequities_memo_sbe_v1_13.party_role.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Offset Value
 
 n24x_24xequities_memo_sbe_v1_13.peg_offset_value = {}
@@ -2488,7 +2488,7 @@ n24x_24xequities_memo_sbe_v1_13.peg_offset_value.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Peg Price Type
 
 n24x_24xequities_memo_sbe_v1_13.peg_price_type = {}
@@ -2529,7 +2529,7 @@ n24x_24xequities_memo_sbe_v1_13.peg_price_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Message Count: The number of messages to be delivered in this replay
 
 n24x_24xequities_memo_sbe_v1_13.pending_message_count = {}
@@ -2557,7 +2557,7 @@ n24x_24xequities_memo_sbe_v1_13.pending_message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 n24x_24xequities_memo_sbe_v1_13.price = {}
@@ -2601,7 +2601,7 @@ n24x_24xequities_memo_sbe_v1_13.price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Reject Code: The code for the rejection type
 
 n24x_24xequities_memo_sbe_v1_13.replay_reject_code = {}
@@ -2636,7 +2636,7 @@ n24x_24xequities_memo_sbe_v1_13.replay_reject_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Behavior
 
 n24x_24xequities_memo_sbe_v1_13.reprice_behavior = {}
@@ -2677,7 +2677,7 @@ n24x_24xequities_memo_sbe_v1_13.reprice_behavior.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reprice Frequency
 
 n24x_24xequities_memo_sbe_v1_13.reprice_frequency = {}
@@ -2721,7 +2721,7 @@ n24x_24xequities_memo_sbe_v1_13.reprice_frequency.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserve Replenish Timing
 
 n24x_24xequities_memo_sbe_v1_13.reserve_replenish_timing = {}
@@ -2762,7 +2762,7 @@ n24x_24xequities_memo_sbe_v1_13.reserve_replenish_timing.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Group Id
 
 n24x_24xequities_memo_sbe_v1_13.risk_group_id = {}
@@ -2795,7 +2795,7 @@ n24x_24xequities_memo_sbe_v1_13.risk_group_id.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 n24x_24xequities_memo_sbe_v1_13.schema_id = {}
@@ -2827,7 +2827,7 @@ n24x_24xequities_memo_sbe_v1_13.schema_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Group
 
 n24x_24xequities_memo_sbe_v1_13.security_group = {}
@@ -2865,7 +2865,7 @@ n24x_24xequities_memo_sbe_v1_13.security_group.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Prevention
 
 n24x_24xequities_memo_sbe_v1_13.self_trade_prevention = {}
@@ -2915,7 +2915,7 @@ n24x_24xequities_memo_sbe_v1_13.self_trade_prevention.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sending Time
 
 n24x_24xequities_memo_sbe_v1_13.sending_time = {}
@@ -2943,7 +2943,7 @@ n24x_24xequities_memo_sbe_v1_13.sending_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The identifier for the session for which data is desired
 
 n24x_24xequities_memo_sbe_v1_13.session_id = {}
@@ -2971,7 +2971,7 @@ n24x_24xequities_memo_sbe_v1_13.session_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 n24x_24xequities_memo_sbe_v1_13.side = {}
@@ -3022,7 +3022,7 @@ n24x_24xequities_memo_sbe_v1_13.side.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Optional: Side
 
 n24x_24xequities_memo_sbe_v1_13.side_optional = {}
@@ -3081,7 +3081,7 @@ n24x_24xequities_memo_sbe_v1_13.side_optional.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stp Group Id
 
 n24x_24xequities_memo_sbe_v1_13.stp_group_id = {}
@@ -3114,7 +3114,7 @@ n24x_24xequities_memo_sbe_v1_13.stp_group_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Reject Code: The code for the rejection type
 
 n24x_24xequities_memo_sbe_v1_13.stream_reject_code = {}
@@ -3148,7 +3148,7 @@ n24x_24xequities_memo_sbe_v1_13.stream_reject_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supported Request Mode: The request mode that this connection supports
 
 n24x_24xequities_memo_sbe_v1_13.supported_request_mode = {}
@@ -3182,7 +3182,7 @@ n24x_24xequities_memo_sbe_v1_13.supported_request_mode.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol
 
 n24x_24xequities_memo_sbe_v1_13.symbol = {}
@@ -3223,7 +3223,7 @@ n24x_24xequities_memo_sbe_v1_13.symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Sfx
 
 n24x_24xequities_memo_sbe_v1_13.symbol_sfx = {}
@@ -3269,7 +3269,7 @@ n24x_24xequities_memo_sbe_v1_13.symbol_sfx.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 n24x_24xequities_memo_sbe_v1_13.template_id = {}
@@ -3319,7 +3319,7 @@ n24x_24xequities_memo_sbe_v1_13.template_id.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 n24x_24xequities_memo_sbe_v1_13.time_in_force = {}
@@ -3373,7 +3373,7 @@ n24x_24xequities_memo_sbe_v1_13.time_in_force.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Login Token
 
 n24x_24xequities_memo_sbe_v1_13.token = {}
@@ -3401,7 +3401,7 @@ n24x_24xequities_memo_sbe_v1_13.token.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Type: Login Token type
 
 n24x_24xequities_memo_sbe_v1_13.token_type = {}
@@ -3429,7 +3429,7 @@ n24x_24xequities_memo_sbe_v1_13.token_type.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sequence Count: The count of messages that were sent on this stream
 
 n24x_24xequities_memo_sbe_v1_13.total_sequence_count = {}
@@ -3457,7 +3457,7 @@ n24x_24xequities_memo_sbe_v1_13.total_sequence_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time
 
 n24x_24xequities_memo_sbe_v1_13.transact_time = {}
@@ -3485,7 +3485,7 @@ n24x_24xequities_memo_sbe_v1_13.transact_time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Match Id
 
 n24x_24xequities_memo_sbe_v1_13.trd_match_id = {}
@@ -3513,7 +3513,7 @@ n24x_24xequities_memo_sbe_v1_13.trd_match_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Matching Id
 
 n24x_24xequities_memo_sbe_v1_13.trd_matching_id = {}
@@ -3541,7 +3541,7 @@ n24x_24xequities_memo_sbe_v1_13.trd_matching_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 n24x_24xequities_memo_sbe_v1_13.version = {}
@@ -3578,7 +3578,7 @@ end
 -- Dissect 24X 24XEquities Memo Sbe 1.13
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Reject Message
 
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_message = {}
@@ -3652,7 +3652,7 @@ n24x_24xequities_memo_sbe_v1_13.mass_cancel_reject_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message
 
 n24x_24xequities_memo_sbe_v1_13.order_cancel_reject_message = {}
@@ -3710,7 +3710,7 @@ n24x_24xequities_memo_sbe_v1_13.order_cancel_reject_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parties Group: Parties
 
 n24x_24xequities_memo_sbe_v1_13.parties_group = {}
@@ -3766,7 +3766,7 @@ n24x_24xequities_memo_sbe_v1_13.parties_group.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Repeating Group Dimensions
 
 n24x_24xequities_memo_sbe_v1_13.repeating_group_dimensions = {}
@@ -3812,7 +3812,7 @@ n24x_24xequities_memo_sbe_v1_13.repeating_group_dimensions.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Parties Groups: Parties Block
 
 n24x_24xequities_memo_sbe_v1_13.parties_groups = {}
@@ -3871,7 +3871,7 @@ n24x_24xequities_memo_sbe_v1_13.parties_groups.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Restatement Message: ExecutionReport_RestatementMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_restatement_message = {}
@@ -3983,7 +3983,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_restatement_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Break Message: ExecutionReport_TradeBreakMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_trade_break_message = {}
@@ -4085,7 +4085,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_trade_break_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Correction Message: ExecutionReport_TradeCorrectionMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_trade_correction_message = {}
@@ -4197,7 +4197,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_trade_correction_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Replaced Message: ExecutionReport_ReplacedMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_replaced_message = {}
@@ -4339,7 +4339,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_replaced_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Replace Message: ExecutionReport_PendingReplaceMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_pending_replace_message = {}
@@ -4476,7 +4476,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_pending_replace_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Done Message
 
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_done_message = {}
@@ -4522,7 +4522,7 @@ n24x_24xequities_memo_sbe_v1_13.mass_cancel_done_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Canceled Message: ExecutionReport_CanceledMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_canceled_message = {}
@@ -4624,7 +4624,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_canceled_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Mass Cancel Message
 
 n24x_24xequities_memo_sbe_v1_13.pending_mass_cancel_message = {}
@@ -4694,7 +4694,7 @@ n24x_24xequities_memo_sbe_v1_13.pending_mass_cancel_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending Cancel Message: ExecutionReport_PendingCancelMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_pending_cancel_message = {}
@@ -4796,7 +4796,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_pending_cancel_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Trade Message: ExecutionReport_TradeMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_trade_message = {}
@@ -4918,7 +4918,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_trade_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Rejected Message: ExecutionReport_RejectedMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_rejected_message = {}
@@ -5015,7 +5015,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_rejected_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Inst: ExecInstType bit set
 
 n24x_24xequities_memo_sbe_v1_13.exec_inst = {}
@@ -5077,7 +5077,7 @@ n24x_24xequities_memo_sbe_v1_13.exec_inst.dissect = function(buffer, offset, pac
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report New Message: ExecutionReport_NewMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_new_message = {}
@@ -5299,7 +5299,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_new_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Report Pending New Message: ExecutionReport_PendingNewMessage
 
 n24x_24xequities_memo_sbe_v1_13.execution_report_pending_new_message = {}
@@ -5516,7 +5516,7 @@ n24x_24xequities_memo_sbe_v1_13.execution_report_pending_new_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Memo message body sent by 24X to the firm
 
 n24x_24xequities_memo_sbe_v1_13.server_payload = {}
@@ -5550,7 +5550,7 @@ n24x_24xequities_memo_sbe_v1_13.server_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 n24x_24xequities_memo_sbe_v1_13.sbe_header = {}
@@ -5608,7 +5608,7 @@ n24x_24xequities_memo_sbe_v1_13.sbe_header.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sbe Message: Sbe message sent by 24X to the firm
 
 n24x_24xequities_memo_sbe_v1_13.server_sbe_message = {}
@@ -5666,7 +5666,7 @@ n24x_24xequities_memo_sbe_v1_13.server_sbe_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: 24X Tcp sequenced message
 
 n24x_24xequities_memo_sbe_v1_13.sequenced_message = {}
@@ -5713,7 +5713,7 @@ n24x_24xequities_memo_sbe_v1_13.sequenced_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Complete Message: 24X Tcp Stream Complete Message
 
 n24x_24xequities_memo_sbe_v1_13.stream_complete_message = {}
@@ -5755,7 +5755,7 @@ n24x_24xequities_memo_sbe_v1_13.stream_complete_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Rejected Message: 24X Tcp Stream Rejected Message
 
 n24x_24xequities_memo_sbe_v1_13.stream_rejected_message = {}
@@ -5797,7 +5797,7 @@ n24x_24xequities_memo_sbe_v1_13.stream_rejected_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Begin Message: 24X Tcp Stream Begin Message
 
 n24x_24xequities_memo_sbe_v1_13.stream_begin_message = {}
@@ -5843,7 +5843,7 @@ n24x_24xequities_memo_sbe_v1_13.stream_begin_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: 24X Tcp Replay Complete Message
 
 n24x_24xequities_memo_sbe_v1_13.replay_complete_message = {}
@@ -5885,7 +5885,7 @@ n24x_24xequities_memo_sbe_v1_13.replay_complete_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Rejected Message: 24X Tcp Replay Rejected Message
 
 n24x_24xequities_memo_sbe_v1_13.replay_rejected_message = {}
@@ -5927,7 +5927,7 @@ n24x_24xequities_memo_sbe_v1_13.replay_rejected_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Begin Message: 24X Tcp Replay Begin Message
 
 n24x_24xequities_memo_sbe_v1_13.replay_begin_message = {}
@@ -5973,7 +5973,7 @@ n24x_24xequities_memo_sbe_v1_13.replay_begin_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session Message: 24X Tcp Start of Session Message
 
 n24x_24xequities_memo_sbe_v1_13.start_of_session_message = {}
@@ -6015,7 +6015,7 @@ n24x_24xequities_memo_sbe_v1_13.start_of_session_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: 24X Tcp Login Rejected Message
 
 n24x_24xequities_memo_sbe_v1_13.login_rejected_message = {}
@@ -6057,7 +6057,7 @@ n24x_24xequities_memo_sbe_v1_13.login_rejected_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: 24X Tcp Login Accepted Message
 
 n24x_24xequities_memo_sbe_v1_13.login_accepted_message = {}
@@ -6099,7 +6099,7 @@ n24x_24xequities_memo_sbe_v1_13.login_accepted_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Data: Session message body sent by 24X to the firm, dispatched on the message type
 
 n24x_24xequities_memo_sbe_v1_13.server_data = {}
@@ -6128,7 +6128,7 @@ n24x_24xequities_memo_sbe_v1_13.server_data.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Tcp Common Header
 
 n24x_24xequities_memo_sbe_v1_13.common_header = {}
@@ -6174,7 +6174,7 @@ n24x_24xequities_memo_sbe_v1_13.common_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: 24X Tcp packet sent by 24X to the firm
 
 n24x_24xequities_memo_sbe_v1_13.server_packet = {}
@@ -6200,7 +6200,7 @@ n24x_24xequities_memo_sbe_v1_13.server_packet.dissect = function(buffer, packet,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request Message
 
 n24x_24xequities_memo_sbe_v1_13.mass_cancel_request_message = {}
@@ -6266,7 +6266,7 @@ n24x_24xequities_memo_sbe_v1_13.mass_cancel_request_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message
 
 n24x_24xequities_memo_sbe_v1_13.order_cancel_request_message = {}
@@ -6324,7 +6324,7 @@ n24x_24xequities_memo_sbe_v1_13.order_cancel_request_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Replace Request Message
 
 n24x_24xequities_memo_sbe_v1_13.order_cancel_replace_request_message = {}
@@ -6410,7 +6410,7 @@ n24x_24xequities_memo_sbe_v1_13.order_cancel_replace_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Single Message
 
 n24x_24xequities_memo_sbe_v1_13.new_order_single_message = {}
@@ -6597,7 +6597,7 @@ n24x_24xequities_memo_sbe_v1_13.new_order_single_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Memo message body sent by the firm to 24X
 
 n24x_24xequities_memo_sbe_v1_13.client_payload = {}
@@ -6620,7 +6620,7 @@ n24x_24xequities_memo_sbe_v1_13.client_payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sbe Message: Sbe message sent by the firm to 24X
 
 n24x_24xequities_memo_sbe_v1_13.client_sbe_message = {}
@@ -6678,7 +6678,7 @@ n24x_24xequities_memo_sbe_v1_13.client_sbe_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: 24X Tcp unsequenced message
 
 n24x_24xequities_memo_sbe_v1_13.unsequenced_message = {}
@@ -6725,7 +6725,7 @@ n24x_24xequities_memo_sbe_v1_13.unsequenced_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Request Message: 24X Tcp Stream Request message
 
 n24x_24xequities_memo_sbe_v1_13.stream_request_message = {}
@@ -6771,7 +6771,7 @@ n24x_24xequities_memo_sbe_v1_13.stream_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay All Request Message: 24X Tcp Replay All Request message
 
 n24x_24xequities_memo_sbe_v1_13.replay_all_request_message = {}
@@ -6813,7 +6813,7 @@ n24x_24xequities_memo_sbe_v1_13.replay_all_request_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: 24X Tcp Replay Request message
 
 n24x_24xequities_memo_sbe_v1_13.replay_request_message = {}
@@ -6863,7 +6863,7 @@ n24x_24xequities_memo_sbe_v1_13.replay_request_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: 24X Tcp Login message
 
 n24x_24xequities_memo_sbe_v1_13.login_request_message = {}
@@ -6909,7 +6909,7 @@ n24x_24xequities_memo_sbe_v1_13.login_request_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Data: Session message body sent by the firm to 24X, dispatched on the message type
 
 n24x_24xequities_memo_sbe_v1_13.client_data = {}
@@ -6933,7 +6933,7 @@ n24x_24xequities_memo_sbe_v1_13.client_data.dissect = function(buffer, offset, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: 24X Tcp packet sent by the firm to 24X
 
 n24x_24xequities_memo_sbe_v1_13.client_packet = {}

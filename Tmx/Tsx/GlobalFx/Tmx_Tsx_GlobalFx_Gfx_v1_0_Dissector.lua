@@ -136,7 +136,7 @@ end
 -- Tmx Tsx GlobalFx Gfx 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Exponent: Power of ten the Bid Price mantissa is multiplied by, for example -5 for
 -- 0.00001
 
@@ -165,7 +165,7 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Mantissa: Bid Price mantissa, which Bid Price Exponent scales. Zero for Tier Status Z
 
 tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa = {}
@@ -193,7 +193,7 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency 1: Base currency
 
 tmx_tsx_globalfx_gfx_v1_0.currency_1 = {}
@@ -245,7 +245,7 @@ tmx_tsx_globalfx_gfx_v1_0.currency_1.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency 2: Counter currency
 
 tmx_tsx_globalfx_gfx_v1_0.currency_2 = {}
@@ -297,7 +297,7 @@ tmx_tsx_globalfx_gfx_v1_0.currency_2.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Identifies the datagram type
 
 tmx_tsx_globalfx_gfx_v1_0.msg_type = {}
@@ -325,7 +325,7 @@ tmx_tsx_globalfx_gfx_v1_0.msg_type.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Tiers: Number of repeating groups following
 
 tmx_tsx_globalfx_gfx_v1_0.number_of_tiers = {}
@@ -353,7 +353,7 @@ tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Exponent: Power of ten the Offer Price mantissa is multiplied by
 
 tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent = {}
@@ -381,7 +381,7 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price Mantissa: Offer Price mantissa, which Offer Price Exponent scales. Zero for Tier
 -- Status Z
 
@@ -410,7 +410,7 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Terms: Which currency the Tier Size is in and which way the prices are quoted. The section
 -- 3.3 example leaves it zero in every tier, though section 3 states only D and I
 
@@ -444,7 +444,7 @@ tmx_tsx_globalfx_gfx_v1_0.price_terms.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence Number within this Stream Id
 
 tmx_tsx_globalfx_gfx_v1_0.sequence_number = {}
@@ -472,7 +472,7 @@ tmx_tsx_globalfx_gfx_v1_0.sequence_number.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Stream Id, which changes when the sequence number resets
 
 tmx_tsx_globalfx_gfx_v1_0.stream_id = {}
@@ -500,7 +500,7 @@ tmx_tsx_globalfx_gfx_v1_0.stream_id.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tier Size: Size Tier, not shifted
 
 tmx_tsx_globalfx_gfx_v1_0.tier_size = {}
@@ -528,7 +528,7 @@ tmx_tsx_globalfx_gfx_v1_0.tier_size.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tier Status: Whether a reference price is available at this size tier
 
 tmx_tsx_globalfx_gfx_v1_0.tier_status = {}
@@ -561,7 +561,7 @@ tmx_tsx_globalfx_gfx_v1_0.tier_status.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time in microseconds since Jan 1, 1970
 
 tmx_tsx_globalfx_gfx_v1_0.timestamp = {}
@@ -589,7 +589,7 @@ tmx_tsx_globalfx_gfx_v1_0.timestamp.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused 1: Reserved for future use
 
 tmx_tsx_globalfx_gfx_v1_0.unused_1 = {}
@@ -617,7 +617,7 @@ tmx_tsx_globalfx_gfx_v1_0.unused_1.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unused 2: Reserved for future use
 
 tmx_tsx_globalfx_gfx_v1_0.unused_2 = {}
@@ -645,7 +645,7 @@ tmx_tsx_globalfx_gfx_v1_0.unused_2.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valid For Seconds: Time to live for the prices in this datagram, zero if periodic refresh is not
 -- enabled
 
@@ -679,7 +679,7 @@ end
 -- Dissect Tmx Tsx GlobalFx Gfx 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Offer Price: Offer Price mantissa, which Offer Price Exponent scales. Zero for Tier Status Z
 
 tmx_tsx_globalfx_gfx_v1_0.offer_price = {}
@@ -725,7 +725,7 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Bid Price mantissa, which Bid Price Exponent scales. Zero for Tier Status Z
 
 tmx_tsx_globalfx_gfx_v1_0.bid_price = {}
@@ -771,7 +771,7 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Tier: Bid and offer reference prices at one pre-configured size tier
 
 tmx_tsx_globalfx_gfx_v1_0.size_tier = {}
@@ -835,7 +835,7 @@ tmx_tsx_globalfx_gfx_v1_0.size_tier.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Fx Spot: Reports a bid and offer reference price at each pre-configured size tier
 -- for a currency pair
 
@@ -940,7 +940,7 @@ tmx_tsx_globalfx_gfx_v1_0.reference_price_fx_spot.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Datagram Body: The datagram the packet dispatches to, chosen by its Msg Type.
 
 tmx_tsx_globalfx_gfx_v1_0.datagram_body = {}
@@ -960,7 +960,7 @@ tmx_tsx_globalfx_gfx_v1_0.datagram_body.dissect = function(buffer, offset, packe
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Tmx Global Fx Udp packet
 
 tmx_tsx_globalfx_gfx_v1_0.packet = {}

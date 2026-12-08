@@ -254,7 +254,7 @@ end
 -- Miax OnyxFutures ExpressInterface Fei 1.0.c Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account: Customer ID defined by the firm
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.account = {}
@@ -300,7 +300,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.account.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Action to be taken for the specified Scope:
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.action = {}
@@ -335,7 +335,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.action.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol = {}
@@ -363,7 +363,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reason
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason = {}
@@ -419,7 +419,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Status: Status
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status = {}
@@ -496,7 +496,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Firm specified unique order ID
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.client_order_id = {}
@@ -542,7 +542,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.client_order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Send Time: Firm’s send time
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.client_send_time = {}
@@ -570,7 +570,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.client_send_time.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Trade Id: Exchange assigned unique Complex Trade ID.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id = {}
@@ -598,7 +598,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: issued by MIAX Futures Exchange during initial setup
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.computer_id = {}
@@ -623,7 +623,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.computer_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number = {}
@@ -651,7 +651,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cti Code: CTI Code values
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code = {}
@@ -686,7 +686,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Order Handling Instruction: Customer Order Handling Instruction:
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction = {}
@@ -723,7 +723,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number = {}
@@ -751,7 +751,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Exchange assigned unique Execution ID. See notes below for details.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id = {}
@@ -779,7 +779,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: the highest sequence number that the server currently has for the client
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number = {}
@@ -807,7 +807,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument ID mapped to a given Instrument assigned by MIAX Futures Onyx
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id = {}
@@ -835,7 +835,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Net Price: Net Price of this execution
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price = {}
@@ -869,7 +869,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Price: Match price if the order had not been prevented from execution by Self Trade
 -- Protection.
 
@@ -904,7 +904,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.last_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Size: Number of contracts that would have matched if the order had not been prevented from
 -- execution by Self Trade Protection.
 
@@ -933,7 +933,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.last_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Size of the order that is still open
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty = {}
@@ -961,7 +961,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio for the specified instrument
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio = {}
@@ -989,7 +989,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Please refer to MIAX Onyx Futures Liquidity Indicator Codes document
 -- (available on the MIAX website) for the list of codes.
 
@@ -1036,7 +1036,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.liquidity_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.login_status = {}
@@ -1086,7 +1086,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.login_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason = {}
@@ -1127,7 +1127,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.logout_text = {}
@@ -1148,7 +1148,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.logout_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Status: Status
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status = {}
@@ -1216,7 +1216,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Engine Time: Time at which this message was generated by the Matching Engine
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.matching_engine_time = {}
@@ -1244,7 +1244,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.matching_engine_time.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum fill quantity
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty = {}
@@ -1272,7 +1272,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Status: Status
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status = {}
@@ -1391,7 +1391,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mp Id: Five character MPID of the Firm whose order is sent
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.mp_id = {}
@@ -1416,7 +1416,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.mp_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of strategy legs. The fields below (marked with →) are repeated for each
 -- specified leg
 
@@ -1445,7 +1445,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.number_of_legs.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operator Id: This must contain a 2 to 18 character Operator.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.operator_id = {}
@@ -1491,7 +1491,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.operator_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operator Location: The location associated with Operator ID
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.operator_location = {}
@@ -1537,7 +1537,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.operator_location.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Expiry Date: GTD Order Expiry date, set to zero for all other tifs
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date = {}
@@ -1570,7 +1570,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Exchange assigned unique order ID when order is accepted.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_id = {}
@@ -1598,7 +1598,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status: Status
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_status = {}
@@ -1744,7 +1744,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_type = {}
@@ -1779,7 +1779,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Client Order Id: Target Client Order ID that is being modified
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.original_client_order_id = {}
@@ -1825,7 +1825,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.original_client_order_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.price = {}
@@ -1859,7 +1859,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Group Code: Product Group Code: e.g. MWE for Hard Red Spring Wheat Standard Deliverable
 -- (5000 Bushels)
 
@@ -1906,7 +1906,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.product_group_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Type: Product Type:
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.product_type = {}
@@ -1941,7 +1941,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.product_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Purge Group: Customer specified purge group
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.purge_group = {}
@@ -1984,7 +1984,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.purge_group.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number = {}
@@ -2012,7 +2012,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or zero to log into
 -- the currently active session
 
@@ -2041,7 +2041,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.requested_session.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved for future use.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10 = {}
@@ -2069,7 +2069,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16 = {}
@@ -2097,7 +2097,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 32: Reserved for future use
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32 = {}
@@ -2125,7 +2125,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8 = {}
@@ -2153,7 +2153,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 9: For future use.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9 = {}
@@ -2181,7 +2181,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Scope: Mass-Cancel Scope:
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.scope = {}
@@ -2216,7 +2216,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.scope.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Protection Group: Customer specified protection group, if empty string, group is not
 -- specified
 
@@ -2263,7 +2263,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection_group.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this sequenced data packet
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number = {}
@@ -2291,7 +2291,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: SesM sequenced message type
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type = {}
@@ -2334,7 +2334,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length = {}
@@ -2362,7 +2362,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: Code identifying this packet type
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type = {}
@@ -2404,7 +2404,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: SesM protocol version: 1.0 (right padded with spaces)
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_version = {}
@@ -2429,7 +2429,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_version.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: MIAX Futures Onyx assigned ID for the current trading session for the Matching Engine
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.session_id = {}
@@ -2457,7 +2457,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.session_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Trade Id: Exchange assigned unique Simple Trade ID. See notes below for details.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id = {}
@@ -2485,7 +2485,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Binary S 4: New size of the order if size is being modified
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4 = {}
@@ -2513,7 +2513,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size Binary U 4: Number of contracts to buy/sell.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4 = {}
@@ -2541,7 +2541,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number = {}
@@ -2569,7 +2569,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Order Trigger Price: Stop Order Trigger Price. Ignored if not a stop order.
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price = {}
@@ -2603,7 +2603,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Creation Status: Status
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status = {}
@@ -2677,7 +2677,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.system_status = {}
@@ -2713,7 +2713,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.system_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Memo: Clearing Text Memo
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.text_memo = {}
@@ -2759,7 +2759,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.text_memo.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force = {}
@@ -2795,7 +2795,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Business Trade Date
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date = {}
@@ -2823,7 +2823,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Status: Possible values:
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status = {}
@@ -2857,7 +2857,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Collar Dollar Value: Custom Dollar Value Trading Collar Protection
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value = {}
@@ -2891,7 +2891,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: SesM unsequenced message type
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type = {}
@@ -2932,7 +2932,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Status: Order status update
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.update_status = {}
@@ -2964,7 +2964,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.update_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX Futures Exchange during initial setup
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.username = {}
@@ -2989,7 +2989,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.username.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: FEI version
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.version = {}
@@ -3019,7 +3019,7 @@ end
 -- Dissect Miax OnyxFutures ExpressInterface Fei 1.0.c
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -3039,7 +3039,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.client_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -3059,7 +3059,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.server_heartbeat.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The SesM server sends an End of Session packet to denote that the current session
 -- is finished
 
@@ -3079,7 +3079,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.end_of_session.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -3140,7 +3140,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.goodbye_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -3201,7 +3201,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.logout_request.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
 -- range of packets
 
@@ -3248,7 +3248,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.retransmission_request.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The SesM server sends a Login response packet in response a Login
 -- request packet from the client
 
@@ -3268,7 +3268,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.synchronization_complete.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response a Login request packet
 -- from the client
 
@@ -3319,7 +3319,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.login_response.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -3382,7 +3382,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.login_request.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Creation Response Message: response to the Strategy Creation Request
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_response_message = {}
@@ -3448,7 +3448,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_response_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Leg: Number of Legs
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_leg = {}
@@ -3508,7 +3508,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_leg.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Creation Request: create a Complex Strategy order
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_request = {}
@@ -3598,7 +3598,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_request.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Response: used to inform the Firm about the status of their previous Mass Cancel
 -- Request
 
@@ -3661,7 +3661,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_response.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mass Cancel Request: request the cancellation of all orders based on the requested scope and the
 -- provided criteria
 
@@ -3756,7 +3756,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_request.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Response: provides response to an Order Cancel Request
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_order_response = {}
@@ -3830,7 +3830,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_order_response.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Request Message: a cancel request for a resting order
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_order_request_message = {}
@@ -3908,7 +3908,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_order_request_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Response: Acknowledgement for a Modify Order Request accepted by MIAX Futures Onyx
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.modify_order_response = {}
@@ -3986,7 +3986,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.modify_order_response.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Order Indicators: Additional Order Indicators Flags
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators = {}
@@ -4048,7 +4048,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Request Message: use this format to send a request to modify a resting order
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.modify_order_request_message = {}
@@ -4154,7 +4154,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.modify_order_request_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Response Message: An acknowledgement for a New Order Request accepted by MIAX Futures
 -- Onyx
 
@@ -4225,7 +4225,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.new_order_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Self Trade Protection
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection = {}
@@ -4276,7 +4276,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Instructions
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions = {}
@@ -4324,7 +4324,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Request Message: use this format to send a single New Order Request
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.new_order_request_message = {}
@@ -4462,7 +4462,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.new_order_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message = {}
@@ -4491,7 +4491,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-level protocol
 
@@ -4547,7 +4547,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Execution Notification: used to notify the firms of their Complex order executions
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.complex_execution_notification = {}
@@ -4629,7 +4629,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.complex_execution_notification.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Execution Notification: used to notify the firms of their Simple order executions, trade
 -- corrections and cancellations
 
@@ -4748,7 +4748,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.simple_execution_notification.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Status Update Notification: used to notify the firms about order status updates
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_status_update_notification = {}
@@ -4810,7 +4810,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_status_update_notification.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reduce Size Order Notification: used when Cancel Order Request is accepted by MIAX Futures
 -- Onyx or when unsolicited order cancels or order size reductions are to be notified to firms
 
@@ -4905,7 +4905,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reduce_size_order_notificati
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Notification: published whenever a Modify Order Request is accepted by MIAX Futures
 -- Onyx
 
@@ -5024,7 +5024,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.modify_order_notification.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Notification: published whenever New Order Request is accepted by MIAX Futures Onyx
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.new_order_notification = {}
@@ -5170,7 +5170,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.new_order_notification.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Notification Message: published whenever system state events take place
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.system_state_notification_message = {}
@@ -5232,7 +5232,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.system_state_notification_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message = {}
@@ -5263,7 +5263,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The SesM server uses Sequenced data packets to send all messages that must
 -- be recoverable by the client in case of a connection loss
 
@@ -5322,7 +5322,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_data_packet.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_payload = {}
@@ -5352,7 +5352,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_header = {}
@@ -5398,7 +5398,7 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_tcp_packet = {}
@@ -5479,7 +5479,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: SesM Packet
 
 miax_onyxfutures_expressinterface_fei_v1_0_c.packet = {}

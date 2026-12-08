@@ -235,7 +235,7 @@ end
 -- Cboe C1Options Flex Spin 1.1.30 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Put Indicator: Call/Put indicator
 
 cboe_c1options_flex_spin_v1_1_30.call_put_indicator = {}
@@ -268,7 +268,7 @@ cboe_c1options_flex_spin_v1_1_30.call_put_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Id: Complex Instrument ID right padded with spaces.
 
 cboe_c1options_flex_spin_v1_1_30.complex_instrument_id = {}
@@ -293,7 +293,7 @@ cboe_c1options_flex_spin_v1_1_30.complex_instrument_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Type: 4 character field. Character 1: Complex Option Type. Characters 2-4:
 -- Reserved.
 
@@ -319,7 +319,7 @@ cboe_c1options_flex_spin_v1_1_30.complex_instrument_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Creation Day: Two digit creation day of the month. Valid only for Cliquet, otherwise space
 -- padded.
 
@@ -345,7 +345,7 @@ cboe_c1options_flex_spin_v1_1_30.creation_day.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Day: Two digit day
 
 cboe_c1options_flex_spin_v1_1_30.day = {}
@@ -370,7 +370,7 @@ cboe_c1options_flex_spin_v1_1_30.day.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Decimal Strike: Decimal strike (if not percentage) left padded with zero. If percentage, field is
 -- space padded.
 
@@ -396,7 +396,7 @@ cboe_c1options_flex_spin_v1_1_30.decimal_strike.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dollar Strike: Dollar strike (if not percentage) left padded with zero. If percentage, field is
 -- space padded.
 
@@ -422,7 +422,7 @@ cboe_c1options_flex_spin_v1_1_30.dollar_strike.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Epoch Time: Number of whole seconds since the Epoch (midnight January 1, 1970 UTC).
 
 cboe_c1options_flex_spin_v1_1_30.epoch_time = {}
@@ -450,7 +450,7 @@ cboe_c1options_flex_spin_v1_1_30.epoch_time.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style: Exercise style indicator
 
 cboe_c1options_flex_spin_v1_1_30.exercise_style = {}
@@ -483,7 +483,7 @@ cboe_c1options_flex_spin_v1_1_30.exercise_style.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_c1options_flex_spin_v1_1_30.feed_symbol = {}
@@ -508,7 +508,7 @@ cboe_c1options_flex_spin_v1_1_30.feed_symbol.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_c1options_flex_spin_v1_1_30.filler = {}
@@ -533,7 +533,7 @@ cboe_c1options_flex_spin_v1_1_30.filler.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gth Trading Status: GTH Trading Status indicator
 
 cboe_c1options_flex_spin_v1_1_30.gth_trading_status = {}
@@ -567,7 +567,7 @@ cboe_c1options_flex_spin_v1_1_30.gth_trading_status.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Count: Number of Symbol Mapping and Complex Instrument Definition Expanded (if
 -- applicable) messages which will be contained in this spin.
 
@@ -596,7 +596,7 @@ cboe_c1options_flex_spin_v1_1_30.instrument_count.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Status: Accepted or reason for reject.
 
 cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status = {}
@@ -630,7 +630,7 @@ cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Count: The number of legs in the complex instrument. The maximum number of legs is 100.
 
 cboe_c1options_flex_spin_v1_1_30.leg_count = {}
@@ -658,7 +658,7 @@ cboe_c1options_flex_spin_v1_1_30.leg_count.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio: Leg ratio (positive for buy-side, negative for sell-side).
 
 cboe_c1options_flex_spin_v1_1_30.leg_ratio = {}
@@ -686,7 +686,7 @@ cboe_c1options_flex_spin_v1_1_30.leg_ratio.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Security Type: The instrument type of this leg.
 
 cboe_c1options_flex_spin_v1_1_30.leg_security_type = {}
@@ -720,7 +720,7 @@ cboe_c1options_flex_spin_v1_1_30.leg_security_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Symbol: FLEX Symbol, right padded with spaces.
 
 cboe_c1options_flex_spin_v1_1_30.leg_symbol = {}
@@ -745,7 +745,7 @@ cboe_c1options_flex_spin_v1_1_30.leg_symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -774,7 +774,7 @@ cboe_c1options_flex_spin_v1_1_30.length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject.
 
 cboe_c1options_flex_spin_v1_1_30.login_response_status = {}
@@ -809,7 +809,7 @@ cboe_c1options_flex_spin_v1_1_30.login_response_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages required to define the complex instrument.
 
 cboe_c1options_flex_spin_v1_1_30.message_count = {}
@@ -837,7 +837,7 @@ cboe_c1options_flex_spin_v1_1_30.message_count.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Leg Count: The number of legs in this message.
 
 cboe_c1options_flex_spin_v1_1_30.message_leg_count = {}
@@ -865,7 +865,7 @@ cboe_c1options_flex_spin_v1_1_30.message_leg_count.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_c1options_flex_spin_v1_1_30.message_length = {}
@@ -893,7 +893,7 @@ cboe_c1options_flex_spin_v1_1_30.message_length.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Number: Message number of the message count, e.g. 1 of 5.
 
 cboe_c1options_flex_spin_v1_1_30.message_number = {}
@@ -921,7 +921,7 @@ cboe_c1options_flex_spin_v1_1_30.message_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_c1options_flex_spin_v1_1_30.message_type = {}
@@ -992,7 +992,7 @@ cboe_c1options_flex_spin_v1_1_30.message_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Month: Two digit month
 
 cboe_c1options_flex_spin_v1_1_30.month = {}
@@ -1017,7 +1017,7 @@ cboe_c1options_flex_spin_v1_1_30.month.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Observation Day: Two digit observation day of month. Valid only for Asian and Cliquet options,
 -- otherwise space padded.
 
@@ -1043,7 +1043,7 @@ cboe_c1options_flex_spin_v1_1_30.observation_day.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Always zero.
 
 cboe_c1options_flex_spin_v1_1_30.order_count = {}
@@ -1071,7 +1071,7 @@ cboe_c1options_flex_spin_v1_1_30.order_count.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Root: OSI Root right padded with spaces.
 
 cboe_c1options_flex_spin_v1_1_30.osi_root = {}
@@ -1096,7 +1096,7 @@ cboe_c1options_flex_spin_v1_1_30.osi_root.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol
 
 cboe_c1options_flex_spin_v1_1_30.osi_symbol = {}
@@ -1121,7 +1121,7 @@ cboe_c1options_flex_spin_v1_1_30.osi_symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe.
 
 cboe_c1options_flex_spin_v1_1_30.password = {}
@@ -1146,7 +1146,7 @@ cboe_c1options_flex_spin_v1_1_30.password.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage: Percentage when strike and price is percentage based (implied 4 decimal places).
 -- Otherwise zero.
 
@@ -1175,7 +1175,7 @@ cboe_c1options_flex_spin_v1_1_30.percentage.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 cboe_c1options_flex_spin_v1_1_30.reserved_1 = {}
@@ -1203,7 +1203,7 @@ cboe_c1options_flex_spin_v1_1_30.reserved_1.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved
 
 cboe_c1options_flex_spin_v1_1_30.reserved_2 = {}
@@ -1231,7 +1231,7 @@ cboe_c1options_flex_spin_v1_1_30.reserved_2.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Return Cap Percentage: Return cap percentage (implied 2 decimal places). Valid only for Cliquet,
 -- otherwise zero.
 
@@ -1260,7 +1260,7 @@ cboe_c1options_flex_spin_v1_1_30.return_cap_percentage.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved
 
 cboe_c1options_flex_spin_v1_1_30.second_reserved_1 = {}
@@ -1288,7 +1288,7 @@ cboe_c1options_flex_spin_v1_1_30.second_reserved_1.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_c1options_flex_spin_v1_1_30.sequence = {}
@@ -1316,7 +1316,7 @@ cboe_c1options_flex_spin_v1_1_30.sequence.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe.
 
 cboe_c1options_flex_spin_v1_1_30.session_sub_id = {}
@@ -1341,7 +1341,7 @@ cboe_c1options_flex_spin_v1_1_30.session_sub_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement type indicator
 
 cboe_c1options_flex_spin_v1_1_30.settlement_type = {}
@@ -1376,7 +1376,7 @@ cboe_c1options_flex_spin_v1_1_30.settlement_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject. All non-A status codes should be interpreted
 -- as a reject.
 
@@ -1411,7 +1411,7 @@ cboe_c1options_flex_spin_v1_1_30.spin_response_status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_c1options_flex_spin_v1_1_30.symbol = {}
@@ -1436,7 +1436,7 @@ cboe_c1options_flex_spin_v1_1_30.symbol.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: Symbol condition indicator
 
 cboe_c1options_flex_spin_v1_1_30.symbol_condition = {}
@@ -1469,7 +1469,7 @@ cboe_c1options_flex_spin_v1_1_30.symbol_condition.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day.
 
 cboe_c1options_flex_spin_v1_1_30.time = {}
@@ -1507,7 +1507,7 @@ cboe_c1options_flex_spin_v1_1_30.time.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_c1options_flex_spin_v1_1_30.time_offset = {}
@@ -1535,7 +1535,7 @@ cboe_c1options_flex_spin_v1_1_30.time_offset.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status indicator
 
 cboe_c1options_flex_spin_v1_1_30.trading_status = {}
@@ -1570,7 +1570,7 @@ cboe_c1options_flex_spin_v1_1_30.trading_status.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces. All spaces if not available or
 -- not applicable.
 
@@ -1606,7 +1606,7 @@ cboe_c1options_flex_spin_v1_1_30.underlying.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_c1options_flex_spin_v1_1_30.unit = {}
@@ -1634,7 +1634,7 @@ cboe_c1options_flex_spin_v1_1_30.unit.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe.
 
 cboe_c1options_flex_spin_v1_1_30.username = {}
@@ -1659,7 +1659,7 @@ cboe_c1options_flex_spin_v1_1_30.username.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Year: Two digit year
 
 cboe_c1options_flex_spin_v1_1_30.year = {}
@@ -1684,7 +1684,7 @@ cboe_c1options_flex_spin_v1_1_30.year.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_c1options_flex_spin_v1_1_30.timestamp = {}
@@ -1758,7 +1758,7 @@ end
 -- Dissect Cboe C1Options Flex Spin 1.1.30
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of a FLEX options instrument.
 
@@ -1837,7 +1837,7 @@ cboe_c1options_flex_spin_v1_1_30.trading_status_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Flex Leg: Repeating leg definition for complex FLEX instruments. Repeats Message Leg
 -- Count times.
 
@@ -1894,7 +1894,7 @@ cboe_c1options_flex_spin_v1_1_30.complex_flex_leg.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Flex Instrument Definition Message: A Complex FLEX Instrument Definition message
 -- represents a complex instrument that is available to place orders.
 
@@ -1986,7 +1986,7 @@ cboe_c1options_flex_spin_v1_1_30.complex_flex_instrument_definition_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bit Fields
 
 cboe_c1options_flex_spin_v1_1_30.bit_fields = {}
@@ -2034,7 +2034,7 @@ cboe_c1options_flex_spin_v1_1_30.bit_fields.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flex Instrument Definition Message: A FLEX Instrument Definition message represents an instrument
 -- that is available to place orders.
 
@@ -2145,7 +2145,7 @@ cboe_c1options_flex_spin_v1_1_30.flex_instrument_definition_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A Symbol Mapping message is used to map the 6 character multicast feed
 -- symbol field to an OSI symbol and Underlying.
 
@@ -2200,7 +2200,7 @@ cboe_c1options_flex_spin_v1_1_30.symbol_mapping_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a FLEX event for a
 -- given clock second.
 
@@ -2254,7 +2254,7 @@ cboe_c1options_flex_spin_v1_1_30.time_message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Finished Message: The Instrument Definition Finished message is sent to
 -- indicate that all Symbol Mapping and Complex Instrument Definition Expanded messages for this
 -- unit have been sent. An Instrument Definition Finished message is only sent if an Instrument
@@ -2276,7 +2276,7 @@ cboe_c1options_flex_spin_v1_1_30.instrument_definition_finished_message.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Message: The Instrument Definition Response message is sent in
 -- response to a user's Instrument Definition Request message indicating whether a spin will be
 -- sent.
@@ -2328,7 +2328,7 @@ cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Request Message: The Instrument Definition Request message is used by a
 -- user's process to request transmission of this unit's Symbol Mappings and Complex Instrument
 -- Definitions. All Symbol Mapping messages will be sent before Complex Instrument Definition
@@ -2373,7 +2373,7 @@ cboe_c1options_flex_spin_v1_1_30.instrument_definition_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
 -- spin requested have been sent. A Spin Finished message is only sent if a Spin Request was not
 -- rejected. Upon receipt of a Spin Finished message, any buffered multicast messages should be
@@ -2418,7 +2418,7 @@ cboe_c1options_flex_spin_v1_1_30.spin_finished_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: The Spin Response message is sent in response to a user's Spin Request
 -- message indicating whether a spin will be sent.
 
@@ -2469,7 +2469,7 @@ cboe_c1options_flex_spin_v1_1_30.spin_response_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: The Spin Request message is used by a user's process to request
 -- transmission of a spin of the unit's order book.
 
@@ -2512,7 +2512,7 @@ cboe_c1options_flex_spin_v1_1_30.spin_request_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: The Spin Image Available message is sent once per second and
 -- indicates through what sequence number a spin is available.
 
@@ -2555,7 +2555,7 @@ cboe_c1options_flex_spin_v1_1_30.spin_image_available_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
 -- in response to a Login message. The status field is used to reflect an accepted login or the
 -- reason the session was not accepted. If login fails, the connection will be dropped after the
@@ -2600,7 +2600,7 @@ cboe_c1options_flex_spin_v1_1_30.login_response_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is the first message sent to the Spin Server by a user's process
 -- after the connection to the Spin Server is established. Failure to login before sending any other
 -- message type will result in the connection being dropped by the Spin Server. The format of the
@@ -2657,7 +2657,7 @@ cboe_c1options_flex_spin_v1_1_30.login_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c1options_flex_spin_v1_1_30.payload = {}
@@ -2724,7 +2724,7 @@ cboe_c1options_flex_spin_v1_1_30.payload.dissect = function(buffer, offset, pack
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_c1options_flex_spin_v1_1_30.message_header = {}
@@ -2770,7 +2770,7 @@ cboe_c1options_flex_spin_v1_1_30.message_header.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_c1options_flex_spin_v1_1_30.message = {}
@@ -2834,7 +2834,7 @@ cboe_c1options_flex_spin_v1_1_30.message.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_c1options_flex_spin_v1_1_30.heartbeat = {}
@@ -2853,7 +2853,7 @@ cboe_c1options_flex_spin_v1_1_30.heartbeat.dissect = function(buffer, offset, pa
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_c1options_flex_spin_v1_1_30.messages = {}
@@ -2881,7 +2881,7 @@ cboe_c1options_flex_spin_v1_1_30.messages.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_c1options_flex_spin_v1_1_30.packet_header = {}
@@ -2935,7 +2935,7 @@ cboe_c1options_flex_spin_v1_1_30.packet_header.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_c1options_flex_spin_v1_1_30.packet = {}

@@ -165,7 +165,7 @@ end
 -- Currenex CurrenexForex OrderService Cbp 26 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ack Status: New Order acknowledge type
 
 currenex_currenexforex_orderservice_cbp_v26.ack_status = {}
@@ -210,7 +210,7 @@ currenex_currenexforex_orderservice_cbp_v26.ack_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aggressor Flag
 
 currenex_currenexforex_orderservice_cbp_v26.aggressor_flag = {}
@@ -255,7 +255,7 @@ currenex_currenexforex_orderservice_cbp_v26.aggressor_flag.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq No: First sequence number to resend
 
 currenex_currenexforex_orderservice_cbp_v26.begin_seq_no = {}
@@ -283,7 +283,7 @@ currenex_currenexforex_orderservice_cbp_v26.begin_seq_no.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Order Id: Client order ID
 
 currenex_currenexforex_orderservice_cbp_v26.cl_order_id = {}
@@ -311,7 +311,7 @@ currenex_currenexforex_orderservice_cbp_v26.cl_order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Reject error code
 
 currenex_currenexforex_orderservice_cbp_v26.error_code = {}
@@ -339,7 +339,7 @@ currenex_currenexforex_orderservice_cbp_v26.error_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etx: End of Currenex message
 
 currenex_currenexforex_orderservice_cbp_v26.etx = {}
@@ -367,7 +367,7 @@ currenex_currenexforex_orderservice_cbp_v26.etx.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Broker: Broker code
 
 currenex_currenexforex_orderservice_cbp_v26.exec_broker = {}
@@ -392,7 +392,7 @@ currenex_currenexforex_orderservice_cbp_v26.exec_broker.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Execution Type
 
 currenex_currenexforex_orderservice_cbp_v26.exec_type = {}
@@ -434,7 +434,7 @@ currenex_currenexforex_orderservice_cbp_v26.exec_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Trade identifier
 
 currenex_currenexforex_orderservice_cbp_v26.execution_id = {}
@@ -459,7 +459,7 @@ currenex_currenexforex_orderservice_cbp_v26.execution_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expire Type
 
 currenex_currenexforex_orderservice_cbp_v26.expire_type = {}
@@ -504,7 +504,7 @@ currenex_currenexforex_orderservice_cbp_v26.expire_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Amt: Filled amount
 
 currenex_currenexforex_orderservice_cbp_v26.fill_amt = {}
@@ -538,7 +538,7 @@ currenex_currenexforex_orderservice_cbp_v26.fill_amt.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Rate: Filled rate
 
 currenex_currenexforex_orderservice_cbp_v26.fill_rate = {}
@@ -572,7 +572,7 @@ currenex_currenexforex_orderservice_cbp_v26.fill_rate.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument code string
 
 currenex_currenexforex_orderservice_cbp_v26.instrument_id = {}
@@ -597,7 +597,7 @@ currenex_currenexforex_orderservice_cbp_v26.instrument_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Index: Numeric instrument identifier
 
 currenex_currenexforex_orderservice_cbp_v26.instrument_index = {}
@@ -625,7 +625,7 @@ currenex_currenexforex_orderservice_cbp_v26.instrument_index.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type
 
 currenex_currenexforex_orderservice_cbp_v26.instrument_type = {}
@@ -670,7 +670,7 @@ currenex_currenexforex_orderservice_cbp_v26.instrument_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Amt: Remaining amount
 
 currenex_currenexforex_orderservice_cbp_v26.leaves_amt = {}
@@ -704,7 +704,7 @@ currenex_currenexforex_orderservice_cbp_v26.leaves_amt.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of message being sent
 
 currenex_currenexforex_orderservice_cbp_v26.message_type = {}
@@ -753,7 +753,7 @@ currenex_currenexforex_orderservice_cbp_v26.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Amt: Minimum fill amount
 
 currenex_currenexforex_orderservice_cbp_v26.min_amt = {}
@@ -787,7 +787,7 @@ currenex_currenexforex_orderservice_cbp_v26.min_amt.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Cl Order Id: Cancel request client order ID
 
 currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id = {}
@@ -815,7 +815,7 @@ currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: Next expected message sequence number
 
 currenex_currenexforex_orderservice_cbp_v26.new_seq_no = {}
@@ -843,7 +843,7 @@ currenex_currenexforex_orderservice_cbp_v26.new_seq_no.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Amt: Order amount (scaled)
 
 currenex_currenexforex_orderservice_cbp_v26.order_amt = {}
@@ -877,7 +877,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_amt.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Assigned server order ID
 
 currenex_currenexforex_orderservice_cbp_v26.order_id = {}
@@ -905,7 +905,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type
 
 currenex_currenexforex_orderservice_cbp_v26.order_type = {}
@@ -950,7 +950,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Order Id: Original client order ID
 
 currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id = {}
@@ -978,7 +978,7 @@ currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: User password
 
 currenex_currenexforex_orderservice_cbp_v26.password = {}
@@ -1003,7 +1003,7 @@ currenex_currenexforex_orderservice_cbp_v26.password.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Cl Order Id: Original client order ID
 
 currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id = {}
@@ -1031,7 +1031,7 @@ currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price (scaled)
 
 currenex_currenexforex_orderservice_cbp_v26.price = {}
@@ -1065,7 +1065,7 @@ currenex_currenexforex_orderservice_cbp_v26.price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Logout reason code
 
 currenex_currenexforex_orderservice_cbp_v26.reason = {}
@@ -1090,7 +1090,7 @@ currenex_currenexforex_orderservice_cbp_v26.reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code
 
 currenex_currenexforex_orderservice_cbp_v26.reason_code = {}
@@ -1135,7 +1135,7 @@ currenex_currenexforex_orderservice_cbp_v26.reason_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Directional session based sequence number
 
 currenex_currenexforex_orderservice_cbp_v26.sequence_number = {}
@@ -1163,7 +1163,7 @@ currenex_currenexforex_orderservice_cbp_v26.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Unique session ID assigned by server
 
 currenex_currenexforex_orderservice_cbp_v26.session_id = {}
@@ -1191,7 +1191,7 @@ currenex_currenexforex_orderservice_cbp_v26.session_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settle Date: Settlement timestamp ms
 
 currenex_currenexforex_orderservice_cbp_v26.settle_date = {}
@@ -1219,7 +1219,7 @@ currenex_currenexforex_orderservice_cbp_v26.settle_date.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Date: Epoch ms settlement date
 
 currenex_currenexforex_orderservice_cbp_v26.settlement_date = {}
@@ -1247,7 +1247,7 @@ currenex_currenexforex_orderservice_cbp_v26.settlement_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Show Amt: Displayed iceberg amount
 
 currenex_currenexforex_orderservice_cbp_v26.show_amt = {}
@@ -1281,7 +1281,7 @@ currenex_currenexforex_orderservice_cbp_v26.show_amt.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B=Buy,S=Sell
 
 currenex_currenexforex_orderservice_cbp_v26.side = {}
@@ -1326,7 +1326,7 @@ currenex_currenexforex_orderservice_cbp_v26.side.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soh: Start of Currenex message
 
 currenex_currenexforex_orderservice_cbp_v26.soh = {}
@@ -1358,7 +1358,7 @@ currenex_currenexforex_orderservice_cbp_v26.soh.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: P=Replaced,C=Cancelled,R=Rejected
 
 currenex_currenexforex_orderservice_cbp_v26.status = {}
@@ -1409,7 +1409,7 @@ currenex_currenexforex_orderservice_cbp_v26.status.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Time in milliseconds since midnight GMT
 
 currenex_currenexforex_orderservice_cbp_v26.timestamp = {}
@@ -1437,7 +1437,7 @@ currenex_currenexforex_orderservice_cbp_v26.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Trade date timestamp ms
 
 currenex_currenexforex_orderservice_cbp_v26.trade_date = {}
@@ -1465,7 +1465,7 @@ currenex_currenexforex_orderservice_cbp_v26.trade_date.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Link Id: Link between pending fill and trade
 
 currenex_currenexforex_orderservice_cbp_v26.trade_link_id = {}
@@ -1493,7 +1493,7 @@ currenex_currenexforex_orderservice_cbp_v26.trade_link_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Transaction timestamp ms
 
 currenex_currenexforex_orderservice_cbp_v26.transact_time = {}
@@ -1521,7 +1521,7 @@ currenex_currenexforex_orderservice_cbp_v26.transact_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type
 
 currenex_currenexforex_orderservice_cbp_v26.type = {}
@@ -1555,7 +1555,7 @@ currenex_currenexforex_orderservice_cbp_v26.type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: User session login id
 
 currenex_currenexforex_orderservice_cbp_v26.user_id = {}
@@ -1585,7 +1585,7 @@ end
 -- Dissect Currenex CurrenexForex OrderService Cbp 26
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Fill: Skip non-resendable or unavailable messages
 
 currenex_currenexforex_orderservice_cbp_v26.gap_fill = {}
@@ -1631,7 +1631,7 @@ currenex_currenexforex_orderservice_cbp_v26.gap_fill.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Request: Request retransmission of missed messages
 
 currenex_currenexforex_orderservice_cbp_v26.resend_request = {}
@@ -1673,7 +1673,7 @@ currenex_currenexforex_orderservice_cbp_v26.resend_request.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Pending: Trade notification linked to pending fill
 
 currenex_currenexforex_orderservice_cbp_v26.trade_pending = {}
@@ -1735,7 +1735,7 @@ currenex_currenexforex_orderservice_cbp_v26.trade_pending.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Fill Cancel: Notification of pending fill cancellation
 
 currenex_currenexforex_orderservice_cbp_v26.pending_fill_cancel = {}
@@ -1785,7 +1785,7 @@ currenex_currenexforex_orderservice_cbp_v26.pending_fill_cancel.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Fill: Notification of expected fill
 
 currenex_currenexforex_orderservice_cbp_v26.pending_fill = {}
@@ -1851,7 +1851,7 @@ currenex_currenexforex_orderservice_cbp_v26.pending_fill.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade: Trade execution notification
 
 currenex_currenexforex_orderservice_cbp_v26.trade = {}
@@ -1945,7 +1945,7 @@ currenex_currenexforex_orderservice_cbp_v26.trade.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Canceled Or Expired: Unsolicited cancellation/expiry notice
 
 currenex_currenexforex_orderservice_cbp_v26.order_canceled_or_expired = {}
@@ -1999,7 +1999,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_canceled_or_expired.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Or Cancel Ack: Acknowledge replace/cancel
 
 currenex_currenexforex_orderservice_cbp_v26.order_replace_or_cancel_ack = {}
@@ -2053,7 +2053,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_replace_or_cancel_ack.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Or Cancel Request: Replace or cancel an order
 
 currenex_currenexforex_orderservice_cbp_v26.order_replace_or_cancel_request = {}
@@ -2111,7 +2111,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_replace_or_cancel_request.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject: Rejection of Order Cancel Request
 
 currenex_currenexforex_orderservice_cbp_v26.order_cancel_reject = {}
@@ -2161,7 +2161,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_cancel_reject.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request: Request cancellation of an order
 
 currenex_currenexforex_orderservice_cbp_v26.order_cancel_request = {}
@@ -2211,7 +2211,7 @@ currenex_currenexforex_orderservice_cbp_v26.order_cancel_request.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Ack: Acknowledge new order
 
 currenex_currenexforex_orderservice_cbp_v26.new_order_ack = {}
@@ -2265,7 +2265,7 @@ currenex_currenexforex_orderservice_cbp_v26.new_order_ack.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Request: Submit a new order request
 
 currenex_currenexforex_orderservice_cbp_v26.new_order_request = {}
@@ -2339,7 +2339,7 @@ currenex_currenexforex_orderservice_cbp_v26.new_order_request.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info: Definition of a currency or metal instrument
 
 currenex_currenexforex_orderservice_cbp_v26.instrument_info = {}
@@ -2397,7 +2397,7 @@ currenex_currenexforex_orderservice_cbp_v26.instrument_info.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Info Request: Request list of supported instruments
 
 currenex_currenexforex_orderservice_cbp_v26.instrument_info_request = {}
@@ -2439,7 +2439,7 @@ currenex_currenexforex_orderservice_cbp_v26.instrument_info_request.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Keep-alive ping sent every three seconds; client must respond
 
 currenex_currenexforex_orderservice_cbp_v26.heartbeat = {}
@@ -2481,7 +2481,7 @@ currenex_currenexforex_orderservice_cbp_v26.heartbeat.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout: Terminate a session by sending a Logout message
 
 currenex_currenexforex_orderservice_cbp_v26.logout = {}
@@ -2531,7 +2531,7 @@ currenex_currenexforex_orderservice_cbp_v26.logout.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon: Client initiates a session by submitting a Logon message
 
 currenex_currenexforex_orderservice_cbp_v26.logon = {}
@@ -2581,7 +2581,7 @@ currenex_currenexforex_orderservice_cbp_v26.logon.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 currenex_currenexforex_orderservice_cbp_v26.message_body = {}
@@ -2618,7 +2618,7 @@ currenex_currenexforex_orderservice_cbp_v26.message_body.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Currenex Market Data Message Header
 
 currenex_currenexforex_orderservice_cbp_v26.message_header = {}
@@ -2668,7 +2668,7 @@ currenex_currenexforex_orderservice_cbp_v26.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: One Currenex message, framed Soh .. Etx
 
 currenex_currenexforex_orderservice_cbp_v26.frame = {}
@@ -2761,7 +2761,7 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Currenex Tcp session: a run of messages
 
 currenex_currenexforex_orderservice_cbp_v26.packet = {}

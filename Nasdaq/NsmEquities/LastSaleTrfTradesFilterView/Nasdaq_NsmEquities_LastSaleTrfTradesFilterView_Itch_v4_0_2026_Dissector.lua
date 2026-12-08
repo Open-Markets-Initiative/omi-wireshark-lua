@@ -184,7 +184,7 @@ end
 -- Nasdaq NsmEquities LastSaleTrfTradesFilterView Itch 4.0.2026 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price: The previous trading day's official closing price adjusted for any
 -- applicable corporate actions.
 
@@ -219,7 +219,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.adjusted_closing_p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in Nasdaq systems in a
 -- live/production, test, or demo state.
 
@@ -253,7 +253,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.authenticity.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bloomberg Id: The composite ID that Bloomberg has assigned to the security.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.bloomberg_id = {}
@@ -278,7 +278,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.bloomberg_id.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.breached_level = {}
@@ -312,7 +312,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.breached_level.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Timestamp: TRF Reported timestamp. Set to 0 for non-TRF trades.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.client_timestamp = {}
@@ -371,7 +371,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.client_timestamp.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition Modifier: Denotes the sale condition modifiers associated with the
 -- corrected trade transaction.
 
@@ -397,7 +397,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.corrected_sale_con
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Control Number: Indicates the Nasdaq internal control number associated with the
 -- adjusted trade transaction.
 
@@ -423,7 +423,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.corrected_trade_co
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: Indicates the price for the corrected trade transaction.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.corrected_trade_price = {}
@@ -457,7 +457,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.corrected_trade_pr
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Size: Indicates the number of shares for the corrected trade transaction.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.corrected_trade_size = {}
@@ -491,7 +491,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.corrected_trade_si
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.etp_flag = {}
@@ -529,7 +529,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.etp_flag.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.etp_leverage_factor = {}
@@ -557,7 +557,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.etp_leverage_facto
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System Event Codes
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.event_code = {}
@@ -594,7 +594,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.event_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: Indicates when a firm is not in compliance with Nasdaq continued
 -- listing requirements.
 
@@ -657,7 +657,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.financial_status_i
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.inverse_indicator = {}
@@ -690,7 +690,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.inverse_indicator.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.ipo_flag = {}
@@ -731,7 +731,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.ipo_flag.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.issue_classification = {}
@@ -778,7 +778,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.issue_classificati
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.issue_sub_type = {}
@@ -803,7 +803,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.issue_sub_type.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol: Denotes the Nasdaq-assigned issue symbol of the security for which the trade report
 -- is being generated.
 
@@ -829,7 +829,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.issue_symbol.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.level_1 = {}
@@ -863,7 +863,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.level_1.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.level_2 = {}
@@ -897,7 +897,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.level_2.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.level_3 = {}
@@ -931,7 +931,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.level_3.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -970,7 +970,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.luld_reference_pri
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates listing market or listing market tier for the issue.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.market_category = {}
@@ -1029,7 +1029,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.market_category.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message_count = {}
@@ -1057,7 +1057,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message_count.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message_length = {}
@@ -1085,7 +1085,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message_length.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message_type = {}
@@ -1125,7 +1125,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message_type.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition Modifier: Defines the sale condition modifiers as reported on the
 -- original trade transaction.
 
@@ -1151,7 +1151,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.original_sale_cond
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Control Number: Indicates the source's internal control number associated with the
 -- given trade transaction.
 
@@ -1177,7 +1177,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.original_trade_con
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: Reported price for the transaction.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.original_trade_price = {}
@@ -1211,7 +1211,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.original_trade_pri
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Size: Reported number of shares for transaction.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.original_trade_size = {}
@@ -1245,7 +1245,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.original_trade_siz
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Originating Market Center Identifier: Denotes the Nasdaq market system that generated the trade
 -- report message.
 
@@ -1282,7 +1282,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.originating_market
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -1317,7 +1317,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.reg_sho_action.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.round_lot_size = {}
@@ -1345,7 +1345,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.round_lot_size.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.round_lots_only = {}
@@ -1378,7 +1378,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.round_lots_only.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier: Denotes the settlement type of the transaction.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.sale_condition_modifier = {}
@@ -1403,7 +1403,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.sale_condition_mod
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Class: Indicates the primary listing market for the issue.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.security_class = {}
@@ -1442,7 +1442,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.security_class.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.sequence_number = {}
@@ -1470,7 +1470,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.sequence_number.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.session = {}
@@ -1511,7 +1511,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.session.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -1550,7 +1550,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.short_sale_thresho
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the Nasdaq execution system.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.stock = {}
@@ -1575,7 +1575,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.stock.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.timestamp = {}
@@ -1634,7 +1634,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.timestamp.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq internal tracking number
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.tracking_number = {}
@@ -1662,7 +1662,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.tracking_number.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Control Number: Indicates the source's internal control number associated with the given
 -- trade transaction.
 
@@ -1688,7 +1688,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.trade_control_numb
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Denotes the report price on the trade transaction.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.trade_price = {}
@@ -1722,7 +1722,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.trade_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Indicates the reported number of shares on the trade transaction.
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.trade_size = {}
@@ -1761,7 +1761,7 @@ end
 -- Dissect Nasdaq NsmEquities LastSaleTrfTradesFilterView Itch 4.0.2026
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Message: Informs data recipients when a MWCB has breached one of the established
 -- levels.
 
@@ -1812,7 +1812,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.mwcb_status_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -1871,7 +1871,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.mwcb_decline_level
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price Message: At the start of each trading day, Nasdaq disseminates the
 -- adjusted closing price for all active symbols in the Nasdaq system.
 
@@ -1930,7 +1930,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.adjusted_closing_p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Nasdaq disseminates stock directory
 -- messages for all active Nasdaq and non Nasdaq listed security symbols.
 
@@ -2037,7 +2037,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.stock_directory_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Nasdaq processes orders based on the
 -- most Reg SHO Restriction status value.
 
@@ -2092,7 +2092,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.reg_sho_short_sale
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: The following message is used in the event that a trade transaction is
 -- corrected on the same business day that it is reported.
 
@@ -2187,7 +2187,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.trade_correction_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error Message: The following message is used in the event that a transaction is
 -- cancelled on the same business day that it is reported.
 
@@ -2266,7 +2266,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.trade_cancel_error
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: The following message is used to relay trade transactions that are reported
 -- for the current business day. Please note that Nasdaq only reports one-side of a trade execution
 -- on the Last Sale feeds.
@@ -2346,7 +2346,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.trade_report_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages is used to signal key market or data feed control
 -- events.
 
@@ -2397,7 +2397,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.system_event_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.payload = {}
@@ -2425,7 +2425,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.payload.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message_header = {}
@@ -2471,7 +2471,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message_header.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message = {}
@@ -2541,7 +2541,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.end_of_session = {}
@@ -2560,7 +2560,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.end_of_session.dis
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.heartbeat = {}
@@ -2579,7 +2579,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.heartbeat.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.messages = {}
@@ -2611,7 +2611,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.messages.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.packet_header = {}
@@ -2664,7 +2664,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.packet_header.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nsmequities_lastsaletrftradesfilterview_itch_v4_0_2026.packet = {}

@@ -193,7 +193,7 @@ end
 -- Nyse AmexEquities OpenBook Ultra 2.1.k Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the requested range of packets to be
 -- retransmitted.
 
@@ -222,7 +222,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.begin_seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Chg Qty: The volume of the event taking place (i.e size of the order, cancel or execution).
 
 nyse_amexequities_openbook_ultra_v2_1_k.chg_qty = {}
@@ -250,7 +250,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.chg_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Size: The number of bytes in this message including this field.
 
 nyse_amexequities_openbook_ultra_v2_1_k.delta_size = {}
@@ -278,7 +278,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.delta_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The ending sequence number of the requested range of packets to be retransmitted.
 
 nyse_amexequities_openbook_ultra_v2_1_k.end_seq_num = {}
@@ -306,7 +306,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.end_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 1: Ignore any content.
 
 nyse_amexequities_openbook_ultra_v2_1_k.filler_1 = {}
@@ -334,7 +334,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.filler_1.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler 2: Reserved for future use.
 
 nyse_amexequities_openbook_ultra_v2_1_k.filler_2 = {}
@@ -362,7 +362,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.filler_2.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Flag: The sequence number of this packet in a refresh sequence. If RetransFlag is not 5 or
 -- 6, this field is set to 0.
 
@@ -391,7 +391,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.link_flag.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Id 1: Unique ID for an execution. Correlates to the Deal ID in the gateway Execution Report
 -- msg.
 
@@ -420,7 +420,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.link_id_1.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Id 2: Unused. Ignore any content.
 
 nyse_amexequities_openbook_ultra_v2_1_k.link_id_2 = {}
@@ -448,7 +448,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.link_id_2.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Link Id 3: Unused. Ignore any content.
 
 nyse_amexequities_openbook_ultra_v2_1_k.link_id_3 = {}
@@ -476,7 +476,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.link_id_3.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages following this header in the packet
 
 nyse_amexequities_openbook_ultra_v2_1_k.message_count = {}
@@ -504,7 +504,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.message_count.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: This field identifies the type of message
 
 nyse_amexequities_openbook_ultra_v2_1_k.message_type = {}
@@ -548,7 +548,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.message_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum price variation, also known as Tick, the minimum amount by which prices can
 -- differ.
 
@@ -577,7 +577,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.mpv.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Unused. Any content will be ignored.
 
 nyse_amexequities_openbook_ultra_v2_1_k.msg_type = {}
@@ -605,7 +605,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.msg_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq Number: The sequence number that will follow in the next packet. Always = 2.
 
 nyse_amexequities_openbook_ultra_v2_1_k.next_seq_number = {}
@@ -633,7 +633,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.next_seq_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Orders: The number of orders at this price point.
 
 nyse_amexequities_openbook_ultra_v2_1_k.num_orders = {}
@@ -661,7 +661,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.num_orders.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Size: The size of the packet in bytes, excluding these two bytes
 
 nyse_amexequities_openbook_ultra_v2_1_k.packet_size = {}
@@ -689,7 +689,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.packet_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Numerator: The price (numerator) of this price point. Use the PriceScaleCode to determine
 -- the true dollar value of the price point.
 
@@ -718,7 +718,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.price_numerator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: The number of digits after the decimal place in all prices for this symbol.
 
 nyse_amexequities_openbook_ultra_v2_1_k.price_scale_code = {}
@@ -746,7 +746,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.price_scale_code.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Product identifier
 
 nyse_amexequities_openbook_ultra_v2_1_k.product_id = {}
@@ -779,7 +779,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.product_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition: The current quote condition for the symbol.
 
 nyse_amexequities_openbook_ultra_v2_1_k.quote_condition = {}
@@ -824,7 +824,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.quote_condition.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: This field identifies why the volume at the price point was modified.
 
 nyse_amexequities_openbook_ultra_v2_1_k.reason_code = {}
@@ -875,7 +875,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.reason_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason: The reason why the request was rejected.
 
 nyse_amexequities_openbook_ultra_v2_1_k.reject_reason = {}
@@ -935,7 +935,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.reject_reason.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Flag: Indicates whether this packet contains original, retransmitted, or refresh
 -- message
 
@@ -971,7 +971,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.retransmission_flag.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The packet sequence number. Incremented by 1 for each packet published in this
 -- channel except heartbeat packets.
 
@@ -1000,7 +1000,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.sequence_number.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side of the order, Buy vs Sell.
 
 nyse_amexequities_openbook_ultra_v2_1_k.side = {}
@@ -1045,7 +1045,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.side.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client that sent the request, left justified and null padded.
 
 nyse_amexequities_openbook_ultra_v2_1_k.source_id = {}
@@ -1086,7 +1086,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.source_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Seq Num: The sequence number assigned by the client to the original request. It is
 -- returned by NYSE in this message for the client's identification purposes.
 
@@ -1115,7 +1115,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.source_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Session Id: Unused. Ignore any content.
 
 nyse_amexequities_openbook_ultra_v2_1_k.source_session_id = {}
@@ -1143,7 +1143,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.source_session_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time the event occurred in the matching engine, in milliseconds since midnight.
 
 nyse_amexequities_openbook_ultra_v2_1_k.source_time = {}
@@ -1195,7 +1195,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.source_time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Micro Secs: The number of microseconds that have elapsed within the millisecond
 -- published in the SourceTime field.
 
@@ -1224,7 +1224,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.source_time_micro_secs.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Status of the request.
 
 nyse_amexequities_openbook_ultra_v2_1_k.status = {}
@@ -1269,7 +1269,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.status.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol 11: The stock symbol in NYSE Symbology, right-padded with NULLs.
 
 nyse_amexequities_openbook_ultra_v2_1_k.symbol_11 = {}
@@ -1310,7 +1310,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.symbol_11.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol 16: A sequence of characters representing the symbol, padded with NULLs.
 
 nyse_amexequities_openbook_ultra_v2_1_k.symbol_16 = {}
@@ -1351,7 +1351,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.symbol_16.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID (from the last Full Refresh Update) of the symbol for which information is
 -- requested. 0 = Requesting all symbols in this channel.
 
@@ -1380,7 +1380,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.symbol_index.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: The sequence number of this message in the set of all messages for this symbol.
 
 nyse_amexequities_openbook_ultra_v2_1_k.symbol_seq_num = {}
@@ -1408,7 +1408,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.symbol_seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: The time this packet was published, in milliseconds since midnight
 
 nyse_amexequities_openbook_ultra_v2_1_k.timestamp = {}
@@ -1436,7 +1436,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.timestamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: The current trading status of the equity.
 
 nyse_amexequities_openbook_ultra_v2_1_k.trading_status = {}
@@ -1499,7 +1499,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.trading_status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Update Size: The number of bytes in this message including this field.
 
 nyse_amexequities_openbook_ultra_v2_1_k.update_size = {}
@@ -1527,7 +1527,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.update_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: The total interest quantity at this price point.
 
 nyse_amexequities_openbook_ultra_v2_1_k.volume = {}
@@ -1560,7 +1560,7 @@ end
 -- Dissect Nyse AmexEquities OpenBook Ultra 2.1.k
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Price Point: Delta Message Price Point
 
 nyse_amexequities_openbook_ultra_v2_1_k.delta_price_point = {}
@@ -1634,7 +1634,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.delta_price_point.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Update Message Body: A Delta Update message is published in response to events that occur
 -- in the book such as interest being added, executions, cancellations and interest routed to a
 -- different market.
@@ -1727,7 +1727,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.delta_update_message_body.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Update Message: A Delta Update message is published in response to events that occur in the
 -- book such as interest being added, executions, cancellations and interest routed to a different
 -- market.
@@ -1792,7 +1792,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.delta_update_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delta Update Messages: A Delta Update message is published in response to events that occur in
 -- the book such as interest being added, executions, cancellations and interest routed to a
 -- different market.
@@ -1849,7 +1849,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.delta_update_messages.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Price Point: Full Message Price Point
 
 nyse_amexequities_openbook_ultra_v2_1_k.full_price_point = {}
@@ -1911,7 +1911,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.full_price_point.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Update Message Body: This message contains the complete order book for a single symbol, with
 -- all price points, an aggregated quantity at each price point and symbol mapping information.
 
@@ -2016,7 +2016,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.full_update_message_body.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Update Message: This message contains the complete order book for a single symbol, with all
 -- price points, an aggregated quantity at each price point and symbol mapping information.
 
@@ -2080,7 +2080,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.full_update_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Update Messages: This message contains the complete order book for a single symbol, with all
 -- price points, an aggregated quantity at each price point and symbol mapping information.
 
@@ -2136,7 +2136,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.full_update_messages.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients requesting a refresh of
 -- Symbol Index mapping information only.
 
@@ -2183,7 +2183,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.symbol_index_mapping_request_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Book Refresh Request Message: The Extended Book Refresh Request message allows the
 -- client to request a refresh by symbol index as opposed to symbol, and to request a refresh of all
 -- symbols in a channel.
@@ -2235,7 +2235,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.extended_book_refresh_request_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients that remain connected to the Request server intraday must
 -- respond within 120 seconds to any heartbeat received with a single message of this type in its
 -- own packet.
@@ -2279,7 +2279,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.heartbeat_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Refresh Request Message: This message is sent by clients requesting a full book refresh.
 
 nyse_amexequities_openbook_ultra_v2_1_k.book_refresh_request_message = {}
@@ -2325,7 +2325,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.book_refresh_request_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: This message is sent by clients to request a retransmission of
 -- missed packets.
 
@@ -2376,7 +2376,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.retransmission_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Subscription Message: Heartbeat Subscription message.
 
 nyse_amexequities_openbook_ultra_v2_1_k.heartbeat_subscription_message = {}
@@ -2395,7 +2395,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.heartbeat_subscription_message.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client's request for a retransmission, refresh, or Symbol Index information.
 
@@ -2458,7 +2458,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.request_response_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unavailable Message: This message will be sent over the Retransmission multicast channels to
 -- inform the clients of unavailability of a range of messages for which they have requested a
 -- retransmission.
@@ -2506,7 +2506,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.unavailable_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Ultra heartbeat message.
 
 nyse_amexequities_openbook_ultra_v2_1_k.heartbeat_message = {}
@@ -2525,7 +2525,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.heartbeat_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Packet Sequence Number.
 
 nyse_amexequities_openbook_ultra_v2_1_k.sequence_number_reset_message = {}
@@ -2567,7 +2567,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.sequence_number_reset_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Response Message: This message is sent by the NYSE in response to a Symbol
 -- Index Request.
 
@@ -2628,7 +2628,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.symbol_index_mapping_response_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Response Messages
 
 nyse_amexequities_openbook_ultra_v2_1_k.symbol_index_mapping_response_messages = {}
@@ -2682,7 +2682,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.symbol_index_mapping_response_messages.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_amexequities_openbook_ultra_v2_1_k.payload = {}
@@ -2714,7 +2714,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.payload.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: OpenBook Ultra packet header
 
 nyse_amexequities_openbook_ultra_v2_1_k.packet_header = {}
@@ -2784,7 +2784,7 @@ nyse_amexequities_openbook_ultra_v2_1_k.packet_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Ultra Udp Packet
 
 nyse_amexequities_openbook_ultra_v2_1_k.packet = {}

@@ -206,7 +206,7 @@ end
 -- AsiaNext AsiaNextDerivatives RealTime Amd 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: The contract size by which a price must be adjusted to determine the nominal value
 -- of a futures contract
 
@@ -235,7 +235,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.contract_size.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size Decimals: Number of decimal places implied in contractSize
 
 asianext_asianextderivatives_realtime_amd_v1_3.contract_size_decimals = {}
@@ -263,7 +263,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.contract_size_decimals.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency for the security
 
 asianext_asianextderivatives_realtime_amd_v1_3.currency = {}
@@ -304,7 +304,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.currency.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Symbol: Exchange symbol for the security
 
 asianext_asianextderivatives_realtime_amd_v1_3.exchange_symbol = {}
@@ -345,7 +345,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.exchange_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exercise Style: The exercise style of the contract
 
 asianext_asianextderivatives_realtime_amd_v1_3.exercise_style = {}
@@ -380,7 +380,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.exercise_style.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN for the security. This is not applicable to AsiaNext
 
 asianext_asianextderivatives_realtime_amd_v1_3.isin = {}
@@ -421,7 +421,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.isin.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Lot Size for the security
 
 asianext_asianextderivatives_realtime_amd_v1_3.lot_size = {}
@@ -449,7 +449,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.lot_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Decimal: Number of decimals implied in lotSize
 
 asianext_asianextderivatives_realtime_amd_v1_3.lot_size_decimal = {}
@@ -477,7 +477,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.lot_size_decimal.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: The date and time a futures instrument will expire. Maturity date is not
 -- applicable for perpetual futures. The value is defaulted to 7956835200000000000 in Timestamp
 -- format, ie, 2222-02-22T00:00:00.0000000Z
@@ -507,7 +507,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.maturity_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: number of messages (n) in this packet
 
 asianext_asianextderivatives_realtime_amd_v1_3.message_count = {}
@@ -535,7 +535,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.message_count.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: MIC for the security's market of listing
 
 asianext_asianextderivatives_realtime_amd_v1_3.mic = {}
@@ -576,7 +576,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.mic.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 asianext_asianextderivatives_realtime_amd_v1_3.msg_length = {}
@@ -604,7 +604,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.msg_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 asianext_asianextderivatives_realtime_amd_v1_3.msg_type = {}
@@ -647,7 +647,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.msg_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name: Short name
 
 asianext_asianextderivatives_realtime_amd_v1_3.name = {}
@@ -688,7 +688,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.name.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq No: Sequence number of the next message published following this message. This value
 -- will always be 1
 
@@ -717,7 +717,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.next_seq_no.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: The option type of the contract
 
 asianext_asianextderivatives_realtime_amd_v1_3.option_type = {}
@@ -750,7 +750,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.option_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Ref: Unique order reference number for the session
 
 asianext_asianextderivatives_realtime_amd_v1_3.order_ref = {}
@@ -778,7 +778,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.order_ref.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the order
 
 asianext_asianextderivatives_realtime_amd_v1_3.price = {}
@@ -812,7 +812,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of contracts being added to the book
 
 asianext_asianextderivatives_realtime_amd_v1_3.quantity = {}
@@ -840,7 +840,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Numeric identifier of the relevant security
 
 asianext_asianextderivatives_realtime_amd_v1_3.security_id = {}
@@ -868,7 +868,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 asianext_asianextderivatives_realtime_amd_v1_3.seq_no = {}
@@ -896,7 +896,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.seq_no.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement type of the instrument
 
 asianext_asianextderivatives_realtime_amd_v1_3.settlement_type = {}
@@ -929,7 +929,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.settlement_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: 1 = Buy Order, 2 = Sell Order
 
 asianext_asianextderivatives_realtime_amd_v1_3.side = {}
@@ -962,7 +962,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: The strike price of the contract
 
 asianext_asianextderivatives_realtime_amd_v1_3.strike_price = {}
@@ -990,7 +990,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.strike_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold: The price threshold at which this tick data applies
 
 asianext_asianextderivatives_realtime_amd_v1_3.threshold = {}
@@ -1024,7 +1024,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.threshold.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: The tick size (price increment)
 
 asianext_asianextderivatives_realtime_amd_v1_3.tick_size = {}
@@ -1058,7 +1058,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.tick_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Id: Numeric identifier for this tick table or static tick
 
 asianext_asianextderivatives_realtime_amd_v1_3.tick_table_id = {}
@@ -1086,7 +1086,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.tick_table_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp of this market data event
 
 asianext_asianextderivatives_realtime_amd_v1_3.timestamp = {}
@@ -1114,7 +1114,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Ref: Trade reference number
 
 asianext_asianextderivatives_realtime_amd_v1_3.trade_ref = {}
@@ -1142,7 +1142,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.trade_ref.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: 1 = a trade against visible order quantity in the continuous trading order book
 
 asianext_asianextderivatives_realtime_amd_v1_3.trade_type = {}
@@ -1174,7 +1174,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.trade_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase: 1= Continuous trading
 
 asianext_asianextderivatives_realtime_amd_v1_3.trading_phase = {}
@@ -1206,7 +1206,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.trading_phase.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Possible values: 1 = Active, 2 = Halted, 3 = Suspended
 
 asianext_asianextderivatives_realtime_amd_v1_3.trading_status = {}
@@ -1240,7 +1240,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.trading_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Umtf: This is used to represent the exchange Symbol
 
 asianext_asianextderivatives_realtime_amd_v1_3.umtf = {}
@@ -1281,7 +1281,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.umtf.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: The asset or security on which the contract is based
 
 asianext_asianextderivatives_realtime_amd_v1_3.underlying = {}
@@ -1327,7 +1327,7 @@ end
 -- Dissect AsiaNext AsiaNextDerivatives RealTime Amd 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Flags: Market status flags
 
 asianext_asianextderivatives_realtime_amd_v1_3.market_flags = {}
@@ -1389,7 +1389,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.market_flags.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: The Security Status message is published when the trading status of a
 -- security changes or when there is a change to the status of the market on AsiaNext to which the
 -- security belongs.
@@ -1449,7 +1449,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_status_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size Composite: Contract size scaled at runtime by contractSizeDecimals
 
 asianext_asianextderivatives_realtime_amd_v1_3.contract_size_composite = {}
@@ -1502,7 +1502,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.contract_size_composite.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size Composite: Lot size scaled at runtime by lotSizeDecimal
 
 asianext_asianextderivatives_realtime_amd_v1_3.lot_size_composite = {}
@@ -1555,7 +1555,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.lot_size_composite.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Flags: Options security flags
 
 asianext_asianextderivatives_realtime_amd_v1_3.options_flags = {}
@@ -1637,7 +1637,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.options_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Options Message: Security Definition messages are published to identify the
 -- Option securities traded on AsiaNext.
 
@@ -1740,7 +1740,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_definition_options_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Futures Flags: Futures security flags
 
 asianext_asianextderivatives_realtime_amd_v1_3.futures_flags = {}
@@ -1826,7 +1826,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.futures_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Futures Message: Security Definition messages are published to identify the
 -- Futures securities traded on AsiaNext.
 
@@ -1917,7 +1917,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_definition_futures_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: Security flags
 
 asianext_asianextderivatives_realtime_amd_v1_3.flags = {}
@@ -1993,7 +1993,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.flags.dissect = function(buffer, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message: Security Definition messages are published to identify the
 -- securities traded on AsiaNext.
 
@@ -2068,7 +2068,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.security_definition_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Data Message: A series of Tick Table Data messages are published to specify the
 -- dynamic tick tables and static ticks that apply to the securities traded on AsiaNext.
 
@@ -2123,7 +2123,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.tick_table_data_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Binary Mmt: MMT flags
 
 asianext_asianextderivatives_realtime_amd_v1_3.binary_mmt = {}
@@ -2226,7 +2226,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.binary_mmt.dissect = function(buf
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message: If a trade has been declared erroneous by AsiaNext then a Trade Bust message
 -- is published.
 
@@ -2289,7 +2289,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.trade_bust_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Whenever an order trades, partially or fully, a Trade message is published.
 
 asianext_asianextderivatives_realtime_amd_v1_3.trade_message = {}
@@ -2359,7 +2359,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Message: The Order Modify message is published when a visible order is modified by
 -- the client (change of price and/or quantity).
 
@@ -2418,7 +2418,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.order_modify_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: The Order Cancel message is published when a visible order is removed from
 -- the book.
 
@@ -2469,7 +2469,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.order_cancel_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: The Order Add message is published when order quantity is posted to the order
 -- book for a particular security.
 
@@ -2532,7 +2532,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.order_add_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: The Sequence Number Reset is published when AsiaNext initiates a
 -- seqNo reset.
 
@@ -2575,7 +2575,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.sequence_number_reset_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: The Heartbeat message carries no data; it is simply a message header with
 -- msgType of 1.
 
@@ -2595,7 +2595,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.heartbeat_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 asianext_asianextderivatives_realtime_amd_v1_3.payload = {}
@@ -2626,7 +2626,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Aquis market data message header
 
 asianext_asianextderivatives_realtime_amd_v1_3.message_header = {}
@@ -2676,7 +2676,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.message_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Aquis Amd Message
 
 asianext_asianextderivatives_realtime_amd_v1_3.message = {}
@@ -2742,7 +2742,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Aquis udp packet header
 
 asianext_asianextderivatives_realtime_amd_v1_3.packet_header = {}
@@ -2784,7 +2784,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Aquis Udp Packet
 
 asianext_asianextderivatives_realtime_amd_v1_3.packet = {}

@@ -226,7 +226,7 @@ end
 -- Lseg Millennium Level2Recovery Mitch 11.9 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Identity of firm that submitted the order.
 
 lseg_millennium_level2recovery_mitch_v11_9.attribution = {}
@@ -251,7 +251,7 @@ lseg_millennium_level2recovery_mitch_v11_9.attribution.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type
 
 lseg_millennium_level2recovery_mitch_v11_9.book_type = {}
@@ -285,7 +285,7 @@ lseg_millennium_level2recovery_mitch_v11_9.book_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Instrument the request relates to. The field should contain only zeros if it does
 -- not relate to an instrument.
 
@@ -314,7 +314,7 @@ lseg_millennium_level2recovery_mitch_v11_9.instrument_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the message block including the header and all payload messages
 
 lseg_millennium_level2recovery_mitch_v11_9.length = {}
@@ -342,7 +342,7 @@ lseg_millennium_level2recovery_mitch_v11_9.length.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Status of the login request.
 
 lseg_millennium_level2recovery_mitch_v11_9.login_status = {}
@@ -379,7 +379,7 @@ lseg_millennium_level2recovery_mitch_v11_9.login_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Group: Identity of the market data group the payload messages relate to
 
 lseg_millennium_level2recovery_mitch_v11_9.market_data_group = {}
@@ -407,7 +407,7 @@ lseg_millennium_level2recovery_mitch_v11_9.market_data_group.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of payload messages that will follow the header
 
 lseg_millennium_level2recovery_mitch_v11_9.message_count = {}
@@ -435,7 +435,7 @@ lseg_millennium_level2recovery_mitch_v11_9.message_count.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of message including this field
 
 lseg_millennium_level2recovery_mitch_v11_9.message_length = {}
@@ -463,7 +463,7 @@ lseg_millennium_level2recovery_mitch_v11_9.message_length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 lseg_millennium_level2recovery_mitch_v11_9.message_type = {}
@@ -522,7 +522,7 @@ lseg_millennium_level2recovery_mitch_v11_9.message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanosecond: Nanoseconds since last Time message, accurate to the nearest microsecond.
 
 lseg_millennium_level2recovery_mitch_v11_9.nanosecond = {}
@@ -550,7 +550,7 @@ lseg_millennium_level2recovery_mitch_v11_9.nanosecond.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New End Time: New time the session will end. Will only be stamped if the session change was not
 -- in the original schedule e.g. AESP auction call or unscheduled session.
 
@@ -579,7 +579,7 @@ lseg_millennium_level2recovery_mitch_v11_9.new_end_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: This field will always be populated with 0.
 
 lseg_millennium_level2recovery_mitch_v11_9.order_count = {}
@@ -607,7 +607,7 @@ lseg_millennium_level2recovery_mitch_v11_9.order_count.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Unique identifier of the order.
 
 lseg_millennium_level2recovery_mitch_v11_9.order_id = {}
@@ -635,7 +635,7 @@ lseg_millennium_level2recovery_mitch_v11_9.order_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password assigned to the CompID.
 
 lseg_millennium_level2recovery_mitch_v11_9.password = {}
@@ -660,7 +660,7 @@ lseg_millennium_level2recovery_mitch_v11_9.password.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Limit price of the order.
 
 lseg_millennium_level2recovery_mitch_v11_9.price = {}
@@ -694,7 +694,7 @@ lseg_millennium_level2recovery_mitch_v11_9.price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Displayed quantity of the order.
 
 lseg_millennium_level2recovery_mitch_v11_9.quantity = {}
@@ -722,7 +722,7 @@ lseg_millennium_level2recovery_mitch_v11_9.quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reason for the manual session change or the trading halt.
 
 lseg_millennium_level2recovery_mitch_v11_9.reason = {}
@@ -747,7 +747,7 @@ lseg_millennium_level2recovery_mitch_v11_9.reason.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Reserved field
 
 lseg_millennium_level2recovery_mitch_v11_9.reserved_10 = {}
@@ -775,7 +775,7 @@ lseg_millennium_level2recovery_mitch_v11_9.reserved_10.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved A: Reserved field
 
 lseg_millennium_level2recovery_mitch_v11_9.reserved_a = {}
@@ -803,7 +803,7 @@ lseg_millennium_level2recovery_mitch_v11_9.reserved_a.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved B: Reserved field
 
 lseg_millennium_level2recovery_mitch_v11_9.reserved_b = {}
@@ -831,7 +831,7 @@ lseg_millennium_level2recovery_mitch_v11_9.reserved_b.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Number of seconds since midnight. Midnight will be in terms of the local time for the
 -- server (i.e. not UTC).
 
@@ -870,7 +870,7 @@ lseg_millennium_level2recovery_mitch_v11_9.seconds.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Segment the request relates to. The field should contain only spaces if the Instrument
 -- ID field is populated.
 
@@ -906,7 +906,7 @@ lseg_millennium_level2recovery_mitch_v11_9.segment.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number from which client can build the order book, only required for
 -- instrument level requests.
 
@@ -935,7 +935,7 @@ lseg_millennium_level2recovery_mitch_v11_9.sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Change Reason
 
 lseg_millennium_level2recovery_mitch_v11_9.session_change_reason = {}
@@ -972,7 +972,7 @@ lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 lseg_millennium_level2recovery_mitch_v11_9.side = {}
@@ -1005,7 +1005,7 @@ lseg_millennium_level2recovery_mitch_v11_9.side.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Status: Status of the snapshot request.
 
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_status = {}
@@ -1044,7 +1044,7 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status
 
 lseg_millennium_level2recovery_mitch_v11_9.trading_status = {}
@@ -1133,7 +1133,7 @@ lseg_millennium_level2recovery_mitch_v11_9.trading_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: CompID assigned to the client.
 
 lseg_millennium_level2recovery_mitch_v11_9.username = {}
@@ -1158,7 +1158,7 @@ lseg_millennium_level2recovery_mitch_v11_9.username.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 lseg_millennium_level2recovery_mitch_v11_9.timestamp = {}
@@ -1232,7 +1232,7 @@ end
 -- Dissect Lseg Millennium Level2Recovery Mitch 11.9
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Attributed Order Flags
 
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags = {}
@@ -1290,7 +1290,7 @@ lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.dissect = 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Attributed Order Message: Indicates that a named order is added to the order book.
 
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_message = {}
@@ -1376,7 +1376,7 @@ lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Flags
 
 lseg_millennium_level2recovery_mitch_v11_9.add_order_flags = {}
@@ -1445,7 +1445,7 @@ lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: Sent to indicate that an anonymous limit or market order is added to the order
 -- book.
 
@@ -1536,7 +1536,7 @@ lseg_millennium_level2recovery_mitch_v11_9.add_order_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Flags
 
 lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags = {}
@@ -1587,7 +1587,7 @@ lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Status Message: Indicates the trading session (pre-opening, regular trading, etc.) that
 -- currently applies to an instrument.
 
@@ -1674,7 +1674,7 @@ lseg_millennium_level2recovery_mitch_v11_9.symbol_status_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: Sent by the server for every second for which at least one application message is
 -- generated.
 
@@ -1724,7 +1724,7 @@ lseg_millennium_level2recovery_mitch_v11_9.time_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request Message: Used by the client to log out of the recovery channel.
 
 lseg_millennium_level2recovery_mitch_v11_9.logout_request_message = {}
@@ -1743,7 +1743,7 @@ lseg_millennium_level2recovery_mitch_v11_9.logout_request_message.dissect = func
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Flags
 
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags = {}
@@ -1805,7 +1805,7 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Complete Message: Sent once the details of all active orders of an order book, or of
 -- every instrument in a segment, are disseminated.
 
@@ -1860,7 +1860,7 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Response Message: Used by the server to accept or reject a snapshot request.
 
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_response_message = {}
@@ -1910,7 +1910,7 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_response_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Request Message: Used by the client to request a snapshot of the order book for a
 -- segment or an instrument.
 
@@ -1961,7 +1961,7 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_request_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: Used by the server to accept or reject a login request.
 
 lseg_millennium_level2recovery_mitch_v11_9.login_response_message = {}
@@ -2003,7 +2003,7 @@ lseg_millennium_level2recovery_mitch_v11_9.login_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Used by the client to log in to the recovery channel.
 
 lseg_millennium_level2recovery_mitch_v11_9.login_request_message = {}
@@ -2049,7 +2049,7 @@ lseg_millennium_level2recovery_mitch_v11_9.login_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lseg_millennium_level2recovery_mitch_v11_9.payload = {}
@@ -2100,7 +2100,7 @@ lseg_millennium_level2recovery_mitch_v11_9.payload.dissect = function(buffer, of
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mitch Tcp Message Header
 
 lseg_millennium_level2recovery_mitch_v11_9.message_header = {}
@@ -2146,7 +2146,7 @@ lseg_millennium_level2recovery_mitch_v11_9.message_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 lseg_millennium_level2recovery_mitch_v11_9.message = {}
@@ -2212,7 +2212,7 @@ lseg_millennium_level2recovery_mitch_v11_9.message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Header
 
 lseg_millennium_level2recovery_mitch_v11_9.unit_header = {}
@@ -2266,7 +2266,7 @@ lseg_millennium_level2recovery_mitch_v11_9.unit_header.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tcp Unit: One unit on the tcp stream: the unit header and its payload messages
 
 lseg_millennium_level2recovery_mitch_v11_9.tcp_unit = {}
@@ -2379,7 +2379,7 @@ local tcp_unit_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Mitch Tcp Packet
 
 lseg_millennium_level2recovery_mitch_v11_9.packet = {}

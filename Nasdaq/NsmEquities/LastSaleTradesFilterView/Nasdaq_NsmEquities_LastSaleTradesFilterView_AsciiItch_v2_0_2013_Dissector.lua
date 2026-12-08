@@ -290,7 +290,7 @@ end
 -- Nasdaq NsmEquities LastSaleTradesFilterView AsciiItch 2.0.2013 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price: The previous trading day's official closing price adjusted for any
 -- applicable corporate actions.
 
@@ -338,7 +338,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.adjusted_closing
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in NASDAQ systems in a
 -- live/production, test, or demo state.
 
@@ -372,7 +372,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.authenticity.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.breached_level = {}
@@ -406,7 +406,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.breached_level.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Extended Hours Or Sold Code: Sale Condition Modifier Level 3, used for Extended Hours
 -- or Sold Codes
 
@@ -451,7 +451,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_extend
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Settlement Type: Sale Condition Modifier Level 1, used for Settlement Type information
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_settlement_type = {}
@@ -486,7 +486,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_settle
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Special Sale Condition: Sale Condition Modifier Level 4, used for special sale
 -- condition codes
 
@@ -555,7 +555,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_specia
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Control Number: Indicates the NASDAQ internal control number associated with the
 -- adjusted trade transaction.
 
@@ -581,7 +581,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_trade_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: Indicates the price for the corrected trade transaction. Price format is
 -- $$$$$$dddd.
 
@@ -629,7 +629,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_trade_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Size: Indicates the number of shares for the corrected trade transaction.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_trade_size = {}
@@ -669,7 +669,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_trade_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Through Exemption: Sale Condition Modifier Level 2, used for SEC Regulation NMS
 -- Trade Through Exemption Codes
 
@@ -717,7 +717,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_trade_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the issue.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.current_trading_state = {}
@@ -752,7 +752,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.current_trading_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product (ETP).
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.etp_flag = {}
@@ -790,7 +790,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.etp_flag.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.etp_leverage_factor = {}
@@ -830,7 +830,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.etp_leverage_fac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: Denotes the NLS type of system event for which the message is being generated.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.event_code = {}
@@ -867,7 +867,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.event_code.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Hours Or Sold Code: Sale Condition Modifier Level 3, used for Extended Hours or Sold
 -- Codes
 
@@ -912,7 +912,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.extended_hours_o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For NASDAQ-listed issues, this field indicates when a firm is not in
 -- compliance with NASDAQ continued listing requirements.
 
@@ -975,7 +975,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.financial_status
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.inverse_indicator = {}
@@ -1008,7 +1008,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.inverse_indicato
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the NASDAQ security is set up for IPO release.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_flag = {}
@@ -1046,7 +1046,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_flag.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Price: Denotes the IPO price to be used for intraday net change calculations.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_price = {}
@@ -1093,7 +1093,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_price.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Qualifier: IPO Quotation Release Qualifier.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_quotation_release_qualifier = {}
@@ -1126,7 +1126,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_quotation_re
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Time: Denotes the IPO release time for quotation to the nearest second.
 -- Format: HHMMSS.
 
@@ -1161,7 +1161,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_quotation_re
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by NASDAQ.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.issue_classification = {}
@@ -1208,7 +1208,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.issue_classifica
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by NASDAQ.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.issue_sub_type = {}
@@ -1280,7 +1280,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.issue_sub_type.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol: Denotes the NASDAQ-assigned issue symbol of the security for which the trade report
 -- is being generated.
 
@@ -1306,7 +1306,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.issue_symbol.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_1 = {}
@@ -1346,7 +1346,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_1.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_2 = {}
@@ -1386,7 +1386,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_2.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_3 = {}
@@ -1426,7 +1426,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.level_3.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -1477,7 +1477,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.luld_reference_p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.market_category = {}
@@ -1530,7 +1530,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.market_category.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Identifier: Denotes the NASDAQ market system that generated the trade report
 -- message.
 
@@ -1564,7 +1564,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.market_center_id
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_count = {}
@@ -1592,7 +1592,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_count.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_length = {}
@@ -1620,7 +1620,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_length.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_type = {}
@@ -1662,7 +1662,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_type.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Extended Hours Or Sold Code: Sale Condition Modifier Level 3, used for Extended Hours or
 -- Sold Codes
 
@@ -1707,7 +1707,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_extende
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Settlement Type: Sale Condition Modifier Level 1, used for Settlement Type information
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_settlement_type = {}
@@ -1742,7 +1742,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_settlem
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Special Sale Condition: Sale Condition Modifier Level 4, used for special sale condition
 -- codes
 
@@ -1811,7 +1811,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_special
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Control Number: Indicates the source's internal control number associated with the
 -- given trade transaction.
 
@@ -1837,7 +1837,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_trade_c
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: Reported price for the transaction. Price format is $$$$$$dddd.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_trade_price = {}
@@ -1884,7 +1884,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_trade_p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Size: Reported number of shares for transaction.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_trade_size = {}
@@ -1924,7 +1924,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_trade_s
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Through Exemption: Sale Condition Modifier Level 2, used for SEC Regulation NMS
 -- Trade Through Exemption Codes
 
@@ -1972,7 +1972,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_trade_t
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reflects the Market Ops or MarketWatch code for the trading state change (Appendix C).
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.reason = {}
@@ -2100,7 +2100,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.reason.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -2135,7 +2135,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.reg_sho_action.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.round_lot_size = {}
@@ -2175,7 +2175,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.round_lot_size.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if NASDAQ system limits order entry for issue.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.round_lots_only = {}
@@ -2208,7 +2208,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.round_lots_only.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Class: Indicates the primary listing market for the issue.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.security_class = {}
@@ -2244,7 +2244,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.security_class.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence Number of the first message to follow this header
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.sequence_number = {}
@@ -2272,7 +2272,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.sequence_number.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session the payload relates to
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.session = {}
@@ -2297,7 +2297,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.session.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Sale Condition Modifier Level 1, used for Settlement Type information
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.settlement_type = {}
@@ -2332,7 +2332,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.settlement_type.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -2371,7 +2371,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.short_sale_thres
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Sale Condition: Sale Condition Modifier Level 4, used for special sale condition codes
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.special_sale_condition = {}
@@ -2439,7 +2439,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.special_sale_con
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Stock symbol right padded with spaces.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.stock = {}
@@ -2464,7 +2464,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.stock.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight Eastern the message was generated
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.timestamp = {}
@@ -2542,7 +2542,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.timestamp.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Control Number: Indicates the source's internal control number associated with the given
 -- trade transaction.
 
@@ -2568,7 +2568,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_control_nu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Denotes the report price on the trade transaction. Price format is $$$$$$dddd.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_price = {}
@@ -2615,7 +2615,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_price.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Indicates the reported number of shares on the trade transaction.
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_size = {}
@@ -2655,7 +2655,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_size.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Through Exemption: Sale Condition Modifier Level 2, used for SEC Regulation NMS Trade
 -- Through Exemption Codes
 
@@ -2708,7 +2708,7 @@ end
 -- Dissect Nasdaq NsmEquities LastSaleTradesFilterView AsciiItch 2.0.2013
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quoting Period Update Message: Indicates the anticipated IPO quotation release time of a
 -- security.
 
@@ -2763,7 +2763,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.ipo_quoting_peri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Message: Informs data recipients when a MWCB has breached one of the established
 -- levels.
 
@@ -2806,7 +2806,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.mwcb_status_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -2857,7 +2857,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.mwcb_decline_lev
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price Message: At the start of each trading day, NASDAQ disseminates the
 -- adjusted closing price for all active symbols in the NASDAQ system.
 
@@ -2908,7 +2908,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.adjusted_closing
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, NASDAQ disseminates stock directory
 -- messages for all active symbols in the NASDAQ system.
 
@@ -3003,7 +3003,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.stock_directory_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Denotes the Reg SHO Short Sale Price
 -- Test Restriction (Rule 201) status for an issue: a full pre-opening spin for NASDAQ-listed issues
 -- and intraday status changes.
@@ -3051,7 +3051,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.reg_sho_short_sa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: NASDAQ uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -3106,7 +3106,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.stock_trading_ac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition Modifier
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_sale_condition_modifier = {}
@@ -3160,7 +3160,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.corrected_sale_c
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition Modifier
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_sale_condition_modifier = {}
@@ -3214,7 +3214,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.original_sale_co
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: The following message is used in the event that a TRF trade transaction
 -- is corrected on the same business day that it is reported.
 
@@ -3297,7 +3297,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_correction
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error Message: The following message is used in the event that a NASDAQ or TRF trade
 -- transaction is cancelled on the same business day that it is reported.
 
@@ -3364,7 +3364,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_cancel_err
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.sale_condition_modifier = {}
@@ -3418,7 +3418,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.sale_condition_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: The following message is used to relay NASDAQ execution system and TRF
 -- trade transactions that are reported for the current business day. Please note that NASDAQ only
 -- reports one-side of a trade execution on the NASDAQ Last Sale (NLS) feed and other data feed
@@ -3487,7 +3487,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.trade_report_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages is used to signal key market or data feed control
 -- events.
 
@@ -3530,7 +3530,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.system_event_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.payload = {}
@@ -3560,7 +3560,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.payload.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_header = {}
@@ -3606,7 +3606,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_header.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Mold Udp message data
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_data = {}
@@ -3663,7 +3663,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_data.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp end of session
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.end_of_session = {}
@@ -3682,7 +3682,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.end_of_session.d
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Body: Branch
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_body = {}
@@ -3703,7 +3703,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_body.dis
   return nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message_data.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message = {}
@@ -3770,7 +3770,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp heartbeat
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.heartbeat = {}
@@ -3789,7 +3789,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.heartbeat.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.messages = {}
@@ -3830,7 +3830,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.messages.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.packet_header = {}
@@ -3883,7 +3883,7 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.packet_header.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Udp Packet
 
 nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v2_0_2013.packet = {}

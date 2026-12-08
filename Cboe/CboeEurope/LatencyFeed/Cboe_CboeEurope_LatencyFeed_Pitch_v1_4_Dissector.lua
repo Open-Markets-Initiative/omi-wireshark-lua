@@ -134,7 +134,7 @@ local tree = {
 -- Cboe CboeEurope LatencyFeed Pitch 1.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Average: Average order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.average = {}
@@ -162,7 +162,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.average.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Time: Number of milliseconds from midnight (London time)
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time = {}
@@ -221,7 +221,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Count of orders used in calculation of all other metrics from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.count = {}
@@ -249,7 +249,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.count.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Time: Number of milliseconds from midnight (London time)
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time = {}
@@ -308,7 +308,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -337,7 +337,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.length.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Matching Unit: Refer to the Multicast PITCH specification for Matching Unit mappings
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit = {}
@@ -365,7 +365,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum: Maximum order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum = {}
@@ -393,7 +393,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Measurement Type: 0 (zero) = Order to Quote
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type = {}
@@ -425,7 +425,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count = {}
@@ -453,7 +453,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length = {}
@@ -481,7 +481,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type = {}
@@ -513,7 +513,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum: Minimum order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum = {}
@@ -541,7 +541,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mode: Mode of order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.mode = {}
@@ -569,7 +569,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentile 25: 25 percentile of order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25 = {}
@@ -597,7 +597,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentile 50: 50 percentile of order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50 = {}
@@ -625,7 +625,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentile 75: 75 percentile of order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75 = {}
@@ -653,7 +653,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentile 90: 90 percentile of order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90 = {}
@@ -681,7 +681,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentile 95: 95 percentile of order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95 = {}
@@ -709,7 +709,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentile 99: 99 percentile of order processing latency (seconds) from Begin Time to End Time
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99 = {}
@@ -737,7 +737,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentile 99 Point 9: 99.9 percentile of order processing latency (seconds) from Begin Time to
 -- End Time
 
@@ -766,7 +766,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence Number of the first message to follow this header
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence = {}
@@ -794,7 +794,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Standard Deviation
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation = {}
@@ -822,7 +822,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.unit = {}
@@ -855,7 +855,7 @@ end
 -- Dissect Cboe CboeEurope LatencyFeed Pitch 1.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Latency Stat Message: A Latency Stat Message demonstrates performance for a specific Matching
 -- Engine unit for a specific timeframe
 
@@ -962,7 +962,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.latency_stat_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.payload = {}
@@ -977,7 +977,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_header = {}
@@ -1023,7 +1023,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message = {}
@@ -1093,7 +1093,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.heartbeat = {}
@@ -1112,7 +1112,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.messages = {}
@@ -1140,7 +1140,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.messages.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_header = {}
@@ -1197,7 +1197,7 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Udp Packet
 
 cboe_cboeeurope_latencyfeed_pitch_v1_4.packet = {}

@@ -282,7 +282,7 @@ end
 -- Cboe CxeEquities TcpDepthOfBook AsciiPitch 4.16 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: "O" = Opening Auction "C" = Closing Auction "H" = Halt Auction "V" = Volatility
 -- Auction "P" = Periodic Auction
 
@@ -311,7 +311,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.auction_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Shares Long: Number of shares cancelled.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.cancelled_shares_long = {}
@@ -351,7 +351,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.cancelled_shares_long.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Shares Short: Number of shares cancelled.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.cancelled_shares_short = {}
@@ -391,7 +391,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.cancelled_shares_short.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cboe Trade Timing Indicator: '1' The trade was reported to Cboe 'late', '2' The trade was
 -- reported to Cboe out of the Main Session, '3' The trade was reported to Cboe late and out of the
 -- Main Session, '-' otherwise.
@@ -421,7 +421,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.cboe_trade_timing_indicator.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Traded currency.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.currency = {}
@@ -446,7 +446,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.currency.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Display: Always "Y". Maintained for compatibility reasons.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.display = {}
@@ -474,7 +474,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.display.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares Long: Number of shares executed.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.executed_shares_long = {}
@@ -514,7 +514,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.executed_shares_long.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares Short: Number of shares executed.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.executed_shares_short = {}
@@ -554,7 +554,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.executed_shares_short.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Flags: Type flags based on MMT v3.04 standard
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.execution_flags = {}
@@ -579,7 +579,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.execution_flags.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution ID is
 -- also reference in the Trade Break Message.
 
@@ -608,7 +608,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.execution_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Venue: The venue on which the trade executed, when applicable. This will contain the
 -- MIC representing the venue on which the trade occurred, where applicable. e.g. for Cboe NT
 -- trades, this shall be the segment MIC BATF for BXE off-book trades, CHIO for CXE off-book trades
@@ -637,7 +637,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.execution_venue.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Extended Trade Flags: Type flags based on the MMT v3.04 standard.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.extended_trade_flags = {}
@@ -662,7 +662,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.extended_trade_flags.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Includes Primary: Indicates whether the Cboe EBBO used to collar this update includes the Primary
 -- Market quotes: "P" = Includes Primary "N" = Excludes Primary "-" = Not specified
 
@@ -691,7 +691,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.includes_primary.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Price at which the auction would match if executed at the time of the message
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.indicative_price = {}
@@ -738,7 +738,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.indicative_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Shares: Number of shares at the Indicative Price
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.indicative_shares = {}
@@ -778,7 +778,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.indicative_shares.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.order_id = {}
@@ -806,7 +806,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.order_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outside Tolerance: Indicates whether the price on this update is outside the Cboe EBBO collar:
 -- "O" = Outside tolerance "I" = Inside tolerance "-" = Not specified
 
@@ -835,7 +835,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.outside_tolerance.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Type: Code identifying this packet type
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.packet_type = {}
@@ -875,7 +875,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.packet_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Attributes this quote to a particular participant.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.participant_id = {}
@@ -900,7 +900,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.participant_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.password = {}
@@ -925,7 +925,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.password.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Determination: "0" = Normal "1" = Manual (Price override by Market Supervision)
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.price_determination = {}
@@ -953,7 +953,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.price_determination.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: Order price (long format).
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.price_long = {}
@@ -1000,7 +1000,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.price_long.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: Order price.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.price_short = {}
@@ -1047,7 +1047,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.price_short.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares applicable to this quote.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.quantity = {}
@@ -1087,7 +1087,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.quantity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Reference price used in tie-breaker situations
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.reference_price = {}
@@ -1134,7 +1134,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.reference_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.reject_reason_code = {}
@@ -1162,7 +1162,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.reject_reason_code.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1188,7 +1188,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.requested_sequence_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1214,7 +1214,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.requested_session.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.reserved = {}
@@ -1239,7 +1239,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.reserved.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent. Left
 -- padded with spaces.
 
@@ -1265,7 +1265,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Single ASCII character identifying the sequenced message type
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.sequenced_message_type = {}
@@ -1312,7 +1312,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.sequenced_message_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.session = {}
@@ -1337,7 +1337,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.session.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Extended: Number of shares executed.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.shares_extended = {}
@@ -1377,7 +1377,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.shares_extended.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Long: Number of shares being added to the book (may be less than the number of shares
 -- entered).
 
@@ -1418,7 +1418,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.shares_long.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Short: Number of shares being added to the book (may be less than the number of shares
 -- entered).
 
@@ -1459,7 +1459,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.shares_short.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: B = Buy S = Sell
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.side_indicator = {}
@@ -1487,7 +1487,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.side_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soup Lf: Terminating line feed character
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.soup_lf = {}
@@ -1519,7 +1519,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.soup_lf.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistic Type: "C" = Closing Price "H" = High Price "L" = Low Price "O" = Opening Price "P" =
 -- Previous Closing Price
 
@@ -1548,7 +1548,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.statistic_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: "T" = Trading "R" = Off-Book Reporting "C" = Closed "S" = Suspended "N" = No Reference
 -- Price "V" = Volatility Interruption "O" = Opening Auction "E" = Closing Auction "H" = Halt "M" =
 -- Market Order Imbalance "P" = Price Monitoring Extension
@@ -1578,7 +1578,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Extended: Symbol in ISIN
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.symbol_extended = {}
@@ -1603,7 +1603,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.symbol_extended.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Symbol, right padded with spaces.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.symbol_long = {}
@@ -1628,7 +1628,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.symbol_long.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Symbol, right padded with spaces.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.symbol_short = {}
@@ -1653,7 +1653,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.symbol_short.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free form human readable text
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.text = {}
@@ -1681,7 +1681,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.text.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight London time, ASCII numeric, left-padded
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.timestamp = {}
@@ -1752,7 +1752,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.timestamp.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Date on which the trade occurred, in the form YYYYMMDD.
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_date = {}
@@ -1781,7 +1781,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_date.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Flags: Type flags based on MMT v3.04 standard
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_flags = {}
@@ -1806,7 +1806,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_flags.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Cboe generated identifier of this trade. This identifier is guaranteed to be unique for
 -- at least 7 calendar days.
 
@@ -1835,7 +1835,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Time at which the trade occurred, encoded as the number of milliseconds since
 -- midnight, on the day represented by Trade date, London time.
 
@@ -1914,7 +1914,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type: Attributed order type indicator. Currently defined values: S - 'SI' Quote
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.type = {}
@@ -1942,7 +1942,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Raw unsequenced message bytes
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.unsequenced_message = {}
@@ -1963,7 +1963,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.unsequenced_message.dissect = f
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.username = {}
@@ -1993,7 +1993,7 @@ end
 -- Dissect Cboe CxeEquities TcpDepthOfBook AsciiPitch 4.16
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server. These messages are not sequenced and
 -- may be lost in the event of a socket failure.
@@ -2046,7 +2046,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.unsequenced_data_packet.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The Soup 2.0 client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server.
 
@@ -2101,7 +2101,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.login_request_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
 -- auction in a Cboe auction eligible security.
 
@@ -2156,7 +2156,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.auction_summary_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update Message: Auction Update messages are used to disseminate indicative price and size
 -- information during auctions for Cboe auction eligible securities. For Opening and Closing
 -- auctions, Auction Update messages are published periodically during the call and extension phases
@@ -2225,7 +2225,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.auction_update_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Statistics Message: Only used on the Cboe European platform. The Statistics Message is used to
 -- disseminate the statistics prices: opening, closing, high, low.
 
@@ -2280,7 +2280,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.statistics_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status Message is used to indicate the current trading status
 -- of a security. A Trading Status Message will be sent whenever a security's trading status
 -- changes.
@@ -2332,7 +2332,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trading_status_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Unknown Symbol: Only used on the Cboe European Trade Reporting Facility. This
 -- provides details of trades reported to Cboe, but traded on a symbol not currently known to Cboe.
 
@@ -2411,7 +2411,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_message_unknown_symbol.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Extended Form: Only used on the Cboe European platform. This provides extended
 -- details of trades reported to or executed by Cboe.
 
@@ -2490,7 +2490,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_message_extended_form.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Long Form: Only used on the Cboe European platform. As Trade Message above, but
 -- with longer fields for Shares and Price.
 
@@ -2557,7 +2557,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_message_long_form.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_message = {}
@@ -2623,7 +2623,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.trade_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message Long Form: Only used on the Cboe European platform. As Order Cancel Message
 -- above, but with a longer field for Cancelled Shares.
 
@@ -2670,7 +2670,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.order_cancel_message_long_form.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: Order Cancel Messages are sent when a visible order on the Cboe book is
 -- cancelled in whole or in part.
 
@@ -2717,7 +2717,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.order_cancel_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message Long Form: Only used on the Cboe European platform. As Order Executed
 -- Message above, but with a longer field for Executed Shares.
 
@@ -2772,7 +2772,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.order_executed_message_long_for
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.order_executed_message = {}
@@ -2826,7 +2826,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.order_executed_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Expanded: The Expanded Add Order is used on the Cboe Europe TRF platform to provide
 -- visibility of Systematic Internalizer quotes. (SI Quotes are not executable via the TRF
 -- platform.)
@@ -2894,7 +2894,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.add_order_expanded.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message Long Form: Only used on the Cboe European platform. As Add Order Message above,
 -- but with longer fields for Shares, Price and Symbol.
 
@@ -2957,7 +2957,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.add_order_message_long_form.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An add order message represents a newly accepted visible order on the Cboe
 -- book. It includes a day-specific Order ID assigned by Cboe to the order.
 
@@ -3020,7 +3020,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.add_order_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: The Symbol Clear message instructs feed recipients to clear all orders for
 -- the Cboe book in the specified symbol. This message will be sent at startup each day.
 
@@ -3063,7 +3063,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.symbol_clear_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.sequenced_message = {}
@@ -3098,7 +3098,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.sequenced_message.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Header: Cboe Europe ASCII Soup sequenced message header
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.sequenced_message_header = {}
@@ -3144,7 +3144,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.sequenced_message_header.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol.
@@ -3204,7 +3204,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.sequenced_data_packet.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The Soup 2.0 server sends this packet in response to an invalid Login
 -- Request Packet from the client.
 
@@ -3247,7 +3247,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.login_rejected_packet.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The Soup 2.0 server sends a Login Accepted Packet in response to receiving
 -- a valid Login Request from the client.
 
@@ -3294,7 +3294,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.login_accepted_packet.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems.
 
@@ -3337,7 +3337,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.debug_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.payload = {}
@@ -3362,7 +3362,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.payload.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Soup 2.0 Lf terminated record
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.frame = {}
@@ -3445,7 +3445,7 @@ local frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Soup 2.0 Packet
 
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_16.packet = {}

@@ -258,7 +258,7 @@ end
 -- Nasdaq NasdaqCanada Chixmmd AsciiItch 1.1.3.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Size: Board Lot Size in Shares
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.board_lot_size = {}
@@ -298,7 +298,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.board_lot_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker: The three digit numeric TSX Broker Number or 001 for anonymous.
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broker = {}
@@ -338,7 +338,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broker.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: B = Buy Order; S = Sell Order
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator = {}
@@ -371,7 +371,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Shares: Number of shares cancelled
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.canceled_shares = {}
@@ -411,7 +411,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.canceled_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: The three digit numeric TSX Broker Number of the contra order or 001 for
 -- anonymous.
 
@@ -452,7 +452,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_broker.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Reference: The reference key of the contra-order that was executed.
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_order_reference = {}
@@ -492,7 +492,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_order_reference.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: I = Internal; B = Basis; C = Contingent; V = VWAP; X = Intentional Cross; D =
 -- Derivative Related; N = Net Asset Value
 
@@ -531,7 +531,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: CAD = Canadian Dollars, USD = US Dollars
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.currency = {}
@@ -561,7 +561,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.currency.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System event code, see Event Code values
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code = {}
@@ -600,7 +600,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: The number of shares executed on this trade
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.executed_shares = {}
@@ -640,7 +640,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.executed_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gef Eligible: Y = GEF Eligible, N = Not GEF Eligible
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible = {}
@@ -673,7 +673,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of the market data message, not including this field
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length = {}
@@ -701,7 +701,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: T = TSX, V = Venture, C = CSE, N = Neo
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market = {}
@@ -736,7 +736,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Canceled Shares: Number of shares cancelled
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_canceled_shares = {}
@@ -776,7 +776,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_canceled_shares.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Executed Shares: The number of shares executed on this trade
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_executed_shares = {}
@@ -816,7 +816,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_executed_shares.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Price: The display price of the order. Long form price: 12 whole number places followed by 7
 -- implied decimal digits.
 
@@ -864,7 +864,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Shares: Total number of shares being added to the book (may be less than the number of
 -- shares entered because part of the order may trade before being posted to the book).
 
@@ -905,7 +905,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_shares.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in the packet, zero on a heartbeat
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count = {}
@@ -933,7 +933,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type = {}
@@ -975,7 +975,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference: Day unique order reference number
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_reference = {}
@@ -1015,7 +1015,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_reference.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the order.
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.price = {}
@@ -1062,7 +1062,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1 = {}
@@ -1090,7 +1090,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Sequence number of the first message, or on a heartbeat the sequence number of the next
 -- market data message
 
@@ -1119,7 +1119,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Current session of the market data stream
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.session = {}
@@ -1144,7 +1144,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.session.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Terms: T = Cash Today; D = Delayed Delivery
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms = {}
@@ -1177,7 +1177,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Total number of shares being added to the book (may be less than the number of shares
 -- entered because part of the order may trade before being posted to the book).
 
@@ -1218,7 +1218,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.shares.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Stock symbol right padded with spaces.
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock = {}
@@ -1243,7 +1243,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight local time the message was generated
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.timestamp = {}
@@ -1321,7 +1321,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Attribute: C = Market On Close
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute = {}
@@ -1356,7 +1356,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Reference: Day unique trade reference number
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_reference = {}
@@ -1396,7 +1396,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_reference.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: H = Halted, T = Trading
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state = {}
@@ -1434,7 +1434,7 @@ end
 -- Dissect Nasdaq NasdaqCanada Chixmmd AsciiItch 1.1.3.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Status Message: This message indicates the current trading status of a stock. At the start
 -- of day, the feed will send out a stock status message for each of the symbols trading on CXC, CX2
 -- and CXD. Subsequently, stock status messages will be sent when a stock is halted or is released
@@ -1503,7 +1503,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.stock_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to indicate a market state event.
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.system_event_message = {}
@@ -1545,7 +1545,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.system_event_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: A Broken Trade message is sent whenever an execution is broken. A Broken
 -- Trade is final; once a trade is broken it cannot be reinstated.
 
@@ -1588,7 +1588,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broken_trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Trade Message: A Trade Message is sent when a trade occurs against order quantity not
 -- visible on the book (i.e. a fully or partially hidden order). They do not affect the book. The
 -- Order Reference is always 0 and the Buy/Sell indicator B. Long form messages are used when either
@@ -1677,7 +1677,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_trade_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: A Trade Message is sent when a trade occurs against order quantity not visible on
 -- the book (i.e. a fully or partially hidden order). They do not affect the book. The Order
 -- Reference is always 0 and the Buy/Sell indicator B.
@@ -1765,7 +1765,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Order Cancel Message: An Order Cancel Message is sent whenever an order on the book is
 -- fully canceled, its quantity revised down or when a pegged order is re-priced. Not applicable to
 -- CXD. Long form messages are used when either the price or size is larger than the standard
@@ -1814,7 +1814,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_cancel_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: An Order Cancel Message is sent whenever an order on the book is fully
 -- canceled, its quantity revised down or when a pegged order is re-priced. Not applicable to CXD.
 
@@ -1861,7 +1861,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_cancel_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Order Execution Message: An Order Execution Message is sent whenever an order on the
 -- book is executed in whole or in part. Not applicable to CXD. Long form messages are used when
 -- either the price or size is larger than the standard messages can permit.
@@ -1929,7 +1929,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_order_execution_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message: An Order Execution Message is sent whenever an order on the book is
 -- executed in whole or in part. Not applicable to CXD.
 
@@ -1996,7 +1996,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_execution_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Add Order Message: An Add Order Message indicates that CXC or CX2 has accepted a
 -- visible order into the book. It includes a day-unique Order Reference key assigned to the order.
 -- The issuing of an Add Order Message is not necessarily always for a new order (see Modification
@@ -2062,7 +2062,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_form_add_order_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An Add Order Message indicates that CXC or CX2 has accepted a visible order
 -- into the book. It includes a day-unique Order Reference key assigned to the order. The issuing of
 -- an Add Order Message is not necessarily always for a new order (see Modification of Existing
@@ -2127,7 +2127,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.add_order_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.payload = {}
@@ -2157,7 +2157,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Length of the market data message, then its timestamp and type
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_header = {}
@@ -2207,7 +2207,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: CHIXMMD data message
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message = {}
@@ -2271,7 +2271,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: The heartbeat carries the current session of the market data stream, to be used in the
 -- Login Request of the recovery service
 
@@ -2314,7 +2314,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.heartbeat.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.messages = {}
@@ -2345,7 +2345,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.messages.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: CHIXMMD multicast packet header
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet_header = {}
@@ -2391,7 +2391,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: CHIXMMD multicast packet
 
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.packet = {}

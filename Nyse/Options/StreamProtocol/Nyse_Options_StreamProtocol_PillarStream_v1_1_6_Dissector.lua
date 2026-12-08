@@ -143,7 +143,7 @@ local tree = {
 -- Nyse Options StreamProtocol PillarStream 1.1.6 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Access: Available access on the stream
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.access = {}
@@ -171,7 +171,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.access.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Sequenced Message: Raw sequenced message bytes sent by the member firm
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.client_sequenced_message = {}
@@ -192,7 +192,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.client_sequenced_message.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq: End sequence (ignored for write request)
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq = {}
@@ -220,7 +220,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: Market to login
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.mic = {}
@@ -261,7 +261,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.mic.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mode: Mode requested
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.mode = {}
@@ -289,7 +289,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.mode.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Total message length, including this header
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length = {}
@@ -317,7 +317,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Pillar stream message type
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type = {}
@@ -373,7 +373,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Seq: Next sequence number
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq = {}
@@ -401,7 +401,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: User password in plain text
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.password = {}
@@ -442,7 +442,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.password.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: 4 bytes reserved for future use
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4 = {}
@@ -470,7 +470,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq: Sequence number, starting from 1
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq = {}
@@ -498,7 +498,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.seq.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Length: Length of sequenced data message including this field
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length = {}
@@ -526,7 +526,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Type: Code identifying this message type
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type = {}
@@ -554,7 +554,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Sequenced Message: Raw sequenced message bytes sent by the exchange
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.server_sequenced_message = {}
@@ -575,7 +575,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.server_sequenced_message.dissect
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sess: 32 bit session id
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.sess = {}
@@ -603,7 +603,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.sess.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Seq: Start sequence number
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq = {}
@@ -631,7 +631,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Pillar Status Code
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.status = {}
@@ -664,7 +664,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.status.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Message timestamp
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.timestamp = {}
@@ -692,7 +692,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.timestamp.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User: Id of stream within session
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.user = {}
@@ -720,7 +720,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.user.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Pillar Username
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.username = {}
@@ -761,7 +761,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.username.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Protocol version, should be 1.1
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.version = {}
@@ -807,7 +807,7 @@ end
 -- Dissect Nyse Options StreamProtocol PillarStream 1.1.6
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Header: Pillar Stream Sequenced Message Header
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_header = {}
@@ -853,7 +853,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_header.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Id: Pillar Stream Protocol Stream Identifier
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.stream_id = {}
@@ -899,7 +899,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.stream_id.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Msg Id: Pillar Stream Sequenced Message Identifier
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_id = {}
@@ -945,7 +945,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_id.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Header: Pillar Stream Message Header
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.msg_header = {}
@@ -991,7 +991,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.msg_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Seq Msg: Used to transmit a stream message
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.server_seq_msg = {}
@@ -1064,7 +1064,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.server_seq_msg.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close Response: Response to Close Message
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.close_response = {}
@@ -1122,7 +1122,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.close_response.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Response: Response to Open
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.open_response = {}
@@ -1183,7 +1183,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.open_response.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Heartbeat must be sent once a second
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.heartbeat = {}
@@ -1235,7 +1235,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.heartbeat.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Avail: The message contains stream ID and sequence of next message on stream
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.stream_avail = {}
@@ -1296,7 +1296,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.stream_avail.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: Pillar Stream Login Response Message Branch
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.login_response = {}
@@ -1354,7 +1354,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.login_response.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Branch
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.server_message = {}
@@ -1390,7 +1390,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.server_message.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Pillar Message: Pillar Stream message sent by the exchange
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.server_pillar_message = {}
@@ -1410,7 +1410,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.server_pillar_message.dissect = 
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Seq Msg: Used to transmit a stream message
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.client_seq_msg = {}
@@ -1483,7 +1483,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.client_seq_msg.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Close: Request close stream
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.close = {}
@@ -1538,7 +1538,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.close.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open: Request open a stream for reading or writing
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.open = {}
@@ -1605,7 +1605,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.open.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: Client must send Login before any other message
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.login_message = {}
@@ -1669,7 +1669,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.login_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Branch
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.client_message = {}
@@ -1701,7 +1701,7 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.client_message.dissect = functio
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Pillar Message: Pillar Stream message sent by the member firm
 
 nyse_options_streamprotocol_pillarstream_v1_1_6.client_pillar_message = {}

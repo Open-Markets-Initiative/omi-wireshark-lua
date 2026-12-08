@@ -286,7 +286,7 @@ end
 -- Nasdaq NasdaqCanada Chixmd AsciiItch 3.4.1.23 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The next sequence number you can expect to receive
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.accepted_sequence_number = {}
@@ -311,7 +311,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.accepted_sequence_number.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session currently logged into
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.accepted_session = {}
@@ -336,7 +336,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.accepted_session.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Board Lot Size: Board Lot Size in Shares
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.board_lot_size = {}
@@ -376,7 +376,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.board_lot_size.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker: The three digit numeric TSX Broker Number or 001 for anonymous.
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.broker = {}
@@ -416,7 +416,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.broker.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: B = Buy Order; S = Sell Order
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.buy_sell_indicator = {}
@@ -449,7 +449,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.buy_sell_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Shares: Number of shares cancelled
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.canceled_shares = {}
@@ -489,7 +489,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.canceled_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_packet_type = {}
@@ -524,7 +524,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_packet_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Comma: Separator
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.comma = {}
@@ -556,7 +556,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.comma.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Broker: The three digit numeric TSX Broker Number of the contra order or 001 for
 -- anonymous.
 
@@ -597,7 +597,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.contra_broker.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Order Reference: The reference key of the contra-order that was executed.
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.contra_order_reference = {}
@@ -637,7 +637,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.contra_order_reference.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: I = Internal; B = Basis; C = Contingent; V = VWAP; X = Intentional Cross; D =
 -- Derivative Related; N = Net Asset Value
 
@@ -676,7 +676,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.cross_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: CAD = Canadian Dollars, USD = US Dollars
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.currency = {}
@@ -706,7 +706,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.currency.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System event code, see Event Code values
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.event_code = {}
@@ -745,7 +745,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.event_code.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: The number of shares executed on this trade
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.executed_shares = {}
@@ -785,7 +785,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.executed_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gef Eligible: Y = GEF Eligible, N = Not GEF Eligible
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.gef_eligible = {}
@@ -818,7 +818,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.gef_eligible.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Listing Market: T = TSX, V = Venture, C = CSE, N = Neo
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.listing_market = {}
@@ -853,7 +853,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.listing_market.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Canceled Shares: Number of shares cancelled
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_canceled_shares = {}
@@ -893,7 +893,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_canceled_shares.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Executed Shares: The number of shares executed on this trade
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_executed_shares = {}
@@ -933,7 +933,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_executed_shares.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Price: The display price of the order. Long form price: 12 whole number places followed by 7
 -- implied decimal digits.
 
@@ -981,7 +981,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Shares: Total number of shares being added to the book (may be less than the number of
 -- shares entered because part of the order may trade before being posted to the book).
 
@@ -1022,7 +1022,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_shares.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.message_type = {}
@@ -1064,7 +1064,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages Total: The current total number of messages on the feed
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.messages_total = {}
@@ -1089,7 +1089,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.messages_total.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference: Day unique order reference number
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.order_reference = {}
@@ -1129,7 +1129,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.order_reference.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.password = {}
@@ -1154,7 +1154,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.password.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the order.
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.price = {}
@@ -1201,7 +1201,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.reject_reason_code = {}
@@ -1234,7 +1234,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.reject_reason_code.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Sequence you wish the feed to start from (next expected). 1 indicates
 -- the beginning of the day. 0 indicates the last message generated by the system, bypassing
 -- recovery.
@@ -1261,7 +1261,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.requested_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Requested session ID. For initial login leaving this field blank is
 -- recommended; for subsequent logins inclusion of the session ID is recommended.
 
@@ -1287,7 +1287,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.requested_session.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.reserved_1 = {}
@@ -1315,7 +1315,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.reserved_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_packet_type = {}
@@ -1351,7 +1351,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_packet_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Terms: T = Cash Today; D = Delayed Delivery
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.settlement_terms = {}
@@ -1384,7 +1384,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.settlement_terms.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Total number of shares being added to the book (may be less than the number of shares
 -- entered because part of the order may trade before being posted to the book).
 
@@ -1425,7 +1425,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.shares.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soup Lf: Terminating line feed character
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.soup_lf = {}
@@ -1457,7 +1457,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.soup_lf.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Stock symbol right padded with spaces.
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.stock = {}
@@ -1482,7 +1482,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.stock.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Free form human readable text
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.text = {}
@@ -1503,7 +1503,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.text.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Milliseconds past midnight local time the message was generated
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.timestamp = {}
@@ -1581,7 +1581,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.timestamp.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Attribute: C = Market On Close
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.trade_attribute = {}
@@ -1616,7 +1616,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.trade_attribute.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Reference: Day unique trade reference number
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.trade_reference = {}
@@ -1656,7 +1656,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.trade_reference.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: H = Halted, T = Trading
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.trading_state = {}
@@ -1689,7 +1689,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.trading_state.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.username = {}
@@ -1719,7 +1719,7 @@ end
 -- Dissect Nasdaq NasdaqCanada Chixmd AsciiItch 3.4.1.23
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Status Message: This message indicates the current trading status of a stock. At the start
 -- of day, the feed will send out a stock status message for each of the symbols trading on CXC, CX2
 -- and CXD. Subsequently, stock status messages will be sent when a stock is halted or is released
@@ -1788,7 +1788,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.stock_status_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to indicate a market state event.
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.system_event_message = {}
@@ -1830,7 +1830,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.system_event_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: A Broken Trade message is sent whenever an execution is broken. A Broken
 -- Trade is final; once a trade is broken it cannot be reinstated.
 
@@ -1873,7 +1873,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.broken_trade_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Trade Message: A Trade Message is sent when a trade occurs against order quantity not
 -- visible on the book (i.e. a fully or partially hidden order). They do not affect the book. The
 -- Order Reference is always 0 and the Buy/Sell indicator B. Long form messages are used when either
@@ -1962,7 +1962,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_form_trade_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: A Trade Message is sent when a trade occurs against order quantity not visible on
 -- the book (i.e. a fully or partially hidden order). They do not affect the book. The Order
 -- Reference is always 0 and the Buy/Sell indicator B.
@@ -2050,7 +2050,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Order Cancel Message: An Order Cancel Message is sent whenever an order on the book is
 -- fully canceled, its quantity revised down or when a pegged order is re-priced. Not applicable to
 -- CXD. Long form messages are used when either the price or size is larger than the standard
@@ -2099,7 +2099,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_form_order_cancel_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: An Order Cancel Message is sent whenever an order on the book is fully
 -- canceled, its quantity revised down or when a pegged order is re-priced. Not applicable to CXD.
 
@@ -2146,7 +2146,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.order_cancel_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Order Execution Message: An Order Execution Message is sent whenever an order on the
 -- book is executed in whole or in part. Not applicable to CXD. Long form messages are used when
 -- either the price or size is larger than the standard messages can permit.
@@ -2214,7 +2214,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_form_order_execution_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message: An Order Execution Message is sent whenever an order on the book is
 -- executed in whole or in part. Not applicable to CXD.
 
@@ -2281,7 +2281,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.order_execution_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form Add Order Message: An Add Order Message indicates that CXC or CX2 has accepted a
 -- visible order into the book. It includes a day-unique Order Reference key assigned to the order.
 -- The issuing of an Add Order Message is not necessarily always for a new order (see Modification
@@ -2347,7 +2347,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.long_form_add_order_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Message: An Add Order Message indicates that CXC or CX2 has accepted a visible order
 -- into the book. It includes a day-unique Order Reference key assigned to the order. The issuing of
 -- an Add Order Message is not necessarily always for a new order (see Modification of Existing
@@ -2412,7 +2412,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.add_order_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.sequenced_message = {}
@@ -2442,7 +2442,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.sequenced_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Header: Time and type carried ahead of every sequenced Itch message
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.sequenced_message_header = {}
@@ -2488,7 +2488,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.sequenced_message_header.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol.
@@ -2548,7 +2548,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.sequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupTcp server sends this packet in response to an invalid Login
 -- Request Packet from the client.
 
@@ -2591,7 +2591,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.login_rejected_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupTcp server sends a Login Accepted Packet in response to receiving
 -- a valid Login Request from the client.
 
@@ -2646,7 +2646,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.login_accepted_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems.
 
@@ -2698,7 +2698,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.debug_packet.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_payload = {}
@@ -2721,7 +2721,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: SoupTcp Packet Header sent by the server
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_packet_header = {}
@@ -2763,7 +2763,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Frame: SoupTcp Lf terminated packet sent by the server
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_frame = {}
@@ -2849,7 +2849,7 @@ local server_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupTcp session: a run of Lf terminated packets sent by the server
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_packet = {}
@@ -2889,7 +2889,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_packet.dissect = function(
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupTcp client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server.
 
@@ -2944,7 +2944,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.login_request_packet.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_payload = {}
@@ -2965,7 +2965,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_payload.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: SoupTcp Packet Header sent by the client
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_packet_header = {}
@@ -3007,7 +3007,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_packet_header.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Frame: SoupTcp Lf terminated packet sent by the client
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_frame = {}
@@ -3093,7 +3093,7 @@ local client_frame_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupTcp session: a run of Lf terminated packets sent by the client
 
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_packet = {}

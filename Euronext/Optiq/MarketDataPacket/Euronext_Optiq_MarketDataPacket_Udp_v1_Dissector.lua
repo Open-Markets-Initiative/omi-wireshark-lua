@@ -193,7 +193,7 @@ end
 -- Euronext Optiq MarketDataPacket Udp 1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Length of the root of the message contained before repeating groups or
 -- variable-length fields
 
@@ -222,7 +222,7 @@ euronext_optiq_marketdatapacket_udp_v1.block_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Identifies the channel
 
 euronext_optiq_marketdatapacket_udp_v1.channel_id = {}
@@ -250,7 +250,7 @@ euronext_optiq_marketdatapacket_udp_v1.channel_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Frame: Total bytes of packet including this header
 
 euronext_optiq_marketdatapacket_udp_v1.frame = {}
@@ -278,7 +278,7 @@ euronext_optiq_marketdatapacket_udp_v1.frame.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: Each channel has its own PSN sequence
 
 euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number = {}
@@ -306,7 +306,7 @@ euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Time: Time when the packet is pushed to the clients
 
 euronext_optiq_marketdatapacket_udp_v1.packet_time = {}
@@ -334,7 +334,7 @@ euronext_optiq_marketdatapacket_udp_v1.packet_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Raw message bytes
 
 euronext_optiq_marketdatapacket_udp_v1.payload = {}
@@ -355,7 +355,7 @@ euronext_optiq_marketdatapacket_udp_v1.payload.dissect = function(buffer, offset
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: Identifier of the schema publishing the message
 
 euronext_optiq_marketdatapacket_udp_v1.schema_id = {}
@@ -383,7 +383,7 @@ euronext_optiq_marketdatapacket_udp_v1.schema_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: Template ID used to encode the message
 
 euronext_optiq_marketdatapacket_udp_v1.template_id = {}
@@ -415,7 +415,7 @@ euronext_optiq_marketdatapacket_udp_v1.template_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Schema version
 
 euronext_optiq_marketdatapacket_udp_v1.version = {}
@@ -448,7 +448,7 @@ end
 -- Dissect Euronext Optiq MarketDataPacket Udp 1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Optiq Sbe message header — message identifiers and length of message root
 
 euronext_optiq_marketdatapacket_udp_v1.message_header = {}
@@ -502,7 +502,7 @@ euronext_optiq_marketdatapacket_udp_v1.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Optiq Message: Optiq Udp Message
 
 euronext_optiq_marketdatapacket_udp_v1.optiq_message = {}
@@ -565,7 +565,7 @@ euronext_optiq_marketdatapacket_udp_v1.optiq_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Flags
 
 euronext_optiq_marketdatapacket_udp_v1.packet_flags = {}
@@ -640,7 +640,7 @@ euronext_optiq_marketdatapacket_udp_v1.packet_flags.dissect = function(buffer, o
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Data Packet Header: Optiq Udp Market Data Packet Header
 
 euronext_optiq_marketdatapacket_udp_v1.market_data_packet_header = {}
@@ -694,7 +694,7 @@ euronext_optiq_marketdatapacket_udp_v1.market_data_packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Optiq Udp Packet
 
 euronext_optiq_marketdatapacket_udp_v1.packet = {}

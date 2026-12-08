@@ -279,7 +279,7 @@ end
 -- Biva BivaEquities OrderEntry Ouch 1.05 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Sequence Number: The sequence number in ASCII of the next Sequenced Message to be sent.
 -- Left padded with spaces.
 
@@ -320,7 +320,7 @@ biva_bivaequities_orderentry_ouch_v1_05.accepted_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Session: The session ID of the session that is now logged into. Left padded with spaces.
 
 biva_bivaequities_orderentry_ouch_v1_05.accepted_session = {}
@@ -345,7 +345,7 @@ biva_bivaequities_orderentry_ouch_v1_05.accepted_session.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Id: Assigned by the participant and forwarded to the clearing and settlement venues
 
 biva_bivaequities_orderentry_ouch_v1_05.account_id = {}
@@ -373,7 +373,7 @@ biva_bivaequities_orderentry_ouch_v1_05.account_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type
 
 biva_bivaequities_orderentry_ouch_v1_05.account_type = {}
@@ -410,7 +410,7 @@ biva_bivaequities_orderentry_ouch_v1_05.account_type.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Reason: The reason the trade was broken
 
 biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason = {}
@@ -443,7 +443,7 @@ biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Reason: Reason the order was cancelled
 
 biva_bivaequities_orderentry_ouch_v1_05.canceled_reason = {}
@@ -486,7 +486,7 @@ biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: The client identifier for this order, returned via the Accepted or Replaced messages
 
 biva_bivaequities_orderentry_ouch_v1_05.client_id = {}
@@ -514,7 +514,7 @@ biva_bivaequities_orderentry_ouch_v1_05.client_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Type: Code identifying this packet type sent by the client
 
 biva_bivaequities_orderentry_ouch_v1_05.client_packet_type = {}
@@ -550,7 +550,7 @@ biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counter Party Id: Counterparty identifier, may contain a masking Ccp or a trading counterparty
 
 biva_bivaequities_orderentry_ouch_v1_05.counter_party_id = {}
@@ -578,7 +578,7 @@ biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Text: Free form human readable text
 
 biva_bivaequities_orderentry_ouch_v1_05.debug_text = {}
@@ -599,7 +599,7 @@ biva_bivaequities_orderentry_ouch_v1_05.debug_text.dissect = function(buffer, of
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System event code
 
 biva_bivaequities_orderentry_ouch_v1_05.event_code = {}
@@ -632,7 +632,7 @@ biva_bivaequities_orderentry_ouch_v1_05.event_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Price: The executed price for executed quantity
 
 biva_bivaequities_orderentry_ouch_v1_05.executed_price = {}
@@ -660,7 +660,7 @@ biva_bivaequities_orderentry_ouch_v1_05.executed_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Incremental quantity executed for this execution only
 
 biva_bivaequities_orderentry_ouch_v1_05.executed_quantity = {}
@@ -688,7 +688,7 @@ biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Existing Order Token: The token to match exactly with the original Enter Order or Replace Order
 -- Message
 
@@ -717,7 +717,7 @@ biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Flag: Liquidity indicator for this execution
 
 biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag = {}
@@ -751,7 +751,7 @@ biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: Match identifier for each trade, the same for buy and sell sides
 
 biva_bivaequities_orderentry_ouch_v1_05.match_number = {}
@@ -779,7 +779,7 @@ biva_bivaequities_orderentry_ouch_v1_05.match_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Quantity: Minimum number of shares to execute for an immediate order
 
 biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity = {}
@@ -807,7 +807,7 @@ biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: Day unique order reference number
 
 biva_bivaequities_orderentry_ouch_v1_05.order_reference_number = {}
@@ -835,7 +835,7 @@ biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order State: Order state upon acceptance
 
 biva_bivaequities_orderentry_ouch_v1_05.order_state = {}
@@ -868,7 +868,7 @@ biva_bivaequities_orderentry_ouch_v1_05.order_state.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Token: Token must be unique for each Ouch user per trading cycle
 
 biva_bivaequities_orderentry_ouch_v1_05.order_token = {}
@@ -896,7 +896,7 @@ biva_bivaequities_orderentry_ouch_v1_05.order_token.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Verb: Side of the order
 
 biva_bivaequities_orderentry_ouch_v1_05.order_verb = {}
@@ -930,7 +930,7 @@ biva_bivaequities_orderentry_ouch_v1_05.order_verb.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orderbook: Unique orderbook identifier
 
 biva_bivaequities_orderentry_ouch_v1_05.orderbook = {}
@@ -958,7 +958,7 @@ biva_bivaequities_orderentry_ouch_v1_05.orderbook.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of data message not including this field
 
 biva_bivaequities_orderentry_ouch_v1_05.packet_length = {}
@@ -986,7 +986,7 @@ biva_bivaequities_orderentry_ouch_v1_05.packet_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Login password
 
 biva_bivaequities_orderentry_ouch_v1_05.password = {}
@@ -1011,7 +1011,7 @@ biva_bivaequities_orderentry_ouch_v1_05.password.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Order Token: The order token of the order that was replaced
 
 biva_bivaequities_orderentry_ouch_v1_05.previous_order_token = {}
@@ -1039,7 +1039,7 @@ biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of this order, 0x7FFFFFFF for a market order
 
 biva_bivaequities_orderentry_ouch_v1_05.price = {}
@@ -1067,7 +1067,7 @@ biva_bivaequities_orderentry_ouch_v1_05.price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Total number of shares
 
 biva_bivaequities_orderentry_ouch_v1_05.quantity = {}
@@ -1095,7 +1095,7 @@ biva_bivaequities_orderentry_ouch_v1_05.quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Reason Code: Login Reject Codes
 
 biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code = {}
@@ -1128,7 +1128,7 @@ biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Reason: The reason the order was rejected
 
 biva_bivaequities_orderentry_ouch_v1_05.rejected_reason = {}
@@ -1168,7 +1168,7 @@ biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replacement Order Token: Token must be unique for each Ouch user per trading cycle
 
 biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token = {}
@@ -1196,7 +1196,7 @@ biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies the next sequence number in ASCII the client wants to
 -- receive upon connection, or 0 to start receiving the most recently generated message.
 
@@ -1237,7 +1237,7 @@ biva_bivaequities_orderentry_ouch_v1_05.requested_sequence_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or all blanks to log
 -- into the currently active session.
 
@@ -1263,7 +1263,7 @@ biva_bivaequities_orderentry_ouch_v1_05.requested_session.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Value identifying sequenced message type
 
 biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type = {}
@@ -1301,7 +1301,7 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Type: Code identifying this packet type sent by the server
 
 biva_bivaequities_orderentry_ouch_v1_05.server_packet_type = {}
@@ -1338,7 +1338,7 @@ biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: How long the order remains in effect
 
 biva_bivaequities_orderentry_ouch_v1_05.time_in_force = {}
@@ -1372,7 +1372,7 @@ biva_bivaequities_orderentry_ouch_v1_05.time_in_force.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Number of nanoseconds past midnight
 
 biva_bivaequities_orderentry_ouch_v1_05.timestamp = {}
@@ -1431,7 +1431,7 @@ biva_bivaequities_orderentry_ouch_v1_05.timestamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Value identifying unsequenced message type
 
 biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type = {}
@@ -1465,7 +1465,7 @@ biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Session username
 
 biva_bivaequities_orderentry_ouch_v1_05.username = {}
@@ -1495,7 +1495,7 @@ end
 -- Dissect Biva BivaEquities OrderEntry Ouch 1.05
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: SoupBinTCP server signals end of session; client may now disconnect. Carries no
 -- payload
 
@@ -1515,7 +1515,7 @@ biva_bivaequities_orderentry_ouch_v1_05.end_of_session.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: SoupBinTCP server sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -1535,7 +1535,7 @@ biva_bivaequities_orderentry_ouch_v1_05.server_heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejected Order Message
 
 biva_bivaequities_orderentry_ouch_v1_05.rejected_order_message = {}
@@ -1585,7 +1585,7 @@ biva_bivaequities_orderentry_ouch_v1_05.rejected_order_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message
 
 biva_bivaequities_orderentry_ouch_v1_05.broken_trade_message = {}
@@ -1639,7 +1639,7 @@ biva_bivaequities_orderentry_ouch_v1_05.broken_trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Order Message: Order executed message
 
 biva_bivaequities_orderentry_ouch_v1_05.executed_order_message = {}
@@ -1705,7 +1705,7 @@ biva_bivaequities_orderentry_ouch_v1_05.executed_order_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Message: Canceled order message
 
 biva_bivaequities_orderentry_ouch_v1_05.canceled_message = {}
@@ -1759,7 +1759,7 @@ biva_bivaequities_orderentry_ouch_v1_05.canceled_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replaced Message
 
 biva_bivaequities_orderentry_ouch_v1_05.replaced_message = {}
@@ -1833,7 +1833,7 @@ biva_bivaequities_orderentry_ouch_v1_05.replaced_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Accepted Message: Accepted message echoing the data fields of the Enter Order Message
 
 biva_bivaequities_orderentry_ouch_v1_05.accepted_message = {}
@@ -1923,7 +1923,7 @@ biva_bivaequities_orderentry_ouch_v1_05.accepted_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message
 
 biva_bivaequities_orderentry_ouch_v1_05.system_event_message = {}
@@ -1969,7 +1969,7 @@ biva_bivaequities_orderentry_ouch_v1_05.system_event_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: The sequenced (server to client) message carried by the packet, opaque bytes
 -- unless an application source dispatches it
 
@@ -1996,7 +1996,7 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Sequenced Data Packets act as an envelope to carry the actual
 -- sequenced data messages that are transferred from the server to the client. Each Sequenced Data
 -- Packet carries one message from the higher-lever protocol
@@ -2090,7 +2090,7 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_data_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Packet: The SoupBinTCP server sends this packet in response to an invalid Login
 -- Request Packet from the client
 
@@ -2133,7 +2133,7 @@ biva_bivaequities_orderentry_ouch_v1_05.login_rejected_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Packet: The SoupBinTCP server sends a Login Accepted Packet in response to
 -- receiving a valid Login Request from the client
 
@@ -2187,7 +2187,7 @@ biva_bivaequities_orderentry_ouch_v1_05.login_accepted_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Debug Packet: Debug packets are intended to provide human readable text that may aid in debugging
 -- problems
 
@@ -2243,7 +2243,7 @@ biva_bivaequities_orderentry_ouch_v1_05.debug_packet.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Payload: Branch
 
 biva_bivaequities_orderentry_ouch_v1_05.server_payload = {}
@@ -2268,7 +2268,7 @@ biva_bivaequities_orderentry_ouch_v1_05.server_payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet Header: Packet header of a packet sent by the server
 
 biva_bivaequities_orderentry_ouch_v1_05.server_packet_header = {}
@@ -2314,7 +2314,7 @@ biva_bivaequities_orderentry_ouch_v1_05.server_packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the server
 
 biva_bivaequities_orderentry_ouch_v1_05.server_soup_bin_tcp_packet = {}
@@ -2395,7 +2395,7 @@ local server_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: SoupBinTCP Packet sent by the server
 
 biva_bivaequities_orderentry_ouch_v1_05.server_packet = {}
@@ -2449,7 +2449,7 @@ biva_bivaequities_orderentry_ouch_v1_05.server_packet.dissect = function(buffer,
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: SoupBinTCP client requests session logout; server completes any in-flight
 -- messages then closes. Carries no payload
 
@@ -2469,7 +2469,7 @@ biva_bivaequities_orderentry_ouch_v1_05.logout_request.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: SoupBinTCP client sends a heartbeat to indicate the connection is alive;
 -- carries no payload
 
@@ -2489,7 +2489,7 @@ biva_bivaequities_orderentry_ouch_v1_05.client_heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Order Message
 
 biva_bivaequities_orderentry_ouch_v1_05.cancel_order_message = {}
@@ -2531,7 +2531,7 @@ biva_bivaequities_orderentry_ouch_v1_05.cancel_order_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replace Order Message: Replace order message, the account id orderbook client id and order verb
 -- are inherited from the original order
 
@@ -2586,7 +2586,7 @@ biva_bivaequities_orderentry_ouch_v1_05.replace_order_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enter Order Message
 
 biva_bivaequities_orderentry_ouch_v1_05.enter_order_message = {}
@@ -2664,7 +2664,7 @@ biva_bivaequities_orderentry_ouch_v1_05.enter_order_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: The unsequenced (client to server) message carried by the packet, opaque
 -- bytes unless an application source dispatches it
 
@@ -2687,7 +2687,7 @@ biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: The Unsequenced Data Packets act as an envelope to carry the actual data
 -- messages that are transferred from the client to the server
 
@@ -2743,7 +2743,7 @@ biva_bivaequities_orderentry_ouch_v1_05.unsequenced_data_packet.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Packet: The SoupBinTCP client must send a Login Request Packet immediately upon
 -- establishing a new TCP/IP socket connection to the server
 
@@ -2798,7 +2798,7 @@ biva_bivaequities_orderentry_ouch_v1_05.login_request_packet.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Payload: Branch
 
 biva_bivaequities_orderentry_ouch_v1_05.client_payload = {}
@@ -2822,7 +2822,7 @@ biva_bivaequities_orderentry_ouch_v1_05.client_payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet Header: Packet header of a packet sent by the client
 
 biva_bivaequities_orderentry_ouch_v1_05.client_packet_header = {}
@@ -2868,7 +2868,7 @@ biva_bivaequities_orderentry_ouch_v1_05.client_packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Soup Bin Tcp Packet: Soup Bin Tcp Packet sent by the client
 
 biva_bivaequities_orderentry_ouch_v1_05.client_soup_bin_tcp_packet = {}
@@ -2949,7 +2949,7 @@ local client_soup_bin_tcp_packet_bytes_remaining = function(buffer, index, avail
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: SoupBinTCP Packet sent by the client
 
 biva_bivaequities_orderentry_ouch_v1_05.client_packet = {}

@@ -106,7 +106,7 @@ end
 -- Eurex T7 Edci Fbe 1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Len: body length field
 
 eurex_t7_edci_fbe_v1.body_len = {}
@@ -134,7 +134,7 @@ eurex_t7_edci_fbe_v1.body_len.dissect = function(buffer, offset, packet, parent)
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id
 
 eurex_t7_edci_fbe_v1.template_id = {}
@@ -167,7 +167,7 @@ end
 -- Dissect Eurex T7 Edci Fbe 1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Eurex T7 Edci message header
 
 eurex_t7_edci_fbe_v1.message_header = {}
@@ -213,7 +213,7 @@ eurex_t7_edci_fbe_v1.message_header.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: Eurex T7 Edci Message sent by Eurex to the participant
 
 eurex_t7_edci_fbe_v1.server_message = {}
@@ -291,7 +291,7 @@ local server_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: T7 Tcp Message Block sent by Eurex to the participant
 
 eurex_t7_edci_fbe_v1.server_packet = {}
@@ -337,7 +337,7 @@ eurex_t7_edci_fbe_v1.server_packet.dissect = function(buffer, packet, parent)
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message: Eurex T7 Edci Message sent by the participant to Eurex
 
 eurex_t7_edci_fbe_v1.client_message = {}
@@ -415,7 +415,7 @@ local client_message_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: T7 Tcp Message Block sent by the participant to Eurex
 
 eurex_t7_edci_fbe_v1.client_packet = {}

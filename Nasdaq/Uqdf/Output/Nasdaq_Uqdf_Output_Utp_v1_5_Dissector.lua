@@ -263,7 +263,7 @@ end
 -- Nasdaq Uqdf Output Utp 1.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action Timestamp: Timestamp of when the action occurred.
 
 nasdaq_uqdf_output_utp_v1_5.action_timestamp = {}
@@ -291,7 +291,7 @@ nasdaq_uqdf_output_utp_v1_5.action_timestamp.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Type
 
 nasdaq_uqdf_output_utp_v1_5.administrative_message_type = {}
@@ -319,7 +319,7 @@ nasdaq_uqdf_output_utp_v1_5.administrative_message_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Adf Mpid
 
 nasdaq_uqdf_output_utp_v1_5.ask_adf_mpid = {}
@@ -344,7 +344,7 @@ nasdaq_uqdf_output_utp_v1_5.ask_adf_mpid.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price
 
 nasdaq_uqdf_output_utp_v1_5.ask_price = {}
@@ -378,7 +378,7 @@ nasdaq_uqdf_output_utp_v1_5.ask_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price Short
 
 nasdaq_uqdf_output_utp_v1_5.ask_price_short = {}
@@ -412,7 +412,7 @@ nasdaq_uqdf_output_utp_v1_5.ask_price_short.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size
 
 nasdaq_uqdf_output_utp_v1_5.ask_size = {}
@@ -440,7 +440,7 @@ nasdaq_uqdf_output_utp_v1_5.ask_size.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Size Short
 
 nasdaq_uqdf_output_utp_v1_5.ask_size_short = {}
@@ -468,7 +468,7 @@ nasdaq_uqdf_output_utp_v1_5.ask_size_short.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity
 
 nasdaq_uqdf_output_utp_v1_5.authenticity = {}
@@ -503,7 +503,7 @@ nasdaq_uqdf_output_utp_v1_5.authenticity.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Market Center
 
 nasdaq_uqdf_output_utp_v1_5.best_ask_market_center = {}
@@ -531,7 +531,7 @@ nasdaq_uqdf_output_utp_v1_5.best_ask_market_center.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Price
 
 nasdaq_uqdf_output_utp_v1_5.best_ask_price = {}
@@ -565,7 +565,7 @@ nasdaq_uqdf_output_utp_v1_5.best_ask_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Ask Size
 
 nasdaq_uqdf_output_utp_v1_5.best_ask_size = {}
@@ -593,7 +593,7 @@ nasdaq_uqdf_output_utp_v1_5.best_ask_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Market Center
 
 nasdaq_uqdf_output_utp_v1_5.best_bid_market_center = {}
@@ -621,7 +621,7 @@ nasdaq_uqdf_output_utp_v1_5.best_bid_market_center.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Price
 
 nasdaq_uqdf_output_utp_v1_5.best_bid_price = {}
@@ -655,7 +655,7 @@ nasdaq_uqdf_output_utp_v1_5.best_bid_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid Size
 
 nasdaq_uqdf_output_utp_v1_5.best_bid_size = {}
@@ -683,7 +683,7 @@ nasdaq_uqdf_output_utp_v1_5.best_bid_size.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Adf Mpid
 
 nasdaq_uqdf_output_utp_v1_5.bid_adf_mpid = {}
@@ -708,7 +708,7 @@ nasdaq_uqdf_output_utp_v1_5.bid_adf_mpid.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price
 
 nasdaq_uqdf_output_utp_v1_5.bid_price = {}
@@ -742,7 +742,7 @@ nasdaq_uqdf_output_utp_v1_5.bid_price.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price Short
 
 nasdaq_uqdf_output_utp_v1_5.bid_price_short = {}
@@ -776,7 +776,7 @@ nasdaq_uqdf_output_utp_v1_5.bid_price_short.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size
 
 nasdaq_uqdf_output_utp_v1_5.bid_size = {}
@@ -804,7 +804,7 @@ nasdaq_uqdf_output_utp_v1_5.bid_size.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Size Short
 
 nasdaq_uqdf_output_utp_v1_5.bid_size_short = {}
@@ -832,7 +832,7 @@ nasdaq_uqdf_output_utp_v1_5.bid_size_short.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Down Price
 
 nasdaq_uqdf_output_utp_v1_5.collar_down_price = {}
@@ -866,7 +866,7 @@ nasdaq_uqdf_output_utp_v1_5.collar_down_price.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Extension Indicator
 
 nasdaq_uqdf_output_utp_v1_5.collar_extension_indicator = {}
@@ -894,7 +894,7 @@ nasdaq_uqdf_output_utp_v1_5.collar_extension_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Reference Price: Reference price used to set collar
 
 nasdaq_uqdf_output_utp_v1_5.collar_reference_price = {}
@@ -928,7 +928,7 @@ nasdaq_uqdf_output_utp_v1_5.collar_reference_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Collar Up Price
 
 nasdaq_uqdf_output_utp_v1_5.collar_up_price = {}
@@ -962,7 +962,7 @@ nasdaq_uqdf_output_utp_v1_5.collar_up_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Type
 
 nasdaq_uqdf_output_utp_v1_5.control_message_type = {}
@@ -990,7 +990,7 @@ nasdaq_uqdf_output_utp_v1_5.control_message_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator
 
 nasdaq_uqdf_output_utp_v1_5.financial_status_indicator = {}
@@ -1030,7 +1030,7 @@ nasdaq_uqdf_output_utp_v1_5.financial_status_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Adf Mpid Appendage Indicator
 
 nasdaq_uqdf_output_utp_v1_5.finra_adf_mpid_appendage_indicator = {}
@@ -1071,7 +1071,7 @@ nasdaq_uqdf_output_utp_v1_5.finra_adf_mpid_appendage_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Market Participant
 
 nasdaq_uqdf_output_utp_v1_5.finra_market_participant = {}
@@ -1096,7 +1096,7 @@ nasdaq_uqdf_output_utp_v1_5.finra_market_participant.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Timestamp
 
 nasdaq_uqdf_output_utp_v1_5.finra_timestamp = {}
@@ -1124,7 +1124,7 @@ nasdaq_uqdf_output_utp_v1_5.finra_timestamp.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Name
 
 nasdaq_uqdf_output_utp_v1_5.issue_name = {}
@@ -1149,7 +1149,7 @@ nasdaq_uqdf_output_utp_v1_5.issue_name.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Subtype
 
 nasdaq_uqdf_output_utp_v1_5.issue_subtype = {}
@@ -1174,7 +1174,7 @@ nasdaq_uqdf_output_utp_v1_5.issue_subtype.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Type
 
 nasdaq_uqdf_output_utp_v1_5.issue_type = {}
@@ -1221,7 +1221,7 @@ nasdaq_uqdf_output_utp_v1_5.issue_type.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Down Price
 
 nasdaq_uqdf_output_utp_v1_5.limit_down_price = {}
@@ -1255,7 +1255,7 @@ nasdaq_uqdf_output_utp_v1_5.limit_down_price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Up Price
 
 nasdaq_uqdf_output_utp_v1_5.limit_up_price = {}
@@ -1289,7 +1289,7 @@ nasdaq_uqdf_output_utp_v1_5.limit_up_price.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Bbo Indicator
 
 nasdaq_uqdf_output_utp_v1_5.luld_bbo_indicator = {}
@@ -1330,7 +1330,7 @@ nasdaq_uqdf_output_utp_v1_5.luld_bbo_indicator.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld National Bbo Indicator
 
 nasdaq_uqdf_output_utp_v1_5.luld_national_bbo_indicator = {}
@@ -1389,7 +1389,7 @@ nasdaq_uqdf_output_utp_v1_5.luld_national_bbo_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Price Band Indicator
 
 nasdaq_uqdf_output_utp_v1_5.luld_price_band_indicator = {}
@@ -1439,7 +1439,7 @@ nasdaq_uqdf_output_utp_v1_5.luld_price_band_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Timestamp: LULD Price Band Effective Time
 
 nasdaq_uqdf_output_utp_v1_5.luld_timestamp = {}
@@ -1467,7 +1467,7 @@ nasdaq_uqdf_output_utp_v1_5.luld_timestamp.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Ask Price
 
 nasdaq_uqdf_output_utp_v1_5.market_center_ask_price = {}
@@ -1501,7 +1501,7 @@ nasdaq_uqdf_output_utp_v1_5.market_center_ask_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Ask Size
 
 nasdaq_uqdf_output_utp_v1_5.market_center_ask_size = {}
@@ -1529,7 +1529,7 @@ nasdaq_uqdf_output_utp_v1_5.market_center_ask_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Bid Price
 
 nasdaq_uqdf_output_utp_v1_5.market_center_bid_price = {}
@@ -1563,7 +1563,7 @@ nasdaq_uqdf_output_utp_v1_5.market_center_bid_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Bid Size
 
 nasdaq_uqdf_output_utp_v1_5.market_center_bid_size = {}
@@ -1591,7 +1591,7 @@ nasdaq_uqdf_output_utp_v1_5.market_center_bid_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Identifier
 
 nasdaq_uqdf_output_utp_v1_5.market_center_identifier = {}
@@ -1619,7 +1619,7 @@ nasdaq_uqdf_output_utp_v1_5.market_center_identifier.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Originator Id
 
 nasdaq_uqdf_output_utp_v1_5.market_center_originator_id = {}
@@ -1670,7 +1670,7 @@ nasdaq_uqdf_output_utp_v1_5.market_center_originator_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Tier
 
 nasdaq_uqdf_output_utp_v1_5.market_tier = {}
@@ -1704,7 +1704,7 @@ nasdaq_uqdf_output_utp_v1_5.market_tier.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Category: Code identifying this message type
 
 nasdaq_uqdf_output_utp_v1_5.message_category = {}
@@ -1732,7 +1732,7 @@ nasdaq_uqdf_output_utp_v1_5.message_category.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_uqdf_output_utp_v1_5.message_count = {}
@@ -1760,7 +1760,7 @@ nasdaq_uqdf_output_utp_v1_5.message_count.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_uqdf_output_utp_v1_5.message_length = {}
@@ -1788,7 +1788,7 @@ nasdaq_uqdf_output_utp_v1_5.message_length.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level 1
 
 nasdaq_uqdf_output_utp_v1_5.mwcb_level_1 = {}
@@ -1816,7 +1816,7 @@ nasdaq_uqdf_output_utp_v1_5.mwcb_level_1.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level 2
 
 nasdaq_uqdf_output_utp_v1_5.mwcb_level_2 = {}
@@ -1844,7 +1844,7 @@ nasdaq_uqdf_output_utp_v1_5.mwcb_level_2.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Level 3
 
 nasdaq_uqdf_output_utp_v1_5.mwcb_level_3 = {}
@@ -1872,7 +1872,7 @@ nasdaq_uqdf_output_utp_v1_5.mwcb_level_3.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Level Indicator
 
 nasdaq_uqdf_output_utp_v1_5.mwcb_status_level_indicator = {}
@@ -1906,7 +1906,7 @@ nasdaq_uqdf_output_utp_v1_5.mwcb_status_level_indicator.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Ask Market Center
 
 nasdaq_uqdf_output_utp_v1_5.national_best_ask_market_center = {}
@@ -1934,7 +1934,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_ask_market_center.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Ask Price
 
 nasdaq_uqdf_output_utp_v1_5.national_best_ask_price = {}
@@ -1968,7 +1968,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_ask_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Ask Price Short
 
 nasdaq_uqdf_output_utp_v1_5.national_best_ask_price_short = {}
@@ -2002,7 +2002,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_ask_price_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Ask Size
 
 nasdaq_uqdf_output_utp_v1_5.national_best_ask_size = {}
@@ -2030,7 +2030,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_ask_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Ask Size Short
 
 nasdaq_uqdf_output_utp_v1_5.national_best_ask_size_short = {}
@@ -2058,7 +2058,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_ask_size_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Bid Market Center
 
 nasdaq_uqdf_output_utp_v1_5.national_best_bid_market_center = {}
@@ -2086,7 +2086,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_bid_market_center.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Bid Price
 
 nasdaq_uqdf_output_utp_v1_5.national_best_bid_price = {}
@@ -2120,7 +2120,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_bid_price.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Bid Price Short
 
 nasdaq_uqdf_output_utp_v1_5.national_best_bid_price_short = {}
@@ -2154,7 +2154,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_bid_price_short.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Bid Size
 
 nasdaq_uqdf_output_utp_v1_5.national_best_bid_size = {}
@@ -2182,7 +2182,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_bid_size.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- National Best Bid Size Short
 
 nasdaq_uqdf_output_utp_v1_5.national_best_bid_size_short = {}
@@ -2210,7 +2210,7 @@ nasdaq_uqdf_output_utp_v1_5.national_best_bid_size_short.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nbbo Appendage Indicator
 
 nasdaq_uqdf_output_utp_v1_5.nbbo_appendage_indicator = {}
@@ -2246,7 +2246,7 @@ nasdaq_uqdf_output_utp_v1_5.nbbo_appendage_indicator.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nbbo Quote Condition
 
 nasdaq_uqdf_output_utp_v1_5.nbbo_quote_condition = {}
@@ -2291,7 +2291,7 @@ nasdaq_uqdf_output_utp_v1_5.nbbo_quote_condition.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Market Center Attachments
 
 nasdaq_uqdf_output_utp_v1_5.number_of_market_center_attachments = {}
@@ -2319,7 +2319,7 @@ nasdaq_uqdf_output_utp_v1_5.number_of_market_center_attachments.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Old Symbol: Old Security Identifier
 
 nasdaq_uqdf_output_utp_v1_5.old_symbol = {}
@@ -2344,7 +2344,7 @@ nasdaq_uqdf_output_utp_v1_5.old_symbol.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Timestamp
 
 nasdaq_uqdf_output_utp_v1_5.participant_timestamp = {}
@@ -2372,7 +2372,7 @@ nasdaq_uqdf_output_utp_v1_5.participant_timestamp.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Token
 
 nasdaq_uqdf_output_utp_v1_5.participant_token = {}
@@ -2400,7 +2400,7 @@ nasdaq_uqdf_output_utp_v1_5.participant_token.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Condition
 
 nasdaq_uqdf_output_utp_v1_5.quote_condition = {}
@@ -2445,7 +2445,7 @@ nasdaq_uqdf_output_utp_v1_5.quote_condition.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message Type
 
 nasdaq_uqdf_output_utp_v1_5.quote_message_type = {}
@@ -2473,7 +2473,7 @@ nasdaq_uqdf_output_utp_v1_5.quote_message_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action
 
 nasdaq_uqdf_output_utp_v1_5.reg_sho_action = {}
@@ -2507,7 +2507,7 @@ nasdaq_uqdf_output_utp_v1_5.reg_sho_action.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Interest Indicator
 
 nasdaq_uqdf_output_utp_v1_5.retail_interest_indicator = {}
@@ -2548,7 +2548,7 @@ nasdaq_uqdf_output_utp_v1_5.retail_interest_indicator.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size
 
 nasdaq_uqdf_output_utp_v1_5.round_lot_size = {}
@@ -2576,7 +2576,7 @@ nasdaq_uqdf_output_utp_v1_5.round_lot_size.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence Number of the first message to follow this header
 
 nasdaq_uqdf_output_utp_v1_5.sequence_number = {}
@@ -2604,7 +2604,7 @@ nasdaq_uqdf_output_utp_v1_5.sequence_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session the payload relates to
 
 nasdaq_uqdf_output_utp_v1_5.session = {}
@@ -2629,7 +2629,7 @@ nasdaq_uqdf_output_utp_v1_5.session.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator
 
 nasdaq_uqdf_output_utp_v1_5.short_sale_threshold_indicator = {}
@@ -2667,7 +2667,7 @@ nasdaq_uqdf_output_utp_v1_5.short_sale_threshold_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sip Generated Update
 
 nasdaq_uqdf_output_utp_v1_5.sip_generated_update = {}
@@ -2702,7 +2702,7 @@ nasdaq_uqdf_output_utp_v1_5.sip_generated_update.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sip Timestamp
 
 nasdaq_uqdf_output_utp_v1_5.sip_timestamp = {}
@@ -2730,7 +2730,7 @@ nasdaq_uqdf_output_utp_v1_5.sip_timestamp.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Condition
 
 nasdaq_uqdf_output_utp_v1_5.special_condition = {}
@@ -2771,7 +2771,7 @@ nasdaq_uqdf_output_utp_v1_5.special_condition.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Market Center Id
 
 nasdaq_uqdf_output_utp_v1_5.sub_market_center_id = {}
@@ -2812,7 +2812,7 @@ nasdaq_uqdf_output_utp_v1_5.sub_market_center_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Security Identifier
 
 nasdaq_uqdf_output_utp_v1_5.symbol_long = {}
@@ -2837,7 +2837,7 @@ nasdaq_uqdf_output_utp_v1_5.symbol_long.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Security Identifier
 
 nasdaq_uqdf_output_utp_v1_5.symbol_short = {}
@@ -2862,7 +2862,7 @@ nasdaq_uqdf_output_utp_v1_5.symbol_short.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text
 
 nasdaq_uqdf_output_utp_v1_5.text = {}
@@ -2883,7 +2883,7 @@ nasdaq_uqdf_output_utp_v1_5.text.dissect = function(buffer, offset, packet, pare
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text Length
 
 nasdaq_uqdf_output_utp_v1_5.text_length = {}
@@ -2911,7 +2911,7 @@ nasdaq_uqdf_output_utp_v1_5.text_length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Code
 
 nasdaq_uqdf_output_utp_v1_5.trading_action_code = {}
@@ -2946,7 +2946,7 @@ nasdaq_uqdf_output_utp_v1_5.trading_action_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Reason: Reason for the Trading Action
 
 nasdaq_uqdf_output_utp_v1_5.trading_action_reason = {}
@@ -2971,7 +2971,7 @@ nasdaq_uqdf_output_utp_v1_5.trading_action_reason.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Sequence Number
 
 nasdaq_uqdf_output_utp_v1_5.trading_action_sequence_number = {}
@@ -2999,7 +2999,7 @@ nasdaq_uqdf_output_utp_v1_5.trading_action_sequence_number.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Code identifying this message type
 
 nasdaq_uqdf_output_utp_v1_5.version = {}
@@ -3032,7 +3032,7 @@ end
 -- Dissect Nasdaq Uqdf Output Utp 1.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Info
 
 nasdaq_uqdf_output_utp_v1_5.message_info = {}
@@ -3090,7 +3090,7 @@ nasdaq_uqdf_output_utp_v1_5.message_info.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Wipe Out Message: The Quote Wipe-Out message will be sent to indicate that a UTP
 -- Participant is experiencing a problem with their internal systems and, as a result, are not able
 -- to update their UTP BBO quotation information
@@ -3134,7 +3134,7 @@ nasdaq_uqdf_output_utp_v1_5.quote_wipe_out_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmissions Message: The End of Transmissions Message signals that there will be no
 -- further transmissions of data sent through the UTP SIP line
 
@@ -3177,7 +3177,7 @@ nasdaq_uqdf_output_utp_v1_5.end_of_transmissions_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Close Message: The Session Close Control Message signals the closing of market
 -- systems for the session indicated in the Message Header
 
@@ -3220,7 +3220,7 @@ nasdaq_uqdf_output_utp_v1_5.market_session_close_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Session Open Message: The Market Session Open Control Message signifies the opening of
 -- market systems for the session indicated in the Message Header
 
@@ -3263,7 +3263,7 @@ nasdaq_uqdf_output_utp_v1_5.market_session_open_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Message: The End of Day control message signals the end of active message
 -- dissemination for the UTP SIP operational cycle
 
@@ -3306,7 +3306,7 @@ nasdaq_uqdf_output_utp_v1_5.end_of_day_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Day Message: The Start of Day control message signifies the beginning of each
 -- operational cycle for SIP Processing
 
@@ -3349,7 +3349,7 @@ nasdaq_uqdf_output_utp_v1_5.start_of_day_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message Payload: Branch
 
 nasdaq_uqdf_output_utp_v1_5.control_message_payload = {}
@@ -3374,7 +3374,7 @@ nasdaq_uqdf_output_utp_v1_5.control_message_payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Control Message: Control Messages
 
 nasdaq_uqdf_output_utp_v1_5.control_message = {}
@@ -3429,7 +3429,7 @@ nasdaq_uqdf_output_utp_v1_5.control_message.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Close Recap: At the request of the market data community, the UTP SIP generates a
 -- Session Close Recap message that reflects the National BBO quotation information at the close of
 -- the normal market session
@@ -3495,7 +3495,7 @@ nasdaq_uqdf_output_utp_v1_5.market_center_close_recap.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Close Recap Message: At the request of the market data community, the UTP SIP generates a
 -- Session Close Recap message that reflects the National BBO quotation information at the close of
 -- the normal market session
@@ -3598,7 +3598,7 @@ nasdaq_uqdf_output_utp_v1_5.session_close_recap_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Message: Primary markets using an automated reopening will calculate new Auction
 -- Collars, in compliance with rules around prices for re-opening, when applicable and publish this
 -- new Auction Collar Message
@@ -3666,7 +3666,7 @@ nasdaq_uqdf_output_utp_v1_5.auction_collar_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Wide Circuit Breaker Status Message: A Market Wide Circuit Breaker (MWCB) Status message
 -- will inform participants and the UTP data recipients when a MWCB has breached one of the
 -- established levels.
@@ -3714,7 +3714,7 @@ nasdaq_uqdf_output_utp_v1_5.market_wide_circuit_breaker_status_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Wide Circuit Breaker Decline Level Message: A Market Wide Circuit Breaker (MWCB) Level
 -- message will inform participants and the UTP data recipients what the daily MWCB breach points
 -- are set to for the current trading day
@@ -3770,7 +3770,7 @@ nasdaq_uqdf_output_utp_v1_5.market_wide_circuit_breaker_decline_level_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Limit Up Limit Down Price Band Message: Designed to prevent trades in individual NMS Stocks from
 -- occurring outside of specified Upper and Lower Limit Price Bands
 
@@ -3833,7 +3833,7 @@ nasdaq_uqdf_output_utp_v1_5.limit_up_limit_down_price_band_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Regulation Sho Short Sale Price Test Restricted Indicator Message: Used to disseminate quotation
 -- data for NASDAQ listed securities
 
@@ -3884,7 +3884,7 @@ nasdaq_uqdf_output_utp_v1_5.regulation_sho_short_sale_price_test_restricted_indi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol Directory Message: General Administrative
 
 nasdaq_uqdf_output_utp_v1_5.issue_symbol_directory_message = {}
@@ -3966,7 +3966,7 @@ nasdaq_uqdf_output_utp_v1_5.issue_symbol_directory_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Center Trading Action Message: This fixed format message will inform UTP data feed
 -- subscribers of when a UTP participant invokes or releases a market center-specific trading halt
 -- for a NASDAQ-listed security.
@@ -4026,7 +4026,7 @@ nasdaq_uqdf_output_utp_v1_5.market_center_trading_action_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Sro Trading Action Message: This fixed format message will be used to inform subscribers of
 -- trading actions – such as halts, pauses, quotation resumptions and trading resumptions
 
@@ -4089,7 +4089,7 @@ nasdaq_uqdf_output_utp_v1_5.cross_sro_trading_action_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- General Administrative Message: General Administrative
 
 nasdaq_uqdf_output_utp_v1_5.general_administrative_message = {}
@@ -4147,7 +4147,7 @@ nasdaq_uqdf_output_utp_v1_5.general_administrative_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message Payload: Branch
 
 nasdaq_uqdf_output_utp_v1_5.administrative_message_payload = {}
@@ -4176,7 +4176,7 @@ nasdaq_uqdf_output_utp_v1_5.administrative_message_payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Administrative Message: Administrative Messages
 
 nasdaq_uqdf_output_utp_v1_5.administrative_message = {}
@@ -4231,7 +4231,7 @@ nasdaq_uqdf_output_utp_v1_5.administrative_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Adf Market Participant Quotation Message: For FINRA quotes that do not affect the NBBO or
 -- FINRA BBO a FINRA ADF Market Participant Quotation Message will be sent.
 
@@ -4306,7 +4306,7 @@ nasdaq_uqdf_output_utp_v1_5.finra_adf_market_participant_quotation_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Finra Adf Mpid Appendage
 
 nasdaq_uqdf_output_utp_v1_5.finra_adf_mpid_appendage = {}
@@ -4352,7 +4352,7 @@ nasdaq_uqdf_output_utp_v1_5.finra_adf_mpid_appendage.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Long Form National Bbo Appendage
 
 nasdaq_uqdf_output_utp_v1_5.long_form_national_bbo_appendage = {}
@@ -4418,7 +4418,7 @@ nasdaq_uqdf_output_utp_v1_5.long_form_national_bbo_appendage.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Form National Bbo Appendage
 
 nasdaq_uqdf_output_utp_v1_5.short_form_national_bbo_appendage = {}
@@ -4484,7 +4484,7 @@ nasdaq_uqdf_output_utp_v1_5.short_form_national_bbo_appendage.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Long Form Message: Used to disseminate quotation data for NASDAQ listed securities
 
 nasdaq_uqdf_output_utp_v1_5.quote_long_form_message = {}
@@ -4644,7 +4644,7 @@ nasdaq_uqdf_output_utp_v1_5.quote_long_form_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Short Form Message: Used to disseminate quotation data for NASDAQ listed securities
 
 nasdaq_uqdf_output_utp_v1_5.quote_short_form_message = {}
@@ -4778,7 +4778,7 @@ nasdaq_uqdf_output_utp_v1_5.quote_short_form_message.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message Payload: Branch
 
 nasdaq_uqdf_output_utp_v1_5.quote_message_payload = {}
@@ -4800,7 +4800,7 @@ nasdaq_uqdf_output_utp_v1_5.quote_message_payload.dissect = function(buffer, off
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Message: Quote Messages
 
 nasdaq_uqdf_output_utp_v1_5.quote_message = {}
@@ -4855,7 +4855,7 @@ nasdaq_uqdf_output_utp_v1_5.quote_message.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_uqdf_output_utp_v1_5.payload = {}
@@ -4877,7 +4877,7 @@ nasdaq_uqdf_output_utp_v1_5.payload.dissect = function(buffer, offset, packet, p
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp Message Header
 
 nasdaq_uqdf_output_utp_v1_5.message_header = {}
@@ -4927,7 +4927,7 @@ nasdaq_uqdf_output_utp_v1_5.message_header.dissect = function(buffer, offset, pa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 nasdaq_uqdf_output_utp_v1_5.message = {}
@@ -4999,7 +4999,7 @@ nasdaq_uqdf_output_utp_v1_5.message.dissect = function(buffer, offset, packet, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 nasdaq_uqdf_output_utp_v1_5.packet_header = {}
@@ -5052,7 +5052,7 @@ nasdaq_uqdf_output_utp_v1_5.packet_header.dissect = function(buffer, offset, pac
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Udp Packet
 
 nasdaq_uqdf_output_utp_v1_5.packet = {}

@@ -135,7 +135,7 @@ end
 -- Lme LmeSelect TradeStatistics LmeSource 4.18 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: Filler aligning the sequence number to a four byte boundary
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.filler = {}
@@ -163,7 +163,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.filler.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Count: Number of messages included in the packet
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.msg_count = {}
@@ -191,7 +191,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.msg_count.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Size: Message length, including this field
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.msg_size = {}
@@ -219,7 +219,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.msg_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of message, selecting the payload that follows the message header
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.msg_type = {}
@@ -252,7 +252,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.msg_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Seq No: New sequence number. Always set to 1.
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.new_seq_no = {}
@@ -280,7 +280,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.new_seq_no.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Price: Opening trade price for the current day, in implicit six decimal place format.
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.open_price = {}
@@ -314,7 +314,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.open_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: Size of the packet, including this field
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.pkt_size = {}
@@ -342,7 +342,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.pkt_size.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: UTC timestamp for the time this packet was sent, in nanoseconds since epoch, provided
 -- to the nearest microsecond
 
@@ -371,7 +371,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.send_time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: Sequence number of the first message in the packet
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.seq_num = {}
@@ -399,7 +399,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.seq_num.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of Event: The time LMEselect computed or derived the designated price.
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.time_of_event = {}
@@ -427,7 +427,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.time_of_event.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable Instrument Id: Tradable Instrument ID.
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.tradable_instrument_id = {}
@@ -455,7 +455,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.tradable_instrument_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade High: Highest trade price for the current day, in implicit six decimal place format.
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.trade_high = {}
@@ -489,7 +489,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.trade_high.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Low: Lowest trade price for the current day, in implicit six decimal place format.
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.trade_low = {}
@@ -523,7 +523,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.trade_low.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Venue: Trading venue.
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.trading_venue = {}
@@ -559,7 +559,7 @@ end
 -- Dissect Lme LmeSelect TradeStatistics LmeSource 4.18
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Statistics Intraday Message: Contains trade information for completed trades, provided on a
 -- snapshot basis. Off book trades resulting from Cross Order execution are not used in the
 -- calculation.
@@ -623,7 +623,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.trade_statistics_intraday_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Reset Message: Sent on each multicast channel at start of day, and intraday in case of a
 -- disaster recovery. The client must ignore the sequence number of the Sequence Reset message
 -- itself and set the next expected sequence number to NewSeqNo, clear all cached data for all
@@ -668,7 +668,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.sequence_reset_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.payload = {}
@@ -689,7 +689,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.payload.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: LMEsource message header, giving the size of the message and its type
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.message_header = {}
@@ -735,7 +735,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.message_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: LMEsource application messages carried by this packet; a message is never fragmented
 -- across packets
 
@@ -799,7 +799,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: LMEsource packet header, giving the packet size, the number of messages it
 -- carries, the sequence number of the first of them and the time the packet was sent
 
@@ -858,7 +858,7 @@ lme_lmeselect_tradestatistics_lmesource_v4_18.packet_header.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: LMEsource multicast packet, a packet header followed by Msg Count complete messages
 
 lme_lmeselect_tradestatistics_lmesource_v4_18.packet = {}

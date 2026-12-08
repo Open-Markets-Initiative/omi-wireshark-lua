@@ -256,7 +256,7 @@ end
 -- Nasdaq NtxEquities TotalView Itch 5.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: Nasdaq Market participant identifier associated with the entered order
 
 nasdaq_ntxequities_totalview_itch_v5_0.attribution = {}
@@ -281,7 +281,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.attribution.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Extension: Indicates the number of the extensions to the Reopening Auction
 
 nasdaq_ntxequities_totalview_itch_v5_0.auction_collar_extension = {}
@@ -309,7 +309,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.auction_collar_extension.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Reference Price: Reference price used to set the Auction Collars
 
 nasdaq_ntxequities_totalview_itch_v5_0.auction_collar_reference_price = {}
@@ -343,7 +343,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.auction_collar_reference_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in Nasdaq systems in a
 -- live/production, test, or demo state.
 
@@ -377,7 +377,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.authenticity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_ntxequities_totalview_itch_v5_0.breached_level = {}
@@ -411,7 +411,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.breached_level.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of order being added.
 
 nasdaq_ntxequities_totalview_itch_v5_0.buy_sell_indicator = {}
@@ -444,7 +444,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.buy_sell_indicator.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Shares: The number of shares being removed from the display size of the order as a
 -- result of a cancellation
 
@@ -473,7 +473,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.cancelled_shares.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Price: The price at which the cross occurred. Refer to Data Types for field processing
 -- notes.
 
@@ -508,7 +508,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.cross_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The Nasdaq Texas cross session for which the message is being generated.
 
 nasdaq_ntxequities_totalview_itch_v5_0.cross_type = {}
@@ -543,7 +543,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.cross_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Reference Price: The price at which the NOII shares are being calculated. Refer to Data
 -- Types for field processing notes.
 
@@ -578,7 +578,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.current_reference_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product (ETP).
 
 nasdaq_ntxequities_totalview_itch_v5_0.etp_flag = {}
@@ -616,7 +616,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.etp_flag.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
 
 nasdaq_ntxequities_totalview_itch_v5_0.etp_leverage_factor = {}
@@ -644,7 +644,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.etp_leverage_factor.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code
 
 nasdaq_ntxequities_totalview_itch_v5_0.event_code = {}
@@ -681,7 +681,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.event_code.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: The number of shares executed
 
 nasdaq_ntxequities_totalview_itch_v5_0.executed_shares = {}
@@ -709,7 +709,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.executed_shares.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The Price at which the order execution occurred. Refer to Data Types for field
 -- processing notes
 
@@ -744,7 +744,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.execution_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: A hypothetical auction-clearing price for cross orders only. Refer to Data Types for
 -- field processing notes.
 
@@ -779,7 +779,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.far_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For Nasdaq-listed issues, this field indicates when a firm is not in
 -- compliance with Nasdaq continued listing requirements
 
@@ -842,7 +842,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.financial_status_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: The market side of the order imbalance.
 
 nasdaq_ntxequities_totalview_itch_v5_0.imbalance_direction = {}
@@ -877,7 +877,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.imbalance_direction.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Shares: The number of shares not paired at the Current Reference Price.
 
 nasdaq_ntxequities_totalview_itch_v5_0.imbalance_shares = {}
@@ -905,7 +905,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.imbalance_shares.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Interest Flag: Indicates the type of price improvement available
 
 nasdaq_ntxequities_totalview_itch_v5_0.interest_flag = {}
@@ -940,7 +940,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.interest_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index
 
 nasdaq_ntxequities_totalview_itch_v5_0.inverse_indicator = {}
@@ -973,7 +973,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.inverse_indicator.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release.
 
 nasdaq_ntxequities_totalview_itch_v5_0.ipo_flag = {}
@@ -1011,7 +1011,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.ipo_flag.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq. See
 -- Appendix for allowable values.
 
@@ -1059,7 +1059,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.issue_classification.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq. See
 -- Appendix for allowable values.
 
@@ -1146,7 +1146,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.issue_sub_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_ntxequities_totalview_itch_v5_0.level_1 = {}
@@ -1180,7 +1180,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.level_1.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_ntxequities_totalview_itch_v5_0.level_2 = {}
@@ -1214,7 +1214,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.level_2.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_ntxequities_totalview_itch_v5_0.level_3 = {}
@@ -1248,7 +1248,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.level_3.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Code: Locate code identifying the security
 
 nasdaq_ntxequities_totalview_itch_v5_0.locate_code = {}
@@ -1372,7 +1372,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.locate_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Auction Collar Price: Indicates the price of the Lower Auction Collar Threshold
 
 nasdaq_ntxequities_totalview_itch_v5_0.lower_auction_collar_price = {}
@@ -1406,7 +1406,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.lower_auction_collar_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -1445,7 +1445,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.luld_reference_price_tier.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue
 
 nasdaq_ntxequities_totalview_itch_v5_0.market_category = {}
@@ -1504,7 +1504,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.market_category.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Identifies the applicable Nasdaq market center
 
 nasdaq_ntxequities_totalview_itch_v5_0.market_code = {}
@@ -1538,7 +1538,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.market_code.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Mode: Indicates the quoting participant's registration status in relation to SEC
 -- Rules 101 and 104 of Regulation M
 
@@ -1575,7 +1575,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.market_maker_mode.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant State: Indicates the market participant's current registration status in the
 -- issue
 
@@ -1612,7 +1612,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.market_participant_state.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The Nasdaq Texas generated day unique Match Number of this execution.
 
 nasdaq_ntxequities_totalview_itch_v5_0.match_number = {}
@@ -1640,7 +1640,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.match_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_ntxequities_totalview_itch_v5_0.message_count = {}
@@ -1668,7 +1668,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.message_count.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_ntxequities_totalview_itch_v5_0.message_length = {}
@@ -1696,7 +1696,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.message_length.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_ntxequities_totalview_itch_v5_0.message_type = {}
@@ -1748,7 +1748,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Denotes the market participant identifier for which the position message is being generated
 
 nasdaq_ntxequities_totalview_itch_v5_0.mpid = {}
@@ -1773,7 +1773,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.mpid.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Price: A hypothetical auction-clearing price for cross orders as well as continuous orders.
 -- Refer to Data Types for field processing notes.
 
@@ -1808,7 +1808,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.near_price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Reference Number: The new reference number for this order at time of replacement
 
 nasdaq_ntxequities_totalview_itch_v5_0.new_order_reference_number = {}
@@ -1836,7 +1836,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.new_order_reference_number.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Denotes the operational halt action
 
 nasdaq_ntxequities_totalview_itch_v5_0.operational_halt_action = {}
@@ -1869,7 +1869,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.operational_halt_action.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order at the time of
 -- receipt.
 
@@ -1898,7 +1898,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.order_reference_number.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number: The original reference number of the order being replaced
 
 nasdaq_ntxequities_totalview_itch_v5_0.original_order_reference_number = {}
@@ -1926,7 +1926,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.original_order_reference_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Shares: The total number of shares that are eligible to be matched at the Current
 -- Reference Price.
 
@@ -1955,7 +1955,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.paired_shares.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order. Refer to Data Types for field processing notes.
 
 nasdaq_ntxequities_totalview_itch_v5_0.price = {}
@@ -1989,7 +1989,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.price.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Variation Indicator: This field indicates the absolute value of the percentage of deviation
 -- of the Near Indicative Clearing Price to the nearest Current Reference Price.
 
@@ -2061,7 +2061,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.price_variation_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Market Maker: Indicates if the market participant firm qualifies as a Primary Market
 -- Maker in accordance with Nasdaq marketplace rules
 
@@ -2095,7 +2095,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.primary_market_maker.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected on time and sales displays and volume
 -- calculations
 
@@ -2129,7 +2129,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.printable.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -2164,7 +2164,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.reg_sho_action.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved
 
 nasdaq_ntxequities_totalview_itch_v5_0.reserved = {}
@@ -2192,7 +2192,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.reserved.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue
 
 nasdaq_ntxequities_totalview_itch_v5_0.round_lot_size = {}
@@ -2220,7 +2220,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.round_lot_size.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue
 
 nasdaq_ntxequities_totalview_itch_v5_0.round_lots_only = {}
@@ -2253,7 +2253,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.round_lots_only.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_ntxequities_totalview_itch_v5_0.sequence_number = {}
@@ -2281,7 +2281,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.sequence_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_ntxequities_totalview_itch_v5_0.session = {}
@@ -2322,7 +2322,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.session.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: The total number of shares associated with the order being added to the book.
 
 nasdaq_ntxequities_totalview_itch_v5_0.shares = {}
@@ -2350,7 +2350,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.shares.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares Long: The number of shares matched in the Nasdaq Texas Cross.
 
 nasdaq_ntxequities_totalview_itch_v5_0.shares_long = {}
@@ -2378,7 +2378,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.shares_long.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -2417,7 +2417,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.short_sale_threshold_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the Nasdaq Texas execution system.
 
 nasdaq_ntxequities_totalview_itch_v5_0.stock = {}
@@ -2442,7 +2442,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.stock.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Locate: Always 0
 
 nasdaq_ntxequities_totalview_itch_v5_0.stock_locate = {}
@@ -2566,7 +2566,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.stock_locate.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight
 
 nasdaq_ntxequities_totalview_itch_v5_0.timestamp = {}
@@ -2625,7 +2625,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.timestamp.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: Nasdaq Texas internal tracking number
 
 nasdaq_ntxequities_totalview_itch_v5_0.tracking_number = {}
@@ -2653,7 +2653,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.tracking_number.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Reason
 
 nasdaq_ntxequities_totalview_itch_v5_0.trading_action_reason = {}
@@ -2781,7 +2781,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.trading_action_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Indicates the current trading state for the stock.
 
 nasdaq_ntxequities_totalview_itch_v5_0.trading_state = {}
@@ -2816,7 +2816,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.trading_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Auction Collar Price: Indicates the price of the Upper Auction Collar Threshold
 
 nasdaq_ntxequities_totalview_itch_v5_0.upper_auction_collar_price = {}
@@ -2855,7 +2855,7 @@ end
 -- Dissect Nasdaq NtxEquities TotalView Itch 5.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Interest Message: Indicates price improving interest of the Bid, Ask or both the Bid and
 -- Ask for a security.
 
@@ -2914,7 +2914,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.retail_interest_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Order Imbalance Indicator Message: Nasdaq Texas disseminates NOII data at 5-second intervals
 -- in the minutes leading up to the Nasdaq Opening Cross and Nasdaq Closing Cross.
 
@@ -3001,7 +3001,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.net_order_imbalance_indicator_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: The Broken Trade Message is sent whenever an execution on Nasdaq Texas is
 -- broken.
 
@@ -3056,7 +3056,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.broken_trade_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Trade Message: Cross Trade message indicates that Nasdaq Texas has completed its cross
 -- process for a specific security.
 
@@ -3127,7 +3127,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.cross_trade_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Non Cross Trade Message: The Trade Message is designed to provide execution details for normal
 -- match events involving non-displayable order types.
 
@@ -3202,7 +3202,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.non_cross_trade_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: This message is sent whenever an order on the book has been
 -- cancel-replaced.
 
@@ -3269,7 +3269,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.order_replace_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: This message is sent whenever an order on the book is being cancelled. All
 -- remaining shares are no longer accessible so the order must be removed from the book.
 
@@ -3324,7 +3324,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.order_delete_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of a partial cancellation
 
@@ -3383,7 +3383,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.order_cancel_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: This message is sent whenever an order on the book is executed
 -- in whole or in part at a price different from the initial display price.
 
@@ -3454,7 +3454,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.order_executed_with_price_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever an order on the book is executed in whole
 -- or in part.
 
@@ -3517,7 +3517,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.order_executed_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Mpid Attribution Message: This message will be generated for attributed orders and
 -- quotations accepted by the Nasdaq Texas system.
 
@@ -3592,7 +3592,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.add_order_mpid_attribution_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order No Mpid Attribution Message: This message will be generated for unattributed orders
 -- accepted by the Nasdaq Texas system.
 
@@ -3663,7 +3663,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.add_order_no_mpid_attribution_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: The Exchange uses this message to indicate the current Operational
 -- Status of a security to the trading community.
 
@@ -3726,7 +3726,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.operational_halt_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Auction Collar Message: Indicates the auction collar thresholds within which a paused
 -- security can reopen following a LULD Trading Pause
 
@@ -3797,7 +3797,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.luld_auction_collar_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Message: Informs data recipients when a MWCB has breached one of the established
 -- levels
 
@@ -3852,7 +3852,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.mwcb_status_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -3915,7 +3915,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.mwcb_decline_level_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Position Message: At the start of each trading day, Nasdaq Texas disseminates
 -- a spin of market participant position messages.
 
@@ -3986,7 +3986,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.market_participant_position_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: In February 2011, the Securities and
 -- Exchange Commission (SEC) implemented changes to Rule 201 of the Regulation SHO (Reg SHO).
 
@@ -4045,7 +4045,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.reg_sho_short_sale_price_test_restricted_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Nasdaq Texas uses this administrative message to indicate the
 -- current trading status of a security to the trading community.
 
@@ -4116,7 +4116,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.stock_trading_action_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Nasdaq Texas disseminates stock
 -- directory messages for all active symbols in the Nasdaq Texas execution system.
 
@@ -4247,7 +4247,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.stock_directory_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -4302,7 +4302,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.system_event_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_ntxequities_totalview_itch_v5_0.payload = {}
@@ -4342,7 +4342,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.payload.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_ntxequities_totalview_itch_v5_0.message_header = {}
@@ -4388,7 +4388,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_ntxequities_totalview_itch_v5_0.message = {}
@@ -4458,7 +4458,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_ntxequities_totalview_itch_v5_0.end_of_session = {}
@@ -4477,7 +4477,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.end_of_session.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_ntxequities_totalview_itch_v5_0.heartbeat = {}
@@ -4496,7 +4496,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.heartbeat.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_ntxequities_totalview_itch_v5_0.messages = {}
@@ -4528,7 +4528,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.messages.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_ntxequities_totalview_itch_v5_0.packet_header = {}
@@ -4581,7 +4581,7 @@ nasdaq_ntxequities_totalview_itch_v5_0.packet_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_ntxequities_totalview_itch_v5_0.packet = {}

@@ -240,7 +240,7 @@ end
 -- Cboe BzxEquities MulticastDepthOfBook Spin 2.20.4 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Price at which the auction book would match using only Eligible Auction
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.auction_only_price = {}
@@ -274,7 +274,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.auction_only_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: "O" = Opening Auction "C" = Closing Auction "H" = Halt Auction "I" = IPO Auction
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.auction_type = {}
@@ -309,7 +309,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.auction_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Shares: Number of shares on buy side at the Reference Price
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.buy_shares = {}
@@ -337,7 +337,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.buy_shares.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Long: Number of shares/contracts
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.canceled_quantity_long = {}
@@ -365,7 +365,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.canceled_quantity_long.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Short: Number of shares/contracts
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.canceled_quantity_short = {}
@@ -393,7 +393,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.canceled_quantity_short.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares/contracts executed
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.executed_quantity = {}
@@ -421,7 +421,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.executed_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: BATS generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the
 
@@ -450,7 +450,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.execution_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.feed_symbol = {}
@@ -475,7 +475,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.feed_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.filler = {}
@@ -500,7 +500,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.filler.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Price at which the auction book and the continuous book would match
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.indicative_price = {}
@@ -534,7 +534,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.indicative_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -563,7 +563,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.length.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.login_response_status = {}
@@ -598,7 +598,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.login_response_status.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message_count = {}
@@ -626,7 +626,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message_count.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message_length = {}
@@ -654,7 +654,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message_type = {}
@@ -767,7 +767,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of Add Order messages which will be contained in this spin; 0 if spin cannot
 -- be satisfied
 
@@ -796,7 +796,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.order_count.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.order_id = {}
@@ -824,7 +824,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol: OSI Symbol Symbol
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.osi_symbol = {}
@@ -849,7 +849,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.osi_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Optionally specified. If specified, MPID (equities) or Executing Broker (options)
 -- of firm attributed to this quote. Space filled
 
@@ -885,7 +885,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.participant_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Bats
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.password = {}
@@ -910,7 +910,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.password.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The limit order price
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.price_long = {}
@@ -944,7 +944,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.price_long.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The limit order price
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.price_short = {}
@@ -978,7 +978,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.price_short.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Number of shares/contracts being added to the book (may be less than the number
 -- entered)
 
@@ -1007,7 +1007,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.quantity_long.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Number of shares/contracts being added to the book (may be less than the number
 -- entered)
 
@@ -1036,7 +1036,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.quantity_short.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: BBO Collared auction price (see Auction Process Spec)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reference_price = {}
@@ -1070,7 +1070,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reference_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: "0" = No price test in effect "1" = Reg SHO price test restriction in effect
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reg_sho_action = {}
@@ -1103,7 +1103,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reg_sho_action.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares/contracts remaining after the execution
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.remaining_quantity = {}
@@ -1131,7 +1131,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.remaining_quantity.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reserved_1 = {}
@@ -1159,7 +1159,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reserved_1.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement: "B" = Buy Side RPI "S" = Sell Side RPI "A" = Buy & Sell RPI
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.retail_price_improvement = {}
@@ -1194,7 +1194,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.retail_price_improvement.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.second_reserved_1 = {}
@@ -1222,7 +1222,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.second_reserved_1.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Shares: Number of shares on sell side at the Reference Price
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.sell_shares = {}
@@ -1250,7 +1250,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.sell_shares.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.sequence = {}
@@ -1278,7 +1278,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.sequence.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Bats
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.session_sub_id = {}
@@ -1303,7 +1303,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.session_sub_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: Cumulative number of shares executed
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.shares = {}
@@ -1331,7 +1331,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.shares.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: "B" = Buy Order "S" = Sell Order
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.side_indicator = {}
@@ -1364,7 +1364,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.side_indicator.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_response_status = {}
@@ -1398,7 +1398,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_response_status.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Symbol: Stock Symbol right padded with spaces
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.stock_symbol = {}
@@ -1423,7 +1423,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.stock_symbol.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: "N" = Normal
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.symbol_condition = {}
@@ -1456,7 +1456,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.symbol_condition.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Long: Symbol right padded with spaces
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.symbol_long = {}
@@ -1481,7 +1481,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.symbol_long.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Short: Symbol right padded with spaces
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.symbol_short = {}
@@ -1506,7 +1506,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.symbol_short.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.time = {}
@@ -1544,7 +1544,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.time.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.time_offset = {}
@@ -1572,7 +1572,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.time_offset.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: "H" = Halted "Q" = Quote-Only "T" = Trading Reg SHO
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trading_status = {}
@@ -1606,7 +1606,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trading_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.unit = {}
@@ -1634,7 +1634,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.unit.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Bats
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.username = {}
@@ -1659,7 +1659,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.username.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.timestamp = {}
@@ -1733,7 +1733,7 @@ end
 -- Dissect Cboe BzxEquities MulticastDepthOfBook Spin 2.20.4
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retail Price Improvement Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.retail_price_improvement_message = {}
@@ -1783,7 +1783,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.retail_price_improvement_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.auction_summary_message = {}
@@ -1841,7 +1841,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.auction_summary_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Update Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.auction_update_message = {}
@@ -1911,7 +1911,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.auction_update_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trading_status_message = {}
@@ -1981,7 +1981,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trading_status_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.symbol_mapping_message = {}
@@ -2031,7 +2031,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.symbol_mapping_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.end_of_session_message = {}
@@ -2073,7 +2073,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.end_of_session_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trade_break_message = {}
@@ -2119,7 +2119,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trade_break_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Expanded Message: Trade message (long)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trade_expanded_message = {}
@@ -2185,7 +2185,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trade_expanded_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Short Message: Trade message (short)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trade_short_message = {}
@@ -2251,7 +2251,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trade_short_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Long Message: Trade message (long)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trade_long_message = {}
@@ -2317,7 +2317,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.trade_long_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.delete_order_message = {}
@@ -2363,7 +2363,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.delete_order_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Flags
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.modify_flags = {}
@@ -2418,7 +2418,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.modify_flags.dissect = functi
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Short Message: Modify Order message (short)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.modify_order_short_message = {}
@@ -2476,7 +2476,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.modify_order_short_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Long Message: Modify Order message (long)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.modify_order_long_message = {}
@@ -2534,7 +2534,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.modify_order_long_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Short Message: Reduce Size message (short)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reduce_size_short_message = {}
@@ -2584,7 +2584,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reduce_size_short_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Long Message: Reduce Size message (long)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reduce_size_long_message = {}
@@ -2634,7 +2634,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.reduce_size_long_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed At Price Size Message: Order Executed at Price/Size
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.order_executed_at_price_size_message = {}
@@ -2696,7 +2696,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.order_executed_at_price_size_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.order_executed_message = {}
@@ -2750,7 +2750,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.order_executed_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Flags
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.add_flags = {}
@@ -2798,7 +2798,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.add_flags.dissect = function(
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Expanded Message: Add Order message (expanded)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.add_order_expanded_message = {}
@@ -2868,7 +2868,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.add_order_expanded_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Message: Add Order message (short)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.add_order_short_message = {}
@@ -2934,7 +2934,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.add_order_short_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Message: Add Order message (long)
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.add_order_long_message = {}
@@ -3000,7 +3000,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.add_order_long_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.unit_clear_message = {}
@@ -3042,7 +3042,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.unit_clear_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.time_message = {}
@@ -3091,7 +3091,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.time_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_finished_message = {}
@@ -3133,7 +3133,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_finished_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_response_message = {}
@@ -3183,7 +3183,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_request_message = {}
@@ -3225,7 +3225,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_request_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_image_available_message = {}
@@ -3267,7 +3267,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.spin_image_available_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
 -- in response to a Login message. The status field is used to reflect an accepted login or the
 -- reason the session was not accepted. If login fails, the connection will be dropped after the
@@ -3312,7 +3312,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.login_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is the first message sent to the Spin Server by a user's process
 -- after the connection to the Spin Server is established. Failure to login before sending any other
 -- message type will result in the connection being dropped by the Spin Server. The format of the
@@ -3369,7 +3369,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.login_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.payload = {}
@@ -3492,7 +3492,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.payload.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message_header = {}
@@ -3538,7 +3538,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message = {}
@@ -3602,7 +3602,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.heartbeat = {}
@@ -3621,7 +3621,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.heartbeat.dissect = function(
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.messages = {}
@@ -3649,7 +3649,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.messages.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.packet_header = {}
@@ -3703,7 +3703,7 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.packet_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.packet = {}

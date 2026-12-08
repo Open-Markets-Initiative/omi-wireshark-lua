@@ -252,7 +252,7 @@ end
 -- Miax PearlOptions ClearingTradeDrop Ctd 1.2.b Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Id: Account ID that is supplied in the order
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.account_id = {}
@@ -277,7 +277,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.account_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Eg: MEI1.0 (right padded with spaces)
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.application_protocol = {}
@@ -302,7 +302,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.application_protocol.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Liquidity Index: For Trades due to Binary orders: Index assigned by Pearl to each liquidity
 -- unit in bulk liquidity message (Index = liquidity unit position in the bulk liquidity message).
 -- For Trades due to FIX Orders: zero.
@@ -332,7 +332,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.bulk_liquidity_index.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Call Or Put: Option Type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.call_or_put = {}
@@ -365,7 +365,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.call_or_put.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Class Fee Type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.class_fee_type = {}
@@ -397,7 +397,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.class_fee_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Mpid: Clearing MPID of the member
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.clearing_mpid = {}
@@ -422,7 +422,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.clearing_mpid.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Number: OCC Clearing number
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.clearing_number = {}
@@ -450,7 +450,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.clearing_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Id: For Trades due to Binary Orders: Firm assigned Client Message ID of the bulk
 -- liquidity message. For Trades due to FIX Orders: zero.
 
@@ -479,7 +479,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.client_message_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: For Trades due to Binary Orders: Firm assigned Client Order ID. For Trades due
 -- to FIX Orders: zero.
 
@@ -508,7 +508,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.client_order_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta: CMTA in case of a give-up trade
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.cmta = {}
@@ -536,7 +536,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.cmta.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: ID issued by MIAX during initial setup
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.computer_id = {}
@@ -561,7 +561,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.computer_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Configured Counting Time Period: Configured time period in milliseconds which is used to consider
 -- events for this Metric ID
 
@@ -590,7 +590,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.configured_counting_time_period.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Configured Max Quantity: Configured max threshold of counted items for the Configured Counting
 -- Time interval for this Metric ID. Defines rate for the counting time period.
 
@@ -619,7 +619,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.configured_max_quantity.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Clearing Number: OCC Clearing number
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_clearing_number = {}
@@ -647,7 +647,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_clearing_number.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Cmta: CMTA in case of a give-up trade
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_cmta = {}
@@ -675,7 +675,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_cmta.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Member Type: Member Type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_member_type = {}
@@ -709,7 +709,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_member_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Origin: Origin
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_origin = {}
@@ -746,7 +746,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_origin.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contra Time In Force
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_time_in_force = {}
@@ -781,7 +781,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.contra_time_in_force.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number. Used to identify version of the trade being corrected
 -- or canceled. Increments by 1 for each subsequent correction. While this is 0 for new trades, new
 -- trades resulting from corrections may have a non-zero number.
@@ -811,7 +811,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.correction_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Type: Gives more information to the user when this is a correction.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.correction_type = {}
@@ -847,7 +847,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.correction_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ctd Version: Eg: CTD1.0. The CTD Version field value for this release will be CTD1.0. Firms are
 -- advised to send CTD1.0 in the SesM Login Request.
 
@@ -873,7 +873,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.ctd_version.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Quantity: Current counted quantity at the time of the event for this Metric ID.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.current_quantity = {}
@@ -901,7 +901,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.current_quantity.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.end_sequence_number = {}
@@ -929,7 +929,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.end_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Id: Unique ID assigned by Pearl for this event. Can be used to order events. Event Type S
 -- Event ID will equal zero
 
@@ -958,7 +958,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.event_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.event_type = {}
@@ -998,7 +998,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.event_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Mpid: For Trades due to FIX Orders: MPID of the EEM/OFP (SenderSubID field in FIX
 -- order; Note that this will be different than Clearing MPID for MM FIX orders). For Trades due to
 -- Binary Orders: Delivering MPID.
@@ -1025,7 +1025,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.executing_mpid.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Exchange: Market where a customer order was traded after routing from Pearl
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.execution_exchange = {}
@@ -1102,7 +1102,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.execution_exchange.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Pearl assigned unique Execution ID. Each side of the Clearing trade will have a
 -- unique Execution ID.
 
@@ -1131,7 +1131,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.execution_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Date: Expiration date of the option in YYYYMMDD format
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.expiration_date = {}
@@ -1162,7 +1162,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.expiration_date.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fix Order Id: For Trades due to FIX Orders: Firm assigned Order ID sent via the ClOrdID FIX
 -- field. For Trades due to Binary Orders: Spaces.
 
@@ -1198,7 +1198,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.fix_order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Free Trading Condition
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.free_trading_condition = {}
@@ -1239,7 +1239,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.free_trading_condition.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Reason: Reason
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.goodbye_reason = {}
@@ -1273,7 +1273,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.goodbye_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: The highest sequence number that the server currently has for the client
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.highest_sequence_number = {}
@@ -1301,7 +1301,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.highest_sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Indicator: Pertains to this side.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.liquidity_indicator = {}
@@ -1339,7 +1339,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.liquidity_indicator.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Type: Pertains to this side.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.liquidity_type = {}
@@ -1380,7 +1380,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.liquidity_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.login_status = {}
@@ -1430,7 +1430,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.login_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Reason
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.logout_reason = {}
@@ -1471,7 +1471,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.logout_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text to provide more details beyond the reasons mentioned
 -- above
 
@@ -1493,7 +1493,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.logout_text.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.market_state = {}
@@ -1534,7 +1534,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.market_state.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Peak Quantity: Max peak for Current Quantity during pulse interval
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.max_peak_quantity = {}
@@ -1562,7 +1562,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.max_peak_quantity.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.member_type = {}
@@ -1596,7 +1596,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.member_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metric Id: Metric ID for the group
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.metric_id = {}
@@ -1621,7 +1621,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.metric_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Metric Type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.metric_type = {}
@@ -1655,7 +1655,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.metric_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Contra side: MPID of the member
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.mpid = {}
@@ -1680,7 +1680,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.mpid.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid Group Id: Firm Assigned Group ID
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.mpid_group_id = {}
@@ -1705,7 +1705,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.mpid_group_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multi Account: Sub or multi account ID specified in order
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.multi_account = {}
@@ -1730,7 +1730,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.multi_account.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Notification Time: Time at which this was generated by Pearl system.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.notification_time = {}
@@ -1789,7 +1789,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.notification_time.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close Indicator: Open/Close Indicator
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.open_close_indicator = {}
@@ -1822,7 +1822,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.open_close_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Date: For Trades due to FIX Orders: Format: YYYYMMDD. For Binary orders: zero.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.order_date = {}
@@ -1858,7 +1858,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.order_date.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Origin
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.origin = {}
@@ -1895,7 +1895,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.origin.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pearl Bbo Posting Increment Indicator: This is the Minimum Price Variation as agreed to by the
 -- Options industry (penny pilot program) and as published by Pearl
 
@@ -1930,7 +1930,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.pearl_bbo_posting_increment_indic
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percentage Level: Current Percentage for the Counted Quantity in relationship to Configured Max
 -- Quantity. Valid values from 0 to 255%. Actual percentages greater than 255 will be reported as
 -- the max (255)
@@ -1960,7 +1960,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.percentage_level.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Trade price. This is the corrected trade price if that price changed in a trade
 -- correction.
 
@@ -1995,7 +1995,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Processing Time: Time at which Pearl system (Matching Engine) processed this trade.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.processing_time = {}
@@ -2054,7 +2054,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.processing_time.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: Pearl Product ID mapped to a given option. It is assigned per trading session and is
 -- valid for that session.
 
@@ -2083,7 +2083,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.product_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protection Type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.protection_type = {}
@@ -2118,7 +2118,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.protection_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Correction Number: Correction Number of the parent trade in case of a correction or a
 -- new trade generated due to correction. 0 otherwise.
 
@@ -2147,7 +2147,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reference_correction_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trade Id: Trade ID of the parent trade in case of a correction or a new trade generated
 -- due to correction. 0 otherwise.
 
@@ -2176,7 +2176,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reference_trade_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Trade Time: Time of the parent trade (version of this trade that was active prior to
 -- this correction) in case of a correction or a new trade generated due to correction. 0 otherwise.
 
@@ -2236,7 +2236,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reference_trade_time.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number: next sequence number the
 -- client wants to receive upon connection, or 0 to start receiving only new messages without any
 -- replay of old messages
@@ -2266,7 +2266,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.requested_sequence_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or zero to log into
 -- the currently active session
 
@@ -2295,7 +2295,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.requested_session.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 15: Reserved for future use
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_15 = {}
@@ -2323,7 +2323,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_15.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_16 = {}
@@ -2351,7 +2351,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_16.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 20: Reserved for future use
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_20 = {}
@@ -2379,7 +2379,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_20.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 32: Reserved for future use.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_32 = {}
@@ -2407,7 +2407,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_32.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Reserved for future use
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_8 = {}
@@ -2435,7 +2435,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.reserved_8.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Route Id: ID used to route to this session.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.route_id = {}
@@ -2460,7 +2460,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.route_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Routed Order Quantity: This contains 0 (zero) for trades at Pearl. For trades resulting from
 -- Orders routed to other exchanges, this contains total routed quantity that will be useful in
 -- calculating away-exchange block size billing rate.
@@ -2490,7 +2490,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.routed_order_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 20: Reserved for future use
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.second_reserved_20 = {}
@@ -2518,7 +2518,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.second_reserved_20.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 8: Reserved for future use
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.second_reserved_8 = {}
@@ -2546,7 +2546,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.second_reserved_8.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Option Security Symbol
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.security_symbol = {}
@@ -2571,7 +2571,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.security_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of this sequenced data packet
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sequence_number = {}
@@ -2599,7 +2599,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sequence_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message Type: Message type of the application message the sequenced data packet carries
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sequenced_message_type = {}
@@ -2633,7 +2633,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sequenced_message_type.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_packet_length = {}
@@ -2661,7 +2661,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_packet_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: SesM protocol packet type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_packet_type = {}
@@ -2704,7 +2704,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_packet_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: 1.1 (right padded with spaces)
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_version = {}
@@ -2729,7 +2729,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_version.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The session ID of the session that is now logged into
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.session_id = {}
@@ -2757,7 +2757,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.session_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: The side of the trade on which this receiver was involved in.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.side = {}
@@ -2790,7 +2790,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of contract traded in this clearing trade. This is the corrected trade size if that
 -- size changed in a trade correction.
 
@@ -2819,7 +2819,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.start_sequence_number = {}
@@ -2847,7 +2847,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.start_sequence_number.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price of the option. Refer to data types for field processing notes
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.strike_price = {}
@@ -2881,7 +2881,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.strike_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supplementary Id: Supplementary ID supplied in the Text field of the FIX order and Additional
 -- Text field of MEO orders
 
@@ -2907,7 +2907,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.supplementary_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status: Current system status
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.system_status = {}
@@ -2941,7 +2941,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.system_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Text: Free form human readable text
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.test_text = {}
@@ -2962,7 +2962,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.test_text.dissect = function(buff
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Third Reserved 20: Reserved for future use
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.third_reserved_20 = {}
@@ -2990,7 +2990,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.third_reserved_20.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.time_in_force = {}
@@ -3025,7 +3025,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.time_in_force.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Action: Note that New trades and Trade Cancel messages can also be generated due to a
 -- Clearing changing correction. See Correction Type field for details.
 
@@ -3060,7 +3060,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trade_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade As Of Date: As-of Date for As-of Trades. Format: YYYYMMDD. Zero for non As-of Trades.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trade_as_of_date = {}
@@ -3096,7 +3096,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trade_as_of_date.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: See Appendix A for list of possible values. This is the corrected trade
 -- condition if that condition changed in a trade correction.
 
@@ -3252,7 +3252,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trade_condition.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Pearl assigned unique Trade ID for the day. For corrections and cancels, this is the
 -- trade ID of the original trade. When used in conjunction with Correction Number, Side and Trade
 -- Action, this is a unique identifier for each clearing trade.
@@ -3282,7 +3282,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trade_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Automatic Trades: Time at which the Matching Engine created this trade. Will be same
 -- as Processing Time. Manual Trades: Trade Time of the new manual trade. Trades cancels,
 -- corrections: Trade Time of the original trade.
@@ -3343,7 +3343,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trade_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trade_type = {}
@@ -3376,7 +3376,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trade_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: Pearl assigned ID for the current trading session. A change in Session ID
 -- will mean that restarting at message sequence number 1.
 
@@ -3405,7 +3405,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trading_session_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Id: All clearing trades generated from a single Engine transaction will have the same
 -- transaction ID
 
@@ -3434,7 +3434,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.transaction_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Stock Symbol for the option.
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.underlying_symbol = {}
@@ -3459,7 +3459,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.underlying_symbol.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Type
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.underlying_type = {}
@@ -3493,7 +3493,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.underlying_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message Type: Message type of the application message the unsequenced data packet
 -- carries
 
@@ -3526,7 +3526,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.unsequenced_message_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username issued by MIAX during initial setup
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.username = {}
@@ -3556,7 +3556,7 @@ end
 -- Dissect Miax PearlOptions ClearingTradeDrop Ctd 1.2.b
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Test Packet: A Test packet can be sent by either side of a SesM connection at anytime; Test
 -- packets are intended to provide human readable text that may aid in debugging problems
 
@@ -3612,7 +3612,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.test_packet.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The client should send a Client Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the server
 
@@ -3632,7 +3632,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.client_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The server should send a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -3652,7 +3652,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.server_heartbeat.dissect = functi
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The server will send an End of Session packet to denote that the current session
 -- is finished
 
@@ -3672,7 +3672,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.end_of_session.dissect = function
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -3733,7 +3733,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.goodbye_packet.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -3794,7 +3794,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.logout_request.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
 -- range of packets
 
@@ -3841,7 +3841,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.retransmission_request.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The server sends a Synchronization complete packet when it is done
 -- replaying all the old packets and is ready to start sending new packets
 
@@ -3861,7 +3861,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.synchronization_complete.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response to a Login request
 -- packet from the client
 
@@ -3912,7 +3912,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.login_response.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client uses this packet to allow the server to authenticate the client
 -- and to convey to the server the last sequenced packet that the client received
 
@@ -3975,7 +3975,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.login_request.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Notification Message: Firms configured to use Risk Protection Monitoring will receive User
 -- Notification communicating the status of Risk checks. Field Event Type is used to determine the
 -- reason for the notification. The following message will be used to disseminate all Pearl Risk
@@ -4078,7 +4078,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.risk_notification_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Branch
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.unsequenced_message = {}
@@ -4098,7 +4098,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.unsequenced_message.dissect = fun
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Each unsequenced data packet carries one unsequenced message from the
 -- higher-level protocol
 
@@ -4154,7 +4154,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.unsequenced_data_packet.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: This is the message format that will be used to disseminate all Pearl trade
 -- related content for entitled parties. Pearl sends trades, trade corrections and trade cancels
 -- using this message. This is a sequenced message.
@@ -4466,7 +4466,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.trade_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State: This message format is used to notify firms of the state changes of the system.
 -- Firms can use notifications as triggers in their system to ensure electronic synchronization of
 -- systems.
@@ -4522,7 +4522,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.system_state.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Branch
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sequenced_message = {}
@@ -4544,7 +4544,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sequenced_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: The Server application can choose to use Sequenced data packets to send
 -- all messages that must be recoverable by the client in case of a connection loss
 
@@ -4603,7 +4603,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sequenced_data_packet.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_payload = {}
@@ -4634,7 +4634,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_payload.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_packet_header = {}
@@ -4680,7 +4680,7 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_packet_header.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.sesm_tcp_packet = {}
@@ -4761,7 +4761,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: SesM Packet
 
 miax_pearloptions_clearingtradedrop_ctd_v1_2_b.packet = {}

@@ -268,7 +268,7 @@ end
 -- Bjse BjseSecurities TcpMarketData BjseBinary 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Beg Seq Num: Starting sequence number, effective when ResendType = 1
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num = {}
@@ -296,7 +296,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl End Seq Num: Ending sequence number, effective when ResendType = 1; when 0 the gateway sets
 -- it to the highest sequence number of the channel it holds in memory
 
@@ -325,7 +325,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Last Seq Num: Sequence number of the last market data message
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num = {}
@@ -353,7 +353,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Seq Num: Message sequence number, counting from 1
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num = {}
@@ -381,7 +381,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Appl Seq Num: Sell order index, counting from 1; 0 means no corresponding order
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num = {}
@@ -409,7 +409,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Value Trade: Matching trade value
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade = {}
@@ -443,7 +443,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Volume Trade: Matching trade volume
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade = {}
@@ -477,7 +477,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Appl Seq Num: Buy order index, counting from 1; 0 means no corresponding order
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num = {}
@@ -505,7 +505,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Length: The length of a message body
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length = {}
@@ -533,7 +533,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reason: Reject reason
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason = {}
@@ -561,7 +561,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Ref Id: Business layer ID of the rejected message
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_ref_id = {}
@@ -586,7 +586,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_ref_id.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Text: Reject reason text, up to 50 bytes that may include Chinese characters
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_text = {}
@@ -611,7 +611,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_text.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel No: Channel code
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no = {}
@@ -639,7 +639,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Checksum: The checksum of a message, the sum of every byte from the start of the message header
 -- through the end of the message body taken modulo 256
 
@@ -685,7 +685,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.checksum.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Confirm Id: Trade agreement number
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id = {}
@@ -713,7 +713,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Appl Ver Id: Binary protocol version, in the form n.xy; the communication version of this
 -- specification is 1.00
 
@@ -739,7 +739,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.default_appl_ver_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Channel: End of channel flag
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel = {}
@@ -772,7 +772,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Execution type
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type = {}
@@ -805,7 +805,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Days: Term in days
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days = {}
@@ -833,7 +833,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Type: Term type
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type = {}
@@ -865,7 +865,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Headline: Announcement title, up to 128 bytes that may include Chinese characters
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.headline = {}
@@ -890,7 +890,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.headline.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int: Heartbeat interval in seconds, provided to the gateway by the Vendor Supplied
 -- System at logon
 
@@ -919,7 +919,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Px: Price, N18(5)
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px = {}
@@ -953,7 +953,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Size: Quantity. In a spot bond trading snapshot the last price entry (MDEntryType 2)
 -- uses it for the trading method that produced the price: 0.001 = matching, 0.002 = click, 0.003 =
 -- negotiated, 0.004 = inquiry, 0.005 = bidding
@@ -989,7 +989,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entry Type: Market data entry type
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_type = {}
@@ -1039,7 +1039,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_type.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Price Level: Bid or offer book level
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level = {}
@@ -1067,7 +1067,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Stream Id: Market data category
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_id = {}
@@ -1104,7 +1104,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of a message
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type = {}
@@ -1153,7 +1153,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Id: Announcement identifier, effective when ResendType = 2; an empty string requests the
 -- announcement summary
 
@@ -1179,7 +1179,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- News Type: Announcement type
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type = {}
@@ -1217,7 +1217,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Entries: Number of market data entries
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries = {}
@@ -1245,7 +1245,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Md Stream Id: Number of market data categories
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id = {}
@@ -1273,7 +1273,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Orders: Number of orders disclosed at the price level; 0 means not disclosed
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders = {}
@@ -1301,7 +1301,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Sub Trading Phase Codes: Number of trading phase subdivisions, reserved
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes = {}
@@ -1329,7 +1329,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Switch: Number of switches
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch = {}
@@ -1357,7 +1357,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Trades: Number of trades
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades = {}
@@ -1385,7 +1385,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Orders: Total number of orders at the price level; 0 means not disclosed
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders = {}
@@ -1413,7 +1413,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Order type
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type = {}
@@ -1447,7 +1447,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Order quantity
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty = {}
@@ -1481,7 +1481,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Time: Time the channel heartbeat was generated
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orig_time = {}
@@ -1532,7 +1532,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orig_time.dissect = function(b
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.password = {}
@@ -1557,7 +1557,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.password.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pre Close Px: Previous close price
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px = {}
@@ -1591,7 +1591,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price = {}
@@ -1625,7 +1625,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data: Binary data, its length given by the leading RawDataLength
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data = {}
@@ -1646,7 +1646,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data Format: Binary data format, such as TXT, PDF or DOC
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_format = {}
@@ -1671,7 +1671,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_format.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Raw Data Length: Binary data length
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length = {}
@@ -1699,7 +1699,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type: Message type of the rejected message
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type = {}
@@ -1727,7 +1727,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Num: Sequence number of the rejected message
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num = {}
@@ -1755,7 +1755,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Text: Effective only on the gateway reply; when the request is rejected, the error code is
 -- returned here
 
@@ -1781,7 +1781,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.reject_text.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Status: Retransmission status, effective only on the gateway reply
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status = {}
@@ -1816,7 +1816,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Resend Type: Retransmission type
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type = {}
@@ -1849,7 +1849,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Security code, six digits behind two leading spaces
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_id = {}
@@ -1874,7 +1874,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Source: Security code source, behind one leading space
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_id_source = {}
@@ -1903,7 +1903,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_id_source.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Switch Status: Switch status
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status = {}
@@ -1936,7 +1936,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Switch Type: Switch type
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type = {}
@@ -1978,7 +1978,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Security short name
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_symbol = {}
@@ -2003,7 +2003,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Comp Id: Sender code
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.sender_comp_id = {}
@@ -2028,7 +2028,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.sender_comp_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Status: Session status at logout
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status = {}
@@ -2072,7 +2072,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Period: Settlement period
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period = {}
@@ -2107,7 +2107,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Type: Settlement method
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type = {}
@@ -2140,7 +2140,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side = {}
@@ -2175,7 +2175,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Num: Number of securities
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num = {}
@@ -2203,7 +2203,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Trading Phase Code: Trading phase code of the trading type
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_code = {}
@@ -2228,7 +2228,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_code.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Comp Id: Receiver code
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.target_comp_id = {}
@@ -2253,7 +2253,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.target_comp_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Further explanation of the logout reason, up to 200 bytes that may include Chinese
 -- characters
 
@@ -2279,7 +2279,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Value Trade: Total trade value
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade = {}
@@ -2313,7 +2313,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume Trade: Total trade volume
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade = {}
@@ -2347,7 +2347,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Money: Trade value in yuan
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money = {}
@@ -2381,7 +2381,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price = {}
@@ -2415,7 +2415,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Qty: Trade quantity
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty = {}
@@ -2449,7 +2449,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Time: Time of the most recent trade
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_time = {}
@@ -2500,7 +2500,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_time.dissect = function(
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Phase Code: Trading phase code of the product. Only the first two characters are used:
 -- character 0 is the phase, S = start before the open, O = opening call auction, T = continuous
 -- trading, E = closed, H = temporary halt, V = volatility interruption; character 1 is 0 = cannot
@@ -2528,7 +2528,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_phase_code.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Type
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type = {}
@@ -2564,7 +2564,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Order time
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.transact_time = {}
@@ -2620,7 +2620,7 @@ end
 -- Dissect Bjse BjseSecurities TcpMarketData BjseBinary 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Tail: Bjse Bjqg Message Tail, defining the checksum of a message, transmitted without
 -- encryption
 
@@ -2663,7 +2663,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.message_tail.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Lending Trade Tick Message: Trade tick of refinancing securities lending, market data
 -- category 023, published in real time; it has no extension fields and is not yet enabled.
 
@@ -2750,7 +2750,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_trade_tick_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Negotiated Trade Tick Message: Trade tick of negotiated trading in spot bond trading,
 -- market data category 012, published in real time.
 
@@ -2845,7 +2845,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_negotiated_trade_tic
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Matching Large Trade Tick Message: Trade tick of large lot matching in spot bond
 -- trading, market data category 011, published in real time.
 
@@ -2940,7 +2940,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_trade
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Securities Lending Order Tick Message: Order tick of refinancing securities lending, market data
 -- category 023, published in real time; not yet enabled.
 
@@ -3023,7 +3023,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.securities_lending_order_tick_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Agreement Trading Order Tick Message: Order tick of agreement trading on the trading support
 -- platform, market data category 021, published in real time; not yet enabled.
 
@@ -3102,7 +3102,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.agreement_trading_order_tick_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Matching Large Order Tick Message: Order tick of large lot matching in spot bond
 -- trading, market data category 011, published in real time.
 
@@ -3189,7 +3189,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_matching_large_order
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Md Entries: Market data entries giving the index points
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.index_md_entries = {}
@@ -3241,7 +3241,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.index_md_entries.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Index Snapshot Message: Snapshot of Beijing Stock Exchange indices and volume statistics, market
 -- data category 030, published every 3 seconds; not yet enabled.
 
@@ -3348,7 +3348,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.index_snapshot_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orders: The individual order quantities disclosed at this price level
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orders = {}
@@ -3396,7 +3396,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orders.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Entries: Market data entries disclosing the order book, with the orders at each price level
 -- nested inside
 
@@ -3484,7 +3484,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entries.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trading Snapshot Message: Snapshot of centralized auction trading of stocks, convertible
 -- bonds and other cash products, market data category 020, published every 3 seconds; not yet
 -- enabled.
@@ -3593,7 +3593,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_trading_snapshot_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Trading Phase Codes: One entry per trading phase subdivision, giving its code and trading
 -- type
 
@@ -3646,7 +3646,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.sub_trading_phase_codes.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Trading Snapshot Message: Snapshot of spot bond trading, market data category 010,
 -- published every 3 seconds.
 
@@ -3783,7 +3783,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bond_spot_trading_snapshot_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Announcement Message: Carries an announcement file; an empty NewsID marks the announcement
 -- summary, a text list of NewsNo, NewsID, Headline, RawDataLength, OrigTime and NewsType for every
 -- announcement issued. Under the multicast distribution protocol with announcement landing enabled,
@@ -3870,7 +3870,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.announcement_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Switch: One entry per security switch, giving its type and status
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.switch = {}
@@ -3922,7 +3922,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.switch.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Real Time Status Message: Real time status of a security, published every 10 minutes;
 -- the switch types are not yet enabled.
 
@@ -4004,7 +4004,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_real_time_status_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Message: Rejects an application message that satisfies the session layer rules
 -- but not the business layer rules, mainly an invalid retransmission request.
 
@@ -4063,7 +4063,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Stream I Ds: One entry per market data category carried on the channel
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_i_ds = {}
@@ -4119,7 +4119,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_stream_i_ds.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Snapshot Channel Statistics Message: Sent by each snapshot channel every 15 seconds.
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_message = {}
@@ -4185,7 +4185,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.snapshot_channel_statistics_me
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Message: Sent by the Vendor Supplied System to request tick data or announcements
 -- again; the gateway returns the data and then the same message type to mark the retransmission
 -- complete or report why it failed, so both sides transmit this message type.
@@ -4253,7 +4253,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.retransmission_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Heartbeat Message: Sent on a market data channel every 3 seconds, carrying the sequence
 -- number of the last tick message on the channel.
 
@@ -4308,7 +4308,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_heartbeat_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Sent by either side when it is idle so that the other can check the Tcp
 -- connection, so both sides transmit this message type. BodyLength is 0 and the message carries no
 -- body.
@@ -4329,7 +4329,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heartbeat_message.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Sent by the gateway to refuse a logon request it does not accept; the Vendor
 -- Supplied System may also send it to end the connection, so both sides transmit this message type.
 
@@ -4376,7 +4376,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.logout_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: The first message the Vendor Supplied System sends to the market quotation
 -- gateway, which confirms a successful logon with a Logon of its own, so both sides transmit this
 -- message type.
@@ -4436,7 +4436,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.logon_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.payload = {}
@@ -4473,7 +4473,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Bjse Bjqg Message Header, defining the type and body length of a message,
 -- transmitted without encryption
 
@@ -4520,7 +4520,7 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.message_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Bjse Bjqg Session Message
 
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.message = {}

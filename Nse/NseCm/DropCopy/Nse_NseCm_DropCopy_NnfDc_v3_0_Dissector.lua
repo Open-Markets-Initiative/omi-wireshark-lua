@@ -337,7 +337,7 @@ end
 -- Nse NseCm DropCopy NnfDc 3.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Number: Account Number or client code
 
 nse_nsecm_dropcopy_nnfdc_v3_0.account_number = {}
@@ -362,7 +362,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.account_number.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Activity Time In Nanos: Activity time in nanoseconds
 
 nse_nsecm_dropcopy_nnfdc_v3_0.activity_time_in_nanos = {}
@@ -400,7 +400,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.activity_time_in_nanos.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Algo Id: Algo Id issued by the exchange, zero for a non algo order
 
 nse_nsecm_dropcopy_nnfdc_v3_0.algo_id = {}
@@ -428,7 +428,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.algo_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Number: Auction number, available when the initiation of an auction is broadcast and zero
 -- for other books
 
@@ -457,7 +457,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.auction_number.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Book Type: Book type the order belongs to
 
 nse_nsecm_dropcopy_nnfdc_v3_0.book_type = {}
@@ -497,7 +497,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.book_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broker Id: Trading Member Id
 
 nse_nsecm_dropcopy_nnfdc_v3_0.broker_id = {}
@@ -522,7 +522,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.broker_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell: Whether the order taking part is a buy or a sell
 
 nse_nsecm_dropcopy_nnfdc_v3_0.buy_sell = {}
@@ -555,7 +555,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.buy_sell.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Checksum: Md5 digest of the message data on the registration request, and the Gcm authentication
 -- tag over it on every packet after
 
@@ -584,7 +584,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.checksum.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Competitor Period: Competitor time set by the exchange at the time of initiation
 
 nse_nsecm_dropcopy_nnfdc_v3_0.competitor_period = {}
@@ -612,7 +612,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.competitor_period.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Compression Indicator: Whether the message buffer behind this header is Lz4 compressed
 
 nse_nsecm_dropcopy_nnfdc_v3_0.compression_indicator = {}
@@ -645,7 +645,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.compression_indicator.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Concurrent Login Id: Concurrent login number of the user for which the user has logged in
 
 nse_nsecm_dropcopy_nnfdc_v3_0.concurrent_login_id = {}
@@ -673,7 +673,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.concurrent_login_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cryptographic Iv: Cryptographic Initialization Vector for encrypting and decrypting every message
 -- to the allocated gateway server
 
@@ -699,7 +699,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.cryptographic_iv.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cryptographic Key: Cryptographic key for encrypting and decrypting every message to the allocated
 -- gateway server
 
@@ -725,7 +725,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.cryptographic_key.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Vol Remaining: Disclosed volume remaining after the trade
 
 nse_nsecm_dropcopy_nnfdc_v3_0.disclosed_vol_remaining = {}
@@ -753,7 +753,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.disclosed_vol_remaining.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disclosed Volume: Quantity to be disclosed to the market
 
 nse_nsecm_dropcopy_nnfdc_v3_0.disclosed_volume = {}
@@ -781,7 +781,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.disclosed_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Environment Type: Which environment the host is, as a digit
 
 nse_nsecm_dropcopy_nnfdc_v3_0.environment_type = {}
@@ -815,7 +815,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.environment_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Zero when the request succeeded, otherwise an Error Response follows
 
 nse_nsecm_dropcopy_nnfdc_v3_0.error_code = {}
@@ -843,7 +843,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.error_code.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Message: The error message describing the error received
 
 nse_nsecm_dropcopy_nnfdc_v3_0.error_message = {}
@@ -868,7 +868,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.error_message.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Number: Trade number
 
 nse_nsecm_dropcopy_nnfdc_v3_0.fill_number = {}
@@ -896,7 +896,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.fill_number.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Price: Price at which the order traded
 
 nse_nsecm_dropcopy_nnfdc_v3_0.fill_price = {}
@@ -930,7 +930,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.fill_price.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Fill Qty: Traded volume
 
 nse_nsecm_dropcopy_nnfdc_v3_0.fill_qty = {}
@@ -958,7 +958,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.fill_qty.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler
 
 nse_nsecm_dropcopy_nnfdc_v3_0.filler = {}
@@ -986,7 +986,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.filler.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Func Indc: Functionality the connection is for, which on this service is always D for drop copy
 
 nse_nsecm_dropcopy_nnfdc_v3_0.func_indc = {}
@@ -1014,7 +1014,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.func_indc.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ip Address: IP address of the drop copy gateway
 
 nse_nsecm_dropcopy_nnfdc_v3_0.ip_address = {}
@@ -1039,7 +1039,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.ip_address.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Indicator: Whether a further response follows: zero for an interim message, one for the
 -- last
 
@@ -1073,7 +1073,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.message_indicator.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the entire message including the fourteen byte message header
 
 nse_nsecm_dropcopy_nnfdc_v3_0.message_length = {}
@@ -1101,7 +1101,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.message_length.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nnf Field: Fifteen digit unique identifier for the product, populated only on Trade Confirmation
 
 nse_nsecm_dropcopy_nnfdc_v3_0.nnf_field = {}
@@ -1129,7 +1129,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.nnf_field.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Number: Order number of the trader's order taking part in the trade
 
 nse_nsecm_dropcopy_nnfdc_v3_0.order_number = {}
@@ -1157,7 +1157,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.order_number.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Volume: Original traded volume
 
 nse_nsecm_dropcopy_nnfdc_v3_0.original_volume = {}
@@ -1185,7 +1185,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.original_volume.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Length: Length of the whole packet including its own two bytes, capped at 1400
 
 nse_nsecm_dropcopy_nnfdc_v3_0.packet_length = {}
@@ -1213,7 +1213,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.packet_length.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Sequence Number: Packet counter, starting at one on a fresh connection and incrementing
 -- for every packet
 
@@ -1242,7 +1242,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.packet_sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pan: Permanent Account Number
 
 nse_nsecm_dropcopy_nnfdc_v3_0.pan = {}
@@ -1267,7 +1267,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.pan.dissect = function(buffer, offset, packet, par
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Type: Initiator, competitor or solicitor order
 
 nse_nsecm_dropcopy_nnfdc_v3_0.participant_type = {}
@@ -1301,7 +1301,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.participant_type.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Count: Count of partition details present in this message
 
 nse_nsecm_dropcopy_nnfdc_v3_0.partition_count = {}
@@ -1329,7 +1329,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.partition_count.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Id: Partition or stream the packet is sent from
 
 nse_nsecm_dropcopy_nnfdc_v3_0.partition_id = {}
@@ -1354,7 +1354,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.partition_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password entered by the user, blank padded when shorter than eight characters
 
 nse_nsecm_dropcopy_nnfdc_v3_0.password = {}
@@ -1379,7 +1379,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.password.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Port: Port of the drop copy gateway
 
 nse_nsecm_dropcopy_nnfdc_v3_0.port = {}
@@ -1407,7 +1407,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.port.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Order price
 
 nse_nsecm_dropcopy_nnfdc_v3_0.price = {}
@@ -1441,7 +1441,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.price.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Client: Whether the order is a client, broker or warehousing order
 
 nse_nsecm_dropcopy_nnfdc_v3_0.pro_client = {}
@@ -1475,7 +1475,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.pro_client.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pro Client Char: Whether the order is a client, broker or warehousing order
 
 nse_nsecm_dropcopy_nnfdc_v3_0.pro_client_char = {}
@@ -1503,7 +1503,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.pro_client_char.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason Code: Reason code for the order request rejection or the order being frozen
 
 nse_nsecm_dropcopy_nnfdc_v3_0.reason_code = {}
@@ -1531,7 +1531,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.reason_code.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Volume: Volume remaining after the trade
 
 nse_nsecm_dropcopy_nnfdc_v3_0.remaining_volume = {}
@@ -1559,7 +1559,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.remaining_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Sequence Number: Sequence number of the messages the member sends
 
 nse_nsecm_dropcopy_nnfdc_v3_0.request_sequence_number = {}
@@ -1587,7 +1587,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.request_sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserve: Reserved, blank filled as chapter 2 directs for every reserved field
 
 nse_nsecm_dropcopy_nnfdc_v3_0.reserve = {}
@@ -1615,7 +1615,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.reserve.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment: Business segment the trade belongs to
 
 nse_nsecm_dropcopy_nnfdc_v3_0.segment = {}
@@ -1651,7 +1651,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.segment.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Segment Char: Business segment the order belongs to
 
 nse_nsecm_dropcopy_nnfdc_v3_0.segment_char = {}
@@ -1679,7 +1679,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.segment_char.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Last sequence number received by the user, zero to retrieve from the beginning
 -- of the trading day
 
@@ -1708,7 +1708,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.sequence_number.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Key: Session Key for the validated session
 
 nse_nsecm_dropcopy_nnfdc_v3_0.session_key = {}
@@ -1733,7 +1733,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.session_key.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Type: Settlement type of the order
 
 nse_nsecm_dropcopy_nnfdc_v3_0.settlement_type = {}
@@ -1767,7 +1767,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.settlement_type.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlor: Participant responsible for settling the trade through the custodian, defaulting to the
 -- Broker Code
 
@@ -1793,7 +1793,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.settlor.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Solicitor Period: Solicitor time set by the exchange at the time of initiation
 
 nse_nsecm_dropcopy_nnfdc_v3_0.solicitor_period = {}
@@ -1821,7 +1821,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.solicitor_period.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Suspended: Whether the security is suspended
 
 nse_nsecm_dropcopy_nnfdc_v3_0.suspended = {}
@@ -1849,7 +1849,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.suspended.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Security identifier
 
 nse_nsecm_dropcopy_nnfdc_v3_0.token = {}
@@ -1877,7 +1877,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.token.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Vol Remaining: Total quantity remaining from the original quantity after trades
 
 nse_nsecm_dropcopy_nnfdc_v3_0.total_vol_remaining = {}
@@ -1905,7 +1905,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.total_vol_remaining.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: Id of the user on whose behalf the order is modified or cancelled
 
 nse_nsecm_dropcopy_nnfdc_v3_0.trader_id = {}
@@ -1933,7 +1933,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.trader_id.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Number: Trader or user Id
 
 nse_nsecm_dropcopy_nnfdc_v3_0.trader_number = {}
@@ -1961,7 +1961,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.trader_number.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Code: Type of message sent or received
 
 nse_nsecm_dropcopy_nnfdc_v3_0.transaction_code = {}
@@ -2017,7 +2017,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.transaction_code.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trigger Price: Price at which a stop loss order is triggered and brought to the market
 
 nse_nsecm_dropcopy_nnfdc_v3_0.trigger_price = {}
@@ -2051,7 +2051,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.trigger_price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: User Id of the user
 
 nse_nsecm_dropcopy_nnfdc_v3_0.user_id = {}
@@ -2079,7 +2079,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.user_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Volume: Quantity of the order placed
 
 nse_nsecm_dropcopy_nnfdc_v3_0.volume = {}
@@ -2112,7 +2112,7 @@ end
 -- Dissect Nse NseCm DropCopy NnfDc 3.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- St Order Flags: Terms attached to the order
 
 nse_nsecm_dropcopy_nnfdc_v3_0.st_order_flags = {}
@@ -2254,7 +2254,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.st_order_flags.dissect = function(buffer, offset, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Batch Order Cancel Message: Reports an order cancelled in a batch cancellation
 
 nse_nsecm_dropcopy_nnfdc_v3_0.batch_order_cancel_message = {}
@@ -2408,7 +2408,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.batch_order_cancel_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Error Message: Reports an error on an order
 
 nse_nsecm_dropcopy_nnfdc_v3_0.order_error_message = {}
@@ -2562,7 +2562,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.order_error_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- On Stop Notification Message: Reports a stop loss order triggered and brought to the market
 
 nse_nsecm_dropcopy_nnfdc_v3_0.on_stop_notification_message = {}
@@ -2716,7 +2716,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.on_stop_notification_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze To Control Message: Reports an order frozen and referred to Nse Control
 
 nse_nsecm_dropcopy_nnfdc_v3_0.freeze_to_control_message = {}
@@ -2870,7 +2870,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.freeze_to_control_message.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Confirmation Message: Confirms an order cancellation
 
 nse_nsecm_dropcopy_nnfdc_v3_0.order_cancel_confirmation_message = {}
@@ -3024,7 +3024,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.order_cancel_confirmation_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mod Confirmation Message: Confirms an order modification
 
 nse_nsecm_dropcopy_nnfdc_v3_0.order_mod_confirmation_message = {}
@@ -3178,7 +3178,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.order_mod_confirmation_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Confirmation Message: Confirms an order
 
 nse_nsecm_dropcopy_nnfdc_v3_0.order_confirmation_message = {}
@@ -3332,7 +3332,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.order_confirmation_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Reject Message: Rejects an order cancellation
 
 nse_nsecm_dropcopy_nnfdc_v3_0.order_cancel_reject_message = {}
@@ -3486,7 +3486,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.order_cancel_reject_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Mod Reject Message: Rejects an order modification
 
 nse_nsecm_dropcopy_nnfdc_v3_0.order_mod_reject_message = {}
@@ -3640,7 +3640,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.order_mod_reject_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Confirmation Message: Confirms the price of an order
 
 nse_nsecm_dropcopy_nnfdc_v3_0.price_confirmation_message = {}
@@ -3794,7 +3794,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.price_confirmation_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Modify Confirm Message: Confirms the modification of a trade
 
 nse_nsecm_dropcopy_nnfdc_v3_0.trade_modify_confirm_message = {}
@@ -3932,7 +3932,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.trade_modify_confirm_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Reject Message: Rejects a trade cancellation
 
 nse_nsecm_dropcopy_nnfdc_v3_0.trade_cancel_reject_message = {}
@@ -4070,7 +4070,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.trade_cancel_reject_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Confirm Message: Confirms the cancellation of a trade
 
 nse_nsecm_dropcopy_nnfdc_v3_0.trade_cancel_confirm_message = {}
@@ -4208,7 +4208,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.trade_cancel_confirm_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Confirmation Message: Confirms a trade
 
 nse_nsecm_dropcopy_nnfdc_v3_0.trade_confirmation_message = {}
@@ -4346,7 +4346,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.trade_confirmation_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Error Response Order Message: Rejects an order and trade request, the reason given in the
 -- Error Code of the Message Header
 
@@ -4389,7 +4389,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.dc_error_response_order_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Error Response Trade Message: Rejects a trade only request, the reason given in the Error Code
 -- of the Message Header
 
@@ -4432,7 +4432,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.dc_error_response_trade_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Signon Out Message: Confirms the logon, or terminates the connection when Error Code is set
 
 nse_nsecm_dropcopy_nnfdc_v3_0.dc_signon_out_message = {}
@@ -4482,7 +4482,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.dc_signon_out_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gr Secure User Registration Response Message: Acknowledges the registration, its Error Code
 -- terminating the connection when set
 
@@ -4502,7 +4502,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.gr_secure_user_registration_response_message.disse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ip Details Partition Wise: IP_DETAILS_PARTITION_WISE
 
 nse_nsecm_dropcopy_nnfdc_v3_0.ip_details_partition_wise = {}
@@ -4569,7 +4569,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.ip_details_partition_wise.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gr Response Message: Returns the addresses of every partition the member must connect to,
 -- together with the session key and the cryptographic material for those connections
 
@@ -4632,7 +4632,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.gr_response_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message Payload: Branch
 
 nse_nsecm_dropcopy_nnfdc_v3_0.server_message_payload = {}
@@ -4670,7 +4670,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.server_message_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: MESSAGE_HEADER
 
 nse_nsecm_dropcopy_nnfdc_v3_0.message_header = {}
@@ -4724,7 +4724,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.message_header.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Message: One packed drop copy message sent by the host
 
 nse_nsecm_dropcopy_nnfdc_v3_0.server_message = {}
@@ -4784,7 +4784,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.server_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Buffer: Messages packed in Fifo order, inflated first when Compression Indicator says
 -- they arrive compressed
 
@@ -4858,7 +4858,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.message_buffer.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Message Header: RESPONSE_MESSAGE_HEADER, present once per packet however many messages
 -- are packed behind it
 
@@ -4905,7 +4905,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.response_message_header.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Drop copy twenty two byte packet header
 
 nse_nsecm_dropcopy_nnfdc_v3_0.packet_header = {}
@@ -4955,7 +4955,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.packet_header.dissect = function(buffer, offset, p
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Drop Copy Packet: One drop copy packet sent by the host, carrying a packed buffer of
 -- messages
 
@@ -5056,7 +5056,7 @@ local server_drop_copy_packet_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Packet: Drop copy Tcp block of one or more packets sent by the host
 
 nse_nsecm_dropcopy_nnfdc_v3_0.server_packet = {}
@@ -5102,7 +5102,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.server_packet.dissect = function(buffer, packet, p
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Ont Subscription Request Message: Subscribes to the order and trade drop copy on this
 -- partition from the named sequence number
 
@@ -5145,7 +5145,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.dc_ont_subscription_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Trd Subscription Request Message: Subscribes to the trade only drop copy on this partition
 -- from the named sequence number
 
@@ -5188,7 +5188,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.dc_trd_subscription_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Dc Signon In Message: Logs the member on to a partition of the drop copy service
 
 nse_nsecm_dropcopy_nnfdc_v3_0.dc_signon_in_message = {}
@@ -5234,7 +5234,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.dc_signon_in_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Keeps the connection alive, sent after thirty seconds of inactivity; the host
 -- disconnects the socket after two missed in succession
 
@@ -5254,7 +5254,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.heartbeat_message.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gr Secure User Registration Request Message: Declares to an allocated gateway server that the
 -- member application is using encryption, sent unencrypted as the first message on each partition
 -- connection
@@ -5275,7 +5275,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.gr_secure_user_registration_request_message.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gr Request Message: Asks the gateway router for the member's partition list, with Partition Id
 -- sent as zero
 
@@ -5295,7 +5295,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.gr_request_message.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Message Payload: Branch
 
 nse_nsecm_dropcopy_nnfdc_v3_0.client_message_payload = {}
@@ -5320,7 +5320,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.client_message_payload.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Message Header: REQUEST_MESSAGE_HEADER
 
 nse_nsecm_dropcopy_nnfdc_v3_0.request_message_header = {}
@@ -5390,7 +5390,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.request_message_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Drop Copy Packet: One drop copy packet sent by the member, carrying a single message
 
 nse_nsecm_dropcopy_nnfdc_v3_0.client_drop_copy_packet = {}
@@ -5474,7 +5474,7 @@ local client_drop_copy_packet_bytes_remaining = function(buffer, index, availabl
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Packet: Drop copy Tcp block of one or more packets sent by the member
 
 nse_nsecm_dropcopy_nnfdc_v3_0.client_packet = {}

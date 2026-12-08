@@ -113,7 +113,7 @@ local tree = {
 -- Iex IexEquities IexTpHeader Udp 1.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: Identifies the stream of bytes sequenced messages
 
 iex_iexequities_iextpheader_udp_v1_0.channel_id = {}
@@ -141,7 +141,7 @@ iex_iexequities_iextpheader_udp_v1_0.channel_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Message Sequence Number: Sequence of the first message in the segment
 
 iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number = {}
@@ -169,7 +169,7 @@ iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages in the payload
 
 iex_iexequities_iextpheader_udp_v1_0.message_count = {}
@@ -197,7 +197,7 @@ iex_iexequities_iextpheader_udp_v1_0.message_count.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Data: Raw message bytes
 
 iex_iexequities_iextpheader_udp_v1_0.message_data = {}
@@ -218,7 +218,7 @@ iex_iexequities_iextpheader_udp_v1_0.message_data.dissect = function(buffer, off
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the message
 
 iex_iexequities_iextpheader_udp_v1_0.message_length = {}
@@ -246,7 +246,7 @@ iex_iexequities_iextpheader_udp_v1_0.message_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Protocol Id: Unique identifier of the higher layer protocol
 
 iex_iexequities_iextpheader_udp_v1_0.message_protocol_id = {}
@@ -274,7 +274,7 @@ iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 iex_iexequities_iextpheader_udp_v1_0.message_type = {}
@@ -302,7 +302,7 @@ iex_iexequities_iextpheader_udp_v1_0.message_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload Length: Byte length of the payload
 
 iex_iexequities_iextpheader_udp_v1_0.payload_length = {}
@@ -330,7 +330,7 @@ iex_iexequities_iextpheader_udp_v1_0.payload_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved: Reserved byte
 
 iex_iexequities_iextpheader_udp_v1_0.reserved = {}
@@ -358,7 +358,7 @@ iex_iexequities_iextpheader_udp_v1_0.reserved.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: Send time of segment
 
 iex_iexequities_iextpheader_udp_v1_0.send_time = {}
@@ -386,7 +386,7 @@ iex_iexequities_iextpheader_udp_v1_0.send_time.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Identifies the session
 
 iex_iexequities_iextpheader_udp_v1_0.session_id = {}
@@ -414,7 +414,7 @@ iex_iexequities_iextpheader_udp_v1_0.session_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Offset: Byte offset of the data stream
 
 iex_iexequities_iextpheader_udp_v1_0.stream_offset = {}
@@ -442,7 +442,7 @@ iex_iexequities_iextpheader_udp_v1_0.stream_offset.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of transport specification
 
 iex_iexequities_iextpheader_udp_v1_0.version = {}
@@ -475,7 +475,7 @@ end
 -- Dissect Iex IexEquities IexTpHeader Udp 1.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: IexTp message header
 
 iex_iexequities_iextpheader_udp_v1_0.message_header = {}
@@ -521,7 +521,7 @@ iex_iexequities_iextpheader_udp_v1_0.message_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: IexTp message
 
 iex_iexequities_iextpheader_udp_v1_0.message = {}
@@ -588,7 +588,7 @@ iex_iexequities_iextpheader_udp_v1_0.message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: IexTp heartbeat packet
 
 iex_iexequities_iextpheader_udp_v1_0.heartbeat = {}
@@ -607,7 +607,7 @@ iex_iexequities_iextpheader_udp_v1_0.heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 iex_iexequities_iextpheader_udp_v1_0.messages = {}
@@ -638,7 +638,7 @@ iex_iexequities_iextpheader_udp_v1_0.messages.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iextp Header: IexTp packet header
 
 iex_iexequities_iextpheader_udp_v1_0.iextp_header = {}
@@ -720,7 +720,7 @@ iex_iexequities_iextpheader_udp_v1_0.iextp_header.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: IexTp Udp Packet
 
 iex_iexequities_iextpheader_udp_v1_0.packet = {}

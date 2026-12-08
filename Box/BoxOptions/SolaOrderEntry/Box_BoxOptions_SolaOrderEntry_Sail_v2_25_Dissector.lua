@@ -355,7 +355,7 @@ end
 -- Box BoxOptions SolaOrderEntry Sail 2.25 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type: 6: Public Customer 7: Broker Dealer 8: Market Maker T: Professional Customer W:
 -- Broker Dealer cleared as Customer X: Away Market Maker
 
@@ -393,7 +393,7 @@ box_boxoptions_solaorderentry_sail_v2_25.account_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Type Filter: Stated inline as String (8)
 
 box_boxoptions_solaorderentry_sail_v2_25.account_type_filter = {}
@@ -421,7 +421,7 @@ box_boxoptions_solaorderentry_sail_v2_25.account_type_filter.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Action: Q: Quantity Update S: Shelved U: Un-shelved
 
 box_boxoptions_solaorderentry_sail_v2_25.action = {}
@@ -455,7 +455,7 @@ box_boxoptions_solaorderentry_sail_v2_25.action.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Active Y On N Off: Y: Yes N: No
 
 box_boxoptions_solaorderentry_sail_v2_25.active_y_on_n_off = {}
@@ -488,7 +488,7 @@ box_boxoptions_solaorderentry_sail_v2_25.active_y_on_n_off.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Client Memo: Free format text string can be used to transmit additional information
 -- for processing. Left justified, right blank filled Format rules: None of the following ascii
 -- characters: ‘%’ (percent sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign), ‘ “ ’
@@ -527,7 +527,7 @@ box_boxoptions_solaorderentry_sail_v2_25.additional_client_memo.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Price: Must be left empty for Solicitation
 
 box_boxoptions_solaorderentry_sail_v2_25.additional_price = {}
@@ -555,7 +555,7 @@ box_boxoptions_solaorderentry_sail_v2_25.additional_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Additional Quantity: For OA Auction Entry, indicates the number of contracts the InitO is willing
 -- to surrender. For Solicitation, Facilitation and Floor Trade it is used when the field Quantity
 -- Term is set to ’B’. It must contain a quantity less than or equal to the quantity being
@@ -603,7 +603,7 @@ box_boxoptions_solaorderentry_sail_v2_25.additional_quantity.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Assigned Price: Price assigned by the Trading System. Refer toPrice for format details.
 
 box_boxoptions_solaorderentry_sail_v2_25.assigned_price = {}
@@ -631,7 +631,7 @@ box_boxoptions_solaorderentry_sail_v2_25.assigned_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction ID: Identifies the number of an auction (Improvement Phase). It is a sequential number
 -- which is unique per Instrument and per Trading Day. Current Auction identifier if the trade
 -- occurred during an auction.
@@ -673,7 +673,7 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction ID Optional: Identifies the number of an auction (Improvement Phase). It is a sequential
 -- number which is unique per Instrument and per Trading Day. Current Auction identifier if the
 -- trade occurred during an auction.
@@ -720,7 +720,7 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_id_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Price: Price with format indicator and price mantissa Format indicator (1): If the format
 -- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
 -- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
@@ -757,7 +757,7 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Quantity: Number of contracts or shares
 
 box_boxoptions_solaorderentry_sail_v2_25.auction_quantity = {}
@@ -797,7 +797,7 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_quantity.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Starting Price: Price with format indicator and price mantissa Format indicator (1): If
 -- the format indicator is Alpha, it means that the price is negative (A means negative value with
 -- no decimal, B means negative value with 1 decimal, C means negative value with 2 decimals, etc.).
@@ -834,7 +834,7 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_starting_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Additional Client Memo: Free format text string can be used to transmit additional
 -- information for processing. Left justified, right blank filled Format rules: None of the
 -- following ascii characters: ‘%’ (percent sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign),
@@ -873,7 +873,7 @@ box_boxoptions_solaorderentry_sail_v2_25.buying_additional_client_memo.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Post Trading Instruction: String of characters This field is used for 4 reasons: Specify a
 -- CMTA Specify a Give-Up Firm Specify a SubAccount at OCC. The SubAccount represents the Market
 -- Maker ID (MMID) at OCC. Specify the Open Close of a Complex Order The information can be
@@ -923,7 +923,7 @@ box_boxoptions_solaorderentry_sail_v2_25.buying_post_trading_instruction.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Calculation Time Interval: Expressed in number of milliseconds
 
 box_boxoptions_solaorderentry_sail_v2_25.calculation_time_interval = {}
@@ -968,7 +968,7 @@ box_boxoptions_solaorderentry_sail_v2_25.calculation_time_interval.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Order Id: Identifies an order. Associated with Group ID and Instrument ID; it is the
 -- Order Key identifier
 
@@ -997,7 +997,7 @@ box_boxoptions_solaorderentry_sail_v2_25.cancelled_order_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Destination: Identifies a firm referenced in the SOLA® database
 
 box_boxoptions_solaorderentry_sail_v2_25.clearing_destination = {}
@@ -1025,7 +1025,7 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_destination.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Instruction: Client Account Number Following characters are accepted but are not
 -- transferred to OCC on trade submissions: > (greater than), < (less than), ‘ (single quote), “
 -- (double quote), & (ampersand)
@@ -1055,7 +1055,7 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_instruction.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Operation Mode: Indicates the pre-posting action to be taken by the clearing system when
 -- a trade has occurred. When this field is filled, the field 'Clearing Destination' must also be
 -- filled. Space: No clearing operation C: CMTA (Clearing Member Trading Agreement), firm will be
@@ -1102,7 +1102,7 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_operation_mode.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Order Id: Client Order Id Unique identifier for orders as assigned by participants.
 -- Trailing blanks are not significant.
 
@@ -1138,7 +1138,7 @@ box_boxoptions_solaorderentry_sail_v2_25.client_order_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterpart Account Type: 6: Public Customer 7: Broker Dealer 8: Market Maker T: Professional
 -- Customer W: Broker Dealer cleared as Customer X: Away Market Maker
 
@@ -1186,7 +1186,7 @@ box_boxoptions_solaorderentry_sail_v2_25.counterpart_account_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Creation Status: Stated inline as String (1)
 
 box_boxoptions_solaorderentry_sail_v2_25.creation_status = {}
@@ -1214,7 +1214,7 @@ box_boxoptions_solaorderentry_sail_v2_25.creation_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Session Id: Identifies current session ID If set to blank spaces, this means the
 -- Participant wants to connect to the current session ID.
 
@@ -1243,7 +1243,7 @@ box_boxoptions_solaorderentry_sail_v2_25.current_session_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Instruction Note Cancel Quotes Only Q Quotes Only: Type of cancellation A: All L:
 -- Locked O: OrdersOnly Q: QuotesOnly
 
@@ -1279,7 +1279,7 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_note_cancel_q
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Duration Type: A: Auction or Kill D: Order is Valid until GTD date (GTD) E: Immediate order,
 -- cannot be booked (FAK) F: Valid until instrument expiration (GTC) J: Valid for the current Day
 -- only (Day) W: Valid for the current session order only
@@ -1318,7 +1318,7 @@ box_boxoptions_solaorderentry_sail_v2_25.duration_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enabled Y Yes N No: Y: Yes N: No
 
 box_boxoptions_solaorderentry_sail_v2_25.enabled_y_yes_n_no = {}
@@ -1351,7 +1351,7 @@ box_boxoptions_solaorderentry_sail_v2_25.enabled_y_yes_n_no.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Text: End of text, a byte of binary 3, closing every Sail message
 
 box_boxoptions_solaorderentry_sail_v2_25.end_of_text = {}
@@ -1383,7 +1383,7 @@ box_boxoptions_solaorderentry_sail_v2_25.end_of_text.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ended Session Id: Identifies current session ID If set to blank spaces, this means the
 -- Participant wants to connect to the current session ID.
 
@@ -1412,7 +1412,7 @@ box_boxoptions_solaorderentry_sail_v2_25.ended_session_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Code: Refer to Error Codes for error code definitions.
 
 box_boxoptions_solaorderentry_sail_v2_25.error_code = {}
@@ -1452,7 +1452,7 @@ box_boxoptions_solaorderentry_sail_v2_25.error_code.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Description: Stated inline as String (100)
 
 box_boxoptions_solaorderentry_sail_v2_25.error_description = {}
@@ -1477,7 +1477,7 @@ box_boxoptions_solaorderentry_sail_v2_25.error_description.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Detail: Free format text string used to provide additional detail on errors. Left
 -- justified, right blank filled Format rules: None of the following ascii characters: ‘%’ (percent
 -- sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign), ‘ “ ’ (double-quote) and ‘|’ (pipe) ASCII
@@ -1515,7 +1515,7 @@ box_boxoptions_solaorderentry_sail_v2_25.error_detail.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Message: Stated inline as String (100)
 
 box_boxoptions_solaorderentry_sail_v2_25.error_message = {}
@@ -1540,7 +1540,7 @@ box_boxoptions_solaorderentry_sail_v2_25.error_message.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Position: Stated inline as Numeric (4)
 
 box_boxoptions_solaorderentry_sail_v2_25.error_position = {}
@@ -1580,7 +1580,7 @@ box_boxoptions_solaorderentry_sail_v2_25.error_position.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message Id: Identifies a message sent by the exchange for a Participant connection. It
 -- represents the exchange identifier of the message for the current session. It is used in a
 -- Connection message as a retransmission starting point. If equal to zeroes: start from 1st message
@@ -1613,7 +1613,7 @@ box_boxoptions_solaorderentry_sail_v2_25.exchange_message_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Participant: Contains the digit portion of the Participant ID of the Participant to
 -- whom the
 
@@ -1642,7 +1642,7 @@ box_boxoptions_solaorderentry_sail_v2_25.executing_participant.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expected Last User Sequence Id: Identifies all the incoming business messages for one connection.
 -- Must be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in
 -- message sequence. When the maximum User Sequence ID of 99999999 is reached, the Participant is
@@ -1687,7 +1687,7 @@ box_boxoptions_solaorderentry_sail_v2_25.expected_last_user_sequence_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Identifies a firm referenced in the SOLA® database
 
 box_boxoptions_solaorderentry_sail_v2_25.firm_id = {}
@@ -1715,7 +1715,7 @@ box_boxoptions_solaorderentry_sail_v2_25.firm_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First User Sequence ID: Identifies all the incoming business messages for one connection. Must be
 -- sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in message
 -- sequence. When the maximum User Sequence ID of 99999999 is reached, the Participant is required
@@ -1760,7 +1760,7 @@ box_boxoptions_solaorderentry_sail_v2_25.first_user_sequence_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gap Sequence ID: States a gap in the exchange message sequence
 
 box_boxoptions_solaorderentry_sail_v2_25.gap_sequence_id = {}
@@ -1800,7 +1800,7 @@ box_boxoptions_solaorderentry_sail_v2_25.gap_sequence_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group: Group Identification within the system. A Group is composed of instruments and is usually
 -- associated with a specific underlying.
 
@@ -1829,7 +1829,7 @@ box_boxoptions_solaorderentry_sail_v2_25.group.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group State: This parameter indicates the new status of the group. For message type NG, it
 -- contains one of the following values: B: Post session C: Consultation Start F: Consultation End
 -- I: Prohibited M: Mini-batch N: Market Operation Center Intervention O: Opening P: Pre-opening S:
@@ -1873,7 +1873,7 @@ box_boxoptions_solaorderentry_sail_v2_25.group_state.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gtd Date: Must be present if Duration Type is D. Represents the order's last active day.
 
 box_boxoptions_solaorderentry_sail_v2_25.gtd_date = {}
@@ -1901,7 +1901,7 @@ box_boxoptions_solaorderentry_sail_v2_25.gtd_date.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Hedge Spec: H: Hedger S: Speculator
 
 box_boxoptions_solaorderentry_sail_v2_25.hedge_spec = {}
@@ -1934,7 +1934,7 @@ box_boxoptions_solaorderentry_sail_v2_25.hedge_spec.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id Code For The Counterpart Participant: Identifies a firm referenced in the SOLA® database
 
 box_boxoptions_solaorderentry_sail_v2_25.id_code_for_the_counterpart_participant = {}
@@ -1962,7 +1962,7 @@ box_boxoptions_solaorderentry_sail_v2_25.id_code_for_the_counterpart_participant
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Iml Handling: All Public Customer Orders sent to BOX must include NBBO filtering instructions: 1.
 -- NBBO Filtering and IML Routing: The order is filtered for NBBO and is routed to the best away
 -- Exchange if it is executed and BOX is not at NBBO. 2. No NBBO Filtering: The order is not
@@ -2018,7 +2018,7 @@ box_boxoptions_solaorderentry_sail_v2_25.iml_handling.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inactivity Interval: Number of missed heartbeats before considering the user disconnected. If set
 -- to 0, the user is never considered as disconnected by the system.
 
@@ -2064,7 +2064,7 @@ box_boxoptions_solaorderentry_sail_v2_25.inactivity_interval.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument: Instrument identification within a Group
 
 box_boxoptions_solaorderentry_sail_v2_25.instrument = {}
@@ -2092,7 +2092,7 @@ box_boxoptions_solaorderentry_sail_v2_25.instrument.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Optional: Instrument identification within a Group
 
 box_boxoptions_solaorderentry_sail_v2_25.instrument_optional = {}
@@ -2120,7 +2120,7 @@ box_boxoptions_solaorderentry_sail_v2_25.instrument_optional.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Exchange Message Id Sent To Participant: Identifies a message sent by the exchange for a
 -- Participant connection. It represents the exchange identifier of the message for the current
 -- session. It is used in a Connection message as a retransmission starting point. If equal to
@@ -2153,7 +2153,7 @@ box_boxoptions_solaorderentry_sail_v2_25.last_exchange_message_id_sent_to_partic
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last User Sequence Id Received: Identifies all the incoming business messages for one connection.
 -- Must be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in
 -- message sequence. When the maximum User Sequence ID of 99999999 is reached, the Participant is
@@ -2203,7 +2203,7 @@ box_boxoptions_solaorderentry_sail_v2_25.last_user_sequence_id_received.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Group: Group Identification within the system. A Group is composed of instruments and is
 -- usually associated with a specific underlying.
 
@@ -2232,7 +2232,7 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_group.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument: Instrument identification within a Group
 
 box_boxoptions_solaorderentry_sail_v2_25.leg_instrument = {}
@@ -2260,7 +2260,7 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_instrument.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Instrument Id: Instrument identification within a Group
 
 box_boxoptions_solaorderentry_sail_v2_25.leg_instrument_id = {}
@@ -2288,7 +2288,7 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_instrument_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Number: ID of the leg of the Complex Order Instrument. Maximum value of 16.
 
 box_boxoptions_solaorderentry_sail_v2_25.leg_number = {}
@@ -2333,7 +2333,7 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_number.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Quantity Ratio: Number of contracts or shares
 
 box_boxoptions_solaorderentry_sail_v2_25.leg_quantity_ratio = {}
@@ -2373,7 +2373,7 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_quantity_ratio.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Verb: Identifies an order/quote side B: Buy S: Sell
 
 box_boxoptions_solaorderentry_sail_v2_25.leg_verb = {}
@@ -2406,7 +2406,7 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_verb.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Liquidity Status: Indicates if the trade adds or removes liquidity M: Maker T: Taker [ ]: Trade
 -- is not eligible for Make or Take fee pricing structure
 
@@ -2440,7 +2440,7 @@ box_boxoptions_solaorderentry_sail_v2_25.liquidity_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Delta Value: Stated inline as Numeric (8)
 
 box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_value = {}
@@ -2485,7 +2485,7 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Delta Volume: Stated inline as Numeric (8)
 
 box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_volume = {}
@@ -2530,7 +2530,7 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_delta_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Total Value: Stated inline as Numeric (8)
 
 box_boxoptions_solaorderentry_sail_v2_25.maximum_total_value = {}
@@ -2575,7 +2575,7 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_total_value.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Total Volume: Stated inline as Numeric (8)
 
 box_boxoptions_solaorderentry_sail_v2_25.maximum_total_volume = {}
@@ -2620,7 +2620,7 @@ box_boxoptions_solaorderentry_sail_v2_25.maximum_total_volume.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo: Free text zone can be used to transmit additional information for processing. No
 -- validations are carried out on this field.
 
@@ -2656,7 +2656,7 @@ box_boxoptions_solaorderentry_sail_v2_25.memo.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of the Sail message, little endian, right justified and left filled with
 -- zeroes, ahead of the message itself
 
@@ -2685,7 +2685,7 @@ box_boxoptions_solaorderentry_sail_v2_25.message_length.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Time Local: HHMMSS
 
 box_boxoptions_solaorderentry_sail_v2_25.message_time_local = {}
@@ -2725,7 +2725,7 @@ box_boxoptions_solaorderentry_sail_v2_25.message_time_local.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Timestamp: Time of day the trading engine states, HHMMSS
 
 box_boxoptions_solaorderentry_sail_v2_25.message_timestamp = {}
@@ -2765,7 +2765,7 @@ box_boxoptions_solaorderentry_sail_v2_25.message_timestamp.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The two characters naming which message follows the header
 
 box_boxoptions_solaorderentry_sail_v2_25.message_type = {}
@@ -2850,7 +2850,7 @@ box_boxoptions_solaorderentry_sail_v2_25.message_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Types To Be Received: List of message types requested by the Participant.
 
 box_boxoptions_solaorderentry_sail_v2_25.message_types_to_be_received = {}
@@ -2878,7 +2878,7 @@ box_boxoptions_solaorderentry_sail_v2_25.message_types_to_be_received.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mm Cat User Time: Time at which Market Maker sent their Bulk Quote message to BOX, represented in
 -- number of nanoseconds since midnight of the current day, use Eastern Time zone. Must be left
 -- blank if not used. BOX will not do any validation of the value provided. The Base62 character set
@@ -2910,7 +2910,7 @@ box_boxoptions_solaorderentry_sail_v2_25.mm_cat_user_time.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modified Order Id: Order ID of the order being modified.
 
 box_boxoptions_solaorderentry_sail_v2_25.modified_order_id = {}
@@ -2938,7 +2938,7 @@ box_boxoptions_solaorderentry_sail_v2_25.modified_order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nb Legs: Stated inline as Numeric (2)
 
 box_boxoptions_solaorderentry_sail_v2_25.nb_legs = {}
@@ -2978,7 +2978,7 @@ box_boxoptions_solaorderentry_sail_v2_25.nb_legs.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nb Of Instruments: Stated inline as Numeric (4)
 
 box_boxoptions_solaorderentry_sail_v2_25.nb_of_instruments = {}
@@ -3018,7 +3018,7 @@ box_boxoptions_solaorderentry_sail_v2_25.nb_of_instruments.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Price: Price with format indicator and price mantissa Format indicator (1): If the format
 -- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
 -- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
@@ -3055,7 +3055,7 @@ box_boxoptions_solaorderentry_sail_v2_25.new_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Quantity: Number of contracts or shares
 
 box_boxoptions_solaorderentry_sail_v2_25.new_quantity = {}
@@ -3095,7 +3095,7 @@ box_boxoptions_solaorderentry_sail_v2_25.new_quantity.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Instructions Present In The Message: Stated inline as Numeric (2)
 
 box_boxoptions_solaorderentry_sail_v2_25.number_of_instructions_present_in_the_message = {}
@@ -3135,7 +3135,7 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_instructions_present_in_the_m
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Stated inline as Numeric (2)
 
 box_boxoptions_solaorderentry_sail_v2_25.number_of_legs = {}
@@ -3175,7 +3175,7 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_legs.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Message Types To Be Received: Indicates the number of message types (specified further
 -- in the message) the
 
@@ -3216,7 +3216,7 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_message_types_to_be_received.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Quotes: Stated inline as Numeric (3)
 
 box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes = {}
@@ -3256,7 +3256,7 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Quotes In Error: Stated inline as Numeric (3)
 
 box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes_in_error = {}
@@ -3296,7 +3296,7 @@ box_boxoptions_solaorderentry_sail_v2_25.number_of_quotes_in_error.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Close: Indicates how the Participant's position will be handled by the clearing system.
 -- Valid Values for options and individual leg of a Complex Order instrument: C: Close (all legs or
 -- single instrument) O: Open (all legs or single instrument) For Complex Orders, ' ' must be used.
@@ -3367,7 +3367,7 @@ box_boxoptions_solaorderentry_sail_v2_25.open_close.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Identifies an order. Associated with Group ID and Instrument ID; it is the Order Key
 -- identifier
 
@@ -3396,7 +3396,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id Error Notice: Client Order Id Unique identifier for orders as assigned by participants.
 -- Trailing blanks are not significant.
 
@@ -3432,7 +3432,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_id_error_notice.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: O: Order Q: Quote
 
 box_boxoptions_solaorderentry_sail_v2_25.order_type = {}
@@ -3465,7 +3465,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Message Type: Type of Message
 
 box_boxoptions_solaorderentry_sail_v2_25.original_message_type = {}
@@ -3493,7 +3493,7 @@ box_boxoptions_solaorderentry_sail_v2_25.original_message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Id: First Order ID assigned to the order by the trading system
 
 box_boxoptions_solaorderentry_sail_v2_25.original_order_id = {}
@@ -3521,7 +3521,7 @@ box_boxoptions_solaorderentry_sail_v2_25.original_order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Reference Id: Identifies an order. Associated with Group ID and Instrument ID; it is the
 -- Order Key identifier
 
@@ -3550,7 +3550,7 @@ box_boxoptions_solaorderentry_sail_v2_25.original_reference_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Reference Id Quote Or Order Id: Identifies an order. Associated with Group ID and
 -- Instrument ID; it is the Order Key identifier
 
@@ -3579,7 +3579,7 @@ box_boxoptions_solaorderentry_sail_v2_25.original_reference_id_quote_or_order_id
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password Md 5 Encryption: Contact Technical Help Desk for details Used when establishing a SAIL
 -- Logical connection See section 7 for details on how to encode it.
 
@@ -3608,7 +3608,7 @@ box_boxoptions_solaorderentry_sail_v2_25.password_md_5_encryption.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Percent Of Quote: Stated inline as Numeric (8)
 
 box_boxoptions_solaorderentry_sail_v2_25.percent_of_quote = {}
@@ -3653,7 +3653,7 @@ box_boxoptions_solaorderentry_sail_v2_25.percent_of_quote.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Trading Instruction: String of characters This field is used for 4 reasons: Specify a CMTA
 -- Specify a Give-Up Firm Specify a SubAccount at OCC. The SubAccount represents the Market Maker ID
 -- (MMID) at OCC. Specify the Open Close of a Complex Order The information can be specified as
@@ -3703,7 +3703,7 @@ box_boxoptions_solaorderentry_sail_v2_25.post_trading_instruction.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Post Trading Instructions: String of characters This field is used for 4 reasons: Specify a CMTA
 -- Specify a Give-Up Firm Specify a SubAccount at OCC. The SubAccount represents the Market Maker ID
 -- (MMID) at OCC. Specify the Open Close of a Complex Order The information can be specified as
@@ -3753,7 +3753,7 @@ box_boxoptions_solaorderentry_sail_v2_25.post_trading_instructions.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pound Sign: Printed by the guide as a field named #. Separates the ClientOrderId from the Memo
 -- within Owner Data: anything before it is the ClientOrderId, anything after it the Memo. # Pound
 -- sign
@@ -3798,7 +3798,7 @@ box_boxoptions_solaorderentry_sail_v2_25.pound_sign.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Preceding User Sequence ID Received: Identifies all the incoming business messages for one
 -- connection. Must be sequential and start at 1 at the beginning of the day. Used by SOLA® to track
 -- gaps in message sequence. When the maximum User Sequence ID of 99999999 is reached, the
@@ -3843,7 +3843,7 @@ box_boxoptions_solaorderentry_sail_v2_25.preceding_user_sequence_id_received.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Price: Price with format indicator and price mantissa Format indicator (1): If the
 -- format indicator is Alpha, it means that the price is negative (A means negative value with no
 -- decimal, B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If
@@ -3880,7 +3880,7 @@ box_boxoptions_solaorderentry_sail_v2_25.previous_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Previous Quantity: Number of contracts or shares
 
 box_boxoptions_solaorderentry_sail_v2_25.previous_quantity = {}
@@ -3920,7 +3920,7 @@ box_boxoptions_solaorderentry_sail_v2_25.previous_quantity.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price with format indicator and price mantissa Format indicator (1): If the format
 -- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
 -- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
@@ -3957,7 +3957,7 @@ box_boxoptions_solaorderentry_sail_v2_25.price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Type: For regular order: L: Limit (price set in message) O: At Opening price W: At any
 -- price (Market Order)
 
@@ -3992,7 +3992,7 @@ box_boxoptions_solaorderentry_sail_v2_25.price_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protection Type Advanced Normal: Type of protection requested by the Market Maker A: Advanced
 -- Protection C: Functionally equivalent to N N: Standard Protection Note: If no Market Maker
 -- Protection Subscription message is sent, BOX will assume the Participant requested standard
@@ -4031,7 +4031,7 @@ box_boxoptions_solaorderentry_sail_v2_25.protection_type_advanced_normal.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Protocol Version: Protocol ID: Versions A0, A1, A2, and A5 are no longer supported. A6 (includes
 -- Complex Order), A7, A8, B1, B3
 
@@ -4064,7 +4064,7 @@ box_boxoptions_solaorderentry_sail_v2_25.protocol_version.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Qualified Quantity: Number of contracts or shares
 
 box_boxoptions_solaorderentry_sail_v2_25.qualified_quantity = {}
@@ -4104,7 +4104,7 @@ box_boxoptions_solaorderentry_sail_v2_25.qualified_quantity.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of contracts or shares
 
 box_boxoptions_solaorderentry_sail_v2_25.quantity = {}
@@ -4149,7 +4149,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity 1: Number of contracts or shares
 
 box_boxoptions_solaorderentry_sail_v2_25.quantity_1 = {}
@@ -4194,7 +4194,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Sign: For a quote or an order update, it identifies how to handle the quantity: "+": Add
 -- the incoming quantity to the booked quantity "-": Subtract the incoming quantity from the booked
 -- quantity "=": Replace the booked quantity with the incoming quantity Participants are able to
@@ -4226,7 +4226,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_sign.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Term: B: Surrender Quantity for Solicitation, Facilitation and Floor Trade J: Indicates
 -- that the Auction type as MIP Space: None The above value indicates that the InitO is willing to
 -- surrender a portion of the total number of contracts
@@ -4276,7 +4276,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_term.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Traded: Number of contracts or shares
 
 box_boxoptions_solaorderentry_sail_v2_25.quantity_traded = {}
@@ -4321,7 +4321,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quantity_traded.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Cancel Reason: Identifies the type of quote cancellation A: Cancelled by the Trader D: MMP
 -- – Percent Of Quote has been reached E: Maximum Triggers Protection Limit Exceeded G: Cancelled By
 -- Supervisor I: Eliminated on Disconnect L: Traded Activity Protection Limit Exceeded M: Cancelled
@@ -4374,7 +4374,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_cancel_reason.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote ID: If entered by Participant Quote ID is validated against the Quote ID received in the KD
 -- “Sail Bulk Quote Acknowledgment message”, On failed validation the system returns an ER “Sail
 -- Error Notice” message with the expected Quote ID. An empty Quote ID is accepted and not validated
@@ -4407,7 +4407,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Number: Stated inline as Numeric (3)
 
 box_boxoptions_solaorderentry_sail_v2_25.quote_number = {}
@@ -4447,7 +4447,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Price: Price with format indicator and price mantissa Format indicator (1): If the format
 -- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
 -- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
@@ -4484,7 +4484,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Quantity: Number of contracts or shares
 
 box_boxoptions_solaorderentry_sail_v2_25.quote_quantity = {}
@@ -4529,7 +4529,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_quantity.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Received Message Type: Received Message type in Error
 
 box_boxoptions_solaorderentry_sail_v2_25.received_message_type = {}
@@ -4557,7 +4557,7 @@ box_boxoptions_solaorderentry_sail_v2_25.received_message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Received User Sequence Id: Identifies all the incoming business messages for one connection. Must
 -- be sequential and start at 1 at the beginning of the day. Used by SOLA® to track gaps in message
 -- sequence. When the maximum User Sequence ID of 99999999 is reached, the Participant is required
@@ -4602,7 +4602,7 @@ box_boxoptions_solaorderentry_sail_v2_25.received_user_sequence_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Id: Identifies an order. Associated with Group ID and Instrument ID; it is the Order
 -- Key identifier
 
@@ -4631,7 +4631,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reference_id.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Id Quote: If entered by Participant Quote ID is validated against the Quote ID received
 -- in the KD “Sail Bulk Quote Acknowledgment message”, On failed validation the system returns an ER
 -- “Sail Error Notice” message with the expected Quote ID. An empty Quote ID is accepted and not
@@ -4664,7 +4664,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reference_id_quote.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Referenced Order Id: Identifies an order. Associated with Group ID and Instrument ID; it is the
 -- Order Key identifier
 
@@ -4693,7 +4693,7 @@ box_boxoptions_solaorderentry_sail_v2_25.referenced_order_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Rejection Code: 0001: Executing Participant Discretion 0002: Auction Order failed
 
 box_boxoptions_solaorderentry_sail_v2_25.rejection_code = {}
@@ -4738,7 +4738,7 @@ box_boxoptions_solaorderentry_sail_v2_25.rejection_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Stated inline as String (1)
 
 box_boxoptions_solaorderentry_sail_v2_25.reserved_1 = {}
@@ -4766,7 +4766,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 10: Stated inline as String (10)
 
 box_boxoptions_solaorderentry_sail_v2_25.reserved_10 = {}
@@ -4794,7 +4794,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_10.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 17: Stated inline as String (17)
 
 box_boxoptions_solaorderentry_sail_v2_25.reserved_17 = {}
@@ -4822,7 +4822,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_17.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Stated inline as String (2)
 
 box_boxoptions_solaorderentry_sail_v2_25.reserved_2 = {}
@@ -4850,7 +4850,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Stated inline as String (4)
 
 box_boxoptions_solaorderentry_sail_v2_25.reserved_4 = {}
@@ -4878,7 +4878,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_4.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: Stated inline as Numeric (6)
 
 box_boxoptions_solaorderentry_sail_v2_25.reserved_6 = {}
@@ -4906,7 +4906,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_6.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 8: Stated inline as String (8)
 
 box_boxoptions_solaorderentry_sail_v2_25.reserved_8 = {}
@@ -4934,7 +4934,7 @@ box_boxoptions_solaorderentry_sail_v2_25.reserved_8.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Risk Team Lock Out: L: Locked U: Unlocked The guide states no width for this type. One character
 -- is inferred from the values it states, each of which is one character wide.
 
@@ -4968,7 +4968,7 @@ box_boxoptions_solaorderentry_sail_v2_25.risk_team_lock_out.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 2: Stated inline as String (2)
 
 box_boxoptions_solaorderentry_sail_v2_25.second_reserved_2 = {}
@@ -4996,7 +4996,7 @@ box_boxoptions_solaorderentry_sail_v2_25.second_reserved_2.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Selling Additional Client Memo: Free format text string can be used to transmit additional
 -- information for processing. Left justified, right blank filled Format rules: None of the
 -- following ascii characters: ‘%’ (percent sign), ‘,’ (comma), ‘;’ (semi-colon), ‘#’ (pound sign),
@@ -5035,7 +5035,7 @@ box_boxoptions_solaorderentry_sail_v2_25.selling_additional_client_memo.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Selling Post Trading Instruction: String of characters This field is used for 4 reasons: Specify
 -- a CMTA Specify a Give-Up Firm Specify a SubAccount at OCC. The SubAccount represents the Market
 -- Maker ID (MMID) at OCC. Specify the Open Close of a Complex Order The information can be
@@ -5085,7 +5085,7 @@ box_boxoptions_solaorderentry_sail_v2_25.selling_post_trading_instruction.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Identifies current session ID If set to blank spaces, this means the Participant
 -- wants to connect to the current session ID.
 
@@ -5114,7 +5114,7 @@ box_boxoptions_solaorderentry_sail_v2_25.session_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Price Term: PIP Solicitation Facilitation B: Solicitation Auction C: Facilitation Auction
 -- G: Regular PIP X: Customer Cross Order or Qualified Contingent Cross Order Note: These values
 -- specify the type of Auction to be started. Order Entry ’ ’: (Blank), No Special Price Term O:
@@ -5156,7 +5156,7 @@ box_boxoptions_solaorderentry_sail_v2_25.special_price_term.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Special Trade Indicator: Defines the type of trade A: As-Of-Trade B: Block Trade L: Late Trade O:
 -- Hidden Trade S: Size Adjustment Trade R: Floor Trade D: Customer Cross Order or Qualified
 -- Contingent Cross Order Applies to Solicitation, Facilitation and Floor Trade only: g: Contingent
@@ -5208,7 +5208,7 @@ box_boxoptions_solaorderentry_sail_v2_25.special_trade_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Message In Error: Stated inline as String (100)
 
 box_boxoptions_solaorderentry_sail_v2_25.start_of_message_in_error = {}
@@ -5233,7 +5233,7 @@ box_boxoptions_solaorderentry_sail_v2_25.start_of_message_in_error.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: Provides the Participant with the outcome reserved for the order that is the subject of
 -- the entry, modification, or cancellation. " ": Order put in the Order Book (having possibly been
 -- partially executed) A: Order cancelled by the trader or at the end of the exposition phase B:
@@ -5293,7 +5293,7 @@ box_boxoptions_solaorderentry_sail_v2_25.status.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Group: Group Identification within the system. A Group is composed of instruments and is
 -- usually associated with a specific underlying.
 
@@ -5322,7 +5322,7 @@ box_boxoptions_solaorderentry_sail_v2_25.strategy_group.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Instrument Id: Instrument identification within a Group
 
 box_boxoptions_solaorderentry_sail_v2_25.strategy_instrument_id = {}
@@ -5350,7 +5350,7 @@ box_boxoptions_solaorderentry_sail_v2_25.strategy_instrument_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Trade Number: Identifies the trade number for an instrument and one day
 
 box_boxoptions_solaorderentry_sail_v2_25.strategy_trade_number = {}
@@ -5395,7 +5395,7 @@ box_boxoptions_solaorderentry_sail_v2_25.strategy_trade_number.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strategy Verb Side: Identifies an order/quote side B: Buy S: Sell
 
 box_boxoptions_solaorderentry_sail_v2_25.strategy_verb_side = {}
@@ -5438,7 +5438,7 @@ box_boxoptions_solaorderentry_sail_v2_25.strategy_verb_side.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Sequence ID: Sequence number the trading system assigns
 
 box_boxoptions_solaorderentry_sail_v2_25.system_sequence_id = {}
@@ -5466,7 +5466,7 @@ box_boxoptions_solaorderentry_sail_v2_25.system_sequence_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: HHMMSS
 
 box_boxoptions_solaorderentry_sail_v2_25.time = {}
@@ -5503,7 +5503,7 @@ box_boxoptions_solaorderentry_sail_v2_25.time.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Hhmmss: HHMMSS
 
 box_boxoptions_solaorderentry_sail_v2_25.time_hhmmss = {}
@@ -5540,7 +5540,7 @@ box_boxoptions_solaorderentry_sail_v2_25.time_hhmmss.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Local: HHMMSS
 
 box_boxoptions_solaorderentry_sail_v2_25.time_local = {}
@@ -5580,7 +5580,7 @@ box_boxoptions_solaorderentry_sail_v2_25.time_local.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Of The Trade Hhmmss: HHMMSS
 
 box_boxoptions_solaorderentry_sail_v2_25.time_of_the_trade_hhmmss = {}
@@ -5617,7 +5617,7 @@ box_boxoptions_solaorderentry_sail_v2_25.time_of_the_trade_hhmmss.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Trade Hhmmss: HHMMSS
 
 box_boxoptions_solaorderentry_sail_v2_25.time_trade_hhmmss = {}
@@ -5654,7 +5654,7 @@ box_boxoptions_solaorderentry_sail_v2_25.time_trade_hhmmss.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Leg Price: Price with format indicator and price mantissa Format indicator (1): If the
 -- format indicator is Alpha, it means that the price is negative (A means negative value with no
 -- decimal, B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If
@@ -5691,7 +5691,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_leg_price.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Memo: Stated inline as String (50)
 
 box_boxoptions_solaorderentry_sail_v2_25.trade_memo = {}
@@ -5726,7 +5726,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_memo.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Number: Identifies the trade number for an instrument and one day
 
 box_boxoptions_solaorderentry_sail_v2_25.trade_number = {}
@@ -5766,7 +5766,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Price with format indicator and price mantissa Format indicator (1): If the format
 -- indicator is Alpha, it means that the price is negative (A means negative value with no decimal,
 -- B means negative value with 1 decimal, C means negative value with 2 decimals, etc.). If the
@@ -5803,7 +5803,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Identifies the origin of the trade A: Traded during a Guaranteed Auction B:
 -- Solicitation Auction C: Facilitation Auction F: Traded during Continuous Trading following FIFO
 -- algorithm M: Trade entered by Market Operations O: Traded during Opening
@@ -5842,7 +5842,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trade_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Id: Identifies the trader 4 first characters: Firm Identifier 4 Last characters: Trader
 -- Identifier
 
@@ -5871,7 +5871,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trader_id.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Lock Out: L: Locked U: Unlocked The guide states no width for this type. One character is
 -- inferred from the values it states, each of which is one character wide.
 
@@ -5905,7 +5905,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trader_lock_out.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Type Of Cancellation: Type of cancellation A: All L: Locked O: OrdersOnly Q: QuotesOnly
 
 box_boxoptions_solaorderentry_sail_v2_25.type_of_cancellation = {}
@@ -5940,7 +5940,7 @@ box_boxoptions_solaorderentry_sail_v2_25.type_of_cancellation.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: Identifies the User for a connection. The User ID must be referenced in the SOLA®
 -- configuration database.
 
@@ -5969,7 +5969,7 @@ box_boxoptions_solaorderentry_sail_v2_25.user_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Sequence ID: Sequence number the participant assigns, incremented by one for each new
 -- business message and reset to zero after 99999999
 
@@ -6010,7 +6010,7 @@ box_boxoptions_solaorderentry_sail_v2_25.user_sequence_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Time: Time of day the participant states, HHMMSS
 
 box_boxoptions_solaorderentry_sail_v2_25.user_time = {}
@@ -6050,7 +6050,7 @@ box_boxoptions_solaorderentry_sail_v2_25.user_time.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Verb: Identifies an order/quote side B: Buy S: Sell
 
 box_boxoptions_solaorderentry_sail_v2_25.verb = {}
@@ -6083,7 +6083,7 @@ box_boxoptions_solaorderentry_sail_v2_25.verb.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Verb Side: Identifies an order/quote side B: Buy S: Sell
 
 box_boxoptions_solaorderentry_sail_v2_25.verb_side = {}
@@ -6121,7 +6121,7 @@ end
 -- Dissect Box BoxOptions SolaOrderEntry Sail 2.25
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Data: The guide states these fields once, as Owner Data, for every message that carries
 -- them.
 
@@ -6172,7 +6172,7 @@ box_boxoptions_solaorderentry_sail_v2_25.owner_data.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Data: The guide states these fields once, as Clearing Data, for every message that
 -- carries them.
 
@@ -6235,7 +6235,7 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_data.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Notice By System: Stated by the guide as having the same number of bytes and
 -- format as KZ, whose fields are written out here.
 
@@ -6334,7 +6334,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_notice_by_system.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Execution Cancellation Notice: Stated by the guide as having the same number of bytes and
 -- format as NL, whose fields are written out here.
 
@@ -6493,7 +6493,7 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_execution_cancellation_notice.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Cancellation Notice: Stated by the guide as having the same number of bytes and format
 -- as NT, whose fields are written out here.
 
@@ -6632,7 +6632,7 @@ box_boxoptions_solaorderentry_sail_v2_25.execution_cancellation_notice.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quote Notice
 
 box_boxoptions_solaorderentry_sail_v2_25.quote_notice = {}
@@ -6722,7 +6722,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quote_notice.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Notice
 
 box_boxoptions_solaorderentry_sail_v2_25.execution_notice = {}
@@ -6860,7 +6860,7 @@ box_boxoptions_solaorderentry_sail_v2_25.execution_notice.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quality Market Maker Notification
 
 box_boxoptions_solaorderentry_sail_v2_25.quality_market_maker_notification = {}
@@ -6938,7 +6938,7 @@ box_boxoptions_solaorderentry_sail_v2_25.quality_market_maker_notification.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancellation Of All Quotes Notices
 
 box_boxoptions_solaorderentry_sail_v2_25.cancellation_of_all_quotes_notices = {}
@@ -6992,7 +6992,7 @@ box_boxoptions_solaorderentry_sail_v2_25.cancellation_of_all_quotes_notices.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Execution Notice
 
 box_boxoptions_solaorderentry_sail_v2_25.leg_execution_notice = {}
@@ -7150,7 +7150,7 @@ box_boxoptions_solaorderentry_sail_v2_25.leg_execution_notice.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Group State Change
 
 box_boxoptions_solaorderentry_sail_v2_25.group_state_change = {}
@@ -7196,7 +7196,7 @@ box_boxoptions_solaorderentry_sail_v2_25.group_state_change.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Excluded Instrument Notice
 
 box_boxoptions_solaorderentry_sail_v2_25.excluded_instrument_notice = {}
@@ -7266,7 +7266,7 @@ box_boxoptions_solaorderentry_sail_v2_25.excluded_instrument_notice.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Directed Order Notice
 
 box_boxoptions_solaorderentry_sail_v2_25.directed_order_notice = {}
@@ -7332,7 +7332,7 @@ box_boxoptions_solaorderentry_sail_v2_25.directed_order_notice.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Directed Order Cancellation Notice
 
 box_boxoptions_solaorderentry_sail_v2_25.directed_order_cancellation_notice = {}
@@ -7398,7 +7398,7 @@ box_boxoptions_solaorderentry_sail_v2_25.directed_order_cancellation_notice.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Status
 
 box_boxoptions_solaorderentry_sail_v2_25.trader_status = {}
@@ -7448,7 +7448,7 @@ box_boxoptions_solaorderentry_sail_v2_25.trader_status.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Acknowledgement Occurrence: The guide states this block as 1 to 280 occurrences.
 
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement_occurrence = {}
@@ -7500,7 +7500,7 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement_occurrence.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement = {}
@@ -7566,7 +7566,7 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_acknowledgement.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_acknowledgement = {}
@@ -7664,7 +7664,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_cancellation_acknowledgement.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Or Improvement Cancellation Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.auction_or_improvement_cancellation_acknowledgement = {}
@@ -7750,7 +7750,7 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_or_improvement_cancellation_ack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Auction Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_acknowledgement = {}
@@ -7848,7 +7848,7 @@ box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_acknowledgement.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Standard Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.standard_acknowledgement = {}
@@ -7894,7 +7894,7 @@ box_boxoptions_solaorderentry_sail_v2_25.standard_acknowledgement.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Order Instrument Acknowledgement Occurrence: The guide states this block as 2 to 16
 -- occurrences.
 
@@ -7963,7 +7963,7 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Order Instrument Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledgement = {}
@@ -8034,7 +8034,7 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_acknowledg
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modification Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.order_modification_acknowledgement = {}
@@ -8136,7 +8136,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_modification_acknowledgement.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Improvement Order Acknowlegment
 
 box_boxoptions_solaorderentry_sail_v2_25.improvement_order_acknowlegment = {}
@@ -8234,7 +8234,7 @@ box_boxoptions_solaorderentry_sail_v2_25.improvement_order_acknowlegment.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Cancellation Confirmation
 
 box_boxoptions_solaorderentry_sail_v2_25.global_cancellation_confirmation = {}
@@ -8284,7 +8284,7 @@ box_boxoptions_solaorderentry_sail_v2_25.global_cancellation_confirmation.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.order_acknowledgement = {}
@@ -8386,7 +8386,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_acknowledgement.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Data Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data_acknowledgement = {}
@@ -8436,7 +8436,7 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data_acknowledgement.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Error Notice
 
 box_boxoptions_solaorderentry_sail_v2_25.error_notice = {}
@@ -8510,7 +8510,7 @@ box_boxoptions_solaorderentry_sail_v2_25.error_notice.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Transmission
 
 box_boxoptions_solaorderentry_sail_v2_25.end_of_transmission = {}
@@ -8560,7 +8560,7 @@ box_boxoptions_solaorderentry_sail_v2_25.end_of_transmission.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Acknowledgement: Stated by the guide as having the same number of bytes and format
 -- as TM, whose fields are written out here.
 
@@ -8607,7 +8607,7 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_acknowledgement.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Connection Acknowledgement: Stated by the guide as having the same number of bytes and format as
 -- TM, whose fields are written out here.
 
@@ -8654,7 +8654,7 @@ box_boxoptions_solaorderentry_sail_v2_25.connection_acknowledgement.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Instruction Acknowledgement
 
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_acknowledgement = {}
@@ -8700,7 +8700,7 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_acknowledgeme
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Technical Error Notice
 
 box_boxoptions_solaorderentry_sail_v2_25.technical_error_notice = {}
@@ -8762,7 +8762,7 @@ box_boxoptions_solaorderentry_sail_v2_25.technical_error_notice.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Out Of Sequence
 
 box_boxoptions_solaorderentry_sail_v2_25.out_of_sequence = {}
@@ -8812,7 +8812,7 @@ box_boxoptions_solaorderentry_sail_v2_25.out_of_sequence.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Question
 
 box_boxoptions_solaorderentry_sail_v2_25.heartbeat_question = {}
@@ -8862,7 +8862,7 @@ box_boxoptions_solaorderentry_sail_v2_25.heartbeat_question.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Message: The message the header dispatches to, chosen by its message type.
 
 box_boxoptions_solaorderentry_sail_v2_25.exchange_message = {}
@@ -8913,7 +8913,7 @@ box_boxoptions_solaorderentry_sail_v2_25.exchange_message.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Outgoing Header: The header on all outgoing exchange messages
 
 box_boxoptions_solaorderentry_sail_v2_25.outgoing_header = {}
@@ -8975,7 +8975,7 @@ box_boxoptions_solaorderentry_sail_v2_25.outgoing_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Packet: Sail message sent by the exchange, framed by its length and closed by an end of
 -- text
 
@@ -9008,7 +9008,7 @@ box_boxoptions_solaorderentry_sail_v2_25.exchange_packet.dissect = function(buff
   return index
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Improvement Order Cancellation: Stated by the guide as having the same number of bytes and format
 -- as XE, whose fields are written out here.
 
@@ -9059,7 +9059,7 @@ box_boxoptions_solaorderentry_sail_v2_25.improvement_order_cancellation.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancellation
 
 box_boxoptions_solaorderentry_sail_v2_25.order_cancellation = {}
@@ -9109,7 +9109,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_cancellation.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request For Quote
 
 box_boxoptions_solaorderentry_sail_v2_25.request_for_quote = {}
@@ -9159,7 +9159,7 @@ box_boxoptions_solaorderentry_sail_v2_25.request_for_quote.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Protection Subscription
 
 box_boxoptions_solaorderentry_sail_v2_25.market_maker_protection_subscription = {}
@@ -9205,7 +9205,7 @@ box_boxoptions_solaorderentry_sail_v2_25.market_maker_protection_subscription.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Participant Disconnection: Stated by the guide as having the same number of bytes and
 -- format as RE, whose fields are written out here.
 
@@ -9225,7 +9225,7 @@ box_boxoptions_solaorderentry_sail_v2_25.executing_participant_disconnection.dis
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executing Participant Connection: Action
 
 box_boxoptions_solaorderentry_sail_v2_25.executing_participant_connection = {}
@@ -9244,7 +9244,7 @@ box_boxoptions_solaorderentry_sail_v2_25.executing_participant_connection.dissec
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Occurrence: The guide states this block as 1 to 280 occurrences.
 
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_occurrence = {}
@@ -9312,7 +9312,7 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_occurrence.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote
 
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote = {}
@@ -9383,7 +9383,7 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Auction Entry Occurrence: The guide states this block as 2 to 16 occurrences.
 
 box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry_occurrence = {}
@@ -9439,7 +9439,7 @@ box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry_occurrence.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Selling Owner Data: The guide states these fields once, as Owner Data, for every message that
 -- carries them.
 
@@ -9490,7 +9490,7 @@ box_boxoptions_solaorderentry_sail_v2_25.selling_owner_data.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Owner Data: The guide states these fields once, as Owner Data, for every message that
 -- carries them.
 
@@ -9541,7 +9541,7 @@ box_boxoptions_solaorderentry_sail_v2_25.buying_owner_data.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Selling Clearing Data: The guide states these fields once, as Clearing Data, for every message
 -- that carries them.
 
@@ -9604,7 +9604,7 @@ box_boxoptions_solaorderentry_sail_v2_25.selling_clearing_data.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buying Clearing Data: The guide states these fields once, as Clearing Data, for every message
 -- that carries them.
 
@@ -9667,7 +9667,7 @@ box_boxoptions_solaorderentry_sail_v2_25.buying_clearing_data.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Order Auction Entry
 
 box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry = {}
@@ -9822,7 +9822,7 @@ box_boxoptions_solaorderentry_sail_v2_25.complex_order_auction_entry.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Order Instrument Occurrence: The guide states this block as 2 to 16 occurrences.
 
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_occurrence = {}
@@ -9890,7 +9890,7 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument_occurrence
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Complex Order Instrument
 
 box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument = {}
@@ -9951,7 +9951,7 @@ box_boxoptions_solaorderentry_sail_v2_25.new_complex_order_instrument.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modification
 
 box_boxoptions_solaorderentry_sail_v2_25.order_modification = {}
@@ -10089,7 +10089,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_modification.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Improvement Order Entry
 
 box_boxoptions_solaorderentry_sail_v2_25.improvement_order_entry = {}
@@ -10187,7 +10187,7 @@ box_boxoptions_solaorderentry_sail_v2_25.improvement_order_entry.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Entry
 
 box_boxoptions_solaorderentry_sail_v2_25.order_entry = {}
@@ -10309,7 +10309,7 @@ box_boxoptions_solaorderentry_sail_v2_25.order_entry.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Data Dealer: The guide states these fields once, as Owner Data, for every message that
 -- carries them.
 
@@ -10360,7 +10360,7 @@ box_boxoptions_solaorderentry_sail_v2_25.owner_data_dealer.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Data Dealer: The guide states these fields once, as Clearing Data, for every message
 -- that carries them.
 
@@ -10423,7 +10423,7 @@ box_boxoptions_solaorderentry_sail_v2_25.clearing_data_dealer.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Directed Order Acceptation
 
 box_boxoptions_solaorderentry_sail_v2_25.directed_order_acceptation = {}
@@ -10505,7 +10505,7 @@ box_boxoptions_solaorderentry_sail_v2_25.directed_order_acceptation.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Entry
 
 box_boxoptions_solaorderentry_sail_v2_25.auction_entry = {}
@@ -10623,7 +10623,7 @@ box_boxoptions_solaorderentry_sail_v2_25.auction_entry.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Directed Routed Order Rejection And Quote
 
 box_boxoptions_solaorderentry_sail_v2_25.directed_routed_order_rejection_and_quote = {}
@@ -10689,7 +10689,7 @@ box_boxoptions_solaorderentry_sail_v2_25.directed_routed_order_rejection_and_quo
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Global Cancellation
 
 box_boxoptions_solaorderentry_sail_v2_25.user_global_cancellation = {}
@@ -10747,7 +10747,7 @@ box_boxoptions_solaorderentry_sail_v2_25.user_global_cancellation.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Global Cancellation
 
 box_boxoptions_solaorderentry_sail_v2_25.global_cancellation = {}
@@ -10797,7 +10797,7 @@ box_boxoptions_solaorderentry_sail_v2_25.global_cancellation.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bulk Quote Data
 
 box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data = {}
@@ -10899,7 +10899,7 @@ box_boxoptions_solaorderentry_sail_v2_25.bulk_quote_data.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response: Stated by the guide as having the same number of bytes and format as TH,
 -- whose fields are written out here.
 
@@ -10950,7 +10950,7 @@ box_boxoptions_solaorderentry_sail_v2_25.heartbeat_response.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Instruction Occurrence: The guide states this block as 1 to 99 occurrences.
 
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_occurrence = {}
@@ -11006,7 +11006,7 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction_occurrence.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Disconnection Instruction
 
 box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction = {}
@@ -11062,7 +11062,7 @@ box_boxoptions_solaorderentry_sail_v2_25.disconnection_instruction.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Disconnection
 
 box_boxoptions_solaorderentry_sail_v2_25.user_disconnection = {}
@@ -11108,7 +11108,7 @@ box_boxoptions_solaorderentry_sail_v2_25.user_disconnection.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Connection Occurrence: The guide states this block as (1 to 99 occurrences).
 
 box_boxoptions_solaorderentry_sail_v2_25.user_connection_occurrence = {}
@@ -11156,7 +11156,7 @@ box_boxoptions_solaorderentry_sail_v2_25.user_connection_occurrence.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Connection
 
 box_boxoptions_solaorderentry_sail_v2_25.user_connection = {}
@@ -11247,7 +11247,7 @@ box_boxoptions_solaorderentry_sail_v2_25.user_connection.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Message: The message the header dispatches to, chosen by its message type.
 
 box_boxoptions_solaorderentry_sail_v2_25.firm_message = {}
@@ -11288,7 +11288,7 @@ box_boxoptions_solaorderentry_sail_v2_25.firm_message.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Incoming Header: The header on all incoming participant business messages
 
 box_boxoptions_solaorderentry_sail_v2_25.incoming_header = {}
@@ -11342,7 +11342,7 @@ box_boxoptions_solaorderentry_sail_v2_25.incoming_header.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Packet: Sail message sent by the participant, framed by its length and closed by an end of
 -- text
 

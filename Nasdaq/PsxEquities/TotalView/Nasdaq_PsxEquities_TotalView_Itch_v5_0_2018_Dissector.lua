@@ -219,7 +219,7 @@ end
 -- Nasdaq PsxEquities TotalView Itch 5.0.2018 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Attribution: NASDAQ market participant identifier associated with the entered order.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.attribution = {}
@@ -244,7 +244,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.attribution.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Extension: Indicates the number of the extensions to the Reopening Auction
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.auction_collar_extension = {}
@@ -272,7 +272,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.auction_collar_extension.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Collar Reference Price: Reference price used to set the Auction Collars
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.auction_collar_reference_price = {}
@@ -306,7 +306,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.auction_collar_reference_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in NASDAQ systems in a
 -- live/production, test, or demo state. Please note that firms should only show live issues and
 -- quoting participants on public quotation displays.
@@ -341,7 +341,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.authenticity.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.breached_level = {}
@@ -375,7 +375,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.breached_level.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Sell Indicator: The type of order being added.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.buy_sell_indicator = {}
@@ -408,7 +408,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.buy_sell_indicator.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancelled Shares: The number of shares being removed from the display size of the order as the
 -- result of a cancellation.
 
@@ -437,7 +437,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.cancelled_shares.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Price: The price at which the cross occurred. Refer to Data Types for field processing
 -- notes.
 
@@ -472,7 +472,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.cross_price.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Shares: The number of shares matched in the Nasdaq PSX Cross.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.cross_shares = {}
@@ -500,7 +500,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.cross_shares.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Type: The Nasdaq PSX cross session for which the message is being generated.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.cross_type = {}
@@ -535,7 +535,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.cross_type.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Reference Price: The price at which the NOII shares are being calculated. Refer to Data
 -- Types for field processing notes.
 
@@ -570,7 +570,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.current_reference_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product (ETP):
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.etp_flag = {}
@@ -608,7 +608,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.etp_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
 -- Example: If the underlying Index increases by a value of 1 and the ETP’s Leverage factor is 3,
 -- indicates the ETF will increase/decrease (see Inverse) by 3. Note: Leverage Factor of 1 indicates
@@ -639,7 +639,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.etp_leverage_factor.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System Event Codes
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.event_code = {}
@@ -676,7 +676,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.event_code.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Shares: The number of shares executed.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.executed_shares = {}
@@ -704,7 +704,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.executed_shares.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The price at which the order execution occurred. Refer to Data Types for field
 -- processing notes.
 
@@ -739,7 +739,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.execution_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Far Price: A hypothetical auction-clearing price for cross orders only. Refer to Data Types for
 -- field processing notes.
 
@@ -774,7 +774,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.far_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: For NASDAQ-listed issues, this field indicates when a firm is not in
 -- compliance with NASDAQ continued listing requirements.
 
@@ -837,7 +837,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.financial_status_indicator.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: The market side of the order imbalance.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.imbalance_direction = {}
@@ -872,7 +872,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.imbalance_direction.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Shares: The number of shares not paired at the Current Reference Price.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.imbalance_shares = {}
@@ -900,7 +900,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.imbalance_shares.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 -- Example: An ETP Leverage Factor of 3 and an Inverse value of ‘Y’ indicates the ETP will decrease
 -- by a value of 3.
@@ -935,7 +935,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.inverse_indicator.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the NASDAQ security is set up for IPO release. This field is intended to
 -- help NASDAQ market participant firms comply with FINRA Rule 5131(b).
 
@@ -974,7 +974,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.ipo_flag.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by NASDAQ. See
 -- Appendix for allowable values.
 
@@ -1003,7 +1003,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.issue_classification.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by NASDAQ. See
 -- Appendix for allowable values.
 
@@ -1029,7 +1029,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.issue_sub_type.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.level_1 = {}
@@ -1063,7 +1063,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.level_1.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.level_2 = {}
@@ -1097,7 +1097,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.level_2.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.level_3 = {}
@@ -1131,7 +1131,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.level_3.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Locate Code: Locate code identifying the security
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.locate_code = {}
@@ -1159,7 +1159,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.locate_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Auction Collar Price: Indicates the price of the Lower Auction Collar Threshold
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.lower_auction_collar_price = {}
@@ -1193,7 +1193,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.lower_auction_collar_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -1232,7 +1232,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.luld_reference_price_tier.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates Listing market or listing market tier for the issue
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.market_category = {}
@@ -1288,7 +1288,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.market_category.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.market_code = {}
@@ -1322,7 +1322,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.market_code.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Maker Mode: Indicates the quoting participant’s registration status in relation to SEC
 -- Rules 101 and 104 of Regulation M
 
@@ -1359,7 +1359,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.market_maker_mode.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant State: Indicates the market participant’s current registration status in the
 -- issue
 
@@ -1396,7 +1396,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.market_participant_state.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Number: The Nasdaq PSX generated day unique Match Number of this execution
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.match_number = {}
@@ -1424,7 +1424,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.match_number.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.message_count = {}
@@ -1452,7 +1452,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.message_count.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.message_length = {}
@@ -1480,7 +1480,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.message_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.message_type = {}
@@ -1531,7 +1531,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpid: Denotes the market participant identifier for which the position message is being generated
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.mpid = {}
@@ -1556,7 +1556,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.mpid.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Near Price: A hypothetical auction-clearing price for cross orders as well as continuous orders.
 -- Refer to Data Types for field processing notes.
 
@@ -1591,7 +1591,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.near_price.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- New Order Reference Number: The new reference number for this order at time of replacement.
 -- Please note that the NASDAQ PSX system will use this new order reference number for all
 -- subsequent updates.
@@ -1621,7 +1621,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.new_order_reference_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Indicates the price of the Upper Auction Collar Threshold
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.operational_halt_action = {}
@@ -1654,7 +1654,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.operational_halt_action.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Reference Number: The unique reference number assigned to the new order at the time of
 -- receipt.
 
@@ -1683,7 +1683,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.order_reference_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Order Reference Number: The original reference number of the order being replaced.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.original_order_reference_number = {}
@@ -1711,7 +1711,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.original_order_reference_number.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Shares: The total number of shares that are eligible to be matched at the Current
 -- Reference Price.
 
@@ -1740,7 +1740,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.paired_shares.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The display price of the new order. Refer to Data Types for field processing notes.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.price = {}
@@ -1774,7 +1774,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Variation Indicator: This field indicates the absolute value of the percentage of deviation
 -- of the Near Indicative Clearing Price to the nearest Current Reference Price.
 
@@ -1846,7 +1846,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.price_variation_indicator.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Primary Market Maker: Indicates if the market participant firm qualifies as a Primary Market
 -- Maker in accordance with NASDAQ marketplace rules
 
@@ -1880,7 +1880,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.primary_market_maker.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Printable: Indicates if the execution should be reflected on time and sale displays and volume
 -- calculations.
 
@@ -1914,7 +1914,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.printable.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Trading Action reason
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.reason = {}
@@ -1939,7 +1939,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.reason.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination
 
@@ -1974,7 +1974,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.reg_sho_action.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.reserved = {}
@@ -2002,7 +2002,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.reserved.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.round_lot_size = {}
@@ -2030,7 +2030,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.round_lot_size.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if NASDAQ system limits order entry for issue
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.round_lots_only = {}
@@ -2063,7 +2063,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.round_lots_only.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.sequence_number = {}
@@ -2091,7 +2091,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.sequence_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.session = {}
@@ -2132,7 +2132,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.session.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Shares: The total number of shares associated with the order being added to the book.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.shares = {}
@@ -2160,7 +2160,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.shares.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -2199,7 +2199,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.short_sale_threshold_indicator.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in the NASDAQ execution system.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.stock = {}
@@ -2224,7 +2224,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.stock.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Locate: Always 0
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.stock_locate = {}
@@ -2252,7 +2252,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.stock_locate.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Nanoseconds since midnight.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.timestamp = {}
@@ -2311,7 +2311,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tracking Number: NASDAQ PSX internal tracking number
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.tracking_number = {}
@@ -2339,7 +2339,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.tracking_number.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading State: Indicates the current trading state for the stock.
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.trading_state = {}
@@ -2374,7 +2374,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.trading_state.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Auction Collar Price: Indicates the price of the Upper Auction Collar Threshold
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.upper_auction_collar_price = {}
@@ -2413,7 +2413,7 @@ end
 -- Dissect Nasdaq PsxEquities TotalView Itch 5.0.2018
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Net Order Imbalance Indicator Message: NASDAQ PSX disseminates NOII data at 5-second intervals in
 -- the minutes leading up to the NASDAQ Opening Cross and NASDAQ Closing Cross
 
@@ -2500,7 +2500,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.net_order_imbalance_indicator_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Broken Trade Message: The Broken Trade Message is sent whenever an execution on Nasdaq PSX is
 -- broken. An execution may be broken if it is found to be “clearly erroneous” pursuant to Nasdaq’s
 -- Clearly Erroneous Policy. A trade break is final; once a trade is broken, it cannot be
@@ -2557,7 +2557,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.broken_trade_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cross Trade Message: Cross Trade message indicates that Nasdaq PSX has completed its cross
 -- process for a specific security. Nasdaq PSX sends out a Cross Trade message for all active issues
 -- in the system following the Opening, Closing and EMC cross events. Firms may use the Cross Trade
@@ -2632,7 +2632,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.cross_trade_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message Non Cross: The Trade Message is designed to provide execution details for normal
 -- match events involving non-displayable order types. (Note: There is a separate message for Nasdaq
 -- PSX cross events.)
@@ -2708,7 +2708,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.trade_message_non_cross.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Replace Message: This message is sent whenever an order on the book has been
 -- cancel-replaced. All remaining shares from the original order are no longer accessible, and must
 -- be removed. The new order details are provided for the replacement, along with a new order
@@ -2779,7 +2779,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.order_replace_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: This message is sent whenever an order on the book is being cancelled. All
 -- remaining shares are no longer accessible so the order must be removed from the book.
 
@@ -2834,7 +2834,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.order_delete_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: This message is sent whenever an order on the book is modified as a result
 -- of a partial cancellation.
 
@@ -2893,7 +2893,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.order_cancel_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed With Price Message: This message is sent whenever an order on the book is executed
 -- in whole or in part at a price different from the initial display price. Since the execution
 -- price is different than the display price of the original Add Order, Nasdaq PSX includes a price
@@ -2966,7 +2966,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.order_executed_with_price_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: This message is sent whenever an order on the book is executed in whole
 -- or in part. It is possible to receive several Order Executed Messages for the same order
 -- reference number if that order is executed in several parts. The multiple Order Executed Messages
@@ -3031,7 +3031,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.order_executed_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order With Mpid Attribution Message: This message will be generated for attributed orders and
 -- quotations accepted by the NASDAQ PSX system.
 
@@ -3106,7 +3106,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.add_order_with_mpid_attribution_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order No Mpid Attribution Message: This message will be generated for unattributed orders
 -- accepted by the NASDAQ PSX system.
 
@@ -3177,7 +3177,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.add_order_no_mpid_attribution_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: Nasdaq uses this administrative message to indicate the current trading
 -- status of the three market centers operated by Nasdaq.
 
@@ -3240,7 +3240,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.operational_halt_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Auction Collar Message: Indicates the auction collar thresholds within which a paused
 -- security can reopen following a LULD Trading Pause
 
@@ -3311,7 +3311,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.luld_auction_collar_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Level Message: Informs data recipients when a MWCB has breached one of the
 -- established levels
 
@@ -3366,7 +3366,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.mwcb_status_level_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -3429,7 +3429,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.mwcb_decline_level_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Participant Position Message: Throughout the day, Nasdaq PSX will send out this message
 -- only if Nasdaq Operations changes the status of a market participant firm in an issue.
 
@@ -3500,7 +3500,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.market_participant_position_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: NASDAQ PSX processes orders based on
 -- the most Reg SHO Restriction status value.
 
@@ -3559,7 +3559,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.reg_sho_short_sale_price_test_restri
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Nasdaq PSX uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -3630,7 +3630,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.stock_trading_action_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: Market data redistributors should process this message to populate the
 -- Financial Status Indicator (required display field) and the Market Category (recommended display
 -- field) for NASDAQ-listed issues.
@@ -3738,7 +3738,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.stock_directory_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: Reflects the number of seconds past midnight that the Timestamp message was
 -- generated.
 
@@ -3793,7 +3793,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.system_event_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.payload = {}
@@ -3832,7 +3832,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.message_header = {}
@@ -3878,7 +3878,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.message = {}
@@ -3948,7 +3948,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.end_of_session = {}
@@ -3967,7 +3967,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.end_of_session.dissect = function(bu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.heartbeat = {}
@@ -3986,7 +3986,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.heartbeat.dissect = function(buffer,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.messages = {}
@@ -4018,7 +4018,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.messages.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.packet_header = {}
@@ -4071,7 +4071,7 @@ nasdaq_psxequities_totalview_itch_v5_0_2018.packet_header.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_psxequities_totalview_itch_v5_0_2018.packet = {}

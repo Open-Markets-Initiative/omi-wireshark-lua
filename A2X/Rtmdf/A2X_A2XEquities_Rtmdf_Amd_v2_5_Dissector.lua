@@ -175,7 +175,7 @@ end
 -- A2X A2XEquities Rtmdf Amd 2.5 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Buy Qty: Total order quantity on the buy side during the closing market
 
 a2x_a2xequities_rtmdf_amd_v2_5.closing_buy_qty = {}
@@ -208,7 +208,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.closing_buy_qty.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Sell Qty: Total order quantity on the sell side during the closing market
 
 a2x_a2xequities_rtmdf_amd_v2_5.closing_sell_qty = {}
@@ -241,7 +241,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.closing_sell_qty.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: Trading currency for the security
 
 a2x_a2xequities_rtmdf_amd_v2_5.currency = {}
@@ -282,7 +282,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.currency.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Price: The execution price
 
 a2x_a2xequities_rtmdf_amd_v2_5.execution_price = {}
@@ -316,7 +316,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.execution_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Indicative auction price
 
 a2x_a2xequities_rtmdf_amd_v2_5.indicative_price = {}
@@ -350,7 +350,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.indicative_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Isin: ISIN for the security
 
 a2x_a2xequities_rtmdf_amd_v2_5.isin = {}
@@ -391,7 +391,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.isin.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Vol: Indicative matched volume
 
 a2x_a2xequities_rtmdf_amd_v2_5.match_vol = {}
@@ -419,7 +419,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.match_vol.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: number of messages in this packet
 
 a2x_a2xequities_rtmdf_amd_v2_5.message_count = {}
@@ -447,7 +447,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.message_count.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mic: MIC for the security's market of listing
 
 a2x_a2xequities_rtmdf_amd_v2_5.mic = {}
@@ -488,7 +488,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.mic.dissect = function(buffer, offset, packet, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Length: Length of market data message, including header
 
 a2x_a2xequities_rtmdf_amd_v2_5.msg_length = {}
@@ -516,7 +516,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.msg_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Message type identifier
 
 a2x_a2xequities_rtmdf_amd_v2_5.msg_type = {}
@@ -558,7 +558,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.msg_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Name: Short name
 
 a2x_a2xequities_rtmdf_amd_v2_5.name = {}
@@ -599,7 +599,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.name.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Ref: Order reference number
 
 a2x_a2xequities_rtmdf_amd_v2_5.order_ref = {}
@@ -632,7 +632,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.order_ref.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The price of the order
 
 a2x_a2xequities_rtmdf_amd_v2_5.price = {}
@@ -666,7 +666,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.price.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares being added to the book
 
 a2x_a2xequities_rtmdf_amd_v2_5.quantity = {}
@@ -694,7 +694,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.quantity.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares remaining in the book
 
 a2x_a2xequities_rtmdf_amd_v2_5.remaining_quantity = {}
@@ -722,7 +722,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.remaining_quantity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Numeric identifier of the relevant security
 
 a2x_a2xequities_rtmdf_amd_v2_5.security_id = {}
@@ -750,7 +750,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.security_id.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq No: Sequence number of this message in the market data stream for the current trading day
 
 a2x_a2xequities_rtmdf_amd_v2_5.seq_no = {}
@@ -778,7 +778,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.seq_no.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side of the order
 
 a2x_a2xequities_rtmdf_amd_v2_5.side = {}
@@ -811,7 +811,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.side.dissect = function(buffer, offset, packet, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Threshold: The price threshold at which this tick data applies
 
 a2x_a2xequities_rtmdf_amd_v2_5.threshold = {}
@@ -845,7 +845,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.threshold.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Size: The tick size (price increment)
 
 a2x_a2xequities_rtmdf_amd_v2_5.tick_size = {}
@@ -879,7 +879,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.tick_size.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Id: Numeric identifier for this tick table or static tick
 
 a2x_a2xequities_rtmdf_amd_v2_5.tick_table_id = {}
@@ -907,7 +907,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.tick_table_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp of this market data event
 
 a2x_a2xequities_rtmdf_amd_v2_5.timestamp = {}
@@ -935,7 +935,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.timestamp.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Ref: Trade reference number
 
 a2x_a2xequities_rtmdf_amd_v2_5.trade_ref = {}
@@ -963,7 +963,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.trade_ref.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type: Code identifying type of trade
 
 a2x_a2xequities_rtmdf_amd_v2_5.trade_type = {}
@@ -1000,7 +1000,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.trade_type.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Traded Quantity: Number of shares traded
 
 a2x_a2xequities_rtmdf_amd_v2_5.traded_quantity = {}
@@ -1028,7 +1028,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.traded_quantity.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: Trading status of the security
 
 a2x_a2xequities_rtmdf_amd_v2_5.trading_status = {}
@@ -1064,7 +1064,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.trading_status.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Umtf: Uniform MTF code for the security
 
 a2x_a2xequities_rtmdf_amd_v2_5.umtf = {}
@@ -1110,7 +1110,7 @@ end
 -- Dissect A2X A2XEquities Rtmdf Amd 2.5
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Aod Update Message: During the AoD this message is used to publish the indicative price and
 -- indicative matched volume.
 
@@ -1165,7 +1165,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.aod_update_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mac Update Message: During the MaC this message is used to publish the indicative price from the
 -- buy and sell order totals.
 
@@ -1224,7 +1224,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.mac_update_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Flags
 
 a2x_a2xequities_rtmdf_amd_v2_5.market_flags = {}
@@ -1286,7 +1286,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.market_flags.dissect = function(buffer, offset, p
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: The Security Status message is published when the trading status of a
 -- security changes or when there is a change to the status of the market on A2X to which the
 -- security belongs.
@@ -1342,7 +1342,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.security_status_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Flags: Security flags
 
 a2x_a2xequities_rtmdf_amd_v2_5.flags = {}
@@ -1414,7 +1414,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.flags.dissect = function(buffer, offset, packet, 
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Definition Message: A series of Security Definition messages are published pre-market to
 -- identify the securities traded on A2X (those relevant to the particular feed).
 
@@ -1481,7 +1481,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.security_definition_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick Table Data Message: A series of Tick Table Data messages are published pre-market to specify
 -- the dynamic tick tables and static ticks that apply to the securities traded on A2X.
 
@@ -1536,7 +1536,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.tick_table_data_message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Bust Message: If a trade has been declared erroneous by A2X then a Trade Bust message is
 -- published.
 
@@ -1595,7 +1595,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.trade_bust_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Whenever an order trades, partially or fully, a Trade message is published.
 
 a2x_a2xequities_rtmdf_amd_v2_5.trade_message = {}
@@ -1661,7 +1661,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.trade_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Md Flags: Market data flags
 
 a2x_a2xequities_rtmdf_amd_v2_5.md_flags = {}
@@ -1709,7 +1709,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.md_flags.dissect = function(buffer, offset, packe
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Modify Message: The Order Modify message is published when a visible order is modified by
 -- the client (change of price and/or quantity).
 
@@ -1772,7 +1772,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.order_modify_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Message: The Order Cancel message is published when a visible order is removed from
 -- the book.
 
@@ -1827,7 +1827,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.order_cancel_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: The Order Add message is published when order quantity is posted to the order
 -- book for a particular security.
 
@@ -1894,7 +1894,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.order_add_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: The Heartbeat message carries no data; it is simply a message header with
 -- msgType of 1.
 
@@ -1914,7 +1914,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.heartbeat_message.dissect = function(buffer, offs
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 a2x_a2xequities_rtmdf_amd_v2_5.payload = {}
@@ -1944,7 +1944,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.payload.dissect = function(buffer, offset, packet
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: A2X message header
 
 a2x_a2xequities_rtmdf_amd_v2_5.message_header = {}
@@ -1994,7 +1994,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.message_header.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: A2X Amd Message
 
 a2x_a2xequities_rtmdf_amd_v2_5.message = {}
@@ -2060,7 +2060,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.message.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: A2X Udp Packet
 
 a2x_a2xequities_rtmdf_amd_v2_5.packet = {}

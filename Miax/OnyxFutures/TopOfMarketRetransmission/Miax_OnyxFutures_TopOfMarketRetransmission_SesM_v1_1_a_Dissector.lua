@@ -240,7 +240,7 @@ end
 -- Miax OnyxFutures TopOfMarketRetransmission SesM 1.1.a Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Application Protocol: Miax Application Protocol
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.application_protocol = {}
@@ -268,7 +268,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.application_protocol.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Trade Id: For Trade Type
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.complex_trade_id = {}
@@ -296,7 +296,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.complex_trade_id.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Computer Id: issued by MIAX Futures Exchange during initial setup
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.computer_id = {}
@@ -321,7 +321,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.computer_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Date: The Contract Date will be assigned to each Simple Instrument
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.contract_date = {}
@@ -349,7 +349,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.contract_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Correction Number: Trade correction number
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.correction_number = {}
@@ -377,7 +377,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.correction_number.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Currency: The currency in which all Futures Instruments of the Futures Product will trade
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.currency = {}
@@ -409,7 +409,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.currency.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Sequence Number: Sequence number of the last packet to be retransmitted
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.end_sequence_number = {}
@@ -437,7 +437,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.end_sequence_number.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.exchange = {}
@@ -467,7 +467,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.exchange.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Delivery Date: First Delivery Date will be the first business day of the month of the
 -- Maturity Date of the Simple Instrument
 
@@ -496,7 +496,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.first_delivery_date.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Notice Date: Last business date of the month preceding the month of the Maturity Date of
 -- the Simple Instrument
 
@@ -525,7 +525,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.first_notice_date.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- First Trade Date: First Trade Date will be the Trading Date that the Simple Instrument is
 -- initially made available for Trading on MIAX Futures Onyx
 
@@ -554,7 +554,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.first_trade_date.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- High Limit Price: The Upper Band of the Daily Trading Limit of a Futures Product
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.high_limit_price = {}
@@ -588,7 +588,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.high_limit_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Highest Sequence Number: the highest sequence number that the server currently has for the client
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.highest_sequence_number = {}
@@ -616,7 +616,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.highest_sequence_number.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id: Unique numeric ID assigned by MIAX Futures Onyx for a Simple instrument and is
 -- permanent for the life of a Simple instrument
 
@@ -645,7 +645,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.instrument_id.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id Formerly Known As Strategy Id: Unique ID assigned by MIAX Futures Onyx for a
 -- Complex instrument and is permanent for the life of an instrument
 
@@ -674,7 +674,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.instrument_id_formerly_kn
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Id Source: Indicates whether the Instrument ID has been assigned by the exchange or
 -- from an external industry source
 
@@ -707,7 +707,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.instrument_id_source.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Type
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.instrument_type = {}
@@ -740,7 +740,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.instrument_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Delivery Date: Last Delivery Date will be the seventh business day following the Last
 -- Trading Date of the Simple Instrument
 
@@ -769,7 +769,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.last_delivery_date.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Notice Date: Last Notice Date will be the business day preceding the Last Delivery Date of
 -- the Simple Instrument
 
@@ -798,7 +798,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.last_notice_date.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Trade Date: Last Trade Date will be the Maturity Date of the Simple Instrument
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.last_trade_date = {}
@@ -826,7 +826,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.last_trade_date.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leg Ratio And Side: Leg ratio for the specified instrument Positive indicates Buy Negative
 -- indicates Sell
 
@@ -855,7 +855,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.leg_ratio_and_side.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.login_status = {}
@@ -905,7 +905,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.login_status.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Reason: Logout Request Reason
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.logout_reason = {}
@@ -946,7 +946,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.logout_reason.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Text: Free form human readable text
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.logout_text = {}
@@ -967,7 +967,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.logout_text.dissect = fun
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Low Limit Price: The Lower Band of the Daily Trading Limit of a Futures Product
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.low_limit_price = {}
@@ -1001,7 +1001,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.low_limit_price.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: 1 - Pre-Opening 2 - Extended 1 Trading Session 3 - Regular Trading Session 4 -
 -- Extended 2 Trading Session
 
@@ -1037,7 +1037,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.market_state.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Match Algorithm: The allocation model used by the MIAX Futures Onyx Trading Platform for the
 -- Product
 
@@ -1070,7 +1070,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.match_algorithm.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date: Maturity Date is the expiration date of a Simple Instrument
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.maturity_date = {}
@@ -1098,7 +1098,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.maturity_date.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maximum Size: Maximum Order Size
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.maximum_size = {}
@@ -1126,7 +1126,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.maximum_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbb Price: Will be provided for updates as a result of any changes to the prices or sizes of the
 -- MBBO for a Simple Instrument or a Complex Instrument
 
@@ -1171,7 +1171,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.mbb_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbb Size: Aggregate size in contracts at the displayed of f er price
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.mbb_size = {}
@@ -1199,7 +1199,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.mbb_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbo Price: Will be provided for updates as a result of any changes to the prices or sizes of the
 -- MBBO for a Simple Instrument or a Complex Instrument
 
@@ -1244,7 +1244,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.mbo_price.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mbo Size: Aggregate size in contracts at the displayed of f er price
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.mbo_size = {}
@@ -1272,7 +1272,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.mbo_size.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.message_type = {}
@@ -1310,7 +1310,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.message_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Minimum Size: Minimum Order Size
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.minimum_size = {}
@@ -1338,7 +1338,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.minimum_size.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Legs: Number of strategy legs
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.number_of_legs = {}
@@ -1366,7 +1366,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.number_of_legs.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open Interest Quantity: The amount of aggregate open contracts in a Simple Instrument
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.open_interest_quantity = {}
@@ -1394,7 +1394,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.open_interest_quantity.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Expiration Type
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.option_expiration_type = {}
@@ -1428,7 +1428,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.option_expiration_type.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Strike Currency
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.option_strike_currency = {}
@@ -1461,7 +1461,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.option_strike_currency.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Strike Price: NULL when Instrument Type not equal to
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.option_strike_price = {}
@@ -1505,7 +1505,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.option_strike_price.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.option_type = {}
@@ -1539,7 +1539,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.option_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Execution price
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.price = {}
@@ -1573,7 +1573,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Group Code: Product Group Code: e.g.: MWE for Hard Red Spring Wheat Standard Deliverable
 -- (5000 Bushels)
 
@@ -1599,7 +1599,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.product_group_code.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Message Type: Category of data being refreshed
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_message_type = {}
@@ -1634,7 +1634,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_message_type.diss
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Type: Request or response type of this unsequenced packet
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_type = {}
@@ -1668,7 +1668,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_type.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Sequence Number: Specifies client requested sequence number
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.requested_sequence_number = {}
@@ -1696,7 +1696,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.requested_sequence_number
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Requested Session: Specifies the session the client would like to log into, or zero to log into
 -- the currently active session
 
@@ -1725,7 +1725,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.requested_session.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 16: Reserved for future use
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.reserved_16 = {}
@@ -1753,7 +1753,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.reserved_16.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Previously was Maturity Month-Year field; replaced by the Maturity Date field below.
 -- Currently reserved for future use
 
@@ -1782,7 +1782,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.reserved_4.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 6: Reserved for future use
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.reserved_6 = {}
@@ -1810,7 +1810,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.reserved_6.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Original sequence number from the live feed
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sequence_number = {}
@@ -1838,7 +1838,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sequence_number.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Length: The length of rest of the packet
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_packet_length = {}
@@ -1866,7 +1866,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_packet_length.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Type: Code identifying this packet type
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_packet_type = {}
@@ -1908,7 +1908,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_packet_type.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Version: SesM protocol version: 1.0 (right padded with spaces)
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_version = {}
@@ -1933,7 +1933,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_version.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: Current trading session identifier
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.session_id = {}
@@ -1961,7 +1961,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.session_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Currency: The Currency in which the Product settles
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.settlement_currency = {}
@@ -1993,7 +1993,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.settlement_currency.disse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price: The previous day
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.settlement_price = {}
@@ -2027,7 +2027,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.settlement_price.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settlement Price Type Calc Method: Actual or Theoretical Settlement Price Indicator
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.settlement_price_type_calc_method = {}
@@ -2060,7 +2060,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.settlement_price_type_cal
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Number of shares executed
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.size = {}
@@ -2088,7 +2088,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spread Type
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.spread_type = {}
@@ -2122,7 +2122,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.spread_type.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence Number: Sequence number of the first packet to be retransmitted
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.start_sequence_number = {}
@@ -2150,7 +2150,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.start_sequence_number.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Status
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.system_status = {}
@@ -2185,7 +2185,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.system_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tick: Order Entry Price Tick of the Product
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.tick = {}
@@ -2219,7 +2219,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.tick.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Matching Engine time
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.timestamp = {}
@@ -2247,7 +2247,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.timestamp.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- To M Version: E.g
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.to_m_version = {}
@@ -2272,7 +2272,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.to_m_version.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Volume: The aggregate amount of volume that has traded from the prior Trading Day
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.total_volume = {}
@@ -2300,7 +2300,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.total_volume.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Date: Business Trade Date
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trade_date = {}
@@ -2328,7 +2328,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trade_date.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Unique ID assigned by the Matching Engine
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trade_id = {}
@@ -2356,7 +2356,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trade_id.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Type
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trade_type = {}
@@ -2393,7 +2393,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trade_type.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Collar Variation: The Dollar Value or Percentage Value used in the calculation of the
 -- Trading Collar
 
@@ -2428,7 +2428,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trading_collar_variation.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Collar Variation Type
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trading_collar_variation_type = {}
@@ -2461,7 +2461,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trading_collar_variation_
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: 1 - Pre-Open 2 - Opening Freeze 3 - Trading 4 - Halt 5 - Operational Halt 6 -
 -- Closed
 
@@ -2499,7 +2499,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trading_status.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset: Underlying Asset Code
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.underlying_asset = {}
@@ -2524,7 +2524,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.underlying_asset.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Asset Type: Underlying Asset Type of this instrument:
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.underlying_asset_type = {}
@@ -2558,7 +2558,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.underlying_asset_type.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Future Instrument Id: The Instrument ID of the Futures Instrument that is the
 -- Underlying Asset of the Options on Futures Instrument Value of 0 when Instrument Type not equal
 -- to 'O'
@@ -2588,7 +2588,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.underlying_future_instrum
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure: Individual unit of the Deliverable of the Underlying Asset associated with the
 -- Futures Contract
 
@@ -2620,7 +2620,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.unit_of_measure.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Measure Quantity: The quantity of the Underlying Asset that is required for the
 -- Deliverable associated with the Futures Contract
 
@@ -2649,7 +2649,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.unit_of_measure_quantity.
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: issued by MIAX Futures Exchange during initial setup
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.username = {}
@@ -2674,7 +2674,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.username.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Valuation Date: The date that the Final Settlement Price will be calculated for purposes of
 -- Simple Instrument expiration
 
@@ -2708,7 +2708,7 @@ end
 -- Dissect Miax OnyxFutures TopOfMarketRetransmission SesM 1.1.a
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2728,7 +2728,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.client_heartbeat.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Server Heartbeat: The SesM server sends a Server Heartbeat packet anytime more than 1 second
 -- passes where no data has been sent to the client
 
@@ -2748,7 +2748,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.server_heartbeat.dissect 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: The SesM server sends an End of Session packet to denote that the current session
 -- is finished
 
@@ -2768,7 +2768,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.end_of_session.dissect = 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Goodbye Packet: The server may send a GoodBye packet to inform the client a reason for
 -- termination of the connection just before it terminates the connection
 
@@ -2829,7 +2829,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.goodbye_packet.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Request: The client may send a Logout request packet to request the connection be
 -- terminated
 
@@ -2890,7 +2890,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.logout_request.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request: The SesM client uses this packet to request the server to retransmit a
 -- range of packets
 
@@ -2937,7 +2937,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.retransmission_request.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Synchronization Complete: The SesM server sends a Login response packet in response a Login
 -- request packet from the client
 
@@ -2957,7 +2957,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.synchronization_complete.
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response: The SesM server sends a Login response packet in response a Login request packet
 -- from the client
 
@@ -3008,7 +3008,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.login_response.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request: The SesM client must send a Login request packet immediately upon establishing a
 -- new TCP/IP socket connection to the server
 
@@ -3071,7 +3071,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.login_request.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Refresh: Sent when the refresh of the requested message type is complete
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.end_of_refresh = {}
@@ -3113,7 +3113,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.end_of_refresh.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Message
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trade_cancel_message = {}
@@ -3183,7 +3183,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.trade_cancel_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Sale Message: Last Sale (Trade) Message
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.last_sale_message = {}
@@ -3261,7 +3261,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.last_sale_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Best Bid And Offer Message: Top of Market (Best Bid and Offer) Message
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.best_bid_and_offer_message = {}
@@ -3323,7 +3323,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.best_bid_and_offer_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Trading Status Notification Message: Instrument Trading Status Notification
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.instrument_trading_status_notification_message = {}
@@ -3377,7 +3377,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.instrument_trading_status
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System State Message: System State
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.system_state_message = {}
@@ -3431,7 +3431,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.system_state_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Leg: Complex Strategy Number of Legs
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.instrument_leg = {}
@@ -3503,7 +3503,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.instrument_leg.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Complex Instrument Definition Message: Complex Instrument Definition
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.complex_instrument_definition_message = {}
@@ -3663,7 +3663,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.complex_instrument_defini
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Simple Instrument Definition Message: Simple Instrument Definition
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.simple_instrument_definition_message = {}
@@ -3861,7 +3861,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.simple_instrument_definit
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.data = {}
@@ -3887,7 +3887,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.data.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Response: One refreshed application message, replayed in response to a refresh request
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_response = {}
@@ -3945,7 +3945,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_response.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request: Firms request a last value refresh of market data and status information
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_request = {}
@@ -3987,7 +3987,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_request.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Payload: Branch
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_payload = {}
@@ -4009,7 +4009,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.refresh_payload.dissect =
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Data Packet: Carries the Last Value Refresh request, response and completion messages
 -- of the retransmission interface
 
@@ -4065,7 +4065,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.unsequenced_data_packet.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Data Packet: Gap fill replay of a sequenced packet from the live feed, carrying one
 -- application message
 
@@ -4124,7 +4124,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sequenced_data_packet.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Payload: Branch
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_payload = {}
@@ -4154,7 +4154,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_payload.dissect = fu
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Packet Header
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_packet_header = {}
@@ -4200,7 +4200,7 @@ miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_packet_header.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sesm Tcp Packet
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.sesm_tcp_packet = {}
@@ -4281,7 +4281,7 @@ local sesm_tcp_packet_bytes_remaining = function(buffer, index, available)
   return remaining, current
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: SesM Packet
 
 miax_onyxfutures_topofmarketretransmission_sesm_v1_1_a.packet = {}

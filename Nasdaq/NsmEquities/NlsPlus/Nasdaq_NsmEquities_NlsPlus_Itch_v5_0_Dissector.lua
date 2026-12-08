@@ -201,7 +201,7 @@ end
 -- Nasdaq NsmEquities NlsPlus Itch 5.0 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price: The previous trading day's official closing price adjusted for any
 -- applicable corporate actions.
 
@@ -236,7 +236,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.adjusted_closing_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Authenticity: Denotes if an issue or quoting participant record is set-up in Nasdaq systems in a
 -- live/production, test, or demo state.
 
@@ -270,7 +270,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.authenticity.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bloomberg Id: The composite ID that Bloomberg has assigned to the security.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.bloomberg_id = {}
@@ -295,7 +295,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.bloomberg_id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Breached Level: Denotes the MWCB Level that was breached.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.breached_level = {}
@@ -329,7 +329,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.breached_level.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Timestamp: TRF Reported timestamp. Set to 0 for non-TRF trades. Timestamp represented in
 -- nanoseconds since Epoch 1/1/1970, 00:00:00 UTC.
 
@@ -358,7 +358,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.client_timestamp.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Closing Price: The final last sale eligible transaction on Tapes A, B or C received
 -- on the trading day.
 
@@ -393,7 +393,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.consolidated_closing_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated High Price: The highest price of any high/low eligible transaction on Tapes A, B or
 -- C received on the trading day.
 
@@ -428,7 +428,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.consolidated_high_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Low Price: The lowest price of any high/low eligible transaction on Tapes A, B or C
 -- received on the trading day.
 
@@ -463,7 +463,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.consolidated_low_price.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Open Price: The first last sale eligible transactions received on the trading day
 -- for Tapes A, B or C.
 
@@ -498,7 +498,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.consolidated_open_price.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Consolidated Volume: Reflects the volume for the Issue Symbol as reported on the consolidated
 -- market data feed at the time that the trade message was generated.
 
@@ -533,7 +533,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.consolidated_volume.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Sale Condition Modifier: Denotes the sale condition modifiers associated with the
 -- corrected trade transaction.
 
@@ -559,7 +559,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.corrected_sale_condition_modifier.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Control Number: Indicates the Nasdaq internal control number associated with the
 -- adjusted trade transaction.
 
@@ -585,7 +585,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.corrected_trade_control_number.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Price: Indicates the price for the corrected trade transaction.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.corrected_trade_price = {}
@@ -619,7 +619,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.corrected_trade_price.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Corrected Trade Size: Indicates the number of shares for the corrected trade transaction.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.corrected_trade_size = {}
@@ -653,7 +653,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.corrected_trade_size.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the issue.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.current_trading_state = {}
@@ -688,7 +688,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.current_trading_state.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Flag: Indicates whether the security is an exchange traded product.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.etp_flag = {}
@@ -726,7 +726,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.etp_flag.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Etp Leverage Factor: Tracks the integral relationship of the ETP to the underlying index.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.etp_leverage_factor = {}
@@ -754,7 +754,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.etp_leverage_factor.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System Event Codes
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.event_code = {}
@@ -791,7 +791,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.event_code.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Financial Status Indicator: Indicates when a firm is not in compliance with Nasdaq continued
 -- listing requirements.
 
@@ -854,7 +854,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.financial_status_indicator.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inverse Indicator: Indicates the directional relationship between the ETP and underlying index.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.inverse_indicator = {}
@@ -887,7 +887,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.inverse_indicator.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Flag: Indicates if the Nasdaq security is set up for IPO release.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_flag = {}
@@ -928,7 +928,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_flag.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Price: Denotes the IPO price to be used for intraday net change calculations.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_price = {}
@@ -962,7 +962,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_price.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Qualifier: IPO Quotation Release Qualifier.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_quotation_release_qualifier = {}
@@ -995,7 +995,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_quotation_release_qualifier.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quotation Release Time: Denotes the IPO release time in seconds since Epoch 1/1/1970,
 -- 00:00:00 UTC. Set to 0 if the quotation period is being canceled or postponed.
 
@@ -1024,7 +1024,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_quotation_release_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Classification: Identifies the security class for the issue as assigned by Nasdaq.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.issue_classification = {}
@@ -1071,7 +1071,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.issue_classification.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Sub Type: Identifies the security sub-type for the issue as assigned by Nasdaq.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.issue_sub_type = {}
@@ -1096,7 +1096,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.issue_sub_type.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Issue Symbol: Denotes the Nasdaq-assigned issue symbol of the security for which the trade report
 -- is being generated.
 
@@ -1122,7 +1122,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.issue_symbol.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 1: Denotes the MWCB Level 1 Value.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.level_1 = {}
@@ -1156,7 +1156,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.level_1.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 2: Denotes the MWCB Level 2 Value.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.level_2 = {}
@@ -1190,7 +1190,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.level_2.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Level 3: Denotes the MWCB Level 3 Value.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.level_3 = {}
@@ -1224,7 +1224,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.level_3.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Luld Reference Price Tier: Indicates which Limit Up / Limit Down price band calculation parameter
 -- is to be used for the instrument.
 
@@ -1263,7 +1263,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.luld_reference_price_tier.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Category: Indicates listing market or listing market tier for the issue.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.market_category = {}
@@ -1325,7 +1325,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.market_category.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Code: Market Code.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.market_code = {}
@@ -1359,7 +1359,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.market_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.message_count = {}
@@ -1387,7 +1387,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.message_count.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.message_length = {}
@@ -1415,7 +1415,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.message_length.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.message_type = {}
@@ -1460,7 +1460,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.message_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Action: Indicates the operational halt action for the security.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.operational_halt_action = {}
@@ -1493,7 +1493,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.operational_halt_action.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Sale Condition Modifier: Defines the sale condition modifiers as reported on the
 -- original trade transaction.
 
@@ -1519,7 +1519,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.original_sale_condition_modifier.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Control Number: Indicates the source's internal control number associated with the
 -- given trade transaction.
 
@@ -1545,7 +1545,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.original_trade_control_number.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Price: Reported price for the transaction.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.original_trade_price = {}
@@ -1579,7 +1579,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.original_trade_price.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Original Trade Size: Reported number of shares for transaction.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.original_trade_size = {}
@@ -1613,7 +1613,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.original_trade_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Originating Market Center Identifier: Denotes the Nasdaq market system that generated the trade
 -- report message.
 
@@ -1651,7 +1651,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.originating_market_center_identifier.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reason: Reflects the Market Ops or Market Watch code for the trading state change.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.reason = {}
@@ -1676,7 +1676,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.reason.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference For Net Change: Reflects the current trading state for the issue.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.reference_for_net_change = {}
@@ -1709,7 +1709,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.reference_for_net_change.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Reference Price.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.reference_price = {}
@@ -1743,7 +1743,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.reference_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Action: Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the
 -- time of the message dissemination.
 
@@ -1778,7 +1778,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.reg_sho_action.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot Size: Denotes the number of shares that represent a round lot for the issue.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.round_lot_size = {}
@@ -1806,7 +1806,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.round_lot_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lots Only: Indicates if Nasdaq system limits order entry for issue.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.round_lots_only = {}
@@ -1839,7 +1839,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.round_lots_only.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sale Condition Modifier: Denotes the settlement type of the transaction.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.sale_condition_modifier = {}
@@ -1864,7 +1864,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.sale_condition_modifier.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.sequence_number = {}
@@ -1892,7 +1892,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.session = {}
@@ -1933,7 +1933,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.session.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Short Sale Threshold Indicator: Indicates if a security is subject to mandatory close-out of
 -- short sales under SEC Rule 203(b)(3).
 
@@ -1972,7 +1972,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.short_sale_threshold_indicator.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock: Denotes the security symbol for the issue in Nasdaq execution system.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.stock = {}
@@ -1997,7 +1997,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.stock.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: Timestamp represented in nanoseconds since Epoch 1/1/1970, 00:00:00 UTC.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.timestamp = {}
@@ -2025,7 +2025,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.timestamp.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Control Number: Indicates the source's internal control number associated with the given
 -- trade transaction.
 
@@ -2051,7 +2051,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.trade_control_number.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Price: Denotes the report price on the trade transaction.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.trade_price = {}
@@ -2085,7 +2085,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.trade_price.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Size: Indicates the reported number of shares on the trade transaction.
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.trade_size = {}
@@ -2124,7 +2124,7 @@ end
 -- Dissect Nasdaq NsmEquities NlsPlus Itch 5.0
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Operational Halt Message: An Operational Halt means that there has been an interruption of
 -- service on the identified security impacting only the designated Market Center.
 
@@ -2179,7 +2179,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.operational_halt_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Quoting Period Update Message: Indicates the anticipated IPO quotation release time of a
 -- security.
 
@@ -2238,7 +2238,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_quoting_period_update_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Status Message: Informs data recipients when a MWCB has breached one of the established
 -- levels.
 
@@ -2285,7 +2285,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.mwcb_status_message.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mwcb Decline Level Message: Informs data recipients what the daily MWCB breach points are set to
 -- for the current trading day.
 
@@ -2340,7 +2340,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.mwcb_decline_level_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ipo Information Message: Nasdaq will disseminate IPO messages from the UTP feeds for Initial
 -- Public Offerings for all Nasdaq-listed securities.
 
@@ -2395,7 +2395,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_information_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Day Trade Summary Message: At the close of each trading day, Nasdaq will disseminate end
 -- of day trade summary messages for all active Nasdaq- and non-Nasdaq-listed securities.
 
@@ -2462,7 +2462,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.end_of_day_trade_summary_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Adjusted Closing Price Message: At the start of each trading day, Nasdaq disseminates the
 -- adjusted closing price for all active symbols in the Nasdaq system.
 
@@ -2513,7 +2513,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.adjusted_closing_price_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Directory Message: At the start of each trading day, Nasdaq disseminates stock directory
 -- messages for all active Nasdaq and non Nasdaq listed security symbols.
 
@@ -2616,7 +2616,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.stock_directory_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reg Sho Short Sale Price Test Restricted Indicator Message: Nasdaq processes orders based on the
 -- most Reg SHO Restriction status value.
 
@@ -2667,7 +2667,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.reg_sho_short_sale_price_test_restricted_in
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Trading Action Message: Nasdaq uses this administrative message to indicate the current
 -- trading status of a security to the trading community.
 
@@ -2722,7 +2722,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.stock_trading_action_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Correction Message: The following message is used in the event that a trade transaction is
 -- corrected on the same business day that it is reported.
 
@@ -2813,7 +2813,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.trade_correction_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Cancel Error Message: The following message is used in the event that a transaction is
 -- cancelled on the same business day that it is reported.
 
@@ -2888,7 +2888,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.trade_cancel_error_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Message: The following message is used to relay trade transactions that are reported
 -- for the current business day. Please note that Nasdaq only reports one-side of a trade execution
 -- on the Last Sale feeds.
@@ -2964,7 +2964,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.trade_report_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: System Event Messages is used to signal key market or data feed control
 -- events.
 
@@ -3011,7 +3011,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.system_event_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.payload = {}
@@ -3044,7 +3044,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.payload.dissect = function(buffer, offset, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.message_header = {}
@@ -3090,7 +3090,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.message_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.message = {}
@@ -3160,7 +3160,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.end_of_session = {}
@@ -3179,7 +3179,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.end_of_session.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.heartbeat = {}
@@ -3198,7 +3198,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.heartbeat.dissect = function(buffer, offset
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.messages = {}
@@ -3230,7 +3230,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.messages.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.packet_header = {}
@@ -3283,7 +3283,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.packet_header.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_nsmequities_nlsplus_itch_v5_0.packet = {}

@@ -191,7 +191,7 @@ end
 -- Nasdaq IseOptions OrderFeed Itch 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Event: ‘S’ = Start ‘U’ = Auction Update ‘E’ = End of Auction
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.auction_event = {}
@@ -225,7 +225,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.auction_event.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Integer which uniquely identifies the auction.
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.auction_id = {}
@@ -253,7 +253,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.auction_id.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Closing Only: Closing position of the option
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.closing_only = {}
@@ -286,7 +286,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.closing_only.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cmta: Spaces when not set
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.cmta = {}
@@ -321,7 +321,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.cmta.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contract Size: Underlying deliverable size
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.contract_size = {}
@@ -349,7 +349,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.contract_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Day: The current calendar day, with values 1 to 31 inclusive.
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.current_day = {}
@@ -377,7 +377,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.current_day.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Month: The current calendar month, with values 1 to 12 inclusive, January=1, etc.
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.current_month = {}
@@ -405,7 +405,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.current_month.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Trading State: Reflects the current trading state for the options security in the options
 -- market.
 
@@ -439,7 +439,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.current_trading_state.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Year: The current calendar year (example: 2016).
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.current_year = {}
@@ -467,7 +467,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.current_year.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Event Code: System Event Code
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.event_code = {}
@@ -506,7 +506,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.event_code.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Flag: Exec Flag value
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.exec_flag = {}
@@ -544,7 +544,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.exec_flag.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Day: Day of the Month of expiration (1-31)
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.expiration_day = {}
@@ -572,7 +572,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.expiration_day.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Month: Expiration Month of the option (1-12)
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.expiration_month = {}
@@ -600,7 +600,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.expiration_month.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Year: Last two digits of the year of the option expiration
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.expiration_year = {}
@@ -628,7 +628,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.expiration_year.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Giveup: Spaces when not set
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.giveup = {}
@@ -663,7 +663,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.giveup.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Direction: Indicates the market side of the imbalance
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.imbalance_direction = {}
@@ -696,7 +696,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.imbalance_direction.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Price: The imbalance price in fixed point format with 6 whole number places followed by
 -- 4 decimal digits.
 
@@ -731,7 +731,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.imbalance_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Volume: The imbalance volume.
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.imbalance_volume = {}
@@ -759,7 +759,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.imbalance_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.message_count = {}
@@ -787,7 +787,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.message_count.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Length of data message not including this field
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.message_length = {}
@@ -815,7 +815,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.message_length.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.message_type = {}
@@ -853,7 +853,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.message_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: Minimum Price Variation for this option
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.mpv = {}
@@ -887,7 +887,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.mpv.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Responses: Number of auction Responses. Next two fields repeat that number of times.
 -- Allowable values for this field are 0 or 1.
 
@@ -916,7 +916,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.number_of_responses.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Open State: Reflects the current eligibility for auto execution of the options security in the
 -- options market.
 
@@ -950,7 +950,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.open_state.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Closing Type: Denotes which System Event is used to determine when trading ceases in this
 -- symbol.
 
@@ -984,7 +984,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.option_closing_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Id: Option ID for this option, assigned daily, valid for trading day.
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.option_id = {}
@@ -1012,7 +1012,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.option_id.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Type: Option Type value
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.option_type = {}
@@ -1045,7 +1045,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.option_type.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Capacity: Order capacity value
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.order_capacity = {}
@@ -1084,7 +1084,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.order_capacity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Type: ‘M’ = Market ‘L’ = Limit
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.order_type = {}
@@ -1117,7 +1117,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.order_type.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Id: Spaces when not set
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.owner_id = {}
@@ -1152,7 +1152,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.owner_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Contracts: The total number of contracts that are eligible to be matched at the Current
 -- Reference Price.
 
@@ -1181,7 +1181,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.paired_contracts.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: Price of the order in fixed point format with 6 whole number places followed by 4 decimal
 -- digits. For market orders, the price is zero. Hidden prices are set to zero.
 
@@ -1216,7 +1216,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.price.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Price: Best price of the auction response in fixed point format with 6 whole number
 -- places followed by 4 decimal digits. The response, if shown (zero if not shown) is the best
 -- response on the contra side.
@@ -1252,7 +1252,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.response_price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Response Size: Best size of the auction response (zero if not shown).
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.response_size = {}
@@ -1280,7 +1280,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.response_size.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Symbol: Denotes the option root symbol (security symbol)
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.security_symbol = {}
@@ -1305,7 +1305,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.security_symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number: Sequence number of the first message to follow this header
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.sequence_number = {}
@@ -1333,7 +1333,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.sequence_number.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session: Identity of the multicast session
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.session = {}
@@ -1374,7 +1374,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.session.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: Side value
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.side = {}
@@ -1412,7 +1412,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.side.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Size: Size of the order (zero if hidden)
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.size = {}
@@ -1440,7 +1440,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.size.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source: Identifies the source of the option, valid for the trading day.
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.source = {}
@@ -1468,7 +1468,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.source.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Strike Price: Explicit strike price in fixed point format with 12 whole number places followed by
 -- 8 decimal digits.
 
@@ -1503,7 +1503,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.strike_price.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sub Version: Sub-version of this interface. Currently set to 0.
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.sub_version = {}
@@ -1531,7 +1531,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.sub_version.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp: The time, expressed as the number of nanoseconds after midnight.
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.timestamp = {}
@@ -1590,7 +1590,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.timestamp.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tradable: Denotes whether or not this option is tradable at the exchange
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.tradable = {}
@@ -1623,7 +1623,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.tradable.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Type: Indicates what kind of option this is
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.trading_type = {}
@@ -1658,7 +1658,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.trading_type.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying Symbol: Denotes the unique symbol assigned to the underlying security within the
 -- Exchange System.
 
@@ -1684,7 +1684,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.underlying_symbol.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: Version of this interface. Currently set to 1.
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.version = {}
@@ -1717,7 +1717,7 @@ end
 -- Dissect Nasdaq IseOptions OrderFeed Itch 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Response: Auction Response Information
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.auction_response = {}
@@ -1769,7 +1769,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.auction_response.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Message: This message is used to announce auctions. The start of auction is announced,
 -- followed by possible updates on the auction, and announcing the end of the auction.
 
@@ -1891,7 +1891,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.auction_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order On Book Message: An Order on Book message is generated for all the following situations
 -- whenever an order free from any display restrictions is reported by the matching engine.
 
@@ -1974,7 +1974,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.order_on_book_message.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Imbalance Message: Nasdaq disseminates Opening Imbalance information at regular intervals
 -- in the time leading up to the Nasdaq Opening Auction events.
 
@@ -2037,7 +2037,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.opening_imbalance_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Open Closed Message: The options system uses this administrative message to indicate
 -- when an option has completed the opening process and is now available for auto execution or when
 -- the option has closed and is no longer available for auto execution.
@@ -2089,7 +2089,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.security_open_closed_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Action Message: The options system uses this administrative message to indicate the
 -- current trading status of an index or equity option within the options market.
 
@@ -2140,7 +2140,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.trading_action_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Option Directory Message: At the start of each trading day, the options system disseminates
 -- directory messages for all symbols eligible for trading in the options system.
 
@@ -2243,7 +2243,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.option_directory_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Event Message: The system event message type is used to signal a market or data feed
 -- handler event.
 
@@ -2310,7 +2310,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.system_event_message.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.payload = {}
@@ -2336,7 +2336,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.payload.dissect = function(buffer, offset,
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Mold Udp 64 Message Header
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.message_header = {}
@@ -2382,7 +2382,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.message_header.dissect = function(buffer, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Mold Udp64 Message
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.message = {}
@@ -2452,7 +2452,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.message.dissect = function(buffer, offset,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session: Mold Udp64 end of session
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.end_of_session = {}
@@ -2471,7 +2471,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.end_of_session.dissect = function(buffer, 
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Mold Udp64 heartbeat
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.heartbeat = {}
@@ -2490,7 +2490,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.heartbeat.dissect = function(buffer, offse
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.messages = {}
@@ -2522,7 +2522,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.messages.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Itch Mold Udp 64 Packet Header
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.packet_header = {}
@@ -2575,7 +2575,7 @@ nasdaq_iseoptions_orderfeed_itch_v1_1.packet_header.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Itch Mold Udp 64 Packet
 
 nasdaq_iseoptions_orderfeed_itch_v1_1.packet = {}

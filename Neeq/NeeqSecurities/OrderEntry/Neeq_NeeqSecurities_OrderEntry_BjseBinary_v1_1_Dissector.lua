@@ -301,7 +301,7 @@ end
 -- Neeq NeeqSecurities OrderEntry BjseBinary 1.1 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Account Id: Securities account
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.account_id = {}
@@ -326,7 +326,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.account_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Appl Id: Application identifier
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.appl_id = {}
@@ -351,7 +351,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.appl_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Body Length: The length of a message body
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length = {}
@@ -379,7 +379,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Branch Id: Branch identification code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.branch_id = {}
@@ -404,7 +404,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.branch_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Reason: Reject reason
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason = {}
@@ -563,7 +563,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Ref Id: Business layer ID of the rejected message: ClOrdID for a new order, an
 -- order cancel request or a quote response, QuoteMsgID for a quote, TradeReportID for a trade
 -- capture report
@@ -590,7 +590,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_ref_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Text: Reject reason text, up to 50 bytes that may include Chinese characters
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_text = {}
@@ -615,7 +615,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_text.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cash Margin: Credit flag
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin = {}
@@ -649,7 +649,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Checksum: The checksum of a message, the sum of every byte from the start of the message header
 -- through the end of the message body taken modulo 256
 
@@ -695,7 +695,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cl Ord Id: Client order number, a 10 digit string with leading zeros
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id = {}
@@ -723,7 +723,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Clearing Firm: Clearing firm code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.clearing_firm = {}
@@ -748,7 +748,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.clearing_firm.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Confirm Id: Agreement number, N8(0)
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id = {}
@@ -776,7 +776,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Account Id: Counterparty securities account
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_account_id = {}
@@ -801,7 +801,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_account_id.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Branch Id: Counterparty branch identification code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_branch_id = {}
@@ -826,7 +826,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_branch_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Member Id: Counterparty dealer code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_member_id = {}
@@ -851,7 +851,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_member_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Pbuid: Counterparty trading unit
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_pbuid = {}
@@ -876,7 +876,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_pbuid.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Counterparty Trader Code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_trader_code = {}
@@ -901,7 +901,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.counterparty_trader_code.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cum Qty: Cumulative executed quantity
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty = {}
@@ -935,7 +935,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cxl Rej Reason: Cancel reject reason code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason = {}
@@ -1094,7 +1094,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Default Appl Ver Id: Binary protocol version, the communication version number written as n.xy
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.default_appl_ver_id = {}
@@ -1119,7 +1119,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.default_appl_ver_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Id: Execution number, the Beijing Stock Exchange trade number, assigned by the exchange and
 -- unique within a trading day
 
@@ -1145,7 +1145,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_id.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exec Type: Execution report type
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type = {}
@@ -1180,7 +1180,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Days: Term in days
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days = {}
@@ -1208,7 +1208,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expiration Type: Term type
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type = {}
@@ -1240,7 +1240,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heart Bt Int: Heartbeat interval in seconds, given by the order management system at logon
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int = {}
@@ -1268,7 +1268,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Px: Trade price
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px = {}
@@ -1302,7 +1302,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Qty: Trade quantity
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty = {}
@@ -1336,7 +1336,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Leaves Qty: Remaining order quantity
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty = {}
@@ -1370,7 +1370,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: Market code, reserved
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_id = {}
@@ -1395,7 +1395,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Segment Id: Market segment code; only the first character is used, giving the platform: 2
 -- = fixed income platform
 
@@ -1421,7 +1421,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_segment_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Maturity Date
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date = {}
@@ -1452,7 +1452,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Price Levels: Maximum number of price levels to trade at; 0 means unlimited
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels = {}
@@ -1480,7 +1480,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Member Id: Own dealer code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.member_id = {}
@@ -1505,7 +1505,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.member_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Memo: Remarks, up to 120 bytes that may include Chinese characters
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.memo = {}
@@ -1530,7 +1530,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.memo.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Min Qty: Minimum trade quantity
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty = {}
@@ -1564,7 +1564,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Msg Type: Type of a message
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type = {}
@@ -1640,7 +1640,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- No Partitions: Number of platform partitions
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions = {}
@@ -1668,7 +1668,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Rej Reason: Cancel or reject reason code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason = {}
@@ -1827,7 +1827,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Status: Order status
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status = {}
@@ -1863,7 +1863,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ord Type: Order type
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type = {}
@@ -1897,7 +1897,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Exchange order number of the original order
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_id = {}
@@ -1922,7 +1922,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Qty: Order quantity
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty = {}
@@ -1956,7 +1956,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Restrictions: Order restrictions, up to four codes at once, blank when none: 1 =
 -- programmatic trading, E = algorithmic trading
 
@@ -1982,7 +1982,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_restrictions.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Orig Cl Ord Id: Client order number of the original order, a 10 digit string with leading zeros
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id = {}
@@ -2010,7 +2010,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Owner Type: Order owner type
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type = {}
@@ -2048,7 +2048,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition No: Platform partition number
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no = {}
@@ -2076,7 +2076,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.password = {}
@@ -2101,7 +2101,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.password.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pbuid: Own trading unit
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.pbuid = {}
@@ -2126,7 +2126,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.pbuid.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Platform Id: Platform number
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id = {}
@@ -2158,7 +2158,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Platform State
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state = {}
@@ -2193,7 +2193,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price = {}
@@ -2227,7 +2227,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Msg Type: Message type of the rejected message
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type = {}
@@ -2255,7 +2255,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ref Seq Num: Message sequence number of the rejected message
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num = {}
@@ -2283,7 +2283,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reject Text: Reject reason text, up to 16 bytes that may include Chinese characters
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reject_text = {}
@@ -2308,7 +2308,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reject_text.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Index: Report record number, continuing the numbering of the partition's reports
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index = {}
@@ -2336,7 +2336,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reporting Pbuid: Reporting trading unit
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reporting_pbuid = {}
@@ -2361,7 +2361,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.reporting_pbuid.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Security code, 6 digits behind 2 leading spaces
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id = {}
@@ -2386,7 +2386,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id Source: Security code source, 3 digits behind a leading space
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id_source = {}
@@ -2415,7 +2415,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.security_id_source.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sender Comp Id: Sender code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.sender_comp_id = {}
@@ -2440,7 +2440,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.sender_comp_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Status: Session status at logout
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status = {}
@@ -2484,7 +2484,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Period: Settlement period
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period = {}
@@ -2519,7 +2519,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Settl Type: Settlement method
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type = {}
@@ -2552,7 +2552,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Share Property
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.share_property = {}
@@ -2584,7 +2584,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.share_property.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side = {}
@@ -2621,7 +2621,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stop Px: Stop price
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px = {}
@@ -2655,7 +2655,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Submitting Pbuid: Submitting trading unit
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.submitting_pbuid = {}
@@ -2680,7 +2680,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.submitting_pbuid.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Target Comp Id: Receiver code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.target_comp_id = {}
@@ -2705,7 +2705,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.target_comp_id.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Text: Further explanation of the logout reason, up to 200 bytes that may include Chinese
 -- characters
 
@@ -2731,7 +2731,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time In Force: Time in force type
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force = {}
@@ -2764,7 +2764,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses End Time: Trading session end time, reserved
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time = {}
@@ -2815,7 +2815,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time.dissect = funct
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Start Time: Trading session start time, reserved
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time = {}
@@ -2866,7 +2866,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time.dissect = fun
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trad Ses Status: Trading session status, reserved
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status = {}
@@ -2894,7 +2894,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Handling Instr: Trade report mode
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr = {}
@@ -2930,7 +2930,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Id: Exchange trade report number, unique across trading days
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_id = {}
@@ -2955,7 +2955,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Id: Client trade report number
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id = {}
@@ -2983,7 +2983,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Ref Id: Original client trade report number, used when cancelling a trade report
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id = {}
@@ -3011,7 +3011,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Reject Reason: Trade report reject reason code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason = {}
@@ -3170,7 +3170,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Trans Type: Trade report transaction type
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type = {}
@@ -3204,7 +3204,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Report Type
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type = {}
@@ -3239,7 +3239,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trader Code: Own trader code
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trader_code = {}
@@ -3264,7 +3264,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trader_code.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Id: Trading session ID, reserved
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_id = {}
@@ -3289,7 +3289,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_id.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Sub Id: Trading session sub ID, a numeric string
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_sub_id = {}
@@ -3327,7 +3327,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_sub_id.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transact Time: Report time
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time = {}
@@ -3378,7 +3378,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time.dissect = function(
   return offset + length, packed
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Ack Status: Trade report acknowledgement status
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status = {}
@@ -3411,7 +3411,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Rpt Status: Trade report status
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status = {}
@@ -3447,7 +3447,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Sub Type: Trade report business sub type
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type = {}
@@ -3482,7 +3482,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trd Type: Trade report business type
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type = {}
@@ -3510,7 +3510,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Info: User private information, printable Ascii only
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.user_info = {}
@@ -3540,7 +3540,7 @@ end
 -- Dissect Neeq NeeqSecurities OrderEntry BjseBinary 1.1
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Tail: Bjse Bjtg Message Tail, defining the checksum of a message, transmitted without
 -- encryption
 
@@ -3583,7 +3583,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_tail.dissect = function(b
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- After Hours Block Trade Trade Capture Report Confirmation Message: Trade confirmation of a trade
 -- capture report for after hours block trading, ApplID 062. Not yet enabled.
 
@@ -3742,7 +3742,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_cap
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Making Mutual Trade Confirmation Trade Capture Report Confirmation Message: Trade
 -- confirmation of a trade capture report for market making mutual trade confirmation, ApplID 061.
 -- Not yet enabled.
@@ -3898,7 +3898,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confir
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mutual Trade Confirmation Trade Capture Report Confirmation Message: Trade confirmation of a
 -- trade capture report for mutual trade confirmation, ApplID 060. Not yet enabled.
 
@@ -4053,7 +4053,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_c
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refinancing Securities Lending Agreed Trade Capture Report Confirmation Message: Trade
 -- confirmation of a trade capture report for refinancing securities lending by agreement, ApplID
 -- 051. Not yet enabled.
@@ -4225,7 +4225,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_ag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Negotiated Trade Capture Report Confirmation Message: Trade confirmation of a trade
 -- capture report for spot bond trading by negotiation, ApplID 031.
 
@@ -4412,7 +4412,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_captur
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- After Hours Block Trade Trade Capture Report Ack Message: Trading gateway response to a trade
 -- capture report for after hours block trading, ApplID 062. Not yet enabled.
 
@@ -4587,7 +4587,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_cap
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Making Mutual Trade Confirmation Trade Capture Report Ack Message: Trading gateway
 -- response to a trade capture report for market making mutual trade confirmation, ApplID 061. Not
 -- yet enabled.
@@ -4759,7 +4759,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confir
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mutual Trade Confirmation Trade Capture Report Ack Message: Trading gateway response to a trade
 -- capture report for mutual trade confirmation, ApplID 060. Not yet enabled.
 
@@ -4930,7 +4930,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_c
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refinancing Securities Lending Agreed Trade Capture Report Ack Message: Trading gateway response
 -- to a trade capture report for refinancing securities lending by agreement, ApplID 051. Not yet
 -- enabled.
@@ -5114,7 +5114,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_ag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Negotiated Trade Capture Report Ack Message: Trading gateway response to a trade
 -- capture report for spot bond trading by negotiation, ApplID 031.
 
@@ -5317,7 +5317,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_captur
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- After Hours Block Trade Trade Capture Report Message: Trade capture report for after hours block
 -- trading, ApplID 062, submitted for matching. Not yet enabled.
 
@@ -5460,7 +5460,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.after_hours_block_trade_trade_cap
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Making Mutual Trade Confirmation Trade Capture Report Message: Trade capture report for
 -- market making mutual trade confirmation, ApplID 061, submitted for matching. Not yet enabled.
 
@@ -5599,7 +5599,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.market_making_mutual_trade_confir
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mutual Trade Confirmation Trade Capture Report Message: Trade capture report for mutual trade
 -- confirmation, ApplID 060, submitted for matching. Not yet enabled.
 
@@ -5738,7 +5738,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.mutual_trade_confirmation_trade_c
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refinancing Securities Lending Agreed Trade Capture Report Message: Trade capture report for
 -- refinancing securities lending by agreement, ApplID 051, submitted for matching. Not yet enabled.
 
@@ -5889,7 +5889,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_ag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Negotiated Trade Capture Report Message: Trade capture report for spot bond trading by
 -- negotiation, ApplID 031, submitted for matching.
 
@@ -6060,7 +6060,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_negotiated_trade_captur
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refinancing Securities Lending Non Agreed Trade Execution Report Message: Execution report for a
 -- trade on an order for refinancing securities lending without agreement, ApplID 050. Not yet
 -- enabled.
@@ -6208,7 +6208,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_no
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Centralized Auction Trade Execution Report Message: Execution report for a trade on an order for
 -- centralized auction stock trading, ApplID 040. Not yet enabled.
 
@@ -6343,7 +6343,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_trade_executi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Matching Trade Execution Report Message: Execution report for a trade on an order for
 -- spot bond trading by matching, ApplID 010.
 
@@ -6486,7 +6486,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_trade_executio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refinancing Securities Lending Non Agreed Execution Report Message: Order response and cancel
 -- execution report for refinancing securities lending without agreement, ApplID 050: confirms or
 -- rejects a new order, a successful cancel, or an order the system cancels itself. Not yet enabled.
@@ -6646,7 +6646,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_no
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tender Offer Acceptance Execution Report Message: Order response and cancel execution report for
 -- tender offer acceptance, ApplID 045: confirms or rejects a new order, a successful cancel, or an
 -- order the system cancels itself. Not yet enabled.
@@ -6794,7 +6794,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_execution
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Back Execution Report Message: Order response and cancel execution report for put back,
 -- ApplID 044: confirms or rejects a new order, a successful cancel, or an order the system cancels
 -- itself. Not yet enabled.
@@ -6942,7 +6942,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_execution_report_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription Execution Report Message: Order response and cancel execution report for
 -- subscription, ApplID 043: confirms or rejects a new order; the business does not allow
 -- cancellation. Not yet enabled.
@@ -7090,7 +7090,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_execution_report_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inquiry Execution Report Message: Order response and cancel execution report for inquiry, ApplID
 -- 042: confirms or rejects a new order; the business does not allow cancellation. Not yet enabled.
 
@@ -7237,7 +7237,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_execution_report_message.
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion Execution Report Message: Order response and cancel execution report for conversion,
 -- ApplID 041: confirms or rejects a new order, a successful cancel, or an order the system cancels
 -- itself. Not yet enabled.
@@ -7385,7 +7385,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_execution_report_messa
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Centralized Auction Execution Report Message: Order response and cancel execution report for
 -- centralized auction stock trading, ApplID 040: confirms or rejects a new order, a successful
 -- cancel, or an order the system cancels itself. Not yet enabled.
@@ -7553,7 +7553,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_execution_rep
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Matching Execution Report Message: Order response and cancel execution report for spot
 -- bond trading by matching, ApplID 010: confirms or rejects a new order, a successful cancel, or an
 -- order the system cancels itself.
@@ -7721,7 +7721,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_execution_repo
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Cancel Reject Message: Sent by the trading gateway when an order cancel request fails.
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cancel_reject_message = {}
@@ -7835,7 +7835,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cancel_reject_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Cancel Request Message: Cancels an order; the exchange does not check the original order
 -- quantity it carries.
 
@@ -7930,7 +7930,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_cancel_request_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refinancing Securities Lending Non Agreed New Order Message: New order for refinancing securities
 -- lending without agreement, ApplID 050. Not yet enabled.
 
@@ -8045,7 +8045,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.refinancing_securities_lending_no
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tender Offer Acceptance New Order Message: New order for tender offer acceptance, ApplID 045. Not
 -- yet enabled.
 
@@ -8148,7 +8148,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.tender_offer_acceptance_new_order
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Put Back New Order Message: New order for put back, ApplID 044. Not yet enabled.
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_new_order_message = {}
@@ -8250,7 +8250,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.put_back_new_order_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Subscription New Order Message: New order for subscription, ApplID 043. Not yet enabled.
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_new_order_message = {}
@@ -8352,7 +8352,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.subscription_new_order_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Inquiry New Order Message: New order for inquiry, ApplID 042. Not yet enabled.
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_new_order_message = {}
@@ -8454,7 +8454,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.inquiry_new_order_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Conversion New Order Message: New order for conversion, ApplID 041. Not yet enabled.
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_new_order_message = {}
@@ -8556,7 +8556,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.conversion_new_order_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Centralized Auction New Order Message: New order for centralized auction stock trading, ApplID
 -- 040. Not yet enabled.
 
@@ -8679,7 +8679,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.centralized_auction_new_order_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bond Spot Matching New Order Message: New order for spot bond trading by matching, ApplID 010.
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_new_order_message = {}
@@ -8809,7 +8809,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.bond_spot_matching_new_order_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Status Message: Sent by the trading gateway after logon and whenever the trading
 -- session of the connected platform changes; only the fixed income platform currently sends it.
 
@@ -8876,7 +8876,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trading_session_status_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partitions: One entry per platform partition
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partitions = {}
@@ -8924,7 +8924,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partitions.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Platform Info Message: Sent by the trading gateway after logon, giving the number of partitions
 -- of the platform and their numbers, which need not be consecutive.
 
@@ -8986,7 +8986,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_info_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Finished Message: Sent by the trading gateway when every report of the trading day for a
 -- platform partition has been sent; its record number continues the numbering of the partition's
 -- reports.
@@ -9038,7 +9038,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_finished_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Platform State Info Message: Sent by the trading gateway after logon and whenever a platform
 -- changes state, so the order management system can control when it submits orders.
 
@@ -9085,7 +9085,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state_info_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Partition Reports: One entry per platform partition the order management system expects to
 -- receive
 
@@ -9138,7 +9138,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_reports.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Report Synchronization Message: Sent by the order management system after logon to give, for each
 -- platform partition, the record number of the next report it expects; the gateway sends no reports
 -- for a partition the message omits.
@@ -9196,7 +9196,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_synchronization_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Business Reject Message: Sent by the trading gateway when a submission fails a basic validity
 -- check, such as an unknown security code or a submission outside its time window.
 
@@ -9275,7 +9275,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: Sent by either side when idle so that no more than one heartbeat interval
 -- passes between messages; the body is empty.
 
@@ -9295,7 +9295,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heartbeat_message.dissect = funct
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logout Message: Sent by the trading gateway to refuse a logon, and by either side to end the
 -- session; the receiver answers with a Logout of its own, so both sides transmit this message type.
 
@@ -9342,7 +9342,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logout_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Logon Message: The first message the order management system sends to the trading gateway, which
 -- confirms a successful logon with a Logon of its own, so both sides transmit this message type.
 
@@ -9401,7 +9401,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.logon_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.payload = {}
@@ -9465,7 +9465,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Bjse Bjtg Message Header, defining the type and body length of a message,
 -- transmitted without encryption
 
@@ -9512,7 +9512,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Bjse Bjtg Session Message
 
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.message = {}

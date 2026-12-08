@@ -253,7 +253,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.conversation.current = nil
 -- Nyse ArcaEquities ImbalancesFeed Pillar 2.2.o Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price: The price at which auction only interest would trade.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_interest_clearing_price = {}
@@ -281,7 +281,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_interest_clearing_price.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Status: Indicates whether the auction will run.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_status = {}
@@ -316,7 +316,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_status.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Time: Projected Auction Time (hhmm)
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_time = {}
@@ -347,7 +347,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_time.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: Auction type indicator.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_type = {}
@@ -404,7 +404,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Begin Seq Num: The beginning sequence number of the range of messages to be retransmitted.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.begin_seq_num = {}
@@ -432,7 +432,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.begin_seq_num.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Channel Id: The ID of the multicast channel over which the packet was sent.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.channel_id = {}
@@ -460,7 +460,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.channel_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price: The price closest to the reference price where the imbalance is
 -- 0.
 
@@ -489,7 +489,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.continuous_book_clearing_price.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Refresh Pkt: The current refresh packet in the update.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.current_refresh_pkt = {}
@@ -517,7 +517,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.current_refresh_pkt.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delivery Flag: A flag that indicates whether this is an original, retransmitted, or ‘replayed’
 -- message
 
@@ -560,7 +560,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.delivery_flag.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Seq Num: The end sequence number of the range of messages to be retransmitted.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.end_seq_num = {}
@@ -588,7 +588,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.end_seq_num.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Eth Eligible: The Outright series for the underlying symbol is eligible for Extended Trading
 -- Sessions: 0 - Not eligible, 1 - Eligible.
 
@@ -622,7 +622,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.eth_eligible.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Exchange Code: For listed equity markets, the market where this symbol is listed.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.exchange_code = {}
@@ -688,7 +688,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.exchange_code.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Freeze Status: Indicates an Imbalance Freeze for the auction.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.freeze_status = {}
@@ -721,7 +721,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.freeze_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Halt Condition: The halt or other condition associated with the security status change.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.halt_condition = {}
@@ -811,7 +811,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.halt_condition.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Id: ID of the originating Matching Engine partition to which this message applies.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.id = {}
@@ -839,7 +839,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.id.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Side: The side of the TotalImbalanceQty
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.imbalance_side = {}
@@ -887,7 +887,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.imbalance_side.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price: The best price at which the maximum volume of shares is executable in the
 -- applicable auction, subject to Auction Collars.
 
@@ -916,7 +916,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.indicative_match_price.dissect = 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: The last sequence number sent on the channel for any symbol. The refresh is the
 -- state of the order book as of this sequence number.
 
@@ -945,7 +945,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.last_seq_num.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Symbol Seq Num: The last symbol sequence number sent for this symbol. The refresh is the
 -- symbol state of this symbol as of this symbol sequence number.
 
@@ -974,7 +974,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.last_symbol_seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Late Close Eligible: The Outright series for the underlying symbol is eligible for a later Core
 -- session close: 0 - Not eligible, 1 - Eligible.
 
@@ -1008,7 +1008,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.late_close_eligible.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lot Size: Round lot size in shares for this security on the Pillar equity markets.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.lot_size = {}
@@ -1036,7 +1036,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.lot_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Collar: Lower boundary for the Indicative Match Price.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.lower_collar = {}
@@ -1064,7 +1064,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.lower_collar.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Id: ID of the Originating Market.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.market_id = {}
@@ -1100,7 +1100,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.market_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market Imbalance Qty: The total market order imbalance quantity at the Reference Price.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.market_imbalance_qty = {}
@@ -1128,7 +1128,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.market_imbalance_qty.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Market State: The current Market State, which this msg updates if the Security Status field
 -- contains a Market State Code.
 
@@ -1186,7 +1186,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.market_state.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: The size of this message in bytes
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.message_size = {}
@@ -1214,7 +1214,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.message_size.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: The type of this message
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.message_type = {}
@@ -1258,7 +1258,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.message_type.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Mpv: The minimum trade price increment for this security on the Pillar equity markets, in 100ths
 -- of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05.
 
@@ -1287,7 +1287,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.mpv.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Nanoseconds: The nanosecond offset from the Send Time
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.nanoseconds = {}
@@ -1315,7 +1315,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.nanoseconds.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Source Seq Num: The sequence number in the next message for this symbol.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.next_source_seq_num = {}
@@ -1343,7 +1343,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.next_source_seq_num.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Num Extensions: The number of times a halt period has been extended
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.num_extensions = {}
@@ -1371,7 +1371,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.num_extensions.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Msgs: The number of messages in this packet
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.number_msgs = {}
@@ -1399,7 +1399,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.number_msgs.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Paired Qty: Number of shares paired at the Reference Price.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.paired_qty = {}
@@ -1427,7 +1427,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.paired_qty.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pkt Size: The size of the packet in bytes, including this 16 byte packet header
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.pkt_size = {}
@@ -1455,7 +1455,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.pkt_size.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Price: The previous day's closing price for this security.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.prev_close_price = {}
@@ -1483,7 +1483,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.prev_close_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Prev Close Volume: The previous day's closing volume for the security.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.prev_close_volume = {}
@@ -1511,7 +1511,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.prev_close_volume.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 1: Default value is 0. If securityStatus = A and this security is listed on this exchange,
 -- then this field is the SSR Triggering Trade Price. If securityStatus = G or I, then this field is
 -- the Indication Low Price.
@@ -1541,7 +1541,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.price_1.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price 2: Default value is 0. If securityStatus = G or I, then this field is the Indication High
 -- Price.
 
@@ -1570,7 +1570,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.price_2.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Resolution: The price increment for the Outright series for the underlying symbol: 0 - All
 -- Penny, 1 - Penny/Nickel, 5 - Nickel/Dime.
 
@@ -1605,7 +1605,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.price_resolution.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Scale Code: Specifies placement of the decimal point in price fields for this security on
 -- the Pillar equity markets. See Prices: 6 - low priced securities, 4 - medium priced securities, 3
 -- - high priced securities.
@@ -1641,7 +1641,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.price_scale_code.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Product Id: The unique ID for this NYSE feed listed in the feed's client specification.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.product_id = {}
@@ -1669,7 +1669,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.product_id.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: The price at which imbalances are calculated.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.reference_price = {}
@@ -1697,7 +1697,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.reference_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Seq Num: The sequence number of the request message sent by the client. This can be used
 -- by the client to couple this response with the original request message.
 
@@ -1726,7 +1726,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.request_seq_num.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved for future use
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.reserved_1 = {}
@@ -1754,7 +1754,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.reserved_1.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 4: Future use. Any field content should be ignored.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.reserved_4 = {}
@@ -1782,7 +1782,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.reserved_4.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmit Method: The delivery method for the requested symbol index mapping information. Valid
 -- values: 0 - deliver via UDP.
 
@@ -1815,7 +1815,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.retransmit_method.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Round Lot: Round Lots Accepted for this security on the Pillar equity markets: Y - Yes, N - No.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.round_lot = {}
@@ -1860,7 +1860,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.round_lot.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seconds: Seconds since Jan 1, 1970 00:00:00 UTC
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.seconds = {}
@@ -1888,7 +1888,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.seconds.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: The new status that this security is transitioning to.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.security_status = {}
@@ -1972,7 +1972,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.security_status.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Type: Type of Security used by Pillar markets.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.security_type = {}
@@ -2059,7 +2059,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.security_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Seq Num: The message sequence number of the first message in this packet
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.seq_num = {}
@@ -2087,7 +2087,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.seq_num.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session State: Unused. Defaulted to 0x00.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.session_state = {}
@@ -2130,7 +2130,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.session_state.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Id: The ID of the client requesting this retransmission. All trailing characters should be
 -- NULL.
 
@@ -2172,7 +2172,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.source_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time: The time when this msg was generated in the order book, in secs since 1/1/1970
 -- 00:00:00 UTC
 
@@ -2213,7 +2213,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.source_time.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Ns: The nanosecond offset from the Source Time
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.source_time_ns = {}
@@ -2241,7 +2241,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.source_time_ns.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Filing Price: For NYSE non-Significant imbalances, if a Sell Short Restriction is in effect,
 -- the price at which Sell Short interest will be filed.
 
@@ -2270,7 +2270,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.ssr_filing_price.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr State: The current SSR state, which this msg updates if the Security Status field contains an
 -- SSR Code.
 
@@ -2316,7 +2316,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.ssr_state.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Exchange Id: This field is only populated when securityStatus = A and this
 -- security is listed on this exchange. Otherwise it is defaulted to 0x20.
 
@@ -2425,7 +2425,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.ssr_triggering_exchange_id.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ssr Triggering Volume: Default value is 0. This field is only populated when securityStatus = A
 -- and this security is listed on this exchange.
 
@@ -2454,7 +2454,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.ssr_triggering_volume.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Status: The reason why the request was rejected.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.status = {}
@@ -2520,7 +2520,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.status.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Null-terminated ASCII symbol in NYSE Symbology.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.symbol = {}
@@ -2561,7 +2561,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.symbol.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index: The ID of the symbol in the Symbol Index msg
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.symbol_index = {}
@@ -2630,7 +2630,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.symbol_index.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Seq Num: The sequence number of this message in the set of all messages for this symbol
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.symbol_seq_num = {}
@@ -2658,7 +2658,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.symbol_seq_num.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Id: ID of the TXN for the symbol.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.system_id = {}
@@ -2686,7 +2686,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.system_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Default value is 0. Format: HHMMSSmmm (mmm = milliseconds). If securityStatus = A and this
 -- security is listed on this exchange, then this field is the SSR Trigger Time.
 
@@ -2725,7 +2725,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.time.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Imbalance Qty: The total imbalance quantity at the Reference Price.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.total_imbalance_qty = {}
@@ -2753,7 +2753,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.total_imbalance_qty.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Refresh Pkts: The total number of refresh packets you should expect in the update.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.total_refresh_pkts = {}
@@ -2781,7 +2781,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.total_refresh_pkts.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Of Trade: The Unit of Trade in shares for this security on the Pillar equity markets. Valid
 -- values are 1, 10, 50 and 100.
 
@@ -2810,7 +2810,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.unit_of_trade.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Qty: The number of unpaired shares priced at or better than the Reference Price.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.unpaired_qty = {}
@@ -2838,7 +2838,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.unpaired_qty.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unpaired Side: The side of the Unpaired Qty
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.unpaired_side = {}
@@ -2886,7 +2886,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.unpaired_side.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Collar: Upper boundary for the Indicative Match Price.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.upper_collar = {}
@@ -2914,7 +2914,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.upper_collar.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Interest Clearing Price Calculate
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_interest_clearing_price_calculate = {}
@@ -2954,7 +2954,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_interest_clearing_price_c
   return nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.auction_interest_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Continuous Book Clearing Price Calculate
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.continuous_book_clearing_price_calculate = {}
@@ -2994,7 +2994,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.continuous_book_clearing_price_ca
   return nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.continuous_book_clearing_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Match Price Calculate
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.indicative_match_price_calculate = {}
@@ -3034,7 +3034,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.indicative_match_price_calculate.
   return nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.indicative_match_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price Calculate
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.reference_price_calculate = {}
@@ -3074,7 +3074,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.reference_price_calculate.dissect
   return nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.reference_price.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.timestamp = {}
@@ -3124,7 +3124,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.timestamp.dissect = function(buff
   return nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.source_time_ns.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- SSR Filing Price Calculate
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.ssr_filing_price_calculate = {}
@@ -3169,7 +3169,7 @@ end
 -- Dissect Nyse ArcaEquities ImbalancesFeed Pillar 2.2.o
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: Imbalance messages are published once a second during auctions to update price
 -- and volume information.
 
@@ -3311,7 +3311,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.imbalance_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Response Message: Clients who remain connected to the Retransmission Server intraday
 -- must respond to a Heartbeat with a Heartbeat Response message within 5 seconds. If no timely
 -- client response is received, the connection will be closed.
@@ -3355,7 +3355,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.heartbeat_response_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Request Response Message: This message will be sent immediately via TCP/IP in response to the
 -- client's request for retransmission, refresh or Symbol Mapping messages.
 
@@ -3422,7 +3422,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.request_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Refresh Header: Sequence number fields that only the full Refresh Header carries.
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.full_refresh_header = {}
@@ -3468,7 +3468,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.full_refresh_header.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Header Message: The first message in each packet of refresh messages published over the
 -- Refresh multicast channels is of this type.
 
@@ -3537,7 +3537,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.refresh_header_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Unavailable Message: This message will be sent over the Retransmission multicast channels
 -- to inform clients of unavailability of a range of messages (or part of a range) for which they
 -- may have requested a retransmission.
@@ -3593,7 +3593,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.message_unavailable_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Refresh Request Message: Clients who have experienced a failure and need a refresh of the state
 -- of one or all symbols in a specific channel should send a Refresh Request message via TCP to the
 -- Request Controller.
@@ -3649,7 +3649,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.refresh_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Request Message: This message is sent by clients via TCP/IP requesting the
 -- Symbol Index Mapping messages for one or all symbols in a specified channel.
 
@@ -3708,7 +3708,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.symbol_index_mapping_request_mess
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: Clients who have experienced a sequence number gap and need a
 -- retransmission of the missed messages should send a Retransmission Request message via TCP to the
 -- Request Controller.
@@ -3768,7 +3768,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.retransmission_request_message.di
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status Message: This message informs clients of changes in the status of a specific
 -- security, such as Trading Halts, Short Sale Restriction state changes, etc.
 
@@ -3878,7 +3878,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.security_status_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Clear Message: In case of a failure and recovery of a Matching Engine or an Pillar
 -- Publisher, the publisher may send a full state refresh for every symbol affected. This
 -- unrequested refresh is preceded by a Symbol Clear message. The client should react to receipt of
@@ -3943,7 +3943,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.symbol_clear_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Index Mapping Message: This message is published over the real-time data channels at
 -- system startup or in the context of a refresh sequence after a Matching Engine or Pillar
 -- Publisher failover. It provides referential data for a single specified symbol.
@@ -4066,7 +4066,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.symbol_index_mapping_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Source Time Reference Message: For high-volume feeds, this message is sent at the start of every
 -- second during periods of active data publication. The client can concatenate the SourceTime field
 -- with the SourceTimeNS field in subsequent market data messages to get full 8-byte Matching Engine
@@ -4126,7 +4126,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.source_time_reference_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence Number Reset Message: This message is sent to reset the Message Sequence Number at start
 -- of day, or in response to failures.
 
@@ -4188,7 +4188,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.sequence_number_reset_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.payload = {}
@@ -4220,7 +4220,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.payload.dissect = function(buffer
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: Pillar message header
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.message_header = {}
@@ -4266,7 +4266,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.message_header.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: Pillar message
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.message = {}
@@ -4336,7 +4336,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.message.dissect = function(buffer
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Pillar heartbeat, a packet header with no messages behind it
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.heartbeat = {}
@@ -4355,7 +4355,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.heartbeat.dissect = function(buff
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.messages = {}
@@ -4383,7 +4383,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.messages.dissect = function(buffe
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Send Time: The time when this packet was published to the multicast channel
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.send_time = {}
@@ -4446,7 +4446,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.send_time.dissect = function(buff
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header: Pillar common client udp packet header
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.packet_header = {}
@@ -4507,7 +4507,7 @@ nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.packet_header.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pillar common client udp packet
 
 nyse_arcaequities_imbalancesfeed_pillar_v2_2_o.packet = {}

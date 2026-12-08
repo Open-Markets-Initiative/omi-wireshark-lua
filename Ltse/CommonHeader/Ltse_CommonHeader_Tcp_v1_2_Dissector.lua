@@ -129,7 +129,7 @@ end
 -- Ltse CommonHeader Tcp 1.2 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Block Length: Memx Udp Block length
 
 ltse_commonheader_tcp_v1_2.block_length = {}
@@ -157,7 +157,7 @@ ltse_commonheader_tcp_v1_2.block_length.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Count: Total number of messages to include in the replay
 
 ltse_commonheader_tcp_v1_2.count = {}
@@ -185,7 +185,7 @@ ltse_commonheader_tcp_v1_2.count.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Reject Code: The code for the rejection type
 
 ltse_commonheader_tcp_v1_2.login_reject_code = {}
@@ -220,7 +220,7 @@ ltse_commonheader_tcp_v1_2.login_reject_code.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Max Sequence Number: The maximum sequence number currently published on this stream
 
 ltse_commonheader_tcp_v1_2.max_sequence_number = {}
@@ -248,7 +248,7 @@ ltse_commonheader_tcp_v1_2.max_sequence_number.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: The number of messages which were sent in the replay
 
 ltse_commonheader_tcp_v1_2.message_count = {}
@@ -276,7 +276,7 @@ ltse_commonheader_tcp_v1_2.message_count.dissect = function(buffer, offset, pack
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Total bytes following the header (does not include this header)
 
 ltse_commonheader_tcp_v1_2.message_length = {}
@@ -304,7 +304,7 @@ ltse_commonheader_tcp_v1_2.message_length.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 ltse_commonheader_tcp_v1_2.message_type = {}
@@ -351,7 +351,7 @@ ltse_commonheader_tcp_v1_2.message_type.dissect = function(buffer, offset, packe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: The first requested sequence number
 
 ltse_commonheader_tcp_v1_2.next_sequence_number = {}
@@ -379,7 +379,7 @@ ltse_commonheader_tcp_v1_2.next_sequence_number.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Raw message bytes
 
 ltse_commonheader_tcp_v1_2.payload = {}
@@ -400,7 +400,7 @@ ltse_commonheader_tcp_v1_2.payload.dissect = function(buffer, offset, packet, pa
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Pending Message Count: The number of messages to be delivered in this replay
 
 ltse_commonheader_tcp_v1_2.pending_message_count = {}
@@ -428,7 +428,7 @@ ltse_commonheader_tcp_v1_2.pending_message_count.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Reject Code: The code for the rejection type
 
 ltse_commonheader_tcp_v1_2.replay_reject_code = {}
@@ -463,7 +463,7 @@ ltse_commonheader_tcp_v1_2.replay_reject_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Schema Id: The identifier of a message schema
 
 ltse_commonheader_tcp_v1_2.schema_id = {}
@@ -491,7 +491,7 @@ ltse_commonheader_tcp_v1_2.schema_id.dissect = function(buffer, offset, packet, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Id: The identifier for the session for which data is desired
 
 ltse_commonheader_tcp_v1_2.session_id = {}
@@ -519,7 +519,7 @@ ltse_commonheader_tcp_v1_2.session_id.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Reject Code: The code for the rejection type
 
 ltse_commonheader_tcp_v1_2.stream_reject_code = {}
@@ -553,7 +553,7 @@ ltse_commonheader_tcp_v1_2.stream_reject_code.dissect = function(buffer, offset,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Supported Request Mode: The request mode that this connection supports
 
 ltse_commonheader_tcp_v1_2.supported_request_mode = {}
@@ -587,7 +587,7 @@ ltse_commonheader_tcp_v1_2.supported_request_mode.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Template Id: T8 Identifier of the message template
 
 ltse_commonheader_tcp_v1_2.template_id = {}
@@ -615,7 +615,7 @@ ltse_commonheader_tcp_v1_2.template_id.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token: Login Token
 
 ltse_commonheader_tcp_v1_2.token = {}
@@ -643,7 +643,7 @@ ltse_commonheader_tcp_v1_2.token.dissect = function(buffer, offset, packet, pare
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Token Type: Login Token type
 
 ltse_commonheader_tcp_v1_2.token_type = {}
@@ -671,7 +671,7 @@ ltse_commonheader_tcp_v1_2.token_type.dissect = function(buffer, offset, packet,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Total Sequence Count: The count of messages that were sent on this stream
 
 ltse_commonheader_tcp_v1_2.total_sequence_count = {}
@@ -699,7 +699,7 @@ ltse_commonheader_tcp_v1_2.total_sequence_count.dissect = function(buffer, offse
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Version: The version number of the message schema that was used to encode a message
 
 ltse_commonheader_tcp_v1_2.version = {}
@@ -732,7 +732,7 @@ end
 -- Dissect Ltse CommonHeader Tcp 1.2
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Header
 
 ltse_commonheader_tcp_v1_2.sbe_header = {}
@@ -786,7 +786,7 @@ ltse_commonheader_tcp_v1_2.sbe_header.dissect = function(buffer, offset, packet,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sbe Message
 
 ltse_commonheader_tcp_v1_2.sbe_message = {}
@@ -846,7 +846,7 @@ ltse_commonheader_tcp_v1_2.sbe_message.dissect = function(buffer, offset, packet
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequenced Message: Memx Tcp sequenced message
 
 ltse_commonheader_tcp_v1_2.sequenced_message = {}
@@ -901,7 +901,7 @@ ltse_commonheader_tcp_v1_2.sequenced_message.dissect = function(buffer, offset, 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Complete Message: Memx Tcp Stream Complete Message
 
 ltse_commonheader_tcp_v1_2.stream_complete_message = {}
@@ -943,7 +943,7 @@ ltse_commonheader_tcp_v1_2.stream_complete_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Rejected Message: Memx Tcp Stream Rejected Message
 
 ltse_commonheader_tcp_v1_2.stream_rejected_message = {}
@@ -985,7 +985,7 @@ ltse_commonheader_tcp_v1_2.stream_rejected_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Begin Message: Memx Tcp Stream Begin Message
 
 ltse_commonheader_tcp_v1_2.stream_begin_message = {}
@@ -1031,7 +1031,7 @@ ltse_commonheader_tcp_v1_2.stream_begin_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Complete Message: Memx Tcp Replay Complete Message
 
 ltse_commonheader_tcp_v1_2.replay_complete_message = {}
@@ -1073,7 +1073,7 @@ ltse_commonheader_tcp_v1_2.replay_complete_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Rejected Message: Memx Tcp Replay Rejected Message
 
 ltse_commonheader_tcp_v1_2.replay_rejected_message = {}
@@ -1115,7 +1115,7 @@ ltse_commonheader_tcp_v1_2.replay_rejected_message.dissect = function(buffer, of
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Begin Message: Memx Tcp Replay Begin Message
 
 ltse_commonheader_tcp_v1_2.replay_begin_message = {}
@@ -1161,7 +1161,7 @@ ltse_commonheader_tcp_v1_2.replay_begin_message.dissect = function(buffer, offse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Session Message: Memx Tcp Start of Session Message
 
 ltse_commonheader_tcp_v1_2.start_of_session_message = {}
@@ -1203,7 +1203,7 @@ ltse_commonheader_tcp_v1_2.start_of_session_message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Rejected Message: Memx Tcp Login Rejected Message
 
 ltse_commonheader_tcp_v1_2.login_rejected_message = {}
@@ -1245,7 +1245,7 @@ ltse_commonheader_tcp_v1_2.login_rejected_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Accepted Message: Memx Tcp Login Accepted Message
 
 ltse_commonheader_tcp_v1_2.login_accepted_message = {}
@@ -1287,7 +1287,7 @@ ltse_commonheader_tcp_v1_2.login_accepted_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsequenced Message: Memx Tcp unsequenced message
 
 ltse_commonheader_tcp_v1_2.unsequenced_message = {}
@@ -1342,7 +1342,7 @@ ltse_commonheader_tcp_v1_2.unsequenced_message.dissect = function(buffer, offset
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stream Request Message: Memx Tcp Stream Request message
 
 ltse_commonheader_tcp_v1_2.stream_request_message = {}
@@ -1388,7 +1388,7 @@ ltse_commonheader_tcp_v1_2.stream_request_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay All Request Message: Memx Tcp Replay All Request message
 
 ltse_commonheader_tcp_v1_2.replay_all_request_message = {}
@@ -1430,7 +1430,7 @@ ltse_commonheader_tcp_v1_2.replay_all_request_message.dissect = function(buffer,
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Replay Request Message: Memx Tcp Replay Request message
 
 ltse_commonheader_tcp_v1_2.replay_request_message = {}
@@ -1480,7 +1480,7 @@ ltse_commonheader_tcp_v1_2.replay_request_message.dissect = function(buffer, off
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: Memx Tcp Login message
 
 ltse_commonheader_tcp_v1_2.login_request_message = {}
@@ -1526,7 +1526,7 @@ ltse_commonheader_tcp_v1_2.login_request_message.dissect = function(buffer, offs
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Data: Branch
 
 ltse_commonheader_tcp_v1_2.data = {}
@@ -1560,7 +1560,7 @@ ltse_commonheader_tcp_v1_2.data.dissect = function(buffer, offset, packet, paren
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Common Header: Tcp Common Header
 
 ltse_commonheader_tcp_v1_2.common_header = {}
@@ -1606,7 +1606,7 @@ ltse_commonheader_tcp_v1_2.common_header.dissect = function(buffer, offset, pack
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Memx Tcp Packet
 
 ltse_commonheader_tcp_v1_2.packet = {}

@@ -271,7 +271,7 @@ end
 -- Cboe C2Options MulticastDepthOfBook Spin 2.41.66 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Offset: Nanosecond offset from last timestamp.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_end_offset = {}
@@ -299,7 +299,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_end_offset.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Id: Day specific identifier assigned to this auction.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_id = {}
@@ -327,7 +327,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_id.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Only Price: Uncollared VMIM price computed on the queuing book only.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_only_price = {}
@@ -361,7 +361,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_only_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Type: G = GTH Opening (C1 Only), O = RTH Opening (C1 Only), H = Halt Re-Opening, V =
 -- Volatility Opening.
 
@@ -405,7 +405,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Buy Contracts: Cumulative Buy contracts at the Reference Price and above.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.buy_contracts = {}
@@ -433,7 +433,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.buy_contracts.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Long: Number of contracts canceled.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.canceled_quantity_long = {}
@@ -461,7 +461,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.canceled_quantity_long.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Canceled Quantity Short: Number of contracts canceled.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.canceled_quantity_short = {}
@@ -489,7 +489,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.canceled_quantity_short.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Id: Optional user specified value attributed to this quote. Space filled otherwise.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.client_id = {}
@@ -524,7 +524,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.client_id.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Bid Price: Bid Price of the prevailing Composite Market.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.composite_market_bid_price = {}
@@ -558,7 +558,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.composite_market_bid_price.dis
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Composite Market Offer Price: Offer Price of the prevailing Composite Market.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.composite_market_offer_price = {}
@@ -592,7 +592,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.composite_market_offer_price.d
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Contracts: Cumulative number of contracts executed during the auction or CMC matching.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.contracts = {}
@@ -620,7 +620,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.contracts.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Customer Indicator: Customer Indicator. Space means N/A on C2 Options.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.customer_indicator = {}
@@ -663,7 +663,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.customer_indicator.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of contracts executed.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.executed_quantity = {}
@@ -691,7 +691,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.executed_quantity.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: Cboe generated day-unique execution identifier of this execution. Execution Id is
 -- also referenced in the Trade Break message.
 
@@ -720,7 +720,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.execution_id.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Expanded Symbol: Symbol right padded with spaces.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.expanded_symbol = {}
@@ -745,7 +745,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.expanded_symbol.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Feed Symbol: Symbol right padded with spaces.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.feed_symbol = {}
@@ -770,7 +770,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.feed_symbol.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Filler: (space filled)
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.filler = {}
@@ -795,7 +795,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.filler.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Gth Trading Status: C1 Only. H = Halted, Q = Quote-Only, R = Opening Rotation, T = Trading.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.gth_trading_status = {}
@@ -830,7 +830,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.gth_trading_status.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Indicative Price: Collared VMIM price computed on the combined queuing book and the continuous
 -- book.
 
@@ -865,7 +865,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.indicative_price.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Count: Number of Symbol Mapping and Complex Instrument Definition messages (if
 -- applicable) which will be contained in this spin.
 
@@ -894,7 +894,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.instrument_count.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Status: Accepted or reason for reject. All non-A status codes
 -- should be interpreted as a reject.
 
@@ -929,7 +929,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.instrument_definition_response
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Length: Length of entire block of messages. Includes this header and Message Count messages to
 -- follow
 
@@ -958,7 +958,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.length.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Status: Accepted or reason for reject.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.login_response_status = {}
@@ -993,7 +993,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.login_response_status.dissect 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Lower Strike Price: SOQ lower strike price.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.lower_strike_price = {}
@@ -1027,7 +1027,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.lower_strike_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Count: Number of messages to follow this header
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.message_count = {}
@@ -1055,7 +1055,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.message_count.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Length: Current Pitch message length
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.message_length = {}
@@ -1083,7 +1083,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.message_length.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.message_type = {}
@@ -1226,7 +1226,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.message_type.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Multiplier: Width multiplier.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.multiplier = {}
@@ -1260,7 +1260,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.multiplier.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Opening Condition: Opening Condition.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.opening_condition = {}
@@ -1296,7 +1296,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.opening_condition.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Count: Number of Add Order messages which will be contained in this spin.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.order_count = {}
@@ -1324,7 +1324,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.order_count.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.order_id = {}
@@ -1352,7 +1352,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.order_id.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Osi Symbol: OSI Symbol.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.osi_symbol = {}
@@ -1377,7 +1377,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.osi_symbol.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Participant Id: Optionally specified. If specified, the Executing Firm ID of firm attributed to
 -- this quote. Space filled otherwise.
 
@@ -1413,7 +1413,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.participant_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password supplied by Cboe.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.password = {}
@@ -1438,7 +1438,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.password.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Long: The limit order price.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.price_long = {}
@@ -1472,7 +1472,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.price_long.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price Short: The limit order price.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.price_short = {}
@@ -1506,7 +1506,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.price_short.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Long: Number of contracts being added to the book (may be less than the number entered).
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.quantity_long = {}
@@ -1534,7 +1534,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.quantity_long.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity Short: Number of contracts being added to the book (may be less than the number
 -- entered).
 
@@ -1563,7 +1563,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.quantity_short.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reference Price: Collared VMIM price computed on the queuing book only.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.reference_price = {}
@@ -1597,7 +1597,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.reference_price.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of contracts remaining after the execution.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.remaining_quantity = {}
@@ -1625,7 +1625,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.remaining_quantity.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 1: Reserved.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.reserved_1 = {}
@@ -1653,7 +1653,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.reserved_1.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 2: Reserved.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.reserved_2 = {}
@@ -1681,7 +1681,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.reserved_2.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved 5: Reserved.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.reserved_5 = {}
@@ -1709,7 +1709,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.reserved_5.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Second Reserved 1: Reserved.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.second_reserved_1 = {}
@@ -1737,7 +1737,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.second_reserved_1.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sell Contracts: Cumulative Sell contracts at the Reference Price and below.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.sell_contracts = {}
@@ -1765,7 +1765,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.sell_contracts.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Sequence: Spin is available which is current through this sequence number.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.sequence = {}
@@ -1793,7 +1793,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.sequence.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Sub Id: SessionSubId supplied by Cboe.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.session_sub_id = {}
@@ -1818,7 +1818,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.session_sub_id.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side: B or S.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.side = {}
@@ -1851,7 +1851,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.side.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: B = Buy Order, S = Sell Order.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.side_indicator = {}
@@ -1884,7 +1884,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.side_indicator.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soq Identifier: Dissemination symbol of the final SOQ right padded with spaces.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.soq_identifier = {}
@@ -1909,7 +1909,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.soq_identifier.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Status: Accepted or reason for reject. All non-A status codes should be interpreted
 -- as a reject.
 
@@ -1944,7 +1944,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.spin_response_status.dissect =
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Stock Symbol: Stock Symbol right padded with spaces.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.stock_symbol = {}
@@ -1969,7 +1969,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.stock_symbol.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Symbol right padded with spaces.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.symbol = {}
@@ -1994,7 +1994,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.symbol.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Condition: N = Normal, C = Closing Only.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.symbol_condition = {}
@@ -2027,7 +2027,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.symbol_condition.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Number of whole seconds elapsed since the start of the current Eastern Time calendar day,
 -- derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.
 
@@ -2066,7 +2066,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.time.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Offset: Nanosecond offset from last unit timestamp.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.time_offset = {}
@@ -2094,7 +2094,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.time_offset.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Condition: Trade Condition. See Options Trade Condition Codes.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.trade_condition = {}
@@ -2146,7 +2146,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.trade_condition.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status: H = Halted, L = Curb Trading (C1 Only), Q = Quote-Only, R = Opening Rotation, T =
 -- RTH Trading.
 
@@ -2183,7 +2183,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.trading_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Underlying: Symbol of underlying equity right padded with spaces.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.underlying = {}
@@ -2208,7 +2208,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.underlying.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit: Unit that applies to messages included in this header
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.unit = {}
@@ -2236,7 +2236,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.unit.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Upper Strike Price: SOQ upper strike price.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.upper_strike_price = {}
@@ -2270,7 +2270,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.upper_strike_price.dissect = f
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Username: Username supplied by Cboe.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.username = {}
@@ -2295,7 +2295,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.username.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Type: R = Regular, V = Volatility.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.width_type = {}
@@ -2328,7 +2328,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.width_type.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction End Time
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_end_time = {}
@@ -2397,7 +2397,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_end_time.dissect = fun
   return cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_end_offset.dissect(buffer, offset, packet, parent)
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Timestamp
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.timestamp = {}
@@ -2471,7 +2471,7 @@ end
 -- Dissect Cboe C2Options MulticastDepthOfBook Spin 2.41.66
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Constituent Symbol Mapping Message: C1 Only. The Constituent Symbol Mapping message is used to
 -- communicate which options series are Constituent Series in a Volatility Settlement Special
 -- Opening Quote (SOQ).
@@ -2531,7 +2531,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.constituent_symbol_mapping_mes
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Soq Strike Range Update Message: C1 Only. The SOQ Strike Range Update message disseminates the
 -- minimum and maximum strike prices of the strike price range used to calculate the Special Opening
 -- Quote (SOQ) on a Volatility Settlement date.
@@ -2587,7 +2587,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.soq_strike_range_update_messag
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Trade Message: C1 and EDGX Options Only. Auction Trade messages are used to disseminate
 -- executions resulting from an options auction.
 
@@ -2646,7 +2646,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_trade_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Cancel Message: C1 and EDGX Options Only. Auction Cancel messages are used to disseminate
 -- the cancelation of an earlier Auction Notification message.
 
@@ -2693,7 +2693,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_cancel_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Notification Message: C1 and EDGX Options Only. Auction Notification messages are used to
 -- disseminate order details of an auction. Auctions will be available for a defined period of time
 -- known as the exposure period.
@@ -2777,7 +2777,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_notification_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Auction Summary Message: Auction Summary messages are used to disseminate the results of an
 -- auction, including Opening and Re-Opening on the Cboe Options Exchange.
 
@@ -2836,7 +2836,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.auction_summary_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Options Auction Update Message: Options Auction Update messages are used to disseminate price and
 -- size information and Composite Market bid and offer prices during Opening and Re-Opening (halt)
 -- auctions on the Cboe Options Exchange.
@@ -2920,7 +2920,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.options_auction_update_message
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Width Update Message: The Width Update message is used to communicate opening quote width
 -- multiplier. This message will be sent in the event that the exchange decides to change the quote
 -- width multiplier on a per underlying basis.
@@ -2976,7 +2976,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.width_update_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Status Message: The Trading Status message is used to indicate the current trading status
 -- of an options contract. A Trading Status message will be sent whenever a security's trading
 -- status changes. The Trading Status field will be used to represent the status of the RTH (9:30
@@ -3059,7 +3059,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.trading_status_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol Mapping Message: A Symbol Mapping message is used to map the 6 character multicast feed
 -- symbol field to an OSI symbol and Underlying. These messages are not sequenced and are sent
 -- continuously through the day at variable rates as bandwidth allows.
@@ -3115,7 +3115,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.symbol_mapping_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Session Message: The End of Session message is sent for each unit when the unit shuts down
 -- for the trading day. This message is used as the signal that processing for the day is complete.
 
@@ -3158,7 +3158,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.end_of_session_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Break Message: The Trade Break message is sent whenever an execution on Cboe is broken.
 -- Trade breaks are rare, but can occur in the event of an erroneous execution.
 
@@ -3205,7 +3205,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.trade_break_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Expanded Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers. The Expanded variant
 -- accommodates larger symbol sizes possible through the ISRA plan.
@@ -3277,7 +3277,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.trade_expanded_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Short Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers. The Short variant is used
 -- when the price can be represented by a Binary Short Price and the quantity by an unsigned 16-bit
@@ -3350,7 +3350,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.trade_short_message.dissect = 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Long Message: The Trade message provides information about executions of non-displayed
 -- orders on the Cboe book and routed executions to other trading centers.
 
@@ -3421,7 +3421,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.trade_long_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Delete Order Message: The Delete Order message is sent whenever a booked order is cancelled or
 -- leaves the order book.
 
@@ -3468,7 +3468,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.delete_order_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Flags: Modify Flags bit field used in Modify Order Long and Modify Order Short messages.
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.modify_flags = {}
@@ -3523,7 +3523,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.modify_flags.dissect = functio
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Short Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message. The Short
 -- variant is used when the price can be represented by a Binary Short Price and the quantity by an
@@ -3584,7 +3584,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.modify_order_short_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Modify Order Long Message: The Modify Order message is sent whenever an open order is visibly
 -- modified. The Order Id refers to the Order Id of the original Add Order message.
 
@@ -3643,7 +3643,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.modify_order_long_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Short Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced. The Short variant is used when the canceled quantity can be represented by an
 -- unsigned 16-bit integer.
@@ -3695,7 +3695,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.reduce_size_short_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reduce Size Long Message: Reduce Size messages are sent when a visible order on the Cboe book is
 -- partially reduced.
 
@@ -3746,7 +3746,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.reduce_size_long_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed At Price Size Message: Order Executed at Price/Size messages are sent when a
 -- visible order on the Cboe book is executed in whole or in part at a different price than the
 -- limit price on the original Add Order message or the limit order price in the latest Modify Order
@@ -3815,7 +3815,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.order_executed_at_price_size_m
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Executed Message: Order Executed messages are sent when a visible order on the Cboe book is
 -- executed in whole or in part. The execution will always be at the displayed price of the resting
 -- order.
@@ -3875,7 +3875,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.order_executed_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Flags: Add Flags bit field used in Add Order Long, Add Order Short, and Add Order Expanded
 -- messages.
 
@@ -3927,7 +3927,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.add_flags.dissect = function(b
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Expanded Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book. The Expanded variant accommodates larger symbol sizes possible through the ISRA plan
 -- and includes additional attribution fields.
@@ -4015,7 +4015,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.add_order_expanded_message.dis
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Short Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book. The Short variant is used when the price can be represented by a Binary Short Price
 -- and the quantity by an unsigned 16-bit integer.
@@ -4083,7 +4083,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.add_order_short_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Add Order Long Message: An Add Order message represents a newly accepted visible order on the
 -- Cboe book. It includes a day-specific Order Id assigned by Cboe to the order.
 
@@ -4150,7 +4150,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.add_order_long_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction End Message: The Transaction End message indicates that a transaction indicated by a
 -- previous Transaction Begin message has completed.
 
@@ -4193,7 +4193,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.transaction_end_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Transaction Begin Message: The Transaction Begin message indicates any subsequent messages, up to
 -- the accompanying Transaction End message, are all part of the same transaction block.
 
@@ -4236,7 +4236,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.transaction_begin_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unit Clear Message: The Unit Clear message instructs feed recipients to clear all orders for the
 -- Cboe book in the unit specified in the Sequenced Unit Header. This message will be sent at
 -- startup each day. It would also be distributed in certain recovery events such as a data center
@@ -4281,7 +4281,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.unit_clear_message.dissect = f
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time Message: A Time message is immediately generated and sent when there is a PITCH event for a
 -- given clock second. If there is no PITCH event for a given clock second, then no Time message is
 -- sent for that second. All subsequent time offset fields for the same unit will use the new Time
@@ -4334,7 +4334,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.time_message.dissect = functio
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Finished Message: The Instrument Definition Finished message is sent to
 -- indicate that all Symbol Mapping and Complex Instrument Definition messages for this unit have
 -- been sent. An Instrument Definition Finished message is only sent if an Instrument Definition
@@ -4356,7 +4356,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.instrument_definition_finished
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Response Message: The Instrument Definition Response message is sent in
 -- response to a user's Instrument Definition Request message indicating whether a spin will be
 -- sent.
@@ -4408,7 +4408,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.instrument_definition_response
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Instrument Definition Request Message: The Instrument Definition Request message is used by a
 -- user's process to request transmission of this unit's Symbol Mappings and Complex Instrument
 -- Definitions. Refer to Options Specific Symbol Processing for more complete details regarding
@@ -4453,7 +4453,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.instrument_definition_request_
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Finished Message: The Spin Finished message is sent to indicate that all messages for the
 -- spin requested have been sent. A Spin Finished message is only sent if a Spin Request message was
 -- not rejected. Upon receipt of a Spin Finished message, any buffered multicast messages should be
@@ -4498,7 +4498,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.spin_finished_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: The Spin Response message is sent in response to a user's Spin Request
 -- message indicating whether a spin will be sent.
 
@@ -4549,7 +4549,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.spin_response_message.dissect 
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: The Spin Request message is used by a user's process to request
 -- transmission of a spin of the unit's order book. See Options Specific Symbol Processing for more
 -- complete details regarding Sequence specification as well as buffering requirements.
@@ -4593,7 +4593,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.spin_request_message.dissect =
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Image Available Message: The Spin Image Available message is sent once per second and
 -- indicates through what sequence number a spin is available.
 
@@ -4636,7 +4636,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.spin_image_available_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: The Login Response message is sent by the Spin Server to a user's process
 -- in response to a Login message. The status field is used to reflect an accepted login or the
 -- reason the session was not accepted. If login fails, the connection will be dropped after the
@@ -4681,7 +4681,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.login_response_message.dissect
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Message: The Login message is the first message sent to the Spin Server by a user's process
 -- after the connection to the Spin Server is established. Failure to login before sending any other
 -- message type will result in the connection being dropped by the Spin Server. The format of the
@@ -4738,7 +4738,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.login_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.payload = {}
@@ -4901,7 +4901,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.payload.dissect = function(buf
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.message_header = {}
@@ -4947,7 +4947,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.message_header.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.message = {}
@@ -5011,7 +5011,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat: Cboe Pitch heartbeat packet
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.heartbeat = {}
@@ -5030,7 +5030,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.heartbeat.dissect = function(b
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Messages: Branch
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.messages = {}
@@ -5058,7 +5058,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.messages.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet Header
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.packet_header = {}
@@ -5112,7 +5112,7 @@ cboe_c2options_multicastdepthofbook_spin_v2_41_66.packet_header.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: Pitch Tcp Packet
 
 cboe_c2options_multicastdepthofbook_spin_v2_41_66.packet = {}

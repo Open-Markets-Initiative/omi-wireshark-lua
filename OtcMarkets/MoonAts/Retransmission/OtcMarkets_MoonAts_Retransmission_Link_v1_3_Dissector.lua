@@ -205,7 +205,7 @@ end
 -- OtcMarkets MoonAts Retransmission Link 1.3 Fields
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Price: Best Ask Price. The long value represents the price scaled by 1,000,000 (6 decimal
 -- places).
 
@@ -240,7 +240,7 @@ otcmarkets_moonats_retransmission_link_v1_3.ask_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ask Volume: Aggregate size at Ask Price.
 
 otcmarkets_moonats_retransmission_link_v1_3.ask_volume = {}
@@ -268,7 +268,7 @@ otcmarkets_moonats_retransmission_link_v1_3.ask_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Asset Class: Asset class.
 
 otcmarkets_moonats_retransmission_link_v1_3.asset_class = {}
@@ -301,7 +301,7 @@ otcmarkets_moonats_retransmission_link_v1_3.asset_class.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Price: Best Bid Price. The long value represents the price scaled by 1,000,000 (6 decimal
 -- places).
 
@@ -336,7 +336,7 @@ otcmarkets_moonats_retransmission_link_v1_3.bid_price.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Bid Volume: Aggregate size at Bid Price.
 
 otcmarkets_moonats_retransmission_link_v1_3.bid_volume = {}
@@ -364,7 +364,7 @@ otcmarkets_moonats_retransmission_link_v1_3.bid_volume.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Client Identifier: Optional client identifier.
 
 otcmarkets_moonats_retransmission_link_v1_3.client_identifier = {}
@@ -392,7 +392,7 @@ otcmarkets_moonats_retransmission_link_v1_3.client_identifier.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Inside Closing Price: The calculated closing price without Day / extended Day orders,
 -- bounded by the inside. The long value represents the price scaled by 1,000,000 (6 decimal
 -- places).
@@ -428,7 +428,7 @@ otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Inside Imbalance Quantity: Number of marketable OC and IO shares that would be left
 -- unmatched at the Current Inside Closing Price.
 
@@ -457,7 +457,7 @@ otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_quantity.di
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Inside Imbalance Side: Buy or sell side of the Current Inside Imbalance Quantity.
 
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side = {}
@@ -492,7 +492,7 @@ otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side.dissec
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Current Inside Paired Shares: Number of OC and IO shares that would be matched at the Current
 -- Inside Closing Price.
 
@@ -521,7 +521,7 @@ otcmarkets_moonats_retransmission_link_v1_3.current_inside_paired_shares.dissect
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Deprecated: Deprecated.
 
 otcmarkets_moonats_retransmission_link_v1_3.deprecated = {}
@@ -549,7 +549,7 @@ otcmarkets_moonats_retransmission_link_v1_3.deprecated.dissect = function(buffer
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Spin Status: "S" Start of Spin or "E" End of Spin. Field renamed from "Status" in the
 -- PDF to disambiguate from sibling Status fields.
 
@@ -583,7 +583,7 @@ otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_status.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Executed Quantity: Number of shares executed.
 
 otcmarkets_moonats_retransmission_link_v1_3.executed_quantity = {}
@@ -611,7 +611,7 @@ otcmarkets_moonats_retransmission_link_v1_3.executed_quantity.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Execution Id: System generated day-unique execution identifier of this execution.
 
 otcmarkets_moonats_retransmission_link_v1_3.execution_id = {}
@@ -639,7 +639,7 @@ otcmarkets_moonats_retransmission_link_v1_3.execution_id.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Firm Id: Firm's MPID.
 
 otcmarkets_moonats_retransmission_link_v1_3.firm_id = {}
@@ -667,7 +667,7 @@ otcmarkets_moonats_retransmission_link_v1_3.firm_id.dissect = function(buffer, o
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Full Closing Price: The calculated closing price. The long value represents the price scaled by
 -- 1,000,000 (6 decimal places).
 
@@ -702,7 +702,7 @@ otcmarkets_moonats_retransmission_link_v1_3.full_closing_price.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Seq Num: Snapshot last sequence number to sync up with real time data. Start processing real
 -- time data from LastSeqNum + 1.
 
@@ -731,7 +731,7 @@ otcmarkets_moonats_retransmission_link_v1_3.last_seq_num.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Last Update Milli: Milliseconds from UTC epoch.
 
 otcmarkets_moonats_retransmission_link_v1_3.last_update_milli = {}
@@ -759,7 +759,7 @@ otcmarkets_moonats_retransmission_link_v1_3.last_update_milli.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Status: Always "Y". If it is an invalid userid, system will close socket after 5 seconds
 -- without sending back a login response. Field renamed from "Status" in the PDF to disambiguate
 -- from sibling Status fields.
@@ -793,7 +793,7 @@ otcmarkets_moonats_retransmission_link_v1_3.login_status.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Size: Size of message plus header size in bytes
 
 otcmarkets_moonats_retransmission_link_v1_3.message_size = {}
@@ -821,7 +821,7 @@ otcmarkets_moonats_retransmission_link_v1_3.message_size.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Type: Code identifying this message type
 
 otcmarkets_moonats_retransmission_link_v1_3.message_type = {}
@@ -874,7 +874,7 @@ otcmarkets_moonats_retransmission_link_v1_3.message_type.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Moc Shares Unmatched: Indicates if any MOC shares are left unmatched.
 
 otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched = {}
@@ -908,7 +908,7 @@ otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Next Sequence Number: Sequence Number that you should use when recovery starts. If set to 0,
 -- sequence number will not reset. Only set when Recovery Type is 'S'.
 
@@ -937,7 +937,7 @@ otcmarkets_moonats_retransmission_link_v1_3.next_sequence_number.dissect = funct
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Number Of Messages: Number of messages requested. -1 to indicate all messages up to date.
 
 otcmarkets_moonats_retransmission_link_v1_3.number_of_messages = {}
@@ -965,7 +965,7 @@ otcmarkets_moonats_retransmission_link_v1_3.number_of_messages.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Ocio Only Closing Price: The calculated closing price without Day / extended Day orders. The long
 -- value represents the price scaled by 1,000,000 (6 decimal places).
 
@@ -1000,7 +1000,7 @@ otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price.dissect = fu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Flags: TBD.
 
 otcmarkets_moonats_retransmission_link_v1_3.order_flags = {}
@@ -1028,7 +1028,7 @@ otcmarkets_moonats_retransmission_link_v1_3.order_flags.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Id: Day-specific identifier assigned to this order. The Order ID consists of 14
 -- alphanumeric characters; use the first 12 characters and convert them from base-36 to a 64-bit
 -- integer.
@@ -1058,7 +1058,7 @@ otcmarkets_moonats_retransmission_link_v1_3.order_id.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Password: Password assigned by system.
 
 otcmarkets_moonats_retransmission_link_v1_3.password = {}
@@ -1086,7 +1086,7 @@ otcmarkets_moonats_retransmission_link_v1_3.password.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Price: The limit order price. The long value represents the price scaled by 1,000,000 (6 decimal
 -- places).
 
@@ -1121,7 +1121,7 @@ otcmarkets_moonats_retransmission_link_v1_3.price.dissect = function(buffer, off
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Quantity: Number of shares being added to the book.
 
 otcmarkets_moonats_retransmission_link_v1_3.quantity = {}
@@ -1149,7 +1149,7 @@ otcmarkets_moonats_retransmission_link_v1_3.quantity.dissect = function(buffer, 
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Start Time: Expected time recovery spin will start.
 
 otcmarkets_moonats_retransmission_link_v1_3.recovery_start_time = {}
@@ -1177,7 +1177,7 @@ otcmarkets_moonats_retransmission_link_v1_3.recovery_start_time.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Recovery Type: Recovery event type.
 
 otcmarkets_moonats_retransmission_link_v1_3.recovery_type = {}
@@ -1210,7 +1210,7 @@ otcmarkets_moonats_retransmission_link_v1_3.recovery_type.dissect = function(buf
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Remaining Quantity: Number of shares remaining after the execution. Will be zero if fully filled.
 
 otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity = {}
@@ -1238,7 +1238,7 @@ otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity.dissect = functio
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reporting Status: Reporting status of the security.
 
 otcmarkets_moonats_retransmission_link_v1_3.reporting_status = {}
@@ -1279,7 +1279,7 @@ otcmarkets_moonats_retransmission_link_v1_3.reporting_status.dissect = function(
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Reserved Binary Long 8: Reserved.
 
 otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8 = {}
@@ -1307,7 +1307,7 @@ otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8.dissect = fun
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retran Via Tcp: "Y" - sent back on the same TCP channel.
 
 otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp = {}
@@ -1339,7 +1339,7 @@ otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Status: "Y" - retransmission will follow as requested. "N" - request ignored.
 -- Field renamed from "Status" in the PDF to disambiguate from sibling Status fields.
 
@@ -1373,7 +1373,7 @@ otcmarkets_moonats_retransmission_link_v1_3.retransmission_status.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Action: Security action.
 
 otcmarkets_moonats_retransmission_link_v1_3.security_action = {}
@@ -1408,7 +1408,7 @@ otcmarkets_moonats_retransmission_link_v1_3.security_action.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Id: Unique security ID issued by OTC Markets.
 
 otcmarkets_moonats_retransmission_link_v1_3.security_id = {}
@@ -1436,7 +1436,7 @@ otcmarkets_moonats_retransmission_link_v1_3.security_id.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Status: Security trading status.
 
 otcmarkets_moonats_retransmission_link_v1_3.security_status = {}
@@ -1475,7 +1475,7 @@ otcmarkets_moonats_retransmission_link_v1_3.security_status.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Session Time: "Time" in the PDF, renamed to disambiguate from the 4-byte midnight "Time" field
 -- used in other messages. Milliseconds since UTC epoch.
 
@@ -1504,7 +1504,7 @@ otcmarkets_moonats_retransmission_link_v1_3.session_time.dissect = function(buff
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Side Indicator: "B" = Buy Order, "S" = Sell Order.
 
 otcmarkets_moonats_retransmission_link_v1_3.side_indicator = {}
@@ -1537,7 +1537,7 @@ otcmarkets_moonats_retransmission_link_v1_3.side_indicator.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin End Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_moonats_retransmission_link_v1_3.spin_end_time_milli = {}
@@ -1565,7 +1565,7 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_end_time_milli.dissect = functi
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Last Seq Num: Ignore, not used.
 
 otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num = {}
@@ -1593,7 +1593,7 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num.dissect = function
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Msg Ct: Total messages in spin.
 
 otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct = {}
@@ -1621,7 +1621,7 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Start Time Milli: Milliseconds since UTC epoch.
 
 otcmarkets_moonats_retransmission_link_v1_3.spin_start_time_milli = {}
@@ -1649,7 +1649,7 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_start_time_milli.dissect = func
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Status: "S" Start of Spin or "E" End of Spin. Field renamed from "Status" in the PDF to
 -- disambiguate from sibling Status fields.
 
@@ -1683,7 +1683,7 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_status.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Type: Spin type.
 
 otcmarkets_moonats_retransmission_link_v1_3.spin_type = {}
@@ -1715,7 +1715,7 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_type.dissect = function(buffer,
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Sequence: Start sequence number.
 
 otcmarkets_moonats_retransmission_link_v1_3.start_sequence = {}
@@ -1743,7 +1743,7 @@ otcmarkets_moonats_retransmission_link_v1_3.start_sequence.dissect = function(bu
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Symbol: Ticker symbol.
 
 otcmarkets_moonats_retransmission_link_v1_3.symbol = {}
@@ -1771,7 +1771,7 @@ otcmarkets_moonats_retransmission_link_v1_3.symbol.dissect = function(buffer, of
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Tier: The market tier assigned by OTC Markets Group.
 
 otcmarkets_moonats_retransmission_link_v1_3.tier = {}
@@ -1803,7 +1803,7 @@ otcmarkets_moonats_retransmission_link_v1_3.tier.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Time: Milliseconds from midnight.
 
 otcmarkets_moonats_retransmission_link_v1_3.time = {}
@@ -1862,7 +1862,7 @@ otcmarkets_moonats_retransmission_link_v1_3.time.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session: Trading session indicator.
 
 otcmarkets_moonats_retransmission_link_v1_3.trading_session = {}
@@ -1896,7 +1896,7 @@ otcmarkets_moonats_retransmission_link_v1_3.trading_session.dissect = function(b
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Unsolicited: "Y" = Unsolicited, "N" = Not Unsolicited.
 
 otcmarkets_moonats_retransmission_link_v1_3.unsolicited = {}
@@ -1929,7 +1929,7 @@ otcmarkets_moonats_retransmission_link_v1_3.unsolicited.dissect = function(buffe
   return offset + length, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- User Id: User id assigned by system.
 
 otcmarkets_moonats_retransmission_link_v1_3.user_id = {}
@@ -1962,7 +1962,7 @@ end
 -- Dissect OtcMarkets MoonAts Retransmission Link 1.3
 -----------------------------------------------------------------------
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Heartbeat Message: "h". After login successful, FI will send a client a heartbeat once every 60
 -- seconds. If there is no heartbeat from client for more than 5 minutes, system will disconnect.
 
@@ -2005,7 +2005,7 @@ otcmarkets_moonats_retransmission_link_v1_3.heartbeat_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Spin Response Message: "d". The server will send an Enhanced Spin Response ("d") with
 -- status Start of Spin ("S"). It will then transmit Trading Session, Security, Orders or TOB, etc.,
 -- followed by another Enhanced Spin Response ("d") with status End of Spin ("E"). Ignore any
@@ -2059,7 +2059,7 @@ otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_response_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Enhanced Spin Request Message: "t". Request an enhanced spin which includes a
 -- last-sequence-number marker for syncing real time data.
 
@@ -2102,7 +2102,7 @@ otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_request_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Response Message: "c". The server will send a Spin Response ("c") with status Start of Spin
 -- ("S"). It will then transmit Trading Session, Security, Orders or TOB, etc., followed by another
 -- Spin Response ("c") with status End of Spin ("E"). Ignore any Heartbeat messages. Spin messages
@@ -2151,7 +2151,7 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_response_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Spin Request Message: "s". Request a refresh spin of state from the server.
 
 otcmarkets_moonats_retransmission_link_v1_3.spin_request_message = {}
@@ -2193,7 +2193,7 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_request_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Response Message: "b". Response to a Retransmission Request. The replay server
 -- sends a heartbeat message every second. If the server replay response to a request takes too much
 -- time, then it is up to the client to either wait for a few heartbeats, or arbitrary time, then
@@ -2246,7 +2246,7 @@ otcmarkets_moonats_retransmission_link_v1_3.retransmission_response_message.diss
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Retransmission Request Message: "r". Request retransmission of a range of messages.
 
 otcmarkets_moonats_retransmission_link_v1_3.retransmission_request_message = {}
@@ -2296,7 +2296,7 @@ otcmarkets_moonats_retransmission_link_v1_3.retransmission_request_message.disse
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Response Message: "a". The Login Response Message is sent to a client's response to a
 -- TCP/IP Login Message. The status field is used to reflect an accepted login or the reason the
 -- session was not accepted. If login fails, the TCP/IP connection will be dropped.
@@ -2344,7 +2344,7 @@ otcmarkets_moonats_retransmission_link_v1_3.login_response_message.dissect = fun
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Login Request Message: "l" (lowercase L). Logon message is the first message required to send to
 -- the server once a connection is established. At minimum, the firm and user id should be provided.
 
@@ -2391,7 +2391,7 @@ otcmarkets_moonats_retransmission_link_v1_3.login_request_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- System Recovery Event Message: System Recovery event. The first event (type 'S') instructs
 -- clients to prepare and reset caches; clients must clean all cached state. A second event (type
 -- 'B') indicates recovery begins, after which the system performs a spin for all symbols and open
@@ -2448,7 +2448,7 @@ otcmarkets_moonats_retransmission_link_v1_3.system_recovery_event_message.dissec
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Imbalance Message: Appears in the TCP spin response payload. Not available in the Overnight
 -- TradingSession.
 
@@ -2523,7 +2523,7 @@ otcmarkets_moonats_retransmission_link_v1_3.imbalance_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Top Of Book Message: Appears in the TCP spin response payload during TOB replay. Provides best
 -- bid and offer aggregated top-of-book.
 
@@ -2590,7 +2590,7 @@ otcmarkets_moonats_retransmission_link_v1_3.top_of_book_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trade Message: Appears in the TCP spin response payload during DOB replay. Published when
 -- non-displayed quantity of a previously published reserve order executes or when an order executes
 -- that is less than Min Quote Size and does not currently have an active Order Add message.
@@ -2658,7 +2658,7 @@ otcmarkets_moonats_retransmission_link_v1_3.trade_message.dissect = function(buf
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution With Price Message: Appears in the TCP spin response payload during DOB replay.
 -- Published when all or some of the displayed quantity of a previously published order executes at
 -- a price different than the published price.
@@ -2722,7 +2722,7 @@ otcmarkets_moonats_retransmission_link_v1_3.order_execution_with_price_message.d
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Execution Message: Appears in the TCP spin response payload during DOB replay. Published
 -- when all or some of the displayed quantity of a previously published order executes at the
 -- published price.
@@ -2782,7 +2782,7 @@ otcmarkets_moonats_retransmission_link_v1_3.order_execution_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Delete Message: Appears in the TCP spin response payload during DOB replay. Indicates an
 -- existing order has been deleted from the book.
 
@@ -2829,7 +2829,7 @@ otcmarkets_moonats_retransmission_link_v1_3.order_delete_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Update Message: Appears in the TCP spin response payload during DOB replay. Indicates an
 -- existing order has been modified.
 
@@ -2888,7 +2888,7 @@ otcmarkets_moonats_retransmission_link_v1_3.order_update_message.dissect = funct
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Order Add Message: Appears in the TCP spin response payload during DOB replay. Indicates a new
 -- order added to the book.
 
@@ -2963,7 +2963,7 @@ otcmarkets_moonats_retransmission_link_v1_3.order_add_message.dissect = function
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Flags: This flag notes security level attributes and is only included in the Security
 -- Message.
 
@@ -3040,7 +3040,7 @@ otcmarkets_moonats_retransmission_link_v1_3.security_flags.dissect = function(bu
   return offset + size, value
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Security Message: Appears in the TCP spin response payload (and on all UDP channels). Provides
 -- basic security attribute information for all OTC equity securities.
 
@@ -3115,7 +3115,7 @@ otcmarkets_moonats_retransmission_link_v1_3.security_message.dissect = function(
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Trading Session Message: Appears in the TCP spin response payload (and on all UDP channels). Sent
 -- at the start of each MOON trading session: Order Acceptance at 7:30 PM, Market Open at 8:00 PM,
 -- Market Close at 4 AM.
@@ -3163,7 +3163,7 @@ otcmarkets_moonats_retransmission_link_v1_3.trading_session_message.dissect = fu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- End Of Spin Message: Appears within the TCP spin response cycle (between Spin Response 'S' and
 -- 'E') and also on the UDP multicast feeds at the daily spin-out. Indicates the end of a spin
 -- message cycle.
@@ -3219,7 +3219,7 @@ otcmarkets_moonats_retransmission_link_v1_3.end_of_spin_message.dissect = functi
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Start Of Spin Message: Appears within the TCP spin response cycle (between Spin Response 'S' and
 -- 'E') and also on the UDP multicast feeds at the daily spin-out. Indicates the beginning of a spin
 -- message cycle.
@@ -3271,7 +3271,7 @@ otcmarkets_moonats_retransmission_link_v1_3.start_of_spin_message.dissect = func
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Payload: Branch
 
 otcmarkets_moonats_retransmission_link_v1_3.payload = {}
@@ -3312,7 +3312,7 @@ otcmarkets_moonats_retransmission_link_v1_3.payload.dissect = function(buffer, o
   return offset
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message Header: MoonAts Tcp Message Header
 
 otcmarkets_moonats_retransmission_link_v1_3.message_header = {}
@@ -3358,7 +3358,7 @@ otcmarkets_moonats_retransmission_link_v1_3.message_header.dissect = function(bu
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Message: MoonAts Tcp Recovery Message
 
 otcmarkets_moonats_retransmission_link_v1_3.message = {}
@@ -3418,7 +3418,7 @@ otcmarkets_moonats_retransmission_link_v1_3.message.dissect = function(buffer, o
   end
 end
 
--- ***********************************************************************
+-----------------------------------------------------------------------
 -- Packet: MoonAts Tcp Recovery Packet
 
 otcmarkets_moonats_retransmission_link_v1_3.packet = {}
